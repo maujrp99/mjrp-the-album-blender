@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 20:56] harness-feedback — o kit do admin precisa de um padrão de menu e de um README
+
+**Branch:** main
+
+O MJRP: «O CMS kit deveria ter uma padrão de menu e um readme no mínimo, precisamos levar isso ao master agent do harness pra que isso seja arrumado». Achado: o Painel do V0 saiu do casco do kit (`KitApp`) por decisão de agente em 2026-11-23 14:43 (sem PT/EN lado a lado, sem «Descartar», sem conflito de 3 versões, sem aprovação em lote); `kits/admin-kit` não tem README. Levado ao agente mestre do harness (nota 2026-11-24-v0-admin-kit-menu-and-readme.md nas notas compartilhadas). O Painel do V0 passar ao casco do kit espera a palavra dele.
+
 ## [2026-11-24 20:29] decision — F94: a maneira C das transições aprovada; a ordem: F94, depois F99, depois F93
 
 **Branch:** wip/f94-transitions-prototype
