@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 18:47] review — F92: segunda reconferência visual (UAT-318 a UAT-323, faixas longas, prévia numa série): passa, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel-2.md` (`verdict: pass`, `p0: 0`, fechado), sobre f7ff1f3 trazido para o ramo do juiz: 1280 e 390, Chromium e WebKit, português; Apple, Spotify e o Firebase de produção nunca alcançados, nenhuma chave na evidência. UAT-318 a UAT-323 consertadas na tela e fechadas (recheck independente). O filtro «Tirar faixas mais longas que …» (REQ-13) espelha o das curtas; a prévia numa série de 3 álbuns (REQ-14) mantém os selos entra / fica de fora. Nenhuma issue nova.
+Nota: `reports/evidence/F92/raw/browser-proof-*.json` (aac4d2c) ainda guarda a chave web do Firebase num endereço.
+
 ## [2026-11-24 18:37] review — F92: a segunda reconferência visual (UAT-318 a UAT-323, o filtro das faixas longas e a prévia numa série) começou
 
 **Branch:** wip/f92-panel-judge

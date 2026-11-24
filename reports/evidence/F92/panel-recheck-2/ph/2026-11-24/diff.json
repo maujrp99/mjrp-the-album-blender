@@ -1,0 +1,622 @@
+{
+  "date": "2026-11-24",
+  "total": {
+    "P0": 9,
+    "P1": 14,
+    "P2": 28
+  },
+  "lines": [
+    {
+      "scenario": "ph-admin-config",
+      "title": "Painel · Configurando Deep cuts",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-admin-confirm",
+      "title": "Painel · Salvar: o que vai ao ar",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-admin-guard",
+      "title": "Painel · tentando esconder a recomendada",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-admin-list",
+      "title": "Painel · Receitas da Mistura, nada publicado",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-blend-cards",
+      "title": "Blend · os cartões, nada publicado (o código)",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-blend-deep5",
+      "title": "Blend · Deep cuts, pulo 5",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-blend-least",
+      "title": "Blend · As menos ouvidas",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-builder-bounds",
+      "title": "Construtor · nova, pular 10 e pegar 6",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-builder-deep",
+      "title": "Construtor · os blocos de Deep cuts",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-blend-deep5",
+      "title": "Blend · Deep cuts, pulo 5",
+      "id": "cards-count",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "3: Escolha a Sua Mistura · Escolha a Sua Receita · Escolha os Seus Ingredientes",
+      "product": "4: Escolha a Sua Mistura · Escolha a Sua Receita · Escolha os Seus Ingredientes · Misture!"
+    },
+    {
+      "scenario": "ph-blend-least",
+      "title": "Blend · As menos ouvidas",
+      "id": "cards-count",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "3: Escolha a Sua Mistura · Escolha a Sua Receita · Escolha os Seus Ingredientes",
+      "product": "4: Escolha a Sua Mistura · Escolha a Sua Receita · Escolha os Seus Ingredientes · Misture!"
+    },
+    {
+      "scenario": "ph-blend-cards",
+      "title": "Blend · os cartões, nada publicado (o código)",
+      "id": "font-size: h1",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "26px",
+      "product": "22px"
+    },
+    {
+      "scenario": "ph-blend-deep5",
+      "title": "Blend · Deep cuts, pulo 5",
+      "id": "font-size: h1",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "26px",
+      "product": "22px"
+    },
+    {
+      "scenario": "ph-blend-least",
+      "title": "Blend · As menos ouvidas",
+      "id": "font-size: h1",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "26px",
+      "product": "22px"
+    },
+    {
+      "scenario": "ph-admin-config",
+      "title": "Painel · Configurando Deep cuts",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "390px"
+    },
+    {
+      "scenario": "ph-admin-confirm",
+      "title": "Painel · Salvar: o que vai ao ar",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "390px"
+    },
+    {
+      "scenario": "ph-admin-guard",
+      "title": "Painel · tentando esconder a recomendada",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "390px"
+    },
+    {
+      "scenario": "ph-admin-list",
+      "title": "Painel · Receitas da Mistura, nada publicado",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "390px"
+    },
+    {
+      "scenario": "ph-blend-cards",
+      "title": "Blend · os cartões, nada publicado (o código)",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "0px"
+    },
+    {
+      "scenario": "ph-blend-deep5",
+      "title": "Blend · Deep cuts, pulo 5",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "0px"
+    },
+    {
+      "scenario": "ph-blend-least",
+      "title": "Blend · As menos ouvidas",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "0px"
+    },
+    {
+      "scenario": "ph-builder-bounds",
+      "title": "Construtor · nova, pular 10 e pegar 6",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "390px"
+    },
+    {
+      "scenario": "ph-builder-deep",
+      "title": "Construtor · os blocos de Deep cuts",
+      "id": "main-width",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "356px",
+      "product": "390px"
+    },
+    {
+      "scenario": "ph-blend-cards",
+      "title": "Blend · os cartões, nada publicado (o código)",
+      "id": "cards-order-or-title",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "Escolha a Sua Mistura · Escolha a Sua Receita · Escolha os Seus Ingredientes",
+      "product": "Escolha a Sua Mistura · Escolha a Sua Receita · Misture!"
+    },
+    {
+      "scenario": "ph-admin-config",
+      "title": "Painel · Configurando Deep cuts",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-admin-confirm",
+      "title": "Painel · Salvar: o que vai ao ar",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-admin-guard",
+      "title": "Painel · tentando esconder a recomendada",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-admin-list",
+      "title": "Painel · Receitas da Mistura, nada publicado",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-blend-cards",
+      "title": "Blend · os cartões, nada publicado (o código)",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-blend-deep5",
+      "title": "Blend · Deep cuts, pulo 5",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-blend-least",
+      "title": "Blend · As menos ouvidas",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-builder-bounds",
+      "title": "Construtor · nova, pular 10 e pegar 6",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-builder-deep",
+      "title": "Construtor · os blocos de Deep cuts",
+      "id": "font-size: body",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "15px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-admin-config",
+      "title": "Painel · Configurando Deep cuts",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "215px"
+    },
+    {
+      "scenario": "ph-admin-confirm",
+      "title": "Painel · Salvar: o que vai ao ar",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "215px"
+    },
+    {
+      "scenario": "ph-admin-guard",
+      "title": "Painel · tentando esconder a recomendada",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "215px"
+    },
+    {
+      "scenario": "ph-admin-list",
+      "title": "Painel · Receitas da Mistura, nada publicado",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "215px"
+    },
+    {
+      "scenario": "ph-blend-cards",
+      "title": "Blend · os cartões, nada publicado (o código)",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "56px"
+    },
+    {
+      "scenario": "ph-blend-deep5",
+      "title": "Blend · Deep cuts, pulo 5",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "56px"
+    },
+    {
+      "scenario": "ph-blend-least",
+      "title": "Blend · As menos ouvidas",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "56px"
+    },
+    {
+      "scenario": "ph-builder-bounds",
+      "title": "Construtor · nova, pular 10 e pegar 6",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "118px"
+    },
+    {
+      "scenario": "ph-builder-deep",
+      "title": "Construtor · os blocos de Deep cuts",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "0px",
+      "product": "118px"
+    },
+    {
+      "scenario": "ph-admin-config",
+      "title": "Painel · Configurando Deep cuts",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-admin-confirm",
+      "title": "Painel · Salvar: o que vai ao ar",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-admin-guard",
+      "title": "Painel · tentando esconder a recomendada",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-admin-list",
+      "title": "Painel · Receitas da Mistura, nada publicado",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-blend-cards",
+      "title": "Blend · os cartões, nada publicado (o código)",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-blend-deep5",
+      "title": "Blend · Deep cuts, pulo 5",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-blend-least",
+      "title": "Blend · As menos ouvidas",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-builder-bounds",
+      "title": "Construtor · nova, pular 10 e pegar 6",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-builder-deep",
+      "title": "Construtor · os blocos de Deep cuts",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --c-accent --c-accent-soft --c-bg --c-line --c-on-accent --c-panel --c-raised --c-soft --c-text --syne --sys",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    }
+  ]
+}
