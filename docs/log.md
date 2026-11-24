@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 18:37] review — F92: a segunda reconferência visual (UAT-318 a UAT-323, o filtro das faixas longas e a prévia numa série) começou
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel-2.md` em `verdict: running`; o ramo da feature (f7ff1f3) trazido para o do juiz.
+
 ## [2026-11-24 17:48] step — UAT-318 a 323 marcadas consertadas; uma chave na evidência do juiz encoberta; o teto de peso e um teste que corria contra si mesmo (F92)
 
 **Branch:** claude/f92-recipes-in-the-panel
