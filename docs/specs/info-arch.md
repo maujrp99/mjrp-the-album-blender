@@ -718,13 +718,13 @@ Fonte: `design/proposals/f92-recipes/prototype-v1.html` (2026-11-24; nenhum apro
 - **Sem série.** Passo 2 trancado; no celular, «Passo 1 de 4: escolha uma série» e «Misturar!» apagado. ^f92-blend-locked
 - **Outra recomendada.** O dono recomendou «Deep cuts»: só ela traz «★ RECOMENDADA»; a equilibrada fica com o seu selo, «EQUILIBRADA». ^f92-blend-recommended-single
 - **Receita escondida.** Some da tela, sem buraco na grade. ^f92-blend-recipe-hidden
-- **Nada publicado, ou banco fora.** As receitas do código, iguais às de hoje (as duas novas nascem escondidas); nada é dito à pessoa. ^f92-blend-code-fallback
+- **Nada publicado, ou banco fora.** As receitas do código, as seis visíveis, «Deep cuts» e «As menos ouvidas» por último (elas aparecem: desvio do REQ-04 decidido pelo MJRP em 2026-11-24, `tasks.md` TASK-02); nada é dito à pessoa. ^f92-blend-code-fallback
 - **Painel · a lista publicada.** «O que a tela de Blend mostra: as receitas publicadas aqui», a barra «Tudo salvo», as seis linhas com chave, estrela, setas e «Configurar»; «Nova receita, de blocos»; o lugar de «Criar algoritmo próprio com IA · depois». ^f92-admin-recipes-list
 - **Painel · configurando uma receita.** A linha abre: nomes, descrições e selos nos dois idiomas; cor e ícone; ingredientes e partida; os blocos com «Mudar os blocos» (receita de blocos) ou «Receita do código: o que ela escolhe não muda aqui»; o cartão ao vivo. ^f92-admin-recipes-configure
 - **Painel · receita escondida.** Borda tracejada, selo «escondida», estrela apagada; a frase «… está escondida: não aparece na tela de Blend.» ^f92-admin-recipes-hidden
 - **Painel · esconder a recomendada.** Recusado: «A recomendada não pode sumir da tela de Blend. Recomende outra receita antes de esconder esta.» ^f92-admin-recipes-recommended-guard
 - **Painel · salvar.** A barra mostra «N mudanças não salvas»; «Salvar» abre a confirmação com o que vai ao ar; «Pôr no ar» leva a «Salvo e no ar: as receitas da tela de Blend.»; «Descartar» volta ao publicado. ^f92-admin-recipes-save
-- **Painel · nada publicado ainda.** «as receitas do código · nada publicado ainda: a tela é igual à de hoje»; as duas novas escondidas. ^f92-admin-recipes-code
+- **Painel · nada publicado ainda.** «as receitas do código · nada publicado ainda: a tela é igual à de hoje»; as seis aparecem, as duas novas também (TASK-02); «Salvar» ligado, para publicar a lista como está. ^f92-admin-recipes-code
 - **Painel · a leitura falhou.** «as receitas do código (a reserva)» e «não foi possível ler: o banco não respondeu», com o aviso de que a lista é a do código e salvar a publica. ^f92-admin-recipes-read-failed
 - **Construtor · os blocos de uma receita.** Trilha «Receitas da Mistura › <receita> · os blocos», os seis blocos com os valores dela, a prévia e «Guardar os blocos». ^f92-admin-builder-edit
 - **Construtor · nova receita.** «Começar de: Em branco · Uma cópia de …»; ao guardar, ela entra no fim da lista, escondida, com «nova · não salva». ^f92-admin-builder-new

@@ -11,18 +11,25 @@ PASS blend chromium 1280 the legend of the strip and the note on albums with few
 PASS blend chromium 1280 the note on why there is no shuffle (UAT-316)
 PASS blend chromium 1280 the summary of step 4 says «skips 6» (UAT-314) — Using Deep Cuts on Proof mix (60 min, skips 6, auto mode)
 PASS blend chromium 1280 published: no console error, no sideways scroll; Apple and Spotify never asked
-PASS painel chromium 1280 the menu has «Blend recipes» on, at its own address — Texts | Crate | Blend recipes | Switches · later (off)
+PASS painel chromium 1280 the menu has «Blend recipes» on, at its own address — Texts | Crate | Switches · later (off) | Blend recipes
 PASS painel chromium 1280 nothing published: the six recipes of the code, and it says the Blend screen is today's
+PASS painel chromium 1280 nothing published: «Save» is on, to publish the list as it is (UAT-321)
+PASS painel chromium 1280 the order arrows have their border (UAT-319) — rgba(255, 255, 255, 0.18)
+PASS painel chromium 1280 the title is 28 px (UAT-318) — 28px
 PASS painel chromium 1280 the recommended cannot be hidden: refused, with the reason
 PASS painel chromium 1280 by the keyboard, «Deep cuts» goes up to the first place and the focus stays on it — deep-cuts mjrp-balanced-cascade top-n-popular top-n-acclaimed top-n-user least-played · focus deep-cuts
 PASS painel chromium 1280 «Configure» shows the texts in both languages, the closed lists, the ingredients and the card of the Blend screen
 PASS painel chromium 1280 no sideways scroll in the list and its configuration
+PASS painel chromium 1280 «The blocks of Deep Cuts» fits one line (UAT-318) — {"text":"The blocks of Deep Cuts","size":"28px","lines":1}
+PASS painel chromium 1280 the builder's title is 28 px (UAT-318) — {"size":"28px","lines":1}
 PASS painel chromium 1280 the builder: «A copy of Deep Cuts» previews OK Computer by the one engine (3 skipped, 3 in) — skip skip skip in in in
+PASS painel chromium 1280 every pill of the preview is on one line (UAT-320), and − / + have their border (UAT-319) — 0 wrapped · rgba(255, 255, 255, 0.18)
 PASS painel chromium 1280 REQ-14: the preview runs on a sample SERIES of three albums, each album shown, and says the playlist that comes out — okc vu wywh · The playlist that comes out: 8 tracks · 48:55 from the 3 albums of the series
 PASS painel chromium 1280 REQ-13: «leave out tracks longer than 10:00» takes out the two long tracks of Wish You Were Here, and the total follows — The playlist that comes out: 6 tracks · 31:25 from the 3 albums of the series
 PASS painel chromium 1280 REQ-13: a longest length not above the shortest is refused, with the reason, and cannot be put on the list
 PASS painel chromium 1280 the builder refuses skip 10 + take 6 and says how to fix it; the preview waits
 PASS painel chromium 1280 the new recipe joins the end of the list, hidden
+PASS painel chromium 1280 the confirmation is a list with bullets (UAT-323)
 PASS painel chromium 1280 Save asks first and says what goes live: the order, the hidden ones, the recommended — The recipes go live now, on the Blend screen: | 5 show, in this order: Deep Cuts · [MJRP] Zé's Balanced Playlists · Top Tracks by Spotify Popularity · Top Acclaimed Tracks on BestEverAlbums · Top Tracks by My Own Ranking. | Hidden: Least Played · Deep Cuts (copy). | The recommended one: Deep Cuts. | Whoever opens the Blend screen from now on sees this list. A saved playlist never changes its tracks. To go back, you change it again and save. | Put live | Back
 PASS painel chromium 1280 saved: rev 1, the owner's order, «Deep cuts» recommended, «Least played» and the new one hidden, the skip starting at 5 — ["deep-cuts","mjrp-balanced-cascade","top-n-popular","top-n-acclaimed","top-n-user","least-played","blocks-1"]
 PASS painel chromium 1280 who saved and the earlier value are in the work area, never in the public document
@@ -41,18 +48,25 @@ PASS blend chromium 390 the legend of the strip and the note on albums with fewe
 PASS blend chromium 390 the note on why there is no shuffle (UAT-316)
 PASS blend chromium 390 the phone bar says «skips 6» (UAT-314)
 PASS blend chromium 390 published: no console error, no sideways scroll; Apple and Spotify never asked
-PASS painel chromium 390 the menu has «Blend recipes» on, at its own address — Texts | Crate | Blend recipes | Switches · later (off)
+PASS painel chromium 390 the menu has «Blend recipes» on, at its own address — Texts | Crate | Switches · later (off) | Blend recipes
 PASS painel chromium 390 nothing published: the six recipes of the code, and it says the Blend screen is today's
+PASS painel chromium 390 nothing published: «Save» is on, to publish the list as it is (UAT-321)
+PASS painel chromium 390 the order arrows have their border (UAT-319) — rgba(255, 255, 255, 0.18)
+PASS painel chromium 390 the title is 24 px (UAT-318) — 24px
 PASS painel chromium 390 the recommended cannot be hidden: refused, with the reason
 PASS painel chromium 390 by the keyboard, «Deep cuts» goes up to the first place and the focus stays on it — deep-cuts mjrp-balanced-cascade top-n-popular top-n-acclaimed top-n-user least-played · focus deep-cuts
 PASS painel chromium 390 «Configure» shows the texts in both languages, the closed lists, the ingredients and the card of the Blend screen
 PASS painel chromium 390 no sideways scroll in the list and its configuration
+PASS painel chromium 390 «The blocks of Deep Cuts» fits one line (UAT-318) — {"text":"The blocks of Deep Cuts","size":"24px","lines":1}
+PASS painel chromium 390 the builder's title is 24 px (UAT-318) — {"size":"24px","lines":1}
 PASS painel chromium 390 the builder: «A copy of Deep Cuts» previews OK Computer by the one engine (3 skipped, 3 in) — skip skip skip in in in
+PASS painel chromium 390 every pill of the preview is on one line (UAT-320), and − / + have their border (UAT-319) — 0 wrapped · rgba(255, 255, 255, 0.18)
 PASS painel chromium 390 REQ-14: the preview runs on a sample SERIES of three albums, each album shown, and says the playlist that comes out — okc vu wywh · The playlist that comes out: 8 tracks · 48:55 from the 3 albums of the series
 PASS painel chromium 390 REQ-13: «leave out tracks longer than 10:00» takes out the two long tracks of Wish You Were Here, and the total follows — The playlist that comes out: 6 tracks · 31:25 from the 3 albums of the series
 PASS painel chromium 390 REQ-13: a longest length not above the shortest is refused, with the reason, and cannot be put on the list
 PASS painel chromium 390 the builder refuses skip 10 + take 6 and says how to fix it; the preview waits
 PASS painel chromium 390 the new recipe joins the end of the list, hidden
+PASS painel chromium 390 the confirmation is a list with bullets (UAT-323)
 PASS painel chromium 390 Save asks first and says what goes live: the order, the hidden ones, the recommended — The recipes go live now, on the Blend screen: | 5 show, in this order: Deep Cuts · [MJRP] Zé's Balanced Playlists · Top Tracks by Spotify Popularity · Top Acclaimed Tracks on BestEverAlbums · Top Tracks by My Own Ranking. | Hidden: Least Played · Deep Cuts (copy). | The recommended one: Deep Cuts. | Whoever opens the Blend screen from now on sees this list. A saved playlist never changes its tracks. To go back, you change it again and save. | Put live | Back
 PASS painel chromium 390 saved: rev 1, the owner's order, «Deep cuts» recommended, «Least played» and the new one hidden, the skip starting at 5 — ["deep-cuts","mjrp-balanced-cascade","top-n-popular","top-n-acclaimed","top-n-user","least-played","blocks-1"]
 PASS painel chromium 390 who saved and the earlier value are in the work area, never in the public document
@@ -71,18 +85,25 @@ PASS blend webkit 1280 the legend of the strip and the note on albums with fewer
 PASS blend webkit 1280 the note on why there is no shuffle (UAT-316)
 PASS blend webkit 1280 the summary of step 4 says «skips 6» (UAT-314) — Using Deep Cuts on Proof mix (60 min, skips 6, auto mode)
 PASS blend webkit 1280 published: no console error, no sideways scroll; Apple and Spotify never asked
-PASS painel webkit 1280 the menu has «Blend recipes» on, at its own address — Texts | Crate | Blend recipes | Switches · later (off)
+PASS painel webkit 1280 the menu has «Blend recipes» on, at its own address — Texts | Crate | Switches · later (off) | Blend recipes
 PASS painel webkit 1280 nothing published: the six recipes of the code, and it says the Blend screen is today's
+PASS painel webkit 1280 nothing published: «Save» is on, to publish the list as it is (UAT-321)
+PASS painel webkit 1280 the order arrows have their border (UAT-319) — rgba(255, 255, 255, 0.18)
+PASS painel webkit 1280 the title is 28 px (UAT-318) — 28px
 PASS painel webkit 1280 the recommended cannot be hidden: refused, with the reason
 PASS painel webkit 1280 by the keyboard, «Deep cuts» goes up to the first place and the focus stays on it — deep-cuts mjrp-balanced-cascade top-n-popular top-n-acclaimed top-n-user least-played · focus deep-cuts
 PASS painel webkit 1280 «Configure» shows the texts in both languages, the closed lists, the ingredients and the card of the Blend screen
 PASS painel webkit 1280 no sideways scroll in the list and its configuration
+PASS painel webkit 1280 «The blocks of Deep Cuts» fits one line (UAT-318) — {"text":"The blocks of Deep Cuts","size":"28px","lines":1}
+PASS painel webkit 1280 the builder's title is 28 px (UAT-318) — {"size":"28px","lines":1}
 PASS painel webkit 1280 the builder: «A copy of Deep Cuts» previews OK Computer by the one engine (3 skipped, 3 in) — skip skip skip in in in
+PASS painel webkit 1280 every pill of the preview is on one line (UAT-320), and − / + have their border (UAT-319) — 0 wrapped · rgba(255, 255, 255, 0.18)
 PASS painel webkit 1280 REQ-14: the preview runs on a sample SERIES of three albums, each album shown, and says the playlist that comes out — okc vu wywh · The playlist that comes out: 8 tracks · 48:55 from the 3 albums of the series
 PASS painel webkit 1280 REQ-13: «leave out tracks longer than 10:00» takes out the two long tracks of Wish You Were Here, and the total follows — The playlist that comes out: 6 tracks · 31:25 from the 3 albums of the series
 PASS painel webkit 1280 REQ-13: a longest length not above the shortest is refused, with the reason, and cannot be put on the list
 PASS painel webkit 1280 the builder refuses skip 10 + take 6 and says how to fix it; the preview waits
 PASS painel webkit 1280 the new recipe joins the end of the list, hidden
+PASS painel webkit 1280 the confirmation is a list with bullets (UAT-323)
 PASS painel webkit 1280 Save asks first and says what goes live: the order, the hidden ones, the recommended — The recipes go live now, on the Blend screen: | 5 show, in this order: Deep Cuts · [MJRP] Zé's Balanced Playlists · Top Tracks by Spotify Popularity · Top Acclaimed Tracks on BestEverAlbums · Top Tracks by My Own Ranking. | Hidden: Least Played · Deep Cuts (copy). | The recommended one: Deep Cuts. | Whoever opens the Blend screen from now on sees this list. A saved playlist never changes its tracks. To go back, you change it again and save. | Put live | Back
 PASS painel webkit 1280 saved: rev 1, the owner's order, «Deep cuts» recommended, «Least played» and the new one hidden, the skip starting at 5 — ["deep-cuts","mjrp-balanced-cascade","top-n-popular","top-n-acclaimed","top-n-user","least-played","blocks-1"]
 PASS painel webkit 1280 who saved and the earlier value are in the work area, never in the public document
@@ -101,22 +122,29 @@ PASS blend webkit 390 the legend of the strip and the note on albums with fewer 
 PASS blend webkit 390 the note on why there is no shuffle (UAT-316)
 PASS blend webkit 390 the phone bar says «skips 6» (UAT-314)
 PASS blend webkit 390 published: no console error, no sideways scroll; Apple and Spotify never asked
-PASS painel webkit 390 the menu has «Blend recipes» on, at its own address — Texts | Crate | Blend recipes | Switches · later (off)
+PASS painel webkit 390 the menu has «Blend recipes» on, at its own address — Texts | Crate | Switches · later (off) | Blend recipes
 PASS painel webkit 390 nothing published: the six recipes of the code, and it says the Blend screen is today's
+PASS painel webkit 390 nothing published: «Save» is on, to publish the list as it is (UAT-321)
+PASS painel webkit 390 the order arrows have their border (UAT-319) — rgba(255, 255, 255, 0.18)
+PASS painel webkit 390 the title is 24 px (UAT-318) — 24px
 PASS painel webkit 390 the recommended cannot be hidden: refused, with the reason
 PASS painel webkit 390 by the keyboard, «Deep cuts» goes up to the first place and the focus stays on it — deep-cuts mjrp-balanced-cascade top-n-popular top-n-acclaimed top-n-user least-played · focus deep-cuts
 PASS painel webkit 390 «Configure» shows the texts in both languages, the closed lists, the ingredients and the card of the Blend screen
 PASS painel webkit 390 no sideways scroll in the list and its configuration
+PASS painel webkit 390 «The blocks of Deep Cuts» fits one line (UAT-318) — {"text":"The blocks of Deep Cuts","size":"24px","lines":1}
+PASS painel webkit 390 the builder's title is 24 px (UAT-318) — {"size":"24px","lines":1}
 PASS painel webkit 390 the builder: «A copy of Deep Cuts» previews OK Computer by the one engine (3 skipped, 3 in) — skip skip skip in in in
+PASS painel webkit 390 every pill of the preview is on one line (UAT-320), and − / + have their border (UAT-319) — 0 wrapped · rgba(255, 255, 255, 0.18)
 PASS painel webkit 390 REQ-14: the preview runs on a sample SERIES of three albums, each album shown, and says the playlist that comes out — okc vu wywh · The playlist that comes out: 8 tracks · 48:55 from the 3 albums of the series
 PASS painel webkit 390 REQ-13: «leave out tracks longer than 10:00» takes out the two long tracks of Wish You Were Here, and the total follows — The playlist that comes out: 6 tracks · 31:25 from the 3 albums of the series
 PASS painel webkit 390 REQ-13: a longest length not above the shortest is refused, with the reason, and cannot be put on the list
 PASS painel webkit 390 the builder refuses skip 10 + take 6 and says how to fix it; the preview waits
 PASS painel webkit 390 the new recipe joins the end of the list, hidden
+PASS painel webkit 390 the confirmation is a list with bullets (UAT-323)
 PASS painel webkit 390 Save asks first and says what goes live: the order, the hidden ones, the recommended — The recipes go live now, on the Blend screen: | 5 show, in this order: Deep Cuts · [MJRP] Zé's Balanced Playlists · Top Tracks by Spotify Popularity · Top Acclaimed Tracks on BestEverAlbums · Top Tracks by My Own Ranking. | Hidden: Least Played · Deep Cuts (copy). | The recommended one: Deep Cuts. | Whoever opens the Blend screen from now on sees this list. A saved playlist never changes its tracks. To go back, you change it again and save. | Put live | Back
 PASS painel webkit 390 saved: rev 1, the owner's order, «Deep cuts» recommended, «Least played» and the new one hidden, the skip starting at 5 — ["deep-cuts","mjrp-balanced-cascade","top-n-popular","top-n-acclaimed","top-n-user","least-played","blocks-1"]
 PASS painel webkit 390 who saved and the earlier value are in the work area, never in the public document
 PASS painel webkit 390 THE BLEND SCREEN then shows the list the Painel saved: «Deep cuts» first and recommended, no hidden recipe — deep-cuts mjrp-balanced-cascade top-n-popular top-n-acclaimed top-n-user
 PASS painel webkit 390 no console error
 
-120 of 120 passed
+148 of 148 passed

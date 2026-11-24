@@ -51,6 +51,8 @@ export interface Recipes {
     saved: Draft
     draft: Draft
     unsaved: number
+    /** Saving is on although nothing changed: nothing is published yet, or the list could not be read (the prototype, UAT-321). */
+    publishable: boolean
     save: RecipesSave
     said: Said | null
     guard: boolean
@@ -122,6 +124,7 @@ export function useRecipes(deps: RecipesDeps): Recipes {
     // a list read from the code (nothing published, or a list to mend) is saved even untouched: it is how the owner publishes it
     const mend = read?.source === 'bad'
     const unsaved = phase === 'ready' ? changesOf(saved, draft) + (mend ? 1 : 0) : 0
+    const publishable = phase === 'ready' && (unsaved > 0 || read?.source === 'code' || read?.source === 'failed')
 
     const edit = (next: Draft) => { setDraft(next); setGuard(false); if (save.step !== 'saving') setSave({ step: 'idle' }) }
     const name = (id: string) => nameOf(draft.recipes[id])
@@ -144,7 +147,7 @@ export function useRecipes(deps: RecipesDeps): Recipes {
     const startBuilder = (recipe: RecipeDraft, editing: string | null, from: string) => setBuilder({ recipe, editing, from, tried: false })
 
     return {
-        phase, read, saved, draft, unsaved, save, said, guard, moved, builder, reread,
+        phase, read, saved, draft, unsaved, publishable, save, said, guard, moved, builder, reread,
         move: (id, to) => {
             const from = draft.order.indexOf(id)
             if (from < 0 || to < 0 || to >= draft.order.length || from === to) return
@@ -162,7 +165,7 @@ export function useRecipes(deps: RecipesDeps): Recipes {
         },
         change: (id, change) => edit(withRecipe(draft, id, change)),
         discard: () => { setDraft(saved); setSave({ step: 'idle' }); setGuard(false); setMoved(null); setSaid({ key: 'discarded', name: '' }) },
-        askSave: () => { if (unsaved) setSave({ step: 'confirm' }) },
+        askSave: () => { if (publishable) setSave({ step: 'confirm' }) },
         back: () => setSave({ step: 'idle' }),
         confirm: () => { if (read) void run(read.rev) },
         resolve: (choice) => {

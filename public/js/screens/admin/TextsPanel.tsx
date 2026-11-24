@@ -55,16 +55,17 @@ export interface PanelProps extends PanelDeps, RowDeps {
     guardLeave?: (unsaved: () => boolean) => () => void
 }
 
-const LATER = ['switches'] as const
+/** The menu in the prototype's order (UAT-322): the switches, still to come, stand before the recipes. */
+const MENU = ['texts', 'crate', 'switches', 'recipes'] as const
+const isSection = (id: string): id is Section => (SECTIONS as readonly string[]).includes(id)
 
 function Rail({ section, onGo }: { section: Section; onGo: (section: Section) => void }) {
     return (
         <nav className="cms-rail" aria-label={t('admin.nav.label')}>
             <div className="cms-who"><span className="cms-avatar" aria-hidden="true">M</span><div><b>{t('admin.who.you')}</b><small>{t('admin.who.role')}</small></div></div>
-            {SECTIONS.map((id) => (
-                <button key={id} type="button" className="cms-navb" data-section={id} aria-current={id === section ? 'page' : undefined} onClick={() => onGo(id)}>{t(`admin.nav.${id}`)}</button>
-            ))}
-            {LATER.map((id) => <button key={id} type="button" className="cms-navb" disabled data-later={id}>{t(`admin.nav.${id}`)}</button>)}
+            {MENU.map((id) => (isSection(id)
+                ? <button key={id} type="button" className="cms-navb" data-section={id} aria-current={id === section ? 'page' : undefined} onClick={() => onGo(id)}>{t(`admin.nav.${id}`)}</button>
+                : <button key={id} type="button" className="cms-navb" disabled data-later={id}>{t(`admin.nav.${id}`)}</button>))}
         </nav>
     )
 }

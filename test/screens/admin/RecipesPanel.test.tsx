@@ -42,6 +42,13 @@ describe('the list that is read', () => {
         expect(text(`${row('mjrp-balanced-cascade')} [data-tag="recommended"]`)).toBe('★ recommended')
         expect(app.querySelectorAll('[data-tag="recommended"]')).toHaveLength(1)
         expect(text('.cms-bar-info b')).toBe('All saved')
+        // UAT-321: with nothing published, «Save» is on, to publish the list as it is
+        expect((app.querySelector('[data-act="save"]') as HTMLButtonElement).disabled).toBe(false)
+    })
+
+    it('a published list with nothing changed has nothing to save', async () => {
+        const { app } = await show({ recipes: { start: recipesRead({ source: 'published', rev: 2 }) } })
+        expect((app.querySelector('[data-act="save"]') as HTMLButtonElement).disabled).toBe(true)
     })
 
     it('when the list could not be read: the code, and the notice that it is the fallback', async () => {
@@ -108,6 +115,7 @@ describe('the save (F82: saving publishes)', () => {
         await click('[data-act="save"]')
         expect(text('[data-state="confirm"]')).toContain('The recommended one:')
         expect(text('[data-state="confirm"]')).toContain('Hidden:')
+        expect(app.querySelectorAll('[data-state="confirm"] ul > li')).toHaveLength(3)
         await click('[data-act="save-confirm"]')
         expect(store.saves).toHaveLength(1)
         const saved = store.saves[0].recipes as { recommended: string; recipes: Record<string, { visible: boolean }> }

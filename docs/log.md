@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 17:32] step — os achados do juiz do Painel de receitas consertados (F92, UAT-318 a UAT-323)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+O título do Painel a 24 px no celular, e «Os blocos de Deep cuts» numa linha (UAT-318); a borda nas setas da ordem e no − / + do construtor (UAT-319); o selo da prévia numa linha (UAT-320); «Salvar» ligado com nada publicado ou com a leitura falha, como no protótipo (UAT-321); o menu na ordem do protótipo, «Funções · depois» antes de «Receitas da Mistura» (UAT-322); a confirmação com marcadores (UAT-323). O info-arch.md dizia que «Deep cuts» e «As menos ouvidas» nascem escondidas: acertado para o desvio do REQ-04 (TASK-02). Testes do Painel e a prova no navegador (Chromium e WebKit, 1280 e 390: 148 de 148).
+
 ## [2026-11-24 17:28] step — as faixas mais longas fora e a prévia do construtor numa série de exemplo (F92, REQ-13 e REQ-14)
 
 **Branch:** claude/f92-recipes-in-the-panel

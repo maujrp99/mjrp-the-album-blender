@@ -342,7 +342,7 @@ function RecipesBar({ recipes }: { recipes: Recipes }) {
                 <span>{count ? t('admin.bar.unsavedHint') : t('admin.bar.savedHint')}</span>
             </div>
             <div className="cms-acts">
-                <button type="button" className="ak-btn pri" data-act="save" disabled={!count || held} onClick={recipes.askSave}>{t('admin.bar.save')}</button>
+                <button type="button" className="ak-btn pri" data-act="save" disabled={!recipes.publishable || held} onClick={recipes.askSave}>{t('admin.bar.save')}</button>
                 <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy} onClick={recipes.discard}>{t('admin.bar.discard')}</button>
             </div>
             <Message recipes={recipes} />
