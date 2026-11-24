@@ -1,0 +1,199 @@
+/**
+ * The state of the Painel's «Receitas da Mistura» section (F92, REQ-01, REQ-02, REQ-07, REQ-09): the list read (published, or the code),
+ * what the owner changed - the order, show and hide, the ONE recommended, the look, the ingredients, the texts -, the builder of a recipe
+ * made of blocks, and every state a save can be in: the confirmation of what goes live, saving, saved, failed with the reason, and the
+ * conflict when the list changed on another device.
+ *
+ * The storage is given (`RecipesStore`); the document, its `rev` and the earlier value are the repository's.
+ */
+import { useCallback, useEffect, useState } from 'react'
+import {
+    addRecipe, blankRecipe, builderProblem, changesOf, copyOf, documentOf, draftOf, ingredientBlocked, moveRecipe, recommend, setVisible, withRecipe,
+    type Catalog, type Dictionary, type Draft, type Locale, type RecipeDraft,
+} from './recipesModel'
+import type { RecipesRead, RecipesStore } from './recipesStore'
+import { failedState, type Phase } from './usePanel'
+import { getLocale } from '../../i18n/t.js'
+
+export type RecipesSave =
+    | { step: 'idle' }
+    | { step: 'confirm' }
+    | { step: 'saving' }
+    | { step: 'saved' }
+    | { step: 'failed'; reason: 'network' | 'rules' | 'session' | 'other'; detail: string }
+    | { step: 'conflict'; rev: number; theirs: Draft }
+
+/** What a line under the list says of the last thing done (it is read aloud): a key of the dictionary and its name. */
+export interface Said { key: string; name: string; place?: number }
+
+/** The builder of a recipe made of blocks: a new one (blank or a copy) or the blocks of one on the list. */
+export interface Builder {
+    recipe: RecipeDraft
+    /** The id of the recipe whose blocks change, or null for a new one. */
+    editing: string | null
+    /** What a new one started from: `blank`, or the id of the recipe copied. */
+    from: string
+    album: string
+    /** «Put on the list» was pressed once: a missing name is said from then on. */
+    tried: boolean
+}
+
+export interface RecipesDeps {
+    store: RecipesStore
+    /** The site's dictionary of a recipe of the code, by its id. */
+    dictionary: Dictionary
+    /** The words that mark a copy, in each language: « (cópia)», « (copy)». */
+    copyMark: Record<Locale, string>
+}
+
+export interface Recipes {
+    phase: Phase
+    read: RecipesRead | null
+    saved: Draft
+    draft: Draft
+    unsaved: number
+    save: RecipesSave
+    said: Said | null
+    guard: boolean
+    moved: string | null
+    builder: Builder | null
+    reread: () => void
+    move: (id: string, to: number) => void
+    show: (id: string, visible: boolean) => void
+    recommend: (id: string) => void
+    change: (id: string, change: Partial<RecipeDraft>) => void
+    discard: () => void
+    askSave: () => void
+    back: () => void
+    confirm: () => void
+    resolve: (choice: 'mine' | 'theirs') => void
+    build: (start: { from: 'blank' } | { from: 'copy'; id: string } | { from: 'edit'; id: string }) => void
+    shape: (change: Partial<Builder>) => void
+    closeBuilder: () => void
+    keepBuilder: () => void
+}
+
+const EMPTY: Draft = { order: [], recommended: '', recipes: {} }
+
+function failedSave(error: unknown): RecipesSave {
+    const state = failedState(error)
+    return state.step === 'failed' ? state : { step: 'failed', reason: 'other', detail: '' }
+}
+
+/** The name of a recipe as the list says it: in the language of the Painel first, else in the other. */
+export function nameOf(recipe: RecipeDraft | undefined): string {
+    const [first, other]: Locale[] = getLocale() === 'pt' ? ['pt', 'en'] : ['en', 'pt']
+    return recipe?.texts[first].name.trim() || recipe?.texts[other].name.trim() || ''
+}
+
+/** A new recipe that skips from the top shows the slider of its skip on the Blend screen, as «Deep cuts» does (REQ-10); one that does not, never. */
+const withSkipSlider = (recipe: RecipeDraft): RecipeDraft => {
+    const others = recipe.shown.filter((ingredient) => ingredient !== 'skip')
+    return { ...recipe, shown: ingredientBlocked('skip', recipe) ? others : [...others, 'skip'] }
+}
+
+/** The sample album a recipe is previewed on: one with a track with no data when it reads from the bottom. */
+const albumFor = (recipe: RecipeDraft): string => (recipe.definition?.direction === 'bottom' ? 'vu' : 'okc')
+
+export function useRecipes(deps: RecipesDeps): Recipes {
+    const [phase, setPhase] = useState<Phase>('reading')
+    const [read, setRead] = useState<RecipesRead | null>(null)
+    const [saved, setSaved] = useState<Draft>(EMPTY)
+    const [draft, setDraft] = useState<Draft>(EMPTY)
+    const [save, setSave] = useState<RecipesSave>({ step: 'idle' })
+    const [said, setSaid] = useState<Said | null>(null)
+    const [guard, setGuard] = useState(false)
+    const [moved, setMoved] = useState<string | null>(null)
+    const [builder, setBuilder] = useState<Builder | null>(null)
+    const [turn] = useState(() => ({ read: 0 }))
+    const toDraft = useCallback((catalog: Catalog) => draftOf(catalog, deps.dictionary), [deps.dictionary])
+
+    const reread = useCallback(() => {
+        const mine = ++turn.read
+        setPhase('reading')
+        deps.store.read().then((now) => {
+            if (mine !== turn.read) return
+            const start = toDraft(now.catalog)
+            setRead(now); setSaved(start); setDraft(start); setSave({ step: 'idle' })
+            setPhase(now.allowed ? 'ready' : 'denied')
+        }, () => { if (mine === turn.read) setPhase('failed') })
+    }, [deps.store, turn, toDraft])
+    useEffect(() => {
+        reread()
+        return () => { turn.read++ }
+    }, [reread, turn])
+
+    // a list read from the code (nothing published, or a list to mend) is saved even untouched: it is how the owner publishes it
+    const mend = read?.source === 'bad'
+    const unsaved = phase === 'ready' ? changesOf(saved, draft) + (mend ? 1 : 0) : 0
+
+    const edit = (next: Draft) => { setDraft(next); setGuard(false); if (save.step !== 'saving') setSave({ step: 'idle' }) }
+    const name = (id: string) => nameOf(draft.recipes[id])
+
+    const run = async (loadedRev: number) => {
+        if (!read) return
+        setSave({ step: 'saving' })
+        try {
+            const answer = await deps.store.save({ loadedRev, recipes: documentOf(draft, deps.dictionary) })
+            if (answer.status === 'conflict') { setSave({ step: 'conflict', rev: answer.rev, theirs: toDraft(answer.catalog) }); return }
+            const now = toDraft(answer.catalog)
+            setRead({ ...read, catalog: answer.catalog, rev: answer.rev, source: 'published' })
+            setSaved(now); setDraft(now); setMoved(null)
+            setSave({ step: 'saved' })
+        } catch (error) {
+            setSave(failedSave(error))
+        }
+    }
+
+    const startBuilder = (recipe: RecipeDraft, editing: string | null, from: string) => setBuilder({ recipe, editing, from, album: albumFor(recipe), tried: false })
+
+    return {
+        phase, read, saved, draft, unsaved, save, said, guard, moved, builder, reread,
+        move: (id, to) => {
+            const from = draft.order.indexOf(id)
+            if (from < 0 || to < 0 || to >= draft.order.length || from === to) return
+            edit(moveRecipe(draft, from, to)); setMoved(id); setSaid({ key: 'moved', name: name(id), place: to + 1 })
+        },
+        show: (id, visible) => {
+            const answer = setVisible(draft, id, visible)
+            if (answer.refused) { setGuard(true); return }
+            edit(answer.draft); setSaid({ key: visible ? 'shown' : 'hidden', name: name(id) })
+        },
+        recommend: (id) => {
+            const answer = recommend(draft, id)
+            if (answer.refused) return
+            edit(answer.draft); setSaid({ key: 'recommended', name: name(id) })
+        },
+        change: (id, change) => edit(withRecipe(draft, id, change)),
+        discard: () => { setDraft(saved); setSave({ step: 'idle' }); setGuard(false); setMoved(null); setSaid({ key: 'discarded', name: '' }) },
+        askSave: () => { if (unsaved) setSave({ step: 'confirm' }) },
+        back: () => setSave({ step: 'idle' }),
+        confirm: () => { if (read) void run(read.rev) },
+        resolve: (choice) => {
+            if (save.step !== 'conflict') return
+            if (choice === 'mine') void run(save.rev)
+            else reread()
+        },
+        build: (start) => {
+            if (start.from === 'blank') startBuilder(blankRecipe(), null, 'blank')
+            else if (start.from === 'copy') startBuilder(copyOf(draft.recipes[start.id], deps.copyMark), null, start.id)
+            else startBuilder({ ...draft.recipes[start.id] }, start.id, start.id)
+        },
+        shape: (change) => setBuilder((now) => (now ? { ...now, ...change } : now)),
+        closeBuilder: () => setBuilder(null),
+        keepBuilder: () => {
+            if (!builder) return
+            const problem = builderProblem(builder.recipe)
+            if (problem) { setBuilder({ ...builder, tried: true }); return }
+            const { definition, texts, look } = builder.recipe
+            if (builder.editing) {
+                edit(withRecipe(draft, builder.editing, { definition, texts, look }))
+                setSaid({ key: 'blocks', name: nameOf(builder.recipe) })
+            } else {
+                edit(addRecipe(draft, withSkipSlider(builder.recipe)).draft)
+                setSaid({ key: 'added', name: nameOf(builder.recipe) })
+            }
+            setBuilder(null)
+        },
+    }
+}

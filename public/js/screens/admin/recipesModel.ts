@@ -43,18 +43,18 @@ export interface Draft {
 export type Dictionary = (id: string, field: TextField, locale: Locale) => string
 
 /** A recipe of the catalog (algorithms/recipeCatalog.js), as far as the Painel reads it. */
-interface CatalogRecipe {
+export interface CatalogRecipe {
     id: string
     fromCode: boolean
-    origin: 'code' | 'blocks'
+    origin: string
     visible: boolean
     look: Look
-    texts: Partial<Record<Locale, Partial<RecipeTexts>>>
+    texts: Partial<Record<string, Partial<Record<string, string>>>>
     shown: Partial<Record<string, boolean>>
-    start: Partial<Record<Ingredient, StartValue>>
+    start: Partial<Record<string, StartValue>>
     definition: Definition | null
 }
-interface Catalog { recommended: string | null; recipes: CatalogRecipe[] }
+export interface Catalog { source?: string; reason?: string; rev?: number; recommended: string | null; recipes: CatalogRecipe[] }
 
 const filled = (text: string | undefined): text is string => typeof text === 'string' && text.trim() !== ''
 const EMPTY_TEXTS = (): Record<Locale, RecipeTexts> => ({ pt: { name: '', description: '', badge: '' }, en: { name: '', description: '', badge: '' } })
@@ -81,7 +81,7 @@ export function draftOf(catalog: Catalog, dictionary: Dictionary): Draft {
             shown: INGREDIENTS.filter((ingredient) => recipe.shown[ingredient]),
             start: { ...recipe.start },
             definition: recipe.origin === 'blocks' && recipe.definition ? { ...recipe.definition } : null,
-            origin: recipe.origin,
+            origin: recipe.origin === 'blocks' ? 'blocks' : 'code',
             fromCode: recipe.fromCode,
         }
     }
@@ -127,9 +127,8 @@ export function blankRecipe(): RecipeDraft {
     }
 }
 
-/** A new recipe that starts as a copy of one made of blocks: its blocks, look and ingredients, the names marked «(cópia)». */
-export function copyOf(recipe: RecipeDraft): RecipeDraft {
-    const mark: Record<Locale, string> = { pt: ' (cópia)', en: ' (copy)' }
+/** A new recipe that starts as a copy of one made of blocks: its blocks, look and ingredients, the names marked as a copy (`mark`, the dictionary's word in each language). */
+export function copyOf(recipe: RecipeDraft, mark: Record<Locale, string>): RecipeDraft {
     const texts = EMPTY_TEXTS()
     for (const locale of LOCALES) {
         texts[locale] = { ...recipe.texts[locale], name: filled(recipe.texts[locale].name) ? `${recipe.texts[locale].name}${mark[locale]}` : '' }

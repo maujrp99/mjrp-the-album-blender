@@ -81,7 +81,7 @@ describe('a new recipe (REQ-01, REQ-07)', () => {
     })
 
     it('a copy of a recipe made of blocks keeps its blocks and look, and says «(cópia)»', () => {
-        const copy = copyOf(fromCode().recipes['deep-cuts'])
+        const copy = copyOf(fromCode().recipes['deep-cuts'], { pt: ' (cópia)', en: ' (copy)' })
         expect(copy.definition).toMatchObject({ skip: 3, take: 3, direction: 'top' })
         expect(copy.texts.pt.name).toBe('deep-cuts.name.pt (cópia)')
         expect(copy.texts.en.name).toBe('deep-cuts.name.en (copy)')

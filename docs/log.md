@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 16:42] step — a seção «Receitas da Mistura» do Painel e o construtor de receitas por blocos (F92)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+A seção nova do Painel, como no protótipo v1 aprovado: aparecer ou esconder (a recomendada não se esconde e diz por quê), a ordem por arrastar e pelas setas, uma só recomendada, «Configurar» com os textos nos dois idiomas, a cor e o ícone das listas fechadas, os ingredientes e onde cada um começa, o cartão como a tela de Blend o desenha; o «Salvar» que confirma o que vai ao ar e publica `published/recipes`, com o valor anterior no cmsWork. O construtor: «Em branco» ou «Uma cópia de», os limites (pular 0 a 10, pegar 1 a 10, pular + pegar até 15), o nome pedido, a prévia num álbum de exemplo pelo motor único, a receita nova escondida no fim da lista. TASK-06 e TASK-08.
+
 ## [2026-11-24 16:41] step — o catálogo de receitas, a regra única de desempate e o rascunho das regras de published/recipes conferidos (F92)
 
 **Branch:** claude/f92-recipes-in-the-panel

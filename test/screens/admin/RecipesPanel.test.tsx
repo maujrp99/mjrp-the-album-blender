@@ -1,0 +1,168 @@
+/**
+ * F92 TASK-06, TASK-08 (REQ-01, REQ-02, REQ-03, REQ-06, REQ-07, REQ-09): the Painel's «Receitas da Mistura» section and the builder of a
+ * recipe made of blocks, one test per thing the owner does and per state: the list read (the code, published, could not read), show and
+ * hide - the recommended cannot hide -, ONE recommended, the order by the arrows, «Configurar» (texts, look, ingredients), the save bar
+ * with its confirmation and what it publishes; the builder «Em branco» and «Uma cópia de», its limits, the name it asks for, the preview
+ * on a sample album, and the new recipe born hidden at the end.
+ */
+import { describe, it, expect, afterEach } from 'vitest'
+import { TextsPanel, type PanelProps, type Section } from '../../../public/js/screens/admin/TextsPanel'
+import { PREVIEW_KEY, setLocale } from '../../../public/js/i18n/t.js'
+import { readRecipesDocument } from '../../../shared/content/recipes.js'
+import { codeRecipesShape } from '../../../public/js/algorithms/recipeCatalog.js'
+import { renderScreen, type RenderedScreen } from '../../support/renderScreen'
+import { panelProps, recipesRead, type, type PropsOptions } from './support'
+
+let open: RenderedScreen | null = null
+afterEach(async () => { await open?.leave(); open = null; window.localStorage.removeItem(PREVIEW_KEY); await setLocale('en') })
+
+async function show(options: PropsOptions = {}) {
+    let where: Section = 'recipes'
+    const section = { where: () => where, go: (next: Section) => { where = next }, listen: () => () => {} }
+    const props = panelProps({ ...options, section })
+    open = await renderScreen<PanelProps>(TextsPanel, props, { screen: 'admin' })
+    const app = open.app
+    const act = open.act
+    const click = (selector: string) => act(() => { (app.querySelector(selector) as HTMLElement).click() })
+    const text = (selector: string) => app.querySelector(selector)?.textContent ?? ''
+    const order = () => [...app.querySelectorAll('[data-rid]')].map((row) => row.getAttribute('data-rid')).join(' ')
+    const row = (id: string) => `[data-rid="${id}"]`
+    return { props, app, act, click, text, order, row, store: props.recipes.store }
+}
+
+const CODE_ORDER = 'mjrp-balanced-cascade top-n-popular top-n-acclaimed top-n-user deep-cuts least-played'
+
+describe('the list that is read', () => {
+    it('with nothing published: the recipes of the code in their order, all shown, the balanced one recommended, and it says so', async () => {
+        const { app, order, text, row } = await show()
+        expect(app.querySelector('h1')?.textContent).toBe('Blend recipes')
+        expect(order()).toBe(CODE_ORDER)
+        expect(text('[data-recipes-source="code"]')).toContain('the recipes of the code')
+        expect(app.querySelectorAll('[role="switch"][aria-checked="true"]')).toHaveLength(6)
+        expect(text(`${row('mjrp-balanced-cascade')} [data-tag="recommended"]`)).toBe('★ recommended')
+        expect(app.querySelectorAll('[data-tag="recommended"]')).toHaveLength(1)
+        expect(text('.cms-bar-info b')).toBe('All saved')
+    })
+
+    it('when the list could not be read: the code, and the notice that it is the fallback', async () => {
+        const { app } = await show({ recipes: { start: recipesRead({ source: 'failed' }) } })
+        expect(app.querySelector('[data-recipes-source="failed"] .ak-badge')?.textContent).toContain('could not read')
+    })
+
+    it('in Portuguese the section is «Receitas da Mistura», and never says «discos»', async () => {
+        window.localStorage.setItem(PREVIEW_KEY, 'pt')
+        expect(await setLocale('pt')).toBe(true)
+        const { app } = await show()
+        expect(app.querySelector('.cms-navb[aria-current="page"]')?.textContent).toBe('Receitas da Mistura')
+        expect(app.textContent).not.toMatch(/disco/i)
+    })
+})
+
+describe('show, hide, the one recommended and the order (REQ-01, REQ-02, REQ-03)', () => {
+    it('the recommended cannot hide: the switch is refused and says why; another recipe hides', async () => {
+        const { app, click, row } = await show()
+        await click(`${row('mjrp-balanced-cascade')} [data-act="visible"]`)
+        expect(app.querySelector('[data-guard]')?.textContent).toContain('cannot leave the Blend screen')
+        expect(app.querySelector(`${row('mjrp-balanced-cascade')} [role="switch"]`)?.getAttribute('aria-checked')).toBe('true')
+        await click(`${row('least-played')} [data-act="visible"]`)
+        expect(app.querySelector(`${row('least-played')} [role="switch"]`)?.getAttribute('aria-checked')).toBe('false')
+        expect(app.querySelector(`${row('least-played')} [data-tag="hidden"]`)).not.toBeNull()
+        expect((app.querySelector(`${row('least-played')} [data-act="recommend"]`) as HTMLButtonElement).disabled).toBe(true)
+        expect(app.querySelector('[data-guard]')).toBeNull()
+    })
+
+    it('recommending another moves the one badge; the arrows move a recipe and say where it went', async () => {
+        const { app, click, row, order, text } = await show()
+        await click(`${row('deep-cuts')} [data-act="recommend"]`)
+        expect(app.querySelectorAll('[data-tag="recommended"]')).toHaveLength(1)
+        expect(app.querySelector(`${row('deep-cuts')} [data-tag="recommended"]`)).not.toBeNull()
+        await click(`${row('deep-cuts')} [data-act="up"]`)
+        expect(order()).toBe('mjrp-balanced-cascade top-n-popular top-n-acclaimed deep-cuts top-n-user least-played')
+        expect(text('.rcp-said')).toContain('went to place 4')
+        expect(text('.cms-bar-info b')).toBe('2 changes not saved')
+    })
+})
+
+describe('«Configure»: the texts, the look and the ingredients (REQ-02)', () => {
+    it('opens the texts in both languages from the dictionary, the closed lists, the ingredients, and the card as the Blend screen draws it', async () => {
+        const { app, click, row } = await show()
+        await click(`${row('deep-cuts')} [data-act="configure"]`)
+        const body = app.querySelector('[data-config="deep-cuts"]')!
+        expect((body.querySelector('[data-field="name.pt"]') as HTMLInputElement).value).toBe('deep-cuts · name · pt')
+        expect(body.querySelectorAll('[data-color]')).toHaveLength(8)
+        expect(body.querySelectorAll('[data-icon]')).toHaveLength(10)
+        // the blocks decide the Top # and the source of a recipe made of blocks
+        expect((body.querySelector('[data-ingredient="trackCount"] input') as HTMLInputElement).disabled).toBe(true)
+        expect((body.querySelector('[data-ingredient="skip"] input') as HTMLInputElement).checked).toBe(true)
+        expect(body.querySelector('[data-where="deep-cuts"] .blend-recipe-card')).not.toBeNull()
+        await click('[data-config="deep-cuts"] [data-color="fire"]')
+        expect(app.querySelector('[data-config="deep-cuts"] [data-color="fire"]')?.getAttribute('aria-checked')).toBe('true')
+    })
+})
+
+describe('the save (F82: saving publishes)', () => {
+    it('confirms what goes live, then publishes ONE document the validator takes, with the order, the hidden and the recommended', async () => {
+        const { app, click, row, store, text } = await show()
+        await click(`${row('least-played')} [data-act="visible"]`)
+        await click(`${row('deep-cuts')} [data-act="recommend"]`)
+        await click('[data-act="save"]')
+        expect(text('[data-state="confirm"]')).toContain('The recommended one:')
+        expect(text('[data-state="confirm"]')).toContain('Hidden:')
+        await click('[data-act="save-confirm"]')
+        expect(store.saves).toHaveLength(1)
+        const saved = store.saves[0].recipes as { recommended: string; recipes: Record<string, { visible: boolean }> }
+        expect(saved.recommended).toBe('deep-cuts')
+        expect(saved.recipes['least-played'].visible).toBe(false)
+        expect(readRecipesDocument({ _schemaVersion: 1, rev: 1, ...saved }, { code: codeRecipesShape() }).ok).toBe(true)
+        expect(app.querySelector('[data-state="saved"]')).not.toBeNull()
+        expect(text('.cms-bar-info b')).toBe('All saved')
+    })
+})
+
+describe('the builder of a recipe made of blocks (REQ-01, REQ-06, REQ-09)', () => {
+    it('«Blank»: refuses a recipe with no name, then puts the named one at the end of the list, hidden', async () => {
+        const { app, act, click, order, row } = await show()
+        await click('[data-act="new-recipe"]')
+        expect(app.querySelector('[data-builder="new"]')).not.toBeNull()
+        await click('[data-act="keep-builder"]')
+        expect(app.querySelector('[data-no-name]')).not.toBeNull()
+        await act(() => type(app.querySelector('[data-field="name.pt"]') as HTMLInputElement, 'Lado B'))
+        await click('[data-act="keep-builder"]')
+        expect(order()).toBe(`${CODE_ORDER} blocks-1`)
+        expect(app.querySelector(`${row('blocks-1')} [role="switch"]`)?.getAttribute('aria-checked')).toBe('false')
+        expect(app.querySelector(`${row('blocks-1')} [data-tag="new"]`)).not.toBeNull()
+    })
+
+    it('«A copy of Deep cuts» previews OK Computer by the one engine: the 4th to the 6th most popular go in', async () => {
+        const { app, click } = await show()
+        await click('[data-act="new-recipe"]')
+        const copy = [...app.querySelectorAll<HTMLButtonElement>('[data-start-from] button')].find((button) => button.textContent?.startsWith('A copy of deep-cuts'))!
+        await act2(copy)
+        const fates = [...app.querySelectorAll('.rcp-pvr')].map((li) => `${li.querySelector('.tt')?.firstChild?.textContent}:${li.getAttribute('data-fate')}`)
+        expect(fates.slice(0, 6)).toEqual(['Karma Police:skip', 'No Surprises:skip', 'Let Down:skip', 'Paranoid Android:in', 'Exit Music (For a Film):in', 'Airbag:in'])
+        expect((app.querySelector('[data-field="name.en"]') as HTMLInputElement).value).toBe('deep-cuts · name · en (copy)')
+
+        async function act2(button: HTMLButtonElement) { await open!.act(() => { button.click() }) }
+    })
+
+    it('out of the limits (skip 10, take 6) it cannot be put on the list, and the preview waits', async () => {
+        const { app, click } = await show()
+        await click('[data-act="new-recipe"]')
+        for (let i = 0; i < 10; i++) await click('[data-stepper="skip"] button:last-child')
+        for (let i = 0; i < 3; i++) await click('[data-stepper="take"] button:last-child')
+        expect(app.querySelector('[data-over]')?.textContent).toContain('Take up to 5')
+        expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(true)
+        expect(app.querySelector('.rcp-pvlist')).toBeNull()
+    })
+
+    it('a track with no data never goes in: «Least played» on The Velvet Underground & Nico', async () => {
+        const { app, click, row } = await show()
+        await click(`${row('least-played')} [data-act="configure"]`)
+        await click('[data-config="least-played"] [data-act="edit-blocks"]')
+        expect(app.querySelector('[data-builder="edit"]')).not.toBeNull()
+        const nodata = [...app.querySelectorAll('.rcp-pvr[data-fate="nodata"] .tt')].map((cell) => cell.firstChild?.textContent)
+        expect(nodata).toEqual(['European Son'])
+        const taken = [...app.querySelectorAll('.rcp-pvr[data-fate="in"] .tt')].map((cell) => cell.firstChild?.textContent)
+        expect(taken).toEqual(["The Black Angel's Death Song", 'There She Goes Again', 'Run Run Run'])
+    })
+})
