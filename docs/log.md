@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 17:48] step — UAT-318 a 323 marcadas consertadas; uma chave na evidência do juiz encoberta; o teto de peso e um teste que corria contra si mesmo (F92)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+As seis issues do juiz do Painel marcadas «fixed» no uat.md, com o commit 034827b e a prova. O sensor de credenciais achou uma chave de API do Google (a configuração web) gravada na evidência do juiz (`reports/evidence/F92/panel-recheck/eyes/eyes.json`): encoberta no arquivo, sem ser lida. O teto de peso refeito pela regra (main 202.826 B, background 96.815 B). O teste das exportações da tela de playlists esperava a janela do Spotify, que o substituto do teste abre depois de uma importação dinâmica: passava ou falhava pela sorte (reproduzido no commit anterior); agora espera por ela. Suíte inteira (6128), eslint, regras (64) e peso verdes.
+
 ## [2026-11-24 17:32] step — os achados do juiz do Painel de receitas consertados (F92, UAT-318 a UAT-323)
 
 **Branch:** claude/f92-recipes-in-the-panel

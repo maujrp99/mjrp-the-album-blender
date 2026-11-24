@@ -170,7 +170,7 @@
  "webkit-390 builder no sideways scroll": true,
  "webkit-390 builder noname": "Dê um nome à receita, em pelo menos um idioma. Sem nome, ela não entra na lista.",
  "webkit-390 builder least fates": "in in in out out out out out out out nodata",
- "webkit-390 painel errors": "/127.0.0.1:55201/app.html due to access control checks. ¦ /127.0.0.1:55201/app.html due to access control checks. ¦ /securetoken.googleapis.com/v1/token?key=AIzaSyA8x-II628CK3qQmmfr-WJE13LXdu7nAxs due to access control checks. ¦ /firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fmjrp-playlist-generator%2Fdatabases%2F(default)&RID=24993&CVER=22&X-HTTP-Session-Id=gsessionid&zx=qqvmfpefhr9r&t=1 due to access control checks.",
+ "webkit-390 painel errors": "/127.0.0.1:55201/app.html due to access control checks. ¦ /127.0.0.1:55201/app.html due to access control checks. ¦ /securetoken.googleapis.com/v1/token?key=[redacted: the web configuration key] due to access control checks. ¦ /firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fmjrp-playlist-generator%2Fdatabases%2F(default)&RID=24993&CVER=22&X-HTTP-Session-Id=gsessionid&zx=qqvmfpefhr9r&t=1 due to access control checks.",
  "blocked hosts (sample)": [
   "apis.google."
  ]
