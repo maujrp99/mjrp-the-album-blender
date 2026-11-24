@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 20:33] step — F94: construção começa, a maneira C das transições
+
+**Branch:** claude/f94-smooth-transitions
+
+Início da construção da F94 sobre a maneira C aprovada (info-arch.md § Protótipos aprovados, «2.C»). Primeiro o TASK-01 em subtarefas no `tasks.md`; depois o roteador com as transições de vista do navegador (reserva: a maneira A), o esqueleto no lugar da linha laranja, a falha sem animação presa, a janela do álbum e as folhas na mesma família, e «reduzir movimento».
+
 ## [2026-11-24 20:29] decision — F94: a maneira C das transições aprovada; a ordem: F94, depois F99, depois F93
 
 **Branch:** wip/f94-transitions-prototype
