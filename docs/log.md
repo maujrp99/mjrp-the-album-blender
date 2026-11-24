@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 17:09] review — F92: reconferência visual independente das receitas no Painel, do construtor e do menu do Blend: não passa, 0 P0 · 1 P1 · 5 P2
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel.md` (`verdict: fail`, `p0: 0`): o ramo `claude/f92-recipes-in-the-panel` (d47936e) contra `design/proposals/f92-recipes/prototype-v1.html`, 1280 e 390, Chromium e WebKit, em português; sensor do kit (configs em `reports/evidence/F92/panel-recheck/run/`) e olhos e mãos (`eyes.mjs`), Apple, Spotify e o Firebase de produção nunca alcançados. UAT-313 a UAT-317 consertadas na tela e fechadas (recheck independente). Abertas, `fixing (F92)`: UAT-318 (P1, o título do Painel no celular em 28 px, aprovado 24), UAT-319 a UAT-323 (P2: setas e − / + sem moldura, selo da prévia em duas linhas, «Salvar» desligado com nada publicado, ordem do menu do Painel, confirmação sem marcadores).
+Fora da F92, não consertado: o número da duração do Blend («60m», `#blend-duration-display`, caixa `w-12`) passa 13 px da caixa no computador; e `info-arch.md` ainda diz que Deep cuts e As menos ouvidas nascem escondidas, contra o desvio decidido (TASK-02).
+
 ## [2026-11-24 16:47] review — F92: a reconferência visual independente das receitas no Painel e no menu do Blend começou
 
 **Branch:** wip/f92-panel-judge
