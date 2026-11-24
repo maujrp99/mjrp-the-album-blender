@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 20:57] decision — F100 criada: o admin com identidade e marca, ícone e aba, texto em arquivo, visão geral e talvez topo e menu (S-82)
+
+**Branch:** main
+
+O MJRP: «Traga para o admin do blender : identidade e marca, ícone e aba, o texto em arquivo (.md), a visão geral e talvez topo e menu.» Criadas a S-82 (no PRD, EP-10) e a F100 em esboço (via padrão, feature). Espera: a ordem dele, o padrão de menu e o README do kit (harness) e o protótipo.
+
 ## [2026-11-24 20:56] harness-feedback — o kit do admin precisa de um padrão de menu e de um README
 
 **Branch:** main
