@@ -395,6 +395,8 @@ describe('the exports of the computer', () => {
     it('Spotify, the file and Apple Music each ask for their own', async () => {
         const screen = await open(generated())
         await screen.tap('#exportSpotifyBtn')
+        // the stand-in of the Spotify window answers after a dynamic import: wait for it, or the file's export can come first (a race of the test, not of the screen)
+        await vi.waitFor(() => expect(outside).toEqual([['spotifyWindow']]))
         await screen.tap('#exportJsonBtn')
         expect(outside).toEqual([['spotifyWindow'], ['exportJson']])
         // F90: Apple Music asks for the folder first, in the export window; what the person picks there is what the export is told

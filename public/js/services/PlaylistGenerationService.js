@@ -8,7 +8,8 @@
  * @since Sprint 12.5
  */
 
-import { createAlgorithm, getAlgorithm } from '../algorithms/index.js'
+import { getAlgorithm } from '../algorithms/index.js'
+import { createRecipeAlgorithm } from '../algorithms/recipeCatalog.js'
 import { createRankingStrategy } from '../ranking/index.js'
 import { TrackTransformer } from '../transformers/TrackTransformer.js'
 import { resolveRankingId } from '../models/recipeSources.js'
@@ -61,7 +62,9 @@ export class PlaylistGenerationService {
      * @param {string} algorithmId
      * @returns {string}
      */
-    recipeName(algorithmId) {
+    recipeName(algorithmId, config = {}) {
+        // a recipe the owner made in the Painel is not in the code: the generation is handed its name (F92)
+        if (typeof config.recipeName === 'string' && config.recipeName) return config.recipeName
         const recipe = getAlgorithm(algorithmId)
         return (recipe && recipe.getMetadata && recipe.getMetadata().name) || ''
     }
@@ -73,8 +76,8 @@ export class PlaylistGenerationService {
             throw new Error(`Invalid config: ${validation.errors.join(', ')}`)
         }
 
-        // Create algorithm instance
-        const algorithm = createAlgorithm(config.algorithmId)
+        // The recipe, by the catalog (F92): a recipe of the code, or one the owner made in the Painel, with TODAY's blocks (REQ-07)
+        const algorithm = createRecipeAlgorithm(config)
         if (!algorithm) {
             throw new Error(`Unknown algorithm: ${config.algorithmId}`)
         }

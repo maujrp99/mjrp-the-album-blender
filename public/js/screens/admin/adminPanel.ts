@@ -23,11 +23,15 @@ import { router } from '../../router.js'
 import { AuthService } from '../../services/AuthService.js'
 import { contentWriter } from '../../services/content/adminContent.js'
 import { crateWriter, entryPageHtml } from '../../services/content/adminCrate.js'
+import { recipesWriter } from '../../services/content/adminRecipes.js'
 import { getContentState, onContentState } from '../../services/content/contentWiring.js'
 import { TextsPanel, type PanelProps, type Section } from './TextsPanel'
 import { searchAlbums } from './appleAlbums'
 import { contentStore, type ContentRepository } from './contentStore'
 import { crateStore, type CrateRepository } from './crateStore'
+import { recipesStore, type RecipesRepository } from './recipesStore'
+import type { Dictionary } from './recipesModel'
+import { recipeKeyOf } from '../../ui/recipe/RecipeCards'
 import { fixedCrateOf } from './fixedCrate'
 import { ADMIN_PATH, albumBlenderPorts, hrefOf, kitTexts, routerNavigation } from './kitPorts'
 import { installLeaveGuard } from './leaveGuard'
@@ -51,9 +55,15 @@ function readRich(text: string): { ok: boolean; links: string[] } {
     return basicParseRich(text)
 }
 
-/** The address of the «Caixa» section. */
+/** The addresses of the «Caixa» and «Receitas da Mistura» sections. */
 const CRATE_PATH = `${ADMIN_PATH}/crate`
-const sectionOf = (pathname: string): Section => (pathname === CRATE_PATH ? 'crate' : 'texts')
+const RECIPES_PATH = `${ADMIN_PATH}/recipes`
+const PATHS: Partial<Record<Section, string>> = { crate: CRATE_PATH, recipes: RECIPES_PATH }
+const sectionOf = (pathname: string): Section => (pathname === CRATE_PATH ? 'crate' : pathname === RECIPES_PATH ? 'recipes' : 'texts')
+
+/** The site's own words of a recipe of the code (blend.recipes.<id>.<field>), in each language, as the Painel starts its texts from them. */
+const DICTIONARIES = { en: en as Record<string, string>, pt: pt as Record<string, string> }
+const recipeDictionary: Dictionary = (id, field, locale) => DICTIONARIES[locale][`blend.recipes.${recipeKeyOf(id)}.${field}`] ?? ''
 
 async function post(path: string, body: TranslateBody | { query: string }): Promise<{ status: number; body: unknown }> {
     const response = await serverFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -88,10 +98,15 @@ function panelProps(): PanelProps {
             store: crateStore({ repository: (): Promise<CrateRepository> => crateWriter(), uid, fixed: async () => fixedCrateOf(await entryPageHtml()) }),
             search: (query) => searchAlbums({ post }, query),
         },
+        recipes: {
+            store: recipesStore({ repository: (): Promise<RecipesRepository> => recipesWriter() as Promise<RecipesRepository>, uid }),
+            dictionary: recipeDictionary,
+            copyMark: { pt: adminPt['admin.recipes.copyMark'], en: adminEn['admin.recipes.copyMark'] },
+        },
         // The Painel replaces its own address between its sections too: «back» always leaves the Painel.
         section: {
             where: () => sectionOf(window.location.pathname),
-            go: (section) => router.setAddress(section === 'crate' ? CRATE_PATH : hrefOf(''), { replace: true }),
+            go: (section) => router.setAddress(PATHS[section] ?? hrefOf(''), { replace: true }),
             listen: (changed) => router.afterNavigate(changed) as () => void,
         },
         kindOf: (key): TextKind => kindOf(key),

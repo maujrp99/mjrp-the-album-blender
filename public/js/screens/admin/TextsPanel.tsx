@@ -2,8 +2,9 @@
  * The Painel (/admin), first iteration: the Texts section (F82, REQ-01, REQ-09; the «Painel» level of the approved
  * prototype, design/proposals/f82-cms/). The texts of the site by screen, English and Portuguese side by side; the search by
  * word; the Portuguese texts that wait for the owner, approved one by one, the selected ones or all of a screen; the save
- * bar. The second section is «Caixa», the crate of albums of the entry page (CratePanel.tsx; REQ-03). Switches and recipes
- * come later: their entries are in the menu, turned off.
+ * bar. The second section is «Caixa», the crate of albums of the entry page (CratePanel.tsx; REQ-03); the third, «Receitas da Mistura»,
+ * the recipes of the Blend screen and the builder of a recipe made of blocks (RecipesPanel.tsx; F92). The switches come later: their
+ * entry is in the menu, turned off.
  *
  * It is drawn with the admin kit's fields and skin (ui/admin-kit, a stamped copy never edited here) and given everything it
  * uses (`PanelProps`), so a test hands it a storage of its own.
@@ -13,10 +14,12 @@ import type { KitPorts } from '../../ui/admin-kit/index'
 import { t, tPlural } from '../../i18n/t.js'
 import { useLocale } from '../../react-bridge/useLocale'
 import { CrateSection, CrateSource } from './CratePanel'
+import { RecipesSection, RecipesSource } from './RecipesPanel'
 import { SaveBar } from './SaveBar'
 import { TextRow, type RowDeps } from './TextRow'
 import { pendingOf, screensOf, visibleKeys, type Locale } from './model'
 import { useCrate, type Crate, type CrateDeps } from './useCrate'
+import { useRecipes, type Recipes, type RecipesDeps } from './useRecipes'
 import { usePanel, type Panel, type PanelDeps } from './usePanel'
 
 /** What the site shows of a language now, as its reader says (services/content). */
@@ -28,8 +31,8 @@ export interface SiteState {
 }
 
 /** A section of the Painel that is built. */
-export type Section = 'texts' | 'crate'
-export const SECTIONS: readonly Section[] = ['texts', 'crate']
+export type Section = 'texts' | 'crate' | 'recipes'
+export const SECTIONS: readonly Section[] = ['texts', 'crate', 'recipes']
 
 /** Which section the address names, and the way to another (the app's router behind it; without it the Painel keeps it itself). */
 export interface SectionPort {
@@ -42,6 +45,8 @@ export interface PanelProps extends PanelDeps, RowDeps {
     ports: KitPorts
     /** The crate of the entry page: its storage and the search of Apple Music's catalogue. */
     crate: CrateDeps
+    /** The recipes of the Blend screen: their storage, the site's dictionary of a recipe of the code, the mark of a copy (F92). */
+    recipes: RecipesDeps
     section?: SectionPort
     siteState: (locale: Locale) => SiteState
     /** Be told when the site's reader changes state (the read ended, a text was refused); returns the way to stop. */
@@ -50,16 +55,17 @@ export interface PanelProps extends PanelDeps, RowDeps {
     guardLeave?: (unsaved: () => boolean) => () => void
 }
 
-const LATER = ['switches', 'recipes'] as const
+/** The menu in the prototype's order (UAT-322): the switches, still to come, stand before the recipes. */
+const MENU = ['texts', 'crate', 'switches', 'recipes'] as const
+const isSection = (id: string): id is Section => (SECTIONS as readonly string[]).includes(id)
 
 function Rail({ section, onGo }: { section: Section; onGo: (section: Section) => void }) {
     return (
         <nav className="cms-rail" aria-label={t('admin.nav.label')}>
             <div className="cms-who"><span className="cms-avatar" aria-hidden="true">M</span><div><b>{t('admin.who.you')}</b><small>{t('admin.who.role')}</small></div></div>
-            {SECTIONS.map((id) => (
-                <button key={id} type="button" className="cms-navb" data-section={id} aria-current={id === section ? 'page' : undefined} onClick={() => onGo(id)}>{t(`admin.nav.${id}`)}</button>
-            ))}
-            {LATER.map((id) => <button key={id} type="button" className="cms-navb" disabled data-later={id}>{t(`admin.nav.${id}`)}</button>)}
+            {MENU.map((id) => (isSection(id)
+                ? <button key={id} type="button" className="cms-navb" data-section={id} aria-current={id === section ? 'page' : undefined} onClick={() => onGo(id)}>{t(`admin.nav.${id}`)}</button>
+                : <button key={id} type="button" className="cms-navb" disabled data-later={id}>{t(`admin.nav.${id}`)}</button>))}
         </nav>
     )
 }
@@ -173,7 +179,20 @@ function useSection(port: SectionPort | undefined): [Section, (section: Section)
     return [section, (next) => { setSection(next); port?.go(next) }]
 }
 
-function Head({ section, locale, props, panel, crate }: { section: Section; locale: string; props: PanelProps; panel: Panel; crate: Crate }) {
+interface Parts { section: Section; props: PanelProps; panel: Panel; crate: Crate; recipes: Recipes }
+
+function Head({ section, locale, props, panel, crate, recipes }: Parts & { locale: string }) {
+    if (section === 'recipes') {
+        // the builder has its own way back and its own title (RecipeBuilder.tsx), as the prototype draws it
+        if (recipes.builder) return null
+        return (
+            <header className="cms-head">
+                <h1>{t('admin.recipes.title')}</h1>
+                <p>{t('admin.recipes.lead')}</p>
+                {recipes.phase === 'ready' && !recipes.builder && <RecipesSource recipes={recipes} />}
+            </header>
+        )
+    }
     if (section === 'crate') {
         return (
             <header className="cms-head">
@@ -192,7 +211,8 @@ function Head({ section, locale, props, panel, crate }: { section: Section; loca
     )
 }
 
-function Body({ section, props, panel, crate }: { section: Section; props: PanelProps; panel: Panel; crate: Crate }) {
+function Body({ section, props, panel, crate, recipes }: Parts) {
+    if (section === 'recipes') return recipes.phase === 'ready' ? <RecipesSection recipes={recipes} /> : <Gate panel={{ phase: recipes.phase, read: recipes.reread }} />
     if (section === 'crate') return crate.phase === 'ready' ? <CrateSection crate={crate} /> : <Gate panel={{ phase: crate.phase, read: crate.reread }} />
     return panel.phase === 'ready' ? <Texts props={props} panel={panel} /> : <Gate panel={panel} />
 }
@@ -202,10 +222,11 @@ export function TextsPanel(props: PanelProps) {
     const panel = usePanel(props)
     // The crate is read with the Painel and kept while the owner moves between the sections: a change not saved is not lost.
     const crate = useCrate(props.crate)
+    const recipes = useRecipes(props.recipes)
     const [section, go] = useSection(props.section)
     // What is not saved now, in either section, for the question at the moment of leaving.
     const [draft] = useState(() => ({ unsaved: 0 }))
-    const unsaved = panel.unsaved.length + (crate.unsaved ? 1 : 0)
+    const unsaved = panel.unsaved.length + (crate.unsaved ? 1 : 0) + recipes.unsaved
     useEffect(() => { draft.unsaved = unsaved }, [draft, unsaved])
     // The site's reader ends its read, or refuses a text, while the Painel is open: the line about the site follows it.
     const [, setSiteTurn] = useState(0)
@@ -214,11 +235,11 @@ export function TextsPanel(props: PanelProps) {
     const guardLeave = props.guardLeave
     useEffect(() => guardLeave?.(() => draft.unsaved > 0), [guardLeave, draft])
     return (
-        <div className="cms" data-admin-skin="albumblender" data-phase={section === 'crate' ? crate.phase : panel.phase} data-section={section}>
+        <div className="cms" data-admin-skin="albumblender" data-phase={({ texts: panel.phase, crate: crate.phase, recipes: recipes.phase })[section]} data-section={section}>
             <Rail section={section} onGo={go} />
             <section className="cms-main">
-                <Head section={section} locale={locale} props={props} panel={panel} crate={crate} />
-                <Body section={section} props={props} panel={panel} crate={crate} />
+                <Head section={section} locale={locale} props={props} panel={panel} crate={crate} recipes={recipes} />
+                <Body section={section} props={props} panel={panel} crate={crate} recipes={recipes} />
             </section>
         </div>
     )

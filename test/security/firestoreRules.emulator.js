@@ -29,6 +29,7 @@ import { PublishedContentSaveRepository } from '../../shared/data/PublishedConte
 import { batchTransaction } from '../../shared/data/batchTransaction.js'
 import { PublishedCrateRepository } from '../../shared/data/PublishedCrateRepository.js'
 import { CRATE, crateAlbums, crateLine, crateSide, longestLine } from './support/crateFixtures.js'
+import { PublishedRecipesRepository } from '../../shared/data/PublishedRecipesRepository.js'
 
 const RULES = readFileSync(resolve(__dirname, '../../firestore.rules'), 'utf8')
 const HOST = process.env.FIRESTORE_EMULATOR_HOST
@@ -62,6 +63,9 @@ const seedAdmin = (role = 'super') => seed((db) => setDoc(doc(db, 'cmsAdmins', A
 
 const SITE = { _schemaVersion: 1, rev: 1, switches: { discogsValues: true, usageMeasurement: false, portugueseForAll: false } }
 const TEXTS = { _schemaVersion: 1, rev: 1, texts: { 'nav.home': 'Home' } }
+/** A recipe of the list (shared/content/recipes.js), shown or hidden. */
+const RECIPE = (visible = true) => ({ visible, look: { color: 'amber', icon: 'sparkles' }, texts: {}, shown: [], start: {} })
+const RECIPES = { _schemaVersion: 1, rev: 1, order: ['mjrp-balanced-cascade', 'top-n-popular'], recommended: 'mjrp-balanced-cascade', recipes: { 'mjrp-balanced-cascade': RECIPE(), 'top-n-popular': RECIPE() } }
 
 beforeAll(async () => {
     if (!HOST) {
@@ -203,8 +207,8 @@ suite('published/*: fields, types, counts, version and sequence (REQ-06)', () =>
     })
 
     it('the recipes document has its own closed shape', async () => {
-        await assertSucceeds(setDoc(doc(as.admin(), 'published', 'recipes'), { _schemaVersion: 1, rev: 1, recipes: { top3: { visible: true } } }))
-        await assertFails(setDoc(doc(as.admin(), 'published', 'recipes'), { _schemaVersion: 1, rev: 1, recipes: {}, texts: {} }))
+        await assertSucceeds(setDoc(doc(as.admin(), 'published', 'recipes'), RECIPES))
+        await assertFails(setDoc(doc(as.admin(), 'published', 'recipes'), { ...RECIPES, texts: {} }))
     })
 })
 
@@ -467,6 +471,68 @@ suite('what the rules held before the CMS stays held (F59, F78 REQ-10)', () => {
         await seed((db) => setDoc(doc(db, 'spotify_enrichment', 'k'), { a: 1 }))
         await assertSucceeds(getDoc(doc(as.guest(), 'spotify_enrichment', 'k')))
         await assertFails(getDoc(doc(as.nobody(), 'spotify_enrichment', 'k')))
+    })
+})
+
+// ---------------------------------------------------------------------------------------------
+// The recipes of the blend (F92 TASK-05, REQ-01, REQ-02, REQ-07): `published/recipes`
+// ---------------------------------------------------------------------------------------------
+suite('published/recipes: the recipes of the Blend screen (F92 REQ-01, REQ-02, REQ-07)', () => {
+    const store = (db) => ({ db, doc, getDoc, setDoc, writeBatch, serverTimestamp })
+    const repository = (db) => { const given = store(db); return new PublishedRecipesRepository({ ...given, runTransaction: batchTransaction(given) }) }
+    const recipes = (db = as.admin()) => doc(db, 'published', 'recipes')
+    const CODE = { 'mjrp-balanced-cascade': { blocks: false }, 'top-n-popular': { blocks: false } }
+    const list = ({ order, recommended, recipes: map }) => ({ order, recommended, recipes: map })
+
+    beforeEach(async () => { await seedAdmin() })
+
+    it('everybody reads it, with no login (the Blend screen reads it for every visitor)', async () => {
+        await seed((db) => setDoc(recipes(db), RECIPES))
+        for (const who of ['nobody', 'guest', 'other', 'admin']) await assertSucceeds(getDoc(recipes(as[who]())))
+    })
+
+    it('only the administrator writes it: another account, a guest, the administrator by the anonymous login and a person with no login are refused', async () => {
+        for (const who of ['nobody', 'guest', 'other', 'adminAnonymous']) await assertFails(setDoc(recipes(as[who]()), RECIPES))
+        await assertSucceeds(setDoc(recipes(), RECIPES))
+    })
+
+    it('the administrator saves twice by the Painel\'s own save: rev 1 then 2; the public document is the list alone, the earlier value and who saved are in cmsWork', async () => {
+        const repo = repository(as.admin())
+        const first = await repo.saveRecipes({ loadedRev: 0, recipes: list(RECIPES), code: CODE, updatedBy: ADMIN })
+        expect(first).toMatchObject({ status: 'saved', rev: 1 })
+        const hidden = { ...list(RECIPES), order: ['top-n-popular', 'mjrp-balanced-cascade'], recipes: { ...RECIPES.recipes, 'top-n-popular': RECIPE(false) } }
+        const second = await repo.saveRecipes({ loadedRev: 1, recipes: hidden, code: CODE, updatedBy: ADMIN })
+        expect(second).toMatchObject({ status: 'saved', rev: 2 })
+        const stored = (await getDoc(recipes(as.nobody()))).data()
+        expect(stored).toEqual({ _schemaVersion: 1, rev: 2, ...hidden })
+        expect(JSON.stringify(stored)).not.toContain(ADMIN)
+        const work = (await getDoc(doc(as.admin(), 'cmsWork', 'save_recipes'))).data()
+        expect(work).toMatchObject({ doc: 'recipes', rev: 2, keys: ['order', 'top-n-popular'], updatedBy: ADMIN })
+        expect(work.previous).toMatchObject({ order: RECIPES.order, recipes: { 'top-n-popular': RECIPE() } })
+        await assertFails(getDoc(doc(as.nobody(), 'cmsWork', 'save_recipes')))
+        // a third save that read rev 1 meets rev 2: nothing is written, what is live comes back
+        expect(await repo.saveRecipes({ loadedRev: 1, recipes: list(RECIPES), code: CODE, updatedBy: ADMIN })).toMatchObject({ status: 'conflict', rev: 2 })
+    })
+
+    it('refuses a list out of its shape: a field more, no order, the order and the recipes apart, a recommended that is not there or is hidden, more than 40', async () => {
+        const refused = [
+            { ...RECIPES, previous: {} },
+            { _schemaVersion: 1, rev: 1, recommended: RECIPES.recommended, recipes: RECIPES.recipes },
+            { ...RECIPES, order: ['mjrp-balanced-cascade'] },
+            { ...RECIPES, order: ['mjrp-balanced-cascade', 'other'] },
+            { ...RECIPES, recommended: 'nobody' },
+            { ...RECIPES, recipes: { ...RECIPES.recipes, 'mjrp-balanced-cascade': RECIPE(false) } },
+            { ...RECIPES, order: [], recipes: {} },
+            (() => { const ids = Array.from({ length: 41 }, (_, i) => `blocks-${i + 1}`); return { ...RECIPES, order: ids, recommended: ids[0], recipes: Object.fromEntries(ids.map(id => [id, RECIPE()])) } })(),
+        ]
+        for (const data of refused) await assertFails(setDoc(recipes(), data))
+    })
+
+    it('a recipe is never deleted (REQ-07): an update that drops an id is refused, one that hides it or adds one goes through', async () => {
+        await seed((db) => setDoc(recipes(db), RECIPES))
+        await assertFails(setDoc(recipes(), { ...RECIPES, rev: 2, order: ['mjrp-balanced-cascade'], recipes: { 'mjrp-balanced-cascade': RECIPE() } }))
+        await assertSucceeds(setDoc(recipes(), { ...RECIPES, rev: 2, recipes: { ...RECIPES.recipes, 'top-n-popular': RECIPE(false) } }))
+        await assertSucceeds(setDoc(recipes(), { ...RECIPES, rev: 3, order: [...RECIPES.order, 'blocks-1'], recipes: { ...RECIPES.recipes, 'blocks-1': RECIPE(false) } }))
     })
 })
 

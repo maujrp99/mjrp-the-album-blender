@@ -15,7 +15,7 @@ export class DeepCutsAlgorithm extends BlockRecipeAlgorithm {
         isRecommended: false
     }
 
-    static definition = Object.freeze({ source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 0, grouping: 'by_album' })
+    static definition = Object.freeze({ source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
 
     static adjustableSkip = true
 

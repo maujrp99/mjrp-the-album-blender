@@ -63,6 +63,7 @@ export const playlists = {
     'playlists.confirm.message': '"{name}" e as faixas dela saem deste conjunto. Você pode desfazer até salvar.',
     'playlists.confirm.ok': 'Apagar playlist',
     'playlists.leave': 'Você tem alterações nestas playlists que não foram salvas. Sair sem salvar?',
+    'playlists.regenerate.hidden': 'A receita destas playlists, «{recipe}», está escondida agora: abrimos na recomendada. As faixas guardadas não mudam.',
     'playlists.regenerate.title': 'Reconfigure a sua mistura de playlists',
     'playlists.regenerate.count.one': '({count} playlist)',
     'playlists.regenerate.count.other': '({count} playlists)',

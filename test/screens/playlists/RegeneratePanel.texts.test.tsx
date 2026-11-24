@@ -30,6 +30,9 @@ const FILES = [
     'public/js/ui/recipe/Ingredients.tsx'
 ]
 
+const BADGE_OF_F92: Record<string, string> = { 'mjrp-balanced-cascade': 'BALANCED' }
+const WORDS_APPROVED_IN_F92 = ['deep-cuts', 'least-played']
+
 describe('no text is written in the files of the panel and the pieces', () => {
     for (const file of FILES) {
         it(`${file}: the counter of loose texts finds none`, () => {
@@ -55,9 +58,12 @@ describe('every recipe of the registry has its words in both languages', () => {
     it('the English is what the algorithm says of itself (the metadata is data and stays as it is)', () => {
         for (const recipe of recipes) {
             const base = `blend.recipes.${recipeKeyOf(recipe.id)}`
+            // UAT-315: the two recipes of F92 say the approved texts of the prototype (names in title case), the metadata keeps its words
+            if (WORDS_APPROVED_IN_F92.includes(recipe.id)) continue
             expect(t(`${base}.name`), recipe.id).toBe(recipe.name)
             expect(t(`${base}.description`), recipe.id).toBe(recipe.description)
-            expect(t(`${base}.badge`), recipe.id).toBe(recipe.badge)
+            // F92 REQ-03: «recommended» is the screen's one badge now; the balanced recipe's own badge says «BALANCED» (the metadata keeps its word)
+            expect(t(`${base}.badge`), recipe.id).toBe(BADGE_OF_F92[recipe.id] ?? recipe.badge)
         }
     })
 

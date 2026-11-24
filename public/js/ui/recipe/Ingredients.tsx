@@ -18,13 +18,20 @@
  *   - what is chosen for a recipe is not wiped when the recipe changes: the owner keeps the choices, and a section hidden by the new recipe still holds its value.
  *
  * F92 (REQ-10): «Deep cuts» shows a slider of how many of the most popular tracks of each album to skip (3 + X, inside the limits), heard as the
- * duration slider is (the event `input` on the element; it keeps the focus). A recipe made of blocks is not offered the shuffle.
+ * duration slider is (the event `input` on the element; it keeps the focus), with the number, «as 3 + X», what it takes and the strip of the
+ * positions 1 to 13 (the approved prototype, design/proposals/f92-recipes/prototype-v1.html). A recipe made of blocks is not offered the
+ * shuffle, and says why. What a recipe shows comes from the catalog (`shown`, `skipRange`); by the id of a recipe of the code when it is not given.
  */
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from '../Icon'
 import { t } from '../../i18n/t.js'
 import { broken } from './broken'
 import { OUTPUT_MODES, RANKING_TYPES, SKIP_RANGE, TRACK_COUNTS, groupingsOf, ingredientsOf, showsDuration } from '../../models/recipeIngredients.js'
+
+/** What a recipe shows (models/recipeIngredients.js `ingredientsOf`, or the catalog's). */
+export type Shown = ReturnType<typeof ingredientsOf>
+/** How far the slider of the skip goes, and how many it takes after. */
+export interface SkipRange { min: number; max: number; take: number }
 import type { Choices } from '../../models/recipeIngredients.js'
 
 export type { Choices }
@@ -32,6 +39,10 @@ export type { Choices }
 export interface IngredientsProps {
     /** The recipe chosen: what it shows is `ingredientsOf` (a recipe that is not known shows everything but the Top #). */
     recipeId: string | undefined
+    /** What the recipe shows, from the catalog; `ingredientsOf(recipeId)` when left out. */
+    shown?: Shown
+    /** The range of the skip of a recipe that shows it; «Deep cuts»'s when left out. */
+    skipRange?: SkipRange | null
     choices: Choices
     onChange: (next: Choices) => void
     /** How many times the owner chose a recipe: each one draws the sections anew, as the hand-made panel did. */
@@ -45,16 +56,16 @@ const LABEL = 'block text-sm font-medium mb-3 text-muted'
 /** `by_album` is `byAlbum`: the part of a dictionary key that names the option (a key has no underscore). */
 const camel = (value: string): string => value.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase())
 
-export function Ingredients({ recipeId, choices, onChange, recipeChosen = 0 }: IngredientsProps) {
+export function Ingredients({ recipeId, shown: given, skipRange, choices, onChange, recipeChosen = 0 }: IngredientsProps) {
     // a button draws the sections anew; the slider does not
     const [pressed, setPressed] = useState(0)
-    const shown = ingredientsOf(recipeId)
+    const shown = given ?? ingredientsOf(recipeId)
     const choose = (change: Partial<Choices>) => { onChange({ ...choices, ...change }); setPressed(count => count + 1) }
     return (
         <div key={`${recipeChosen}.${pressed}`} className="space-y-6">
             {shown.trackCount ? <TopNumber chosen={choices.trackCount} onChoose={(trackCount) => choose({ trackCount })} /> : null}
-            {shown.skip ? <Skip choices={choices} onChange={onChange} /> : null}
-            {shown.groupingStrategy ? <Grouping options={groupingsOf(recipeId)} chosen={choices.groupingStrategy} onChoose={(groupingStrategy) => choose({ groupingStrategy })} /> : null}
+            {shown.skip ? <Skip range={skipRange ?? { ...SKIP_RANGE, take: 3 }} choices={choices} onChange={onChange} /> : null}
+            {shown.groupingStrategy ? <Grouping options={groupingsOf(shown)} noShuffle={Boolean(shown.noShuffle)} chosen={choices.groupingStrategy} onChoose={(groupingStrategy) => choose({ groupingStrategy })} /> : null}
             {shown.outputMode ? <Structure chosen={choices.outputMode} onChoose={(outputMode) => choose({ outputMode })} /> : null}
             {showsDuration(shown, choices.outputMode) ? <Duration choices={choices} onChange={onChange} /> : null}
             {shown.rankingType ? <Source chosen={choices.rankingType} onChoose={(rankingType) => choose({ rankingType })} /> : null}
@@ -134,10 +145,23 @@ function Duration({ choices, onChange }: { choices: Choices; onChange: (next: Ch
     )
 }
 
-/** The skip of «Deep cuts» (F92, REQ-10): a slider from 3 to the limit; the number beside it is the skip chosen. It keeps the focus while it moves. */
-function Skip({ choices, onChange }: { choices: Choices; onChange: (next: Choices) => void }) {
+/** The positions 1 to 13 of the strip: skipped, taken, left out. */
+const STRIP = Array.from({ length: 13 }, (_, i) => i + 1)
+type Cell = 'skipped' | 'taken' | 'rest'
+const cellOf = (position: number, skip: number, take: number): Cell => (position <= skip ? 'skipped' : position <= skip + take ? 'taken' : 'rest')
+const CELL: Record<Cell, string> = {
+    skipped: 'bg-white/10 text-muted line-through',
+    taken: 'bg-orange-400 text-black',
+    rest: 'border border-dashed border-white/25 text-muted',
+}
+
+/**
+ * The skip of «Deep cuts» (F92, REQ-10): a slider from the recipe's own skip to the limit; beside it the skip chosen, big, and «as 3 + X»; under it
+ * what it takes, and the strip of the positions 1 to 13. It keeps the focus while it moves.
+ */
+function Skip({ range, choices, onChange }: { range: SkipRange; choices: Choices; onChange: (next: Choices) => void }) {
     const slider = useRef<HTMLInputElement>(null)
-    const skip = Math.min(Math.max(choices.skip ?? SKIP_RANGE.min, SKIP_RANGE.min), SKIP_RANGE.max)
+    const skip = Math.min(Math.max(choices.skip ?? range.min, range.min), range.max)
     const [drawnWith] = useState(skip)
     // the number beside the slider follows the slider itself (the owner may draw again later)
     const [value, setValue] = useState(skip)
@@ -157,6 +181,7 @@ function Skip({ choices, onChange }: { choices: Choices; onChange: (next: Choice
         return () => input.removeEventListener('input', heard)
         // eslint-disable-next-line react-hooks/exhaustive-deps -- the slider is made once for each draw of the section; what it reads is in `latest`
     }, [])
+    const extra = value - range.min
     return (
         <div>
             <label className={LABEL} htmlFor="blend-skip-slider">
@@ -166,17 +191,33 @@ function Skip({ choices, onChange }: { choices: Choices; onChange: (next: Choice
                 <input
                     ref={slider}
                     type="range"
-                    min={SKIP_RANGE.min}
-                    max={SKIP_RANGE.max}
+                    min={range.min}
+                    max={range.max}
                     step="1"
                     id="blend-skip-slider"
                     defaultValue={drawnWith}
                     aria-valuetext={t('ui.recipe.skip.valueText', { n: value })}
+                    aria-describedby="blend-skip-says"
                     className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-orange-400"
                 />
-                <span id="blend-skip-display" className="text-2xl font-bold text-orange-400 w-12 text-center">{value}</span>
+                <span className="grid justify-items-center min-w-[72px]">
+                    <span id="blend-skip-display" className="text-2xl font-bold text-orange-400 leading-none">{value}</span>
+                    <small id="blend-skip-extra" className="text-[11px] text-muted mt-1 whitespace-nowrap">{extra ? t('ui.recipe.skip.plus', { base: range.min, x: extra }) : t('ui.recipe.skip.base', { base: range.min })}</small>
+                </span>
             </div>
-            <p className="text-xs text-muted mt-2">{t('ui.recipe.skip.hint', { min: SKIP_RANGE.min, max: SKIP_RANGE.max })}</p>
+            <p id="blend-skip-says" className="text-xs text-muted mt-2">{t('ui.recipe.skip.says', { skip: value, take: range.take, first: value + 1, last: value + range.take })}</p>
+            <div className="grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1 mt-3" id="blend-skip-strip" aria-hidden="true">
+                {STRIP.map((position) => {
+                    const kind = cellOf(position, value, range.take)
+                    return <span key={position} data-cell={kind} className={`h-7 rounded-md grid place-items-center text-[11px] font-bold ${CELL[kind]}`}>{position}</span>
+                })}
+            </div>
+            <div className="flex flex-wrap gap-x-3.5 gap-y-1 mt-1.5 text-[11px] text-muted" aria-hidden="true">
+                <span><i className="inline-block w-2.5 h-2.5 rounded-sm mr-1 align-[-1px] bg-white/10"></i>{t('ui.recipe.skip.skipped')}</span>
+                <span><i className="inline-block w-2.5 h-2.5 rounded-sm mr-1 align-[-1px] bg-orange-400"></i>{t('ui.recipe.skip.taken')}</span>
+                <span><i className="inline-block w-2.5 h-2.5 rounded-sm mr-1 align-[-1px] border border-dashed border-white/35"></i>{t('ui.recipe.skip.rest')}</span>
+            </div>
+            <p className="text-xs text-muted mt-2">{t('ui.recipe.skip.fewer')}</p>
         </div>
     )
 }
@@ -238,7 +279,7 @@ function WideOption({ cls, attribute, icon, isChosen, label, description, onPres
     )
 }
 
-function Grouping({ options, chosen, onChoose }: { options: ReadonlyArray<{ value: string; icon: string }>; chosen: string; onChoose: (value: string) => void }) {
+function Grouping({ options, noShuffle, chosen, onChoose }: { options: ReadonlyArray<{ value: string; icon: string }>; noShuffle: boolean; chosen: string; onChoose: (value: string) => void }) {
     return (
         <div>
             <label className={LABEL}>
@@ -263,6 +304,7 @@ function Grouping({ options, chosen, onChoose }: { options: ReadonlyArray<{ valu
                     </button>
                 ))}
             </div>
+            {noShuffle ? <p className="text-xs text-muted mt-2" data-no-shuffle>{t('ui.recipe.grouping.noShuffle')}</p> : null}
         </div>
     )
 }

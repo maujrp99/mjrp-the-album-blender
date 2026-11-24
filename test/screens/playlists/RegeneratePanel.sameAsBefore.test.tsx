@@ -23,6 +23,10 @@ import { play } from '../../support/regenerateHost'
 import { SCENARIOS, keyOf } from '../../support/regenerateScenarios.js'
 import { registerTexts } from '../../../public/js/i18n/t.js'
 import before from '../../fixtures/regenerateBeforeF83.json'
+import { WORDS_OF_BEFORE, asBefore } from '../../support/registryOfBefore.js'
+
+// the badge of the balanced recipe as the pictures have it, and the colour of the badge «USER» (F92 changed them on purpose: test/support/registryOfBefore.js)
+registerTexts('en', WORDS_OF_BEFORE)
 
 const captured = before as Record<string, Record<string, string | null>>
 
@@ -39,7 +43,7 @@ describe('the panel to generate again in React does what the hand-made one did',
             const snaps = await play(scenario)
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
-                expect(page, `${key} · ${label}`).toBe(captured[key][label])
+                expect(asBefore(page), `${key} · ${label}`).toBe(captured[key][label])
             }
         })
     }

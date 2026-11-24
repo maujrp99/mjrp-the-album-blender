@@ -12,7 +12,7 @@ export class TopNAcclaimedAlgorithm extends TopNAlgorithm {
     }
 
     /** Its fixed definition in the blocks of F92 (REQ-05): bea, from the top, skip 0, take N (3 to start). */
-    static definition = Object.freeze({ source: 'bea', direction: 'top', skip: 0, take: 3, minSeconds: 0, grouping: 'by_album' })
+    static definition = Object.freeze({ source: 'bea', direction: 'top', skip: 0, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
 
     constructor(opts = {}) {
         super({

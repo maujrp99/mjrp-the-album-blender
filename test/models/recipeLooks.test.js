@@ -4,7 +4,8 @@
  */
 import { describe, it, expect } from 'vitest'
 import { getAllAlgorithms } from '../../public/js/algorithms/index.js'
-import { recipeLooksOf, badgeClassOf, cardClassOf, recipesOf } from '../../public/js/models/recipeLooks.js'
+import { recipeLooksOf, badgeClassOf, cardClassOf, cardsOf, looksOf } from '../../public/js/models/recipeLooks.js'
+import { codeCatalog, catalogOf } from '../../public/js/algorithms/recipeCatalog.js'
 
 describe('recipeLooks: the icon and the colors of a recipe', () => {
     it('are the ones of the hand-made card, for every recipe of the menu and for one the card did not know', () => {
@@ -13,8 +14,8 @@ describe('recipeLooks: the icon and the colors of a recipe', () => {
             'top-n-popular': ['TrendingUp', 'from-green-500', 'to-emerald-600'],
             'top-n-acclaimed': ['Award', 'from-rose-500', 'to-orange-500'],
             'top-n-user': ['User', 'from-sky-500', 'to-blue-600'],
-            'deep-cuts': ['Compass', 'from-violet-500', 'to-purple-600'], // F92
-            'least-played': ['Search', 'from-teal-500', 'to-cyan-600'], // F92
+            'deep-cuts': ['Compass', 'from-violet-500', 'to-fuchsia-600'], // F92: Violeta of the closed list
+            'least-played': ['TrendingDown', 'from-teal-600', 'to-cyan-700'], // F92: Água and «desce», as the approved prototype
             'gone-recipe': ['Music', 'from-gray-500', 'to-gray-600']
         }
         expect(getAllAlgorithms().map(recipe => recipe.id)).toEqual(Object.keys(TABLE).slice(0, 6))
@@ -30,17 +31,23 @@ describe('recipeLooks: the icon and the colors of a recipe', () => {
     })
 })
 
-describe('recipeLooks: the class of the badge', () => {
+describe('recipeLooks: the class of the badge (F92: the colour of the source, else of the recipe; never «recommended»)', () => {
     it.each([
-        [{ badge: 'RECOMMENDED', isRecommended: true }, 'bg-amber-400/20 text-amber-400 font-bold'],
-        [{ badge: 'SPOTIFY', isRecommended: false }, 'bg-green-500/20 text-green-400 font-semibold'],
-        [{ badge: 'BEA', isRecommended: false }, 'bg-rose-500/20 text-rose-400 font-semibold'],
-        [{ badge: 'TOP 3', isRecommended: false }, 'bg-orange-500/20 text-orange-400'],
-        [{ badge: 'TOP 5', isRecommended: false }, 'bg-blue-500/20 text-blue-400'],
-        [{ badge: 'USER', isRecommended: false }, 'bg-gray-500/20 text-gray-400'],
-        [{ isRecommended: false }, 'bg-gray-500/20 text-gray-400']
+        [{ badgeKind: 'spotify', color: 'violet' }, 'bg-green-500/20 text-green-400 font-semibold'],
+        [{ badgeKind: 'bea', color: 'amber' }, 'bg-rose-500/20 text-rose-400 font-semibold'],
+        [{ badgeKind: null, color: 'amber' }, 'bg-amber-400/20 text-amber-400 font-bold'],
+        [{ badgeKind: null, color: 'sky' }, 'bg-sky-500/20 text-sky-400'],
+        [{ badgeKind: null, color: 'fire' }, 'bg-orange-500/20 text-orange-400'],
+        [{ color: 'chartreuse' }, 'bg-gray-500/20 text-gray-400']
     ])('%j', (recipe, expected) => {
         expect(badgeClassOf(recipe)).toBe(expected)
+    })
+})
+
+describe('recipeLooks: the closed lists', () => {
+    it('every colour and icon of shared/content/recipes.js has its classes and its drawing; an unknown one is gray, the music note', () => {
+        expect(looksOf({ color: 'teal', icon: 'flame' })).toMatchObject({ icon: 'Flame', from: 'from-teal-600', to: 'to-cyan-700', color: 'teal' })
+        expect(looksOf({ color: 'x', icon: 'y' })).toMatchObject({ icon: 'Music', from: 'from-gray-500', color: 'gray' })
     })
 })
 
@@ -54,11 +61,20 @@ describe('recipeLooks: the class of the card', () => {
     })
 })
 
-describe('recipeLooks: the recipes of the registry as the cards take them', () => {
-    it('keep the order of the registry and carry what the card needs, not the texts (the screen says the names by the dictionary)', () => {
-        const recipes = recipesOf(getAllAlgorithms())
-        expect(recipes.map(recipe => recipe.id)).toEqual(['mjrp-balanced-cascade', 'top-n-popular', 'top-n-acclaimed', 'top-n-user', 'deep-cuts', 'least-played'])
-        expect(recipes[0]).toMatchObject({ id: 'mjrp-balanced-cascade', badge: 'RECOMMENDED', isRecommended: true, looks: { icon: 'Sparkles' } })
-        expect(recipes.map(recipe => Object.keys(recipe).sort())).toEqual(recipes.map(() => ['badge', 'id', 'isRecommended', 'looks']))
+describe('recipeLooks: the recipes of the catalog as the cards take them', () => {
+    it('keep the order of the catalog and carry what the card needs; the balanced recipe\'s own badge is amber, not «recommended»', () => {
+        const cards = cardsOf(codeCatalog().recipes)
+        expect(cards.map(card => card.id)).toEqual(['mjrp-balanced-cascade', 'top-n-popular', 'top-n-acclaimed', 'top-n-user', 'deep-cuts', 'least-played'])
+        expect(cards[0]).toMatchObject({ id: 'mjrp-balanced-cascade', isRecommended: true, looks: { icon: 'Sparkles' }, badgeClass: 'bg-amber-400/20 text-amber-400 font-bold', fromCode: true })
+        expect(cards.find(card => card.id === 'deep-cuts').badgeClass).toBe('bg-green-500/20 text-green-400 font-semibold')
+        expect(cards.find(card => card.id === 'top-n-user').badgeClass).toBe('bg-sky-500/20 text-sky-400')
+    })
+
+    it('a recipe the owner made carries its own texts and its look; the badge follows its source', () => {
+        const order = [...codeCatalog().recipes.map(recipe => recipe.id), 'blocks-1']
+        const recipes = Object.fromEntries(codeCatalog().recipes.map(recipe => [recipe.id, { visible: true, look: recipe.look, texts: {}, shown: [], start: {}, ...(recipe.origin === 'blocks' ? { definition: recipe.definition } : {}) }]))
+        recipes['blocks-1'] = { visible: true, look: { color: 'fire', icon: 'flame' }, texts: { pt: { name: 'Raras' } }, shown: [], start: {}, definition: { source: 'bea' } }
+        const card = cardsOf(catalogOf({ _schemaVersion: 1, rev: 1, order, recommended: 'blocks-1', recipes }).recipes).at(-1)
+        expect(card).toMatchObject({ id: 'blocks-1', isRecommended: true, fromCode: false, texts: { pt: { name: 'Raras' } }, looks: { icon: 'Flame' }, badgeClass: 'bg-rose-500/20 text-rose-400 font-semibold' })
     })
 })

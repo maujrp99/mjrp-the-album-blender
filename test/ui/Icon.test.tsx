@@ -21,6 +21,9 @@ import before from '../fixtures/iconMarkupBeforeF83.json'
 const BEFORE = before as Record<string, string>
 const NAMES = Object.keys(BEFORE)
 
+/** F92: the icons added since the fixture was taken (the closed list of the recipes, the Painel's arrow up and wand). */
+const ADDED_BY_F92 = ['TrendingDown', 'Headphones', 'Flame', 'UpChevron', 'Wand']
+
 /** The one icon whose text is not byte for byte the one of before, and why. */
 const EXCEPTION = { name: 'MJRPLogo', why: 'no screen uses it; its comments and the white space between its elements are not drawn' }
 const withoutSpaceAndComments = (markup: string) => markup.replace(/<!--[\s\S]*?-->/g, '').replace(/>\s+</g, '><').replace(/\s+$/g, '')
@@ -42,9 +45,16 @@ async function domOfReact(name: string, className?: string) {
 }
 
 describe('getIcon: the text the hand-made screens have always had', () => {
-    it('there are as many icons as before, none lost and none added', () => {
-        expect(Object.keys(Icons).sort()).toEqual([...NAMES].sort())
+    it('there are as many icons as before, none lost, and only the ones F92 added', () => {
+        expect(Object.keys(Icons).filter(name => !ADDED_BY_F92.includes(name)).sort()).toEqual([...NAMES].sort())
         expect(NAMES.length).toBe(65)
+    })
+
+    it('the icons F92 added (the closed list of the recipes, the Painel\'s arrow up and wand) each draw a line drawing', async () => {
+        for (const name of ADDED_BY_F92) {
+            expect(getIcon(name), name).toMatch(/^<svg [^>]*stroke="currentColor"[^>]*>.*<(path|polyline)/)
+            expect(await domOfReact(name), name).toBe(domOfString(getIcon(name)))
+        }
     })
 
     it('every icon is the string of before, byte for byte, with and without a class', () => {

@@ -33,6 +33,10 @@ import { renderScreen } from '../../support/renderScreen'
 import { registerTexts } from '../../../public/js/i18n/t.js'
 import { SCENARIOS, generated, keyOf, normalize, asPhone, quiet, fakeService, outside } from '../../support/playlistsScenarios.js'
 import before from '../../fixtures/playlistsFromMain.json'
+import { WORDS_OF_BEFORE, asBefore } from '../../support/registryOfBefore.js'
+
+// the badge of the balanced recipe as the pictures have it, and the colour of the badge «USER» (F92 changed them on purpose: test/support/registryOfBefore.js)
+registerTexts('en', WORDS_OF_BEFORE)
 
 const captured = before as Record<string, Record<string, string | null>>
 const flush = () => new Promise(resolve => setTimeout(resolve, 30))
@@ -98,7 +102,7 @@ describe('the playlists screen in React draws what the hand-made one drew', () =
             if (process.env.F83_DUMP) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/${key.replace(/\W+/g, '_')}.json`, JSON.stringify(snaps))
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
-                expect(page, `${key} · ${label}`).toBe(captured[key][label])
+                expect(asBefore(page), `${key} · ${label}`).toBe(captured[key][label])
             }
         })
     }

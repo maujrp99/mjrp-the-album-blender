@@ -33,10 +33,10 @@ async function show(options: PropsOptions = {}) {
 }
 
 describe('the menu of the Painel', () => {
-    it('has «Crate» beside «Texts», and keeps «Switches · later» and «Blend recipes · later» turned off', async () => {
+    it('has «Crate» beside «Texts», «Switches · later» turned off and «Blend recipes» last, as the prototype (F92, UAT-322)', async () => {
         const { app } = await show()
         const entries = [...app.querySelectorAll('.cms-rail .cms-navb')].map((button) => `${button.textContent}${(button as HTMLButtonElement).disabled ? ' (off)' : ''}`)
-        expect(entries).toEqual(['Texts', 'Crate', 'Switches · later (off)', 'Blend recipes · later (off)'])
+        expect(entries).toEqual(['Texts', 'Crate', 'Switches · later (off)', 'Blend recipes'])
         expect(app.querySelector('.cms-navb[aria-current="page"]')?.textContent).toBe('Crate')
         expect(app.querySelector('h1')?.textContent).toBe("The Album Blender's crate")
     })

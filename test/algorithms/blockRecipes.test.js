@@ -33,7 +33,7 @@ const titlesOf = (albums, config) => playlistGenerationService
 describe('«Deep cuts»: Spotify, from the top, skip 3, take 3 by album (REQ-04)', () => {
     it('is in the registry, visible, with its definition in the blocks, and that definition passes the validator', () => {
         expect(getAllAlgorithms().map(recipe => recipe.id)).toContain('deep-cuts')
-        expect(getAlgorithm('deep-cuts').definition).toEqual({ source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 0, grouping: 'by_album' })
+        expect(getAlgorithm('deep-cuts').definition).toEqual({ source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
         expect(validateRecipeDefinition(getAlgorithm('deep-cuts').definition).ok).toBe(true)
     })
 
@@ -67,7 +67,7 @@ describe('«Deep cuts»: Spotify, from the top, skip 3, take 3 by album (REQ-04)
 describe('«Least played»: Spotify, from the bottom, skip 0, take 3 by album (REQ-04)', () => {
     it('is in the registry, visible, with its definition, which passes the validator', () => {
         expect(getAllAlgorithms().map(recipe => recipe.id)).toContain('least-played')
-        expect(getAlgorithm('least-played').definition).toEqual({ source: 'spotify', direction: 'bottom', skip: 0, take: 3, minSeconds: 0, grouping: 'by_album' })
+        expect(getAlgorithm('least-played').definition).toEqual({ source: 'spotify', direction: 'bottom', skip: 0, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
         expect(validateRecipeDefinition(getAlgorithm('least-played').definition).ok).toBe(true)
     })
 
@@ -112,6 +112,17 @@ describe('the engine of the blocks', () => {
     it('the exclusion leaves out a track shorter than S seconds before skipping', () => {
         // durations 200..207: under 203 seconds are t1, t2, t3
         expect(run({ source: 'spotify', direction: 'top', skip: 0, take: 3, minSeconds: 203 }, [album('A', POPULARITY)])).toEqual(['At5', 'At7', 'At8'])
+    })
+
+    it('REQ-13: the exclusion leaves out a track longer than L seconds before skipping, and the two exclusions together keep what is between', () => {
+        // durations 200..207: over 204 seconds are t6, t7, t8
+        expect(run({ source: 'spotify', direction: 'top', skip: 0, take: 3, maxSeconds: 204 }, [album('A', POPULARITY)])).toEqual(['At2', 'At5', 'At3'])
+        // 202 to 204 seconds: t3, t4 (no data, never counts) and t5
+        expect(run({ source: 'spotify', direction: 'top', skip: 0, take: 10, minSeconds: 202, maxSeconds: 204 }, [album('A', POPULARITY)])).toEqual(['At5', 'At3'])
+    })
+
+    it('REQ-13: a longest kept not above the shortest is refused whole', () => {
+        expect(() => new BlockRecipeAlgorithm({ definition: { minSeconds: 200, maxSeconds: 200 } })).toThrow(/maxSeconds>minSeconds/)
     })
 
     it('a definition out of the limits is refused whole: the engine will not run it', () => {
@@ -159,16 +170,33 @@ describe('equivalence of the three «Top N» recipes and their form in blocks (R
         }
     }
 
-    it('LISTED difference 1: «Top N by popularity» takes a track with no popularity when the album runs short; the blocks never do', () => {
+    // REQ-12 (TASK-12, the owner's rule of 2026-11-24): ONE rule for a track with no data and for a tie, in every ranking recipe. The two
+    // differences TASK-07 listed between «Top N by popularity» and its form in blocks are gone: the two now give the same tracks.
+    it('REQ-12 (a): a track with no data in the source never enters, not even to fill the N asked - in a «Top N» as in the blocks', () => {
         const short = [album('S', [80, null, 40])]
-        expect(titlesOf(short, { algorithmId: 'top-n-popular', trackCount: 3 })).toEqual(['St1', 'St3', 'St2'])
+        expect(titlesOf(short, { algorithmId: 'top-n-popular', trackCount: 3 })).toEqual(['St1', 'St3'])
         expect(blockTitles('top-n-popular', 3, short)).toEqual(['St1', 'St3'])
+        const unrated = [album('U', [80, 70, 40], (i) => ({ rating: [null, 90, 50][i] }))]
+        expect(titlesOf(unrated, { algorithmId: 'top-n-acclaimed', trackCount: 3 })).toEqual(['Ut2', 'Ut3'])
     })
 
-    it('LISTED difference 2: on a tie of popularity, «Top N by popularity» puts the higher BestEverAlbums rating first; the blocks the album order', () => {
+    it('REQ-12 (b): a tie on the Spotify popularity is broken by the BestEverAlbums rating, in a «Top N» and in the blocks alike', () => {
         const tie = [album('R', [70, 70, 10], (i) => ({ rating: [60, 90, 50][i] }))]
         expect(titlesOf(tie, { algorithmId: 'top-n-popular', trackCount: 1 })).toEqual(['Rt2'])
-        expect(blockTitles('top-n-popular', 1, tie)).toEqual(['Rt1'])
+        expect(blockTitles('top-n-popular', 1, tie)).toEqual(['Rt2'])
+        expect(titlesOf(tie, { algorithmId: 'deep-cuts', skip: 3 })).toEqual([])
+    })
+
+    it('REQ-12 (b): with no BestEverAlbums rating, the tie goes by the order of the track on the album', () => {
+        const tie = [album('N', [70, 70, 10], (i) => ({ rating: [null, 90, 50][i] }))]
+        expect(titlesOf(tie, { algorithmId: 'top-n-popular', trackCount: 1 })).toEqual(['Nt1'])
+        expect(blockTitles('top-n-popular', 2, tie)).toEqual(['Nt1', 'Nt2'])
+    })
+
+    it('REQ-12 (c): a tie on the BestEverAlbums rating is broken by the Spotify popularity, then by the album order', () => {
+        const tie = [album('B', [40, 90, null, 10], (i) => ({ rating: [80, 80, 80, 70][i] }))]
+        expect(titlesOf(tie, { algorithmId: 'top-n-acclaimed', trackCount: 3 })).toEqual(['Bt2', 'Bt1', 'Bt3'])
+        expect(blockTitles('top-n-acclaimed', 3, tie)).toEqual(['Bt2', 'Bt1', 'Bt3'])
     })
 
     it('the «Top N» recipes run through the same engine (one engine, not two)', () => {

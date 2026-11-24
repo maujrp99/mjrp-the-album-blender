@@ -1,0 +1,25 @@
+
+ FAIL  test/architecture/screensDrawTheRecipeCatalog.test.js > the Blend screen and «gerar de novo» draw the catalog of the recipes (F92 F-7) > the generation makes every recipe through the catalog, never by the registry on its own
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ test/architecture/screensDrawTheRecipeCatalog.test.js:42:107
+     40|     it('the generation makes every recipe through the catalog, never b…
+     41|         const service = 'services/PlaylistGenerationService.js'
+     42|         expect(importsOf(service).some(specifier => /algorithms\/recip…
+       |                                                                                                           ^
+     43|         expect(read(service)).not.toMatch(/\bcreateAlgorithm\s*\(/)
+     44|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+ Test Files  5 failed (5)
+      Tests  3 failed | 1 passed (4)
+   Start at  11:44:39
+   Duration  1.12s (transform 49ms, setup 45ms, collect 7ms, tests 23ms, environment 1.33s, prepare 313ms)
+

@@ -15,7 +15,7 @@ export class LeastPlayedAlgorithm extends BlockRecipeAlgorithm {
         isRecommended: false
     }
 
-    static definition = Object.freeze({ source: 'spotify', direction: 'bottom', skip: 0, take: 3, minSeconds: 0, grouping: 'by_album' })
+    static definition = Object.freeze({ source: 'spotify', direction: 'bottom', skip: 0, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
 
     getPlaylistTitle() {
         const grouping = this.getGroupingSuffix()

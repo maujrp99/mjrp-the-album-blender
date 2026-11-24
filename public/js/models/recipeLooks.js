@@ -1,50 +1,73 @@
 /**
- * recipeLooks - how a recipe card of the blend looks (F83 wave 7a): the icon and the colors of each recipe, the class of its badge and the
- * class of the card. Pure: no text (the names, descriptions and badges are the dictionary's, by the id of the recipe), no drawing.
+ * recipeLooks - how a recipe card of the blend looks (F83 wave 7a; F92): the closed lists of colours and icons a recipe takes its look from
+ * (shared/content/recipes.js, docs/specs/design-system.md «Receitas da mistura»), the look of each recipe of the code, the class of its badge
+ * and of the card, and the recipes of the catalog as the cards take them. Pure: no drawing.
  *
  * Every class is written whole, here, so that Tailwind finds it in the source (the hand-made card put the two colors together with a «/10» at run time
  * and needed a safelist for it). A recipe the table does not know gets the music note and gray.
  */
 
-/** id of a recipe -> the icon of its card and the colors of its gradient (`from`, `to`) and the same two at 10 % (`fromTint`, `toTint`). */
-const LOOKS = Object.freeze({
-    // Recommended: golden gradient
-    'mjrp-balanced-cascade': { icon: 'Sparkles', from: 'from-amber-400', to: 'to-orange-500', fromTint: 'from-amber-400/10', toTint: 'to-orange-500/10' },
-    // Top N (curated selection)
-    'top-n-popular': { icon: 'TrendingUp', from: 'from-green-500', to: 'to-emerald-600', fromTint: 'from-green-500/10', toTint: 'to-emerald-600/10' }, // Spotify green
-    'top-n-acclaimed': { icon: 'Award', from: 'from-rose-500', to: 'to-orange-500', fromTint: 'from-rose-500/10', toTint: 'to-orange-500/10' }, // BestEverAlbums red and orange
-    'top-n-user': { icon: 'User', from: 'from-sky-500', to: 'to-blue-600', fromTint: 'from-sky-500/10', toTint: 'to-blue-600/10' }, // the person's blue
-    // F92: the recipes made of blocks
-    'deep-cuts': { icon: 'Compass', from: 'from-violet-500', to: 'to-purple-600', fromTint: 'from-violet-500/10', toTint: 'to-purple-600/10' }, // digging past the hits
-    'least-played': { icon: 'Search', from: 'from-teal-500', to: 'to-cyan-600', fromTint: 'from-teal-500/10', toTint: 'to-cyan-600/10' } // the opposite of the top
+/** colour of the closed list -> its gradient (`from`, `to`), the same two at 10 % (`fromTint`, `toTint`), and its badge at 20 %. */
+const COLORS = Object.freeze({
+    amber: { from: 'from-amber-400', to: 'to-orange-500', fromTint: 'from-amber-400/10', toTint: 'to-orange-500/10', badge: 'bg-amber-400/20 text-amber-400 font-bold' },
+    green: { from: 'from-green-500', to: 'to-emerald-600', fromTint: 'from-green-500/10', toTint: 'to-emerald-600/10', badge: 'bg-green-500/20 text-green-400' },
+    rose: { from: 'from-rose-500', to: 'to-orange-500', fromTint: 'from-rose-500/10', toTint: 'to-orange-500/10', badge: 'bg-rose-500/20 text-rose-400' },
+    sky: { from: 'from-sky-500', to: 'to-blue-600', fromTint: 'from-sky-500/10', toTint: 'to-blue-600/10', badge: 'bg-sky-500/20 text-sky-400' },
+    // F92: three new colours (Violeta #8b5cf6 → #c026d3, Água #0d9488 → #0e7490, Fogo #f97316 → #dc2626)
+    violet: { from: 'from-violet-500', to: 'to-fuchsia-600', fromTint: 'from-violet-500/10', toTint: 'to-fuchsia-600/10', badge: 'bg-violet-500/20 text-violet-300' },
+    teal: { from: 'from-teal-600', to: 'to-cyan-700', fromTint: 'from-teal-600/10', toTint: 'to-cyan-700/10', badge: 'bg-teal-600/20 text-teal-300' },
+    fire: { from: 'from-orange-500', to: 'to-red-600', fromTint: 'from-orange-500/10', toTint: 'to-red-600/10', badge: 'bg-orange-500/20 text-orange-400' },
+    gray: { from: 'from-gray-500', to: 'to-gray-600', fromTint: 'from-gray-500/10', toTint: 'to-gray-600/10', badge: 'bg-gray-500/20 text-gray-400' }
 })
 
-const UNKNOWN = Object.freeze({ icon: 'Music', from: 'from-gray-500', to: 'to-gray-600', fromTint: 'from-gray-500/10', toTint: 'to-gray-600/10' })
+/** icon of the closed list -> the name the Icon of the site draws it by. */
+export const ICON_NAMES = Object.freeze({
+    sparkles: 'Sparkles', 'trending-up': 'TrendingUp', award: 'Award', user: 'User', compass: 'Compass',
+    'trending-down': 'TrendingDown', disc: 'Disc', music: 'Music', headphones: 'Headphones', flame: 'Flame'
+})
+
+/** The look of each recipe of the code (the owner may change it in the Painel). */
+export const CODE_LOOKS = Object.freeze({
+    'mjrp-balanced-cascade': { color: 'amber', icon: 'sparkles' },
+    'top-n-popular': { color: 'green', icon: 'trending-up' }, // Spotify green
+    'top-n-acclaimed': { color: 'rose', icon: 'award' }, // BestEverAlbums red and orange
+    'top-n-user': { color: 'sky', icon: 'user' }, // the person's blue
+    'deep-cuts': { color: 'violet', icon: 'compass' }, // F92: digging past the hits
+    'least-played': { color: 'teal', icon: 'trending-down' } // F92: the opposite of the top
+})
+
+const UNKNOWN = Object.freeze({ color: 'gray', icon: 'music' })
 
 /**
- * @param {string} id - id of the recipe
- * @returns {{ icon: string, from: string, to: string, fromTint: string, toTint: string }}
+ * The classes and the icon of a look of the closed lists (an unknown colour or icon is gray, the music note).
+ * @param {{ color: string, icon: string }} look
+ * @returns {{ icon: string, from: string, to: string, fromTint: string, toTint: string, color: string }}
  */
-export const recipeLooksOf = (id) => LOOKS[id] || UNKNOWN
+export function looksOf(look) {
+    const color = COLORS[look?.color] ? look.color : 'gray'
+    const { from, to, fromTint, toTint } = COLORS[color]
+    return { icon: ICON_NAMES[look?.icon] || 'Music', from, to, fromTint, toTint, color }
+}
+
+/** The look of a recipe of the code by its id. */
+export const recipeLooksOf = (id) => looksOf(CODE_LOOKS[id] || UNKNOWN)
 
 /**
- * The class of the little label on a card: amber for the recommended one, then by the code the recipe carries.
- * @param {{ badge?: string, isRecommended?: boolean }} recipe
+ * The class of the little label on a card: the colour of the source (SPOTIFY green, BEA rose), else the colour of the recipe at 20 %.
+ * It never says «recommended»: that is the one badge of the screen (F92, REQ-03).
+ * @param {{ badgeKind?: string|null, color?: string }} recipe
  * @returns {string}
  */
-export function badgeClassOf({ badge, isRecommended }) {
-    if (isRecommended) return 'bg-amber-400/20 text-amber-400 font-bold'
-    if (badge === 'SPOTIFY') return 'bg-green-500/20 text-green-400 font-semibold'
-    if (badge === 'BEA') return 'bg-rose-500/20 text-rose-400 font-semibold'
-    if (badge === 'TOP 3') return 'bg-orange-500/20 text-orange-400'
-    if (badge === 'TOP 5') return 'bg-blue-500/20 text-blue-400'
-    return 'bg-gray-500/20 text-gray-400'
+export function badgeClassOf({ badgeKind, color }) {
+    if (badgeKind === 'spotify') return 'bg-green-500/20 text-green-400 font-semibold'
+    if (badgeKind === 'bea') return 'bg-rose-500/20 text-rose-400 font-semibold'
+    return (COLORS[color] || COLORS.gray).badge
 }
 
 /**
  * The class of a card by its state: the chosen one has the ring and the gradient of its recipe, the recommended one that is not chosen is amber.
  * @param {{ isSelected: boolean, isRecommended: boolean }} state
- * @param {ReturnType<typeof recipeLooksOf>} looks
+ * @param {ReturnType<typeof looksOf>} looks
  * @returns {string}
  */
 export function cardClassOf({ isSelected, isRecommended }, looks) {
@@ -53,10 +76,24 @@ export function cardClassOf({ isSelected, isRecommended }, looks) {
     return 'border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10'
 }
 
+/** Which source colours the badge: a recipe of blocks by its own source, a recipe of the code by the code it carries. */
+const KIND_OF_BADGE = Object.freeze({ SPOTIFY: 'spotify', BEA: 'bea' })
+const badgeKindOf = (recipe) => (recipe.definition ? recipe.definition.source : KIND_OF_BADGE[recipe.badge] ?? null)
+
 /**
- * The recipes of the registry (algorithms/index.js `getAllAlgorithms()`) as the cards take them: in the order of the registry, with what a
- * card needs besides the words.
- * @param {Array<{ id: string, badge?: string, isRecommended?: boolean }>} algorithms
- * @returns {Array<{ id: string, badge?: string, isRecommended: boolean, looks: ReturnType<typeof recipeLooksOf> }>}
+ * The recipes of the catalog (algorithms/recipeCatalog.js) as the cards take them: what a card needs, the texts the owner published
+ * (the screen says the others by the dictionary).
+ * @param {Array<{ id: string, isRecommended?: boolean, look?: { color: string, icon: string }, badge?: string, definition?: { source: string }|null, texts?: Record<string, Record<string, string>>, fromCode?: boolean }>} recipes
  */
-export const recipesOf = (algorithms) => algorithms.map(({ id, badge, isRecommended }) => ({ id, badge, isRecommended: Boolean(isRecommended), looks: recipeLooksOf(id) }))
+export const cardsOf = (recipes) => recipes.map((recipe) => {
+    const looks = looksOf(recipe.look)
+    return {
+        id: recipe.id,
+        isRecommended: Boolean(recipe.isRecommended),
+        looks,
+        badgeClass: badgeClassOf({ badgeKind: badgeKindOf(recipe), color: looks.color }),
+        hasBadge: Boolean(recipe.badge) || !recipe.fromCode,
+        texts: recipe.texts || {},
+        fromCode: recipe.fromCode !== false
+    }
+})

@@ -95,13 +95,13 @@ describe('the texts by screen, English and Portuguese side by side', () => {
         expect(text('[data-screen="albums"] .cms-n')).toBe('2')
     })
 
-    it('changes screen through the kit navigation, and the menu keeps switches and recipes for later, turned off', async () => {
+    it('changes screen through the kit navigation, and the menu keeps the switches for later, turned off (the recipes came with F92)', async () => {
         const { app, click, props } = await show()
         await click('[data-screen="blend"]')
         expect([...app.querySelectorAll('.cms-row')].map((row) => row.getAttribute('data-key'))).toEqual(['blend.title'])
         expect(props.went).toEqual([{ path: 'blend', replace: true }])
         expect(app.querySelector('[data-key="blend.title"] [data-tag="live"]')?.textContent).toBe('live')
-        expect([...app.querySelectorAll<HTMLButtonElement>('[data-later]')].map((button) => button.disabled)).toEqual([true, true])
+        expect([...app.querySelectorAll<HTMLButtonElement>('[data-later]')].map((button) => button.disabled)).toEqual([true])
     })
 
     it('finds a text by the word, on every screen, and says when nothing has it', async () => {

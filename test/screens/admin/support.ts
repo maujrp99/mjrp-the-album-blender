@@ -14,6 +14,9 @@ import { fixedCrateOf } from '../../../public/js/screens/admin/fixedCrate'
 import { fillEntryPage } from '../../../scripts/entryPage.mjs'
 import { readFileSync } from 'node:fs'
 import type { CrateRead, CrateSaveAnswer, CrateStore } from '../../../public/js/screens/admin/crateStore'
+import type { RecipesRead, RecipesSaveAnswer, RecipesStore } from '../../../public/js/screens/admin/recipesStore'
+import type { Dictionary } from '../../../public/js/screens/admin/recipesModel'
+import { catalogOf, codeCatalog } from '../../../public/js/algorithms/recipeCatalog.js'
 import { albumBlenderPorts, kitTexts, type ContentStore, type SaveAnswer, type Stored } from '../../../public/js/screens/admin/kitPorts'
 import type { Dict, Locale } from '../../../public/js/screens/admin/model'
 import type { TranslateAsk, TranslateReason } from '../../../public/js/screens/admin/translate'
@@ -145,8 +148,49 @@ export function fakeCrate(options: CrateOptions = {}): { store: FakeCrate; searc
     return { store, search }
 }
 
+/** The recipes as nothing published: the code's (F92). */
+export function recipesRead(over: Partial<RecipesRead> = {}): RecipesRead {
+    return { catalog: codeCatalog('not_found') as RecipesRead['catalog'], rev: 0, source: 'code', allowed: true, ...over }
+}
+
+export interface FakeRecipes extends RecipesStore {
+    saves: Array<{ loadedRev: number; recipes: object }>
+}
+
+export interface RecipesOptions {
+    start?: RecipesRead
+    read?: () => Promise<RecipesRead>
+    /** What a save answers instead of «saved» (once; the next save goes through). */
+    answer?: (ask: { loadedRev: number; recipes: object }) => Promise<RecipesSaveAnswer>
+}
+
+/** The site's words of a recipe of the code, as the Painel starts from them: «<id> · <field> · <language>». */
+export const recipeWords: Dictionary = (id, field, locale) => `${id} · ${field} · ${locale}`
+
+export function fakeRecipes(options: RecipesOptions = {}): { store: FakeRecipes; dictionary: Dictionary; copyMark: { pt: string; en: string } } {
+    let now = options.start ?? recipesRead()
+    let answer = options.answer
+    const store: FakeRecipes = {
+        saves: [],
+        read: options.read ?? (async () => now),
+        async save(ask) {
+            store.saves.push(ask)
+            if (answer) {
+                const once = answer
+                answer = undefined
+                return once(ask)
+            }
+            const stored = { _schemaVersion: 1, rev: ask.loadedRev + 1, ...ask.recipes }
+            now = { ...now, catalog: catalogOf(stored) as RecipesRead['catalog'], rev: stored.rev, source: 'published' }
+            return { status: 'saved', rev: now.rev, catalog: now.catalog }
+        },
+    }
+    return { store, dictionary: recipeWords, copyMark: { pt: ' (cópia)', en: ' (copy)' } }
+}
+
 export interface PropsOptions extends FakeOptions {
     crate?: CrateOptions
+    recipes?: RecipesOptions
     section?: PanelProps['section']
     site?: SiteState
     translate?: (ask: TranslateAsk) => Promise<KitResult<string>>
@@ -157,7 +201,7 @@ export interface PropsOptions extends FakeOptions {
     onSiteState?: PanelProps['onSiteState']
 }
 
-export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate } } {
+export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes } } {
     const store = fakeStore(options)
     const translate = options.translate ?? (async (ask) => ({ ok: true as const, value: `[${ask.target}] ${ask.text}` }))
     const navigation = memoryNavigation(options.screen ?? 'albums')
@@ -168,7 +212,7 @@ export function panelProps(options: PropsOptions = {}): PanelProps & { store: Fa
     })
     return {
         store, ports, translate, check, went: navigation.went, guardLeave: options.guardLeave,
-        crate: fakeCrate(options.crate), section: options.section,
+        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), section: options.section,
         kindOf: (key) => (key === 'start.lead' ? 'rich' : 'plain'),
         siteState: options.siteState ?? (() => options.site ?? { source: 'published', reason: 'read', rejected: [] }),
         onSiteState: options.onSiteState,

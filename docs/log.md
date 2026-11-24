@@ -2,11 +2,36 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 18:47] review — F92: segunda reconferência visual (UAT-318 a UAT-323, faixas longas, prévia numa série): passa, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel-2.md` (`verdict: pass`, `p0: 0`, fechado), sobre f7ff1f3 trazido para o ramo do juiz: 1280 e 390, Chromium e WebKit, português; Apple, Spotify e o Firebase de produção nunca alcançados, nenhuma chave na evidência. UAT-318 a UAT-323 consertadas na tela e fechadas (recheck independente). O filtro «Tirar faixas mais longas que …» (REQ-13) espelha o das curtas; a prévia numa série de 3 álbuns (REQ-14) mantém os selos entra / fica de fora. Nenhuma issue nova.
+Nota: `reports/evidence/F92/raw/browser-proof-*.json` (aac4d2c) ainda guarda a chave web do Firebase num endereço.
+
+## [2026-11-24 18:37] review — F92: a segunda reconferência visual (UAT-318 a UAT-323, o filtro das faixas longas e a prévia numa série) começou
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel-2.md` em `verdict: running`; o ramo da feature (f7ff1f3) trazido para o do juiz.
+
 ## [2026-11-24 17:50] decision — F99: o protótipo v1 da fonte própria com IA aprovado; no celular, abas
 
 **Branch:** wip/f99-ai-source-prototype
 
 O MJRP: «1. Aprovado 2. Abas». Registro em info-arch.md § Protótipos aprovados, com os estados em `shows::`. Comparador: https://claude.ai/artifact/2aVnF9hxooU3GWFGwPJoeW.
+
+## [2026-11-24 17:48] step — UAT-318 a 323 marcadas consertadas; uma chave na evidência do juiz encoberta; o teto de peso e um teste que corria contra si mesmo (F92)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+As seis issues do juiz do Painel marcadas «fixed» no uat.md, com o commit 034827b e a prova. O sensor de credenciais achou uma chave de API do Google (a configuração web) gravada na evidência do juiz (`reports/evidence/F92/panel-recheck/eyes/eyes.json`): encoberta no arquivo, sem ser lida. O teto de peso refeito pela regra (main 202.826 B, background 96.815 B). O teste das exportações da tela de playlists esperava a janela do Spotify, que o substituto do teste abre depois de uma importação dinâmica: passava ou falhava pela sorte (reproduzido no commit anterior); agora espera por ela. Suíte inteira (6128), eslint, regras (64) e peso verdes.
+
+## [2026-11-24 17:32] step — os achados do juiz do Painel de receitas consertados (F92, UAT-318 a UAT-323)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+O título do Painel a 24 px no celular, e «Os blocos de Deep cuts» numa linha (UAT-318); a borda nas setas da ordem e no − / + do construtor (UAT-319); o selo da prévia numa linha (UAT-320); «Salvar» ligado com nada publicado ou com a leitura falha, como no protótipo (UAT-321); o menu na ordem do protótipo, «Funções · depois» antes de «Receitas da Mistura» (UAT-322); a confirmação com marcadores (UAT-323). O info-arch.md dizia que «Deep cuts» e «As menos ouvidas» nascem escondidas: acertado para o desvio do REQ-04 (TASK-02). Testes do Painel e a prova no navegador (Chromium e WebKit, 1280 e 390: 148 de 148).
 
 ## [2026-11-24 17:31] step — F99: protótipo v1 da tela «Fonte própria, com IA» (conversa à esquerda, prévia à direita) e o comparador com o construtor de hoje
 
@@ -17,6 +42,19 @@ Pedido do MJRP de 2026-11-24 («todo o lado esq do print, vira um chat e todo o 
 ## [2026-11-24 17:31] review — mjrp-critiquing-ux-ui: F99, protótipo v1 da fonte própria com IA · passa (P0 0)
 
 - Relatório: `reports/audits/2026-11-24-f99-ai-source-ux-audit.md` · P0 0 · P1 1 · P2 3 · quem julgou: troca de chapéu. Dois achados corrigidos na mesma passada («nota» com dois sentidos virou «pontos»; «Recomeçar» pede confirmação). O P1 é a forma do celular (duas abas), decisão do MJRP.
+
+## [2026-11-24 17:28] step — as faixas mais longas fora e a prévia do construtor numa série de exemplo (F92, REQ-13 e REQ-14)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+Uma receita de blocos pode tirar as faixas mais longas que L segundos (`maxSeconds`, 0 a 1800; 0: nada sai); com as duas exclusões ligadas, L passa de S ou a definição é recusada inteira. Vale no validador único, no motor e no construtor («Tirar faixas mais longas que …», ao lado das curtas). As regras do banco não conferem os blocos de uma receita: não mudaram, e o MJRP não precisa publicá-las de novo. A prévia do construtor roda a receita numa série de exemplo de três álbuns (OK Computer, The Velvet Underground & Nico, Wish You Were Here): por álbum o que entra, é pulado ou fica fora (sem dado, curta, longa), e a playlist que sai da série (faixas e duração), feita pela própria receita. Prova no navegador, Chromium e WebKit a 1280 e 390: 120 de 120. Tipos, eslint, vitest (6127), regras (64) e o peso (medido + 150 B) verdes. TASK-13 e TASK-14 marcadas.
+
+## [2026-11-24 17:09] review — F92: reconferência visual independente das receitas no Painel, do construtor e do menu do Blend: não passa, 0 P0 · 1 P1 · 5 P2
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel.md` (`verdict: fail`, `p0: 0`): o ramo `claude/f92-recipes-in-the-panel` (d47936e) contra `design/proposals/f92-recipes/prototype-v1.html`, 1280 e 390, Chromium e WebKit, em português; sensor do kit (configs em `reports/evidence/F92/panel-recheck/run/`) e olhos e mãos (`eyes.mjs`), Apple, Spotify e o Firebase de produção nunca alcançados. UAT-313 a UAT-317 consertadas na tela e fechadas (recheck independente). Abertas, `fixing (F92)`: UAT-318 (P1, o título do Painel no celular em 28 px, aprovado 24), UAT-319 a UAT-323 (P2: setas e − / + sem moldura, selo da prévia em duas linhas, «Salvar» desligado com nada publicado, ordem do menu do Painel, confirmação sem marcadores).
+Fora da F92, não consertado: o número da duração do Blend («60m», `#blend-duration-display`, caixa `w-12`) passa 13 px da caixa no computador; e `info-arch.md` ainda diz que Deep cuts e As menos ouvidas nascem escondidas, contra o desvio decidido (TASK-02).
 
 ## [2026-11-24 17:07] decision — F99 criada: a fonte de ranking própria, criada conversando com a IA, numa tela própria (S-81)
 
@@ -29,6 +67,48 @@ O MJRP, olhando o construtor de receitas: «acho que a tela tá muito cheia pra 
 **Branch:** main
 
 O MJRP olhou a pré-visualização («Está ok») e pediu: «se tem o tirar as faixas mais curtas, tem que ter tb tirar as faixas mais longas!» e «como que fica pra N albuns, pq o algoritmo é aplicado em seires e nao em 1 apenas». Viraram REQ-13 e REQ-14, com TASK-13 e TASK-14, no ramo `claude/f92-recipes-in-the-panel` antes de publicar.
+
+## [2026-11-24 16:57] step — F92: o MJRP publicou as regras das receitas (`published/recipes`)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+O MJRP rodou `firebase deploy --only firestore:rules` do ramo: «released rules firestore.rules to cloud.firestore». O Painel já salva receitas em produção e na pré-visualização.
+
+## [2026-11-24 16:53] step — F92: o Painel de receitas na pré-visualização
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+`deploy-preview.sh`: «Preview published: branch claude/f92-recipes-in-the-panel, commit d47936e, channel staging.» Usa os dados de produção: salvar receitas no Painel espera o MJRP publicar as regras do ramo.
+
+## [2026-11-24 16:47] review — F92: a reconferência visual independente das receitas no Painel e no menu do Blend começou
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel.md` em `verdict: running`.
+
+## [2026-11-24 16:46] step — F92: a main (com a F98 publicada) trazida para o ramo do Painel de receitas; orçamento de peso medido de novo
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+O orçamento conflitou: ficou o da main, medido no build de publicação (main 202.674 B, depois da primeira tela 267.347 B); tetos à medida + 150 B.
+
+## [2026-11-24 16:45] step — a prova no navegador das receitas na tela de Blend e no Painel, o teto de peso e as tarefas fechadas (F92)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+No site construído, Chromium e WebKit a 1280 e 390 px: 108 de 108 (`reports/evidence/F92/panel/browser-proof.txt`). A tela de Blend sem nada publicado é a de hoje; com uma lista publicada, só as visíveis na ordem do dono e um só «★ RECOMMENDED»; o pulo de Deep Cuts como no protótipo. No Painel, a recomendada não se esconde, a ordem pelo teclado, «Configurar», o construtor, o «Salvar», e a tela de Blend mostrando o que o Painel salvou. Apple, Spotify e o Firebase de produção abortados; o banco respondido por um substituto local. O teto de peso refeito pela regra (medido + 150 B: main 201.500 B, background 92.643 B). TASK-05, 06, 08 e 12 marcadas; UAT-313 a 317 consertadas. Suítes: tipos, eslint, vitest (6015), regras no emulador (64) e o peso, verdes; o doctor segue vermelho por 4 erros que não são deste ramo (a cópia do kit do admin, o ## Now do MEMORY.md e o board).
+
+## [2026-11-24 16:42] step — a seção «Receitas da Mistura» do Painel e o construtor de receitas por blocos (F92)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+A seção nova do Painel, como no protótipo v1 aprovado: aparecer ou esconder (a recomendada não se esconde e diz por quê), a ordem por arrastar e pelas setas, uma só recomendada, «Configurar» com os textos nos dois idiomas, a cor e o ícone das listas fechadas, os ingredientes e onde cada um começa, o cartão como a tela de Blend o desenha; o «Salvar» que confirma o que vai ao ar e publica `published/recipes`, com o valor anterior no cmsWork. O construtor: «Em branco» ou «Uma cópia de», os limites (pular 0 a 10, pegar 1 a 10, pular + pegar até 15), o nome pedido, a prévia num álbum de exemplo pelo motor único, a receita nova escondida no fim da lista. TASK-06 e TASK-08.
+
+## [2026-11-24 16:41] step — o catálogo de receitas, a regra única de desempate e o rascunho das regras de published/recipes conferidos (F92)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+O trabalho guardado sem conferência em ae2226b foi conferido e acertado: o validador do documento `published/recipes` abaixo da complexidade 10, o repositório sem o nome `document`, os testes «igual a antes» com as duas mudanças de propósito declaradas (o selo da equilibrada «BALANCED», o selo «USER» na cor da receita), os ícones que a lista fechada pedia e o site não tinha (a seta para baixo de «As menos ouvidas», UAT-317). O rascunho das regras de `published/recipes` (leitura pública, escrita do administrador, nenhuma receita apagada, a recomendada visível) tem o seu caso no emulador; o MJRP publica as regras. TASK-05 e TASK-12.
 
 ## [2026-11-24 15:53] step — F98: a exportação para o Apple Music que diz por que falhou, publicada em produção
 
@@ -53,6 +133,12 @@ O MJRP: «nao precisa de juiz, vamos fazer o merge». O orçamento de peso confl
 **Branch:** main
 
 Pedido do MJRP: «Pode publicar as novas receitas pls». Juiz visual independente: `fail` sem P0 (1 P1, 4 P2 → UAT-313..317, fixing F92). Merge `wip/f92-deep-cuts-judge` (c62a367; uat-check com `--no-reservations`: ninguém mais usa UAT-313..317). `deploy-site.sh`: «Site published from main (c62a367).» EXIT=0. Servidor não mudou. O construtor do Painel de receitas foi interrompido; o trabalho dele ficou guardado em `claude/f92-recipes-in-the-panel` (ae2226b, sem conferência).
+
+## [2026-11-24 13:15] step — trabalho em curso do Painel de receitas guardado (F92), o agente foi interrompido
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+O construtor do catálogo, da seção Receitas do Painel, do construtor de blocos e da regra única de desempate (TASK-05, 06, 08, 12) parou no meio, quando um comando do orquestrador foi interrompido. Os arquivos mexidos foram guardados neste commit como estavam, sem conferência (testes, tipos e lint não rodaram): é um ponto de retomada, não uma entrega.
 
 ## [2026-11-24 13:05] review — F92 («Deep cuts», «As menos ouvidas», o controle de pulo): reconferência visual independente — fail, 0 P0, 1 P1, 4 P2
 

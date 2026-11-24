@@ -4,6 +4,7 @@
  *
  *   published/site                  the switches (F93)
  *   published/texts_en, texts_pt    { _schemaVersion, rev, texts: { key: text }, previous?: { key: old text | null } }
+ *   published/recipes               the recipes of the blend (F92; shared/content/recipes.js; saved by PublishedRecipesRepository.js)
  *   cmsAdmins/{uid}                 { role } - created by the owner in the console, read by the person alone
  *   cmsWork/save_texts_<language>   { _schemaVersion, doc, rev, keys, updatedBy, updatedAt } - who saved, and when
  *   cmsWork/<id>                    the Painel's own work (the approvals of the Portuguese)
@@ -50,6 +51,11 @@ export class PublishedContentRepository {
      */
     async readTexts(language) {
         return this.read(PUBLISHED, textsId(language))
+    }
+
+    /** The recipes of the blend (F92): read by the Blend screen when it opens. Same answer as readTexts. */
+    async readRecipes() {
+        return this.read(PUBLISHED, 'recipes')
     }
 
     /** The site document (the switches). Same answer as readTexts. */

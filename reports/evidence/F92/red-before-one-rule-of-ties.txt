@@ -1,0 +1,8 @@
+     → expected [ 'St1', 'St3', 'St2' ] to deeply equal [ 'St1', 'St3' ]
+     → expected [ 'Rt1' ] to deeply equal [ 'Rt2' ]
+     → expected [ 'Nt2' ] to deeply equal [ 'Nt1' ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  test/algorithms/blockRecipes.test.js > equivalence of the three «Top N» recipes and their form in blocks (REQ-05) > REQ-12 (a): a track with no data in the source never enters, not even to fill the N asked - in a «Top N» as in the blocks
+ FAIL  test/algorithms/blockRecipes.test.js > equivalence of the three «Top N» recipes and their form in blocks (REQ-05) > REQ-12 (b): a tie on the Spotify popularity is broken by the BestEverAlbums rating, in a «Top N» and in the blocks alike
+ FAIL  test/algorithms/blockRecipes.test.js > equivalence of the three «Top N» recipes and their form in blocks (REQ-05) > REQ-12 (b): with no BestEverAlbums rating, the tie goes by the order of the track on the album
+      Tests  3 failed | 30 passed (33)

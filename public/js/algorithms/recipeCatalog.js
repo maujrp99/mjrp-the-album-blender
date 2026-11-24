@@ -1,0 +1,110 @@
+/**
+ * recipeCatalog - the catalog of the recipes of the blend (F92, REQ-02, REQ-03, REQ-07; the plan's `recipeCatalog`): the recipes of the
+ * code (the registry, algorithms/index.js) and the document the owner publishes in the Painel (`published/recipes`,
+ * shared/content/recipes.js) in ONE model. The Blend screen and the panel to generate again draw it and never import the registry
+ * (test/architecture/screensDrawTheRecipeCatalog.test.js); the generation makes every recipe through it, by the one engine.
+ *
+ * Without a document, or with one the validator refuses, the catalog is the code: the Blend screen is today's. With one, its order, which
+ * are shown, the ONE recommended, the look, the ingredients and where they start, the texts, and the blocks of a recipe made of blocks.
+ * A recipe of the code the document does not know (added to the code after the save) comes at the end, hidden: a new recipe is born hidden.
+ *
+ * An entry:
+ *   { id, fromCode, origin: 'code'|'blocks', visible, isRecommended, badge?, look: { color, icon }, texts, shown, start, definition, skipRange }
+ */
+import { getAllAlgorithms, getAlgorithm, createAlgorithm } from './index.js'
+import { BlockRecipeAlgorithm } from './BlockRecipeAlgorithm.js'
+import { readRecipesDocument } from '@shared/content/recipes.js'
+import { validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
+import { CODE_LOOKS } from '../models/recipeLooks.js'
+import { ingredientsOf, shownOf, skipRangeOf } from '../models/recipeIngredients.js'
+import { recipeTextOf } from '../models/recipeTexts.js'
+
+export { recipeTextOf }
+
+const GRAY = Object.freeze({ color: 'gray', icon: 'music' })
+const checkedDefinition = (definition) => {
+    const result = definition ? validateRecipeDefinition(definition) : null
+    return result?.ok ? result.definition : null
+}
+
+/** A recipe of the code made of blocks (its blocks may change in the Painel); the «Top N» have a fixed definition, not blocks to change. */
+const madeOfBlocks = (id) => getAlgorithm(id)?.prototype instanceof BlockRecipeAlgorithm
+
+/** The recipes of the code, as the validator of the document takes them: which are made of blocks. */
+export const codeRecipesShape = () => Object.fromEntries(getAllAlgorithms().map(({ id }) => [id, { blocks: madeOfBlocks(id) }]))
+
+function codeEntry({ id, badge, isRecommended }) {
+    const definition = madeOfBlocks(id) ? { ...getAlgorithm(id).definition } : null
+    const shown = ingredientsOf(id)
+    return {
+        id, badge, fromCode: true, origin: definition ? 'blocks' : 'code', visible: true, isRecommended: Boolean(isRecommended),
+        look: { ...(CODE_LOOKS[id] || GRAY) }, texts: {}, shown, start: {}, definition,
+        skipRange: shown.skip ? skipRangeOf(definition) : null
+    }
+}
+
+/** The catalog of the code: today's Blend screen. `reason` says why the document was not used. */
+export function codeCatalog(reason = 'not_found') {
+    const recipes = getAllAlgorithms().map(codeEntry)
+    const recommended = recipes.find(recipe => recipe.isRecommended)?.id ?? recipes[0]?.id ?? null
+    return { source: 'code', reason, recommended, recipes: recipes.map(recipe => ({ ...recipe, isRecommended: recipe.id === recommended })) }
+}
+
+/** A recipe of the document over what the code says of it (or over nothing, a recipe the owner made). */
+function publishedEntry(id, published, code) {
+    const definition = checkedDefinition(published.definition) ?? code?.definition ?? null
+    const shown = shownOf(published.shown, Boolean(definition))
+    return {
+        id, badge: code?.badge, fromCode: Boolean(code), origin: definition ? 'blocks' : 'code', visible: published.visible, isRecommended: false,
+        look: { ...published.look }, texts: published.texts, shown, start: { ...published.start }, definition,
+        skipRange: shown.skip ? skipRangeOf(definition) : null
+    }
+}
+
+/**
+ * The catalog from what was read of `published/recipes`.
+ * @param {Object|null|undefined} data - the document, null when there is none, undefined when the read did not end
+ * @param {string} [why] - why there is no document to read: `not_found` (default), `timeout`, `failed`
+ */
+export function catalogOf(data, why = 'not_found') {
+    if (data === null || data === undefined) return codeCatalog(why)
+    const document = readRecipesDocument(data, { code: codeRecipesShape() })
+    if (!document.ok) return codeCatalog('bad_document')
+    const code = new Map(codeCatalog().recipes.map(recipe => [recipe.id, recipe]))
+    const recipes = document.order.map(id => publishedEntry(id, document.recipes[id], code.get(id)))
+    // a recipe of the code the document does not know is born hidden, at the end
+    for (const [id, entry] of code) if (!document.recipes[id]) recipes.push({ ...entry, visible: false, isRecommended: false })
+    return {
+        source: 'published', reason: 'read', rev: document.rev, recommended: document.recommended,
+        recipes: recipes.map(recipe => ({ ...recipe, isRecommended: recipe.id === document.recommended }))
+    }
+}
+
+/** The recipes the Blend screen offers: the visible ones, in the owner's order. */
+export const visibleRecipes = (catalog) => catalog.recipes.filter(recipe => recipe.visible)
+
+/**
+ * What a generation is handed besides the ingredients, so that it runs TODAY's definition of the recipe (REQ-07): its blocks, whether its
+ * skip may move and, for a recipe the owner made, its name. Nothing for a fixed recipe of the code.
+ */
+export function runOf(recipe, locale) {
+    if (!recipe?.definition) return {}
+    const run = { definition: checkedDefinition(recipe.definition), adjustableSkip: Boolean(recipe.shown?.skip && recipe.skipRange) }
+    if (!recipe.fromCode) run.recipeName = recipeTextOf(recipe, 'name', locale) || recipe.id
+    return run
+}
+
+/**
+ * The algorithm of a generation, always by the one engine: a recipe of the code is its class (a recipe made of blocks with today's
+ * blocks); a recipe the owner made is the recipe made of blocks itself. null for a recipe nobody knows.
+ * @param {{ algorithmId: string, definition?: Object, adjustableSkip?: boolean, recipeName?: string }} config
+ */
+export function createRecipeAlgorithm(config) {
+    const definition = checkedDefinition(config.definition)
+    if (getAlgorithm(config.algorithmId)) {
+        const blocks = madeOfBlocks(config.algorithmId) && definition ? { definition, ...(typeof config.adjustableSkip === 'boolean' ? { adjustableSkip: config.adjustableSkip } : {}) } : {}
+        return createAlgorithm(config.algorithmId, blocks)
+    }
+    if (!definition) return null
+    return new BlockRecipeAlgorithm({ definition, adjustableSkip: Boolean(config.adjustableSkip), title: config.recipeName })
+}
