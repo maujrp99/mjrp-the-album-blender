@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: In Progress
 lane: standard
 solution_type: feature
 imports: ["[[S-81-create-a-ranking-source-by-chatting-with-ai]]"]

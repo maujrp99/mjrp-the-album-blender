@@ -2,7 +2,7 @@
 **Approved**: pendente (em esboço)
 
 ## Pre-Implementation
-- [ ] o protótipo da tela (chat à esquerda, prévia na série à direita), num comparador publicado, aprovado pelo MJRP
+- [x] o protótipo da tela (chat à esquerda, prévia na série à direita), num comparador publicado, aprovado pelo MJRP · evidência: design/proposals/f99-ai-source/prototype-v1.html; info-arch.md § Protótipos aprovados; o MJRP, 2026-11-24 17:50: «1. Aprovado 2. Abas»
 - [ ] a crítica da proposta de arquitetura e as três decisões do MJRP (§ 9)
 
 ## Implementation

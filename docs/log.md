@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 17:50] decision — F99: o protótipo v1 da fonte própria com IA aprovado; no celular, abas
+
+**Branch:** wip/f99-ai-source-prototype
+
+O MJRP: «1. Aprovado 2. Abas». Registro em info-arch.md § Protótipos aprovados, com os estados em `shows::`. Comparador: https://claude.ai/artifact/2aVnF9hxooU3GWFGwPJoeW.
+
 ## [2026-11-24 17:31] step — F99: protótipo v1 da tela «Fonte própria, com IA» (conversa à esquerda, prévia à direita) e o comparador com o construtor de hoje
 
 **Branch:** wip/f99-ai-source-prototype

@@ -9,7 +9,7 @@
 > Página de entrada (F80), rodada 3 · v4, 2026-11-21: design/inception/splash-menu-bar-v4.html (o ritmo da rolagem: histórias mais curtas e uma vinheta viva por história; a abertura com título curto e linha menor); nenhuma aprovada; gerador design/proposals/f80-splash/home-menu/build_v4.mjs; mesmo comparador
 > O menu do topo do app (F88), rodada 1 de desenho, 2026-11-21: dois níveis, design/inception/f88-top-menu-elevar-v1.html e design/inception/f88-top-menu-transformar-v1.html, com o menu de hoje como «Referência»; nenhum aprovado; comparador https://claude.ai/artifact/AtUiGYy1YAL9iLd58yJ3aF (cópia local design/proposals/f88-top-menu/comparator.html; gerador design/proposals/f88-top-menu/build/)
 > As receitas da mistura (F92), rodada 1 de desenho, 2026-11-24: design/proposals/f92-recipes/prototype-v1.html (a tela de Blend no computador e no celular, a seção «Receitas da Mistura» do Painel e o construtor de receita, cada uma com hoje ao lado); nenhuma aprovada; § As receitas da mistura (F92)
-> A fonte do ranking própria, com IA (F99), rodada 1 de desenho, 2026-11-24: design/proposals/f99-ai-source/prototype-v1.html (a tela nova do Painel, a conversa à esquerda e a prévia à direita, mais o construtor com a entrada e a saída); comparador design/proposals/f99-ai-source/compare.html, com o construtor de hoje como «Referência»; nenhuma aprovada; § A fonte do ranking própria, com IA (F99)
+> A fonte do ranking própria, com IA (F99), rodada 1 de desenho, 2026-11-24: design/proposals/f99-ai-source/prototype-v1.html (a tela nova do Painel, a conversa à esquerda e a prévia à direita, mais o construtor com a entrada e a saída); comparador design/proposals/f99-ai-source/compare.html, com o construtor de hoje como «Referência»; v1 aprovada pelo MJRP em 2026-11-24 17:50 (§ Protótipos aprovados); § A fonte do ranking própria, com IA (F99)
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -416,6 +416,18 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - Ressalvas: nenhuma dita por ele. **O que ele não respondeu, decidido pelo agente — revisável (dispensa de 2026-11-19):** a cor A (o degradê declarado `#f97316 → #dc2626`, sem a terceira parada; a prévia B não foi escolhida e fica fora); os padrões D1 a D9 como a v2 mostra; «Compendiums» mantido; o texto sobre o fogo como a v2 mostra (branco a 19 px, peso 800); o texto em inglês é proposta do agente, não copy deck. Arrastar para mudar a ordem fica fora (↑ ↓ basta).
 - shows:: [[#^home-empty]], [[#^home-typing]], [[#^home-searching]], [[#^home-discography]], [[#^home-dock-one]], [[#^home-albums-chosen]], [[#^home-dock-many]], [[#^home-dock-reorder]], [[#^home-dock-removed-undo]], [[#^home-paste-list]], [[#^home-paste-report]], [[#^home-artist-not-found]], [[#^home-catalog-error]], [[#^home-name-missing]], [[#^home-creating]], [[#^home-created]], [[#^home-create-failed]], [[#^home-guest]]
 - Mudou em relação à versão anterior: primeira versão aprovada da Home. Nenhum requisito apontava para os estados da Home antes deste registro; a S-61 passa a apontar (Pronto para construir).
+
+### Fonte própria com IA (F99) · v1
+- Ferramenta: HTML à mão (`design/proposals/f99-ai-source/prototype-v1.html`) · Referência: comparador https://claude.ai/artifact/2aVnF9hxooU3GWFGwPJoeW · Cópia: design/proposals/f99-ai-source/compare.html
+- reference_kind:: prototype
+- reference_path:: design/proposals/f99-ai-source/prototype-v1.html
+- Auditoria: reports/audits/2026-11-24-f99-ai-source-ux-audit.md — veredito: passa, 0 P0; o P1 (a forma no celular) decidido por ele
+- Aprovado por: MJRP em 2026-11-24, 17:50
+- Palavras do humano: «1. Aprovado 2. Abas»
+- Como foi entendido: aprova a v1 (a tela nova do Painel, a conversa à esquerda e a prévia numa série à direita; no construtor, a entrada pela ficha «Uma fonte própria, criada com IA» e a fonte salva como ficha do bloco 1), nas duas larguras (1280 e 390), com os estados em `shows::`; no celular, conversa e prévia em duas abas, com o ponto na «Prévia» quando chega versão nova.
+- Ressalvas: nenhuma dita por ele. Decidido pelo agente, revisável: «lado B» lido como a metade do álbum (a linguagem fechada ainda não diz isso: vai à proposta de arquitetura); os 3 P2 da auditoria (guia longo no celular, sem estado sem rede, sem lugar para editar ou esconder uma fonte salva) ficam para a construção.
+- shows:: [[#^f99-ai-source-empty]], [[#^f99-ai-source-thinking]], [[#^f99-ai-source-proposal]], [[#^f99-ai-source-proposal-side-b]], [[#^f99-ai-source-refused]], [[#^f99-ai-source-missing-signal]], [[#^f99-ai-source-error]], [[#^f99-ai-source-restart-confirm]], [[#^f99-ai-source-saved]], [[#^f99-ai-source-phone-tabs]], [[#^f99-builder-ai-entry]], [[#^f99-builder-own-source-chosen]]
+- Mudou em relação à versão anterior: primeira versão aprovada.
 
 ## Inventário do protótipo
 
