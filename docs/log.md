@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 20:36] step — F94: o TASK-01 escrito em subtarefas
+
+**Branch:** claude/f94-smooth-transitions
+
+O `tasks.md` da F94 dizia «a escrever depois do desenho aprovado»: o TASK-01 virou nove subtarefas concretas, da maneira C aprovada (a família de movimento num lugar só, a passagem dada ao roteador, a espera com o esqueleto no lugar da linha laranja, a falha sem animação presa, o fogo que corre na barra, o foco e o leitor de tela, a janela do álbum e as folhas, «reduzir movimento», os portões).
+
 ## [2026-11-24 20:33] step — F94: construção começa, a maneira C das transições
 
 **Branch:** claude/f94-smooth-transitions
