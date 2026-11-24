@@ -33,7 +33,6 @@ export interface Builder {
     editing: string | null
     /** What a new one started from: `blank`, or the id of the recipe copied. */
     from: string
-    album: string
     /** «Put on the list» was pressed once: a missing name is said from then on. */
     tried: boolean
 }
@@ -92,9 +91,6 @@ const withSkipSlider = (recipe: RecipeDraft): RecipeDraft => {
     return { ...recipe, shown: ingredientBlocked('skip', recipe) ? others : [...others, 'skip'] }
 }
 
-/** The sample album a recipe is previewed on: one with a track with no data when it reads from the bottom. */
-const albumFor = (recipe: RecipeDraft): string => (recipe.definition?.direction === 'bottom' ? 'vu' : 'okc')
-
 export function useRecipes(deps: RecipesDeps): Recipes {
     const [phase, setPhase] = useState<Phase>('reading')
     const [read, setRead] = useState<RecipesRead | null>(null)
@@ -145,7 +141,7 @@ export function useRecipes(deps: RecipesDeps): Recipes {
         }
     }
 
-    const startBuilder = (recipe: RecipeDraft, editing: string | null, from: string) => setBuilder({ recipe, editing, from, album: albumFor(recipe), tried: false })
+    const startBuilder = (recipe: RecipeDraft, editing: string | null, from: string) => setBuilder({ recipe, editing, from, tried: false })
 
     return {
         phase, read, saved, draft, unsaved, save, said, guard, moved, builder, reread,

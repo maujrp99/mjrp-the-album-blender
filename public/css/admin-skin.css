@@ -247,7 +247,8 @@
 .rcp-stp output { min-width: 40px; text-align: center; font: 700 22px var(--ak-display); }
 .rcp-meter { margin: 0; font-size: 12.5px; color: var(--ak-soft); }
 .rcp-meter.bad { color: var(--ak-err); }
-.rcp-rng { display: flex; align-items: center; gap: 12px; }
+.rcp-rng { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.rcp-rng-l { flex-basis: 100%; font-size: 13px; font-weight: 600; }
 .rcp-rng input { flex: 1; min-height: 44px; accent-color: var(--ak-accent); }
 .rcp-rng output { min-width: 120px; font-weight: 700; }
 .rcp-fixed { padding: 10px 12px; border: 1px dashed var(--ak-line); border-radius: 10px; font-size: 13px; color: var(--ak-soft); }
@@ -259,6 +260,10 @@
 .rcp-pvsum { margin: 0; font-size: 14px; }
 .rcp-pvsum b { font: 700 18px var(--ak-display); }
 .rcp-pvcount { display: flex; flex-wrap: wrap; gap: 6px; }
+.rcp-pvtotal { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--ak-accent-soft); font-size: 13px; }
+.rcp-pvtotal b { font: 700 16px var(--ak-display); }
+.rcp-pvalbum { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--ak-line); }
+.rcp-pvalbum h4 { font: 600 14.5px var(--ak-display); }
 .rcp-pvlist { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
 .rcp-pvr { display: grid; grid-template-columns: 26px minmax(0, 1fr) 64px 104px; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; font-size: 13px; }
 .rcp-pvr .n { color: var(--ak-soft); font: 700 12px var(--ak-mono); text-align: right; }

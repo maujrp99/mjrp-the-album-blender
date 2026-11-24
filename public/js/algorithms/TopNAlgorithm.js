@@ -157,7 +157,7 @@ export class TopNAlgorithm extends BaseAlgorithm {
      * rule of REQ-12 (a track with no data never counts, a tie by the other source, then the album order). The base class run on its own
      * has no source, and «Top N by my own ranking» keeps its fallback: the order of the ranking strategy, every track counting.
      * @param {{ trackCount: number }} opts
-     * @returns {{ source?: string, direction: string, skip: number, take: number, minSeconds: number, countsTracksWithoutData: boolean }}
+     * @returns {{ source?: string, direction: string, skip: number, take: number, minSeconds: number, maxSeconds?: number, countsTracksWithoutData: boolean }}
      */
     blocksFor({ trackCount }) {
         const source = this.constructor.definition?.source

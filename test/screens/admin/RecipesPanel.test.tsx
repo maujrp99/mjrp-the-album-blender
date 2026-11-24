@@ -162,7 +162,37 @@ describe('the builder of a recipe made of blocks (REQ-01, REQ-06, REQ-09)', () =
         expect(app.querySelector('[data-builder="edit"]')).not.toBeNull()
         const nodata = [...app.querySelectorAll('.rcp-pvr[data-fate="nodata"] .tt')].map((cell) => cell.firstChild?.textContent)
         expect(nodata).toEqual(['European Son'])
-        const taken = [...app.querySelectorAll('.rcp-pvr[data-fate="in"] .tt')].map((cell) => cell.firstChild?.textContent)
+        const taken = [...app.querySelectorAll('[data-preview-album="vu"] .rcp-pvr[data-fate="in"] .tt')].map((cell) => cell.firstChild?.textContent)
         expect(taken).toEqual(["The Black Angel's Death Song", 'There She Goes Again', 'Run Run Run'])
+    })
+
+    it('REQ-14: the preview runs the recipe on a sample series: each album, and the playlist that comes out of the whole series', async () => {
+        const { app, click } = await show()
+        await click('[data-act="new-recipe"]')
+        const copy = [...app.querySelectorAll<HTMLButtonElement>('[data-start-from] button')].find((button) => button.textContent?.startsWith('A copy of deep-cuts'))!
+        await open!.act(() => { copy.click() })
+        expect([...app.querySelectorAll('[data-preview-album]')].map((section) => section.getAttribute('data-preview-album'))).toEqual(['okc', 'vu', 'wywh'])
+        const takenOf = (id: string) => [...app.querySelectorAll(`[data-preview-album="${id}"] .rcp-pvr[data-fate="in"] .tt`)].map((cell) => cell.firstChild?.textContent)
+        expect(takenOf('vu')).toEqual(['Femme Fatale', 'Heroin', "All Tomorrow's Parties"])
+        expect(takenOf('wywh')).toEqual(['Have a Cigar', 'Shine On You Crazy Diamond (Parts VI–IX)'])
+        const total = app.querySelector('[data-playlist-tracks]')!
+        expect(total.getAttribute('data-playlist-tracks')).toBe('8')
+        expect(total.textContent).toContain('8 tracks · 48:55')
+    })
+
+    it('REQ-13: «leave out tracks longer than» takes the long ones out before the skip, and a longest not above the shortest is refused', async () => {
+        const { app, act, click } = await show()
+        await click('[data-act="new-recipe"]')
+        const long = app.querySelector('#rcp-long') as HTMLInputElement
+        await act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(long, '600'); long.dispatchEvent(new Event('input', { bubbles: true })) })
+        const longOnes = [...app.querySelectorAll('[data-preview-album="wywh"] .rcp-pvr[data-fate="long"] .tt')].map((cell) => cell.firstChild?.textContent)
+        expect(longOnes).toEqual(['Shine On You Crazy Diamond (Parts I–V)', 'Shine On You Crazy Diamond (Parts VI–IX)'])
+        expect(app.querySelector('[data-count="long"]')?.textContent).toBe('2 too long')
+        const short = app.querySelector('#rcp-short') as HTMLInputElement
+        await act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(long, '120'); long.dispatchEvent(new Event('input', { bubbles: true })) })
+        await act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(short, '120'); short.dispatchEvent(new Event('input', { bubbles: true })) })
+        expect(app.querySelector('[data-crossed]')?.textContent).toContain('must be above the shortest')
+        expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(true)
+        expect(app.querySelector('.rcp-pvlist')).toBeNull()
     })
 })

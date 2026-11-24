@@ -16,7 +16,7 @@ export const TEXT_FIELDS: readonly TextField[] = ['name', 'description', 'badge'
 export const INGREDIENTS = ['trackCount', 'skip', 'groupingStrategy', 'outputMode', 'duration', 'rankingType'] as const
 export type Ingredient = (typeof INGREDIENTS)[number]
 
-export interface Definition { source: string; direction: string; skip: number; take: number; minSeconds: number; grouping: string }
+export interface Definition { source: string; direction: string; skip: number; take: number; minSeconds: number; maxSeconds: number; grouping: string }
 export interface Look { color: string; icon: string }
 
 export interface RecipeDraft {

@@ -179,10 +179,13 @@ function Config({ recipes, id }: { recipes: Recipes; id: string }) {
 /** The blocks of a recipe, in words. */
 function BlockSummary({ recipe }: { recipe: RecipeDraft }) {
     const blocks = recipe.definition!
-    const minutes = blocks.minSeconds ? t('admin.recipes.builder.shortUnder', { time: `${Math.floor(blocks.minSeconds / 60)}:${String(blocks.minSeconds % 60).padStart(2, '0')}` }) : t('admin.recipes.builder.shortNone')
+    const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+    const minutes = blocks.minSeconds ? t('admin.recipes.builder.shortUnder', { time: clock(blocks.minSeconds) }) : t('admin.recipes.builder.shortNone')
     const words = [
         t(`admin.recipes.builder.sources.${blocks.source}`), t(`admin.recipes.builder.${blocks.direction}`), t('admin.recipes.option.skip', { n: blocks.skip }),
-        `${t('admin.recipes.builder.take')}: ${blocks.take}`, `${t('admin.recipes.builder.short')}: ${minutes}`, t(`ui.recipe.grouping.${camel(blocks.grouping)}.label`),
+        `${t('admin.recipes.builder.take')}: ${blocks.take}`, `${t('admin.recipes.builder.shortLabel')}: ${minutes}`,
+        `${t('admin.recipes.builder.longLabel')}: ${blocks.maxSeconds ? t('admin.recipes.builder.longOver', { time: clock(blocks.maxSeconds) }) : t('admin.recipes.builder.shortNone')}`,
+        t(`ui.recipe.grouping.${camel(blocks.grouping)}.label`),
     ]
     return <div className="rcp-blocksum">{words.map((word) => <span key={word} className="ak-badge">{word}</span>)}</div>
 }

@@ -3,7 +3,7 @@
  * engine (TopNAlgorithm.generate calls it for every album, for the «Top N» recipes and for the recipes made of blocks alike).
  *
  * ONE rule for every ranking recipe (REQ-12, the owner's decision of 2026-11-24): a track with no data of the recipe's source never counts,
- * not even to fill the N asked; a track shorter than `minSeconds` is left out; the tracks are ordered by the source from the top or from the
+ * not even to fill the N asked; a track shorter than `minSeconds` or longer than `maxSeconds` (REQ-13; 0: none) is left out; the tracks are ordered by the source from the top or from the
  * bottom, a tie broken by the other source and then by the order of the track on the album (KEYS below); then skip and take.
  * `countsTracksWithoutData` is kept only for an engine handed no source (the base class run on its own): the order of its ranking strategy,
  * every track counts, `slice(skip, skip + take)`.
@@ -68,12 +68,18 @@ const comparing = (keys, sign) => (a, b) => {
 }
 
 /** Only the tracks with data and long enough, ordered by the source (REQ-12). */
-function orderedByBlocks(ranked, album, { source = 'spotify', direction, minSeconds }) {
+/** Whether a track's length is kept: not shorter than `minSeconds`, not longer than `maxSeconds` (0: no bound). */
+const lengthKept = (track, minSeconds, maxSeconds) => {
+    const seconds = Number(track.duration || 0)
+    return !(minSeconds > 0 && seconds < minSeconds) && !(maxSeconds > 0 && seconds > maxSeconds)
+}
+
+function orderedByBlocks(ranked, album, { source = 'spotify', direction, minSeconds, maxSeconds }) {
     const places = albumPlaces(ranked, album)
     const hasData = HAS_DATA[source] || HAS_DATA.spotify
     return ranked
         .map((track, index) => ({ track, at: index, place: places[index] }))
-        .filter(({ track }) => hasData(track) && !(minSeconds > 0 && Number(track.duration || 0) < minSeconds))
+        .filter(({ track }) => hasData(track) && lengthKept(track, minSeconds, maxSeconds))
         .sort(comparing(KEYS[source] || KEYS.spotify, direction === 'bottom' ? -1 : 1))
         .map(({ track }) => track)
 }
@@ -81,7 +87,7 @@ function orderedByBlocks(ranked, album, { source = 'spotify', direction, minSeco
 /**
  * @param {Array<Object>} ranked - the tracks of the album, as the ranking strategy ordered them
  * @param {Object} album
- * @param {{ source?: string, direction: string, skip: number, take: number, minSeconds: number, countsTracksWithoutData: boolean }} blocks
+ * @param {{ source?: string, direction: string, skip: number, take: number, minSeconds: number, maxSeconds?: number, countsTracksWithoutData: boolean }} blocks
  * @returns {Array<Object>} the tracks taken, in the order of the recipe
  */
 export function selectByBlocks(ranked, album, blocks) {

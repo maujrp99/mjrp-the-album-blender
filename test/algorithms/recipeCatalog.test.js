@@ -107,7 +107,7 @@ describe('with a published document (REQ-02, REQ-03)', () => {
 describe('every recipe runs by the one engine (REQ-03, REQ-07: «gerar de novo» uses today\'s definition)', () => {
     it('what a generation is handed: the blocks of today, the skip that may move, and the name of a new recipe', () => {
         const catalog = catalogOf(published())
-        expect(runOf(catalog.recipes.find(recipe => recipe.id === 'deep-cuts'), 'pt')).toEqual({ definition: { source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 0, grouping: 'by_album' }, adjustableSkip: true })
+        expect(runOf(catalog.recipes.find(recipe => recipe.id === 'deep-cuts'), 'pt')).toEqual({ definition: { source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' }, adjustableSkip: true })
         expect(runOf(catalog.recipes.find(recipe => recipe.id === 'blocks-1'), 'pt')).toMatchObject({ adjustableSkip: false, recipeName: 'Minhas raras' })
         expect(runOf(catalog.recipes.find(recipe => recipe.id === 'top-n-popular'), 'pt')).toEqual({})
     })

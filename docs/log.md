@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 17:28] step — as faixas mais longas fora e a prévia do construtor numa série de exemplo (F92, REQ-13 e REQ-14)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+Uma receita de blocos pode tirar as faixas mais longas que L segundos (`maxSeconds`, 0 a 1800; 0: nada sai); com as duas exclusões ligadas, L passa de S ou a definição é recusada inteira. Vale no validador único, no motor e no construtor («Tirar faixas mais longas que …», ao lado das curtas). As regras do banco não conferem os blocos de uma receita: não mudaram, e o MJRP não precisa publicá-las de novo. A prévia do construtor roda a receita numa série de exemplo de três álbuns (OK Computer, The Velvet Underground & Nico, Wish You Were Here): por álbum o que entra, é pulado ou fica fora (sem dado, curta, longa), e a playlist que sai da série (faixas e duração), feita pela própria receita. Prova no navegador, Chromium e WebKit a 1280 e 390: 120 de 120. Tipos, eslint, vitest (6127), regras (64) e o peso (medido + 150 B) verdes. TASK-13 e TASK-14 marcadas.
+
 ## [2026-11-24 17:01] decision — F92: tirar também as faixas mais longas (REQ-13) e a prévia numa série, não num álbum (REQ-14)
 
 **Branch:** main

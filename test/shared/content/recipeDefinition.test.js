@@ -17,7 +17,7 @@ describe('the blocks of a recipe and their defaults', () => {
     })
 
     it('starts from Spotify, from the top, skip 0, take 3, no exclusion, by album', () => {
-        expect(RECIPE_DEFAULTS).toEqual({ source: 'spotify', direction: 'top', skip: 0, take: 3, minSeconds: 0, grouping: 'by_album' })
+        expect(RECIPE_DEFAULTS).toEqual({ source: 'spotify', direction: 'top', skip: 0, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
     })
 
     it('an empty definition is the defaults', () => {
@@ -34,7 +34,7 @@ describe('the limits (REQ-06)', () => {
     }
 
     it('skip 0 to 10, take 1 to 10, skip + take at most 15, exclusion 0 to 300 seconds', () => {
-        expect(RECIPE_LIMITS).toEqual({ skip: { min: 0, max: 10 }, take: { min: 1, max: 10 }, skipPlusTake: 15, minSeconds: { min: 0, max: 300 } })
+        expect(RECIPE_LIMITS).toEqual({ skip: { min: 0, max: 10 }, take: { min: 1, max: 10 }, skipPlusTake: 15, minSeconds: { min: 0, max: 300 }, maxSeconds: { min: 0, max: 1800 } })
         expect(validateRecipeDefinition({ skip: 10, take: 5 }).ok).toBe(true)
         expect(validateRecipeDefinition({ skip: 0, take: 1, minSeconds: 300 }).ok).toBe(true)
     })
@@ -52,6 +52,18 @@ describe('the limits (REQ-06)', () => {
         expect(refusedFor({ take: 0 })).toEqual(['take:out_of_limits'])
         expect(refusedFor({ minSeconds: -1 })).toEqual(['minSeconds:out_of_limits'])
         expect(refusedFor({ minSeconds: 301 })).toEqual(['minSeconds:out_of_limits'])
+    })
+
+    it('REQ-13: the longest kept is 0 to 1800 seconds (0: nothing is left out); with both exclusions on, it is greater than the shortest', () => {
+        expect(validateRecipeDefinition({ maxSeconds: 1800 }).ok).toBe(true)
+        expect(validateRecipeDefinition({ minSeconds: 120, maxSeconds: 121 }).ok).toBe(true)
+        expect(validateRecipeDefinition({ minSeconds: 0, maxSeconds: 60 }).ok).toBe(true)
+        expect(validateRecipeDefinition({ minSeconds: 120, maxSeconds: 0 }).ok).toBe(true)
+        expect(refusedFor({ maxSeconds: -1 })).toEqual(['maxSeconds:out_of_limits'])
+        expect(refusedFor({ maxSeconds: 1801 })).toEqual(['maxSeconds:out_of_limits'])
+        expect(refusedFor({ maxSeconds: 90.5 })).toEqual(['maxSeconds:not_whole_number'])
+        expect(refusedFor({ minSeconds: 120, maxSeconds: 120 })).toEqual(['maxSeconds>minSeconds:out_of_limits'])
+        expect(refusedFor({ minSeconds: 200, maxSeconds: 150 })).toEqual(['maxSeconds>minSeconds:out_of_limits'])
     })
 
     it('a number that is not a whole number is refused', () => {

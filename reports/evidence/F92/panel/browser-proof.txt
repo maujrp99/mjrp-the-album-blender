@@ -18,6 +18,9 @@ PASS painel chromium 1280 by the keyboard, «Deep cuts» goes up to the first pl
 PASS painel chromium 1280 «Configure» shows the texts in both languages, the closed lists, the ingredients and the card of the Blend screen
 PASS painel chromium 1280 no sideways scroll in the list and its configuration
 PASS painel chromium 1280 the builder: «A copy of Deep Cuts» previews OK Computer by the one engine (3 skipped, 3 in) — skip skip skip in in in
+PASS painel chromium 1280 REQ-14: the preview runs on a sample SERIES of three albums, each album shown, and says the playlist that comes out — okc vu wywh · The playlist that comes out: 8 tracks · 48:55 from the 3 albums of the series
+PASS painel chromium 1280 REQ-13: «leave out tracks longer than 10:00» takes out the two long tracks of Wish You Were Here, and the total follows — The playlist that comes out: 6 tracks · 31:25 from the 3 albums of the series
+PASS painel chromium 1280 REQ-13: a longest length not above the shortest is refused, with the reason, and cannot be put on the list
 PASS painel chromium 1280 the builder refuses skip 10 + take 6 and says how to fix it; the preview waits
 PASS painel chromium 1280 the new recipe joins the end of the list, hidden
 PASS painel chromium 1280 Save asks first and says what goes live: the order, the hidden ones, the recommended — The recipes go live now, on the Blend screen: | 5 show, in this order: Deep Cuts · [MJRP] Zé's Balanced Playlists · Top Tracks by Spotify Popularity · Top Acclaimed Tracks on BestEverAlbums · Top Tracks by My Own Ranking. | Hidden: Least Played · Deep Cuts (copy). | The recommended one: Deep Cuts. | Whoever opens the Blend screen from now on sees this list. A saved playlist never changes its tracks. To go back, you change it again and save. | Put live | Back
@@ -45,6 +48,9 @@ PASS painel chromium 390 by the keyboard, «Deep cuts» goes up to the first pla
 PASS painel chromium 390 «Configure» shows the texts in both languages, the closed lists, the ingredients and the card of the Blend screen
 PASS painel chromium 390 no sideways scroll in the list and its configuration
 PASS painel chromium 390 the builder: «A copy of Deep Cuts» previews OK Computer by the one engine (3 skipped, 3 in) — skip skip skip in in in
+PASS painel chromium 390 REQ-14: the preview runs on a sample SERIES of three albums, each album shown, and says the playlist that comes out — okc vu wywh · The playlist that comes out: 8 tracks · 48:55 from the 3 albums of the series
+PASS painel chromium 390 REQ-13: «leave out tracks longer than 10:00» takes out the two long tracks of Wish You Were Here, and the total follows — The playlist that comes out: 6 tracks · 31:25 from the 3 albums of the series
+PASS painel chromium 390 REQ-13: a longest length not above the shortest is refused, with the reason, and cannot be put on the list
 PASS painel chromium 390 the builder refuses skip 10 + take 6 and says how to fix it; the preview waits
 PASS painel chromium 390 the new recipe joins the end of the list, hidden
 PASS painel chromium 390 Save asks first and says what goes live: the order, the hidden ones, the recommended — The recipes go live now, on the Blend screen: | 5 show, in this order: Deep Cuts · [MJRP] Zé's Balanced Playlists · Top Tracks by Spotify Popularity · Top Acclaimed Tracks on BestEverAlbums · Top Tracks by My Own Ranking. | Hidden: Least Played · Deep Cuts (copy). | The recommended one: Deep Cuts. | Whoever opens the Blend screen from now on sees this list. A saved playlist never changes its tracks. To go back, you change it again and save. | Put live | Back
@@ -72,6 +78,9 @@ PASS painel webkit 1280 by the keyboard, «Deep cuts» goes up to the first plac
 PASS painel webkit 1280 «Configure» shows the texts in both languages, the closed lists, the ingredients and the card of the Blend screen
 PASS painel webkit 1280 no sideways scroll in the list and its configuration
 PASS painel webkit 1280 the builder: «A copy of Deep Cuts» previews OK Computer by the one engine (3 skipped, 3 in) — skip skip skip in in in
+PASS painel webkit 1280 REQ-14: the preview runs on a sample SERIES of three albums, each album shown, and says the playlist that comes out — okc vu wywh · The playlist that comes out: 8 tracks · 48:55 from the 3 albums of the series
+PASS painel webkit 1280 REQ-13: «leave out tracks longer than 10:00» takes out the two long tracks of Wish You Were Here, and the total follows — The playlist that comes out: 6 tracks · 31:25 from the 3 albums of the series
+PASS painel webkit 1280 REQ-13: a longest length not above the shortest is refused, with the reason, and cannot be put on the list
 PASS painel webkit 1280 the builder refuses skip 10 + take 6 and says how to fix it; the preview waits
 PASS painel webkit 1280 the new recipe joins the end of the list, hidden
 PASS painel webkit 1280 Save asks first and says what goes live: the order, the hidden ones, the recommended — The recipes go live now, on the Blend screen: | 5 show, in this order: Deep Cuts · [MJRP] Zé's Balanced Playlists · Top Tracks by Spotify Popularity · Top Acclaimed Tracks on BestEverAlbums · Top Tracks by My Own Ranking. | Hidden: Least Played · Deep Cuts (copy). | The recommended one: Deep Cuts. | Whoever opens the Blend screen from now on sees this list. A saved playlist never changes its tracks. To go back, you change it again and save. | Put live | Back
@@ -99,6 +108,9 @@ PASS painel webkit 390 by the keyboard, «Deep cuts» goes up to the first place
 PASS painel webkit 390 «Configure» shows the texts in both languages, the closed lists, the ingredients and the card of the Blend screen
 PASS painel webkit 390 no sideways scroll in the list and its configuration
 PASS painel webkit 390 the builder: «A copy of Deep Cuts» previews OK Computer by the one engine (3 skipped, 3 in) — skip skip skip in in in
+PASS painel webkit 390 REQ-14: the preview runs on a sample SERIES of three albums, each album shown, and says the playlist that comes out — okc vu wywh · The playlist that comes out: 8 tracks · 48:55 from the 3 albums of the series
+PASS painel webkit 390 REQ-13: «leave out tracks longer than 10:00» takes out the two long tracks of Wish You Were Here, and the total follows — The playlist that comes out: 6 tracks · 31:25 from the 3 albums of the series
+PASS painel webkit 390 REQ-13: a longest length not above the shortest is refused, with the reason, and cannot be put on the list
 PASS painel webkit 390 the builder refuses skip 10 + take 6 and says how to fix it; the preview waits
 PASS painel webkit 390 the new recipe joins the end of the list, hidden
 PASS painel webkit 390 Save asks first and says what goes live: the order, the hidden ones, the recommended — The recipes go live now, on the Blend screen: | 5 show, in this order: Deep Cuts · [MJRP] Zé's Balanced Playlists · Top Tracks by Spotify Popularity · Top Acclaimed Tracks on BestEverAlbums · Top Tracks by My Own Ranking. | Hidden: Least Played · Deep Cuts (copy). | The recommended one: Deep Cuts. | Whoever opens the Blend screen from now on sees this list. A saved playlist never changes its tracks. To go back, you change it again and save. | Put live | Back
@@ -107,4 +119,4 @@ PASS painel webkit 390 who saved and the earlier value are in the work area, nev
 PASS painel webkit 390 THE BLEND SCREEN then shows the list the Painel saved: «Deep cuts» first and recommended, no hidden recipe — deep-cuts mjrp-balanced-cascade top-n-popular top-n-acclaimed top-n-user
 PASS painel webkit 390 no console error
 
-108 of 108 passed
+120 of 120 passed

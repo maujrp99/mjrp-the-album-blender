@@ -33,7 +33,7 @@ const titlesOf = (albums, config) => playlistGenerationService
 describe('«Deep cuts»: Spotify, from the top, skip 3, take 3 by album (REQ-04)', () => {
     it('is in the registry, visible, with its definition in the blocks, and that definition passes the validator', () => {
         expect(getAllAlgorithms().map(recipe => recipe.id)).toContain('deep-cuts')
-        expect(getAlgorithm('deep-cuts').definition).toEqual({ source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 0, grouping: 'by_album' })
+        expect(getAlgorithm('deep-cuts').definition).toEqual({ source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
         expect(validateRecipeDefinition(getAlgorithm('deep-cuts').definition).ok).toBe(true)
     })
 
@@ -67,7 +67,7 @@ describe('«Deep cuts»: Spotify, from the top, skip 3, take 3 by album (REQ-04)
 describe('«Least played»: Spotify, from the bottom, skip 0, take 3 by album (REQ-04)', () => {
     it('is in the registry, visible, with its definition, which passes the validator', () => {
         expect(getAllAlgorithms().map(recipe => recipe.id)).toContain('least-played')
-        expect(getAlgorithm('least-played').definition).toEqual({ source: 'spotify', direction: 'bottom', skip: 0, take: 3, minSeconds: 0, grouping: 'by_album' })
+        expect(getAlgorithm('least-played').definition).toEqual({ source: 'spotify', direction: 'bottom', skip: 0, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
         expect(validateRecipeDefinition(getAlgorithm('least-played').definition).ok).toBe(true)
     })
 
@@ -112,6 +112,17 @@ describe('the engine of the blocks', () => {
     it('the exclusion leaves out a track shorter than S seconds before skipping', () => {
         // durations 200..207: under 203 seconds are t1, t2, t3
         expect(run({ source: 'spotify', direction: 'top', skip: 0, take: 3, minSeconds: 203 }, [album('A', POPULARITY)])).toEqual(['At5', 'At7', 'At8'])
+    })
+
+    it('REQ-13: the exclusion leaves out a track longer than L seconds before skipping, and the two exclusions together keep what is between', () => {
+        // durations 200..207: over 204 seconds are t6, t7, t8
+        expect(run({ source: 'spotify', direction: 'top', skip: 0, take: 3, maxSeconds: 204 }, [album('A', POPULARITY)])).toEqual(['At2', 'At5', 'At3'])
+        // 202 to 204 seconds: t3, t4 (no data, never counts) and t5
+        expect(run({ source: 'spotify', direction: 'top', skip: 0, take: 10, minSeconds: 202, maxSeconds: 204 }, [album('A', POPULARITY)])).toEqual(['At5', 'At3'])
+    })
+
+    it('REQ-13: a longest kept not above the shortest is refused whole', () => {
+        expect(() => new BlockRecipeAlgorithm({ definition: { minSeconds: 200, maxSeconds: 200 } })).toThrow(/maxSeconds>minSeconds/)
     })
 
     it('a definition out of the limits is refused whole: the engine will not run it', () => {

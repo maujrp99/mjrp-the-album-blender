@@ -6,13 +6,16 @@
  * side, the preview on a sample album by the one engine (recipePreview.ts) and the card as the Blend screen draws it. A recipe out of the
  * limits cannot be put on the list; one with no name is refused and says why. A new recipe joins the list at its end, hidden.
  */
-import { RECIPE_GROUPINGS, RECIPE_LIMITS, RECIPE_SOURCES } from '@shared/content/recipeDefinition.js'
+import { RECIPE_GROUPINGS, RECIPE_LIMITS, RECIPE_SOURCES, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 import { t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
 import { LookPicker, TextsFields, WhereItShows } from './RecipesPanel'
-import { SAMPLE_ALBUMS, clockOf, previewOf, type Fate } from './recipePreview'
+import { FATES, SAMPLE_SERIES, clockOf, lengthOf, previewOf, type AlbumPreview, type Fate, type SeriesPreview } from './recipePreview'
 import { builderProblem, type Definition, type RecipeDraft } from './recipesModel'
 import { nameOf, type Builder, type Recipes } from './useRecipes'
+
+/** REQ-13: with both exclusions on, the longest kept must be above the shortest. */
+const lengthsCrossed = (definition: Definition): boolean => definition.minSeconds > 0 && definition.maxSeconds > 0 && definition.maxSeconds <= definition.minSeconds
 
 const camel = (value: string): string => value.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase())
 
@@ -41,39 +44,50 @@ function Chip({ pressed, onPress, children, disabled, title }: { pressed: boolea
     return <button type="button" className="rcp-chip" aria-pressed={pressed} disabled={disabled} title={title} onClick={onPress}>{children}</button>
 }
 
-const FATE_TAG: Record<Fate, string> = { in: 'accent', skip: '', out: '', nodata: 'warn', short: 'warn' }
+const FATE_TAG: Record<Fate, string> = { in: 'accent', skip: '', out: '', nodata: 'warn', short: 'warn', long: 'warn' }
 
-/** The preview on a sample album: what goes in, is skipped, stays out, has no data, is too short. */
-function Preview({ builder, onAlbum }: { builder: Builder; onAlbum: (album: string) => void }) {
-    const definition = builder.recipe.definition!
-    const over = definition.skip + definition.take > RECIPE_LIMITS.skipPlusTake
-    const album = SAMPLE_ALBUMS.find((one) => one.id === builder.album) ?? SAMPLE_ALBUMS[0]
-    const preview = over ? null : previewOf(definition, album)
+/** One album of the sample series: what goes in, is skipped, stays out, has no data, is too short or too long. */
+function AlbumRows({ album }: { album: AlbumPreview }) {
     return (
-        <aside className="rcp-pv" aria-label={t('admin.recipes.builder.previewLabel')} data-preview={album.id}>
+        <section className="rcp-pvalbum" data-preview-album={album.album.id}>
+            <h4>{album.album.name}</h4>
+            <p className="rcp-pvsum" data-taken={album.taken.length}><b>{tPlural('admin.recipes.builder.enter', album.taken.length, { count: album.taken.length })}</b> <span className="cms-soft">{t('admin.recipes.builder.fromAlbum')}</span> {album.taken.join(', ') || t('admin.recipes.builder.none')}</p>
+            <ol className="rcp-pvlist">
+                {album.rows.map((row) => (
+                    <li key={row.title} className={`rcp-pvr ${row.fate}`} data-fate={row.fate}>
+                        <span className="n">{row.rank ?? '–'}</span>
+                        <span className="tt" title={row.title}>{row.title}<small>{row.length}</small></span>
+                        <span className="b" aria-hidden="true"><i style={{ width: `${row.popularity ?? 0}%` }} /></span>
+                        <span className="v"><span className={`ak-badge ${FATE_TAG[row.fate]}`}>{t(`admin.recipes.builder.row.${row.fate}`)}{row.popularity !== null ? ` · ${row.popularity}` : ''}</span></span>
+                    </li>
+                ))}
+            </ol>
+        </section>
+    )
+}
+
+/** The counts of the whole series; the ones of an exclusion that is off are not said. */
+function Counts({ preview, definition }: { preview: SeriesPreview; definition: Definition }) {
+    const shown = FATES.filter((fate) => (fate === 'short' ? definition.minSeconds > 0 : fate === 'long' ? definition.maxSeconds > 0 : true))
+    return <div className="rcp-pvcount">{shown.map((fate) => <span key={fate} className={`ak-badge ${FATE_TAG[fate]}`} data-count={fate}>{t(`admin.recipes.builder.count.${fate}`, { count: preview.counts[fate] })}</span>)}</div>
+}
+
+/** The preview on a sample series (REQ-14): the playlist that comes out, then each album. */
+function Preview({ builder }: { builder: Builder }) {
+    const definition = builder.recipe.definition!
+    const preview = validateRecipeDefinition(definition).ok ? previewOf(definition) : null
+    return (
+        <aside className="rcp-pv" aria-label={t('admin.recipes.builder.previewLabel')} data-preview="series">
             <h3>{t('admin.recipes.builder.preview')}</h3>
-            <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.builder.guide')}{definition.source !== 'spotify' ? ` ${t('admin.recipes.builder.guideOther')}` : ''}</p>
-            <label className="ak-vh" htmlFor="rcp-album">{t('admin.recipes.builder.album')}</label>
-            <select id="rcp-album" className="ak-input" value={album.id} onChange={(event) => onAlbum(event.target.value)}>
-                {SAMPLE_ALBUMS.map((one) => <option key={one.id} value={one.id}>{one.name}</option>)}
-            </select>
+            <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.builder.guide', { count: SAMPLE_SERIES.length })}{definition.source !== 'spotify' ? ` ${t('admin.recipes.builder.guideOther')}` : ''}</p>
             {preview ? (
                 <>
-                    <p className="rcp-pvsum" data-taken={preview.taken.length}><b>{tPlural('admin.recipes.builder.enter', preview.taken.length, { count: preview.taken.length })}</b> <span className="cms-soft">{t('admin.recipes.builder.fromAlbum')}</span> {preview.taken.join(', ') || t('admin.recipes.builder.none')}</p>
-                    <div className="rcp-pvcount">
-                        {(['in', 'skip', 'out', 'nodata'] as const).map((fate) => <span key={fate} className={`ak-badge ${FATE_TAG[fate]}`}>{t(`admin.recipes.builder.count.${fate}`, { count: preview.counts[fate] })}</span>)}
-                        {definition.minSeconds > 0 && <span className="ak-badge warn">{t('admin.recipes.builder.count.short', { count: preview.counts.short })}</span>}
-                    </div>
-                    <ol className="rcp-pvlist">
-                        {preview.rows.map((row) => (
-                            <li key={row.title} className={`rcp-pvr ${row.fate}`} data-fate={row.fate}>
-                                <span className="n">{row.rank ?? '–'}</span>
-                                <span className="tt" title={row.title}>{row.title}<small>{row.length}</small></span>
-                                <span className="b" aria-hidden="true"><i style={{ width: `${row.popularity ?? 0}%` }} /></span>
-                                <span className="v"><span className={`ak-badge ${FATE_TAG[row.fate]}`}>{t(`admin.recipes.builder.row.${row.fate}`)}{row.popularity !== null ? ` · ${row.popularity}` : ''}</span></span>
-                            </li>
-                        ))}
-                    </ol>
+                    <p className="rcp-pvtotal" data-playlist-tracks={preview.playlist.tracks} data-playlist-seconds={preview.playlist.seconds}>
+                        <b>{tPlural('admin.recipes.builder.total', preview.playlist.tracks, { count: preview.playlist.tracks, time: lengthOf(preview.playlist.seconds) })}</b>
+                        <span className="cms-soft"> {t('admin.recipes.builder.totalOf', { count: SAMPLE_SERIES.length })}</span>
+                    </p>
+                    <Counts preview={preview} definition={definition} />
+                    {preview.albums.map((album) => <AlbumRows key={album.album.id} album={album} />)}
                 </>
             ) : <p className="ak-err-t">{t('admin.recipes.builder.outOfBounds')}</p>}
             <WhereItShows id="builder" recipe={{ ...builder.recipe, visible: true }} isRecommended={false} />
@@ -98,6 +112,7 @@ function Blocks({ recipes }: { recipes: Recipes }) {
     const definition = builder.recipe.definition!
     const set = (change: Partial<Definition>) => recipes.shape({ recipe: { ...builder.recipe, definition: { ...definition, ...change } } })
     const over = definition.skip + definition.take > RECIPE_LIMITS.skipPlusTake
+    const crossed = lengthsCrossed(definition)
     const most = RECIPE_LIMITS.skipPlusTake - definition.skip
     return (
         <>
@@ -120,12 +135,18 @@ function Blocks({ recipes }: { recipes: Recipes }) {
                 <p className={over ? 'rcp-meter bad' : 'rcp-meter'}>{t('admin.recipes.builder.meter', { sum: definition.skip + definition.take })}</p>
                 {over && <p className="ak-err-t" role="alert" data-over>{t('admin.recipes.builder.over', { skip: definition.skip, take: definition.take, most })}</p>}
             </Block>
-            <Block n={5} title={t('admin.recipes.builder.short')} hint={t('admin.recipes.builder.shortHint')}>
+            <Block n={5} title={t('admin.recipes.builder.short')} hint={t('admin.recipes.builder.shortHint')} bad={crossed}>
                 <div className="rcp-rng">
-                    <label className="ak-vh" htmlFor="rcp-short">{t('admin.recipes.builder.shortLabel')}</label>
+                    <label className="rcp-rng-l" htmlFor="rcp-short">{t('admin.recipes.builder.shortLabel')}</label>
                     <input type="range" id="rcp-short" min={RECIPE_LIMITS.minSeconds.min} max={RECIPE_LIMITS.minSeconds.max} step={15} value={definition.minSeconds} onChange={(event) => set({ minSeconds: Number(event.target.value) })} />
                     <output>{definition.minSeconds ? t('admin.recipes.builder.shortUnder', { time: clockOf(definition.minSeconds) }) : t('admin.recipes.builder.shortNone')}</output>
                 </div>
+                <div className="rcp-rng" data-long>
+                    <label className="rcp-rng-l" htmlFor="rcp-long">{t('admin.recipes.builder.long')}</label>
+                    <input type="range" id="rcp-long" min={RECIPE_LIMITS.maxSeconds.min} max={RECIPE_LIMITS.maxSeconds.max} step={15} value={definition.maxSeconds} onChange={(event) => set({ maxSeconds: Number(event.target.value) })} />
+                    <output>{definition.maxSeconds ? t('admin.recipes.builder.longOver', { time: clockOf(definition.maxSeconds) }) : t('admin.recipes.builder.shortNone')}</output>
+                </div>
+                {crossed && <p className="ak-err-t" role="alert" data-crossed>{t('admin.recipes.builder.crossed', { min: clockOf(definition.minSeconds), max: clockOf(definition.maxSeconds) })}</p>}
             </Block>
             <Block n={6} title={t('admin.recipes.builder.grouping')} hint={t('admin.recipes.builder.groupingHint')}>
                 <div className="rcp-chips">
@@ -154,7 +175,7 @@ export function RecipeBuilder({ recipes }: { recipes: Recipes }) {
     const builder = recipes.builder!
     const editing = builder.editing ? recipes.draft.recipes[builder.editing] : null
     const definition = builder.recipe.definition!
-    const over = definition.skip + definition.take > RECIPE_LIMITS.skipPlusTake
+    const over = !validateRecipeDefinition(definition).ok
     const name = nameOf(editing ?? undefined)
     return (
         <div className="rcp-builder" data-builder={builder.editing ? 'edit' : 'new'}>
@@ -170,7 +191,7 @@ export function RecipeBuilder({ recipes }: { recipes: Recipes }) {
                     <div className="rcp-fixed"><b>{t('admin.recipes.builder.fixedTitle')}</b> {t('admin.recipes.builder.fixed')}</div>
                     <Names recipes={recipes} />
                 </div>
-                <Preview builder={builder} onAlbum={(album) => recipes.shape({ album })} />
+                <Preview builder={builder} />
             </div>
             <div className="rcp-bact">
                 <button type="button" className="ak-btn pri" data-act="keep-builder" disabled={over} onClick={recipes.keepBuilder}>{t(editing ? 'admin.recipes.builder.keep' : 'admin.recipes.builder.put')}</button>

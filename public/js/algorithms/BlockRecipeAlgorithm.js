@@ -58,8 +58,8 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
     }
 
     blocksFor({ skip }) {
-        const { source, direction, take, minSeconds } = this.definition
-        return { source, direction, skip: this.skipOf(skip), take, minSeconds, countsTracksWithoutData: false }
+        const { source, direction, take, minSeconds, maxSeconds } = this.definition
+        return { source, direction, skip: this.skipOf(skip), take, minSeconds, maxSeconds, countsTracksWithoutData: false }
     }
 
     /** The Top # of the menu is not read (the take is the definition's); the shuffle is not a grouping of a recipe made of blocks. */

@@ -7,6 +7,7 @@
  *   skip        how many tracks of each album to skip, 0 to 10
  *   take        how many tracks of each album to take, 1 to 10 (skip + take at most 15)
  *   minSeconds  a track shorter than this is left out, 0 to 300 (0: nothing is left out)
+ *   maxSeconds  a track longer than this is left out, 0 to 1800 (0: nothing is left out); with both on, it is greater than minSeconds (REQ-13)
  *   grouping    the groupings of the menu but the shuffle (a recipe gives the same tracks every time)
  * Fixed, not blocks: a track with no data of the source never counts, and a tie is broken by the order of the track on the album.
  *
@@ -21,10 +22,11 @@ export const RECIPE_LIMITS = Object.freeze({
     skip: Object.freeze({ min: 0, max: 10 }),
     take: Object.freeze({ min: 1, max: 10 }),
     skipPlusTake: 15,
-    minSeconds: Object.freeze({ min: 0, max: 300 })
+    minSeconds: Object.freeze({ min: 0, max: 300 }),
+    maxSeconds: Object.freeze({ min: 0, max: 1800 })
 })
 
-export const RECIPE_DEFAULTS = Object.freeze({ source: 'spotify', direction: 'top', skip: 0, take: 3, minSeconds: 0, grouping: 'by_album' })
+export const RECIPE_DEFAULTS = Object.freeze({ source: 'spotify', direction: 'top', skip: 0, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
 
 const WORDS = Object.freeze({ source: RECIPE_SOURCES, direction: RECIPE_DIRECTIONS, grouping: RECIPE_GROUPINGS })
 
@@ -49,6 +51,12 @@ function reasonOf(block, value) {
     return value < min || value > max ? REASON_OUT_OF_LIMITS : null
 }
 
+/** A rule between two blocks that the definition breaks: skip + take over 15, or the longest kept not above the shortest (REQ-13). */
+function crossedLimit({ skip, take, minSeconds, maxSeconds }) {
+    if (skip + take > RECIPE_LIMITS.skipPlusTake) return 'skip+take'
+    return minSeconds > 0 && maxSeconds > 0 && maxSeconds <= minSeconds ? 'maxSeconds>minSeconds' : null
+}
+
 /**
  * @param {unknown} input - the definition, as the CMS or the code writes it (a block left out takes its default)
  * @returns {{ ok: true, definition: typeof RECIPE_DEFAULTS } | { ok: false, errors: Array<{ field: string, reason: string }> }}
@@ -60,10 +68,8 @@ export function validateRecipeDefinition(input) {
         .filter(error => error.reason !== null)
     if (errors.length) return { ok: false, errors }
     const definition = { ...RECIPE_DEFAULTS, ...input }
-    if (definition.skip + definition.take > RECIPE_LIMITS.skipPlusTake) {
-        return { ok: false, errors: [{ field: 'skip+take', reason: REASON_OUT_OF_LIMITS }] }
-    }
-    return { ok: true, definition }
+    const crossed = crossedLimit(definition)
+    return crossed ? { ok: false, errors: [{ field: crossed, reason: REASON_OUT_OF_LIMITS }] } : { ok: true, definition }
 }
 
 /** The most a recipe may skip for a take: 10, or less when skip + take would pass 15. */
