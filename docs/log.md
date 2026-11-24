@@ -8,6 +8,13 @@
 
 Uma receita de blocos pode tirar as faixas mais longas que L segundos (`maxSeconds`, 0 a 1800; 0: nada sai); com as duas exclusões ligadas, L passa de S ou a definição é recusada inteira. Vale no validador único, no motor e no construtor («Tirar faixas mais longas que …», ao lado das curtas). As regras do banco não conferem os blocos de uma receita: não mudaram, e o MJRP não precisa publicá-las de novo. A prévia do construtor roda a receita numa série de exemplo de três álbuns (OK Computer, The Velvet Underground & Nico, Wish You Were Here): por álbum o que entra, é pulado ou fica fora (sem dado, curta, longa), e a playlist que sai da série (faixas e duração), feita pela própria receita. Prova no navegador, Chromium e WebKit a 1280 e 390: 120 de 120. Tipos, eslint, vitest (6127), regras (64) e o peso (medido + 150 B) verdes. TASK-13 e TASK-14 marcadas.
 
+## [2026-11-24 17:09] review — F92: reconferência visual independente das receitas no Painel, do construtor e do menu do Blend: não passa, 0 P0 · 1 P1 · 5 P2
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel.md` (`verdict: fail`, `p0: 0`): o ramo `claude/f92-recipes-in-the-panel` (d47936e) contra `design/proposals/f92-recipes/prototype-v1.html`, 1280 e 390, Chromium e WebKit, em português; sensor do kit (configs em `reports/evidence/F92/panel-recheck/run/`) e olhos e mãos (`eyes.mjs`), Apple, Spotify e o Firebase de produção nunca alcançados. UAT-313 a UAT-317 consertadas na tela e fechadas (recheck independente). Abertas, `fixing (F92)`: UAT-318 (P1, o título do Painel no celular em 28 px, aprovado 24), UAT-319 a UAT-323 (P2: setas e − / + sem moldura, selo da prévia em duas linhas, «Salvar» desligado com nada publicado, ordem do menu do Painel, confirmação sem marcadores).
+Fora da F92, não consertado: o número da duração do Blend («60m», `#blend-duration-display`, caixa `w-12`) passa 13 px da caixa no computador; e `info-arch.md` ainda diz que Deep cuts e As menos ouvidas nascem escondidas, contra o desvio decidido (TASK-02).
+
 ## [2026-11-24 17:01] decision — F92: tirar também as faixas mais longas (REQ-13) e a prévia numa série, não num álbum (REQ-14)
 
 **Branch:** main
@@ -25,6 +32,12 @@ O MJRP rodou `firebase deploy --only firestore:rules` do ramo: «released rules 
 **Branch:** claude/f92-recipes-in-the-panel
 
 `deploy-preview.sh`: «Preview published: branch claude/f92-recipes-in-the-panel, commit d47936e, channel staging.» Usa os dados de produção: salvar receitas no Painel espera o MJRP publicar as regras do ramo.
+
+## [2026-11-24 16:47] review — F92: a reconferência visual independente das receitas no Painel e no menu do Blend começou
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel.md` em `verdict: running`.
 
 ## [2026-11-24 16:46] step — F92: a main (com a F98 publicada) trazida para o ramo do Painel de receitas; orçamento de peso medido de novo
 
