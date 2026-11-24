@@ -22,12 +22,12 @@ export class PublishedRecipesRepository extends PublishedContentRepository {
      * The Painel's save of the recipes, in one transaction: the document with `rev` = the one read + 1, and in cmsWork who saved, when, and
      * the earlier value of what changed. When another device saved different recipes in between, nothing is written and what is live comes
      * back. A recipe stored is never dropped (REQ-07): such a save throws.
-     * @param {{ loadedRev: number, document: { order: string[], recommended: string, recipes: Object }, code: Object, updatedBy: string }} save
-     * @returns {Promise<{ status: 'saved'|'unchanged'|'conflict', rev: number, document: Object|null }>}
+     * @param {{ loadedRev: number, recipes: { order: string[], recommended: string, recipes: Object }, code: Object, updatedBy: string }} save
+     * @returns {Promise<{ status: 'saved'|'unchanged'|'conflict', rev: number, stored: Object|null }>}
      */
-    async saveRecipes({ loadedRev, document, code, updatedBy }) {
+    async saveRecipes({ loadedRev, recipes, code, updatedBy }) {
         if (typeof updatedBy !== 'string' || updatedBy === '') throw new Error('PublishedRecipesRepository.saveRecipes: updatedBy (who saves) is missing')
-        const checked = readRecipesDocument({ _schemaVersion: RECIPES_SCHEMA_VERSION, rev: 0, ...document }, { code })
+        const checked = readRecipesDocument({ _schemaVersion: RECIPES_SCHEMA_VERSION, rev: 0, ...recipes }, { code })
         if (!checked.ok) throw new Error(`PublishedRecipesRepository.saveRecipes: the recipes do not pass the check (${checked.reason}${checked.id ? ` ${checked.id}` : ''})`)
         this.need('runTransaction', 'serverTimestamp')
         const { store } = this
@@ -37,14 +37,14 @@ export class PublishedRecipesRepository extends PublishedContentRepository {
             const snapshot = await transaction.get(ref)
             const live = snapshot.exists() ? snapshot.data() : null
             const liveRev = Number.isInteger(live?.rev) ? live.rev : 0
-            if (live && sameRecipes(live, checked)) return { status: 'unchanged', rev: liveRev, document: live }
-            if (liveRev !== loadedRev) return { status: 'conflict', rev: liveRev, document: live }
+            if (live && sameRecipes(live, checked)) return { status: 'unchanged', rev: liveRev, stored: live }
+            if (liveRev !== loadedRev) return { status: 'conflict', rev: liveRev, stored: live }
             const { data, previous, changed } = buildRecipesSave(live, checked)
             transaction.set(ref, data)
             transaction.set(workRef, {
                 _schemaVersion: RECIPES_SCHEMA_VERSION, doc: RECIPES_ID, rev: data.rev, keys: changed, previous, updatedBy, updatedAt: store.serverTimestamp()
             })
-            return { status: 'saved', rev: data.rev, document: data }
+            return { status: 'saved', rev: data.rev, stored: data }
         })
     }
 }

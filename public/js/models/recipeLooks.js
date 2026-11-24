@@ -83,7 +83,7 @@ const badgeKindOf = (recipe) => (recipe.definition ? recipe.definition.source : 
 /**
  * The recipes of the catalog (algorithms/recipeCatalog.js) as the cards take them: what a card needs, the texts the owner published
  * (the screen says the others by the dictionary).
- * @param {Array<{ id: string, isRecommended: boolean, look: Object, badge?: string, definition?: Object|null, texts: Object, fromCode: boolean }>} recipes
+ * @param {Array<{ id: string, isRecommended?: boolean, look?: { color: string, icon: string }, badge?: string, definition?: { source: string }|null, texts?: Record<string, Record<string, string>>, fromCode?: boolean }>} recipes
  */
 export const cardsOf = (recipes) => recipes.map((recipe) => {
     const looks = looksOf(recipe.look)

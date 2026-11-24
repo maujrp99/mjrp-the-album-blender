@@ -27,6 +27,10 @@ import { SCENARIOS, keyOf } from '../../support/blendScenarios.js'
 import { blendView } from '../../../public/js/screens/blend/index'
 import { registerTexts } from '../../../public/js/i18n/t.js'
 import before from '../../fixtures/blendBeforeF83.json'
+import { WORDS_OF_BEFORE, asBefore } from '../../support/registryOfBefore.js'
+
+// the badge of the balanced recipe as the pictures have it, and the colour of the badge «USER» (F92 changed them on purpose: test/support/registryOfBefore.js)
+registerTexts('en', WORDS_OF_BEFORE)
 
 const captured = before as Record<string, Record<string, string | null>>
 
@@ -60,7 +64,8 @@ describe('the Blend screen in React does what the hand-made one did', () => {
         it(key, async () => {
             const snaps = await play(scenario as never, () => blendView() as never)
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
-            for (const [label, page] of Object.entries(snaps)) {
+            for (const [label, drawn] of Object.entries(snaps)) {
+                const page = asBefore(drawn)
                 if (key === ON_PURPOSE.scenario && label === ON_PURPOSE.label) continue
                 if (key === SHEET_GOES_WITH_ITS_PART.scenario && label === SHEET_GOES_WITH_ITS_PART.label) {
                     expect(page, 'the sheet is gone at once').toBe(String(captured[key][label]).replace('true', 'false'))

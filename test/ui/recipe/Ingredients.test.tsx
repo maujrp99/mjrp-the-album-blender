@@ -111,7 +111,7 @@ describe('Ingredients', () => {
             expect(slider()).not.toBeNull()
             expect([slider()!.min, slider()!.max, slider()!.value]).toEqual(['3', '10', '3'])
             expect(container.querySelector('#blend-skip-display')!.textContent).toBe('3')
-            expect(container.textContent).toContain('Skip the most popular')
+            expect(container.textContent).toContain('How many of the most popular to skip')
         })
 
         it('moving it hands the new skip to the owner and shows it', async () => {

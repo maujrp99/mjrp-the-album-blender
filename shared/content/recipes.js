@@ -43,7 +43,8 @@ export const STARTS = Object.freeze({
 
 const ID = /^[a-z][a-z0-9-]{1,39}$/
 // control characters and the ones that turn the direction of a text
-const BAD_CHARACTERS = /[\u0000-\u001f\u007f-\u009f‎‏‪-‮⁦-⁩]/
+// eslint-disable-next-line no-control-regex -- matching control characters is the point of this rule
+const BAD_CHARACTERS = /[\u0000-\u001F\u007F-\u009F\u200E\u200F\u202A-\u202E\u2066-\u2069]/
 
 const isPlainMap = (value) => {
     if (value === null || typeof value !== 'object' || Array.isArray(value)) return false
@@ -60,50 +61,90 @@ function textsProblem(texts) {
         !TEXT_FIELDS.includes(field) || typeof text !== 'string' || Array.from(text).length > RECIPES_LIMITS[field] || BAD_CHARACTERS.test(text)))
 }
 
-/** Why a recipe of the document is refused, or null. `blocks`: true for a recipe made of blocks, false for a fixed one of the code, null when the code does not know it. */
-function recipeProblem(recipe, blocks) {
-    if (!isPlainMap(recipe) || typeof recipe.visible !== 'boolean') return 'recipe'
-    const look = recipe.look
-    if (!isPlainMap(look) || !RECIPE_COLORS.includes(look.color) || !RECIPE_ICONS.includes(look.icon) || Object.keys(look).length !== 2) return 'look'
-    if (textsProblem(recipe.texts)) return 'texts'
+const lookProblem = (look) => !isPlainMap(look) || !RECIPE_COLORS.includes(look.color) || !RECIPE_ICONS.includes(look.icon) || Object.keys(look).length !== 2
+
+/** A recipe of the code that is fixed carries no blocks; any other (of blocks, or one the owner made) carries valid ones. */
+function definitionProblem(recipe, blocks) {
     const hasBlocks = 'definition' in recipe
-    if (blocks === false && hasBlocks) return 'definition'
-    if (blocks !== false && !hasBlocks) return 'definition'
-    const definition = hasBlocks ? validateRecipeDefinition(recipe.definition) : null
-    if (definition && !definition.ok) return 'definition'
-    if (blocks === null && !RECIPE_LANGUAGES.some(language => filled(recipe.texts[language]?.name))) return 'name'
+    if (hasBlocks !== (blocks !== false)) return 'definition'
+    return hasBlocks && !validateRecipeDefinition(recipe.definition).ok ? 'definition' : null
+}
+
+/** A recipe the code does not know has a name in at least one language. */
+const nameProblem = (recipe, blocks) => (blocks === null && !RECIPE_LANGUAGES.some(language => filled(recipe.texts[language]?.name)) ? 'name' : null)
+
+function shownProblem(recipe) {
     const shown = recipe.shown
     if (!Array.isArray(shown) || new Set(shown).size !== shown.length || !shown.every(ingredient => RECIPE_INGREDIENTS.includes(ingredient))) return 'shown'
-    if (definition && !shownFits(shown, definition.definition)) return 'shown'
-    if (!isPlainMap(recipe.start) || !Object.entries(recipe.start).every(([ingredient, value]) => STARTS[ingredient]?.(value))) return 'start'
-    const known = ['visible', 'look', 'texts', 'shown', 'start', 'definition']
-    return Object.keys(recipe).every(key => known.includes(key)) ? null : 'recipe'
+    return 'definition' in recipe && !shownFits(shown, recipe.definition) ? 'shown' : null
+}
+
+const startProblem = (start) => (!isPlainMap(start) || !Object.entries(start).every(([ingredient, value]) => STARTS[ingredient]?.(value)) ? 'start' : null)
+
+const KNOWN_FIELDS = Object.freeze(['visible', 'look', 'texts', 'shown', 'start', 'definition'])
+
+/** The checks of a recipe, in order: the first problem found is the reason. */
+const RECIPE_CHECKS = Object.freeze([
+    (recipe) => (typeof recipe.visible === 'boolean' ? null : 'recipe'),
+    (recipe) => (lookProblem(recipe.look) ? 'look' : null),
+    (recipe) => (textsProblem(recipe.texts) ? 'texts' : null),
+    definitionProblem,
+    nameProblem,
+    shownProblem,
+    (recipe) => startProblem(recipe.start),
+    (recipe) => (Object.keys(recipe).every(key => KNOWN_FIELDS.includes(key)) ? null : 'recipe')
+])
+
+/** Why a recipe of the document is refused, or null. `blocks`: true for a recipe made of blocks, false for a fixed one of the code, null when the code does not know it. */
+function recipeProblem(recipe, blocks) {
+    if (!isPlainMap(recipe)) return 'recipe'
+    for (const check of RECIPE_CHECKS) {
+        const problem = check(recipe, blocks)
+        if (problem) return problem
+    }
+    return null
 }
 
 /** A recipe made of blocks never shows the Top # nor the source (its blocks decide); the skip only when it skips from the top. */
 export const shownFits = (shown, definition) => !shown.includes('trackCount') && !shown.includes('rankingType')
     && (!shown.includes('skip') || (definition.direction === 'top' && definition.skip > 0))
 
-/**
- * The published document, checked WHOLE.
- * @param {unknown} data
- * @param {{ code: Record<string, { blocks: boolean }> }} options - the recipes of the code, and which are made of blocks
- * @returns {{ ok: true, rev: number, order: string[], recommended: string, recipes: Record<string, Object> } | { ok: false, reason: string, id?: string }}
- */
-export function readRecipesDocument(data, { code = {} } = {}) {
+const orderProblem = (data, ids) => (data.order.length !== ids.length || new Set(data.order).size !== ids.length || !data.order.every(id => Object.hasOwn(data.recipes, id))
+    ? refused('order') : null)
+
+/** The frame of the document: its fields, how many recipes, their ids and the order. */
+function frameProblem(data) {
     if (!isPlainMap(data) || !Array.isArray(data.order) || !isPlainMap(data.recipes) || typeof data.recommended !== 'string') return refused('not_recipes')
     const ids = Object.keys(data.recipes)
     if (ids.length < 1 || ids.length > RECIPES_LIMITS.recipes) return refused('count')
     const badId = ids.find(id => !ID.test(id))
-    if (badId !== undefined) return refused('id', badId)
-    if (data.order.length !== ids.length || new Set(data.order).size !== ids.length || !data.order.every(id => Object.hasOwn(data.recipes, id))) return refused('order')
+    return badId === undefined ? orderProblem(data, ids) : refused('id', badId)
+}
+
+const blocksOf = (code, id) => (Object.hasOwn(code, id) ? code[id].blocks : null)
+
+/** The first recipe of the document that is refused, with why. */
+function recipesProblem(data, code) {
     for (const id of data.order) {
-        const problem = recipeProblem(data.recipes[id], Object.hasOwn(code, id) ? code[id].blocks : null)
+        const problem = recipeProblem(data.recipes[id], blocksOf(code, id))
         if (problem) return refused(problem, id)
     }
     if (!Object.hasOwn(data.recipes, data.recommended) || !data.recipes[data.recommended].visible) return refused('recommended')
-    if (bytesOf(data) > RECIPES_LIMITS.bytes) return refused('size')
-    return { ok: true, rev: Number.isInteger(data.rev) ? data.rev : 0, order: [...data.order], recommended: data.recommended, recipes: data.recipes }
+    return bytesOf(data) > RECIPES_LIMITS.bytes ? refused('size') : null
+}
+
+const revOf = (data) => (Number.isInteger(data?.rev) ? data.rev : 0)
+
+/**
+ * The published document, checked WHOLE.
+ * @param {unknown} data
+ * @param {{ code?: Record<string, { blocks: boolean }> }} [options] - the recipes of the code, and which are made of blocks
+ * @returns {{ ok: true, rev: number, order: string[], recommended: string, recipes: Record<string, Object> } | { ok: false, reason: string, id?: string }}
+ */
+export function readRecipesDocument(data, options) {
+    const problem = frameProblem(data) || recipesProblem(data, options?.code ?? {})
+    if (problem) return problem
+    return { ok: true, rev: revOf(data), order: [...data.order], recommended: data.recommended, recipes: data.recipes }
 }
 
 /** The same JSON whatever the order of the keys of a map. */
@@ -120,6 +161,22 @@ export const sameRecipes = (one, other) => stable({ order: one?.order, recommend
 /** Whether a new document keeps every recipe of the stored one (a recipe is never deleted). */
 export const keepsEveryRecipe = (live, next) => !isPlainMap(live?.recipes) || Object.keys(live.recipes).every(id => Object.hasOwn(next?.recipes ?? {}, id))
 
+/** The earlier value of what a save changes (the order, the recommended, each stored recipe it changes), and the names of what changed. */
+function previousOf(stored, next) {
+    const before = isPlainMap(stored.recipes) ? stored.recipes : {}
+    const previous = { order: Array.isArray(stored.order) ? stored.order : null, recommended: typeof stored.recommended === 'string' ? stored.recommended : null, recipes: {} }
+    const changed = []
+    if (stable(previous.order) !== stable(next.order)) changed.push('order')
+    if (previous.recommended !== next.recommended) changed.push('recommended')
+    for (const id of next.order.filter(id => stable(before[id]) !== stable(next.recipes[id]))) {
+        if (Object.hasOwn(before, id)) previous.recipes[id] = before[id]
+        changed.push(id)
+    }
+    return { previous, changed }
+}
+
+const intOr = (value, fallback) => (Number.isInteger(value) ? value : fallback)
+
 /**
  * What a save writes: the whole document - `rev` the stored one plus one (the rules refuse anything else) - and, apart, the earlier
  * value of what this save changed (the order, the recommended, each recipe changed that was stored; null where there was none), for the Painel's
@@ -130,20 +187,11 @@ export const keepsEveryRecipe = (live, next) => !isPlainMap(live?.recipes) || Ob
 export function buildRecipesSave(live, next) {
     const stored = isPlainMap(live) ? live : {}
     if (!keepsEveryRecipe(stored, next)) throw new Error('recipes: a published recipe is never deleted, only hidden')
-    const before = isPlainMap(stored.recipes) ? stored.recipes : {}
-    const previous = { order: Array.isArray(stored.order) ? stored.order : null, recommended: typeof stored.recommended === 'string' ? stored.recommended : null, recipes: {} }
-    const changed = []
-    if (stable(previous.order) !== stable(next.order)) changed.push('order')
-    if (previous.recommended !== next.recommended) changed.push('recommended')
-    for (const id of next.order) {
-        if (stable(before[id]) === stable(next.recipes[id])) continue
-        if (Object.hasOwn(before, id)) previous.recipes[id] = before[id]
-        changed.push(id)
-    }
+    const { previous, changed } = previousOf(stored, next)
     return {
         data: {
-            _schemaVersion: Math.max(RECIPES_SCHEMA_VERSION, Number.isInteger(stored._schemaVersion) ? stored._schemaVersion : 0),
-            rev: (Number.isInteger(stored.rev) ? stored.rev : 0) + 1,
+            _schemaVersion: Math.max(RECIPES_SCHEMA_VERSION, intOr(stored._schemaVersion, 0)),
+            rev: intOr(stored.rev, 0) + 1,
             order: [...next.order],
             recommended: next.recommended,
             recipes: Object.fromEntries(next.order.map(id => [id, next.recipes[id]]))

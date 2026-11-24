@@ -93,5 +93,11 @@ export const ICON_SHAPES = {
     Blend: {"a":LINE,"n":[{"t":"line","a":{"x1":"21","x2":"14","y1":"4","y2":"4"}},{"t":"line","a":{"x1":"10","x2":"3","y1":"4","y2":"4"}},{"t":"line","a":{"x1":"21","x2":"12","y1":"12","y2":"12"}},{"t":"line","a":{"x1":"8","x2":"3","y1":"12","y2":"12"}},{"t":"line","a":{"x1":"21","x2":"16","y1":"20","y2":"20"}},{"t":"line","a":{"x1":"12","x2":"3","y1":"20","y2":"20"}},{"t":"line","a":{"x1":"14","x2":"14","y1":"2","y2":"6"}},{"t":"line","a":{"x1":"8","x2":"8","y1":"10","y2":"14"}},{"t":"line","a":{"x1":"16","x2":"16","y1":"18","y2":"22"}}]},
     ArrowUp: {"a":LINE,"n":[{"t":"path","a":{"d":"m5 12 7-7 7 7"}},{"t":"path","a":{"d":"M12 19V5"}}]},
     ChevronRight: {"a":LINE,"n":[{"t":"path","a":{"d":"m9 18 6-6-6-6"}}]},
-    SignOut: {"a":LINE,"n":[{"t":"path","a":{"d":"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"}},{"t":"polyline","a":{"points":"16 17 21 12 16 7"}},{"t":"line","a":{"x1":"21","x2":"9","y1":"12","y2":"12"}}]}
+    SignOut: {"a":LINE,"n":[{"t":"path","a":{"d":"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"}},{"t":"polyline","a":{"points":"16 17 21 12 16 7"}},{"t":"line","a":{"x1":"21","x2":"9","y1":"12","y2":"12"}}]},
+    // F92: the icons of the closed list of the recipes that the site did not have (trending-down, headphones, flame), and the Painel's arrow up (not «ChevronUp»: the tracks table names that one and draws nothing for it today) and wand
+    TrendingDown: {"a":LINE,"n":[{"t":"polyline","a":{"points":"23 18 13.5 8.5 8.5 13.5 1 6"}},{"t":"polyline","a":{"points":"17 18 23 18 23 12"}}]},
+    Headphones: {"a":LINE,"n":[{"t":"path","a":{"d":"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"}}]},
+    Flame: {"a":LINE,"n":[{"t":"path","a":{"d":"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"}}]},
+    UpChevron: {"a":LINE,"n":[{"t":"path","a":{"d":"m18 15-6-6-6 6"}}]},
+    Wand: {"a":LINE,"n":[{"t":"path","a":{"d":"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"}},{"t":"path","a":{"d":"m14 7 3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"}}]}
 }

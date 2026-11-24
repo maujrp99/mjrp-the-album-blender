@@ -24,7 +24,7 @@ export type RecipeTextField = 'name' | 'description' | 'badge'
 export interface RecipeOfCard {
     id: string
     isRecommended: boolean
-    looks: { icon: string; from: string; to: string; fromTint: string; toTint: string }
+    looks: { icon: string; from: string; to: string; fromTint: string; toTint: string; color: string }
     badgeClass: string
     hasBadge: boolean
     /** The words the owner published, by language; the dictionary's when there are none. */

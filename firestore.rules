@@ -122,12 +122,29 @@ service cloud.firestore {
         && request.resource.data.texts is map && request.resource.data.texts.size() <= 6000
         && previousIsMapIfPresent() && previousIsSmall(6000);
     }
+    // The recipes of the blend (F92, REQ-01, REQ-02, REQ-07): `published/recipes`, the list of the Blend screen. The order holds every
+    // recipe (the hidden ones too), the recipes map has exactly those ids, the ONE recommended is one of them and is shown; at most 40
+    // recipes (the shape of each recipe, its blocks and their limits are checked by the one validator, shared/content/recipes.js, which the
+    // Painel runs before saving and the site again on reading). A recipe is never deleted, only hidden: an update keeps every id it had
+    // (REQ-07). The earlier value of a save is kept in cmsWork/save_recipes, which only the administrator reads (no visitor downloads it).
+    function keepsEveryRecipe() {
+      return resource == null
+        || !(resource.data.get('recipes', null) is map)
+        || request.resource.data.recipes.keys().hasAll(resource.data.recipes.keys());
+    }
     function validRecipes() {
-      return request.resource.data.keys().hasOnly(['_schemaVersion', 'rev', 'previous', 'recipes'])
-        && request.resource.data.keys().hasAll(['_schemaVersion', 'rev', 'recipes'])
+      return request.resource.data.keys().hasOnly(['_schemaVersion', 'rev', 'order', 'recommended', 'recipes'])
+        && request.resource.data.keys().hasAll(['_schemaVersion', 'rev', 'order', 'recommended', 'recipes'])
         && hasVersionAndRev()
-        && request.resource.data.recipes is map && request.resource.data.recipes.size() <= 100
-        && previousIsMapIfPresent() && previousIsSmall(100);
+        && request.resource.data.order is list
+        && request.resource.data.order.size() >= 1 && request.resource.data.order.size() <= 40
+        && request.resource.data.recipes is map
+        && request.resource.data.recipes.size() == request.resource.data.order.size()
+        && request.resource.data.recipes.keys().hasAll(request.resource.data.order)
+        && request.resource.data.recommended is string
+        && request.resource.data.recommended in request.resource.data.recipes
+        && request.resource.data.recipes[request.resource.data.recommended].get('visible', false) == true
+        && keepsEveryRecipe();
     }
     // The crate of albums of the entry page (F82 REQ-03, F95): `published/crate`. Two sides, each a list inside the limits
     // of shared/content/crate.js (side A 6 to 10 albums, side B 4 to 10), and nothing else in the document (the earlier
