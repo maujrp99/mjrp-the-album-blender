@@ -10,6 +10,7 @@
 > O menu do topo do app (F88), rodada 1 de desenho, 2026-11-21: dois níveis, design/inception/f88-top-menu-elevar-v1.html e design/inception/f88-top-menu-transformar-v1.html, com o menu de hoje como «Referência»; nenhum aprovado; comparador https://claude.ai/artifact/AtUiGYy1YAL9iLd58yJ3aF (cópia local design/proposals/f88-top-menu/comparator.html; gerador design/proposals/f88-top-menu/build/)
 > As receitas da mistura (F92), rodada 1 de desenho, 2026-11-24: design/proposals/f92-recipes/prototype-v1.html (a tela de Blend no computador e no celular, a seção «Receitas da Mistura» do Painel e o construtor de receita, cada uma com hoje ao lado); nenhuma aprovada; § As receitas da mistura (F92)
 > A fonte do ranking própria, com IA (F99), rodada 1 de desenho, 2026-11-24: design/proposals/f99-ai-source/prototype-v1.html (a tela nova do Painel, a conversa à esquerda e a prévia à direita, mais o construtor com a entrada e a saída); comparador design/proposals/f99-ai-source/compare.html, com o construtor de hoje como «Referência»; v1 aprovada pelo MJRP em 2026-11-24 17:50 (§ Protótipos aprovados); § A fonte do ranking própria, com IA (F99)
+> As transições entre as telas (F94), rodada 1 de desenho, 2026-11-24: design/proposals/f94-transitions/prototype-v1.html (a troca de tela de hoje e três maneiras num eixo só, «quanto movimento»: A · Consolidar, B · Elevar, C · Transformar, esta recomendada); comparador design/proposals/f94-transitions/compare.html, com a troca de hoje como «Referência»; nenhuma aprovada; § As transições entre as telas (F94)
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -427,6 +428,18 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - Como foi entendido: aprova a v1 (a tela nova do Painel, a conversa à esquerda e a prévia numa série à direita; no construtor, a entrada pela ficha «Uma fonte própria, criada com IA» e a fonte salva como ficha do bloco 1), nas duas larguras (1280 e 390), com os estados em `shows::`; no celular, conversa e prévia em duas abas, com o ponto na «Prévia» quando chega versão nova.
 - Ressalvas: nenhuma dita por ele. Decidido pelo agente, revisável: «lado B» lido como a metade do álbum (a linguagem fechada ainda não diz isso: vai à proposta de arquitetura); os 3 P2 da auditoria (guia longo no celular, sem estado sem rede, sem lugar para editar ou esconder uma fonte salva) ficam para a construção.
 - shows:: [[#^f99-ai-source-empty]], [[#^f99-ai-source-thinking]], [[#^f99-ai-source-proposal]], [[#^f99-ai-source-proposal-side-b]], [[#^f99-ai-source-refused]], [[#^f99-ai-source-missing-signal]], [[#^f99-ai-source-error]], [[#^f99-ai-source-restart-confirm]], [[#^f99-ai-source-saved]], [[#^f99-ai-source-phone-tabs]], [[#^f99-builder-ai-entry]], [[#^f99-builder-own-source-chosen]]
+- Mudou em relação à versão anterior: primeira versão aprovada.
+
+### Transições entre as telas (F94) · v1 · C
+- Ferramenta: HTML à mão (`design/proposals/f94-transitions/prototype-v1.html`, maneira `#way=c`) · Referência: comparador https://claude.ai/artifact/RyrB5KJFyruwSe5CGC9PG2 · Cópia: design/proposals/f94-transitions/compare.html
+- reference_kind:: prototype
+- reference_path:: design/proposals/f94-transitions/prototype-v1.html
+- Níveis propostos (MP-01): eixo «quanto movimento» · A Consolidar (só esmaecer) / B Elevar (esmaecer e deslizar) / C Transformar (a barra conduz) · escolhido: C
+- Aprovado por: MJRP em 2026-11-24, 20:29
+- Palavras do humano: «2.C»
+- Como foi entendido: aprova a maneira C: o fogo da barra do menu corre até a parada nova (280 ms), a tela sai em 90 ms e a nova entra em 210 ms crescendo de 98 % a 100 %; a janela do álbum nasce da capa tocada; a folha do celular sobe em 280 ms; a linha laranja sai, e a tela que demora mostra o esqueleto com «Carregando…» e as barras do trecho aceso em movimento; sem as transições de vista do navegador, cai na A; «reduzir movimento» troca na hora. Nas duas larguras (1280 e 390), com os estados em `shows::`.
+- Ressalvas: nenhuma dita por ele. Sem capturas em PNG desta rodada (sem a ferramenta no ramo).
+- shows:: [[#^f94-screen-change]], [[#^f94-screen-back]], [[#^f94-window-open-close]], [[#^f94-sheet-open-close]], [[#^f94-screen-waiting]], [[#^f94-screen-failed]], [[#^f94-interrupted]], [[#^f94-screen-new-version]], [[#^f94-reduced-motion]]
 - Mudou em relação à versão anterior: primeira versão aprovada.
 
 ## Inventário do protótipo
@@ -853,3 +866,66 @@ Tudo é **texto proposto pelo agente** (sublinhado tracejado no protótipo), à 
 - A regra é mostrada fora das bolhas, num cartão próprio (Cloudscape); a definição como dados fica escondida em «Ver como dados».
 - A IA nunca vê os álbuns (risco R2 da proposta de arquitetura); por isso o que fala de um álbum (por exemplo, «Você não ranqueou este álbum») vem da prévia, não da IA.
 - O «seu ranking» é a posição que o dono deu à faixa (a `UserRanking` do `data-model.md`), não uma nota; o valor que uma fonte de conta dá à faixa chama «pontos», para não se confundir com a nota do BestEverAlbums.
+
+## As transições entre as telas (F94) · rodada 1 de desenho
+
+Fonte: `design/proposals/f94-transitions/prototype-v1.html` (2026-11-24; nenhuma aprovada), com o seletor do que ver (sete casos e mais a versão nova), a velocidade (normal e 5× mais lento), «Reduzir movimento» e as larguras 1280 e 390; comparador `design/proposals/f94-transitions/compare.html`, com a troca de hoje como «Referência» e as quatro colunas tocando juntas. Parte do pedido do MJRP de 2026-11-22 («as transicoes precisam ser mais suaves») e da decisão dele, no mesmo dia, de tirar a linha laranja do topo. Requisitos: F94 REQ-01 a REQ-04 (S-76). As telas do protótipo (Álbuns, Mistura, Playlists, Acervo, Criar) reproduzem as de hoje, com o menu do topo da F88 e a barra de baixo do celular; os álbuns, os números e as capas (degradês) são de exemplo.
+
+**Três níveis num eixo (MP-01): quanto movimento.** A · Consolidar — só esmaecer (300 ms); B · Elevar — esmaecer e deslizar 16 px no sentido do menu (360 ms); C · Transformar — a barra conduz: o fogo da barra do menu corre até a parada nova (280 ms) enquanto a tela esmaece e a nova cresce 2 % (300 ms), e a janela nasce da capa tocada. Recomendada: a C. As durações, as curvas e a régua toca / preserva / arrisca de cada uma estão no protótipo («Como se move» no comparador). O que é igual nas três: o menu e as barras não mudam de lugar; a linha laranja sai; a espera, a falha e «reduzir movimento» seguem as mesmas regras (abaixo).
+
+Referências (2026-11-24, pesquisa na web): Material Design, o padrão *fade through* para destinos do mesmo nível (a tela de agora sai antes de a nova entrar; a nova cresce de 92 % a 100 %) — guia de sistema de design (material.io; *Styling Android*, «Material Motion: Fade Through»); Chrome for Developers, «Same-document view transitions for single-page applications» e «What's new in view transitions (2025)» — a API, o Safari 18.x, a reserva sem a API (`document.startViewTransition` ausente → troca direta) e o cuidado com «reduzir movimento» — documentação de plataforma; Nielsen Norman Group, «Skeleton Screens 101» — esqueleto para esperas de alguns segundos, nada abaixo de 1 s — artigo de pesquisa (conhecido, não reconsultado hoje). Não usado: o empilhamento de telas dos apps nativos (deslize de página inteira), porque o menu leva a destinos do mesmo nível, não a uma pilha; o brilho que corre no esqueleto (*shimmer*), porque o equalizador já diz «esperando» e seria movimento a mais.
+
+**Sitemap:** nenhum nó novo; a mudança vale entre os nós do menu (Criar, Álbuns, Mistura, Playlists, Acervo), ao voltar, e nas janelas (computador) e folhas (celular) de todas as telas. A home (`/home`, página à parte) fica fora nesta rodada (pergunta aberta da F94). Navegação: a mesma de hoje; muda só como a passagem aparece. Rótulos novos: «Carregando…» (o esqueleto).
+
+### Inventário do protótipo · transições (F94)
+
+| ID | Hoje | Proposta | Função do produto | Destino |
+|---|---|---|---|---|
+| TRN-01 | A tela troca seca quando a nova está desenhada | A: a de agora esmaece em 100 ms e a nova aparece em 200 ms · B: a de agora recua 16 px e esmaece em 120 ms, a nova chega 16 px do lado em 240 ms · C: a de agora esmaece em 90 ms, a nova aparece crescendo de 98 % a 100 % em 210 ms | informar (onde estou) | F94 REQ-01 |
+| TRN-02 | — | B: o lado de onde a tela entra segue o menu (à direita entra pela direita; voltar entra pela esquerda) | informar (para onde fui) | F94 REQ-01 |
+| TRN-03 | O trecho de fogo da barra salta para a parada nova | C: o trecho de fogo corre da parada de agora até a nova em 280 ms; A e B: salta, como hoje | informar (onde estou) | F94 REQ-01 |
+| TRN-04 | A tela antiga fica parada e, depois de 150 ms, a linha laranja de 6 px corre no topo | A linha sai. Depois de 150 ms sem a tela, o esqueleto dela: o título de verdade, «Carregando…» e blocos cinza parados; as barras do trecho aceso se mexem. O esqueleto fica pelo menos 300 ms; a tela toma o lugar dele em 150 ms, só esmaecendo | informar (status) | F94 REQ-04 |
+| TRN-05 | «Sem conexão» entra de uma vez | «Sem conexão» e «Tentar de novo» (os textos de hoje) entram como uma tela; as barras do trecho baixam | informar, agir | F94 REQ-04 |
+| TRN-06 | «Uma nova versão do app foi publicada. Carregando…» entra de uma vez | o mesmo texto entra como uma tela; as barras seguem se mexendo até o app carregar de novo | informar (status) | F94 REQ-04 |
+| TRN-07 | Janela do computador: o fundo esmaece em 200 ms, a janela sobe 20 px em 300 ms; fecha esmaecendo em 200 ms | A: aparece e some no lugar (200 / 150 ms) · B: sobe e desce 16 px (240 / 160 ms) · C: nasce da capa tocada, a capa voando até o lugar dela (280 / 220 ms); a janela pequena («Ordenar») cresce do botão | agir | F94 REQ-02 |
+| TRN-08 | Folha do celular: sobe e desce em 200 ms | A: aparece no lugar (200 / 150 ms) · B: sobe e desce (240 / 200 ms) · C: a folha de baixo sobe com a curva de ênfase (280 / 200 ms) e a janela do álbum nasce da capa | agir | F94 REQ-02 |
+| TRN-09 | Com «reduzir movimento», as folhas não deslizam; as telas já são secas | Tudo troca na hora: a tela de agora fica até a nova chegar (ou o esqueleto, depois de 150 ms); as barras ficam paradas | — (acessibilidade) | F94 REQ-03 |
+| TRN-10 | Um segundo toque durante a espera troca o destino | Um toque novo ou uma falha encerram na hora a animação em curso; vale o último toque, sem fila | agir | F94 REQ-04 |
+| TRN-11 | (a conferir no código) | O leitor de tela ouve «Carregando <tela>» no esqueleto e o nome da tela quando ela chega; o foco vai para o título da tela nova | informar | F94 REQ-01 |
+| TRN-12 | A linha laranja do topo (`GlobalProgress`) | Sai, nas três maneiras | — | decisão do MJRP, 2026-11-22 |
+
+#### Lacunas
+- A home (página à parte) entrar no mesmo mecanismo é pergunta aberta (F85, S-70): não desenhada.
+- O gesto de voltar do Safari no iPhone faz a sua própria animação; somada à B ou à C pode dar dois movimentos. A construção confere no aparelho e, se somar, pula a da página nesse caso.
+- Capturas com os itens do inventário marcados (`design/wireframes/f94-transitions-v1-*.png`) não foram geradas nesta rodada: a ferramenta de captura não estava disponível no ramo; o protótipo mostra cada estado pelo seletor.
+
+### Estados · transições (F94)
+
+- **Hoje · troca seca.** A parada do menu acende; a tela de agora fica parada; depois de 150 ms, a linha laranja de 6 px no topo; a nova troca de uma vez. ^f94-today-dry-swap
+- **Trocar de tela.** Álbuns → Mistura: a de agora sai e a nova entra pela maneira escolhida (A esmaece; B desliza 16 px para a direita; C, o fogo corre de Álbuns a Mistura e a nova cresce 2 %); o foco vai para «O Menu de Mistura». ^f94-screen-change
+- **Voltar.** Mistura → Álbuns: o mesmo movimento ao contrário (na B, a tela entra pela esquerda; na C, o fogo corre de volta). ^f94-screen-back
+- **Esperando a tela.** Depois de 150 ms sem a tela: o esqueleto com o título dela e «Carregando…», blocos cinza parados, as barras do trecho aceso se mexendo; sem a linha laranja. ^f94-screen-waiting
+- **A tela falhou.** «Sem conexão», «Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado.» e «Tentar de novo»; as barras do trecho baixas; «Tentar de novo» volta ao esqueleto e à tela. ^f94-screen-failed
+- **Versão nova publicada.** «Uma nova versão do app foi publicada. Carregando…» entra como uma tela; as barras seguem se mexendo. ^f94-screen-new-version
+- **Janela que abre e fecha.** A janela do álbum (computador) ou a folha inteira (celular) abre e fecha na família da maneira; na C, nasce da capa tocada e volta para ela. ^f94-window-open-close
+- **Folha de baixo e janela pequena.** «Ordenar»: no celular, a folha de baixo com alça; no computador, a janela pequena sob o botão; abre e fecha na família da maneira. ^f94-sheet-open-close
+- **Reduzir movimento.** Tudo troca na hora; o esqueleto e «Carregando…» continuam; as barras paradas. ^f94-reduced-motion
+- **Dois toques seguidos.** Playlists e logo Acervo: a primeira troca para no meio e só a segunda termina, sem piscar a tela de antes. ^f94-interrupted
+
+### Content Map · transições (F94)
+
+| Elemento | Português | Nota |
+|---|---|---|
+| Esqueleto | o título da tela («Todas as séries de álbuns», «O Menu de Mistura», «Suas séries de playlists», «Minha coleção», «Criar uma série») e «Carregando…» | «Carregando…» é **texto proposto pelo agente**, à espera do MJRP; os títulos são os de hoje |
+| Falha | «Sem conexão» · «Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado.» · «Tentar de novo» | de hoje (`public/js/i18n/pt/notices.js`), sem mudança |
+| Versão nova | «Uma nova versão do app foi publicada. Carregando…» | de hoje, sem mudança |
+| Leitor de tela | «Carregando <tela>» · «<tela>» · «Sem conexão» | proposto pelo agente; o nome da tela é o do menu |
+
+### Decisões do agente nesta rodada (revisáveis)
+
+- O limiar de 150 ms do roteador fica: abaixo dele nada aparece além da troca; acima, o esqueleto. O esqueleto fica pelo menos 300 ms, para não piscar.
+- O esqueleto não tem brilho correndo: o sinal de espera é o equalizador da barra (em movimento = esperando, § Conceito do design system) e «Carregando…» em texto, que vale também com «reduzir movimento».
+- A tela nova toma o lugar do esqueleto só esmaecendo (150 ms), sem deslizar de novo: é a mesma tela chegando.
+- A e B fazem o trecho de fogo saltar como hoje; só a C o faz correr. É o que separa os níveis no eixo.
+- Na construção, a C usa as transições de vista do navegador; sem elas, cai na A. O protótipo as imita com as animações do próprio navegador.
+- O comparador monta as quatro colunas de uma vez (o contrato pede no máximo uma ou duas): o que se compara é o movimento, e ele só se vê com as quatro tocando juntas.
