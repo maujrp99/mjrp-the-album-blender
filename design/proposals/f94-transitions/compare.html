@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador · Transições</title>
+<meta name="description" content="F94: a troca de tela de hoje («Referência»: seca, com a linha laranja) ao lado de três maneiras de passar de uma tela para outra, num eixo só — quanto movimento —, tocando juntas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  /* the comparator's contract: mjrp-designing-ui, reference/versions-and-previews.md (CURRENT, VERSIONS newest first, the filter, the widths) */
+  :root { --bg:#0b0b0d; --panel:#16161a; --line:#2a2a30; --text:#f2f2f3; --muted:#a0a0a8; --amber:#fbbf24; --orange:#f97316; --on:#0b0b0b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+  :focus-visible { outline:3px solid var(--amber); outline-offset:2px; }
+  [hidden] { display:none!important; }
+  header { padding:16px 18px 10px; border-bottom:1px solid var(--line); }
+  h1 { font:800 20px/1.2 Syne,sans-serif; margin:0 0 6px; }
+  header p { margin:0 0 4px; color:var(--muted); font-size:13.5px; max-width:100ch; }
+  header p b { color:var(--text); }
+  .decide { margin:10px 0 2px; padding:10px 14px; border:1px solid #5a3a14; background:#1a120a; border-radius:12px; max-width:100ch; font-size:13.5px; }
+  .decide b { color:var(--amber); }
+  .bar { display:flex; gap:10px 14px; flex-wrap:wrap; align-items:center; padding:10px 18px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:3; }
+  .grp { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; flex-wrap:wrap; }
+  .grp button { min-height:44px; background:transparent; color:var(--muted); border:0; padding:0 14px; cursor:pointer; font:inherit; font-weight:600; }
+  .grp button[aria-pressed="true"] { background:var(--orange); color:var(--on); }
+  .bar label { color:var(--muted); font-size:13px; display:flex; gap:8px; align-items:center; min-height:44px; max-width:100%; }
+  .bar select { min-height:44px; max-width:min(100%,420px); background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:0 10px; font:inherit; }
+  .play { min-height:44px; padding:0 18px; border-radius:12px; border:0; background:linear-gradient(135deg,#f97316,#dc2626); color:#fff; font:800 15px/1 Syne,sans-serif; cursor:pointer; }
+  .cols { display:grid; gap:18px; padding:18px; align-items:start; }
+  .col { min-width:0; }
+  .col h2 { font:700 15px/1.3 Syne,sans-serif; margin:0; }
+  .col h2 .mark { color:var(--amber); }
+  .col .say { color:var(--muted); font-size:12.5px; margin:2px 0 8px; }
+  .col a { color:#93c5fd; font-size:13px; display:inline-flex; align-items:center; min-height:44px; }
+  .frame { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#000; }
+  .frame iframe { border:0; display:block; transform-origin:0 0; }
+  details.how { margin-top:4px; font-size:12.5px; color:var(--muted); }
+  details.how summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:var(--text); }
+  details.how ul { margin:0; padding-left:18px; }
+  details.how li b { color:var(--text); font-weight:600; }
+  .tl .row { display:grid; grid-template-columns:20px minmax(0,1fr); gap:6px; align-items:center; margin:3px 0; }
+  .tl .n { width:20px; height:20px; border-radius:50%; background:#2a2a30; color:#fff; display:grid; place-items:center; font-weight:700; font-size:11px; }
+  .tl .track { position:relative; height:20px; background:#111114; border-radius:4px; overflow:hidden; }
+  .tl .seg { position:absolute; top:3px; bottom:3px; border-radius:3px; background:#3a3a44; }
+  .tl .seg.fire { background:linear-gradient(90deg,#f97316,#dc2626); }
+  .tl .lbl { position:absolute; left:6px; right:6px; top:0; line-height:20px; color:#e5e5ea; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:12px; }
+  @media (max-width:700px) { .bar { position:static; } }
+  .hint { margin:0 18px 18px; color:var(--muted); font-size:12.5px; max-width:100ch; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Comparador · Transições entre as telas (F94)</h1>
+  <p>À esquerda, <b>hoje</b>: a tela troca seca e, se demora, a linha laranja corre no topo. Ao lado, <b>três maneiras</b> numa pergunta só, <b>quanto movimento</b>: A · Consolidar só esmaece; B · Elevar esmaece e desliza 16 px para o lado em que você foi; C · Transformar faz o fogo da barra do menu correr até a parada nova e abre a janela de dentro da capa tocada. Nas três, a linha laranja sai e a espera vira o esqueleto da tela com as barras do menu se mexendo.</p>
+  <p>Escolha o que ver e toque em <b>▶ Tocar nas quatro</b>: as colunas andam juntas. «5× mais lento» deixa ver o movimento; «Reduzir movimento» mostra como fica para quem pediu menos movimento ao aparelho. Dentro de cada coluna dá para tocar no menu, nas capas e em «Ordenar».</p>
+  <div class="decide"><b>Recomendo a C · Transformar: a barra conduz.</b> O movimento acontece onde o olho já está — na parada do menu que você tocou —, o conteúdo quase não se mexe (esmaece e cresce 2 %), e a mesma barra diz «esperando» no lugar da linha laranja: uma marca da casa em vez de um aviso solto. Custa mais que A e B: as transições de vista do navegador e a capa que vira janela, com a A de reserva onde o navegador não tem.</div>
+</header>
+<div class="bar">
+  <label>O que ver <select id="scenario"></select></label>
+  <div class="grp" id="speed" role="group" aria-label="Velocidade"></div>
+  <div class="grp" id="rm" role="group" aria-label="Reduzir movimento"></div>
+  <div class="grp" id="width" role="group" aria-label="Largura"></div>
+  <div class="grp" id="filter" role="group" aria-label="Versões"></div>
+  <button class="play" id="play" type="button">▶ Tocar nas quatro</button>
+</div>
+<div class="cols" id="cols"></div>
+<p class="hint">Uma versão nova entra aqui com um nome que diz o que mudou; a versão que você viu nunca é sobrescrita. As durações e as curvas de cada maneira estão em «Como se move», sob cada coluna, lidas do próprio protótipo. Os álbuns, os números e as capas (degradês no lugar das capas reais) são de exemplo.</p>
+<script>
+// The screen of today.
+const CURRENT = { name: 'Referência · hoje', say: 'Troca seca; depois de 150 ms de espera, a linha laranja de 6 px no topo. As janelas sobem 20 px em 300 ms e as folhas do celular deslizam em 200 ms: dois jeitos de se mover, nenhum nas telas.', file: 'prototype-v1.html', way: 'ref' };
+// Newest first. `old: true` on every version that is not one of the last two. v1 holds the three ways on the axis «quanto movimento».
+const VERSIONS = [
+  { id: 'v1-c', name: 'v1 · C · Transformar: a barra conduz · Nova · recomendada', say: 'O fogo da barra corre até a parada nova (280 ms); a tela esmaece e a nova cresce 2 % (90 + 210 ms). A janela nasce da capa tocada.', file: 'prototype-v1.html', way: 'c' },
+  { id: 'v1-b', name: 'v1 · B · Elevar: esmaecer e deslizar · Nova', say: 'A tela recua 16 px e esmaece; a nova chega 16 px do lado para onde você foi (120 + 240 ms). Janelas sobem 16 px; folhas sobem de baixo.', file: 'prototype-v1.html', way: 'b' },
+  { id: 'v1-a', name: 'v1 · A · Consolidar: só esmaecer · Nova', say: 'Só a opacidade: a tela some em 100 ms e a nova aparece em 200 ms. Janelas e folhas aparecem no lugar, em 200 ms.', file: 'prototype-v1.html', way: 'a' }
+];
+const SCENARIOS = [['nav', 'Trocar de tela: Álbuns → Mistura'], ['back', 'Voltar: Mistura → Álbuns'], ['window', 'Abrir e fechar a janela do álbum'], ['sheet', 'Abrir e fechar «Ordenar» (folha no celular)'], ['slow', 'Tela que demora: Álbuns → Acervo (2,4 s)'], ['fail', 'Tela que falha: sem conexão (toque em «Tentar de novo»)'], ['double', 'Dois toques seguidos: Playlists e logo Acervo'], ['newversion', 'Versão nova publicada: Álbuns → Mistura']];
+const q = new URLSearchParams(location.hash.slice(1));
+let width = q.get('w') === '390' ? 390 : 1280, all = q.get('all') === '1', slow = q.get('speed') === '5', rm = q.get('rm') === '1';
+let scenario = SCENARIOS.some(s => s[0] === q.get('s')) ? q.get('s') : 'nav';
+const specs = {}; let ready = 0, autoplay = 0;
+
+const group = (id, items, current) => { document.getElementById(id).innerHTML = items.map(([value, label]) => `<button type="button" data-v="${value}" aria-pressed="${String(value) === String(current)}">${label}</button>`).join(''); };
+function timeline(sp) {
+  return `<div class="tl">${sp.stages.map(st => `<div class="row"><span class="n">${st.n}</span><span class="track"><span class="seg${st.fire ? ' fire' : ''}" style="left:${st.from / 4}%;width:${Math.max(1, st.dur / 4)}%"></span><span class="lbl">${st.what} · ${st.dur > 4 ? `${st.from}–${st.from + st.dur} ms` : '0 ms'}</span></span></div>`).join('')}</div>`;
+}
+function howHtml(way) {
+  const sp = specs[way];
+  if (!sp) return '';
+  return `<details class="how"><summary>Como se move · ${sp.total}</summary>${sp.ruler ? `<p>${sp.ruler}</p>` : ''}${timeline(sp)}<ul>${sp.lines.map(l => `<li>${l}</li>`).join('')}</ul></details>`;
+}
+function draw() {
+  document.getElementById('scenario').innerHTML = SCENARIOS.map(([id, label]) => `<option value="${id}" ${id === scenario ? 'selected' : ''}>${label}</option>`).join('');
+  group('speed', [['1', 'Normal'], ['5', '5× mais lento']], slow ? '5' : '1');
+  group('rm', [['0', 'Movimento normal'], ['1', 'Reduzir movimento']], rm ? '1' : '0');
+  group('width', [[1280, 'Computador · 1280'], [390, 'Celular · 390']], width);
+  group('filter', [['last', 'Últimas duas'], ['all', 'Todas']], all ? 'all' : 'last');
+  const items = [CURRENT].concat(VERSIONS.filter(v => all || !v.old));
+  const vw = document.documentElement.clientWidth;
+  const perRow = width === 390 ? Math.max(1, Math.min(items.length, Math.floor((vw - 36 + 18) / (390 * 0.62 + 18)))) : (vw >= 1100 ? 2 : 1);
+  const scale = Math.min(1, (vw - 36 - 18 * (perRow - 1)) / perRow / width);
+  const height = width === 390 ? 844 : 800;
+  const cols = document.getElementById('cols');
+  cols.style.gridTemplateColumns = `repeat(${perRow}, minmax(0, ${Math.round(width * scale)}px))`;
+  ready = 0;
+  cols.innerHTML = items.map(item => {
+    const hash = `way=${item.way}&s=${scenario}&w=${width}${slow ? '&speed=5' : ''}${rm ? '&rm=1' : ''}`;
+    const cut = item.name.search(/ · (Nova|hoje|Aprovada|Recusada)/);
+    const title = cut < 0 ? item.name : item.name.slice(0, cut), mark = cut < 0 ? '' : item.name.slice(cut + 3);
+    return `<section class="col" data-way="${item.way}"><h2>${title}${mark ? ` <span class="mark">· ${mark}</span>` : ''}</h2><p class="say">${item.say}</p>
+      <div class="frame" style="width:${Math.round(width * scale)}px;height:${Math.round(height * scale)}px"><iframe title="${item.name}" src="${item.file}#${hash}&bare=1" style="width:${width}px;height:${height}px;transform:scale(${scale})"></iframe></div>
+      <a href="${item.file}#${hash}" target="_blank" rel="noopener">abrir sozinha, com os controles ↗</a><div class="howbox">${howHtml(item.way)}</div></section>`;
+  }).join('');
+  history.replaceState(null, '', `#s=${scenario}&w=${width}${slow ? '&speed=5' : ''}${rm ? '&rm=1' : ''}${all ? '&all=1' : ''}`);
+}
+function playAll() { document.querySelectorAll('#cols iframe').forEach(f => f.contentWindow && f.contentWindow.postMessage({ type: 'f94-play' }, '*')); }
+window.addEventListener('message', e => {
+  if (!e.data || e.data.type !== 'f94-ready') return;
+  specs[e.data.way] = e.data.spec;
+  const box = document.querySelector(`.col[data-way="${e.data.way}"] .howbox`);
+  if (box && !box.innerHTML) box.innerHTML = howHtml(e.data.way);
+  ready += 1;
+  if (ready >= document.querySelectorAll('#cols iframe').length) { clearTimeout(autoplay); autoplay = setTimeout(playAll, 400); }
+});
+const onPick = (id, fn) => document.getElementById(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b) { fn(b.dataset.v); draw(); } });
+onPick('speed', v => { slow = v === '5'; });
+onPick('rm', v => { rm = v === '1'; });
+onPick('width', v => { width = Number(v); });
+onPick('filter', v => { all = v === 'all'; });
+document.getElementById('scenario').addEventListener('change', e => { scenario = e.target.value; draw(); });
+document.getElementById('play').addEventListener('click', playAll);
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
+draw();
+</script>
+</body>
+</html>

@@ -2,6 +2,18 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 19:28] step — F94: protótipo das transições entre as telas, três maneiras num eixo, e o comparador
+
+**Branch:** wip/f94-transitions-prototype
+
+Rodada 1 de desenho da F94 (S-76), da tarefa aberta antes da implementação. `design/proposals/f94-transitions/prototype-v1.html` e `compare.html`: a troca de hoje («Referência»: seca, com a linha laranja) ao lado de três maneiras no eixo «quanto movimento» — A · Consolidar (só esmaecer, 300 ms), B · Elevar (esmaecer e deslizar 16 px, 360 ms), C · Transformar (o fogo da barra corre até a parada nova, 280 ms, e a janela nasce da capa; recomendada). Nas três, a linha laranja sai e a espera vira o esqueleto da tela com as barras se mexendo; falha, versão nova, «reduzir movimento» e dois toques seguidos cobertos; 1280 e 390, normal e 5× mais lento. `info-arch.md` § As transições entre as telas (F94), com os estados `^f94-*`; `design-system.md` § Movimento entre as telas (pendente do MJRP); `tasks.md`: a rodada marcada, a aprovação não. Nenhuma aprovada.
+
+## [2026-11-24 19:28] review — mjrp-critiquing-ux-ui: F94, transições entre as telas, protótipo v1 · passa
+
+**Branch:** wip/f94-transitions-prototype
+
+- Relatório: `reports/audits/2026-11-24-f94-transitions-ux-audit.md` · P0 0 · P1 0 (1 consertado) · P2 1 (aceito com razão) · quem julgou: troca de chapéu.
+
 ## [2026-11-24 18:51] step — F92: o Painel de receitas publicado em produção
 
 **Branch:** main

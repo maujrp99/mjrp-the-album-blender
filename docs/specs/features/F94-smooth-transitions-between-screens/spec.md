@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: In Progress
 lane: standard
 solution_type: improvement
 imports: ["[[S-76-move-between-screens-smoothly]]"]

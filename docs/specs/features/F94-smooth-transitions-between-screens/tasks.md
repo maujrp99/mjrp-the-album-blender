@@ -5,7 +5,8 @@
 - [ ] a F83 chega à produção (a feature só começa depois)
 - [ ] o MJRP põe a F94 na «Priorizada»
 - [ ] a foto do MJRP da barra laranja do topo, para responder qual é e se sai
-- [ ] rodada de desenho: protótipo que compara duas ou três maneiras, dentro do design system, respeitando «reduzir movimento» (comparador, aprovação do MJRP)
+- [x] rodada de desenho: protótipo que compara duas ou três maneiras, dentro do design system, respeitando «reduzir movimento», e o comparador (`design/proposals/f94-transitions/prototype-v1.html`, `compare.html`; crítica de UX passa, `reports/audits/2026-11-24-f94-transitions-ux-audit.md`)
+- [ ] a aprovação do MJRP de uma das maneiras, no comparador
 
 ## Implementation
 - [ ] TASK-01 a escrever depois do desenho aprovado · implements:: REQ-01, REQ-02, REQ-03, REQ-04 · model:: opus
