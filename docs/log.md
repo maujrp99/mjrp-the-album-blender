@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 16:57] step — F92: o MJRP publicou as regras das receitas (`published/recipes`)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+O MJRP rodou `firebase deploy --only firestore:rules` do ramo: «released rules firestore.rules to cloud.firestore». O Painel já salva receitas em produção e na pré-visualização.
+
 ## [2026-11-24 16:53] step — F92: o Painel de receitas na pré-visualização
 
 **Branch:** claude/f92-recipes-in-the-panel
