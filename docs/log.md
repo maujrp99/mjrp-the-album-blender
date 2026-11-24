@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 16:47] review — F92: a reconferência visual independente das receitas no Painel e no menu do Blend começou
+
+**Branch:** wip/f92-panel-judge
+
+Relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel.md` em `verdict: running`.
+
 ## [2026-11-24 16:46] step — F92: a main (com a F98 publicada) trazida para o ramo do Painel de receitas; orçamento de peso medido de novo
 
 **Branch:** claude/f92-recipes-in-the-panel
