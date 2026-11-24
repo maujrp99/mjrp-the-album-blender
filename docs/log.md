@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 16:45] step — a prova no navegador das receitas na tela de Blend e no Painel, o teto de peso e as tarefas fechadas (F92)
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+No site construído, Chromium e WebKit a 1280 e 390 px: 108 de 108 (`reports/evidence/F92/panel/browser-proof.txt`). A tela de Blend sem nada publicado é a de hoje; com uma lista publicada, só as visíveis na ordem do dono e um só «★ RECOMMENDED»; o pulo de Deep Cuts como no protótipo. No Painel, a recomendada não se esconde, a ordem pelo teclado, «Configurar», o construtor, o «Salvar», e a tela de Blend mostrando o que o Painel salvou. Apple, Spotify e o Firebase de produção abortados; o banco respondido por um substituto local. O teto de peso refeito pela regra (medido + 150 B: main 201.500 B, background 92.643 B). TASK-05, 06, 08 e 12 marcadas; UAT-313 a 317 consertadas. Suítes: tipos, eslint, vitest (6015), regras no emulador (64) e o peso, verdes; o doctor segue vermelho por 4 erros que não são deste ramo (a cópia do kit do admin, o ## Now do MEMORY.md e o board).
+
 ## [2026-11-24 16:42] step — a seção «Receitas da Mistura» do Painel e o construtor de receitas por blocos (F92)
 
 **Branch:** claude/f92-recipes-in-the-panel
