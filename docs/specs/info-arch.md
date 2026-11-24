@@ -430,6 +430,18 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - shows:: [[#^f99-ai-source-empty]], [[#^f99-ai-source-thinking]], [[#^f99-ai-source-proposal]], [[#^f99-ai-source-proposal-side-b]], [[#^f99-ai-source-refused]], [[#^f99-ai-source-missing-signal]], [[#^f99-ai-source-error]], [[#^f99-ai-source-restart-confirm]], [[#^f99-ai-source-saved]], [[#^f99-ai-source-phone-tabs]], [[#^f99-builder-ai-entry]], [[#^f99-builder-own-source-chosen]]
 - Mudou em relação à versão anterior: primeira versão aprovada.
 
+### Transições entre as telas (F94) · v1 · C
+- Ferramenta: HTML à mão (`design/proposals/f94-transitions/prototype-v1.html`, maneira `#way=c`) · Referência: comparador https://claude.ai/artifact/RyrB5KJFyruwSe5CGC9PG2 · Cópia: design/proposals/f94-transitions/compare.html
+- reference_kind:: prototype
+- reference_path:: design/proposals/f94-transitions/prototype-v1.html
+- Níveis propostos (MP-01): eixo «quanto movimento» · A Consolidar (só esmaecer) / B Elevar (esmaecer e deslizar) / C Transformar (a barra conduz) · escolhido: C
+- Aprovado por: MJRP em 2026-11-24, 20:29
+- Palavras do humano: «2.C»
+- Como foi entendido: aprova a maneira C: o fogo da barra do menu corre até a parada nova (280 ms), a tela sai em 90 ms e a nova entra em 210 ms crescendo de 98 % a 100 %; a janela do álbum nasce da capa tocada; a folha do celular sobe em 280 ms; a linha laranja sai, e a tela que demora mostra o esqueleto com «Carregando…» e as barras do trecho aceso em movimento; sem as transições de vista do navegador, cai na A; «reduzir movimento» troca na hora. Nas duas larguras (1280 e 390), com os estados em `shows::`.
+- Ressalvas: nenhuma dita por ele. Sem capturas em PNG desta rodada (sem a ferramenta no ramo).
+- shows:: [[#^f94-screen-change]], [[#^f94-screen-back]], [[#^f94-window-open-close]], [[#^f94-sheet-open-close]], [[#^f94-screen-waiting]], [[#^f94-screen-failed]], [[#^f94-interrupted]], [[#^f94-screen-new-version]], [[#^f94-reduced-motion]]
+- Mudou em relação à versão anterior: primeira versão aprovada.
+
 ## Inventário do protótipo
 
 Fonte: `design/inception/inventory-value-v5.1.html`, escolhida pelo MJRP em 2026-11-20 01:20 entre ela e a v5 (a v5, com borda no lugar do fundo, fica como registro) (a tela real do inventário, capturada como o app a desenha, com o que a F75 propõe; as versões anteriores ficam para comparar) · wireframes: `design/wireframes/inventory-value-v5.1-inventory.png`, `design/wireframes/inventory-value-v5.1-album-window.png` · prévia de como o cartão se segura: `design/proposals/inventory-card-border-proposal.html` · prévia do cartão em três níveis: `design/proposals/inventory-card-proposal.html` · comparador: https://claude.ai/artifact/R6r5dLJ48JXJZDSRy6T5Ck (Artifact do Claude, privado; a cópia local é `design/proposals/inventory/comparator.html`).

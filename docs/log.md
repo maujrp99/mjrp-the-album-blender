@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 20:29] decision — F94: a maneira C das transições aprovada; a ordem: F94, depois F99, depois F93
+
+**Branch:** wip/f94-transitions-prototype
+
+O MJRP: «1 depois da f94. 2.C». A maneira C (a barra conduz) é a referência julgada da F94 (info-arch.md § Protótipos aprovados). A fonte própria com IA (F99) entra logo depois da F94, antes das chaves (F93).
+
 ## [2026-11-24 19:28] step — F94: protótipo das transições entre as telas, três maneiras num eixo, e o comparador
 
 **Branch:** wip/f94-transitions-prototype
