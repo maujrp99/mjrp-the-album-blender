@@ -164,7 +164,7 @@ class BlendingController {
         return defaultBatchName({
             seriesName: series?.name,
             playlists,
-            recipeName: playlistGenerationService.recipeName?.(config.algorithmId) || ''
+            recipeName: playlistGenerationService.recipeName?.(config.algorithmId, config) || ''
         })
     }
 }

@@ -63,6 +63,7 @@ export const playlists = {
     'playlists.confirm.message': '"{name}" and its tracks leave this set. You can undo it until you save.',
     'playlists.confirm.ok': 'Delete playlist',
     'playlists.leave': 'You have changes to these playlists that are not saved. Leave without saving?',
+    'playlists.regenerate.hidden': 'The recipe of these playlists, «{recipe}», is hidden now: we opened the recommended one. The saved tracks do not change.',
     'playlists.regenerate.title': 'Reconfigure your Music Playlist Blend',
     'playlists.regenerate.count.one': '({count} playlist)',
     'playlists.regenerate.count.other': '({count} playlists)',

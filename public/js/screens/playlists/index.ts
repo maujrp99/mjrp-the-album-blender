@@ -9,6 +9,7 @@ import { ReactView } from '../../react-bridge/ReactView'
 import { PlaylistsController } from '../../controllers/PlaylistsController.js'
 import { forgetWhatWasChanged } from './regenerateMemory'
 import { GeneratingFlag, Playlists } from './Playlists'
+import { recipeCatalog } from '../../services/content/recipeCatalog.js'
 
 export function playlistsView() {
     const generating = new GeneratingFlag()
@@ -17,6 +18,7 @@ export function playlistsView() {
         screen: 'playlists',
         prepare: (params) => {
             forgetWhatWasChanged() // the panel opens on the recipe of the playlists of this screen
+            void recipeCatalog.open() // F92: the panel to generate again draws the recipes the owner published (3 s; the code until then)
             return controller.initialize(params)
         },
         dispose: () => controller.destroy()

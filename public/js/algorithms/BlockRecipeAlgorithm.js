@@ -5,6 +5,8 @@
  * order on the album. A definition out of the limits is refused whole: the recipe is not made.
  *
  * `adjustableSkip`: the person may move the skip on the Blend screen (REQ-10, «Deep cuts»), from the definition's skip up to the limit.
+ * A recipe the owner made in the Painel (F92 TASK-08) is this class itself, given its blocks, whether its skip may move and its name
+ * (algorithms/recipeCatalog.js `createRecipeAlgorithm`): the same engine, never a second one.
  *
  * @module algorithms/BlockRecipeAlgorithm
  */
@@ -37,17 +39,21 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
     /**
      * @param {Object} opts
      * @param {Object} [opts.definition] - the blocks; the class's own when left out
+     * @param {boolean} [opts.adjustableSkip] - whether the skip may move; the class's own when left out
+     * @param {string} [opts.title] - the name of a recipe the owner made (the title of its playlists)
      */
     constructor(opts = {}) {
         const definition = checked(opts.definition ?? new.target.definition ?? {})
         super({ ...opts, trackCount: definition.take, rankingStrategy: opts.rankingStrategy || createRankingStrategy(definition.source) })
         this.definition = definition
+        this.adjustableSkip = typeof opts.adjustableSkip === 'boolean' ? opts.adjustableSkip : new.target.adjustableSkip
+        this.title = typeof opts.title === 'string' && opts.title.trim() ? opts.title.trim() : null
     }
 
     /** The skip asked on the screen, held between the definition's skip and the limit; the definition's when it is not adjustable. */
     skipOf(asked) {
         const { skip, take } = this.definition
-        if (!this.constructor.adjustableSkip || !Number.isInteger(asked)) return skip
+        if (!this.adjustableSkip || !Number.isInteger(asked)) return skip
         return Math.min(Math.max(asked, skip), maxSkipFor(take))
     }
 
@@ -64,6 +70,13 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
 
     rankLabel(i, blocks) {
         return `${blocks.direction === 'bottom' ? 'Bottom' : 'Top'} ${blocks.skip + i + 1}`
+    }
+
+    /** A recipe the owner made is titled by its name; the others keep their own title. */
+    getPlaylistTitle() {
+        if (!this.title) return super.getPlaylistTitle()
+        const grouping = this.getGroupingSuffix()
+        return `${this.title}${grouping ? ' ' + grouping : ''}`
     }
 
     getPlaylistSubtitle() {

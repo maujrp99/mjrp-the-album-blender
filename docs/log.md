@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 13:15] step — trabalho em curso do Painel de receitas guardado (F92), o agente foi interrompido
+
+**Branch:** claude/f92-recipes-in-the-panel
+
+O construtor do catálogo, da seção Receitas do Painel, do construtor de blocos e da regra única de desempate (TASK-05, 06, 08, 12) parou no meio, quando um comando do orquestrador foi interrompido. Os arquivos mexidos foram guardados neste commit como estavam, sem conferência (testes, tipos e lint não rodaram): é um ponto de retomada, não uma entrega.
+
 ## [2026-11-24 11:44] step — prévia das receitas Deep cuts e As menos ouvidas publicada (F92)
 
 **Branch:** main

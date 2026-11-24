@@ -75,12 +75,37 @@ export const GROUPING_STRATEGIES = Object.freeze([
  */
 export const ingredientsOf = (recipeId) => SHOWN[recipeId] || EVERYTHING_BUT_THE_TOP_NUMBER
 
+/** What a recipe shows: given whole (a recipe of the catalog), or by the id of a recipe of the code. */
+const shownFor = (recipe) => (recipe !== null && typeof recipe === 'object' ? recipe : ingredientsOf(recipe))
+
+/**
+ * F92 (REQ-02): what a recipe the owner configured in the Painel shows, from the list he chose; a recipe made of blocks is not offered the
+ * shuffle (it gives the same tracks every time).
+ * @param {string[]} list - the ingredients shown (shared/content/recipes.js RECIPE_INGREDIENTS)
+ * @param {boolean} madeOfBlocks
+ * @returns {ReturnType<typeof ingredientsOf>}
+ */
+export const shownOf = (list, madeOfBlocks) => ({
+    ...Object.fromEntries(list.map(ingredient => [ingredient, true])),
+    ...(madeOfBlocks ? { noShuffle: true } : {})
+})
+
+/**
+ * How far the slider of the skip goes for a recipe made of blocks that skips from the top (REQ-10): from its own skip (X = 0) to the limit
+ * of REQ-06 for its take; null for a recipe that has no such slider.
+ * @param {{ direction: string, skip: number, take: number }|null} definition
+ * @returns {{ min: number, max: number, take: number }|null}
+ */
+export const skipRangeOf = (definition) => (definition && definition.direction === 'top' && definition.skip > 0
+    ? { min: definition.skip, max: maxSkipFor(definition.take), take: definition.take }
+    : null)
+
 /**
  * The groupings a recipe is offered: all of them, but the shuffle for a recipe made of blocks.
- * @param {string} [recipeId]
+ * @param {string|ReturnType<typeof ingredientsOf>} [recipe] - the id of a recipe of the code, or what a recipe of the catalog shows
  * @returns {typeof GROUPING_STRATEGIES}
  */
-export const groupingsOf = (recipeId) => (ingredientsOf(recipeId).noShuffle ? GROUPING_STRATEGIES.filter(({ value }) => value !== 'shuffle') : GROUPING_STRATEGIES)
+export const groupingsOf = (recipe) => (shownFor(recipe).noShuffle ? GROUPING_STRATEGIES.filter(({ value }) => value !== 'shuffle') : GROUPING_STRATEGIES)
 
 /**
  * Is the target duration shown? When the recipe is built on it (the balanced playlists), or when a recipe with a structure may split by it:
@@ -99,16 +124,16 @@ const RANKING_ID_OF = Object.freeze({ combined: 'balanced', spotify: 'spotify', 
  * always, the ones the recipe does not show included: the generation reads what it needs. The skip of «Deep cuts» (F92) goes only with
  * the recipe that shows it, so no other playlist remembers it.
  * @param {Choices} choices
- * @param {string} [recipeId]
+ * @param {string|ReturnType<typeof ingredientsOf>} [recipe] - the id of a recipe of the code, or what a recipe of the catalog shows
  * @returns {{ targetDuration: number, rankingId: string, outputMode: string, groupingStrategy: string, trackCount: number }}
  */
-export const configOf = (choices, recipeId) => ({
+export const configOf = (choices, recipe) => ({
     targetDuration: choices.duration * 60,
     rankingId: RANKING_ID_OF[choices.rankingType] || 'balanced',
     outputMode: choices.outputMode,
     groupingStrategy: choices.groupingStrategy,
     trackCount: choices.trackCount,
-    ...(ingredientsOf(recipeId).skip ? { skip: choices.skip } : {})
+    ...(shownFor(recipe).skip ? { skip: choices.skip } : {})
 })
 
 /** The ranking source a recipe was generated with, as the panel names it; any other ranking (the user's own) is shown as «combined». */

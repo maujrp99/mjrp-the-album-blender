@@ -18,15 +18,20 @@ const SOURCES_BY_RANKING = Object.freeze({
 /** A Top N recipe has its ranking in its name, whatever was chosen on screen. */
 const LOCKED_BY_NAME = Object.freeze([['popular', 'spotify'], ['acclaimed', 'bea'], ['user', 'user']])
 
-/**
- * The ranking a recipe is generated with.
- * @param {{ algorithmId: string, rankingId?: string }} config
- * @returns {string} 'spotify' | 'bea' | 'user' | 'balanced' | whatever was chosen
- */
 /** F92: a recipe made of blocks has its source locked by its definition (Spotify for both). */
 const LOCKED_BY_ID = Object.freeze({ 'deep-cuts': 'spotify', 'least-played': 'spotify' })
 
+/** F92: the ranking of each source of a recipe made of blocks (shared/content/recipeDefinition.js RECIPE_SOURCES). */
+const RANKING_OF_SOURCE = Object.freeze({ spotify: 'spotify', bea: 'bea', combined: BALANCED, user: 'user' })
+
+/**
+ * The ranking a recipe is generated with.
+ * @param {{ algorithmId: string, rankingId?: string, definition?: { source?: string } }} config
+ * @returns {string} 'spotify' | 'bea' | 'user' | 'balanced' | whatever was chosen
+ */
 export function resolveRankingId(config) {
+    // a recipe made of blocks, of the code or the owner's, is generated with the ranking of its own source
+    if (config.definition && RANKING_OF_SOURCE[config.definition.source ?? 'spotify']) return RANKING_OF_SOURCE[config.definition.source ?? 'spotify']
     if (LOCKED_BY_ID[config.algorithmId]) return LOCKED_BY_ID[config.algorithmId]
     const locked = LOCKED_BY_NAME.find(([word]) => String(config.algorithmId || '').includes(word))
     return locked ? locked[1] : (config.rankingId || BALANCED)
@@ -56,11 +61,16 @@ const FALLBACK_BY_RANKING = Object.freeze({
     [BALANCED]: { acclaim: BY_POPULARITY, popularity: 'by acclaim alone' }
 })
 
+/** The recipes under the one rule of REQ-12 (selectByBlocks.js): the «Top N» by popularity and by acclaim, and the recipes made of blocks. */
+const UNDER_THE_ONE_RULE = Object.freeze(['top-n-popular', 'top-n-acclaimed', 'deep-cuts', 'least-played'])
+
 /**
  * The fallback of a recipe for each source it reads.
  * @param {{ algorithmId: string, rankingId?: string }} config
  * @returns {Object<string, string>} source -> how the tracks are ordered without it
  */
 export function fallbacksForRecipe(config) {
+    // REQ-12 (F92): a ranking recipe under the one rule never puts a track with no data in its place: there is no other order to tell
+    if (UNDER_THE_ONE_RULE.includes(config.algorithmId) || config.definition) return {}
     return { ...(FALLBACK_BY_RANKING[resolveRankingId(config)] || FALLBACK_BY_RANKING[BALANCED]) }
 }

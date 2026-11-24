@@ -18,16 +18,21 @@
  *   - the result area (the progress, or a failure in red) stays until the page is drawn anew by a choice;
  *   - «Blend it!» asks the controller with the recipe and the five keys of the ingredients; the notices of the load are warnings of ten seconds, then a
  *     success, then the move to /playlists?seriesId=… (by the bridge, after this draw, from the click and never from an effect).
+ *
+ * F92 (REQ-02, REQ-03, REQ-10): the recipes are the CATALOG's (algorithms/recipeCatalog.js, read by the route: services/content/recipeCatalog.js), never
+ * the registry's: the visible ones, in the owner's order, the «★ RECOMENDADA» on the one he recommended; each brings what it shows, where its ingredients
+ * start, and its blocks, which the generation runs (REQ-07: today's definition). The summary and the bar say «pula K» for a recipe with the skip.
  */
-import { Fragment, useState, useSyncExternalStore } from 'react'
+import { Fragment, useMemo, useState, useSyncExternalStore } from 'react'
 import { Icon } from '../../ui/Icon'
-import { RecipeCards, recipeKeyOf, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
+import { RecipeCards, recipeWord, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
 import { Ingredients, type Choices } from '../../ui/recipe/Ingredients'
 import { broken } from '../../ui/recipe/broken'
-import { t } from '../../i18n/t.js'
-import { getAllAlgorithms } from '../../algorithms/index.js'
-import { recipesOf } from '../../models/recipeLooks.js'
+import { getLocale, t } from '../../i18n/t.js'
+import { runOf, visibleRecipes } from '../../algorithms/recipeCatalog.js'
+import { cardsOf } from '../../models/recipeLooks.js'
 import { DEFAULT_CHOICES } from '../../models/recipeIngredients.js'
+import { recipeCatalog as siteCatalog } from '../../services/content/recipeCatalog.js'
 import { useFocusLikeAfterAnewDraw } from '../../react-bridge/useFocusLikeAfterAnewDraw'
 import { useLocale } from '../../react-bridge/useLocale'
 import { usePhone } from '../../react-bridge/usePhone'
@@ -102,17 +107,47 @@ function Locked({ title, step, about }: { title: string; step: number; about: st
     )
 }
 
-/** The words that name a recipe on this screen: by its id, from the dictionary (what a generation writes into a batch name stays the metadata's). */
-const recipeName = (recipe: RecipeOfCard): string => t(`blend.recipes.${recipeKeyOf(recipe.id)}.name`)
+/** A recipe of the catalog as this screen uses it: its card, what it shows, and how the generation runs it. */
+export interface CatalogRecipe extends RecipeOfCard {
+    shown: Record<string, boolean | undefined>
+    skipRange: { min: number; max: number; take: number } | null
+    start: Partial<Choices>
+    run: Record<string, unknown>
+}
 
-/** What the bar of the phone says: the step that is missing, or what will be blended. */
-function barNoteOf(chosen: Series | null, recipe: RecipeOfCard | null, choices: Choices): string {
+/** The catalog the screen draws from (the site's by default; a test hands its own). */
+export interface CatalogPort {
+    get: () => unknown
+    subscribe: (listener: () => void) => () => void
+}
+
+interface Entry { id: string; shown: CatalogRecipe['shown']; skipRange: CatalogRecipe['skipRange']; start: Partial<Choices> }
+
+/** The visible recipes of the catalog, as this screen draws them. */
+function recipesOfCatalog(catalog: unknown): CatalogRecipe[] {
+    const entries = visibleRecipes(catalog as Parameters<typeof visibleRecipes>[0]) as Entry[]
+    const cards = cardsOf(entries as Parameters<typeof cardsOf>[0]) as RecipeOfCard[]
+    return cards.map((card, index) => ({ ...card, shown: entries[index].shown, skipRange: entries[index].skipRange, start: entries[index].start, run: runOf(entries[index], getLocale()) }))
+}
+
+/** The words that name a recipe on this screen: the owner's, else the dictionary's (what a generation writes into a batch name stays the metadata's). */
+const recipeName = (recipe: RecipeOfCard): string => recipeWord(recipe, 'name')
+
+/** The skip the recipe will use, when it shows the slider. */
+const skipOf = (recipe: CatalogRecipe, choices: Choices): number | null => (recipe.shown.skip && recipe.skipRange
+    ? Math.min(Math.max(choices.skip ?? recipe.skipRange.min, recipe.skipRange.min), recipe.skipRange.max)
+    : null)
+
+/** What the bar of the phone says: the step that is missing, or what will be blended («pula K» for a recipe with the skip). */
+function barNoteOf(chosen: Series | null, recipe: CatalogRecipe | null, choices: Choices): string {
     if (!chosen) return t('blend.bar.step1')
     if (!recipe) return t('blend.bar.step2')
+    const skip = skipOf(recipe, choices)
+    if (skip !== null) return t('blend.bar.readySkip', { recipe: recipeName(recipe), skip, duration: choices.duration })
     return t('blend.bar.ready', { recipe: recipeName(recipe), duration: choices.duration })
 }
 
-function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series | null; recipes: RecipeOfCard[]; recipeId: string | null; onSelect: (recipe: RecipeOfCard) => void }) {
+function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series | null; recipes: CatalogRecipe[]; recipeId: string | null; onSelect: (recipe: RecipeOfCard) => void }) {
     if (!chosen) {
         return (
             <section className="glass-panel rounded-2xl p-6 mb-6 opacity-40">
@@ -130,13 +165,13 @@ function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series
     )
 }
 
-function IngredientsSection({ recipe, choices, onChange, draws }: { recipe: RecipeOfCard | null; choices: Choices; onChange: (next: Choices) => void; draws: number }) {
+function IngredientsSection({ recipe, choices, onChange, draws }: { recipe: CatalogRecipe | null; choices: Choices; onChange: (next: Choices) => void; draws: number }) {
     if (!recipe) return null
     return (
         <section className="glass-panel rounded-2xl p-6 mb-6 animate-fadeIn">
             <Heading icon="List" title={t('blend.step3.title')} step={3} />
             <div id="blend-ingredients-panel">
-                <Ingredients recipeId={recipe.id} choices={choices} onChange={onChange} recipeChosen={draws} />
+                <Ingredients recipeId={recipe.id} shown={recipe.shown} skipRange={recipe.skipRange} choices={choices} onChange={onChange} recipeChosen={draws} />
             </div>
         </section>
     )
@@ -144,7 +179,7 @@ function IngredientsSection({ recipe, choices, onChange, draws }: { recipe: Reci
 
 interface GenerateProps {
     chosen: Series | null
-    recipe: RecipeOfCard | null
+    recipe: CatalogRecipe | null
     choices: Choices
     generating: boolean
     onGenerate: () => void
@@ -175,8 +210,10 @@ function GenerateButton({ choices, generating, onGenerate }: Omit<GenerateProps,
 }
 
 /** «Using <recipe> on <series> (60 min, auto mode)»: three texts and two names, each text as the hand-made template broke it in lines. */
-function Summary({ recipe, chosen, choices }: { recipe: RecipeOfCard; chosen: Series; choices: Choices }) {
-    const settings = t('blend.summary.settings', { duration: choices.duration, mode: t(`blend.mode.${choices.outputMode}`) })
+function Summary({ recipe, chosen, choices }: { recipe: CatalogRecipe; chosen: Series; choices: Choices }) {
+    const skip = skipOf(recipe, choices)
+    const mode = t(`blend.mode.${choices.outputMode}`)
+    const settings = skip === null ? t('blend.summary.settings', { duration: choices.duration, mode }) : t('blend.summary.settingsSkip', { duration: choices.duration, skip, mode })
     return (
         <p className="text-sm text-muted">
             {`\n${' '.repeat(24)}${t('blend.summary.using')} `}
@@ -241,11 +278,14 @@ function ResultsArea({ results }: { results: Results }) {
 
 interface Props {
     visit: BlendVisit
+    /** The catalog of the recipes; the site's when left out. */
+    catalog?: CatalogPort
 }
 
-export function Blend({ visit }: Props) {
+export function Blend({ visit, catalog = siteCatalog }: Props) {
     useSyncExternalStore(visit.subscribe, visit.getVersion)
-    useLocale()
+    const current = useSyncExternalStore(catalog.subscribe, catalog.get)
+    const locale = useLocale()
     const phone = usePhone()
     // the page drawn anew by something the person did: the focus goes back to the page (the covers that arrive are not that)
     const [draws, setDraws] = useState(0)
@@ -271,11 +311,18 @@ export function Blend({ visit }: Props) {
         startOver()
     }
 
-    const recipes: RecipeOfCard[] = recipesOf(getAllAlgorithms())
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the words of a new recipe follow the language
+    const recipes = useMemo(() => recipesOfCatalog(current), [current, locale])
     const recipe = recipes.find(candidate => candidate.id === recipeId) ?? null
     const choose = (series: Series) => { setPicked(series); startOver() }
     const chooseEntity = (entity: string) => { setPicked(null); startOver(); visit.setEntity(entity) }
-    const chooseRecipe = (next: RecipeOfCard) => { setRecipeId(next.id); startOver() }
+    // a recipe brings where its ingredients start (the owner's, in the Painel); a recipe of the code brings none: the choices stay as they were
+    const chooseRecipe = (next: RecipeOfCard) => {
+        setRecipeId(next.id)
+        const start = recipes.find(candidate => candidate.id === next.id)?.start
+        if (start && Object.keys(start).length) setChoices(now => ({ ...now, ...start }))
+        startOver()
+    }
     const change = (next: Choices) => { setChoices(next); drawnAnew() }
 
     const run = async () => {

@@ -8,13 +8,15 @@
 import { ReactView } from '../../react-bridge/ReactView'
 import { Blend } from './Blend'
 import { BlendVisit } from './blendVisit'
+import { recipeCatalog } from '../../services/content/recipeCatalog.js'
 
 export function blendView() {
     const visit = new BlendVisit()
     return new ReactView(Blend, { visit }, {
         screen: 'blend',
         // opened from a series («Blend your Albums»): /blend?seriesId=<id> comes with that series chosen (F63)
-        prepare: async (params) => { visit.start(params.query?.seriesId) },
+        // F92: the recipes the owner published are read here, once, within 3 s (the code until then, and after a failure); never in an effect
+        prepare: async (params) => { visit.start(params.query?.seriesId); void recipeCatalog.open() },
         dispose: () => visit.dispose()
     })
 }

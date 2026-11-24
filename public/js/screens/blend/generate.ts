@@ -21,7 +21,8 @@ const NOTICE_MS = 10000
 interface Generation {
     visit: BlendVisit
     chosen: Series
-    recipe: { id: string }
+    /** The recipe of the catalog: its id, what it shows, and how it runs (its blocks of today, REQ-07). */
+    recipe: { id: string; shown: Record<string, boolean | undefined>; run: Record<string, unknown> }
     choices: Choices
     onProgress: (message: string) => void
 }
@@ -31,7 +32,7 @@ export async function generate({ visit, chosen, recipe, choices, onProgress }: G
     const signal = visit.beginGeneration() // aborted if the person leaves while the albums load
     const controller: object = blendingController
     try {
-        const config = { algorithmId: recipe.id, ...configOf(choices, recipe.id) }
+        const config = { algorithmId: recipe.id, ...configOf(choices, recipe.shown), ...recipe.run }
         const result = await (controller as BlendingController).generateFromSeries(chosen.id, config, { onProgress, signal })
         // what the load left out (albums that failed, sources missing) is said before the result
         result.notices.forEach((notice: string) => toast.warning(notice, NOTICE_MS))

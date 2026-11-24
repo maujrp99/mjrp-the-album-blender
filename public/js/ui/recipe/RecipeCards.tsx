@@ -3,25 +3,33 @@
  * from wave 7b, the Blend screen both use. The same HTML and the same classes as the hand-made cards (components/blend/BlendRecipeCard.js,
  * deleted with the hand-made Blend screen in wave 7b); the pictures of the two screens (test/fixtures/blendBeforeF83.json, regenerateBeforeF83.json) keep them the same.
  *
- * It has no store and no service: it is given the recipes (models/recipeLooks.js `recipesOf`) and the one that is chosen, and tells which
- * card was pressed. What it does as the hand-made cards did: pressing a card draws the whole row of cards anew (a new `key`), so that nothing of the
+ * It has no store and no service: it is given the recipes (models/recipeLooks.js `cardsOf`, from the catalog of algorithms/recipeCatalog.js)
+ * and the one that is chosen, and tells which card was pressed. F92: the «★ RECOMENDADA» above a card is the screen's one badge, on the card the
+ * owner recommended; the recipe's own badge never says «recommended». What it does as the hand-made cards did: pressing a card draws the whole row of cards anew (a new `key`), so that nothing of the
  * row keeps what it held. The cards are `div`s the mouse presses: they have no role and no tab stop, so they cannot be chosen by the
  * keyboard; that is how they were (a defect kept by the migration, to be fixed in the two screens at once).
- * The words come from the dictionary by the id of the recipe (`blend.recipes.<id>.name|description|badge`). The label and the badge are written as the hand-made template
+ * The words are the ones the owner published in the Painel (`texts`), else the dictionary's by the id of the recipe (`blend.recipes.<id>.name|description|badge`). The label and the badge are written as the hand-made template
  * broke them in lines (`broken`, ONE text node, like the hand-made one): the browser draws none of that white space, but WebKit shapes the characters it is given, and the test of
  * the playlists screen compares it.
  */
 import { useState } from 'react'
 import { Icon } from '../Icon'
-import { t } from '../../i18n/t.js'
-import { badgeClassOf, cardClassOf } from '../../models/recipeLooks.js'
+import { getLocale, t } from '../../i18n/t.js'
+import { cardClassOf } from '../../models/recipeLooks.js'
+import { recipeTextOf } from '../../models/recipeTexts.js'
 import { broken } from './broken'
+
+export type RecipeTextField = 'name' | 'description' | 'badge'
 
 export interface RecipeOfCard {
     id: string
-    badge?: string
     isRecommended: boolean
     looks: { icon: string; from: string; to: string; fromTint: string; toTint: string }
+    badgeClass: string
+    hasBadge: boolean
+    /** The words the owner published, by language; the dictionary's when there are none. */
+    texts: Partial<Record<string, Partial<Record<RecipeTextField, string>>>>
+    fromCode: boolean
 }
 
 export interface RecipeCardsProps {
@@ -33,6 +41,10 @@ export interface RecipeCardsProps {
 
 /** `top-n-popular` is `topNPopular`: the part of a dictionary key that names the recipe (a key has no hyphen). */
 export const recipeKeyOf = (id: string): string => id.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase())
+
+/** A word of a recipe: the owner's (in the language of the site), else the dictionary's. */
+export const recipeWord = (recipe: RecipeOfCard, field: RecipeTextField): string =>
+    recipeTextOf(recipe, field, getLocale()) ?? t(`blend.recipes.${recipeKeyOf(recipe.id)}.${field}`)
 
 export function RecipeCards({ recipes, selectedId, onSelect }: RecipeCardsProps) {
     // pressing a card draws the row of cards anew, as the hand-made cards did (the focus and what a card held do not survive it)
@@ -48,7 +60,7 @@ export function RecipeCards({ recipes, selectedId, onSelect }: RecipeCardsProps)
 
 function RecipeCard({ recipe, isSelected, onPress }: { recipe: RecipeOfCard; isSelected: boolean; onPress: () => void }) {
     const { isRecommended, looks } = recipe
-    const key = recipeKeyOf(recipe.id)
+    const badge = recipe.hasBadge ? recipeWord(recipe, 'badge') : ''
     return (
         <div
             className={`blend-recipe-card group relative cursor-pointer p-4 rounded-xl border transition-all duration-300 transform hover:scale-[1.02] ${cardClassOf({ isSelected, isRecommended }, looks)}`}
@@ -63,9 +75,9 @@ function RecipeCard({ recipe, isSelected, onPress }: { recipe: RecipeOfCard; isS
                     <Icon name={looks.icon} className="w-6 h-6 text-white" />
                 </div>
             </div>
-            <h4 className={`font-bold text-base mb-1 ${isSelected || isRecommended ? 'text-amber-400' : ''}`}>{t(`blend.recipes.${key}.name`)}</h4>
-            <span className={`inline-block px-2 py-0.5 text-[10px] rounded-full mb-2 ${badgeClassOf(recipe)}`}>{broken(recipe.badge ? t(`blend.recipes.${key}.badge`) : t('ui.recipe.badgeDefault'), 20, 16)}</span>
-            <p className="text-[11px] text-muted leading-snug line-clamp-2">{t(`blend.recipes.${key}.description`)}</p>
+            <h4 className={`font-bold text-base mb-1 ${isSelected || isRecommended ? 'text-amber-400' : ''}`}>{recipeWord(recipe, 'name')}</h4>
+            <span className={`inline-block px-2 py-0.5 text-[10px] rounded-full mb-2 ${recipe.badgeClass}`}>{broken(badge || t('ui.recipe.badgeDefault'), 20, 16)}</span>
+            <p className="text-[11px] text-muted leading-snug line-clamp-2">{recipeWord(recipe, 'description')}</p>
         </div>
     )
 }

@@ -65,10 +65,10 @@ describe('«Top Acclaimed Tracks on BestEverAlbums»', () => {
         expect(titles(playlist)).toEqual(['R-one', 'R-three', 'J-two', 'J-one'])
     })
 
-    it('never puts a track with no rating above a rated one, however popular it is', () => {
+    it('never takes a track with no rating, however popular it is, not even to fill the N asked (F92 REQ-12)', () => {
         const mixed = album('mix', 'Zed', [['Rated low', 4, 5, 30], ['Unrated hit', 4, 99, null], ['Rated high', 4, 1, 60]])
         const [playlist] = generate([mixed], { ...config, trackCount: 3 })
-        expect(titles(playlist)).toEqual(['Rated high', 'Rated low', 'Unrated hit'])
+        expect(titles(playlist)).toEqual(['Rated high', 'Rated low'])
     })
 })
 
