@@ -2,11 +2,23 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 11:32] decision — o MJRP aprovou o protótipo v1 das receitas de mistura (F92)
+
+**Branch:** main
+
+Palavras dele: «Protótipo v1 aprovado! Bora construir». O protótipo: `design/proposals/f92-recipes/prototype-v1.html` (ramo `wip/f92-recipes-prototype`, 50cf2e7), publicado em https://claude.ai/artifact/2a9G3kXngUoPLBeX3sr7AF. Entendido como aprovação das quatro telas como estão, com as escolhas que o agente fez sozinho: a recomendada não pode ser escondida; a equilibrada diz «EQUILIBRADA»; o construtor começa «Em branco» ou «Uma cópia de»; três cores e quatro ícones novos na lista fechada. Reserva: não passou pela crítica de interface separada. Próximo: construir a seção Receitas do Painel, o catálogo publicado e o construtor (TASK-05, 06, 08) sobre o ramo das duas receitas.
+
 ## [2026-11-24 11:31] step — teste instável da janela de exportação ganha folga de tempo (barrou a prévia da F92 duas vezes)
 
 **Branch:** claude/f92-deep-cuts-and-least-played
 
 `test/ui/PlaylistExportWindow.sameAsBefore.test.tsx`: o `settle` esperava 30 ms; com a suíte inteira carregada, a ordem de duas exportações trocava («computer · Spotify and the file») e a publicação da prévia era recusada. Passa sozinho; agora espera 200 ms. Não muda o que o teste confere.
+
+## [2026-11-24 11:19] step — F92: protótipo das receitas (tela de Blend e seção do Painel), rodada 1
+
+**Branch:** wip/f92-recipes-prototype
+
+Pedido do MJRP (2026-11-24): «faça protótipo da tela do admin e do blend menu pra eu ver como fica no admin e no site». `design/proposals/f92-recipes/prototype-v1.html` (título «Receitas do Blend»): um comparador com quatro abas — o Blend no computador e no celular, «Receitas da Mistura» no Painel e o construtor de receita — cada uma com hoje ao lado da proposta. «Deep cuts» com o deslizador do pulo (3 a 10) e «As menos ouvidas»; mostrar e esconder, ordem, uma recomendada, cor e ícone de lista fechada, textos PT/EN, ingredientes; o construtor por blocos com a prévia em OK Computer e The Velvet Underground & Nico; «Criar algoritmo próprio com IA» marcado como depois (REQ-11). Autoconferência no navegador: sem rolagem lateral a 1440 e 390 px em todos os 27 estados, sem erros, só Syne 400/700/800, nenhum pedido externo. Descrição em `docs/specs/info-arch.md` § As receitas da mistura (F92); padrões novos em `design-system.md`, pendentes. Falta a crítica de UX (`mjrp-critiquing-ux-ui`) antes da aprovação.
 
 ## [2026-11-24 11:05] session — F92: «Deep cuts» e «As menos ouvidas» no Blend, com o pulo ajustável (TASK-07, TASK-02, TASK-10)
 
@@ -18,6 +30,32 @@ O MJRP (2026-11-24): «Queria começar colocando no ar as Menos Populares e os D
 - [revisável] **Desvio do REQ-04, decidido agora:** as duas receitas nascem VISÍVEIS no Blend, não escondidas: o dono quer as duas no ar e o Painel que as esconderia (TASK-05, TASK-06, TASK-08) ainda não existe.
 - [revisável] Equivalência das «Top N» (REQ-05): iguais na amostra fixa. Duas diferenças listadas, levadas ao MJRP, nada mudado: a «Top N por popularidade» pega faixa sem popularidade quando faltam faixas, e desempata pela nota do BestEverAlbums; os blocos não pegam e desempatam pela ordem no álbum.
 - Os testes «igual ao de antes» das telas de Blend e de gerar de novo comparam com fotos de quando havia quatro receitas: passam a desenhar com as quatro de então (`test/support/registryOfBefore.js`). Corpus dourado regravado: só casos novos e a ordem de casos de embaralhar (semente deslocada). Prova: `reports/evidence/F92/proof.md`.
+
+## [2026-11-24 11:00] decision — F92 REQ-11 e TASK-11 entram na spec (o commit 30e1234 só levou a story S-74)
+
+**Branch:** main
+
+Conserto do registro anterior: o REQ-11 (algoritmos próprios com IA, a fonte do ranking) e a TASK-11 entram em `spec.md` e `tasks.md` da F92. O hook `post-commit` do board chegou ao V0 no refresh do kernel (b8d6758).
+
+## [2026-11-24 10:46] decision — receitas de mistura: algoritmos próprios escritos com IA registrados (F92 REQ-11)
+
+**Branch:** main
+
+O pedido do MJRP de 2026-11-24 (a criação de verdade mora na fonte do ranking, com ajuda de IA, independente do Spotify e do ranking de aclamados) entra na story S-74 e na F92 como REQ-11 e TASK-11; a forma vai a uma proposta de arquitetura antes de construir. «f92»: ele confirmou seguir com as receitas.
+
+## [2026-11-24 10:44] step — o MJRP publicou as regras do banco: só o administrador grava a popularidade do Spotify (F92 TASK-09)
+
+**Branch:** main
+
+Ele rodou `firebase deploy --only firestore:rules` da `main` (com e721d7a): «released rules firestore.rules to cloud.firestore». O kernel do harness foi atualizado (ef92849), com o conserto do carimbo de prioridade do board.
+
+## [2026-11-24 10:42] session — fecho do ramo da brecha da popularidade (F92 TASK-09)
+
+**Branch:** claude/f92-close-popularity-writes
+
+Session: f92-close-popularity-writes (orquestrador do V0)
+
+Entregue e na `main` (e721d7a): só o administrador grava `spotify_enrichment/`; testes das regras 59/59. Falta: o MJRP publicar as regras (`firebase deploy --only firestore:rules`). Nada mais em curso neste ramo.
 
 ## [2026-11-24 10:40] decision — a popularidade do Spotify passa a ser gravada só pelo administrador (F92 TASK-09)
 
