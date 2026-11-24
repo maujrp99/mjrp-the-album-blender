@@ -2,6 +2,16 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 17:31] step — F99: protótipo v1 da tela «Fonte própria, com IA» (conversa à esquerda, prévia à direita) e o comparador com o construtor de hoje
+
+**Branch:** wip/f99-ai-source-prototype
+
+Pedido do MJRP de 2026-11-24 («todo o lado esq do print, vira um chat e todo o lado direito o preview»; «pode prototipar isso tb pls?»). Protótipo `design/proposals/f99-ai-source/prototype-v1.html` (12 estados: a entrada no construtor, vazio com exemplos, a IA escrevendo, proposta com prévia, lado B, recusada pela conferência, dado que falta no Apple Music, erro, recomeçar, salva, a fonte salva no construtor, e o construtor de hoje como referência; 1280 e 390, no celular duas abas) e comparador `design/proposals/f99-ai-source/compare.html`. A IA propõe a fonte como dados (a opção A da proposta de arquitetura da F92) e a explica em português; a prévia aplica a regra a três álbuns do Radiohead, com o porquê de cada faixa e a playlist que sairia. `info-arch.md` § A fonte do ranking própria, com IA (F99): inventário AIS-01 a AIS-19, BLD-13 e BLD-14, 12 estados com ID, Content Map, decisões; página de leitura gerada de novo; padrões novos em `design-system.md`, pendentes; capturas em `design/wireframes/f99-ai-source-v1-*.png`. Nada aprovado; a escolha da forma do celular é do MJRP.
+
+## [2026-11-24 17:31] review — mjrp-critiquing-ux-ui: F99, protótipo v1 da fonte própria com IA · passa (P0 0)
+
+- Relatório: `reports/audits/2026-11-24-f99-ai-source-ux-audit.md` · P0 0 · P1 1 · P2 3 · quem julgou: troca de chapéu. Dois achados corrigidos na mesma passada («nota» com dois sentidos virou «pontos»; «Recomeçar» pede confirmação). O P1 é a forma do celular (duas abas), decisão do MJRP.
+
 ## [2026-11-24 17:07] decision — F99 criada: a fonte de ranking própria, criada conversando com a IA, numa tela própria (S-81)
 
 **Branch:** main

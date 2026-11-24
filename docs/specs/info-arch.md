@@ -9,6 +9,7 @@
 > Página de entrada (F80), rodada 3 · v4, 2026-11-21: design/inception/splash-menu-bar-v4.html (o ritmo da rolagem: histórias mais curtas e uma vinheta viva por história; a abertura com título curto e linha menor); nenhuma aprovada; gerador design/proposals/f80-splash/home-menu/build_v4.mjs; mesmo comparador
 > O menu do topo do app (F88), rodada 1 de desenho, 2026-11-21: dois níveis, design/inception/f88-top-menu-elevar-v1.html e design/inception/f88-top-menu-transformar-v1.html, com o menu de hoje como «Referência»; nenhum aprovado; comparador https://claude.ai/artifact/AtUiGYy1YAL9iLd58yJ3aF (cópia local design/proposals/f88-top-menu/comparator.html; gerador design/proposals/f88-top-menu/build/)
 > As receitas da mistura (F92), rodada 1 de desenho, 2026-11-24: design/proposals/f92-recipes/prototype-v1.html (a tela de Blend no computador e no celular, a seção «Receitas da Mistura» do Painel e o construtor de receita, cada uma com hoje ao lado); nenhuma aprovada; § As receitas da mistura (F92)
+> A fonte do ranking própria, com IA (F99), rodada 1 de desenho, 2026-11-24: design/proposals/f99-ai-source/prototype-v1.html (a tela nova do Painel, a conversa à esquerda e a prévia à direita, mais o construtor com a entrada e a saída); comparador design/proposals/f99-ai-source/compare.html, com o construtor de hoje como «Referência»; nenhuma aprovada; § A fonte do ranking própria, com IA (F99)
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -760,3 +761,83 @@ Tudo é **texto proposto pelo agente** (sublinhado tracejado no protótipo), à 
 - «Começar de» deixa de oferecer «Deep cuts» e «As menos ouvidas» como exemplos fixos (REQ-11, palavras do MJRP de 2026-11-24): oferece «Em branco» e «Uma cópia de» uma receita de blocos da lista; as duas se abrem por «Mudar os blocos».
 - A grade dos cartões fica em 4 colunas (6 receitas dão 4 + 2), como hoje: a tela não muda de forma quando uma receita entra (REQ-03).
 - No comparador, a moldura segue o claro ou o escuro de quem olha; as telas ficam escuras (um tema só, D-08). No celular, a proposta vem antes de hoje.
+
+## A fonte do ranking própria, com IA (F99) · rodada 1 de desenho
+
+Fonte: `design/proposals/f99-ai-source/prototype-v1.html` (2026-11-24; nenhuma aprovada), com o seletor de estados e as larguras 1280 e 390; comparador `design/proposals/f99-ai-source/compare.html`, com o construtor de hoje (F92, os blocos de Deep cuts) como «Referência». Capturas com os itens do inventário marcados em `design/wireframes/f99-ai-source-v1-<estado>-<desk|phone>.png`. Parte do pedido do MJRP de 2026-11-24 («deveríamos ter uma tela nova e limpa só cum campo de chat pra gerar a receita com IA, por exempo, todo o lado esq do print, vira um chat e todo o lado direito o preview»), do protótipo da F92 (aba «Admin · Construtor», a mesma pele do Painel) e da proposta de arquitetura da F92, opção A (ramo `wip/f92-own-algorithms-proposal`: a IA propõe a fonte como dados numa linguagem fechada, conferida por um validador, nunca código). Requisitos: F99 REQ-01 a REQ-04 (S-81).
+
+**Sem três níveis:** a estrutura veio do MJRP (conversa à esquerda, prévia à direita) e a pele é a do Painel aprovada na F92. A única latitude, o celular, ficou em **duas abas** («Conversa» e «Prévia»), decisão do agente — revisável (ver a auditoria). Referências (2026-11-24, pesquisa na web): Cloudscape, *artifact previews* (a prévia fora da bolha de conversa, cada artefato empilhado) — padrão de sistema de design; GitLab Handbook, *Interactive builder* (conversa à esquerda, prévia viva ao lado) — documento de produto; v0, Replit Agent (conversa com prévia viva) — produtos; Spotify «Prompted Playlist» e Apple Music «Playlist Playground» (exemplos de pedido para quem não sabe o que digitar) — produtos, notícias de 2024 a 2026. Não usado: as abas «Código/Console» dos construtores de código (aqui não há código para ver; os dados ficam atrás de «Ver como dados»).
+
+**Sitemap:** `/admin` › «Receitas da Mistura» › construtor › **«Fonte própria, com IA»** (nó novo, uma tela). Organização: a conversa é **cronológica**; a prévia é **por álbum, na ordem da série**, e dentro do álbum na ordem que a regra dá. Navegação: contextual — entra pela ficha «Uma fonte própria, criada com IA» no bloco 1 do construtor; sai por «Salvar fonte» → «Voltar ao construtor», pela trilha e por «Cancelar»; global, o trilho do Painel. Rótulos novos: «Fonte própria, com IA» (o nó), «Conversa» / «Prévia» (as abas do celular), «Regra proposta», «conferida» / «recusada», «Salvar fonte», «própria» (o selo da ficha no construtor); «pontos» é só o valor que uma fonte de conta dá a uma faixa, nunca a nota do BestEverAlbums (IA-02).
+
+### Inventário do protótipo · fonte própria com IA (F99)
+
+| ID | Hoje | Proposta | Função do produto | Destino |
+|---|---|---|---|---|
+| AIS-01 | — | Trilha «Receitas da Mistura › Deep cuts · os blocos › Fonte própria, com IA», o título «Uma fonte do ranking, criada com IA» e uma linha «A fonte ordena as faixas de cada álbum; a receita decide quantas pega.»; no celular, ‹ e o título | informar | F99 REQ-01 |
+| AIS-02 | — | A conversa: as suas mensagens à direita, as da IA à esquerda, em ordem; «Recomeçar» pede confirmação («Apagar e recomeçar» / «Manter») | agir | F99 REQ-01 |
+| AIS-03 | — | Quatro exemplos para começar: «as faixas que abrem o lado B», «a minha equilibrada», «o meu ranking, e o Spotify onde eu não ranqueei», «as que eu mais toquei no Apple Music» | agir (primeiro uso) | F99 REQ-01 |
+| AIS-04 | — | «Os dados que eu posso usar»: a lista fechada de seis (posição no álbum, duração, o seu ranking, popularidade no Spotify, posição e nota no BestEverAlbums), cada um com o que é | informar | F99 REQ-03 |
+| AIS-05 | — | O cartão «Regra proposta · versão N»: o nome, «conferida», os passos numerados em português, «Sem o dado», «Empate», «Usa:» com os dados | informar (o que a regra faz) | F99 REQ-03 |
+| AIS-06 | — | «Ver como dados»: a definição guardada (`lang: 1`), fechada por padrão, com «não é código» | informar | F99 REQ-03 |
+| AIS-07 | — | Uma versão anterior, numa linha: «versão N · <nome> · substituída pela seguinte» e «Voltar a esta» | agir | F99 REQ-02 |
+| AIS-08 | — | A IA escrevendo: três pontos e «entendi o pedido ✓ · escrevendo a regra · conferindo se ela cabe»; a prévia esmaece | informar (status) | F99 REQ-02 |
+| AIS-09 | — | «A conferência recusou esta proposta» com o porquê em palavras (7 critérios, o limite é 6), «Nada mudou: a prévia continua na versão N» e a saída sugerida | informar | F99 REQ-03 |
+| AIS-10 | — | «Ainda não temos esse dado» (Apple Music): o dado que falta, «ainda não temos», «Nenhuma regra foi escrita», e o que dá para usar | informar | F99 Out of Scope (cada dado novo é uma feature) |
+| AIS-11 | — | O campo «Descreva como ordenar as faixas de cada álbum…», Enviar, e «A IA vê só o que você escreve e a lista de dados; nunca os seus álbuns. Ela propõe; nada muda sem você salvar.» | agir | F99 REQ-01, REQ-03 |
+| AIS-12 | — | «Série de exemplo: Radiohead · anos 90 · 3 álbuns» e o «Como ler» (as faixas reais; os números de exemplo, inventados) | informar | F99 REQ-02 |
+| AIS-13 | — | «A playlist que sairia: N faixas · M min» e «Pegar de cada álbum: Top 2 · Top 3 · Top 4» | informar (o resultado) | F99 REQ-02 |
+| AIS-14 | — | Por álbum (The Bends, OK Computer, Kid A): a ordem, o porquê de cada faixa, «entra» / «fica de fora» / «sem dado», as primeiras e «Ver as outras N faixas»; «Você não ranqueou este álbum: aqui vale só a popularidade no Spotify.» | informar | F99 REQ-02 |
+| AIS-15 | — | ▲▼ por faixa: quanto mudou desde a versão anterior | informar | F99 REQ-02 |
+| AIS-16 | — | «Nome em português», «Nome em inglês» (sugeridos pela IA), «Salvar fonte», «Cancelar»; no celular, «Salvar fonte…» abre os nomes | agir | F99 REQ-04 |
+| AIS-17 | — | «Salva.» «<nome>» já aparece no construtor, no bloco 1; «Voltar ao construtor», «Continuar conversando»; na conversa, «Salva: «<nome>» (versão N) · hoje, 15:40» | informar, agir | F99 REQ-04 |
+| AIS-18 | — | No celular, as abas «Conversa» · «Prévia», com um ponto na «Prévia» quando chega uma versão nova | agir | F99 REQ-01 |
+| AIS-19 | — | «A IA não respondeu a tempo»: a mensagem guardada, a prévia igual, «Tentar de novo» | informar, agir | F99 REQ-01 |
+| BLD-13 | «Uma fonte própria, criada com IA · depois», apagado | A ficha ligada, com ›, abre esta tela; uma linha sob as fichas diz o que ela faz | agir | F99 REQ-04 |
+| BLD-14 | — | A fonte salva como mais uma ficha do bloco 1, com o selo «própria»; a prévia do construtor usa os pontos dela | agir | F99 REQ-04 |
+
+#### Lacunas
+- A série de exemplo é fixa (três álbuns do Radiohead); trocar de série na prévia fica para depois, como na F92.
+- Editar, renomear ou esconder uma fonte própria salva (IN-09) não está desenhado: entra com a lista das fontes, quando houver mais de uma.
+- O ponto de partida «Lado B primeiro» pede, na linguagem, «a partir da metade» da posição no álbum: a proposta de arquitetura ainda não diz isso (pergunta para ela).
+
+### Estados · fonte própria com IA (F99)
+
+- **Construtor · a entrada.** No bloco 1, «Uma fonte própria, criada com IA ›» ligada e a linha «Descreva em palavras uma ordem que nenhuma destas dá; a IA escreve a regra, e você vê a prévia antes de salvar.» ^f99-builder-ai-entry
+- **Primeira visita.** A IA explica o que faz e lista os seis dados; quatro exemplos; a prévia «Ainda sem regra para mostrar» com os três álbuns; «Salvar fonte» ainda não existe. ^f99-ai-source-empty
+- **A IA escrevendo.** A sua mensagem, os três pontos e os passos; a prévia esmaece na versão anterior; Enviar apagado. ^f99-ai-source-thinking
+- **Proposta com prévia.** O cartão «Regra proposta · versão 2 · Meu ranking, com o Spotify · conferida», a versão 1 numa linha com «Voltar a esta»; a prévia com «9 faixas · 44 min», ▲▼ e o porquê; os nomes e «Salvar fonte». ^f99-ai-source-proposal
+- **Proposta · lado B.** A IA diz que «lado B» não está nos dados e usa a metade do álbum; na prévia, «faixa 7 de 12 · abre o lado B». ^f99-ai-source-proposal-side-b
+- **Recusada pela conferência.** «A conferência recusou esta proposta»: 7 critérios, o limite é 6; a prévia continua na versão 1; «Pode tirar o último». ^f99-ai-source-refused
+- **Dado que o app não tem.** «Ainda não temos esse dado» (reproduções no Apple Music); nenhuma regra; «Usar o meu ranking, e o Spotify» e «A minha equilibrada». ^f99-ai-source-missing-signal
+- **A IA não respondeu.** «A IA não respondeu a tempo», a mensagem guardada, a prévia igual, «Tentar de novo». ^f99-ai-source-error
+- **Recomeçar.** «Recomeçar apaga esta conversa e as versões dela.» com «Apagar e recomeçar» e «Manter». ^f99-ai-source-restart-confirm
+- **Salva.** «Salva.» «<nome>» já aparece no construtor; «Voltar ao construtor» e «Continuar conversando». ^f99-ai-source-saved
+- **Construtor · a fonte salva.** A ficha «Meu ranking, com o Spotify · própria» escolhida, «Outra fonte, criada com IA ›», o aviso verde e a prévia de OK Computer com os pontos da fonte. ^f99-builder-own-source-chosen
+- **Celular · conversa e prévia.** Duas abas; o cartão da regra traz «Ver na prévia ›»; a aba «Prévia» ganha um ponto quando chega versão nova; «Salvar fonte…» abre os nomes. ^f99-ai-source-phone-tabs
+
+### Content Map · fonte própria com IA (F99)
+
+Tudo é **texto proposto pelo agente** (sublinhado tracejado no protótipo), à espera do MJRP.
+
+| Elemento | Português | Nota |
+|---|---|---|
+| Título | «Uma fonte do ranking, criada com IA» · «A fonte ordena as faixas de cada álbum; a receita decide quantas pega.» | |
+| Abertura da IA | «Diga, em palavras, como ordenar as faixas de cada álbum. Eu escrevo uma regra com os dados que o The Album Blender tem e a explico; a prévia ao lado mostra o que ela faz numa série. Nada vira código, e nada liga sem você salvar.» · «Os dados que eu posso usar:» | a IA fala na primeira pessoa |
+| Dados | «Posição no álbum · 1 = a primeira faixa» · «Duração» · «O seu ranking · a posição que você deu à faixa no álbum; 1 = a sua preferida» · «Popularidade no Spotify · de 0 a 100» · «Posição no BestEverAlbums · 1 = a mais aclamada do álbum» · «Nota no BestEverAlbums · de 0 a 100» | a lista fechada da proposta de arquitetura |
+| Regra | «Regra proposta · versão N» · «conferida» · «Ordena as faixas de cada álbum assim:» · «Sem o dado:» · «Empate: vale a ordem da faixa no álbum (sempre, em toda fonte).» · «Usa:» · «Ver como dados» · «O que fica guardado: dados numa lista fechada, não código. Você não precisa ler.» · «Passou na conferência: só dados que existem, N de no máximo 6 critérios.» | |
+| Recusa | «A conferência recusou esta proposta» · «A regra que eu escrevi tem 7 critérios, e uma fonte vai até 6. Com mais que isso, a ordem fica difícil de explicar e de testar.» · «Nada mudou: a prévia continua na versão N, a última que passou.» | |
+| Dado que falta | «Ainda não temos esse dado. O The Album Blender não lê quantas vezes você tocou cada faixa na sua biblioteca do Apple Music.» · «Trazer esse dado seria uma feature à parte.» | |
+| Erro | «A IA não respondeu a tempo» · «A sua mensagem está guardada, e a prévia não mudou. Tente de novo; se falhar outra vez, a fonte de hoje continua valendo.» · «Tentar de novo» | |
+| Prévia | «O que esta regra daria» · «Série de exemplo:» · «Como ler: em cada álbum, as faixas na ordem que a regra «…» dá, com o porquê ao lado; as primeiras entram na playlist. ▲▼ diz quanto a faixa mudou desde a versão anterior. As faixas e as durações são reais; a popularidade, o BestEverAlbums e o seu ranking são números de exemplo, inventados.» · «A playlist que sairia» · «Pegar de cada álbum» · «entra · fica de fora · sem dado» · «N pontos» · «Ver as outras N faixas» | |
+| Salvar | «Nome em português» · «Nome em inglês» · «Nomes sugeridos pela IA. Salva a versão N, a da prévia; nenhuma receita muda até você escolher a fonte no construtor.» · «Salvar fonte» · «Salva. «…» já aparece no construtor, no bloco 1, «Fonte do ranking». Nenhuma receita muda até você escolhê-la ali.» | |
+| Construtor | «Uma fonte própria, criada com IA» · «Outra fonte, criada com IA» · «própria» · «A fonte «…» foi salva e está escolhida no bloco 1. A receita muda quando você guardar os blocos e salvar a lista.» | |
+
+### Decisões do agente nesta rodada (revisáveis)
+
+- No celular, conversa e prévia são **duas abas**, não empilhadas: empilhar enterraria o campo de escrever embaixo da prévia, ou a prévia embaixo de uma conversa que cresce. O cartão da regra leva à prévia («Ver na prévia ›») e a aba ganha um ponto quando há versão nova.
+- A prévia atualiza sozinha a cada proposta que passa (REQ-02); não há botão «aplicar». Uma proposta recusada, um dado que falta ou um erro **nunca** mexem na prévia.
+- «Salvar fonte» fica embaixo da prévia, não na conversa: salva o que se vê. Não pede confirmação, porque salvar não põe nada no ar (a fonte só entra numa receita pelo construtor).
+- A regra é mostrada fora das bolhas, num cartão próprio (Cloudscape); a definição como dados fica escondida em «Ver como dados».
+- A IA nunca vê os álbuns (risco R2 da proposta de arquitetura); por isso o que fala de um álbum (por exemplo, «Você não ranqueou este álbum») vem da prévia, não da IA.
+- O «seu ranking» é a posição que o dono deu à faixa (a `UserRanking` do `data-model.md`), não uma nota; o valor que uma fonte de conta dá à faixa chama «pontos», para não se confundir com a nota do BestEverAlbums.

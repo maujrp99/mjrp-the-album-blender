@@ -495,6 +495,16 @@ Do protótipo `design/proposals/f92-recipes/prototype-v1.html` (2026-11-24). *(p
 - **A linha de uma receita no Painel:** a linha ordenada do kit (puxador, ↑ ↓ de 44 px, a posição) com o ícone na cor da receita, o nome em Syne, o nome em inglês e a origem («do código», «de blocos»), os selos, a chave «Aparece», a estrela «Recomendar» (âmbar quando marcada) e «Configurar». Escondida: borda tracejada e selo «escondida». A linha aberta mostra, ao lado, o cartão real sobre o preto.
 - **O construtor:** blocos numerados (o número do kit, `.ak-num`) à esquerda; a prévia presa à direita (embaixo, no celular), com a guia de leitura acima da lista, a lista na ordem da receita, uma barra de popularidade e um selo por faixa (entra em laranja suave; sem dado e curta demais em rosa).
 
+## Fonte própria com IA (F99) · padrões propostos, pendentes de aprovação do MJRP
+
+Do protótipo `design/proposals/f99-ai-source/prototype-v1.html` (2026-11-24). Reusados sem mudança, da pele do Painel e da F92: o trilho, a trilha, `.ak-btn`, `.ak-badge`, `.ak-input`, `.akseg`, `.chip`, `.ak-num`, a guia de leitura `.pvguide`, os selos «entra» / «fica de fora» / «sem dado», a mensagem verde `.cms-msg.ok`. *(proposto pelo agente — pendente de aprovação do MJRP)*
+
+- **A tela de conversa com prévia:** a tela inteira na altura da janela, o trilho à esquerda; dois painéis lado a lado (conversa 1, prévia 1,15), cada um com o cabeçalho de 58 px, o corpo que rola sozinho e o pé fixo (na conversa, o campo; na prévia, salvar). No celular, as duas viram **abas** (`.akseg`, a do Painel, laranja quando escolhida), com um ponto laranja de 8 px na aba que tem novidade, e o trilho vira uma fila que rola, com a seção atual primeiro.
+- **As mensagens:** as do dono à direita, fundo laranja suave, canto de baixo à direita de 4 px; as da IA à esquerda, `#1c1c22`, canto de baixo à esquerda de 4 px; o rótulo «Você» / «IA» em mono 10,5 px caixa alta; até 88 % da largura (92 % no celular). Respostas rápidas são `.chip` logo abaixo.
+- **O cartão da regra:** fora das bolhas, na largura toda, fundo `#0a0a0c`, borda laranja de 1 px, cantos de 12 px; o rótulo «Regra proposta · versão N» em mono; o nome em Syne 17 px; o selo «conferida» (verde suave); os passos com o número do kit (`.ak-num`, 24 px); «Sem o dado» e «Empate» em linhas; «Usa:» com selos; «Ver como dados» num `details` de 44 px. Recusada: borda vermelho claro e selo «recusada». Dado que falta: borda rosa tracejada e selo «ainda não temos». Versão anterior: uma linha com borda tracejada cinza e «Voltar a esta».
+- **A IA escrevendo:** três pontos laranja de 7 px piscando em sequência (parados com movimento reduzido) e os passos em lista; a prévia esmaece a 55 %.
+- **A prévia por álbum:** um bloco por álbum com a capa como quadrado de 40 px no degradê das cores do álbum e as iniciais (capa real é de terceiros); cada faixa em duas linhas — o título em negrito e a duração, e embaixo o porquê em 12 px cinza —, a posição, ▲▼ com o número (verde quando sobe) e o selo; as primeiras N e «Ver as outras N faixas». Em cima, a faixa laranja «A playlist que sairia: N faixas · M min» com «Top 2 · Top 3 · Top 4».
+
 ## Arquivo
 
 Texto substituído na F86 (2026-11-21), guardado palavra por palavra para as referências antigas (UAT, log). O que vale está nas seções acima.
