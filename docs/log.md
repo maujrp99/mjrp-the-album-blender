@@ -2,11 +2,29 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 13:18] step — Deep cuts e As menos ouvidas publicadas em produção (F92)
+
+**Branch:** main
+
+Pedido do MJRP: «Pode publicar as novas receitas pls». Juiz visual independente: `fail` sem P0 (1 P1, 4 P2 → UAT-313..317, fixing F92). Merge `wip/f92-deep-cuts-judge` (c62a367; uat-check com `--no-reservations`: ninguém mais usa UAT-313..317). `deploy-site.sh`: «Site published from main (c62a367).» EXIT=0. Servidor não mudou. O construtor do Painel de receitas foi interrompido; o trabalho dele ficou guardado em `claude/f92-recipes-in-the-panel` (ae2226b, sem conferência).
+
 ## [2026-11-24 13:15] step — trabalho em curso do Painel de receitas guardado (F92), o agente foi interrompido
 
 **Branch:** claude/f92-recipes-in-the-panel
 
 O construtor do catálogo, da seção Receitas do Painel, do construtor de blocos e da regra única de desempate (TASK-05, 06, 08, 12) parou no meio, quando um comando do orquestrador foi interrompido. Os arquivos mexidos foram guardados neste commit como estavam, sem conferência (testes, tipos e lint não rodaram): é um ponto de retomada, não uma entrega.
+
+## [2026-11-24 13:05] review — F92 («Deep cuts», «As menos ouvidas», o controle de pulo): reconferência visual independente — fail, 0 P0, 1 P1, 4 P2
+
+**Branch:** wip/f92-deep-cuts-judge
+
+Juiz que não implementou; build local do ramo `claude/f92-deep-cuts-and-least-played` (144cfa0) contra `design/proposals/f92-recipes/prototype-v1.html`, 1440 e 393, Chromium e WebKit, todo host fora de 127.0.0.1 abortado. As linhas P0/P1 do sensor são da moldura do comparador (falso positivo do juiz). Real: o controle de pulo sem a faixa das posições, o «as 3 + X» e a dica que segue o valor (UAT-313, P1); o resumo sem «pula N» (UAT-314), textos dos cartões (UAT-315), a nota do «Aleatório» (UAT-316), o ícone de «As menos ouvidas» (UAT-317). Sem P0: pode ir para a `main` com as issues em `fixing (F92)`. Relatório: `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck.md`.
+
+## [2026-11-24 12:59] review — F92 («Deep cuts», «As menos ouvidas», o controle de pulo): reconferência visual independente começou
+
+**Branch:** wip/f92-deep-cuts-judge
+
+Juiz que não implementou; relatório `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck.md` em `verdict: running` até o veredito.
 
 ## [2026-11-24 11:44] step — prévia das receitas Deep cuts e As menos ouvidas publicada (F92)
 
@@ -19,6 +37,12 @@ O construtor do catálogo, da seção Receitas do Painel, do construtor de bloco
 **Branch:** main
 
 O MJRP, sobre as duas diferenças do «Top N por popularidade»: «Faixa nova : usar regra nova ; empate: usar o BEA pra desempatar, e o fallback pra regra nova, caso não tenha dado para BEA (e vice-versa para a popularidade do BEA)». Entendido como: faixa sem dado nunca entra (também nas «Top N»); empate no Spotify desempata pela nota do BEA, sem ela pela ordem no álbum; empate no BEA desempata pela popularidade do Spotify, sem ela pela ordem no álbum. REQ-12 e TASK-12; o REQ-06 passa a apontar para o REQ-12.
+
+## [2026-11-24 11:37] step — teto de peso do site re-medido para as receitas novas (F92), pela regra do arquivo
+
+**Branch:** claude/f92-deep-cuts-and-least-played
+
+A prévia foi recusada pelo orçamento de peso. `node scripts/publication-budget.mjs` no build de publicação: script principal 200.712 B, depois da primeira tela 258.539 B. Tetos pela regra (medido + 150 B): main 200.862 B, background 85.964 B; `publication.measured` atualizado; `publicationBudget.test.js` verde.
 
 ## [2026-11-24 11:32] decision — o MJRP aprovou o protótipo v1 das receitas de mistura (F92)
 
