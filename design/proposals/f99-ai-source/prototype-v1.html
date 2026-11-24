@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fonte própria com IA</title>
+<meta name="description" content="F99 · v1: a tela nova do Painel para criar uma fonte do ranking conversando com a IA. À esquerda a conversa, à direita a prévia numa série de exemplo. Com o construtor de hoje como referência.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+ * F99 · prototype v1 (mjrp-designing-ui, converge, one round). The Panel's screen «Fonte própria, com IA»: the whole left is the chat,
+ * the whole right the preview on a sample series. The visual base is the approved F92 prototype (design/proposals/f92-recipes/prototype-v1.html,
+ * tab «Admin · Construtor»): the same --ak-* skin (public/css/admin-skin.css) and the Panel's .cms-* layout, copied here unchanged; the
+ * builder of today is a faithful copy of that tab (scenario «ref»). New patterns are marked NEW (F99) and listed in design-system.md, pending.
+ * URL: #s=<scenario>&w=<1280|390>&tab=<chat|preview>&bare=1 (bare: no frame, for the comparator).
+ */
+:root{
+  --c-bg:#f6f5f3; --c-panel:#ffffff; --c-text:#17171a; --c-soft:#55555d; --c-line:rgba(0,0,0,.14);
+  --c-accent:#c2410c; --c-on-accent:#ffffff;
+  --syne:"Syne",system-ui,-apple-system,sans-serif;
+  --sys:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --c-bg:#0a0a0c; --c-panel:#101014; --c-text:#ffffff; --c-soft:#a0a0a8; --c-line:rgba(255,255,255,.14); --c-accent:#fb923c; --c-on-accent:#0b0b0b; }
+}
+:root[data-theme="dark"]{ --c-bg:#0a0a0c; --c-panel:#101014; --c-text:#ffffff; --c-soft:#a0a0a8; --c-line:rgba(255,255,255,.14); --c-accent:#fb923c; --c-on-accent:#0b0b0b; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--c-bg);color:var(--c-text);font:15px/1.5 var(--sys);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.bare{background:#0a0a0c}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{margin:0;line-height:1.2}
+:focus-visible{outline:2px solid #fb923c;outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== the prototype's frame (as in F92) ===== */
+.wrap{max-width:1600px;margin:0 auto;padding:0 24px}
+@media (max-width:767px){ .wrap{padding:0 16px} }
+.bare .wrap{padding:0;max-width:none}
+.top{padding-top:22px;padding-bottom:10px}
+.brandline{font:700 13px/1.4 var(--syne);color:var(--c-soft)}
+.top h1{font:800 30px/1.15 var(--syne);margin:4px 0 6px}
+.top p{margin:0;color:var(--c-soft);max-width:80ch}
+.top .row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
+.tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:14px 0 12px;font-size:14px;color:var(--c-soft)}
+.tools label{display:inline-flex;align-items:center;gap:6px;min-height:44px;max-width:100%}
+.tools select{min-height:44px;max-width:min(100%,520px);min-width:0;padding:0 10px;border-radius:10px;border:1px solid var(--c-line);background:var(--c-panel);color:var(--c-text);font-size:15px}
+.seg{display:inline-flex;padding:3px;border-radius:12px;border:1px solid var(--c-line);background:var(--c-panel)}
+.seg button{min-height:38px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--c-soft);font:700 13px var(--syne)}
+.seg button[aria-pressed="true"]{background:var(--c-accent);color:var(--c-on-accent)}
+.ghostbtn{min-height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--c-line);background:var(--c-panel);color:var(--c-text);font-weight:700;font-size:13px}
+.say{margin:0 0 12px;padding:10px 14px;border-left:3px solid var(--c-accent);background:var(--c-panel);border-radius:0 10px 10px 0;font-size:14px;max-width:110ch}
+.col{min-width:0;padding-bottom:40px}
+.bare .col{padding:0}
+.col h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px;font:800 16px/1.3 var(--syne);margin:0 0 8px}
+.col h2 small{font:400 12px var(--sys);color:var(--c-soft)}
+.pill{display:inline-flex;align-items:center;padding:1px 8px;border-radius:999px;font:700 11px/18px var(--sys);border:1px solid var(--c-line)}
+.pill.new{background:var(--c-accent);color:var(--c-on-accent);border-color:var(--c-accent)}
+.fit{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--c-line);background:#000;margin:0 auto}
+.fit-in{transform-origin:0 0;container-type:inline-size}
+.bare .fit{border:0;border-radius:0;max-width:none!important;margin:0}
+.prop-on .prop{text-decoration:underline dashed rgba(251,146,60,.85);text-decoration-thickness:1px;text-underline-offset:3px}
+.ids-on [data-inv]{outline:1px dashed rgba(251,146,60,.9);outline-offset:2px;position:relative}
+.ids-on [data-inv]::after{content:attr(data-inv);position:absolute;top:-9px;right:-4px;z-index:9;padding:0 4px;border-radius:4px;background:#fb923c;color:#0b0b0b;font:700 10px/14px ui-monospace,Menlo,monospace;pointer-events:none;white-space:nowrap}
+.ids-on [data-inv=""]{outline:0}.ids-on [data-inv=""]::after{display:none}
+
+/* ===== the recipe card on the Blend screen (for «Como fica na tela de Blend» in the builder; F92) ===== */
+.rc{position:relative;display:block;width:100%;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);text-align:left;font-family:var(--syne);color:#fff}
+.rc-icw{display:flex;justify-content:center;margin-bottom:12px}
+.rc-ic{width:48px;height:48px;margin:0 auto 8px;border-radius:12px;display:grid;place-items:center;box-shadow:0 10px 15px -3px rgba(0,0,0,.4);color:#fff}
+.rc-ic .i{width:24px;height:24px}
+.rc h4{font:700 16px/1.3 var(--syne);margin:0 0 4px}
+.rc-pill{display:inline-block;padding:2px 8px;font-size:10px;border-radius:999px;margin-bottom:8px;font-weight:700}
+.rc p{margin:0;font-size:11px;line-height:1.35;color:#a0a0a8}
+
+/* ===== THE PANEL (/admin): the kit's skin (public/css/admin-skin.css) and the Panel's .cms-* — unchanged from F92 ===== */
+[data-admin-skin]{
+  --ak-bg:#0a0a0c; --ak-panel:#101014; --ak-panel-2:#1c1c22; --ak-fg:#ffffff; --ak-soft:#a0a0a8; --ak-line:rgba(255,255,255,.18);
+  --ak-accent:#f97316; --ak-accent-fg:#0b0b0b; --ak-accent-soft:rgba(249,115,22,.18);
+  --ak-ok:#4ade80; --ak-ok-soft:rgba(74,222,128,.14); --ak-warn:#fca5a5; --ak-warn-soft:rgba(220,38,38,.14);
+  --ak-err:#f87171; --ak-err-soft:rgba(220,38,38,.16); --ak-new:#fb923c; --ak-new-soft:rgba(249,115,22,.16);
+  --ak-preview-bg:#000000; --ak-preview-fg:#ffffff; --ak-display:"Syne",system-ui,sans-serif;
+  --ak-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ak-mono:ui-monospace,SFMono-Regular,Menlo,monospace; --ak-radius:12px;
+  background:var(--ak-bg);color:var(--ak-fg);font:400 14px/1.5 var(--ak-sans);min-height:100%
+}
+[data-admin-skin] button{color:var(--ak-fg)}
+.cms{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:900px}
+.cms-rail{display:flex;flex-direction:column;gap:4px;padding:16px 10px;background:var(--ak-panel);border-right:1px solid var(--ak-line)}
+.cms-who{display:flex;align-items:center;gap:10px;padding:0 8px 12px}
+.cms-who small{display:block;color:var(--ak-soft);font-size:12px}
+.cms-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--ak-accent);color:var(--ak-accent-fg);font:700 15px var(--ak-display)}
+.cms-navb{display:flex;align-items:center;min-height:44px;padding:6px 12px;border:0;border-radius:var(--ak-radius);background:none;text-align:left;font-weight:600;font-size:14px}
+.cms-navb[aria-current="page"]{background:var(--ak-accent-soft);box-shadow:inset 3px 0 0 var(--ak-accent)}
+[data-admin-skin] .cms-navb:disabled{color:var(--ak-soft);cursor:default}
+.cms-main{display:flex;flex-direction:column;gap:14px;min-width:0;width:100%;max-width:1180px;margin:0 auto;padding:20px 16px 48px}
+.cms-head{display:grid;gap:6px}
+.cms-head h1{font:700 28px/1.15 var(--ak-display)}
+.cms-head p{margin:0;color:var(--ak-soft);max-width:62ch}
+.crumb{margin:0;font-size:13px;color:var(--ak-soft)}.crumb button{background:none;border:0;padding:0;min-height:44px;color:var(--ak-fg);text-decoration:underline;text-decoration-color:var(--ak-accent);text-underline-offset:3px;font-weight:600}
+.cms-soft{color:var(--ak-soft)}
+.cms-msg{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:var(--ak-radius);background:var(--ak-panel-2);font-size:13.5px}
+.cms-msg.ok{background:var(--ak-ok-soft);color:var(--ak-ok)}
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:6px 14px;background:transparent;border:1px solid var(--ak-line);border-radius:var(--ak-radius);font:700 13.5px var(--ak-sans)}
+.ak-btn:hover{background:var(--ak-panel-2)}
+[data-admin-skin] .ak-btn.pri{background:var(--ak-accent);color:var(--ak-accent-fg);border-color:var(--ak-accent)}
+.ak-btn:disabled{opacity:.5;cursor:not-allowed}
+.ak-btn .i{width:16px;height:16px}
+.ak-badge{display:inline-flex;align-items:center;gap:3px;padding:0 7px;border-radius:999px;font:700 10.5px/18px var(--ak-mono);background:var(--ak-panel-2);color:var(--ak-soft);border:1px solid var(--ak-line);white-space:nowrap}
+.ak-badge .i{width:11px;height:11px}
+.ak-badge.accent{background:var(--ak-accent-soft);color:var(--ak-fg);border-color:transparent}
+.ak-badge.warn{background:var(--ak-warn-soft);color:var(--ak-warn);border-color:transparent}
+.ak-badge.ok{background:var(--ak-ok-soft);color:var(--ak-ok);border-color:transparent}
+.ak-badge.err{background:var(--ak-err-soft);color:var(--ak-err);border-color:transparent}
+.ak-badge.new{background:var(--ak-new-soft);color:var(--ak-new);border-color:transparent}
+.ak-badge.prop{border-style:dashed;color:var(--ak-soft);background:transparent}
+.ak-icon{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;background:transparent;border:1px solid var(--ak-line);border-radius:calc(var(--ak-radius) - 4px);font-size:16px;flex:none}
+.ak-icon:disabled{opacity:.35;cursor:not-allowed}
+.ak-icon .i{width:18px;height:18px}
+.ak-input{width:100%;min-height:44px;padding:8px 12px;background:var(--ak-bg);border:1px solid var(--ak-line);border-radius:calc(var(--ak-radius) - 2px);color:var(--ak-fg);font-size:14px}
+textarea.ak-input{min-height:68px;resize:vertical;line-height:1.45}
+.ak-input[aria-invalid="true"]{border-color:var(--ak-err)}
+.ak-lb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:700}
+.ak-hint{font-size:12px;color:var(--ak-soft);margin:0}
+.ak-num{flex:none;display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:var(--ak-accent-soft);font:700 12px var(--ak-mono)}
+.ak-where{display:grid;gap:8px;padding:12px;background:var(--ak-preview-bg);color:var(--ak-preview-fg);border-radius:var(--ak-radius);font-size:13px}
+.ak-where>b{font:700 10px var(--ak-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.fset{display:grid;gap:10px;margin:0 0 6px;padding:0;border:0;min-width:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fld{display:grid;gap:5px;min-width:0}
+.sws{display:flex;flex-wrap:wrap;gap:6px}
+.sw-c{width:44px;height:44px;border-radius:10px;border:2px solid transparent;padding:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.sw-c[aria-checked="true"]{border-color:#fff;box-shadow:0 0 0 2px var(--ak-accent)}
+.sw-i{width:44px;height:44px;border-radius:10px;border:1px solid var(--ak-line);background:var(--ak-panel-2);display:grid;place-items:center;padding:0}
+.sw-i .i{width:20px;height:20px}
+.sw-i[aria-checked="true"]{border-color:var(--ak-accent);background:var(--ak-accent-soft);box-shadow:0 0 0 1px var(--ak-accent)}
+/* the builder (F92) */
+.bld{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:16px;align-items:start}
+.blk{display:grid;gap:10px;padding:14px;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-panel)}
+.blk-h{display:flex;align-items:flex-start;gap:10px}
+.blk-h b{display:block;font:600 16px/1.25 var(--ak-display)}
+.blk-h p{margin:2px 0 0;font-size:12.5px;color:var(--ak-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:1px solid var(--ak-line);border-radius:999px;background:none;font-weight:600;font-size:13.5px;text-align:left}
+.chip .i{width:16px;height:16px;flex:none}
+[data-admin-skin] .chip[aria-pressed="true"]{background:var(--ak-accent);color:var(--ak-accent-fg);border-color:var(--ak-accent)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.akseg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--ak-line);border-radius:var(--ak-radius);overflow:hidden}
+.akseg button{min-height:44px;padding:4px 14px;background:transparent;border:0;font-size:13.5px;font-weight:700}
+[data-admin-skin] .akseg button[aria-pressed="true"]{background:var(--ak-accent);color:var(--ak-accent-fg)}
+.stp{display:inline-flex;align-items:center;gap:8px}
+.stp output{min-width:40px;text-align:center;font:700 22px var(--ak-display)}
+.meter{margin:0;font-size:12.5px;color:var(--ak-soft)}
+.meter b{color:var(--ak-fg)}
+.rng{display:flex;align-items:center;gap:12px}
+.rng input{flex:1;accent-color:var(--ak-accent);min-height:44px}
+.rng output{min-width:120px;font-weight:700}
+.fixed{padding:10px 12px;border-radius:10px;border:1px dashed var(--ak-line);font-size:13px;color:var(--ak-soft)}
+.fixed b{color:var(--ak-fg)}
+.pv{position:sticky;top:8px;display:grid;gap:8px;padding:14px;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-panel)}
+.pv h3{font:600 17px var(--ak-display)}
+.pvguide{margin:0;padding:8px 10px;border-left:3px solid var(--ak-accent);background:var(--ak-panel-2);border-radius:0 8px 8px 0;font-size:12.5px;color:var(--ak-soft)}
+.pvguide b{color:var(--ak-fg)}
+.pvsum{margin:0;font-size:14px}
+.pvsum b{font:700 18px var(--ak-display)}
+.pvcount{display:flex;flex-wrap:wrap;gap:6px}
+.pvlist{display:grid;gap:3px;margin:0;padding:0;list-style:none}
+.pvr{display:grid;grid-template-columns:26px minmax(0,1fr) 64px 104px;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;font-size:13px}
+.pvr .n{font:700 12px var(--ak-mono);color:var(--ak-soft);text-align:right}
+.pvr .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvr .t small{color:var(--ak-soft);margin-left:6px;font-size:11.5px}
+.pvr .b{height:6px;border-radius:3px;background:var(--ak-panel-2);overflow:hidden}
+.pvr .b i{display:block;height:100%;background:#a0a0a8}
+.pvr .v{justify-self:end}
+.pvr.in{background:var(--ak-accent-soft)}
+.pvr.in .t{font-weight:700}
+.pvr.in .b i{background:var(--ak-accent)}
+.pvr.skip .t,.pvr.out .t{color:var(--ak-soft)}
+.pvr.skip .t{text-decoration:line-through}
+.bact{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 14px;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-panel)}
+.bact p{margin:0;font-size:13px;color:var(--ak-soft);flex:1 1 260px}
+
+/* ===== NEW (F99): the screen «Fonte própria, com IA» — the chat on the whole left, the preview on the whole right ===== */
+.cms.tall{height:900px;min-height:0}
+.cms.tall .cms-main{height:100%;max-width:none;padding:12px 16px 16px;gap:10px;overflow:hidden}
+.ai-top{display:flex;flex-wrap:wrap;align-items:center;gap:2px 14px}
+.ai-top .crumb{flex:1 1 100%}
+.ai-top h1{font:700 24px/1.15 var(--ak-display);margin-right:auto}
+.ai-top p{margin:0;color:var(--ak-soft);font-size:13px}
+.aiw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);gap:16px;flex:1;min-height:0}
+.pane{display:flex;flex-direction:column;min-height:0;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-panel);overflow:hidden}
+.pane-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:6px 8px 6px 14px;border-bottom:1px solid var(--ak-line);min-height:58px}
+.pane-h h2{font:600 17px var(--ak-display);margin-right:auto}
+.pane-b{flex:1;min-height:0;overflow-y:auto;padding:14px;overscroll-behavior:contain}
+.pane-f{border-top:1px solid var(--ak-line);padding:10px 14px 12px;background:var(--ak-panel);display:grid;gap:6px;margin:0}
+.aiw.busy .pv2{opacity:.55}
+/* the chat */
+.log{display:grid;gap:12px;align-content:start;margin:0;padding:0;list-style:none}
+.msg{max-width:88%;padding:10px 12px;border-radius:12px;font-size:14px;line-height:1.5}
+.msg p{margin:0}.msg p+p{margin-top:6px}
+.msg.me{justify-self:end;background:var(--ak-accent-soft);border-bottom-right-radius:4px}
+.msg.ai{justify-self:start;background:var(--ak-panel-2);border-bottom-left-radius:4px}
+.who{display:block;font:700 10.5px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ak-soft);margin-bottom:2px}
+.sigs{display:grid;gap:4px;margin:6px 0 0;padding:0;list-style:none;font-size:13px}
+.sigs li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px;align-items:start}
+.sigs li .i{width:14px;height:14px;margin-top:3px;color:var(--ak-new)}
+.sigs small{color:var(--ak-soft);font-size:12px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;justify-self:start}
+.rule{justify-self:stretch;border:1px solid var(--ak-accent);border-radius:var(--ak-radius);background:var(--ak-bg);padding:12px 14px;display:grid;gap:8px}
+.rule.bad{border-color:var(--ak-err)}
+.rule.gap{border-color:var(--ak-warn);border-style:dashed}
+.rule.old{border-style:dashed;border-color:var(--ak-line);padding:4px 6px 4px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--ak-soft)}
+.rule.old b{color:var(--ak-fg);font-weight:600}
+.rule.old .ak-btn{margin-left:auto}
+.rule-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.rule-h .k{font:700 10.5px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ak-soft);flex-basis:100%}
+.rule-h b{font:600 17px/1.25 var(--ak-display);margin-right:auto}
+.rule .lead{margin:0;font-size:13.5px}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.steps li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;font-size:13.5px}
+.steps .ak-num{min-width:24px;height:24px;font-size:11px;margin-top:-1px}
+.rule .line{font-size:13px;color:var(--ak-soft);margin:0}.rule .line b{color:var(--ak-fg)}
+.rule .uses{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:12px;color:var(--ak-soft)}
+.rule .foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.rule .foot .ak-hint{flex:1 1 200px}
+details.json{border-top:1px solid var(--ak-line)}
+details.json summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;font-weight:700;list-style:none}
+details.json summary::-webkit-details-marker{display:none}
+details.json summary::before{content:"›";display:inline-block;width:12px;transition:transform .15s;color:var(--ak-soft)}
+details.json[open] summary::before{transform:rotate(90deg)}
+details.json pre{margin:0 0 4px;padding:10px;border-radius:8px;background:var(--ak-panel-2);font:12px/1.5 var(--ak-mono);overflow:auto;white-space:pre-wrap;color:#e5e5ea}
+.think{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ak-soft)}
+.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:var(--ak-new);opacity:.35;animation:blink 1.2s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.35}40%{opacity:1}}
+.tl{display:grid;gap:2px;margin:6px 0 0;padding:0;list-style:none;font-size:12.5px;color:var(--ak-soft)}
+.tl .done{color:var(--ak-fg)}
+.sysline{justify-self:center;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;text-align:center;padding:2px 10px;border-radius:999px;color:var(--ak-ok);background:var(--ak-ok-soft)}
+.sysline .i{width:14px;height:14px}
+.composer{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.composer textarea{min-height:48px;max-height:120px;resize:none}
+.sendb{min-width:48px;min-height:48px}
+/* the preview */
+.pv2{display:grid;gap:10px;align-content:start}
+.ser-l{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-size:13px;color:var(--ak-soft)}
+.ser-l b{color:var(--ak-fg)}
+.casc{display:inline-flex;flex:none}.casc i{display:block;width:22px;height:22px;border-radius:4px;border:1px solid rgba(0,0,0,.5);margin-left:-8px}.casc i:first-child{margin-left:0}
+.pvout{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 12px;border-radius:10px;border:1px solid var(--ak-accent);background:var(--ak-accent-soft)}
+.pvout .big{font:700 18px var(--ak-display)}
+.pvout .lab{font-size:12.5px;color:var(--ak-soft)}
+.pvout .takew{margin-left:auto;display:grid;gap:2px;justify-items:end}
+.pvout .akseg{background:var(--ak-bg)}
+.pvout .akseg button{min-height:44px;padding:4px 12px}
+.alb{border:1px solid var(--ak-line);border-radius:var(--ak-radius);padding:10px 10px 6px;display:grid;gap:4px}
+.alb-h{display:flex;align-items:center;gap:10px;padding:0 2px 4px}
+.cov{width:40px;height:40px;border-radius:6px;flex:none;display:grid;place-items:center;font:800 12px var(--ak-display);color:rgba(255,255,255,.92);text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.alb-h .t{flex:1;min-width:0}
+.alb-h b{display:block;font:600 15px/1.25 var(--ak-display)}
+.alb-h small{display:block;font-size:12px;color:var(--ak-soft)}
+.alb-note{margin:0 2px 2px;font-size:12px;color:var(--ak-warn)}
+.prow{display:grid;grid-template-columns:22px 30px minmax(0,1fr) 96px;column-gap:8px;align-items:center;min-height:40px;padding:4px 6px;border-radius:8px;font-size:13px}
+.prow .t{grid-column:3;grid-row:1}
+.prow .w{grid-column:3;grid-row:2}
+.prow .v{grid-column:4;grid-row:1/span 2}
+.prow .n{grid-column:1;grid-row:1/span 2}.prow .mv{grid-column:2;grid-row:1/span 2}
+.prow .n{font:700 12px var(--ak-mono);color:var(--ak-soft);text-align:right}
+.prow .mv{font:700 11px var(--ak-mono);color:var(--ak-soft);text-align:center}
+.prow .mv.up{color:var(--ak-ok)}
+.prow .t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .t small{color:var(--ak-soft);margin-left:6px;font-size:11.5px;font-weight:400}
+.prow .w{font-size:12px;color:var(--ak-soft);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prow .v{justify-self:end}
+.prow.in{background:var(--ak-accent-soft)}
+.prow.in .t{font-weight:700}
+.prow.out2 .t{color:var(--ak-soft)}
+.prow.nodata .t{color:var(--ak-soft);font-style:italic}
+.more{justify-self:start;min-height:44px;padding:0 8px;border:0;background:none;font-size:13px;font-weight:700;text-decoration:underline;text-decoration-color:var(--ak-accent);text-underline-offset:3px}
+.empty{display:grid;gap:10px;padding:18px;border:1px dashed var(--ak-line);border-radius:var(--ak-radius);color:var(--ak-soft);font-size:13.5px}
+.empty b{color:var(--ak-fg);font:600 16px var(--ak-display)}
+.empty ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.empty li{display:flex;align-items:center;gap:10px}
+.savef{display:grid;gap:8px}
+.savef .names{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.savef .row2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.savef .row2 .ak-hint{flex:1 1 220px}
+.savef .acts{display:flex;gap:8px;margin-left:auto}
+/* the phone tabs */
+.ptabs{display:none}
+.ptabs .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ak-new);margin-left:6px;vertical-align:1px}
+.back{display:none!important}
+@container (max-width:860px){
+  .cms{grid-template-columns:minmax(0,1fr)}
+  .cms-rail{flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--ak-line);padding:10px 12px}
+  .cms-who{padding:0 8px 0 0}
+  .cms-head h1{font-size:24px}
+  .bld,.two{grid-template-columns:minmax(0,1fr)}
+  .pv{position:static}
+  .pvr{grid-template-columns:22px minmax(0,1fr) 96px}
+  .pvr .b{display:none}
+  /* F99 on the phone: a compact rail, the title with a back button, and two tabs */
+  .cms.tall{height:844px;grid-template-rows:auto minmax(0,1fr)}
+  .cms.tall .cms-rail{flex-wrap:nowrap;gap:2px;padding:6px 8px;overflow-x:auto}
+  .cms.tall .cms-rail .cms-navb{white-space:nowrap;padding:6px 10px;flex:none}
+  .cms.tall .cms-rail .cms-who div{display:none}
+  .cms.tall .cms-main{padding:8px 12px 0;gap:8px}
+  .ai-top .crumb,.ai-top p{display:none}
+  .ai-top{flex-wrap:nowrap;gap:8px}
+  .ai-top h1{font-size:19px}
+  .back{display:inline-grid!important}
+  .ptabs{display:flex;width:100%}
+  .ptabs button{flex:1}
+  .aiw{grid-template-columns:minmax(0,1fr)}
+  .aiw[data-tab="chat"] .pane.pvp,.aiw[data-tab="preview"] .pane.chp{display:none}
+  .cms.tall .cms-navb[aria-current]{order:-1}
+  .cms.tall .cms-who{order:-2}
+  .savef .names{grid-template-columns:minmax(0,1fr)}
+  .pane{border-radius:var(--ak-radius) var(--ak-radius) 0 0;border-bottom:0}
+  .pane-h{display:none}
+  .pane-b{padding:12px}
+  .msg{max-width:92%}
+  .pvout .takew{margin-left:0;justify-items:start}
+  .prow{grid-template-columns:20px 26px minmax(0,1fr) 88px}
+  .prow .w{white-space:normal}
+  .prow .t{white-space:normal}
+  .savef .acts{margin-left:0;width:100%}
+  .savef .acts .ak-btn{flex:1}
+  .rule.old .ak-btn{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){ *{transition:none!important;animation:none!important} .dots i{opacity:1} }
+</style>
+</head>
+<body class="prop-on">
+<header class="wrap top" id="chrome-top">
+  <div class="row">
+    <div>
+      <div class="brandline">The Album Blender · fonte do ranking própria, com IA (F99) · protótipo v1</div>
+      <h1>Fonte própria com IA</h1>
+      <p>Uma tela nova do Painel: à esquerda só a conversa com a IA, à direita só a prévia numa série de exemplo. Escolha o estado, ou converse: os exemplos e o campo respondem. Nada é salvo de verdade.</p>
+    </div>
+    <button class="ghostbtn" id="theme" type="button" aria-label="Trocar o tema da moldura">Tema da moldura: automático</button>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <div class="tools" id="tools"></div>
+  <p class="say" id="say"></p>
+  <div id="stage"></div>
+</main>
+<script>
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+const mmss = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const secs = d => { const [m, s] = d.split(':').map(Number); return m * 60 + s; };
+const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* icons: Lucide's shapes (the app uses lucide through ui/Icon) */
+const ICONS = {
+  sparkles: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+  'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  'trending-down': '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+  award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  disc: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/>',
+  clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  hash: '<path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  x: '<path d="M18 6 6 18M6 6l12 12"/>',
+  wand: '<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"/><path d="m14 7 3 3M5 6v4M19 14v4M10 2v2M7 8H3M21 16h-4M11 3H9"/>',
+  send: '<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+  left: '<path d="m15 18-6-6 6-6"/>', right: '<path d="m9 18 6-6-6-6"/>',
+  rotate: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>'
+};
+const ic = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ICONS.music}</svg>`;
+
+/* ---------- the sample series: real albums, real track lists and durations; Spotify popularity, BestEverAlbums positions
+   and the owner's ranking are INVENTED for the example ---------- */
+// [title, duration, Spotify popularity 0-100 | null, his ranking (1 = his favourite) | null, BestEverAlbums position in the album | null]
+const SERIES = { name: 'Radiohead · anos 90', albums: [
+  { id: 'bends', name: 'The Bends', year: 1995, c: ['#b4472f', '#2b3a67'], tracks: [
+    ['Planet Telex', '4:19', 52, null, 8], ['The Bends', '4:06', 55, null, 7], ['High and Dry', '4:17', 80, 3, 4], ['Fake Plastic Trees', '4:50', 79, 2, 2],
+    ['Bones', '3:09', 48, null, 11], ['(Nice Dream)', '3:53', 50, null, 9], ['Just', '3:54', 72, 4, 3], ['My Iron Lung', '4:36', 56, null, 6],
+    ['Bullet Proof..I Wish I Was', '3:28', 51, 5, 10], ['Black Star', '4:07', 58, null, 5], ['Sulk', '3:42', 46, null, 12], ['Street Spirit (Fade Out)', '4:12', 74, 1, 1]] },
+  { id: 'okc', name: 'OK Computer', year: 1997, c: ['#9fb4c7', '#2e4057'], tracks: [
+    ['Airbag', '4:44', 62, 5, 5], ['Paranoid Android', '6:23', 74, 1, 1], ['Subterranean Homesick Alien', '4:27', 58, 9, 9], ['Exit Music (For a Film)', '4:24', 70, 3, 4],
+    ['Let Down', '4:59', 76, 2, 3], ['Karma Police', '4:21', 82, 4, 2], ['Fitter Happier', '1:57', 45, 12, 12], ['Electioneering', '3:50', 50, 11, 11],
+    ['Climbing Up the Walls', '4:45', 55, 7, 7], ['No Surprises', '3:48', 80, 6, 6], ['Lucky', '4:19', 56, 8, 8], ['The Tourist', '5:24', 54, 10, 10]] },
+  { id: 'kida', name: 'Kid A', year: 2000, c: ['#d8d2c8', '#8a1f1f'], tracks: [
+    ['Everything in Its Right Place', '4:11', 75, null, 2], ['Kid A', '4:44', 55, null, 6], ['The National Anthem', '5:51', 62, null, 3], ['How to Disappear Completely', '5:56', 66, null, 1],
+    ['Treefingers', '3:42', null, null, 10], ['Optimistic', '5:15', 53, null, 7], ['In Limbo', '3:31', 51, null, 8], ['Idioteque', '5:09', 68, null, 4],
+    ['Morning Bell', '4:35', 50, null, 9], ['Motion Picture Soundtrack', '7:01', 52, null, 5]] }
+] };
+const tracksOf = al => al.tracks.map(([n, d, sp, my, bea], i) => ({ n, d, sec: secs(d), sp, my, bea, beaScore: bea ? 95 - 3 * (bea - 1) : null, no: i + 1, of: al.tracks.length }));
+
+/* ---------- the closed list of signals (architecture proposal, option A, `lang: 1`) ---------- */
+const SIGNALS = [
+  ['no', 'hash', 'Posição no álbum', '1 = a primeira faixa'],
+  ['dur', 'clock', 'Duração', 'em minutos e segundos'],
+  ['my', 'user', 'O seu ranking', 'a posição que você deu à faixa no álbum; 1 = a sua preferida'],
+  ['sp', 'trending-up', 'Popularidade no Spotify', 'de 0 a 100'],
+  ['beaRank', 'award', 'Posição no BestEverAlbums', '1 = a mais aclamada do álbum'],
+  ['beaScore', 'award', 'Nota no BestEverAlbums', 'de 0 a 100']
+];
+const SIGNAME = Object.fromEntries(SIGNALS.map(s => [s[0], s[2]]));
+const VAL = { no: t => t.no, dur: t => t.sec, my: t => t.my, sp: t => t.sp, beaRank: t => t.bea, beaScore: t => t.beaScore };
+const LABEL = { no: (v, t) => `faixa ${v} de ${t.of}`, dur: v => mmss(v), my: v => `seu nº ${v}`, sp: v => `Spotify ${v}`, beaRank: v => `BestEverAlbums nº ${v}`, beaScore: v => `nota BestEverAlbums ${v}` };
+const NONE = { my: 'sem o seu ranking', sp: 'sem dado no Spotify', beaRank: 'sem posição no BestEverAlbums', beaScore: 'sem nota no BestEverAlbums' };
+
+/* ---------- the proposals the AI can make in this prototype (data, never code) ---------- */
+// order: a list of keys, each a chain of signals (the first one present counts) and a direction; a track with none goes after the others on that key.
+// score: weighted signals normalised inside the album by position (the best of the album = 100, the last = 0).
+const P = {
+  eq: { name: 'A minha equilibrada', en: 'My balanced', form: 'order',
+    intro: 'Esta é a sua equilibrada de hoje, escrita como regra: a mesma ordem da fonte que a receita equilibrada usa.',
+    steps: ['A posição no BestEverAlbums: a mais aclamada do álbum primeiro.', 'Empatou, ou a faixa não tem posição: a nota no BestEverAlbums, a maior primeiro; onde não há nota, a popularidade no Spotify.'],
+    keys: [{ s: ['beaRank'], dir: 'asc' }, { s: ['beaScore', 'sp'], dir: 'desc' }],
+    fallback: 'Faixa sem posição no BestEverAlbums: vai depois das que têm, pela nota ou pelo Spotify.',
+    uses: ['beaRank', 'beaScore', 'sp'],
+    json: { lang: 1, order: [{ signal: 'acclaimRank', dir: 'asc', missing: 'end' }, { signal: ['acclaimScore', 'spotifyPopularity'], dir: 'desc', missing: 'end' }], tie: 'albumOrder' } },
+  mine: { name: 'Meu ranking, com o Spotify', en: 'My ranking, with Spotify', form: 'score',
+    intro: 'Tirei o BestEverAlbums. Juntei os seus dois dados numa conta só, de 0 a 100 pontos, com mais peso no seu ranking.',
+    lead: 'Cada faixa ganha de 0 a 100 pontos, dentro do álbum:',
+    steps: ['70 % vem do seu ranking: a sua nº 1 do álbum vale 100 pontos, a última vale 0.', '30 % vem da popularidade no Spotify, do mesmo jeito: a mais tocada do álbum vale 100.'],
+    score: [{ s: 'my', w: .7 }, { s: 'sp', w: .3 }],
+    fallback: 'Faixa que você não ranqueou: vale só a popularidade no Spotify. Sem nenhum dos dois: vai ao fim.',
+    uses: ['my', 'sp'],
+    json: { lang: 1, score: [{ signal: 'ownRank', weight: 0.7, missing: 'useOthers' }, { signal: 'spotifyPopularity', weight: 0.3, missing: 'useOthers' }], none: 'end', tie: 'albumOrder' } },
+  sideb: { name: 'Lado B primeiro', en: 'Side B first', form: 'order',
+    intro: '«Lado B» não está nos dados: o The Album Blender não sabe onde o vinil vira. Usei a metade do álbum: num álbum de 12 faixas, a 7ª abre o lado B.',
+    steps: ['A posição no álbum, começando na metade: a faixa que abre a segunda metade primeiro, e as seguintes até o fim.', 'Depois, a primeira metade, da 1ª faixa em diante.'],
+    keys: [{ s: ['no'], dir: 'half' }],
+    fallback: 'Toda faixa tem posição: nenhuma fica sem dado.',
+    uses: ['no'],
+    json: { lang: 1, order: [{ signal: 'albumPosition', dir: 'asc', startAt: 'half' }], tie: 'albumOrder' } },
+  six: { name: 'Meu ranking, depois o resto', en: 'My ranking, then the rest', form: 'order',
+    intro: 'Tirei o último critério («as mais curtas no empate»): o empate já cai na ordem do álbum. Ficaram 6, o máximo.',
+    steps: ['O seu ranking: a sua nº 1 primeiro.', 'A popularidade no Spotify, a maior primeiro.', 'A nota no BestEverAlbums, a maior primeiro.', 'A posição no BestEverAlbums, a mais aclamada primeiro.', 'A duração: as mais longas primeiro.', 'A posição no álbum.'],
+    keys: [{ s: ['my'], dir: 'asc' }, { s: ['sp'], dir: 'desc' }, { s: ['beaScore'], dir: 'desc' }, { s: ['beaRank'], dir: 'asc' }, { s: ['dur'], dir: 'desc' }, { s: ['no'], dir: 'asc' }],
+    fallback: 'Faixa sem um dado: vai depois das que têm, naquele critério.',
+    uses: ['my', 'sp', 'beaScore', 'beaRank', 'dur', 'no'],
+    json: { lang: 1, order: [{ signal: 'ownRank', dir: 'asc' }, { signal: 'spotifyPopularity', dir: 'desc' }, { signal: 'acclaimScore', dir: 'desc' }, { signal: 'acclaimRank', dir: 'asc' }, { signal: 'duration', dir: 'desc' }, { signal: 'albumPosition', dir: 'asc' }], missing: 'end', tie: 'albumOrder' } }
+};
+
+/* the interpreter of the prototype: one pure function, the same for every proposal (the real one would be DeclarativeRankingStrategy) */
+function rankAlbum(pid, al) {
+  const p = P[pid]; const ts = tracksOf(al);
+  if (p.form === 'score') {
+    const norm = {};
+    p.score.forEach(({ s }) => {
+      const have = ts.filter(t => VAL[s](t) != null).sort((a, b) => s === 'my' ? VAL[s](a) - VAL[s](b) : VAL[s](b) - VAL[s](a));
+      norm[s] = new Map(have.map((t, i) => [t.no, have.length > 1 ? 1 - i / (have.length - 1) : 1]));
+    });
+    ts.forEach(t => {
+      const parts = p.score.filter(({ s }) => norm[s].has(t.no));
+      if (!parts.length) { t.score = null; return; }
+      const w = parts.reduce((a, x) => a + x.w, 0);
+      t.score = Math.round(100 * parts.reduce((a, x) => a + x.w * norm[x.s].get(t.no), 0) / w);
+      t.why = (t.my != null ? `seu nº ${t.my}` : 'sem o seu ranking') + ' · ' + (t.sp != null ? `Spotify ${t.sp}` : 'sem Spotify');
+    });
+    const ok = ts.filter(t => t.score != null).sort((a, b) => b.score - a.score || a.no - b.no);
+    const nod = ts.filter(t => t.score == null);
+    nod.forEach(t => { t.why = 'sem nenhum dos dois: vai ao fim'; t.nodata = true; });
+    ok.forEach(t => { t.val = t.score + ' pontos'; });
+    return ok.concat(nod);
+  }
+  const half = Math.ceil(ts.length / 2);
+  const kv = (k, t) => { for (const s of k.s) { const v = VAL[s](t); if (v != null) return { s, v }; } return null; };
+  const sorted = ts.slice().sort((a, b) => {
+    for (const k of p.keys) {
+      if (k.dir === 'half') { const ra = a.no > half ? a.no - half : a.no + ts.length, rb = b.no > half ? b.no - half : b.no + ts.length; if (ra !== rb) return ra - rb; continue; }
+      const va = kv(k, a), vb = kv(k, b);
+      if (!va && !vb) continue; if (!va) return 1; if (!vb) return -1;
+      if (va.v !== vb.v) return k.dir === 'asc' ? va.v - vb.v : vb.v - va.v;
+    }
+    return a.no - b.no;
+  });
+  sorted.forEach(t => {
+    if (p.keys[0].dir === 'half') { t.why = t.no === half + 1 ? `faixa ${t.no} de ${t.of} · abre o lado B` : t.no > half ? `faixa ${t.no} de ${t.of} · lado B` : `faixa ${t.no} de ${t.of} · lado A`; return; }
+    const first = p.keys[0], h = kv(first, t);
+    if (h) t.why = LABEL[h.s](h.v, t) + (h.s !== first.s[0] ? ` (${NONE[first.s[0]]})` : '');
+    else { const nx = p.keys.slice(1).map(k => kv(k, t)).find(Boolean); t.why = NONE[first.s[0]] + (nx ? ' · ' + LABEL[nx.s](nx.v, t) : ''); }
+  });
+  return sorted;
+}
+
+/* ---------- the scenarios (the states of the screen) ---------- */
+const ME = {
+  eq: 'a minha equilibrada',
+  mine: 'agora sem o BestEverAlbums: o meu ranking primeiro, e onde eu não ranqueei, a popularidade no Spotify',
+  mine2: 'o meu ranking, e onde eu não ranqueei, a popularidade no Spotify',
+  sideb: 'as faixas que abrem o lado B',
+  seven: 'ordene pelo meu ranking, depois pelo Spotify, depois pela nota e pela posição no BestEverAlbums, depois pelas mais longas, depois pela posição no álbum, e no empate as mais curtas',
+  apple: 'as que eu mais toquei no Apple Music primeiro'
+};
+const SCEN = [
+  ['entry', 'Construtor: o botão da IA, ligado (a entrada)', 'builder'],
+  ['empty', 'Primeira visita: conversa vazia, com exemplos', 'ai'],
+  ['thinking', 'A IA escrevendo a regra', 'ai'],
+  ['proposal', 'Proposta com prévia (versão 2, a anterior guardada)', 'ai'],
+  ['sideb', 'Proposta: as faixas que abrem o lado B', 'ai'],
+  ['refused', 'Proposta recusada pela conferência', 'ai'],
+  ['missing', 'Um dado que o app ainda não tem (Apple Music)', 'ai'],
+  ['error', 'A IA não respondeu', 'ai'],
+  ['saved', 'Salva', 'ai'],
+  ['builder-saved', 'Construtor: a fonte salva, escolhida', 'builder'],
+  ['ref', 'Referência: o construtor de hoje (F92)', 'builder']
+];
+const SAY = {
+  ai: 'A tela nova, limpa: <b>à esquerda só a conversa</b>, <b>à direita só a prévia</b> na série de exemplo (três álbuns do Radiohead). A IA propõe uma regra como dados e a explica em palavras; a prévia muda a cada proposta. «Salvar fonte» só aparece com uma proposta que passou na conferência. No celular, conversa e prévia são duas abas.',
+  builder: 'O construtor de receitas da F92. Hoje o botão da IA está marcado «depois»; na proposta ele abre a tela nova, e a fonte salva volta como mais uma ficha no bloco 1.'
+};
+
+/* ---------- state ---------- */
+const S = { s: 'proposal', w: 1280, tab: 'chat', bare: false, ids: false, take: 3, more: {}, open: {}, conv: [], cur: null, prev: null, ver: 0, busy: false, saved: false, name: '', en: '', seen: true, draft: '' };
+
+function seed(s) {
+  Object.assign(S, { askRestart: false, naming: false, conv: [], cur: null, prev: null, ver: 0, busy: false, saved: false, more: {}, open: {}, seen: true, draft: '' });
+  const say = t => S.conv.push({ k: 'me', t });
+  if (s === 'thinking') { say(ME.eq); aiRule('eq'); say(ME.mine); S.conv.push({ k: 'think' }); S.busy = true; }
+  if (s === 'proposal' || s === 'saved') { say(ME.eq); aiRule('eq'); say(ME.mine); aiRule('mine'); }
+  if (s === 'sideb') { say(ME.sideb); aiRule('sideb'); }
+  if (s === 'refused') { say(ME.eq); aiRule('eq'); say(ME.seven); S.conv.push({ k: 'refused' }); }
+  if (s === 'missing') { say(ME.apple); S.conv.push({ k: 'missing' }); }
+  if (s === 'error') { say(ME.eq); aiRule('eq'); say(ME.mine); S.conv.push({ k: 'error' }); }
+  if (s === 'saved') doSave();
+  if (S.w === 390 && S.cur && s !== 'saved' && s !== 'refused' && s !== 'error') S.seen = false;
+}
+function aiRule(pid) {
+  S.conv.forEach(m => { if (m.k === 'rule') m.old = true; });
+  S.ver += 1; S.prev = S.cur; S.cur = pid;
+  S.conv.push({ k: 'rule', pid, v: S.ver });
+  S.name = P[pid].name; S.en = P[pid].en; S.saved = false; S.more = {};
+}
+function doSave() { S.saved = true; S.naming = false; S.conv.push({ k: 'savedline', name: S.name || P[S.cur].name, v: S.ver }); }
+
+/* the AI of the prototype: a fixed matcher over the owner's words (the real one is the draft route, then the validator) */
+function answer(text) {
+  const t = text.toLowerCase();
+  if (/apple|toquei|mais ouvi|reprodu/.test(t)) return { k: 'missing' };
+  if (/no empate as mais curtas|7 crit|sete crit/.test(t) || (t.match(/depois/g) || []).length >= 4) return { k: 'refused' };
+  if (/tirar o último|tira o último|pode tirar/.test(t)) return { k: 'rule', pid: 'six' };
+  if (/equilibrad/.test(t)) return { k: 'rule', pid: 'eq' };
+  if (/lado b/.test(t)) return { k: 'rule', pid: 'sideb' };
+  if (/ranking|ranqueei|minha ordem/.test(t)) return { k: 'rule', pid: 'mine' };
+  if (/falh|erro/.test(t)) return { k: 'error' };
+  return { k: 'ask' };
+}
+function send(text) {
+  text = String(text || '').trim(); if (!text || S.busy) return;
+  S.conv.push({ k: 'me', t: text }); S.conv.push({ k: 'think' }); S.busy = true; S.draft = ''; S.saved = false; render(true);
+  setTimeout(() => {
+    S.conv = S.conv.filter(m => m.k !== 'think'); S.busy = false;
+    const a = answer(text);
+    if (a.k === 'rule') { aiRule(a.pid); if (S.w === 390 && S.tab === 'chat') S.seen = false; } else S.conv.push(a);
+    render(true);
+  }, REDUCED ? 300 : 1400);
+}
+
+/* ---------- the Panel ---------- */
+function rail() {
+  return `<nav class="cms-rail" aria-label="Seções do admin"><div class="cms-who"><span class="cms-avatar" aria-hidden="true">M</span><div><b>Você</b><small>superadministrador</small></div></div>
+    <button type="button" class="cms-navb">Textos</button><button type="button" class="cms-navb">Caixa</button><button type="button" class="cms-navb" disabled>Funções · depois</button>
+    <button type="button" class="cms-navb" aria-current="page">Receitas da Mistura</button></nav>`;
+}
+
+/* the chat */
+const EXAMPLES = [['as faixas que abrem o lado B', ME.sideb], ['a minha equilibrada', ME.eq], ['o meu ranking, e o Spotify onde eu não ranqueei', ME.mine2], ['as que eu mais toquei no Apple Music', ME.apple]];
+function welcome() {
+  return `<li class="msg ai"><span class="who">IA</span><p class="prop">Diga, em palavras, como ordenar as faixas de cada álbum. Eu escrevo uma regra com os dados que o The Album Blender tem e a explico; a prévia ao lado mostra o que ela faz numa série. Nada vira código, e nada liga sem você salvar.</p>
+    <p class="prop" style="margin-top:10px"><b>Os dados que eu posso usar:</b></p><ul class="sigs" data-inv="AIS-04">${SIGNALS.map(s => `<li>${ic(s[1])}<span><b>${s[2]}</b> <small class="prop">· ${s[3]}</small></span></li>`).join('')}</ul></li>
+    ${S.conv.length ? '' : `<li class="qr" data-inv="AIS-03" role="group" aria-label="Exemplos para começar"><span class="ak-hint prop" style="flex-basis:100%">Para começar, toque num exemplo ou escreva o seu:</span>${EXAMPLES.map(([l, t]) => `<button type="button" class="chip" data-act="say" data-t="${esc(t)}"><span class="prop">${esc(l)}</span></button>`).join('')}</li>`}`;
+}
+function ruleCard(m) {
+  const p = P[m.pid];
+  if (m.old) return `<li class="rule old" data-inv="AIS-07"><span>versão ${m.v} · <b>${esc(p.name)}</b> · <span class="prop">substituída pela seguinte</span></span><button type="button" class="ak-btn" data-act="reuse" data-pid="${m.pid}"><span class="prop">Voltar a esta</span></button></li>`;
+  const uses = p.uses.map(s => `<span class="ak-badge">${esc(SIGNAME[s])}</span>`).join('');
+  const nKeys = p.form === 'score' ? p.score.length : p.keys.length;
+  return `<li class="msg ai"><span class="who">IA</span><p class="prop">${esc(p.intro)}</p></li>
+    <li class="rule" data-inv="AIS-05" aria-label="Regra proposta, versão ${m.v}">
+      <div class="rule-h"><span class="k">Regra proposta · versão ${m.v}</span><b>${esc(p.name)}</b><span class="ak-badge ok">${ic('check')}conferida</span></div>
+      <p class="lead prop">${esc(p.lead || 'Ordena as faixas de cada álbum assim:')}</p>
+      <ol class="steps">${p.steps.map((x, i) => `<li><span class="ak-num">${i + 1}</span><span class="prop">${esc(x)}</span></li>`).join('')}</ol>
+      <p class="line"><b>Sem o dado:</b> <span class="prop">${esc(p.fallback)}</span></p>
+      <p class="line"><b>Empate:</b> <span class="prop">vale a ordem da faixa no álbum (sempre, em toda fonte).</span></p>
+      <div class="uses"><span>Usa:</span>${uses}</div>
+      <details class="json" data-inv="AIS-06" ${S.open[m.v] ? 'open' : ''} data-v="${m.v}"><summary><span class="prop">Ver como dados</span></summary><p class="ak-hint prop" style="margin:0 0 6px">O que fica guardado: dados numa lista fechada, não código. Você não precisa ler.</p><pre>${esc(JSON.stringify(Object.assign({ name: { pt: p.name, en: p.en } }, p.json), null, 2))}</pre></details>
+      <div class="foot"><span class="ak-hint prop">Passou na conferência: só dados que existem, ${nKeys} de no máximo 6 critérios. A prévia ${S.w === 390 ? 'já mostra' : 'ao lado já mostra'} esta versão.</span>
+        ${S.w === 390 ? `<button type="button" class="ak-btn" data-act="tab" data-v="preview"><span class="prop">Ver na prévia</span>${ic('right')}</button>` : ''}</div>
+    </li>`;
+}
+function convItem(m) {
+  if (m.k === 'me') return `<li class="msg me"><span class="who">Você</span><p>${esc(m.t)}</p></li>`;
+  if (m.k === 'rule') return ruleCard(m);
+  if (m.k === 'think') return `<li class="msg ai" data-inv="AIS-08" aria-busy="true"><span class="who">IA</span><div class="think"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="prop">Escrevendo a regra…</span></div>
+    <ul class="tl prop"><li class="done">✓ entendi o pedido</li><li>escrevendo a regra com os dados que existem</li><li>conferindo se ela cabe</li></ul></li>`;
+  if (m.k === 'refused') return `<li class="rule bad" data-inv="AIS-09" role="alert"><div class="rule-h"><span class="k">Regra proposta · não passou</span><b class="prop">A conferência recusou esta proposta</b><span class="ak-badge err">${ic('x')}recusada</span></div>
+      <p class="lead prop">A regra que eu escrevi tem <b>7 critérios</b>, e uma fonte vai até <b>6</b>. Com mais que isso, a ordem fica difícil de explicar e de testar.</p>
+      <p class="line prop">Nada mudou: a prévia continua na versão ${S.ver}, a última que passou.</p></li>
+    <li class="msg ai"><span class="who">IA</span><p class="prop">Posso tirar o último («as mais curtas no empate»): o empate já cai na ordem do álbum. Quer?</p></li>
+    <li class="qr"><button type="button" class="chip" data-act="say" data-t="pode tirar o último"><span class="prop">Pode tirar o último</span></button></li>`;
+  if (m.k === 'missing') return `<li class="msg ai" data-inv="AIS-10"><span class="who">IA</span><p class="prop"><b>Ainda não temos esse dado.</b> O The Album Blender não lê quantas vezes você tocou cada faixa na sua biblioteca do Apple Music.</p>
+      <p class="prop">Trazer esse dado seria uma feature à parte. Com o que existe, posso usar o seu ranking ou a popularidade no Spotify.</p></li>
+    <li class="rule gap"><div class="rule-h"><span class="k">Dado que falta</span><b class="prop">Reproduções na sua biblioteca do Apple Music</b><span class="ak-badge warn">ainda não temos</span></div>
+      <p class="line prop">Nenhuma regra foi escrita, e a prévia não mudou.</p></li>
+    <li class="qr" role="group" aria-label="Com o que existe"><button type="button" class="chip" data-act="say" data-t="${esc(ME.mine2)}"><span class="prop">Usar o meu ranking, e o Spotify</span></button><button type="button" class="chip" data-act="say" data-t="${esc(ME.eq)}"><span class="prop">A minha equilibrada</span></button></li>`;
+  if (m.k === 'error') return `<li class="rule bad" role="alert" data-inv="AIS-19"><div class="rule-h"><span class="k">Sem resposta</span><b class="prop">A IA não respondeu a tempo</b></div>
+      <p class="line prop">A sua mensagem está guardada, e a prévia não mudou. Tente de novo; se falhar outra vez, a fonte de hoje continua valendo.</p>
+      <div><button type="button" class="ak-btn pri" data-act="retry">${ic('rotate')}Tentar de novo</button></div></li>`;
+  if (m.k === 'ask') return `<li class="msg ai"><span class="who">IA</span><p class="prop">Não sei qual dado usar para isso. Quer que eu ordene por um destes?</p></li>
+    <li class="qr">${EXAMPLES.slice(0, 3).map(([l, t]) => `<button type="button" class="chip" data-act="say" data-t="${esc(t)}"><span class="prop">${esc(l)}</span></button>`).join('')}</li>`;
+  if (m.k === 'savedline') return `<li class="sysline" role="status">${ic('check')}<span class="prop">Salva: «${esc(m.name)}» (versão ${m.v}) · hoje, 15:40</span></li>`;
+  return '';
+}
+function chatPane() {
+  return `<section class="pane chp" aria-label="Conversa com a IA">
+    <div class="pane-h"><h2>Conversa com a IA</h2>${S.conv.length && !S.askRestart ? `<button type="button" class="ak-btn" data-act="restart"><span class="prop">Recomeçar</span></button>` : ''}${S.askRestart ? `<div class="cms-msg" role="alert" style="flex-basis:100%;margin:0 6px 6px 0"><span class="prop" style="flex:1 1 200px">Recomeçar apaga esta conversa e as versões dela. ${S.saved ? 'A fonte salva continua no construtor.' : 'Nada foi salvo ainda.'}</span><button type="button" class="ak-btn pri" data-act="restart-yes"><span class="prop">Apagar e recomeçar</span></button><button type="button" class="ak-btn" data-act="restart-no"><span class="prop">Manter</span></button></div>` : ''}</div>
+    <div class="pane-b" id="chatb"><ol class="log" role="log" aria-live="polite" aria-label="Mensagens" data-inv="AIS-02">${welcome()}${S.conv.map(convItem).join('')}</ol></div>
+    <form class="pane-f" data-act="form" data-inv="AIS-11"><div class="composer"><label class="sr" for="say-box">Mensagem para a IA</label>
+      <textarea class="ak-input" id="say-box" rows="2" placeholder="Descreva como ordenar as faixas de cada álbum…">${esc(S.draft)}</textarea>
+      <button type="submit" class="ak-btn pri sendb" aria-label="Enviar" ${S.busy ? 'disabled' : ''}>${ic('send')}</button></div>
+      <p class="ak-hint prop">A IA vê só o que você escreve e a lista de dados; nunca os seus álbuns. Ela propõe; nada muda sem você salvar.</p></form>
+  </section>`;
+}
+
+/* the preview */
+function albumBlock(al, pid, prevPid) {
+  const rows = rankAlbum(pid, al); const prevPos = prevPid ? new Map(rankAlbum(prevPid, al).map((t, i) => [t.no, i + 1])) : null;
+  const take = S.take; const open = S.more[al.id]; const shown = open ? rows : rows.slice(0, take + 2);
+  const noMine = P[pid].uses.includes('my') && al.tracks.every(t => t[3] == null);
+  const inCount = rows.filter((t, i) => i < take && !t.nodata).length;
+  const line = (t, i) => {
+    const pos = i + 1; const res = t.nodata ? 'nodata' : pos <= take ? 'in' : 'out2';
+    let mv = '<span class="mv"></span>';
+    if (prevPos) { const d = prevPos.get(t.no) - pos; mv = d > 0 ? `<span class="mv up"><span aria-hidden="true">▲${d}</span><span class="sr">subiu ${d}</span></span>` : d < 0 ? `<span class="mv"><span aria-hidden="true">▼${-d}</span><span class="sr">desceu ${-d}</span></span>` : '<span class="mv"><span aria-hidden="true">=</span><span class="sr">não mudou</span></span>'; }
+    const pill = res === 'in' ? '<span class="ak-badge accent">entra</span>' : res === 'nodata' ? '<span class="ak-badge warn">sem dado</span>' : '<span class="ak-badge">fica de fora</span>';
+    return `<li class="prow ${res}"><span class="n">${t.nodata ? '–' : pos}</span>${mv}<span class="t" title="${esc(t.n)}">${esc(t.n)}<small>${t.d}</small></span><span class="w prop">${esc(t.why)}${t.val ? ' · ' + t.val : ''}</span><span class="v">${pill}</span></li>`;
+  };
+  return `<section class="alb" aria-label="${esc(al.name)}"><div class="alb-h"><span class="cov" aria-hidden="true" style="background:linear-gradient(135deg,${al.c[0]},${al.c[1]})">${al.name.split(' ').map(w => w[0]).join('').slice(0, 2)}</span>
+      <div class="t"><b>${esc(al.name)}</b><small>${al.year} · ${al.tracks.length} faixas · <span class="prop">${inCount} entram</span></small></div></div>
+    ${noMine ? `<p class="alb-note prop">Você não ranqueou este álbum: aqui vale só a popularidade no Spotify.</p>` : ''}
+    <ol class="pvlist" style="gap:2px">${shown.map(line).join('')}</ol>
+    ${rows.length > take + 2 ? `<button type="button" class="more" data-act="more" data-id="${al.id}" aria-expanded="${!!open}"><span class="prop">${open ? 'Mostrar menos' : `Ver as outras ${rows.length - take - 2} faixas`}</span></button>` : ''}</section>`;
+}
+function outStrip(pid) {
+  let n = 0, sec = 0; SERIES.albums.forEach(al => rankAlbum(pid, al).forEach((t, i) => { if (i < S.take && !t.nodata) { n++; sec += t.sec; } }));
+  return `<div class="pvout" data-inv="AIS-13"><span><span class="lab prop">A playlist que sairia</span><br><span class="big">${n} faixas · ${Math.round(sec / 60)} min</span></span>
+    <span class="takew"><span class="lab prop" id="take-l">Pegar de cada álbum</span><span class="akseg" role="group" aria-labelledby="take-l">${[2, 3, 4].map(k => `<button type="button" data-act="take" data-v="${k}" aria-pressed="${S.take === k}">Top ${k}</button>`).join('')}</span></span></div>`;
+}
+function previewPane() {
+  const pid = S.cur;
+  const head = `<p class="ser-l" data-inv="AIS-12"><span class="casc" aria-hidden="true">${SERIES.albums.map(a => `<i style="background:${a.c[0]}"></i>`).join('')}</span><span><span class="prop">Série de exemplo:</span> <b>${SERIES.name}</b> · ${SERIES.albums.length} álbuns</span></p>`;
+  let body;
+  if (!pid) body = `${head}<div class="empty" data-inv="AIS-14"><b class="prop">Ainda sem regra para mostrar</b><span class="prop">Quando a IA propuser uma regra, aqui aparece o que ela faria nesta série: a ordem das faixas de cada álbum, o porquê de cada posição, e a playlist que sairia.</span>
+      <ul>${SERIES.albums.map(a => `<li><span class="cov" aria-hidden="true" style="width:32px;height:32px;background:linear-gradient(135deg,${a.c[0]},${a.c[1]})"></span>${esc(a.name)} · ${a.year} · ${a.tracks.length} faixas</li>`).join('')}</ul></div>`;
+  else {
+    const prev = S.prev && S.prev !== pid ? S.prev : null;
+    body = `${head}<p class="pvguide"><b>Como ler:</b> <span class="prop">em cada álbum, as faixas na ordem que a regra «${esc(P[pid].name)}» dá, com o porquê ao lado; as primeiras entram na playlist.${prev ? ` ▲▼ diz quanto a faixa mudou desde a versão anterior («${esc(P[prev].name)}»).` : ''} As faixas e as durações são reais; a popularidade, o BestEverAlbums e o seu ranking são números de exemplo, inventados.</span></p>
+      ${outStrip(pid)}<div data-inv="${prev ? 'AIS-14 · AIS-15' : 'AIS-14'}" style="display:grid;gap:10px">${SERIES.albums.map(al => albumBlock(al, pid, prev)).join('')}</div>`;
+  }
+  const foot = !pid ? `<div class="pane-f"><p class="ak-hint prop">«Salvar fonte» aparece quando houver uma regra que passou na conferência.</p></div>`
+    : S.saved ? `<div class="pane-f" data-inv="AIS-17"><div class="cms-msg ok" role="status"><span class="prop"><b>Salva.</b> «${esc(S.name)}» já aparece no construtor, no bloco 1, «Fonte do ranking». Nenhuma receita muda até você escolhê-la ali.</span></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="ak-btn pri" data-act="to-builder-saved">${ic('left')}<span class="prop">Voltar ao construtor</span></button><button type="button" class="ak-btn" data-act="keep"><span class="prop">Continuar conversando</span></button></div></div>`
+    : S.w === 390 && !S.naming ? `<div class="pane-f" data-inv="AIS-16"><div class="savef"><div class="row2"><span class="ak-hint prop">Versão ${S.ver}, a da prévia. Salvar não muda a tela de Blend.</span><div class="acts"><button type="button" class="ak-btn pri" data-act="naming" ${S.busy ? 'disabled' : ''}>Salvar fonte…</button></div></div></div></div>`
+    : `<form class="pane-f" data-act="save" data-inv="AIS-16"><div class="savef"><div class="names"><div class="fld"><label class="ak-lb" for="nm-pt">Nome em português</label><input class="ak-input" id="nm-pt" data-act="nm" data-k="name" value="${esc(S.name)}"></div>
+        <div class="fld"><label class="ak-lb" for="nm-en">Nome em inglês</label><input class="ak-input" id="nm-en" data-act="nm" data-k="en" value="${esc(S.en)}"></div></div>
+        <div class="row2"><span class="ak-hint prop">Nomes sugeridos pela IA. Salva a versão ${S.ver}, a da prévia; nenhuma receita muda até você escolher a fonte no construtor.</span>
+        <div class="acts"><button type="submit" class="ak-btn pri" ${S.busy ? 'disabled' : ''}>Salvar fonte</button><button type="button" class="ak-btn" data-act="${S.w === 390 ? 'naming-off' : 'to-builder'}">${S.w === 390 ? 'Voltar' : 'Cancelar'}</button></div></div></div></form>`;
+  return `<section class="pane pvp" aria-label="Prévia na série de exemplo">
+    <div class="pane-h"><h2>O que esta regra daria</h2>${pid ? `<span class="ak-badge accent">versão ${S.ver}</span>` : ''}</div>
+    <div class="pane-b" aria-busy="${S.busy}"><div class="pv2">${body}</div></div>${foot}</section>`;
+}
+function aiScreen() {
+  const dot = S.w === 390 && !S.seen && S.tab === 'chat';
+  return `<div data-admin-skin class="cms tall">${rail()}<main class="cms-main">
+    <div class="ai-top" data-inv="AIS-01"><p class="crumb"><button type="button" data-act="to-builder">Receitas da Mistura</button> › <button type="button" data-act="to-builder">Deep cuts · os blocos</button> › <span class="prop">Fonte própria, com IA</span></p>
+      <button type="button" class="ak-icon back" data-act="to-builder" aria-label="Voltar ao construtor">${ic('left')}</button>
+      <h1 class="prop">Uma fonte do ranking, criada com IA</h1><p class="prop">A fonte ordena as faixas de cada álbum; a receita decide quantas pega.</p></div>
+    <div class="akseg ptabs" role="tablist" aria-label="Conversa ou prévia" data-inv="AIS-18"><button type="button" role="tab" data-act="tab" data-v="chat" aria-selected="${S.tab === 'chat'}" aria-pressed="${S.tab === 'chat'}">Conversa</button><button type="button" role="tab" data-act="tab" data-v="preview" aria-selected="${S.tab === 'preview'}" aria-pressed="${S.tab === 'preview'}">Prévia${dot ? '<span class="dot" aria-hidden="true"></span><span class="sr"> (versão nova)</span>' : ''}</button></div>
+    <div class="aiw ${S.busy ? 'busy' : ''}" data-tab="${S.tab}">${chatPane()}${previewPane()}</div>
+  </main></div>`;
+}
+
+/* ---------- the builder (copied from the F92 prototype, tab «Admin · Construtor», state «Os blocos de Deep cuts») ---------- */
+const LOOKS = [
+  { id: 'amber', name: 'Âmbar', c1: '#fbbf24', c2: '#f97316', txt: '#fbbf24' }, { id: 'green', name: 'Verde', c1: '#22c55e', c2: '#059669', txt: '#4ade80' },
+  { id: 'rose', name: 'Rosa', c1: '#f43f5e', c2: '#f97316', txt: '#fb7185' }, { id: 'sky', name: 'Azul', c1: '#0ea5e9', c2: '#2563eb', txt: '#60a5fa' },
+  { id: 'violet', name: 'Violeta', c1: '#8b5cf6', c2: '#c026d3', txt: '#c4b5fd' }, { id: 'teal', name: 'Água', c1: '#0d9488', c2: '#0e7490', txt: '#5eead4' },
+  { id: 'fire', name: 'Fogo', c1: '#f97316', c2: '#dc2626', txt: '#fb923c' }, { id: 'gray', name: 'Cinza', c1: '#6b7280', c2: '#4b5563', txt: '#9ca3af' }
+];
+const LOOK = id => LOOKS.find(l => l.id === id) || LOOKS[7];
+const ICON_LIST = [['sparkles', 'Brilho'], ['trending-up', 'Sobe'], ['award', 'Prêmio'], ['user', 'Pessoa'], ['compass', 'Bússola'], ['trending-down', 'Desce'], ['disc', 'Álbum'], ['music', 'Nota']];
+const SRC = { spotify: 'Popularidade no Spotify', bea: 'Escolha da crítica (BestEverAlbums)', combined: 'Combinada', user: 'Minha classificação' };
+const OKC = SERIES.albums[1];
+function card(r) {
+  const l = LOOK(r.look); const pill = r.badge === 'SPOTIFY' ? 'background:rgba(34,197,94,.2);color:#4ade80' : `background:${rgba(l.c1, .2)};color:${l.txt}`;
+  return `<div class="rc"><div class="rc-icw"><div class="rc-ic" style="background:linear-gradient(135deg,${l.c1},${l.c2})">${ic(r.icon)}</div></div><h4>${esc(r.pt)}</h4><span class="rc-pill" style="${pill}">${esc(r.badge || 'ALGORITMO')}</span><p>${esc(r.dpt)}</p></div>`;
+}
+function namesFields(r) {
+  const f = (lab, k, ta) => `<div class="fld"><label class="ak-lb" for="b-${k}">${lab} <span class="ak-badge prop">texto proposto</span></label>${ta ? `<textarea class="ak-input" id="b-${k}">${esc(r[k])}</textarea>` : `<input class="ak-input" id="b-${k}" value="${esc(r[k])}">`}</div>`;
+  return `<div class="two"><div class="fset" style="margin:0">${f('Nome em português', 'pt')}${f('Descrição em português', 'dpt', 1)}${f('Selo em português', 'badge')}</div>
+    <div class="fset" style="margin:0">${f('Nome em inglês', 'en')}${f('Descrição em inglês', 'den', 1)}${f('Selo em inglês', 'badgeEn')}</div></div>`;
+}
+function lookPicker(r) {
+  return `<div class="fld"><span class="ak-lb">Cor <span class="ak-badge prop">lista fechada</span></span><div class="sws" role="radiogroup" aria-label="Cor">${LOOKS.map(l => `<button type="button" class="sw-c" role="radio" aria-checked="${r.look === l.id}" aria-label="${l.name}" title="${l.name}" style="background:linear-gradient(135deg,${l.c1},${l.c2})"></button>`).join('')}</div></div>
+    <div class="fld"><span class="ak-lb">Ícone <span class="ak-badge prop">lista fechada</span></span><div class="sws" role="radiogroup" aria-label="Ícone">${ICON_LIST.map(([id, nm]) => `<button type="button" class="sw-i" role="radio" aria-checked="${r.icon === id}" aria-label="${nm}" title="${nm}">${ic(id)}</button>`).join('')}</div></div>`;
+}
+function pick(b) {
+  const own = b.source === 'own';
+  const base = own ? rankAlbum('mine', OKC) : tracksOf(OKC).filter(t => t.sp != null).sort((a, c) => c.sp - a.sp || a.no - c.no);
+  base.forEach((r, i) => { r.rank = i + 1; r.p = own ? r.score : r.sp; r.res = i < b.skip ? 'skip' : i < b.skip + b.take ? 'in' : 'out'; });
+  return { order: base, picked: base.filter(r => r.res === 'in'), rows: base };
+}
+function builder(mode) {
+  const b = { pt: 'Deep cuts', en: 'Deep Cuts', dpt: 'Pula as faixas mais conhecidas de cada álbum e pega as que vêm logo depois.', den: "Skips each album's best-known tracks and picks the ones right after them.", badge: 'SPOTIFY', badgeEn: 'SPOTIFY', look: 'violet', icon: 'compass', source: mode === 'saved' ? 'own' : 'spotify', skip: 3, take: 3, group: 'by_album' };
+  const own = b.source === 'own';
+  const { order, picked, rows } = pick(b);
+  const W = { in: 'entra', skip: 'pulada', out: 'fica de fora' }, TAG = { in: 'accent', skip: '', out: '' };
+  const count = k => rows.filter(r => r.res === k).length;
+  const pv = `<p class="pvsum"><b>${picked.length} faixas entram</b> <span class="cms-soft">deste álbum:</span> ${picked.map(r => esc(r.n)).join(', ')}</p>
+      <div class="pvcount"><span class="ak-badge accent">${count('in')} entram</span><span class="ak-badge">${count('skip')} puladas</span><span class="ak-badge">${count('out')} de fora</span><span class="ak-badge warn">0 sem dado</span></div>
+      <ol class="pvlist">${order.map(r => `<li class="pvr ${r.res}"><span class="n">${r.rank}</span><span class="t" title="${esc(r.n)}">${esc(r.n)}<small>${r.d}</small></span><span class="b" aria-hidden="true"><i style="width:${r.p || 0}%"></i></span><span class="v"><span class="ak-badge ${TAG[r.res]}">${W[r.res]} · ${r.p}</span></span></li>`).join('')}</ol>`;
+  const stp = (k, min, max, lab) => `<span class="stp"><button type="button" class="ak-icon" aria-label="${lab} menos" ${b[k] > min ? '' : 'disabled'}>−</button><output>${b[k]}</output><button type="button" class="ak-icon" aria-label="${lab} mais" ${b[k] < max ? '' : 'disabled'}>+</button></span>`;
+  const blk = (n, title, sub, body, inv) => `<div class="blk" data-inv="${inv}"><div class="blk-h"><span class="ak-num">${n}</span><div><b>${title}</b>${sub ? `<p>${sub}</p>` : ''}</div></div>${body}</div>`;
+  const groups = [['by_album', 'Por álbum'], ['flat_ranked', 'Por posição'], ['artist_rank', 'Por artista e depois por posição'], ['ranked_interleave', 'Intercalado equilibrado']];
+  const aiChip = mode === 'ref'
+    ? `<button type="button" class="chip" disabled title="Depois: ainda não existe">${ic('wand')}Uma fonte própria, criada com IA · depois</button>`
+    : `<button type="button" class="chip" data-act="to-ai" data-inv="BLD-13">${ic('wand')}<span class="prop">${mode === 'saved' ? 'Outra fonte, criada com IA' : 'Uma fonte própria, criada com IA'}</span>${ic('right')}</button>`;
+  const ownChip = mode === 'saved' ? `<button type="button" class="chip" aria-pressed="true" data-inv="BLD-14">${ic('user')}<span class="prop">Meu ranking, com o Spotify</span><span class="ak-badge" style="background:rgba(0,0,0,.25);color:#0b0b0b;border-color:rgba(0,0,0,.35)">própria</span></button>` : '';
+  const srcChips = Object.entries(SRC).map(([v, l]) => `<button type="button" class="chip" aria-pressed="${b.source === v}">${l}</button>`).join('');
+  return `<div data-admin-skin class="cms">${rail()}<main class="cms-main">
+    <p class="crumb"><button type="button">Receitas da Mistura</button> › Deep cuts · os blocos</p>
+    <div class="cms-head"><h1>Os blocos de Deep cuts</h1><p>Você escolhe os blocos; um motor só, fixo e testado, faz o resto. Nada de código. A prévia mostra, num álbum de exemplo, o que a receita faria.</p></div>
+    ${mode === 'saved' ? `<div class="cms-msg ok" role="status"><span class="prop">A fonte «Meu ranking, com o Spotify» foi salva e está escolhida no bloco 1. A receita muda quando você guardar os blocos e salvar a lista.</span></div>` : ''}
+    <div class="bld"><div style="display:grid;gap:10px;min-width:0">
+      ${blk(1, 'Fonte do ranking', 'o que ordena as faixas de cada álbum', `<div class="chips">${srcChips}${ownChip}${aiChip}</div>${mode === 'entry' ? `<p class="ak-hint prop">Descreva em palavras uma ordem que nenhuma destas dá; a IA escreve a regra, e você vê a prévia antes de salvar.</p>` : ''}`, 'BLD-02')}
+      ${blk(2, 'De onde começar', 'do topo da lista ou do fim', `<span class="akseg" role="group" aria-label="De onde começar"><button type="button" aria-pressed="true">Do topo (as mais)</button><button type="button" aria-pressed="false">Do fim (as menos)</button></span>`, 'BLD-03')}
+      ${blk(3, 'Pular, em cada álbum', 'quantas deixar passar antes de pegar (0 a 10)', stp('skip', 0, 10, 'Pular'), 'BLD-04')}
+      ${blk(4, 'Pegar, em cada álbum', 'quantas entram depois das puladas (1 a 10)', `${stp('take', 1, 10, 'Pegar')}<p class="meter">pular + pegar: <b>${b.skip + b.take}</b> de no máximo 15</p>`, 'BLD-05')}
+      ${blk(5, 'Tirar as faixas curtas', 'faixas mais curtas que isto não entram (0 a 5 minutos)', `<div class="rng"><label class="sr" for="b-short">Duração mínima</label><input type="range" id="b-short" min="0" max="300" step="15" value="0"><output>nenhuma</output></div>`, 'BLD-06')}
+      ${blk(6, 'Agrupamento', 'como as faixas escolhidas se juntam na playlist', `<div class="chips">${groups.map(g => `<button type="button" class="chip" aria-pressed="${b.group === g[0]}">${g[1]}</button>`).join('')}</div><p class="ak-hint">Sem «Aleatório»: a mesma receita e os mesmos álbuns dão sempre as mesmas faixas.</p>`, 'BLD-07')}
+      <div class="fixed" data-inv="BLD-08"><b>Sempre, em toda receita de blocos:</b> uma faixa sem dado fica fora (nunca conta, nem como a menos ouvida); no empate, vale a ordem da faixa no álbum.</div>
+      ${blk(7, 'Nome, descrição, selo e aparência', 'como a pessoa vê a receita, nos dois idiomas', `${namesFields(b)}${lookPicker(b)}`, 'BLD-09')}
+    </div>
+    <aside class="pv" aria-label="Prévia num álbum de exemplo" data-inv="BLD-10"><h3>O que este álbum daria</h3>
+      <p class="pvguide"><b>Como ler:</b> ${own ? '<span class="prop">as faixas na ordem da fonte «Meu ranking, com o Spotify», com os pontos dela, de 0 a 100. As faixas são reais; o ranking e a popularidade são números de exemplo, inventados.</span>' : 'as faixas na ordem em que a receita as lê, com a popularidade de 0 a 100. As faixas são reais; a popularidade é um número de exemplo, inventado.'}</p>
+      <label class="sr" for="b-album">Álbum de exemplo</label><select class="ak-input" id="b-album"><option>OK Computer · Radiohead (1997)</option><option>The Velvet Underground &amp; Nico (1967)</option></select>
+      ${pv}
+      <div class="ak-where" style="margin-top:6px"><b>Como fica na tela de Blend</b>${card(b)}</div>
+    </aside></div>
+    <div class="bact" data-inv="BLD-11"><button type="button" class="ak-btn pri">Guardar os blocos</button><button type="button" class="ak-btn">Cancelar</button><p>A mudança vai ao ar quando você salvar a lista. Uma playlist guardada nunca muda de faixas.</p></div>
+  </main></div>`;
+}
+
+/* ---------- the frame, the toolbar, the URL ---------- */
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (h.get('s') && SCEN.some(x => x[0] === h.get('s'))) S.s = h.get('s');
+  if (h.get('w') === '390') S.w = 390; if (h.get('w') === '1280') S.w = 1280;
+  S.tab = h.get('tab') === 'preview' ? 'preview' : 'chat';
+  S.bare = h.get('bare') === '1'; S.ids = h.get('ids') === '1' || S.ids;
+}
+function writeHash() { history.replaceState(null, '', `#s=${S.s}&w=${S.w}${S.tab === 'preview' ? '&tab=preview' : ''}${S.bare ? '&bare=1' : ''}${S.ids ? '&ids=1' : ''}`); }
+function tools() {
+  const live = SCEN.filter(x => x[0] !== 'ref'), ref = SCEN.filter(x => x[0] === 'ref');
+  return `<label>Estado <select id="state">${live.map(([v, l]) => `<option value="${v}" ${S.s === v ? 'selected' : ''}>${l}</option>`).join('')}<optgroup label="Referência">${ref.map(([v, l]) => `<option value="${v}" ${S.s === v ? 'selected' : ''}>${l}</option>`).join('')}</optgroup></select></label>
+    <span class="seg" role="group" aria-label="Largura">${[[1280, 'Computador · 1280'], [390, 'Celular · 390']].map(([v, l]) => `<button type="button" data-act="width" data-v="${v}" aria-pressed="${S.w === v}">${l}</button>`).join('')}</span>
+    <label><input type="checkbox" id="marks" ${document.body.classList.contains('prop-on') ? 'checked' : ''}> Sublinhar os textos propostos</label>
+    <label><input type="checkbox" id="ids" ${S.ids ? 'checked' : ''}> Mostrar os itens do inventário</label>`;
+}
+function screen() { const k = SCEN.find(x => x[0] === S.s)[2]; if (k === 'ai') return aiScreen(); return builder(S.s === 'ref' ? 'ref' : S.s === 'builder-saved' ? 'saved' : 'entry'); }
+function render(keepScroll) {
+  const cb = $('#chatb'); const atBottom = cb ? cb.scrollTop + cb.clientHeight >= cb.scrollHeight - 40 : true;
+  document.body.classList.toggle('bare', S.bare);
+  $('#chrome-top').hidden = S.bare; $('#tools').hidden = S.bare; $('#say').hidden = S.bare;
+  const k = SCEN.find(x => x[0] === S.s);
+  if (!S.bare) { $('#tools').innerHTML = tools(); $('#say').innerHTML = SAY[k[2]]; }
+  const title = S.s === 'ref' ? 'Referência · hoje' : 'Proposta · v1';
+  const small = (k[2] === 'ai' ? '/admin · Receitas da Mistura › Fonte própria, com IA' : '/admin · Receitas da Mistura › os blocos') + ` · ${S.w} px`;
+  $('#stage').innerHTML = `<section class="col">${S.bare ? '' : `<h2>${title}${S.s === 'ref' ? '' : ' <span class="pill new">Nova</span>'} <small>${small}</small></h2>`}<div class="fit" data-w="${S.w}" style="max-width:${S.w + 2}px"><div class="fit-in" style="width:${S.w}px">${screen()}</div></div></section>`;
+  document.body.classList.toggle('ids-on', S.ids);
+  writeHash(); fitAll();
+  const nb = $('#chatb'); if (nb && S.conv.length && (!keepScroll || atBottom)) nb.scrollTop = nb.scrollHeight;
+}
+function fitAll() {
+  document.querySelectorAll('.fit').forEach(f => {
+    const inn = f.firstElementChild; const w = +f.dataset.w; const s = S.bare ? 1 : Math.min(1, f.clientWidth / w);
+    inn.style.transform = s < 1 ? `scale(${s})` : ''; f.style.height = Math.ceil(inn.offsetHeight * s) + 'px';
+  });
+}
+window.addEventListener('resize', fitAll);
+if (document.fonts) document.fonts.ready.then(fitAll);
+window.addEventListener('hashchange', () => { const before = S.s + S.w + S.tab; readHash(); if (before !== S.s + S.w + S.tab) { seed(S.s); render(); } });
+
+/* ---------- interactions ---------- */
+function go(s) { S.s = s; S.tab = 'chat'; seed(s); render(); }
+document.addEventListener('click', e => {
+  if (e.target.id === 'theme') { const t = document.documentElement.dataset.theme; const n = !t ? 'light' : t === 'light' ? 'dark' : ''; if (n) document.documentElement.dataset.theme = n; else document.documentElement.removeAttribute('data-theme'); e.target.textContent = 'Tema da moldura: ' + ({ '': 'automático', light: 'claro', dark: 'escuro' })[n]; return; }
+  const a = e.target.closest('[data-act]'); if (!a || a.tagName === 'FORM' || a.tagName === 'INPUT' || a.tagName === 'TEXTAREA') return;
+  const act = a.dataset.act;
+  if (act === 'width') { S.w = +a.dataset.v; S.tab = 'chat'; seed(S.s); render(); return; }
+  if (act === 'say') { send(a.dataset.t); return; }
+  if (act === 'retry') { S.conv = S.conv.filter(m => m.k !== 'error'); const last = S.conv.filter(m => m.k === 'me').pop(); S.conv = S.conv.filter(m => m !== last); send(last ? last.t : ME.mine); return; }
+  if (act === 'reuse') { S.conv.push({ k: 'me', t: 'volta para a versão anterior' }); aiRule(a.dataset.pid); render(true); return; }
+  if (act === 'restart') { S.askRestart = true; render(true); return; }
+  if (act === 'restart-no') { S.askRestart = false; render(true); return; }
+  if (act === 'restart-yes') { S.s = 'empty'; seed('empty'); render(); return; }
+  if (act === 'tab') { S.tab = a.dataset.v; if (S.tab === 'preview') S.seen = true; render(); const pb = document.querySelector('.pvp .pane-b'); if (pb) pb.scrollTop = 0; return; }
+  if (act === 'more') { S.more[a.dataset.id] = !S.more[a.dataset.id]; render(true); return; }
+  if (act === 'take') { S.take = +a.dataset.v; render(true); return; }
+  if (act === 'to-ai') { go('empty'); return; }
+  if (act === 'to-builder') { go('entry'); return; }
+  if (act === 'to-builder-saved') { go('builder-saved'); return; }
+  if (act === 'naming') { S.naming = true; render(true); const n = $('#nm-pt'); if (n) n.focus(); return; }
+  if (act === 'naming-off') { S.naming = false; render(true); return; }
+  if (act === 'keep') { S.saved = false; S.tab = 'chat'; render(true); const t = $('#say-box'); if (t) t.focus(); return; }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target;
+  if (f.dataset.act === 'form') send($('#say-box').value);
+  if (f.dataset.act === 'save') { if (!S.name.trim() && !S.en.trim()) { $('#nm-pt').setAttribute('aria-invalid', 'true'); $('#nm-pt').focus(); return; } doSave(); render(true); }
+});
+document.addEventListener('keydown', e => { if (e.target.id === 'say-box' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(e.target.value); } });
+document.addEventListener('input', e => { if (e.target.id === 'say-box') S.draft = e.target.value; if (e.target.dataset && e.target.dataset.act === 'nm') S[e.target.dataset.k] = e.target.value; });
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('details.json')) { S.open[e.target.dataset.v] = e.target.open; fitAll(); } }, true);
+document.addEventListener('change', e => {
+  const a = e.target;
+  if (a.id === 'state') { go(a.value); return; }
+  if (a.id === 'marks') { document.body.classList.toggle('prop-on', a.checked); return; }
+  if (a.id === 'ids') { S.ids = a.checked; render(true); }
+});
+
+readHash(); seed(S.s); render();
+</script>
+</body>
+</html>

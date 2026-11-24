@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador · Fonte com IA</title>
+<meta name="description" content="F99: o construtor de receitas de hoje («Referência») ao lado de cada versão da tela nova do Painel para criar uma fonte do ranking conversando com a IA.">
+<style>
+  /* the comparator's contract: mjrp-designing-ui, reference/versions-and-previews.md (CURRENT, VERSIONS newest first, the filter, the widths) */
+  :root { --bg:#0b0b0d; --panel:#16161a; --line:#2a2a30; --text:#f2f2f3; --muted:#a0a0a8; --amber:#fbbf24; --orange:#f97316; --on:#0b0b0b; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+  :focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+  [hidden] { display:none!important; }
+  header { padding:16px 18px 10px; border-bottom:1px solid var(--line); }
+  h1 { font-size:20px; margin:0 0 4px; }
+  header p { margin:0; color:var(--muted); font-size:13.5px; max-width:90ch; }
+  header p b { color:var(--text); }
+  .bar { display:flex; gap:10px 14px; flex-wrap:wrap; align-items:center; padding:10px 18px; border-bottom:1px solid var(--line); }
+  .grp { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .grp button { min-height:44px; background:transparent; color:var(--muted); border:0; padding:0 14px; cursor:pointer; font:inherit; font-weight:600; }
+  .grp button[aria-pressed="true"] { background:var(--orange); color:var(--on); }
+  .bar label { color:var(--muted); font-size:13px; display:flex; gap:8px; align-items:center; min-height:44px; max-width:100%; }
+  .bar select { min-height:44px; max-width:min(100%,420px); background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:0 10px; font:inherit; }
+  .cols { display:flex; gap:18px; padding:18px; overflow-x:auto; align-items:flex-start; }
+  .col { flex:none; max-width:100%; }
+  .col h2 { font-size:15px; margin:0; }
+  .col h2 .mark { color:var(--amber); }
+  .col .say { color:var(--muted); font-size:12.5px; margin:2px 0 8px; max-width:640px; }
+  .col a { color:#93c5fd; font-size:13px; display:inline-flex; align-items:center; min-height:44px; }
+  .frame { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#000; }
+  .frame iframe { border:0; display:block; transform-origin:0 0; }
+  .hint { margin:0 18px 18px; color:var(--muted); font-size:12.5px; max-width:90ch; }
+  @media (max-width:700px) { .cols { flex-direction:column; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Comparador · Fonte do ranking com IA (F99)</h1>
+  <p>À esquerda, <b>hoje</b>: o construtor de receitas (o protótipo aprovado da F92), com «Uma fonte própria, criada com IA · depois» apagado. À direita, a <b>tela nova</b>: a conversa com a IA de um lado e a prévia do outro. Escolha o estado e a largura; cada coluna se usa como a tela de verdade.</p>
+</header>
+<div class="bar">
+  <div class="grp" id="width" role="group" aria-label="Largura"></div>
+  <div class="grp" id="tab" role="group" aria-label="No celular, qual aba"></div>
+  <div class="grp" id="filter" role="group" aria-label="Versões"></div>
+  <label>Estado da versão <select id="scenario"></select></label>
+</div>
+<div class="cols" id="cols"></div>
+<p class="hint">Uma versão nova entra aqui com um nome que diz o que mudou; a versão que você viu nunca é sobrescrita. Os números de popularidade, do BestEverAlbums e do seu ranking são de exemplo, inventados.</p>
+<script>
+// The screen of today.
+const CURRENT = { name: 'Referência · o construtor de hoje', say: 'O construtor de receitas da F92 (os blocos de Deep cuts). A fonte do ranking só pode ser uma das quatro fixas; a IA está marcada «depois».', file: 'prototype-v1.html', fixed: 's=ref' };
+// Newest first. `old: true` on every version that is not one of the last two.
+const VERSIONS = [
+  { id: 'v1', name: 'v1 · Nova', say: 'Uma tela própria, limpa: a conversa com a IA ocupa a esquerda inteira; a prévia numa série de exemplo (The Bends, OK Computer, Kid A), a direita inteira. A IA propõe uma regra como dados e a explica em palavras; «Salvar fonte» a põe no construtor. No celular, conversa e prévia viram duas abas.', file: 'prototype-v1.html' }
+];
+const SCENARIOS = [['proposal', 'Proposta com prévia (versão 2)'], ['empty', 'Primeira visita: exemplos'], ['thinking', 'A IA escrevendo a regra'], ['sideb', 'As faixas que abrem o lado B'], ['refused', 'Recusada pela conferência'], ['missing', 'Dado que o app não tem (Apple Music)'], ['error', 'A IA não respondeu'], ['saved', 'Salva'], ['entry', 'Construtor: o botão da IA ligado'], ['builder-saved', 'Construtor: a fonte salva, escolhida']];
+const WIDTHS = [[1280, 0.5], [390, 1]];
+const q = new URLSearchParams(location.hash.slice(1));
+let width = q.get('w') === '390' ? 390 : 1280, all = q.get('all') === '1', scenario = SCENARIOS.some(s => s[0] === q.get('s')) ? q.get('s') : 'proposal', tab = q.get('tab') === 'preview' ? 'preview' : 'chat';
+
+const group = (id, items, current) => { document.getElementById(id).innerHTML = items.map(([value, label]) => `<button type="button" data-v="${value}" aria-pressed="${String(value) === String(current)}">${label}</button>`).join(''); };
+function draw() {
+  group('width', WIDTHS.map(([w]) => [w, w === 390 ? 'Celular · 390' : 'Computador · 1280']), width);
+  group('tab', [['chat', 'Conversa'], ['preview', 'Prévia']], tab); document.getElementById('tab').hidden = width !== 390;
+  group('filter', [['last', 'Últimas duas'], ['all', 'Todas']], all ? 'all' : 'last');
+  document.getElementById('scenario').innerHTML = SCENARIOS.map(([id, label]) => `<option value="${id}" ${id === scenario ? 'selected' : ''}>${label}</option>`).join('');
+  const fitScale = Math.min(WIDTHS.find(([w]) => w === width)[1], (document.documentElement.clientWidth - 40) / width);
+  const height = width === 390 ? 844 : 900;
+  const column = (item, isVersion) => {
+    const hash = `${isVersion ? 's=' + scenario : item.fixed}&w=${width}${width === 390 && tab === 'preview' ? '&tab=preview' : ''}&bare=1`;
+    const src = `${item.file}#${hash}`;
+    const [title, mark] = item.name.split(' · ');
+    return `<section class="col"><h2>${title}${mark ? ` <span class="mark">· ${mark}</span>` : ''}</h2><p class="say">${item.say}</p>
+      <div class="frame" style="width:${Math.round(width * fitScale)}px;height:${Math.round(height * fitScale)}px"><iframe title="${item.name}" loading="lazy" src="${src}" style="width:${width}px;height:${height}px;transform:scale(${fitScale})"></iframe></div>
+      <a href="${src.replace('&bare=1', '')}" target="_blank" rel="noopener">abrir sozinha ↗</a></section>`;
+  };
+  const versions = VERSIONS.filter(version => all || !version.old);
+  document.getElementById('cols').innerHTML = column(CURRENT, false) + versions.map(version => column(version, true)).join('');
+  history.replaceState(null, '', `#s=${scenario}&w=${width}${tab === 'preview' ? '&tab=preview' : ''}${all ? '&all=1' : ''}`);
+}
+document.getElementById('width').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { width = Number(b.dataset.v); draw(); } });
+document.getElementById('tab').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { tab = b.dataset.v; draw(); } });
+document.getElementById('filter').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { all = b.dataset.v === 'all'; draw(); } });
+document.getElementById('scenario').addEventListener('change', (e) => { scenario = e.target.value; draw(); });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
+draw();
+</script>
+</body>
+</html>
