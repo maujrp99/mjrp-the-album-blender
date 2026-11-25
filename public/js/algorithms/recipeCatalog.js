@@ -65,17 +65,19 @@ function publishedEntry(id, published, code) {
  * The catalog from what was read of `published/recipes`.
  * @param {Object|null|undefined} data - the document, null when there is none, undefined when the read did not end
  * @param {string} [why] - why there is no document to read: `not_found` (default), `timeout`, `failed`
+ * @param {{ whole?: boolean }} [options] - `whole`: one refused recipe refuses the document (the Painel, which saves what it reads). The
+ *   site reads each recipe by itself: one it refuses is left out alone and named in `rejected` (ADR-0025)
  */
-export function catalogOf(data, why = 'not_found') {
+export function catalogOf(data, why = 'not_found', options = {}) {
     if (data === null || data === undefined) return codeCatalog(why)
-    const document = readRecipesDocument(data, { code: codeRecipesShape() })
+    const document = readRecipesDocument(data, { code: codeRecipesShape(), whole: options.whole === true })
     if (!document.ok) return codeCatalog('bad_document')
     const code = new Map(codeCatalog().recipes.map(recipe => [recipe.id, recipe]))
     const recipes = document.order.map(id => publishedEntry(id, document.recipes[id], code.get(id)))
     // a recipe of the code the document does not know is born hidden, at the end
     for (const [id, entry] of code) if (!document.recipes[id]) recipes.push({ ...entry, visible: false, isRecommended: false })
     return {
-        source: 'published', reason: 'read', rev: document.rev, recommended: document.recommended,
+        source: 'published', reason: 'read', rev: document.rev, recommended: document.recommended, rejected: document.rejected,
         recipes: recipes.map(recipe => ({ ...recipe, isRecommended: recipe.id === document.recommended }))
     }
 }

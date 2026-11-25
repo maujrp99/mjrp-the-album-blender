@@ -1,7 +1,8 @@
 /**
  * F92 TASK-05, TASK-06, TASK-08 (REQ-01, REQ-02, REQ-03, REQ-06, REQ-07): the published document of the recipes of the blend
  * (`published/recipes`) and its one validator. The Painel checks it before saving and the site checks it again on reading: one
- * rule in the two places. A document out of shape is refused WHOLE and the Blend screen keeps the recipes of the code.
+ * rule in the two places. A document whose FRAME is out of shape is refused WHOLE and the Blend screen keeps the recipes of the code;
+ * a recipe out of shape is refused alone when the site reads (ADR-0025, F99) and refuses the whole document when the Painel saves.
  */
 import { describe, it, expect } from 'vitest'
 import {
@@ -24,7 +25,10 @@ const doc = (over = {}) => ({
     },
     ...over
 })
-const read = (data) => readRecipesDocument(data, { code: CODE })
+/** As the Painel's save checks: one refused recipe refuses the document. */
+const read = (data) => readRecipesDocument(data, { code: CODE, whole: true })
+/** As the site reads: each recipe by itself. */
+const readEach = (data) => readRecipesDocument(data, { code: CODE })
 
 describe('the closed lists of the look (REQ-02) and the ingredients', () => {
     it('8 colours and 10 icons, as the design system lists them', () => {
@@ -138,6 +142,56 @@ describe('reading the published document', () => {
         ids.forEach(id => { big.recipes[id] = entry({ visible: false, definition: {}, texts: { pt: { name: 'n', description: '𝄞'.repeat(300) }, en: { name: 'n', description: '𝄞'.repeat(300) } } }) })
         big.order = [...big.order, ...ids]
         expect(read(big)).toMatchObject({ ok: false, reason: 'size' })
+    })
+})
+
+describe('the site reads each recipe by itself (ADR-0025; F99): one it refuses never takes the others down', () => {
+    const blocks = { source: 'spotify', direction: 'top', skip: 0, take: 3, minSeconds: 0, grouping: 'by_album' }
+    const made = (over = {}) => entry({ texts: { pt: { name: 'Minha' } }, shown: ['groupingStrategy'], definition: { ...blocks }, ...over })
+    const withRecipe = (id, recipe, over = {}) => {
+        const base = doc()
+        return { ...base, order: [...base.order, id], recipes: { ...base.recipes, [id]: recipe }, ...over }
+    }
+
+    it('a recipe «of the future» (a source this reader cannot name) is refused ALONE, named, and the others are read', () => {
+        const result = readEach(withRecipe('blocks-1', made({ definition: { ...blocks, source: 'future:thing' } })))
+        expect(result.ok).toBe(true)
+        expect(result.order).toEqual(['mjrp-balanced-cascade', 'top-n-popular', 'deep-cuts'])
+        expect(Object.keys(result.recipes)).toEqual(['mjrp-balanced-cascade', 'top-n-popular', 'deep-cuts'])
+        expect(result.rejected).toEqual([{ id: 'blocks-1', reason: 'definition' }])
+        expect(result.recommended).toBe('mjrp-balanced-cascade')
+    })
+
+    it('a recipe with a field or a block of a newer site is refused alone too', () => {
+        expect(readEach(withRecipe('blocks-1', made({ sinceVersion: 2 }))).rejected).toEqual([{ id: 'blocks-1', reason: 'recipe' }])
+        expect(readEach(withRecipe('blocks-1', made({ definition: { ...blocks, mood: 'calm' } }))).rejected).toEqual([{ id: 'blocks-1', reason: 'definition' }])
+    })
+
+    it('a document with no refused recipe says so: `rejected` is empty', () => {
+        expect(readEach(doc()).rejected).toEqual([])
+    })
+
+    it('the recommended one refused alone: the first shown recipe left takes the mark', () => {
+        const result = readEach(withRecipe('blocks-1', made({ definition: { ...blocks, source: 'future:thing' } }), { recommended: 'blocks-1' }))
+        expect(result.ok).toBe(true)
+        expect(result.recommended).toBe('mjrp-balanced-cascade')
+    })
+
+    it('every recipe refused, or no shown recipe left: the document is refused, and the code goes on', () => {
+        const bad = entry({ look: look('pink') })
+        expect(readEach({ ...doc(), order: ['top-n-popular'], recommended: 'top-n-popular', recipes: { 'top-n-popular': bad } })).toEqual({ ok: false, reason: 'look', id: 'top-n-popular' })
+        const hidden = withRecipe('blocks-1', made({ definition: { ...blocks, take: 99 } }), { recommended: 'blocks-1' })
+        Object.keys(hidden.recipes).forEach(id => { if (id !== 'blocks-1') hidden.recipes[id] = { ...hidden.recipes[id], visible: false } })
+        expect(readEach(hidden)).toEqual({ ok: false, reason: 'recommended' })
+    })
+
+    it('the frame is still checked whole: the order, the ids, a recommended that is hidden', () => {
+        expect(readEach({ ...doc(), order: ['top-n-popular'] }).ok).toBe(false)
+        expect(readEach({ ...doc(), recommended: 'nobody' }).ok).toBe(false)
+    })
+
+    it('who saves checks whole: the same document is refused, with the recipe and why', () => {
+        expect(read(withRecipe('blocks-1', made({ definition: { ...blocks, source: 'future:thing' } })))).toEqual({ ok: false, reason: 'definition', id: 'blocks-1' })
     })
 })
 

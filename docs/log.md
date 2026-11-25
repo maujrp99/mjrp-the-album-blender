@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 16:39] step — F99: os três achados da crítica da ADR-0025 (receita a receita, o sinal de quem gera, o significado dos sinais)
+**Branch:** claude/f99-chat-and-recipes
+
+Os três achados da crítica da ADR-0025 que eram de código e de registro. (1) As receitas publicadas passam a ser lidas receita a receita: a que o site não conhece (um bloco ou uma fonte de um site mais novo) é recusada sozinha e nomeada em `rejected`, e as outras seguem; a moldura (campos, ids, ordem, tamanho) segue conferida inteira, e quem salva (o Painel) confere inteiro (`shared/content/recipes.js`, `{ whole: true }`). Teste da «receita do futuro» em `test/shared/content/recipes.test.js`. (2) A ADR diz que `ownRank` é o ranking de quem gera (decisão do MJRP das 10:42) e a promessa passa a «mesma definição, mesmos sinais». (4) O significado de cada sinal entra no que `lang` congela: `RANKING_SIGNALS` ganha «quando a faixa não tem» e `RANKING_SIGNAL_RULES`, presos palavra por palavra em teste; uma tabela escrita à mão (`test/ranking/trackSignals.byHand.test.js`) segura a leitura dos sinais sem perguntar a nenhuma classe de ranking. A tabela achou um defeito: a posição no álbum vinha vazia quando a lista base é a de aclamados; agora vem do que o álbum diz da mesma faixa (`trackSignals.js`). `lang: 1` está congelada. A ADR voltou para baixo do teto de tamanho (estava em 6.264 caracteres na `main`, com o sensor vermelho; agora 5.987).
+
 ## [2026-11-25 16:20] step — F100: o admin com identidade publicado em produção
 **Branch:** main
 

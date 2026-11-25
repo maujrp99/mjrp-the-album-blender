@@ -27,7 +27,7 @@ export class PublishedRecipesRepository extends PublishedContentRepository {
      */
     async saveRecipes({ loadedRev, recipes, code, updatedBy }) {
         if (typeof updatedBy !== 'string' || updatedBy === '') throw new Error('PublishedRecipesRepository.saveRecipes: updatedBy (who saves) is missing')
-        const checked = readRecipesDocument({ _schemaVersion: RECIPES_SCHEMA_VERSION, rev: 0, ...recipes }, { code })
+        const checked = readRecipesDocument({ _schemaVersion: RECIPES_SCHEMA_VERSION, rev: 0, ...recipes }, { code, whole: true })
         if (!checked.ok) throw new Error(`PublishedRecipesRepository.saveRecipes: the recipes do not pass the check (${checked.reason}${checked.id ? ` ${checked.id}` : ''})`)
         this.need('runTransaction', 'serverTimestamp')
         const { store } = this

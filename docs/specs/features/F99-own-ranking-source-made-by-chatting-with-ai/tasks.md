@@ -13,7 +13,8 @@ Fatia 1 (sem tela, sem IA), ramo `claude/f99-source-language`:
 - [x] TASK-01c o teste dourado: a «equilibrada» escrita na linguagem dá a mesma ordem que a de hoje na amostra dourada · implements:: REQ-03 — feito: `test/ranking/balancedAsSource.golden.test.js`, `test/fixtures/ranking-source/balancedGoldenSample.js` (16 álbuns) · commit `e125cc6`
 - [x] TASK-01d os sensores: nada roda código de fora, um validador só, o intérprete carregado tarde por uma porta só · implements:: REQ-03 — feito: `test/architecture/rankingSourceIsData.test.js` · commit `e125cc6`
 
-Fatias seguintes:
+Fatias 2 e 4 (a tela, o documento das fontes e a fonte nas receitas), ramo `claude/f99-chat-and-recipes`:
+- [x] TASK-02a os achados 1, 2 e 4 da crítica da ADR-0025: as receitas lidas receita a receita (a recusada sai sozinha, nomeada; quem salva confere inteiro), com o teste da «receita do futuro»; a ADR diz de quem é o `ownRank`; o significado dos sinais dentro do que `lang` congela, com a tabela escrita à mão · implements:: REQ-03 — feito: `shared/content/recipes.js`, `rankingSource.js`, `public/js/ranking/trackSignals.js`, `algorithms/recipeCatalog.js`, `test/shared/content/recipes.test.js`, `rankingSource.test.js`, `test/ranking/trackSignals.byHand.test.js`, `docs/decisions/0025-*.md`
 - [ ] TASK-02 a tela do Painel: o chat e a prévia numa série de exemplo · implements:: REQ-01, REQ-02
 Fatia 3 (a rota de rascunho com IA, sem tela), ramo `claude/f99-ai-draft-route`:
 - [x] TASK-03a a chamada à API da Claude num arquivo só, que a tradução e o rascunho usam (a chave, o prazo, uma tentativa, as falhas com nome) · implements:: REQ-03 — feito: `server/lib/claude/claudeMessages.js`, `server/lib/translation/claudeTranslator.js` (passa a pedir por ele), `test/server/adminTranslate.test.js` · commit `9aa12ad`
