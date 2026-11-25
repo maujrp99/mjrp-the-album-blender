@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: In Progress
 lane: standard
 solution_type: feature
 imports: ["[[S-82-manage-the-app-identity-from-the-admin]]"]
@@ -23,11 +23,11 @@ O Painel do V0 tem uma barra feita à mão (Textos, Caixa, Funções · depois, 
 - [REQ-02] Identidade e marca: o nome do app, a lista de onde ele aparece e o logo, editáveis no Painel · fixes S-82
 - [REQ-03] Ícone e aba: o ícone e o título da aba do navegador, em português e em inglês, com a prévia da aba · fixes S-82
 - [REQ-04] Texto em arquivo (.md): baixar todos os textos num arquivo e subir de volta, conferido antes de valer · fixes S-82
-- [REQ-05] Topo e menu (talvez, a confirmar no protótipo): os nomes e a ordem dos itens do menu do app · fixes S-82
+- [REQ-05] Topo e menu (confirmado pelo MJRP em 2026-11-24: «3. fica»): os nomes e a ordem dos itens do menu do app · fixes S-82
 
 ## Out of Scope
 As seções numeradas, a abertura e os depoimentos do site profissional: o The Album Blender é um app, não um site de uma página.
 
 ## Open Questions
 - Depende do padrão de menu e do README que o harness vai pôr no kit; e das melhorias do kit para as quatro faltas.
-- Topo e menu entra ou não (o MJRP: «talvez»).
+- Topo e menu: decidido, fica (o MJRP, 2026-11-24 21:40).

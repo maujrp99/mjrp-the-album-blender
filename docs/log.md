@@ -2,6 +2,24 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 21:40] decision — F100: o protótipo do Painel no casco do kit aprovado; Topo e menu fica; a ordem F94, F99, F100, F93
+
+**Branch:** wip/f100-admin-prototype
+
+O MJRP: «1. depois da f99 2. aprovado 3. fica». Registro em info-arch.md § Protótipos aprovados; REQ-05 confirmado.
+
+## [2026-11-24 21:23] step — F100: o protótipo v1 do Painel no casco do kit, com o comparador (hoje, v1 e o modelo)
+
+**Branch:** wip/f100-admin-prototype
+
+Rodada 1 de desenho (mjrp-designing-ui, converge) do pedido do MJRP: «Traga para o admin do blender : identidade e marca, ícone e aba, o texto em arquivo (.md), a visão geral e talvez topo e menu.» O Painel no casco do kit do admin (menu lateral, título com a linha embaixo, «Nesta tela», cartões numerados), na pele do Painel; ficam o português e o inglês lado a lado, «Descartar», o conflito de três versões e a aprovação em lote. Telas: Visão geral, Texto em arquivo (.md), Identidade e marca (o nome aparece em 14 lugares, escrito de 3 jeitos), Ícone e aba (o app, a página de entrada, o Painel), Topo e menu «talvez», e Textos, Caixa e Receitas no casco novo; 22 estados, 1280 e 390. Arquivos: `design/proposals/f100-admin/prototype-v1.html` (gerado por `build/build.py`), `design/proposals/f100-admin/compare.html` (Referência, v1, Modelo), `design/wireframes/f100-admin-v1-*.png`, `docs/specs/info-arch.md` § O Painel no casco do kit (F100), `docs/specs/design-system.md` (padrões pendentes). Espera o MJRP: a aprovação, e duas decisões (Topo e menu fica ou sai; o arquivo .md vai ao ar direto da revisão).
+
+## [2026-11-24 21:23] review — mjrp-critiquing-ux-ui: F100, o Painel no casco do kit, protótipo v1 · passa
+
+**Branch:** wip/f100-admin-prototype
+
+- Relatório: `reports/audits/2026-11-24-f100-admin-ux-audit.md` · P0 0 · P1 0 · P2 3 · quem julgou: troca de chapéu.
+
 ## [2026-11-24 20:57] decision — F100 criada: o admin com identidade e marca, ícone e aba, texto em arquivo, visão geral e talvez topo e menu (S-82)
 
 **Branch:** main
