@@ -211,12 +211,30 @@ service cloud.firestore {
         && validImage(request.resource.data.icon, 100000, 'png')
         && validImage(request.resource.data.mark, 200000, 'png|jpeg|webp');
     }
+    // The ranking sources the owner made (F99, REQ-03, REQ-04; ADR-0025): `published/sources`. A map of at most 20 sources and nothing
+    // else in the document. A source is DATA in a closed language, never code: its shape, its name and its definition are checked by
+    // the one reader, shared/content/rankingSources.js (the rules cannot walk a free map), which the Painel runs before saving and the
+    // site again on reading. A source is never deleted, because a recipe may point to it: an update keeps every id it had.
+    function keepsEverySource() {
+      return resource == null
+        || !(resource.data.get('sources', null) is map)
+        || request.resource.data.sources.keys().hasAll(resource.data.sources.keys());
+    }
+    function validSources() {
+      return request.resource.data.keys().hasOnly(['_schemaVersion', 'rev', 'sources'])
+        && request.resource.data.keys().hasAll(['_schemaVersion', 'rev', 'sources'])
+        && hasVersionAndRev()
+        && request.resource.data.sources is map
+        && request.resource.data.sources.size() >= 1 && request.resource.data.sources.size() <= 20
+        && keepsEverySource();
+    }
     function validPublished(docId) {
       return (docId == 'site' && validSite())
         || ((docId == 'texts_en' || docId == 'texts_pt') && validTexts())
         || (docId == 'recipes' && validRecipes())
         || (docId == 'crate' && validCrate())
-        || (docId == 'identity' && validIdentity());
+        || (docId == 'identity' && validIdentity())
+        || (docId == 'sources' && validSources());
     }
 
     // The published content: everybody reads it, with no login (the site reads it on opening, the

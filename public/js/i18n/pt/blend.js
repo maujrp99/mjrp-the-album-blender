@@ -56,6 +56,7 @@ export const blend = {
     'blend.generated.one': '{count} playlist gerada!',
     'blend.generated.other': '{count} playlists geradas!',
     'blend.failed': 'Não deu para gerar',
+    'blend.sourceUnavailable': 'Esta receita usa uma fonte do ranking própria que não pôde ser lida agora. Ela não é gerada com outra ordem: recarregue a página ou escolha outra receita.',
     'blend.phone.seriesLabel': 'Série',
     'blend.phone.choose': 'Escolha uma série',
     'blend.phone.noSeries': 'Nenhuma série ainda: crie uma em Criar',

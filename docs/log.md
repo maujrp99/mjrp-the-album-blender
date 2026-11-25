@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 18:22] step — F93: a `main` (com a F99) entra no ramo, e o orçamento de peso é medido de novo
+**Branch:** claude/f93-feature-switches
+
+Conflitos resolvidos guardando os dois lados: `docs/specs/uat.md` (UAT-340..343 da F99 e a UAT-344 da F93), `docs/specs/data-model.md`, `PanelShell.tsx` (as fontes próprias e as chaves das funções), `test/screens/admin/support.ts`, `firestoreBehindRepositories.test.js` e `scripts/bundle-budget.json` (principal 207.602 B e background 114.862 B, medido + 150: 207.452 B e 488.149 B no total). Conferido: tipos sem erro, a suíte inteira (480 arquivos, 6.605 testes) e `node scripts/publication-budget.mjs` dentro do orçamento.
+
 ## [2026-11-25 18:20] step — F93: a linha do aceite do comando da rodada passa de UAT-340 para UAT-344
 **Branch:** claude/f93-feature-switches
 
@@ -26,6 +31,16 @@ TASK-02 da F93, a parte que faltava. **O modelo do valor foi partido:** `models/
 **Custos e o que não é como antes, para o MJRP saber:** as frases do Discogs deixaram de aparecer em «Textos» do Painel (o Painel edita os dicionários do site; um texto de função precisa de caminho próprio), e um texto publicado antes para uma delas é ignorado; a orquestração da rodada (começar, parar, mostrar o andamento) continua no controlador, com regras e textos vindos do módulo; a pasta de dados `assets/data/albums-autocomplete.json` não está no site construído pela prova (o preenchimento automático falha ali; não é desta entrega).
 Peso medido de novo e declarado pela regra (`//f93-split`): o script principal ficou mais leve. Conferido: tipos e estilo sem erro; a suíte inteira.
 
+## [2026-11-25 17:52] review — F99: conserto do juiz no `uat.md` (caminhos de evidência de outras issues voltam ao que eram)
+**Branch:** claude/f99-chat-and-recipes
+
+Ao renomear as capturas da reconferência da F99, a troca de nomes do juiz alcançou, por engano, os caminhos de evidência de 11 linhas antigas do `docs/specs/uat.md` (issues da F100). Este commit devolve essas linhas ao texto de antes; ficam só as quatro linhas novas (UAT-340 a UAT-343).
+
+## [2026-11-25 17:49] review — F99: a reconferência visual da tela do chat e das receitas com fonte própria passa (0 P0 · 0 P1 · 4 P2)
+**Branch:** claude/f99-chat-and-recipes
+
+O juiz (agente que não construiu) comparou a tela «fonte própria com IA» com o protótipo aprovado, em Chromium e WebKit, a 1280 e 390: o roteiro do construtor de novo (100 de 100), a passada em português estado a estado (as três recusas, as falhas com nome, o limite do dia, salvar) e a geração na Mistura com uma receita de fonte própria (20 de 20: a playlist sai na ordem da fonte). Quatro issues P2 abertas: UAT-340 (o cabeçalho da seção no celular), UAT-341 (o aviso da receita indisponível fora da parte visível), UAT-342 («gerar de novo» em inglês), UAT-343 (o que o construtor declarou de fora do protótipo, para o MJRP decidir). Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-chat.md`; evidência: `reports/evidence/F99/chat-recheck/`.
+
 ## [2026-11-25 17:47] step — F93: a janela do álbum e as folhas do telefone guardam só o lugar do Discogs; o que ainda falta para o NFR-03
 **Branch:** claude/f93-feature-switches
 
@@ -33,6 +48,11 @@ Mais uma parte do Discogs atrás do registro. **A janela do álbum e as folhas d
 **O que ainda NÃO está atrás do registro, dito às claras** (o NFR-03 ainda não vale por inteiro para o Discogs): a rodada de «Update values» no controlador (`controllers/InventoryValues.js`), os modelos de um valor e de uma rodada (`models/inventoryValue.js`, `inventoryCard.js`, `inventoryValueRun.js`), os textos deles (`i18n/inventoryTexts.js`), o campo `discogsReading` em `services/inventory/InventoryService.js`, o tipo `discogsShown` em `screens/inventory/types.ts` e o pequeno estado `stores/discogsNotice.js`. Nada disso desenha, mas é código do Discogs baixado com o inventário com a chave ligada ou não. Os outros sete arquivos da lista do sensor são só os lugares. No site construído, a palavra «Discogs» ainda aparece no script principal (os textos da função nos dicionários, que todo visitante baixa, e os identificadores da chave) e no pacote do inventário (os modelos e o controlador acima). Separar isso pede partir o modelo do valor (o valor escrito e a leitura moram juntos em `valueOfItem`) e tirar a rodada do controlador, com os testes de paridade do inventário junto: não coube nesta rodada.
 **As duas provas no navegador, rodadas de novo:** 43 de 43 e, com conta nos emuladores, 19 de 19. Elas olham os arquivos pedidos no servidor de desenvolvimento (um pedido por módulo), não os pacotes do site construído.
 Peso medido de novo e declarado pela regra (`//f93-bodies`); o módulo da função entra na conta do «depois da primeira tela» embora só desça com a função ligada. Conferido: tipos e estilo sem erro; a suíte inteira, 472 arquivos, 6.489 testes passando (1 pulado).
+
+## [2026-11-25 17:40] review — F99: a reconferência visual independente da tela do chat e das receitas com fonte própria começou
+**Branch:** claude/f99-chat-and-recipes
+
+O juiz (agente que não construiu) começou a reconferência pré-merge: a tela «fonte própria com IA» contra o protótipo aprovado (`design/proposals/f99-ai-source/prototype-v1.html`), a entrada no construtor de receitas e a Mistura, em Chromium e WebKit, 1280 e 390. Relatório (rodando): `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-chat.md`.
 
 ## [2026-11-25 17:33] step — F93: as peças de tela do Discogs atrás do registro, e a prova com conta nos emuladores
 **Branch:** claude/f93-feature-switches
@@ -43,6 +63,65 @@ Continuação da F93, pedida pela coordenação: o NFR-03 vale para o Discogs po
 **Sensores:** `featuresBehindTheRegistry` aceita de uma tela só o `import type` das peças (não deixa código); `reactStaysAtTheEdge` passa a admitir React em `features/`; as telas de paridade do casco conferem que a frase escondida de antes agora é «nada».
 **Tirei um arquivo versionado com `os.remove` num script** (`screens/inventory/Notices.tsx`, movido para o módulo da função), sem passar pelo `git rm` que a trava de remoção pede; nada se perde (está no histórico), mas foi fora do caminho da casa.
 Peso medido de novo e declarado pela regra (`//f93-pieces`). Conferido: tipos e estilo sem erro; a suíte inteira, 472 arquivos, 6.489 testes passando (1 pulado).
+
+## [2026-11-25 17:29] step — F99: o atraso na leitura das fontes não derruba mais a lista publicada; «Fonte própria» no resumo dos blocos
+**Branch:** claude/f99-chat-and-recipes
+
+Dois consertos achados na releitura do próprio trabalho. (1) A leitura das fontes próprias pelo site corria dentro do prazo de 3 s da lista de receitas: se ela atrasasse, o site trocava a lista publicada inteira pelas receitas do código. Agora a leitura das fontes usa o que sobra do mesmo prazo, e o atraso (ou a falha) custa só as receitas que usam uma fonte própria, que ficam indisponíveis com aviso; a lista publicada continua valendo (`services/content/recipeCatalog.js`, com teste do atraso). (2) Na lista do Painel, o resumo dos blocos de uma receita com fonte própria mostrava uma palavra que não existe; agora diz «Fonte própria» (`RecipesPanel.tsx`).
+
+Conferido: vitest 471 arquivos, 6.543 testes passando (1 pulado); typecheck e eslint sem erro; a prova no navegador de novo, 49 de 49; orçamento de peso medido de novo no build de publicação: script principal 207.562 B, depois da primeira tela 274.944 B, tetos pela regra (207.712 e 109.219), «inside the budget, with the margin».
+
+## [2026-11-25 17:23] step — F99: o passo retroativo das fatias 2 e 4 (info-arch, behavior, data-model, arch, plan)
+**Branch:** claude/f99-chat-and-recipes
+
+O passo retroativo das fatias 2 e 4. `info-arch.md` ganha «O que a construção mudou · fonte própria com IA (F99)»: onde a tela construída difere do protótipo aprovado e por quê (sete dados e não seis; o cartão da regra sem nome; os nomes digitados, não sugeridos; três recusas ditas à parte e cada falha com nome; a forma por pontos e o «lado B» não existem na linguagem; a prévia do construtor não usa a ordem da fonte própria). `behavior.md` ganha o estado da Mistura «Receita com fonte própria indisponível» (^blend-own-source-unavailable). `data-model.md` ganha o documento `published/sources`. `arch.md` ganha a linha das fontes próprias no site e no Painel. O `plan.md` da F99 descreve as fatias 2 e 4 e as decisões do agente nelas; o `spec.md` aponta os estados e fecha a pergunta do `ownRank` (decidida pelo MJRP às 10:42).
+
+Fica dito, para ele ver: o exemplo «as faixas que abrem o lado B» continua entre os quatro exemplos da tela (é do protótipo aprovado), mas a linguagem não sabe dizer «começar na metade do álbum»; a resposta certa da IA a ele é a recusa «Ainda não temos esse dado». Trocar o exemplo é texto dele.
+
+## [2026-11-25 17:22] step — F99: a prova no navegador da tela «fonte própria» (49 de 49, 1440 e 393) e os dois consertos que ela pediu
+**Branch:** claude/f99-chat-and-recipes
+
+A prova no navegador da tela «fonte própria» no site construído, Chromium a 1440 e 393 px: 49 de 49 (`reports/evidence/F99/source-screen/browser-proof.txt`, com as capturas e o roteiro `proof.mjs`). O que ela mostra: a entrada pelo construtor, a primeira visita, a conversa à esquerda e a prévia à direita (abas no celular, com o ponto na «Prévia»), a regra em palavras e a prévia mudando a cada proposta, a recusa «fora da linguagem», a falha com nome e «Tentar de novo», a recusa da conferência, salvar (o documento `published/sources` como o banco de mentira recebeu), a fonte de volta no construtor, escolhida, a lista salva com a receita apontando `own:source-1`, e a tela da Mistura lendo as fontes porque uma receita usa uma; com a fonte numa versão mais nova da linguagem, a receita continua listada e diz que não pode ser gerada. A API da Claude nunca foi chamada (a rota de rascunho é respondida pelo próprio roteiro); Apple, Spotify e o Firebase de produção ficaram bloqueados ou respondidos por dublê; nenhum app do Mac foi aberto.
+
+A prova pediu dois consertos, feitos: no celular os nomes ficam fechados até «Salvar fonte…» (como no protótipo), para a prévia não perder espaço; e a tela cabe na janela, sem a barra de salvar abaixo da dobra. Orçamento de peso medido de novo: depois da primeira tela 274.973 B (+64), tetos pela regra.
+
+Não provado no navegador: gerar a playlist com a fonte na Mistura até o fim (a série do roteiro não tem álbuns); a geração com a fonte está provada nos testes (`test/algorithms/ownSourceRecipes.test.js`). WebKit não rodou. Falta a reconferência visual independente contra o protótipo.
+
+Conferido: vitest 471 arquivos, 6.542 testes passando (1 pulado); typecheck e eslint sem erro; `publication-budget` «inside the budget, with the margin».
+
+## [2026-11-25 17:18] decision — F101 e S-83 criadas: os Textos do Painel organizados, com os textos do admin e do menu
+**Branch:** main
+
+O MJRP, olhando Textos em produção: «e se eu quiser ajustar os textos do proprio admin, do menu, como faço? Gostaria de incluir isso em Textos, e tb melhorar a UI e UX de Textos, muitas pilulas, está clutter, nao tem uma boa organizacao, o UI e UX expert poderia propor ume melhoria aqui hein». Criadas na hora, na `main`: a story S-83 (EP-10, embutida no PRD depois da S-82) e a feature F101 (via standard, solution_type feature; spec, plan e tasks em esboço). Próximo: a rodada de protótipo com opções num comparador e a crítica de UX.
+
+## [2026-11-25 17:12] step — F99: a fonte própria dentro das receitas, até a playlist (REQ-04); o orçamento de peso medido de novo
+**Branch:** claude/f99-chat-and-recipes
+
+A fonte própria dentro das receitas, do documento publicado à playlist (REQ-04). O site lê `published/sources` só quando uma receita do catálogo usa uma fonte própria (uma leitura a mais, dentro do mesmo prazo de 3 s: `services/content/recipeCatalog.js`, `ownSources.js`; a regra da cota da ADR-0025); cada fonte lida vira estratégia de ranking pela porta das estratégias e fica à mão da geração (`models/ownSources.js`). A geração ordena pela fonte no motor único: a estratégia diz de cada faixa se ela tem dado da fonte, e a faixa sem dado nunca conta (`selectByBlocks.js`, `DeclarativeRankingStrategy.js`); a carga dos álbuns espera só o que a fonte lê (`recipeSources.js`); a playlist guarda qual fonte e qual versão a ordenou (`rankingId: own:<id>`, `sourceVersion`).
+
+A receita cuja fonte falta, foi recusada por este site (versão mais nova da linguagem, ou fora dela) ou não pôde ser lida fica no catálogo como indisponível, com o motivo; a tela da Mistura avisa ao escolher e não gera; a geração recusa com nome (`OwnSourceUnavailable`) e nunca cai na «equilibrada» calada (o achado 5 da crítica, com teste que vigia a classe da «equilibrada»). `ownRank` é de quem gera: o teste mostra a mesma fonte dando duas ordens a duas pessoas.
+
+Orçamento de peso medido no build de publicação: script principal 207.561 B (+103), depois da primeira tela 274.909 B (+6.312), soma 482.470 B; tetos pela regra (medido + 150): 207.711 e 109.183. Os 6,3 KB são quase todos de arquivos que só descem quando uma receita na tela usa uma fonte própria (o leitor das fontes e o validador da linguagem); a conta do orçamento soma todo arquivo que não é do Painel. **O aumento do teto é decisão a confirmar pelo MJRP.** A tela do chat fica só no arquivo do Painel.
+
+Fica para depois: o painel «gerar de novo» mostra a recusa da geração na mensagem em inglês do erro, sem o aviso próprio que a Mistura tem; a prévia do construtor não usa a ordem da fonte própria.
+
+Conferido: `test/algorithms/ownSourceRecipes.test.js` 16 de 16; vitest inteiro 471 arquivos; typecheck e eslint sem erro; `publication-budget` «inside the budget, with the margin».
+
+## [2026-11-25 17:11] step — F100: o MJRP publicou as regras do banco com a identidade
+**Branch:** main
+
+O MJRP rodou `firebase deploy --only firestore:rules` da `main` («released rules firestore.rules»): a regra de `published/identity` está em produção; salvar a ordem do menu, os títulos, o ícone e a marca no Painel passa a valer.
+
+## [2026-11-25 17:10] step — F99: a tela do chat no Painel, a prévia e o documento das fontes (published/sources)
+**Branch:** claude/f99-chat-and-recipes
+
+A tela «Uma fonte do ranking, criada com IA» no Painel, conforme o protótipo aprovado (`design/proposals/f99-ai-source/prototype-v1.html`): a conversa à esquerda, a prévia à direita; no celular, as abas «Conversa» e «Prévia» (`SourceScreen.tsx`, `useSources.ts`, estilos no `admin-skin.css` sob a classe da tela). Uma mensagem por vez à rota `POST /api/admin/ranking-sources/draft`, com a regra de agora (`sourceDraft.ts`); a definição que volta é conferida de novo aqui pelo validador único antes de chegar à prévia. A regra aparece em palavras montadas da própria definição (nunca do texto da IA), com «Ver como dados»; o texto da IA é só texto. Os três tipos de recusa (fora da linguagem, não é da linguagem, versão mais nova) e cada falha com nome (sem resposta, sem chave, sem crédito, resposta inútil, limite por hora, limite do dia, sessão, não é administrador, mensagem longa, pedido inválido, prévia) são coisas diferentes na tela, e nenhuma muda a prévia. A prévia roda o intérprete único (pela porta das estratégias) em três álbuns fixos (`sourceSample.ts`: faixas e durações reais, números de exemplo), com o porquê de cada faixa, «entra / fica de fora / sem dado», ▲▼ desde a versão anterior e «Top 2 · 3 · 4» (`sourceModel.ts`).
+
+Salvar grava UMA fonte num documento novo, `published/sources` (`shared/content/rankingSources.js`, o leitor único: cada fonte lida por si, a recusada sai sozinha e nomeada; `shared/data/PublishedSourcesRepository.js`), com a regra nova no `firestore.rules` (`validSources`: só o administrador, até 20 fontes, nenhuma some, `rev` segue) e 6 testes no emulador (78 de 78). **As regras não foram publicadas: publicar é do MJRP.** Uma receita aponta a fonte por `source: 'own:<id>'` (`recipeDefinition.js`). No construtor, a ficha «Uma fonte própria, criada com IA» abre a tela, e a fonte salva volta como ficha do bloco 1, com o selo «própria», escolhida (REQ-04).
+
+Fora do protótipo, dito aqui: os nomes da fonte não vêm sugeridos pela IA (a rota não devolve nome; ele digita); no celular os nomes aparecem direto, sem o passo «Salvar fonte…»; a prévia do construtor com uma fonte própria segue ordenando pelo Spotify e diz isso. O protótipo não tem editor à mão: não foi feito.
+
+Conferido: vitest da tela 27 de 27, do modelo, da porta e do leitor 26 de 26; `npm run test:rules` 78 de 78; typecheck e eslint sem erro.
 
 ## [2026-11-25 17:09] step — F93: as três tarefas da fatia 2 feitas no ramo; o passo a passo do Discogs para o MJRP
 **Branch:** claude/f93-feature-switches
@@ -76,6 +155,11 @@ TASK-01 da F93. **O registro das funções** (`public/js/features/registry.js`, 
 **A seção «Funções» do Painel** (no casco do kit, peça própria como as outras): um cartão por chave com o que faz, onde aparece e o que a pessoa vê desligada; o estado em produção (ligada, desligada, «não foi possível ler»); ligar e desligar pedem confirmação e valem no salvar; no Discogs, a segunda trava visível (o que o servidor responde agora: ligado, desligado, não conseguiu ler, não respondeu) e «para quem» dito como do servidor. Grava `published/site` pelo `shared/data/PublishedSiteRepository.js` (uma transação, `rev` em sequência, o valor anterior em `previous`, quem salvou em `cmsWork/save_site`). **Nenhuma regra nova do banco:** `validSite` e `cmsWork` já cobrem (rascunho da F82, que o MJRP publica).
 **Decisão do agente, para o MJRP rever:** «Português para todos» aparece no Painel **sem ligar nem desligar nada**. A spec a previa fechada por padrão, mas o MJRP abriu o português a todos em 2026-11-23 (F81); ligá-la às telas como escrito fecharia o português em produção no dia da publicação. A chave do Discogs entra no registro sem módulo nesta tarefa (TASK-02 o traz).
 Conferido: vitest nos testes da porta, do repositório, da seção do Painel, da medição, de `test/architecture`, `test/i18n` e `test/shared` (124 arquivos, 1.755 testes).
+
+## [2026-11-25 16:39] step — F99: os três achados da crítica da ADR-0025 (receita a receita, o sinal de quem gera, o significado dos sinais)
+**Branch:** claude/f99-chat-and-recipes
+
+Os três achados da crítica da ADR-0025 que eram de código e de registro. (1) As receitas publicadas passam a ser lidas receita a receita: a que o site não conhece (um bloco ou uma fonte de um site mais novo) é recusada sozinha e nomeada em `rejected`, e as outras seguem; a moldura (campos, ids, ordem, tamanho) segue conferida inteira, e quem salva (o Painel) confere inteiro (`shared/content/recipes.js`, `{ whole: true }`). Teste da «receita do futuro» em `test/shared/content/recipes.test.js`. (2) A ADR diz que `ownRank` é o ranking de quem gera (decisão do MJRP das 10:42) e a promessa passa a «mesma definição, mesmos sinais». (4) O significado de cada sinal entra no que `lang` congela: `RANKING_SIGNALS` ganha «quando a faixa não tem» e `RANKING_SIGNAL_RULES`, presos palavra por palavra em teste; uma tabela escrita à mão (`test/ranking/trackSignals.byHand.test.js`) segura a leitura dos sinais sem perguntar a nenhuma classe de ranking. A tabela achou um defeito: a posição no álbum vinha vazia quando a lista base é a de aclamados; agora vem do que o álbum diz da mesma faixa (`trackSignals.js`). `lang: 1` está congelada. A ADR voltou para baixo do teto de tamanho (estava em 6.264 caracteres na `main`, com o sensor vermelho; agora 5.987).
 
 ## [2026-11-25 16:20] step — F100: o admin com identidade publicado em produção
 **Branch:** main

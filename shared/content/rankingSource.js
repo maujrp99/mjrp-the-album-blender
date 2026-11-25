@@ -18,9 +18,13 @@
  * The form that adds weighted signals (`kind: 'score'`, in the proposal) is NOT in slice 1: nothing uses it yet.
  *
  * What raises `lang`: EVERY change to what a definition may say or to the order it gives - a new signal, kind, field or
- * value. A reader reads its own `lang` and the ones before it; a definition of a later `lang` is refused whole with
- * REASON_UNKNOWN_VERSION (the site is older than the source: reload), never read in part. `lang: 1` is only frozen when the
- * first source is saved (slice 2); until then it may still change without a new number.
+ * value, AND a change to what a signal MEANS (RANKING_SIGNALS: its unit, its sense, when a track has none, the order of the
+ * base list the rows come in). The meaning is part of the language, not of the code that reads it: trackSignals.js is one
+ * reader of it, held to it by a table written by hand (test/ranking/trackSignals.byHand.test.js), which no ranking class
+ * feeds. Mending a ranking class in a way that changes a signal is a new `lang`, never a silent change of every saved source.
+ * A reader reads its own `lang` and the ones before it; a definition of a later `lang` is refused whole with
+ * REASON_UNKNOWN_VERSION (the site is older than the source: reload), never read in part. `lang: 1` IS FROZEN: the Painel
+ * saves sources since slice 2 (F99), so from here every such change takes a new number.
  *
  * A definition out of the language or of the limits is refused WHOLE, with one message per fault: there is no other order
  * to fall back on. Pure: no Firebase, no network, no global.
@@ -33,17 +37,27 @@ export const RANKING_DIRECTIONS = Object.freeze(['asc', 'desc'])
 /**
  * The signals a source may read: what the app already knows of a track, each a number or null (the track has none; never 0
  * standing for none). `needs` is the enrichment the signal comes from (names of ENRICHMENT_SOURCES,
- * public/js/models/albumLoadState.js), or null when the album itself has it. A signal the app does not have is another
- * feature, never a new word typed here.
+ * public/js/models/albumLoadState.js), or null when the album itself has it; `says` is what the number means and `none`
+ * when the track has none: both are the MEANING `lang` freezes. A signal the app does not have is another feature, never
+ * a new word typed here.
  */
 export const RANKING_SIGNALS = Object.freeze({
-    albumPosition: Object.freeze({ needs: null, says: 'the place of the track on the album (1 is the first track)' }),
-    duration: Object.freeze({ needs: null, says: 'the length of the track, in seconds' }),
-    ownRank: Object.freeze({ needs: 'userRanking', says: 'the place of the track in the own ranking of WHO GENERATES the playlist (1 is the favourite)' }),
-    spotifyPopularity: Object.freeze({ needs: 'popularity', says: 'the popularity of the track on Spotify, 0 to 100' }),
-    acclaimRank: Object.freeze({ needs: 'acclaim', says: 'the place of the track in the acclaim ranking (1 is the most acclaimed)' }),
-    acclaimRating: Object.freeze({ needs: 'acclaim', says: 'the rating of the track in the acclaim ranking' }),
-    acclaimScore: Object.freeze({ needs: 'acclaim', says: 'the score of the track in the acclaim ranking, above 0 to 100' })
+    albumPosition: Object.freeze({ needs: null, says: 'the place of the track on the album (1 is the first track)', none: 'the album does not say the place of the track, or says 0 or less' }),
+    duration: Object.freeze({ needs: null, says: 'the length of the track, in seconds', none: 'no length, or a length of 0' }),
+    ownRank: Object.freeze({ needs: 'userRanking', says: 'the place of the track in the own ranking of WHO GENERATES the playlist (1 is the favourite)', none: 'who generates has not ranked the album, or not this track (a place of 999 or more is «not ranked»)' }),
+    spotifyPopularity: Object.freeze({ needs: 'popularity', says: 'the popularity of the track on Spotify, 0 to 100', none: 'Spotify gave no popularity for the track (a popularity of 0 IS a value)' }),
+    acclaimRank: Object.freeze({ needs: 'acclaim', says: 'the place of the track in the acclaim ranking (1 is the most acclaimed)', none: 'the acclaim ranking gives the track no place' }),
+    acclaimRating: Object.freeze({ needs: 'acclaim', says: 'the rating of the track in the acclaim ranking', none: 'the acclaim ranking gives the track no rating (a Spotify popularity standing in for a rating is NOT a rating; a rating of 0 IS a value)' }),
+    acclaimScore: Object.freeze({ needs: 'acclaim', says: 'the score of the track in the acclaim ranking, above 0 to 100', none: 'no score, or a score of 0 (what the enrichment writes where there is none)' })
+})
+/**
+ * What every signal has in common, frozen with `lang` like the list above: a finite number, or null for «the track has
+ * none» (never 0 standing for none; a number written as text counts as that number, any other text is none); and one row
+ * per track, in the order of the BASE LIST of the album.
+ */
+export const RANKING_SIGNAL_RULES = Object.freeze({
+    value: 'a finite number, or null when the track has none; a number written as text is that number',
+    rows: 'one row per track, in the order of the base list of the album: its list by acclaim, else its consolidated ranking by place, else its tracks'
 })
 export const RANKING_SIGNAL_NAMES = Object.freeze(Object.keys(RANKING_SIGNALS))
 

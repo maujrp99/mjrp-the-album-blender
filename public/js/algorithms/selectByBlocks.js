@@ -11,6 +11,7 @@
  * @module algorithms/selectByBlocks
  */
 import { entryOfEachTrack } from '../models/sameTrack.js'
+import { isOwnSource } from '../models/ownSources.js'
 
 const isNumber = (value) => value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
 
@@ -58,6 +59,15 @@ function albumPlaces(ranked, album) {
     return ranked.map((track, index) => entries[index]?._albumPlace ?? (isNumber(track.position) ? Number(track.position) - 1 : (track.origIndex ?? index)))
 }
 
+/**
+ * F99: a source the owner made (`own:<id>`). Its strategy already ordered the tracks, so the order is the strategy's; and a track has
+ * data when the strategy says so (`_hasSourceData`: at least one of the signals the source reads). An own source is NEVER read as
+ * another one: with a strategy that does not say, no track has data and nothing is taken.
+ */
+const OWN_HAS_DATA = (track) => track._hasSourceData === true
+const hasDataOf = (source) => (isOwnSource(source) ? OWN_HAS_DATA : HAS_DATA[source] || HAS_DATA.spotify)
+const keysOf = (source) => (isOwnSource(source) ? [byStrategy] : KEYS[source] || KEYS.spotify)
+
 /** The order of two tracks by the keys of the source, the album order last. */
 const comparing = (keys, sign) => (a, b) => {
     for (const key of keys) {
@@ -76,11 +86,11 @@ const lengthKept = (track, minSeconds, maxSeconds) => {
 
 function orderedByBlocks(ranked, album, { source = 'spotify', direction, minSeconds, maxSeconds }) {
     const places = albumPlaces(ranked, album)
-    const hasData = HAS_DATA[source] || HAS_DATA.spotify
+    const hasData = hasDataOf(source)
     return ranked
         .map((track, index) => ({ track, at: index, place: places[index] }))
         .filter(({ track }) => hasData(track) && lengthKept(track, minSeconds, maxSeconds))
-        .sort(comparing(KEYS[source] || KEYS.spotify, direction === 'bottom' ? -1 : 1))
+        .sort(comparing(keysOf(source), direction === 'bottom' ? -1 : 1))
         .map(({ track }) => track)
 }
 

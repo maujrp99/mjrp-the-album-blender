@@ -17,6 +17,11 @@ import { readFileSync } from 'node:fs'
 import type { CrateRead, CrateSaveAnswer, CrateStore } from '../../../public/js/screens/admin/crateStore'
 import type { RecipesRead, RecipesSaveAnswer, RecipesStore } from '../../../public/js/screens/admin/recipesStore'
 import type { Dictionary } from '../../../public/js/screens/admin/recipesModel'
+import type { DraftAnswer, DraftAsk } from '../../../public/js/screens/admin/sourceDraft'
+import type { SourceDefinition, SourceStrategy } from '../../../public/js/screens/admin/sourceModel'
+import type { OwnSource, SourcesRead, SourcesStore } from '../../../public/js/screens/admin/sourcesStore'
+import type { SourcesDeps } from '../../../public/js/screens/admin/useSources'
+import { createOwnRankingStrategy } from '../../../public/js/ranking/index.js'
 import { catalogOf, codeCatalog } from '../../../public/js/algorithms/recipeCatalog.js'
 import { albumBlenderPorts, kitTexts, type ContentStore, type SaveAnswer, type Stored } from '../../../public/js/screens/admin/kitPorts'
 import type { Dict, Locale } from '../../../public/js/screens/admin/model'
@@ -256,8 +261,50 @@ export function fakeSwitches(options: SwitchesOptions = {}): { store: FakeSwitch
     return { store }
 }
 
+export interface FakeSources extends SourcesStore { saves: Array<{ id?: string | null; name: { pt: string; en: string }; definition: SourceDefinition }> }
+export interface SourcesOptions {
+    start?: OwnSource[]
+    /** What the AI answers to each message, in order (the route is never called in a test); the last one repeats. */
+    answers?: Array<DraftAnswer | ((ask: DraftAsk) => DraftAnswer | Promise<DraftAnswer>)>
+    /** What a save does instead of saving (once): it throws what the database would. */
+    saveFails?: () => never
+    /** The strategy of a definition; without it, the real one, by the door of the ranking strategies. */
+    strategy?: SourcesDeps['strategy']
+}
+
+/** The storage of the own sources, in memory, and the AI as a list of answers: it keeps what was asked and what was saved. */
+export function fakeSources(options: SourcesOptions = {}): SourcesDeps & { store: FakeSources; asked: DraftAsk[] } {
+    let sources = [...(options.start ?? [])]
+    let fails = options.saveFails
+    const all = (): SourcesRead => ({ state: sources.length ? 'read' : 'none', sources: [...sources], rejected: [] })
+    const store: FakeSources = {
+        saves: [],
+        read: async () => all(),
+        async save(ask) {
+            store.saves.push(ask)
+            if (fails) { const once = fails; fails = undefined; once() }
+            const earlier = sources.find((source) => source.id === ask.id)
+            const saved: OwnSource = { id: earlier?.id ?? `source-${sources.length + 1}`, name: ask.name, version: (earlier?.version ?? 0) + 1, definition: ask.definition }
+            sources = earlier ? sources.map((source) => (source.id === saved.id ? saved : source)) : [...sources, saved]
+            return { saved, all: all() }
+        },
+    }
+    const asked: DraftAsk[] = []
+    const answers = options.answers ?? []
+    return {
+        store, asked, now: () => Date.UTC(2026, 10, 25, 18, 40),
+        draft: async (ask) => {
+            asked.push(ask)
+            const answer = answers[Math.min(asked.length, answers.length) - 1] ?? { kind: 'failed', reason: 'service' }
+            return typeof answer === 'function' ? answer(ask) : answer
+        },
+        strategy: options.strategy ?? ((definition) => createOwnRankingStrategy(definition) as Promise<SourceStrategy>),
+    }
+}
+
 export interface PropsOptions extends FakeOptions {
     switches?: SwitchesOptions
+    sources?: SourcesOptions
     identity?: IdentityOptions
     crate?: CrateOptions
     recipes?: RecipesOptions
@@ -272,7 +319,7 @@ export interface PropsOptions extends FakeOptions {
     onSiteState?: PanelProps['onSiteState']
 }
 
-export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes }; identity: { store: FakeIdentity }; switches: { store: FakeSwitches } } {
+export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes }; identity: { store: FakeIdentity }; switches: { store: FakeSwitches }; sources: ReturnType<typeof fakeSources> } {
     const store = fakeStore(options)
     const translate = options.translate ?? (async (ask) => ({ ok: true as const, value: `[${ask.target}] ${ask.text}` }))
     const navigation = memoryNavigation(options.section === undefined ? { path: TEXTS_PATH, itemId: options.screen ?? 'albums' } : { path: options.section })
@@ -283,7 +330,7 @@ export function panelProps(options: PropsOptions = {}): PanelProps & { store: Fa
     })
     return {
         store, ports, translate, check, went: navigation.went, guardLeave: options.guardLeave,
-        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), identity: fakeIdentity(options.identity), switches: fakeSwitches(options.switches),
+        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), identity: fakeIdentity(options.identity), switches: fakeSwitches(options.switches), sources: fakeSources(options.sources),
         kindOf: (key) => (key === 'start.lead' ? 'rich' : 'plain'),
         siteState: options.siteState ?? (() => options.site ?? { source: 'published', reason: 'read', rejected: [] }),
         onSiteState: options.onSiteState,

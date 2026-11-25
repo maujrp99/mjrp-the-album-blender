@@ -12,6 +12,7 @@
  */
 import { TopNAlgorithm } from './TopNAlgorithm.js'
 import { createRankingStrategy } from '../ranking/index.js'
+import { isOwnSource, ownStrategyOf } from '../models/ownSources.js'
 import { RECIPE_GROUPINGS, maxSkipFor, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 
 /** The definition, checked; a refused one stops here (nothing of it is used). */
@@ -20,6 +21,12 @@ function checked(definition) {
     if (!result.ok) throw new Error(`Recipe definition refused: ${result.errors.map(error => `${error.field} ${error.reason}`).join(', ')}`)
     return result.definition
 }
+
+/**
+ * The ranking of the recipe's source. A source the owner made (F99, `own:<id>`) has its strategy among the sources read in this visit;
+ * when it is not there the recipe is NOT made (OwnSourceUnavailable): the door by name would hand the balanced ranking in silence.
+ */
+const strategyOfSource = (source) => (isOwnSource(source) ? ownStrategyOf(source) : createRankingStrategy(source))
 
 export class BlockRecipeAlgorithm extends TopNAlgorithm {
     static metadata = {
@@ -44,7 +51,7 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
      */
     constructor(opts = {}) {
         const definition = checked(opts.definition ?? new.target.definition ?? {})
-        super({ ...opts, trackCount: definition.take, rankingStrategy: opts.rankingStrategy || createRankingStrategy(definition.source) })
+        super({ ...opts, trackCount: definition.take, rankingStrategy: opts.rankingStrategy || strategyOfSource(definition.source) })
         this.definition = definition
         this.adjustableSkip = typeof opts.adjustableSkip === 'boolean' ? opts.adjustableSkip : new.target.adjustableSkip
         this.title = typeof opts.title === 'string' && opts.title.trim() ? opts.title.trim() : null

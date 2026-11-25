@@ -19,7 +19,9 @@ import { DEFAULT_CHOICES, GROUPING_STRATEGIES, OUTPUT_MODES, RANKING_TYPES } fro
 import { ICON_NAMES, cardsOf, looksOf } from '../../models/recipeLooks.js'
 import { FailedMessage, SavingMessage } from './SaveBar'
 import { TopKeys } from './TopKeys'
+import { ownSourceIdOf } from '@shared/content/recipeDefinition.js'
 import { RecipeBuilder } from './RecipeBuilder'
+import type { OwnSources } from './useSources'
 import { INGREDIENTS, LOCALES, TEXT_FIELDS, ingredientBlocked, type Ingredient, type Locale, type RecipeDraft, type StartValue } from './recipesModel'
 import { nameOf, type Recipes } from './useRecipes'
 
@@ -183,7 +185,7 @@ function BlockSummary({ recipe }: { recipe: RecipeDraft }) {
     const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
     const minutes = blocks.minSeconds ? t('admin.recipes.builder.shortUnder', { time: clock(blocks.minSeconds) }) : t('admin.recipes.builder.shortNone')
     const words = [
-        t(`admin.recipes.builder.sources.${blocks.source}`), t(`admin.recipes.builder.${blocks.direction}`), t('admin.recipes.option.skip', { n: blocks.skip }),
+        t(`admin.recipes.builder.sources.${ownSourceIdOf(blocks.source) === null ? blocks.source : 'own'}`), t(`admin.recipes.builder.${blocks.direction}`), t('admin.recipes.option.skip', { n: blocks.skip }),
         `${t('admin.recipes.builder.take')}: ${blocks.take}`, `${t('admin.recipes.builder.shortLabel')}: ${minutes}`,
         `${t('admin.recipes.builder.longLabel')}: ${blocks.maxSeconds ? t('admin.recipes.builder.longOver', { time: clock(blocks.maxSeconds) }) : t('admin.recipes.builder.shortNone')}`,
         t(`ui.recipe.grouping.${camel(blocks.grouping)}.label`),
@@ -402,8 +404,8 @@ function List({ recipes }: { recipes: Recipes }) {
     )
 }
 
-export function RecipesSection({ recipes }: { recipes: Recipes }) {
-    if (recipes.builder) return <RecipeBuilder recipes={recipes} />
+export function RecipesSection({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
+    if (recipes.builder) return <RecipeBuilder recipes={recipes} own={own} />
     return (
         <>
             <RecipesBar recipes={recipes} />

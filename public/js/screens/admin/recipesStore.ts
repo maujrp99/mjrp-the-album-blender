@@ -51,15 +51,15 @@ export interface RecipesStoreDeps {
 const revOf = (data: unknown): number => Number((data as { rev?: unknown } | null)?.rev) || 0
 const asCatalog = (catalog: unknown): Catalog => catalog as Catalog
 
-/** What was read, as the list to work on. A document that does not pass keeps its revision, so the next save follows it. */
+/** What was read, as the list to work on: checked WHOLE, as the save will check it (a recipe refused alone would be dropped by the next save). A document that does not pass keeps its revision, so the next save follows it. */
 export function recipesOf(read: Read): Omit<RecipesRead, 'allowed'> {
     if (!read.exists) return { catalog: asCatalog(codeCatalog('not_found')), rev: 0, source: 'code' }
-    const catalog = asCatalog(catalogOf(read.data as object))
+    const catalog = asCatalog(catalogOf(read.data as object, 'not_found', { whole: true }))
     return { catalog, rev: revOf(read.data), source: catalog.source === 'published' ? 'published' : 'bad' }
 }
 
 /** The catalog after a save: what the repository stored. */
-const storedCatalog = (stored: unknown): Catalog => asCatalog(stored ? catalogOf(stored as object) : codeCatalog('not_found'))
+const storedCatalog = (stored: unknown): Catalog => asCatalog(stored ? catalogOf(stored as object, 'not_found', { whole: true }) : codeCatalog('not_found'))
 
 export function recipesStore(deps: RecipesStoreDeps): RecipesStore {
     return {

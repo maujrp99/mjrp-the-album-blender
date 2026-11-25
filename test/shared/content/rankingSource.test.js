@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from 'vitest'
 import {
-    validateRankingSource, signalsReadBy, enrichmentSourcesOf, trackHasData, BALANCED_AS_SOURCE, RANKING_SIGNALS, RANKING_SIGNAL_NAMES,
+    validateRankingSource, signalsReadBy, enrichmentSourcesOf, trackHasData, BALANCED_AS_SOURCE, RANKING_SIGNALS, RANKING_SIGNAL_NAMES, RANKING_SIGNAL_RULES,
     RANKING_SOURCE_KINDS, RANKING_SOURCE_LIMITS, RANKING_SOURCE_LANG, REASON_NOT_A_MAP, REASON_UNKNOWN_VERSION, REASON_UNKNOWN_FIELD,
     REASON_NOT_IN_LANGUAGE, REASON_NOT_A_LIST, REASON_OUT_OF_LIMITS, REASON_REPEATED
 } from '../../../shared/content/rankingSource.js'
@@ -35,6 +35,23 @@ describe('the language', () => {
             albumPosition: null, duration: null, ownRank: 'userRanking', spotifyPopularity: 'popularity',
             acclaimRank: 'acclaim', acclaimRating: 'acclaim', acclaimScore: 'acclaim'
         })
+    })
+
+    it('the MEANING of each signal is part of `lang: 1`, frozen word by word: changing a line here is a new `lang` (ADR-0025)', () => {
+        expect(Object.fromEntries(RANKING_SIGNAL_NAMES.map(name => [name, [RANKING_SIGNALS[name].says, RANKING_SIGNALS[name].none]]))).toEqual({
+            albumPosition: ['the place of the track on the album (1 is the first track)', 'the album does not say the place of the track, or says 0 or less'],
+            duration: ['the length of the track, in seconds', 'no length, or a length of 0'],
+            ownRank: ['the place of the track in the own ranking of WHO GENERATES the playlist (1 is the favourite)', 'who generates has not ranked the album, or not this track (a place of 999 or more is «not ranked»)'],
+            spotifyPopularity: ['the popularity of the track on Spotify, 0 to 100', 'Spotify gave no popularity for the track (a popularity of 0 IS a value)'],
+            acclaimRank: ['the place of the track in the acclaim ranking (1 is the most acclaimed)', 'the acclaim ranking gives the track no place'],
+            acclaimRating: ['the rating of the track in the acclaim ranking', 'the acclaim ranking gives the track no rating (a Spotify popularity standing in for a rating is NOT a rating; a rating of 0 IS a value)'],
+            acclaimScore: ['the score of the track in the acclaim ranking, above 0 to 100', 'no score, or a score of 0 (what the enrichment writes where there is none)']
+        })
+        expect(RANKING_SIGNAL_RULES).toEqual({
+            value: 'a finite number, or null when the track has none; a number written as text is that number',
+            rows: 'one row per track, in the order of the base list of the album: its list by acclaim, else its consolidated ranking by place, else its tracks'
+        })
+        expect(Object.isFrozen(RANKING_SIGNAL_RULES)).toBe(true)
     })
 
     it('cannot be changed by who imports it', () => {

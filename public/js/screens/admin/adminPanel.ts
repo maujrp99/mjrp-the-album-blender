@@ -27,6 +27,7 @@ import { reloadApp } from '../../utils/reloadApp.js'
 import { contentWriter } from '../../services/content/adminContent.js'
 import { crateWriter, entryPageHtml } from '../../services/content/adminCrate.js'
 import { recipesWriter } from '../../services/content/adminRecipes.js'
+import { sourcesWriter, strategyOfSource } from '../../services/content/adminSources.js'
 import { getContentState, onContentState } from '../../services/content/contentWiring.js'
 import { PanelShell, type PanelProps } from './PanelShell'
 import { searchAlbums } from './appleAlbums'
@@ -34,6 +35,9 @@ import { contentStore, type ContentRepository } from './contentStore'
 import { panelEnglish, panelPortuguese } from './panelCode'
 import { crateStore, type CrateRepository } from './crateStore'
 import { recipesStore, type RecipesRepository } from './recipesStore'
+import { draftSource, type DraftAsk } from './sourceDraft'
+import type { SourceDefinition, SourceStrategy } from './sourceModel'
+import { sourcesStore, type SourcesRepository } from './sourcesStore'
 import { identityStore, type IdentityRepository } from './identityStore'
 import { publishedIdentity } from '../../services/content/publishedIdentity.js'
 import { identityWriter } from '../../services/content/adminIdentity.js'
@@ -69,7 +73,7 @@ function readRich(text: string): { ok: boolean; links: string[] } {
 const DICTIONARIES = { en: en as Record<string, string>, pt: pt as Record<string, string> }
 const recipeDictionary: Dictionary = (id, field, locale) => DICTIONARIES[locale][`blend.recipes.${recipeKeyOf(id)}.${field}`] ?? ''
 
-async function post(path: string, body: TranslateBody | { query: string }): Promise<{ status: number; body: unknown }> {
+async function post(path: string, body: TranslateBody | { query: string } | { message: string; draft?: SourceDefinition }): Promise<{ status: number; body: unknown }> {
     const response = await serverFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     return { status: response.status, body: await response.json().catch(() => null) }
 }
@@ -116,6 +120,12 @@ function panelProps(): PanelProps {
             store: recipesStore({ repository: (): Promise<RecipesRepository> => recipesWriter() as Promise<RecipesRepository>, uid }),
             dictionary: recipeDictionary,
             copyMark: { pt: adminPt['admin.recipes.copyMark'], en: adminEn['admin.recipes.copyMark'] },
+        },
+        // the «own source» screen (F99): the published sources, the draft by the server's route, the strategy by the door of the rankings
+        sources: {
+            store: sourcesStore({ repository: (): Promise<SourcesRepository> => sourcesWriter() as Promise<SourcesRepository>, uid }),
+            draft: (ask: DraftAsk) => draftSource({ post }, ask),
+            strategy: (definition: SourceDefinition) => strategyOfSource(definition) as Promise<SourceStrategy>,
         },
         identity: { store: identityStore({ repository: (): Promise<IdentityRepository> => identityWriter() as Promise<IdentityRepository>, uid, published: (value) => publishedIdentity.set(value) }) },
         switches: { store: switchesStore({ repository: (): Promise<SwitchesRepository> => switchesWriter() as Promise<SwitchesRepository>, uid, serverLock: () => serverLockOf('discogsValues') as Promise<ServerLock> }) },

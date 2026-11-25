@@ -13,8 +13,13 @@
  *                  start: { ingredient: value }, definition?: the blocks (shared/content/recipeDefinition.js) }
  * A text left out is the dictionary's (a recipe of the code); a recipe that is not in the code brings its blocks and a name in at
  * least one language. A recipe is never deleted, only hidden, and its id is never used again (REQ-07).
- * ANY problem refuses the document WHOLE: the site keeps the recipes of the code (REQ-06). The earlier value of a save is NOT in the
- * public document: the repository keeps it in the Painel's work area, which only the administrator reads.
+ * A problem of the FRAME (the fields of the document, the ids, the order, the size) refuses the document WHOLE: the site keeps the recipes
+ * of the code (REQ-06). A problem of ONE RECIPE refuses that recipe ALONE, named in `rejected`, and the others go on (ADR-0025; F99): a
+ * recipe written for a newer site (a block or a value this reader does not know, as a source it cannot name) never takes the owner's other
+ * recipes down with it. When the recipe refused was the recommended one, the first shown recipe left takes the mark. Who SAVES asks for the
+ * whole check (`{ whole: true }`): the Painel never writes a document with a recipe it refuses.
+ * The earlier value of a save is NOT in the public document: the repository keeps it in the Painel's work area, which only the
+ * administrator reads.
  */
 import { RECIPE_GROUPINGS, validateRecipeDefinition } from './recipeDefinition.js'
 
@@ -123,28 +128,46 @@ function frameProblem(data) {
 
 const blocksOf = (code, id) => (Object.hasOwn(code, id) ? code[id].blocks : null)
 
-/** The first recipe of the document that is refused, with why. */
-function recipesProblem(data, code) {
-    for (const id of data.order) {
-        const problem = recipeProblem(data.recipes[id], blocksOf(code, id))
-        if (problem) return refused(problem, id)
-    }
-    if (!Object.hasOwn(data.recipes, data.recommended) || !data.recipes[data.recommended].visible) return refused('recommended')
-    return bytesOf(data) > RECIPES_LIMITS.bytes ? refused('size') : null
+/** Every recipe of the document that is refused, in the order of the document, each with why. */
+function refusedRecipes(data, code) {
+    return data.order
+        .map(id => ({ id, reason: recipeProblem(data.recipes[id], blocksOf(code, id)) }))
+        .filter(entry => entry.reason !== null)
+}
+
+const shownRecipe = (recipes, id) => Object.hasOwn(recipes, id) && recipes[id].visible === true
+
+/** The recommended of what is left: the document's when it stands and is shown; the first shown one when the document's was refused alone. */
+function recommendedOf(data, order, recipes, rejected) {
+    if (shownRecipe(recipes, data.recommended)) return data.recommended
+    if (!rejected.some(entry => entry.id === data.recommended)) return null
+    return order.find(id => shownRecipe(recipes, id)) ?? null
 }
 
 const revOf = (data) => (Number.isInteger(data?.rev) ? data.rev : 0)
 
+/** The recipes that pass, with the ones refused alone named. */
+function readRecipes(data, code, whole) {
+    const rejected = refusedRecipes(data, code)
+    if (whole && rejected.length) return refused(rejected[0].reason, rejected[0].id)
+    const order = data.order.filter(id => !rejected.some(entry => entry.id === id))
+    if (order.length < 1) return refused(rejected[0].reason, rejected[0].id)
+    const recipes = Object.fromEntries(order.map(id => [id, data.recipes[id]]))
+    const recommended = recommendedOf(data, order, recipes, rejected)
+    if (recommended === null) return refused('recommended')
+    if (bytesOf(data) > RECIPES_LIMITS.bytes) return refused('size')
+    return { ok: true, rev: revOf(data), order, recommended, recipes, rejected }
+}
+
 /**
- * The published document, checked WHOLE.
+ * The published document: its frame checked whole, each recipe by itself.
  * @param {unknown} data
- * @param {{ code?: Record<string, { blocks: boolean }> }} [options] - the recipes of the code, and which are made of blocks
- * @returns {{ ok: true, rev: number, order: string[], recommended: string, recipes: Record<string, Object> } | { ok: false, reason: string, id?: string }}
+ * @param {{ code?: Record<string, { blocks: boolean }>, whole?: boolean }} [options] - the recipes of the code, and which are made of
+ *   blocks; `whole`: one refused recipe refuses the document (what a save asks)
+ * @returns {{ ok: true, rev: number, order: string[], recommended: string, recipes: Record<string, Object>, rejected: Array<{ id: string, reason: string }> } | { ok: false, reason: string, id?: string }}
  */
 export function readRecipesDocument(data, options) {
-    const problem = frameProblem(data) || recipesProblem(data, options?.code ?? {})
-    if (problem) return problem
-    return { ok: true, rev: revOf(data), order: [...data.order], recommended: data.recommended, recipes: data.recipes }
+    return frameProblem(data) || readRecipes(data, options?.code ?? {}, options?.whole === true)
 }
 
 /** The same JSON whatever the order of the keys of a map. */

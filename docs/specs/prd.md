@@ -242,6 +242,7 @@ serves:: [[ROADMAP#^OUT-04]] ^EP-10
 
 ![[S-64-edit-the-site-content-from-an-admin]]
 ![[S-82-manage-the-app-identity-from-the-admin]]
+![[S-83-find-and-edit-every-text-including-the-admin-own]]
 
 ![[S-65-keep-the-site-screens-on-one-framework]]
 

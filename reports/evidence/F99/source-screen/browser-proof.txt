@@ -1,0 +1,53 @@
+PASS chromium 1440 the builder's block 1 has «A source of your own, made with AI», on, with the line that says what it does — A source of your own, made with AI
+PASS chromium 1440 it opens the screen «A ranking source, made with AI», with no sideways scroll
+PASS chromium 1440 on the computer: the chat at the left and the preview at the right, side by side, the tabs not drawn — 527 + 605
+PASS chromium 1440 the first visit: the seven signals, four examples, nothing to send yet
+PASS chromium 1440 the preview has no rule and nothing to save: the three sample albums
+PASS chromium 1440 while the AI writes, the chat says so; one message went, with no rule yet
+PASS chromium 1440 the rule: «checked», its steps in words, the data it uses, and «See as data» closed — 1
+Your ranking: your no. 1 first. Where there is none, the Spotify popularity, from the lowest number to the highest. A track with no data: it goes after the ones that have it.
+PASS chromium 1440 the preview follows: version 1, OK Computer by the owner's ranking, 9 tracks would go in
+PASS chromium 1440 the names and «Save source» are under the preview, «Save source» off until there is a name
+PASS chromium 1440 the preview has no sideways scroll
+PASS chromium 1440 «Top 2» changes how many go in
+PASS chromium 1440 out of the language: «not yet», what is missing, no rule, and the message carried the rule of now
+PASS chromium 1440 a failure is named («the AI is not switched on in the server yet»), keeps the message, and is not a rule
+PASS chromium 1440 «Try again» sends the same message; version 2 arrives, version 1 stays in one line with «go back to this one»
+PASS chromium 1440 not of the language: «the check refused this proposal», with why; the preview stays on version 2
+PASS chromium 1440 the preview is still version 2 (the most played first), and each track says how far it moved
+PASS chromium 1440 «Save source» writes ONE source in published/sources: rev 1, source-1, version 1, the rule as data — {"pt":"As mais tocadas","en":"The most played"}
+PASS chromium 1440 the work area keeps who saved
+PASS chromium 1440 back in the builder the source is one more chip of block 1, «own», chosen, and the notice says so
+PASS chromium 1440 the list saved has the new recipe pointing to the source: source «own:source-1» — own:source-1
+PASS chromium 1440 the Blend screen lists the recipe, and read the sources because a recipe uses one — published/texts_en published/site published/identity published/recipes published/sources
+PASS chromium 1440 with its source read, choosing the recipe says nothing is wrong
+PASS chromium 1440 with its source of a later version of the language, the recipe is still listed and says it cannot be generated now
+PASS chromium 1440 no console error; Apple and Spotify never asked; the draft route was answered here 5 times —  aborted: 
+PASS chromium 393 the builder's block 1 has «A source of your own, made with AI», on, with the line that says what it does — A source of your own, made with AI
+PASS chromium 393 it opens the screen «A ranking source, made with AI», with no sideways scroll
+PASS chromium 393 on the phone: two tabs, «Chat» on, the preview not drawn
+PASS chromium 393 the first visit: the seven signals, four examples, nothing to send yet
+PASS chromium 393 the preview has no rule and nothing to save: the three sample albums
+PASS chromium 393 while the AI writes, the chat says so; one message went, with no rule yet
+PASS chromium 393 the rule: «checked», its steps in words, the data it uses, and «See as data» closed — 1
+Your ranking: your no. 1 first. Where there is none, the Spotify popularity, from the lowest number to the highest. A track with no data: it goes after the ones that have it.
+PASS chromium 393 on the phone the «Preview» tab carries a dot: a new version it has not shown
+PASS chromium 393 the preview follows: version 1, OK Computer by the owner's ranking, 9 tracks would go in
+PASS chromium 393 on the phone the names are closed: one line and «Save source…», so the preview keeps its room
+PASS chromium 393 the preview has no sideways scroll
+PASS chromium 393 «Top 2» changes how many go in
+PASS chromium 393 out of the language: «not yet», what is missing, no rule, and the message carried the rule of now
+PASS chromium 393 a failure is named («the AI is not switched on in the server yet»), keeps the message, and is not a rule
+PASS chromium 393 «Try again» sends the same message; version 2 arrives, version 1 stays in one line with «go back to this one»
+PASS chromium 393 not of the language: «the check refused this proposal», with why; the preview stays on version 2
+PASS chromium 393 the preview is still version 2 (the most played first), and each track says how far it moved
+PASS chromium 393 «Save source» writes ONE source in published/sources: rev 1, source-1, version 1, the rule as data — {"pt":"As mais tocadas","en":"The most played"}
+PASS chromium 393 the work area keeps who saved
+PASS chromium 393 back in the builder the source is one more chip of block 1, «own», chosen, and the notice says so
+PASS chromium 393 the list saved has the new recipe pointing to the source: source «own:source-1» — own:source-1
+PASS chromium 393 the Blend screen lists the recipe, and read the sources because a recipe uses one — published/texts_en published/site published/identity published/recipes published/sources
+PASS chromium 393 with its source read, choosing the recipe says nothing is wrong
+PASS chromium 393 with its source of a later version of the language, the recipe is still listed and says it cannot be generated now
+PASS chromium 393 no console error; Apple and Spotify never asked; the draft route was answered here 5 times —  aborted: 
+
+49 of 49 passed

@@ -2,7 +2,9 @@
  * recipeDefinition - a recipe of the blend made of blocks, and the one validator of it (F92, REQ-06; ADR-0024).
  *
  * The Painel, the rules and the site check a definition with this module. The blocks:
- *   source      where the ranking comes from: 'spotify' | 'bea' | 'combined' | 'user'
+ *   source      where the ranking comes from: 'spotify' | 'bea' | 'combined' | 'user', or 'own:<id>', a ranking source the owner made
+ *               (F99: its id in `published/sources`, shared/content/rankingSources.js; whether that source exists and is read is
+ *               said when the recipe is used, not here: a recipe whose source is missing is unavailable, with a notice)
  *   direction   'top' (the most first) | 'bottom' (the least first)
  *   skip        how many tracks of each album to skip, 0 to 10
  *   take        how many tracks of each album to take, 1 to 10 (skip + take at most 15)
@@ -15,6 +17,14 @@
  */
 
 export const RECIPE_SOURCES = Object.freeze(['spotify', 'bea', 'combined', 'user'])
+/** The id of a ranking source the owner made, and how a recipe points to it: `own:<id>` (F99, REQ-04). */
+export const OWN_SOURCE_ID = /^[a-z][a-z0-9-]{1,39}$/
+export const OWN_SOURCE_PREFIX = 'own:'
+export const ownSourceRef = (id) => `${OWN_SOURCE_PREFIX}${id}`
+/** The id of the own source a recipe's `source` points to, or null when it is one of the fixed sources (or not a source at all). */
+export const ownSourceIdOf = (source) => (typeof source === 'string' && source.startsWith(OWN_SOURCE_PREFIX) && OWN_SOURCE_ID.test(source.slice(OWN_SOURCE_PREFIX.length))
+    ? source.slice(OWN_SOURCE_PREFIX.length)
+    : null)
 export const RECIPE_DIRECTIONS = Object.freeze(['top', 'bottom'])
 export const RECIPE_GROUPINGS = Object.freeze(['by_album', 'flat_ranked', 'artist_rank', 'ranked_interleave'])
 
@@ -45,6 +55,7 @@ const isPlainMap = (value) => {
 /** The reason a block is refused, or null. */
 function reasonOf(block, value) {
     if (!Object.hasOwn(RECIPE_DEFAULTS, block)) return REASON_UNKNOWN_BLOCK
+    if (block === 'source' && ownSourceIdOf(value) !== null) return null
     if (WORDS[block]) return WORDS[block].includes(value) ? null : REASON_NOT_IN_VOCABULARY
     if (!Number.isInteger(value)) return REASON_NOT_WHOLE_NUMBER
     const { min, max } = RECIPE_LIMITS[block]

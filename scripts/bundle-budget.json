@@ -16,11 +16,13 @@
     "//f93-bodies": "F93, the bodies of a read value behind the registry (2026-11-25): the section «Estimated value» of the album window and the sheets of the phone keep only the place of the feature; the bodies of a value read from Discogs moved to the module of the feature (features/discogs/valueBodies.tsx), which is counted here with what comes after the first screen although it is asked for only with the feature on. Measured on the publication-shaped build: main script 209,048 B (+26), after the first screen 271,884 B (+647), sum 480,932 B. Ceilings by the rule: main 209,198 B, background 107,645 B so the cap is 301,437 + 72,000 + 107,645 = 481,082 B (margin 150 B each).",
     "//f93-split": "F93 TASK-02, the value model split (2026-11-25): the reading of the Discogs values, the rules and the texts of a run, the fields kept in an item and the 62 sentences of the feature left the inventory's own files, the core's repository and the dictionaries every visitor downloads, and live in the module of the feature; the main script lost them. The module of the feature and the file that asks the server about it are counted here with what comes after the first screen, although they are asked for only with the feature on. Measured on the publication-shaped build: main script 207,205 B (-1,843), after the first screen 274,262 B (+2,378), sum 481,467 B. Ceilings by the rule: main 207,355 B, background 108,180 B so the cap is 301,437 + 72,000 + 108,180 = 481,617 B (margin 150 B each).",
     "//f93-texts": "F93, the texts of a feature stay editable (2026-11-25): the site's reader of the published content takes the English of a feature that came down into its reserve and checks again what it read (publishedContentReader.js, extendReserve), so a text the owner published for a word of the feature works with the switch on; the Painel loads the dictionary of the feature always (screens/admin/panelCode.ts, in the Painel's own file). Measured on the publication-shaped build: main script 207,324 B (+119), after the first screen 274,399 B (+137), sum 481,723 B. Ceilings by the rule: main 207,474 B, background 108,436 B so the cap is 301,437 + 72,000 + 108,436 = 481,873 B (margin 150 B each).",
-    "main": 207474,
+    "//f99": "F99 (2026-11-25, the own ranking source made by chatting with AI): the chat screen, its preview and its words are in the Painel's own file (allowed.adminPanel), out of the count. What a visitor's site gained: a recipe may point to an own source (`own:<id>`; shared/content/recipeDefinition.js), the recipes are read one by one (shared/content/recipes.js), the catalog marks a recipe whose source is not available and the generation refuses it (algorithms/recipeCatalog.js, models/ownSources.js, selectByBlocks.js); and, in files of their own that come down ONLY when a recipe on the screen uses an own source (ADR-0025, the quota), the reader of `published/sources` and the one validator of the language (ownSources, rankingSources, rankingSource: the validator left the interpreter's file, which the Painel now shares). Measured on the publication-shaped build: main script 207,562 B (+104), after the first screen 274,944 B (+6,347), sum 482,506 B. Ceilings by the rule: main 207,712 B, background 109,219 B so the cap is 301,437 + 72,000 + 109,219 = 482,656 B (margin 150 B each).",
+    "//f93-merge": "F93 merged with main (F99, the own ranking source) (2026-11-25): measured on the publication-shaped build: main script 207,452 B, after the first screen 280,697 B (sum 488,149 B). Ceilings by the rule (measured + 150): main 207,602 B, background 114,862 B so the cap (mainToday + reactVendor + background) is 488,299 B.",
+    "main": 207602,
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 108436,
+    "background": 114862,
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
@@ -36,8 +38,8 @@
             "VITE_USAGE_MEASUREMENT": 3
         },
         "measured": {
-            "main": 207324,
-            "afterFirstScreen": 274399
+            "main": 207452,
+            "afterFirstScreen": 280697
         }
     }
 }
