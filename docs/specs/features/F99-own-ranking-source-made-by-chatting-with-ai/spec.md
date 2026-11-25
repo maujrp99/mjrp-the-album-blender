@@ -25,12 +25,12 @@ Hoje só existem as fontes fixas (Spotify, BestEverAlbums, combinada, a nota del
 - [REQ-04] No construtor de receitas (F92), «Uma fonte própria, criada com IA» abre esta tela; a fonte salva aparece como fonte do ranking no construtor · fixes S-81
 
 ## Observable States
-A desenhar no protótipo.
+Os do protótipo aprovado, em `docs/specs/info-arch.md` § «Estados · fonte própria com IA (F99)», com o que a construção mudou em § «O que a construção mudou · fonte própria com IA (F99)»; e, na Mistura, `docs/specs/behavior.md` ^blend-own-source-unavailable.
 
 ## Out of Scope
 Sinais que o app ainda não tem (por exemplo, as reproduções da biblioteca do Apple Music): cada um é uma feature à parte.
 
 ## Open Questions
 - ~~As três decisões da proposta de arquitetura (§ 9)~~ — decididas pelo MJRP em 2026-11-25 10:07 («Sim, sim, sim para a fonte com IA»): (1) a fonte é dados numa linguagem fechada, não código, com o caminho de hoje para o que não couber; (2) só os sinais que o app já tem (posição no álbum, duração, a nota dele); sinais novos viram features à parte; (3) a primeira fatia é sem tela: a linguagem, o validador, o intérprete e o teste dourado da «equilibrada».
-- A nota do dono como sinal (`ownRank`): no código é a posição no ranking próprio de quem gera a playlist, então a mesma fonte dá ordens diferentes por pessoa. Fica assim (plan.md § Decisões do agente) ou passa a ser o ranking de quem criou a fonte? Com o MJRP.
+- ~~A nota do dono como sinal (`ownRank`): de quem gera ou de quem criou a fonte?~~ — decidida pelo MJRP em 2026-11-25 10:42 («manter assim»): é o ranking de quem gera; está na ADR-0025 e a prévia do Painel diz isso.
 - A lista de sinais da linguagem são os sete que o app já tem (a decisão 2 lida como «nenhum sinal novo»), porque a «equilibrada» precisa dos de aclamados e do Spotify: decisão do agente, revisável.

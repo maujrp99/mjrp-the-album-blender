@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:23] step — F99: o passo retroativo das fatias 2 e 4 (info-arch, behavior, data-model, arch, plan)
+**Branch:** claude/f99-chat-and-recipes
+
+O passo retroativo das fatias 2 e 4. `info-arch.md` ganha «O que a construção mudou · fonte própria com IA (F99)»: onde a tela construída difere do protótipo aprovado e por quê (sete dados e não seis; o cartão da regra sem nome; os nomes digitados, não sugeridos; três recusas ditas à parte e cada falha com nome; a forma por pontos e o «lado B» não existem na linguagem; a prévia do construtor não usa a ordem da fonte própria). `behavior.md` ganha o estado da Mistura «Receita com fonte própria indisponível» (^blend-own-source-unavailable). `data-model.md` ganha o documento `published/sources`. `arch.md` ganha a linha das fontes próprias no site e no Painel. O `plan.md` da F99 descreve as fatias 2 e 4 e as decisões do agente nelas; o `spec.md` aponta os estados e fecha a pergunta do `ownRank` (decidida pelo MJRP às 10:42).
+
+Fica dito, para ele ver: o exemplo «as faixas que abrem o lado B» continua entre os quatro exemplos da tela (é do protótipo aprovado), mas a linguagem não sabe dizer «começar na metade do álbum»; a resposta certa da IA a ele é a recusa «Ainda não temos esse dado». Trocar o exemplo é texto dele.
+
 ## [2026-11-25 17:22] step — F99: a prova no navegador da tela «fonte própria» (49 de 49, 1440 e 393) e os dois consertos que ela pediu
 **Branch:** claude/f99-chat-and-recipes
 
