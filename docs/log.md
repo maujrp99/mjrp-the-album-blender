@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 14:16] review — F100: a terceira reconferência visual passa (p0 0, p1 0)
+**Branch:** claude/f100-admin-identity-kit
+
+O ícone da aba fica em `/albums`, `/home`, `/admin` e `/admin/tab` (Chromium e WebKit, 1280 e 390), «Ícone e aba» mostra o ícone sem imagem quebrada e nada mais se moveu. Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f100-3.md`; evidência: `reports/evidence/F100/recheck-3/`. A UAT-337 é do MJRP fechar.
+
 ## [2026-11-25 14:09] step — F100: UAT-337 marcada como consertada
 **Branch:** claude/f100-admin-identity-kit
 
