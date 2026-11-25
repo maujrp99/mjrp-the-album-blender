@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 16:20] step — F100: o admin com identidade publicado em produção
+**Branch:** main
+
+O MJRP: «2. Pode publicar!». Site publicado da `main` (b35f198), com o Painel no casco do kit, a Visão geral, Identidade e marca, Ícone e aba, Texto em arquivo e Topo e menu. A regra nova do banco (`published/identity`) ele publica ao voltar ao Mac («1. Público assim que voltar para o Mac»); até lá, salvar a ordem, os títulos, o ícone e a marca é recusado em produção. Lacunas P2 abertas: UAT-338, UAT-339.
+
 ## [2026-11-25 14:16] review — F100: a terceira reconferência visual passa (p0 0, p1 0)
 **Branch:** claude/f100-admin-identity-kit
 
