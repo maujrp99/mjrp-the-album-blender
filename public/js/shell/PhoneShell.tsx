@@ -26,7 +26,7 @@ import { currentTab, screenName, type PhoneTab } from './phoneTabs'
 import { usePhoneMenus } from './PhoneMenu'
 import { BarMenu, PHONE_BARS } from './BarMenu'
 import { accountInitial } from './accountNames'
-import { WORDMARK_HEIGHT, WORDMARK_URL, WORDMARK_WIDTH } from './wordmark'
+import { WORDMARK_HEIGHT, WORDMARK_WIDTH, useWordmark } from './wordmark'
 import { useRouteTicks, useShell, type ShellUser } from './context'
 
 /** «Back to top» shows after this many screens of scroll (finding 23 of the UX audit). */
@@ -48,9 +48,10 @@ function backToTop(event: ReactMouseEvent<HTMLButtonElement>): void {
 }
 
 function TopBarContent({ path, user, named, openMenu }: { path: string; user: ShellUser | null; named: string | null; openMenu: () => void }) {
+    const wordmark = useWordmark() // the mark the owner sent from the Painel, or the site's own (F100)
     return (
         <>
-            <a className="phone-topbar__logo-link" href="/home" data-full-page="" aria-label={t('shell.logo.entryPage')}><img className="phone-topbar__logo" src={WORDMARK_URL} alt="" width={WORDMARK_WIDTH} height={WORDMARK_HEIGHT} /></a>
+            <a className="phone-topbar__logo-link" href="/home" data-full-page="" aria-label={t('shell.logo.entryPage')}><img className="phone-topbar__logo" src={wordmark} alt="" width={WORDMARK_WIDTH} height={WORDMARK_HEIGHT} /></a>
             {/* what a person wrote is a text node, never HTML */}
             <span className="phone-topbar__title" data-screen-name="">{named || screenName(path)}</span>
             <button type="button" id="phoneMenuBtn" className="phone-topbar__menu" aria-haspopup="dialog" aria-label={t('shell.phone.menuAndAccount')} onClick={openMenu}>

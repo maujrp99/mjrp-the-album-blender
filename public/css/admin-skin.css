@@ -374,6 +374,9 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms-order-row .ak-btn { min-width: 44px; min-height: 44px; }
 .cms-last { margin: 0 0 14px; color: var(--ak-soft); font-size: 13.5px; }
 .cms-last b { color: var(--ak-text, inherit); font-weight: 600; }
+.cms-image-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cms-image-acts .ak-hint, .cms-image-acts .ak-err-t { flex-basis: 100%; }
+.cms-places li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto auto auto; }
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }

@@ -17,7 +17,7 @@ import { AccountDesktop } from './Account'
 import { BarMenu, restBars, wakeBars } from './BarMenu'
 import { SubRow } from './SubRow'
 import { usePassageDestination } from './passageDestination'
-import { WORDMARK_HEIGHT, WORDMARK_URL, WORDMARK_WIDTH } from './wordmark'
+import { WORDMARK_HEIGHT, WORDMARK_WIDTH, useWordmark } from './wordmark'
 import { useRouteTicks, useShell, type UserState } from './context'
 
 function Menu({ path, state, ticks }: { path: string; state: UserState; ticks: number }) {
@@ -27,11 +27,12 @@ function Menu({ path, state, ticks }: { path: string; state: UserState; ticks: n
     useEffect(() => restBars, [])
     // F94 (UAT-329): while a screen is on its way, the line under the bar is the one of the screen being gone to, as the phone's top bar names it
     const { shownPath } = usePassageDestination(path)
+    const wordmark = useWordmark() // the mark the owner sent from the Painel, or the site's own (F100)
     return (
         <header className="top-menu">
             <div className="top-menu__row">
                 <a className="top-menu__home" href="/home" data-full-page="" aria-label={t('shell.logo.entryPage')}>
-                    <img className="top-menu__logo" src={WORDMARK_URL} alt={t('shell.logo.title')} width={WORDMARK_WIDTH} height={WORDMARK_HEIGHT} />
+                    <img className="top-menu__logo" src={wordmark} alt={t('shell.logo.title')} width={WORDMARK_WIDTH} height={WORDMARK_HEIGHT} />
                 </a>
                 <div className="top-menu__bar" id="top-menu-bar" key={ticks}><BarMenu path={path} /></div>
                 <div className="top-menu__acct"><AccountDesktop state={state} /></div>

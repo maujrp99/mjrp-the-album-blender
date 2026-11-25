@@ -142,9 +142,9 @@ function textsArea({ panel, waiting }: AreaAt): AreaState {
 /** What an area of the Painel is at, in a few words, and what asks for attention in it (the overview's OVW-03). */
 const AREAS: Record<typeof MENU[number], (at: AreaAt) => AreaState> = {
     file: ({ panel }) => ({ state: t('admin.overview.area.file', { count: Object.keys(panel.values).length }) }),
-    identity: ({ panel, locale }) => ({ state: textOf(panel.values, 'shell.logo.title', locale) }),
+    identity: ({ panel, identity, locale }) => ({ state: textOf(panel.values, 'shell.logo.title', locale), ...(identity.changed.includes('mark') ? { badge: t('admin.overview.area.unsaved') } : {}) }),
     tab: ({ panel, locale }) => ({ state: textOf(panel.values, TAB_TITLE, locale) }),
-    menu: ({ panel, identity, locale }) => ({ state: identity.value.order.map((stop) => textOf(panel.values, STOP_KEY[stop], locale)).filter(Boolean).join(' · '), ...(identity.changed.length ? { badge: t('admin.overview.area.unsaved') } : {}) }),
+    menu: ({ panel, identity, locale }) => ({ state: identity.value.order.map((stop) => textOf(panel.values, STOP_KEY[stop], locale)).filter(Boolean).join(' · '), ...(identity.changed.includes('order') ? { badge: t('admin.overview.area.unsaved') } : {}) }),
     texts: textsArea,
     crate: ({ crate }) => savedOr(crate.unsaved),
     recipes: ({ recipes }) => savedOr(recipes.unsaved > 0),
@@ -252,9 +252,9 @@ export function PanelShell(props: PanelProps) {
         // the pieces of the new screens, one per card (CARDS); only the first of a screen says the read is going or failed
         'file-download': first(<FileDownload panel={panel} deps={fileDeps} />),
         'file-upload': rest(<FileUpload panel={panel} deps={fileDeps} />),
-        'app-name': first(<IdentityName panel={panel} deps={rows} />),
+        'app-name': first(<IdentityName panel={panel} identity={identity} deps={rows} />),
         'name-places': rest(<IdentityPlaces panel={panel} locale={language} onOpen={openTexts} />),
-        mark: rest(<IdentityMark />),
+        mark: rest(<IdentityMark identity={identity} />),
         'tab-title': first(<TabTitle panel={panel} deps={rows} />),
         'tab-icon': rest(<TabIcon />),
         'tab-when': rest(<TabWhen />),

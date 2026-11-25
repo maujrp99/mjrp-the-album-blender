@@ -2,6 +2,14 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:39] step — F100: «Trocar pelo nome» e o envio da marca em Identidade e marca (UAT-335)
+**Branch:** claude/f100-admin-identity-kit
+
+Em «Identidade e marca» (UAT-335; IDN-02, IDN-03). **«Trocar pelo nome»:** cada lugar que traz o nome escrito à mão ganha o botão; com o nome mudado no campo de cima, ele troca no texto o nome salvo pelo nome novo, em inglês e em português, como mudança não salva que vai ao ar junto com o nome (a confirmação e o conflito de sempre). Sem o nome mudado, o botão fica apagado. Não precisou de marcador nos textos: a troca é do nome salvo pelo nome da tela.
+**«Enviar outra marca»:** um PNG, JPEG ou WebP de até 146 kB aparece na hora na tela e vai ao ar ao salvar, guardado dentro do `published/identity` como endereço `data:` (campo `mark`, que a regra em rascunho já cobre: nenhuma regra nova, nenhum caminho de Storage). Outro tipo de arquivo, ou um grande demais, é recusado com o porquê antes de mudar qualquer coisa; «Voltar ao arquivo do site» tira a marca enviada. As duas barras do app (computador e celular) passam a desenhar a marca enviada (`shell/wordmark.ts`, `useWordmark`).
+[revisável] A marca da **página de entrada** ainda é o arquivo do site: a página de entrada lê o publicado na fatia seguinte. Uma marca enviada tem o tamanho que o arquivo tiver; as barras a encaixam na altura de hoje.
+Conferido: `test/screens/admin/IdentitySection.test.tsx` (os dois casos novos), `test/shell/wordmark.test.tsx`; `test/screens/admin`, `test/architecture`, `test/i18n` e `test/shell` passando; typecheck e eslint sem erro.
+
 ## [2026-11-25 13:36] step — F100: o arquivo de texto em um passo, «Pôr no ar N mudanças» (UAT-335)
 **Branch:** claude/f100-admin-identity-kit
 
