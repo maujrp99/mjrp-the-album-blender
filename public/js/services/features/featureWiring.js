@@ -6,6 +6,7 @@
  */
 import { FEATURES } from '../../features/registry.js'
 import { publishedSwitches, startPublishedContent } from '../content/contentWiring.js'
+import { featureModules } from '../../stores/featureModules.js'
 import { createFeatureGate } from './featureGate.js'
 
 /** The question each feature asks the server, by feature; filled by `plugServerLock`. */
@@ -24,8 +25,15 @@ export const featureGate = createFeatureGate({
     buildSays: { usageMeasurement: () => usageInTheBuild }
 })
 
-/** The module of a feature when it is on, else null: its file is never asked for. */
-export const loadFeature = (id, options) => featureGate.load(id, options)
+/**
+ * The module of a feature when it is on, else null: its file is never asked for. The screens are told either way
+ * (stores/featureModules.js): on, they get the pieces of the feature; not on, its places draw nothing.
+ */
+export async function loadFeature(id, options) {
+    const module = await featureGate.load(id, options)
+    featureModules.set(id, module)
+    return module
+}
 
 /**
  * The measurement of use as its wiring is given it (services/usage/usageWiring.js; F93, REQ-07): whether the CMS turned

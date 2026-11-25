@@ -26,26 +26,26 @@ const ADAPTER = 'services/usage/posthogAdapter.js'
 const codeOf = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
 
 /**
- * The files outside features/discogs/ whose CODE still names Discogs (F93 TASK-02: the reader of the values moved behind
- * the registry; the pieces of the screens that draw a Discogs value are hidden by the switch and still downloaded with the
- * inventory). Each line says what is left there. ONLY SHRINKS.
+ * The files outside features/discogs/ whose CODE still names Discogs. The reader of the values and the pieces the screens
+ * draw (the notices, the credit, the origin of a value on a card and on a row, the sentence of the footer, the store of
+ * «Where to buy») are in the module of the feature; a screen keeps only the PLACE, which asks stores/featureModules.js for
+ * the pieces and draws nothing without them. What is still code of Discogs outside the module: the window of an album and
+ * the sheets of the phone, the models and the run. Each line says what is left there. ONLY SHRINKS.
  */
 const DISCOGS_STILL_OUTSIDE = [
     'controllers/InventoryValues.js', // the run of «Update values» and the readings, with the written values and the currency
     'i18n/inventoryTexts.js', // the texts of the notices of the values
-    'models/buyLinks.js', // the Discogs store among the links of «Where to buy» (a search link: it reads nothing)
     'models/inventoryCard.js', // the origin line of a card
     'models/inventoryValue.js', // the value of an item: the written one and the Discogs reading, in one model
     'models/inventoryValueRun.js', // the rules of a run
-    'screens/inventory/CardValue.tsx', // the origin of a value on the card
-    'screens/inventory/Inventory.tsx', // the sentence about the Discogs API, drawn only with the values on
-    'screens/inventory/Notices.tsx', // the notices of the values, drawn only with the values on
-    'screens/inventory/Totals.tsx', // the credit under the totals, drawn only with a Discogs value on the screen
-    'screens/inventory/phone/PhoneRow.tsx', // the origin of a value on a row of the phone
+    'screens/inventory/CardValue.tsx', // only the place: a value read by the feature is handed to the pieces of the feature
+    'screens/inventory/Inventory.tsx', // only the places: the notices and the sentence are pieces of the feature
+    'screens/inventory/Totals.tsx', // only the place: the credit is a piece of the feature
+    'screens/inventory/phone/PhoneRow.tsx', // only the place: the origin of a read value is said by the pieces of the feature
     'screens/inventory/phone/Sheets.tsx', // the credit in the sheets of the phone
     'screens/inventory/types.ts', // the shape of what the screen is given
     'services/inventory/InventoryService.js', // keeps the reading in the item (the database's field is `discogsReading`)
-    'shell/Footer.tsx', // the sentence about the Discogs API: in the page, HIDDEN until the values are on (the box is still drawn)
+    'shell/Footer.tsx', // only the place: the sentence is a piece of the feature, not in the page until the values are on
     'stores/discogsNotice.js', // whether that sentence shows
     'ui/inventoryItem/ValueSection.tsx' // the value of an album in its window
 ]
@@ -69,9 +69,13 @@ describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
         const inside = (file) => file.startsWith(DISCOGS)
         const toModule = (specifier, file) => /features\/discogs\//.test(specifier) || (file.startsWith('features/') && /^\.\/discogs\//.test(specifier))
         const outside = appFiles().filter(file => !inside(file))
-        expect(offenders(outside, (specifier, file) => toModule(specifier, file) && file !== REGISTRY)).toEqual([])
+        // a screen may name the SHAPE of the pieces (`import type`, which leaves no code behind); nothing else of the module
+        const codeImports = (file) => [...read(file).replace(/^import type [^\n]*$/gm, '').matchAll(/(?:import\s+(?:[^'"]*?\sfrom\s+)?|import\s*\(\s*)['"]([^'"]+)['"]/g)].map(match => match[1])
+        const reaching = outside.filter(file => file !== REGISTRY).flatMap(file => codeImports(file).filter(specifier => toModule(specifier, file)).map(specifier => `${file} -> ${specifier}`))
+        expect(reaching).toEqual([])
+        expect(offenders(outside, (specifier, file) => toModule(specifier, file) && file !== REGISTRY && !/\/pieces$/.test(specifier))).toEqual([])
         expect(read(REGISTRY)).toMatch(/import\(\s*'\.\/discogs\/index\.js'\s*\)/)
-        expect(listJs('features/discogs').sort()).toEqual(['features/discogs/InventoryValueService.js', 'features/discogs/index.js'])
+        expect(listJs('features/discogs').sort()).toEqual(['features/discogs/InventoryValueService.js', 'features/discogs/index.js', 'features/discogs/pieces.tsx'])
     })
 
     it('the adapter of the measurement is reached only through the registry', () => {

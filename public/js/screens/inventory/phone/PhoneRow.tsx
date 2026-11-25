@@ -10,6 +10,8 @@
  * three statuses; «⋯» opens the sheet of the named actions of the album. What the row leaves out of the card (the two labels, the store links, Sell
  * and Trade, the number of tracks behind each average) is in the «⋯» sheet or in the window of the album.
  */
+import { featurePieces } from '../../../stores/featureModules.js'
+import type { DiscogsPieces } from '../../../features/discogs/pieces'
 import { t } from '../../../i18n/t.js'
 import { CoverImage } from '../../../ui/CoverImage'
 import { Icon } from '../../../ui/Icon'
@@ -38,7 +40,8 @@ export const statusText = (status: string): string => `${(STATUS_MARK as Record<
 /** What the row says of where the value comes from: short, the long words are in the «⋯» sheet. */
 export function originText(value: ItemValue): string {
     const origin = originOf(value) as { kind: string; date?: string }
-    if (origin.kind === 'discogs') return ['Discogs', origin.date].filter(Boolean).join(' · ')
+    // a value read by the feature «Discogs values» is said by the pieces of that feature (F93)
+    if (origin.kind === 'discogs') return (featurePieces('discogsValues') as DiscogsPieces | null)?.phoneOrigin(origin.date) ?? ''
     if (origin.kind === 'yours') return t('inventory.phone.yours')
     return noValueText(value)
 }

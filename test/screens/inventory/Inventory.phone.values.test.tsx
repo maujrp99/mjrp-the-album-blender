@@ -6,7 +6,9 @@
  * InventoryPhoneValues.test.js and InventoryPhoneItemSheet.test.js, carried over: the assertions are the same; the pieces are drawn by React now.)
  */
 import { describe, it, expect, afterEach } from 'vitest'
-import { PhoneNotices } from '../../../public/js/screens/inventory/Notices'
+import { pieces } from '../../../public/js/features/discogs/pieces'
+
+const { PhoneNotices } = pieces
 import { PhoneTotals as Totals } from '../../../public/js/screens/inventory/Totals'
 import { InventoryBridge } from '../../../public/js/screens/inventory/InventoryBridge'
 import { usePhoneSheets } from '../../../public/js/screens/inventory/phone/Sheets'

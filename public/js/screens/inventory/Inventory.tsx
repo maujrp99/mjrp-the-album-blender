@@ -9,7 +9,6 @@
  * alone, and the search field is the one thing that is kept.
  */
 import { useEffect, useSyncExternalStore } from 'react'
-import { t } from '../../i18n/t.js'
 import { showDiscogsNotice } from '../../stores/discogsNotice.js'
 import { SourceState } from '../../models/inventoryValue.js'
 import { navigate } from '../../react-bridge/navigation'
@@ -20,7 +19,8 @@ import { Breadcrumb, inventoryTrail } from '../../ui/Breadcrumb'
 import { Filters } from './Filters'
 import { Grid } from './Grid'
 import { Header } from './Header'
-import { Notices, PhoneNotices } from './Notices'
+import { useFeaturePieces } from '../../react-bridge/useFeaturePieces'
+import type { DiscogsPieces } from '../../features/discogs/pieces'
 import { PhoneTotals, Totals } from './Totals'
 import { editItem, removeItem, viewItem } from './inventoryActions'
 import type { InventoryBridge } from './InventoryBridge'
@@ -46,6 +46,8 @@ export function Inventory({ controller, bridge }: Props) {
     const sheets = usePhoneSheets(controller, bridge)
     const state = controller.state
     const sourceOn = state.value?.source === SourceState.ON
+    // the pieces of the feature «Discogs values» (F93): none while it is not on, and then its places draw nothing
+    const discogs = useFeaturePieces<DiscogsPieces>('discogsValues')
 
     // the app says it uses the Discogs API while the Discogs values are on (the footer of the shell reads this small store); never while drawing
     useEffect(() => { showDiscogsNotice(sourceOn) }, [sourceOn])
@@ -68,12 +70,12 @@ export function Inventory({ controller, bridge }: Props) {
                 <header className="view-header inv-phone-header">
                     <Header state={state} controller={controller} />
                     <PhoneTotals key={bridge.valuesKey()} known={state.value} controller={controller} onAbout={sheets.openValues} />
-                    <div id="inventoryNotices"><PhoneNotices key={bridge.valuesKey()} known={state.value} controller={controller} /></div>
+                    <div id="inventoryNotices">{discogs ? <discogs.PhoneNotices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
                 </header>
                 <PhoneBar state={state} controller={controller} actions={{ onJump: sheets.openJump, onFilters: sheets.openFilters, onActions: sheets.openActions }} />
                 <div id="inventory-grid-container" key={bridge.gridKey()}><PhoneList state={state} bridge={bridge} controller={controller} actions={rows} /></div>
                 {/* keyed with the box of the list (its own prefix: siblings never share a key): the hand-made screen rebuilt the notice on every draw; a notice that stays mounted under a box that is remounted is the anchor of Chromium's scroll anchoring, and «Show 50 more» throws the page to the end of the new chunk */}
-                {sourceOn ? <p className="inv-discogs-notice" key={`notice.${bridge.gridKey()}`}>{t('shell.footer.discogsNotice')}</p> : null}
+                {sourceOn && discogs ? <discogs.ScreenNotice key={`notice.${bridge.gridKey()}`} /> : null}
             </div>
             {layer}
             </>
@@ -86,7 +88,7 @@ export function Inventory({ controller, bridge }: Props) {
                 <Breadcrumb crumbs={inventoryTrail()} onNavigate={navigate} />
                 <Header state={state} controller={controller} />
                 <Totals key={bridge.valuesKey()} known={state.value} controller={controller} />
-                <div id="inventoryNotices"><Notices key={bridge.valuesKey()} known={state.value} controller={controller} /></div>
+                <div id="inventoryNotices">{discogs ? <discogs.Notices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
                 <Filters state={state} controller={controller} />
             </header>
             <div id="inventory-grid-container" key={bridge.gridKey()}><Grid state={state} bridge={bridge} actions={items} /></div>

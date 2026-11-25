@@ -30,7 +30,10 @@ vi.mock('../../../public/js/stores/albums.js', () => ({
 
 import { recordUsage, stopRecording } from '../../helpers/usageRecorder.js'
 import { filterUseOf } from '../../../public/js/models/filterUse.js'
-import { buyLinksOf } from '../../../public/js/models/buyLinks.js'
+import { buyLinksOf as linksOf } from '../../../public/js/models/buyLinks.js'
+import { pieces } from '../../../public/js/features/discogs/pieces'
+
+const buyLinksOf = (album) => linksOf(album, [pieces.buyStore])
 import { createElement } from 'react'
 import { CardValue } from '../../../public/js/screens/inventory/CardValue'
 import { InventoryBridge } from '../../../public/js/screens/inventory/InventoryBridge'

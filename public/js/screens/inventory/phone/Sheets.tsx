@@ -19,6 +19,7 @@ import { safeUrl } from '../../../utils/safeUrl.js'
 import { Icon } from '../../../ui/Icon'
 import { useSheetWindow } from '../../../ui/SheetWindow'
 import { BuyLinkPlace, buyLinkMarks, buyLinksOf } from '../../../models/buyLinks.js'
+import { featureBuyStores } from '../../../stores/featureModules.js'
 import { InventoryStatus, statusOf } from '../../../models/inventoryStatus.js'
 import { BASE_CURRENCY, DISCOGS_CREDIT, ValueOrigin, momentText } from '../../../models/inventoryValue.js'
 import { choiceOf } from '../../../models/inventorySort.js'
@@ -96,7 +97,7 @@ function ValueGroup({ item, value, money }: { item: InventoryItem; value: ItemVa
 }
 
 function ItemSheet({ item, known, close, controller, bridge }: { item: InventoryItem; known: { value: ItemValue; money: Money }; close: () => void; controller: InventoryController; bridge: InventoryBridge }) {
-    const links = buyLinksOf(item) as Array<{ id: string; name: string; url: string }>
+    const links = buyLinksOf(item, featureBuyStores()) as Array<{ id: string; name: string; url: string }>
     const pick = (act: () => void) => () => { close(); act() }
     return (
         <div className="inv-sheet">

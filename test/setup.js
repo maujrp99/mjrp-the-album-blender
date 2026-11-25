@@ -71,3 +71,7 @@ beforeEach(() => {
     globalThis.localStorage?.clear?.()
     globalThis.sessionStorage?.clear?.()
 })
+
+// The feature «Discogs values» in hand (F93): in the app its module comes through the gate of the features when the feature is
+// on; the tests that draw a screen with the values on have it from the start (test/support/discogsPieces.ts says how to take it away).
+if (typeof window !== 'undefined') await import('./support/discogsPieces')

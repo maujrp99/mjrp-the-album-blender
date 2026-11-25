@@ -13,6 +13,9 @@ import { cacheManager } from '../../cache/CacheManager.js'
 import { inventoryService } from '../../services/inventory/inventoryWiring.js'
 import { InventoryValueService } from './InventoryValueService.js'
 
+/** What the feature draws on the screens (stores/featureModules.js hands it to them). */
+export { pieces } from './pieces.tsx'
+
 const API_BASE = window.__api_base || '/api'
 
 /** The reader of the Discogs values: one album, the run of «Update values», the readings kept. */

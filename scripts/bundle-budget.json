@@ -12,11 +12,12 @@
     "//f100-images": "F100, the mark, the icon and the title of the Painel's tab from the published identity (2026-11-25): the two bars draw the mark the owner sent (shell/wordmark.ts) and the top bar puts the icon and the Painel's title on the tab (shell/pageIdentity.ts), in the main script. Measured on the publication-shaped build: main script 207,403 B (+244), after the first screen 268,589 B (+26), sum 475,992 B. Ceilings by the rule: main 207,553 B, background 102,705 B so the cap is 301,437 + 72,000 + 102,705 = 476,142 B (margin 150 B each).",
     "//f100-icon": "F100, UAT-337 (2026-11-25): the app's fallback icon is the site's own file, imported, so the main script carries its built address and keeps the address the page declared. Measured on the publication-shaped build: main script 207,458 B (+55), after the first screen 268,597 B (+8), sum 476,055 B. Ceilings by the rule: main 207,608 B, background 102,768 B so the cap is 301,437 + 72,000 + 102,768 = 476,205 B (margin 150 B each).",
     "//f93": "F93 (2026-11-25, the switches of the features): the first screen now carries the gate of the features (services/features/featureGate.js and featureWiring.js) and the registry (features/registry.js), because the measurement of use starts there and its adapter is reached only through the registry; what the Discogs values ask the server (services/features/discogsServerLock.js, with the client of the value routes) stays out of it and comes down with the inventory, and the reader of the Discogs values became a file of its own (features/discogs/), asked for only with the feature on. Measured on the publication-shaped build: main script 208,822 B (+1,364), after the first screen 270,326 B (+1,729), sum 479,148 B. Ceilings by the rule: main 208,972 B, background 105,861 B so the cap is 301,437 + 72,000 + 105,861 = 479,298 B (margin 150 B each).",
-    "main": 208972,
+    "//f93-pieces": "F93, the pieces of the Discogs values behind the registry (2026-11-25): the screens keep only the place of the feature and ask stores/featureModules.js for its pieces (the store, its hook and the place in the footer are in the first screen; the pieces themselves, the notices, the credit, the origin of a read value and the store of «Where to buy», come down with the module of the feature). Measured on the publication-shaped build: main script 209,022 B (+200), after the first screen 271,237 B (+911), sum 480,259 B. Ceilings by the rule: main 209,172 B, background 106,972 B so the cap is 301,437 + 72,000 + 106,972 = 480,409 B (margin 150 B each).",
+    "main": 209172,
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 105861,
+    "background": 106972,
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
@@ -32,8 +33,8 @@
             "VITE_USAGE_MEASUREMENT": 3
         },
         "measured": {
-            "main": 208822,
-            "afterFirstScreen": 270326
+            "main": 209022,
+            "afterFirstScreen": 271237
         }
     }
 }
