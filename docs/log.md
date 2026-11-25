@@ -2,11 +2,23 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 21:47] step — F94: a main (com as F99 e F100 aprovadas) trazida para o ramo das transições
+
+**Branch:** claude/f94-smooth-transitions
+
+Conflito só na linha de rodadas do info-arch.md: ficaram a linha da F94 do ramo e a da F100 da main; página de leitura gerada de novo.
+
 ## [2026-11-24 21:47] step — F94: o orçamento de peso medido de novo, e os portões verdes
 
 **Branch:** claude/f94-smooth-transitions
 
 Com as correções da prova, o build no formato da publicação mediu o script principal em 205.334 B e o que vem depois da primeira tela em 267.892 B: tetos pela regra (medido + 150 B), `main` 205.484 B e `background` 99.939 B. Portões: typecheck e eslint sem erro, vitest 445 arquivos e 6.158 testes passando, `npm run test:rules` 64 de 64. Nota: `test/shell/Language.test.tsx` falha (2 casos) quando a fila roda em prioridade baixa (espera fixa de 25 ms pela carga do dicionário em português) e passa em prioridade normal, também sem as mudanças desta feature: a suíte final rodou com `MJRP_HEAVY_NICE=off`. O doctor segue com 5 erros que não são desta feature (o kit do admin, o `## Now` do MEMORY.md, o sensor do quadro, a evidência da F98).
+
+## [2026-11-24 21:40] decision — F100: o protótipo do Painel no casco do kit aprovado; Topo e menu fica; a ordem F94, F99, F100, F93
+
+**Branch:** wip/f100-admin-prototype
+
+O MJRP: «1. depois da f99 2. aprovado 3. fica». Registro em info-arch.md § Protótipos aprovados; REQ-05 confirmado.
 
 ## [2026-11-24 21:39] step — F94: a prova no navegador, 268 de 268 (TASK-02)
 
@@ -14,11 +26,35 @@ Com as correções da prova, o build no formato da publicação mediu o script p
 
 `reports/evidence/F94/browser-proof.mjs` e `run-all.sh`, sobre o site construído: Chromium e WebKit, 1280 e 390, com e sem «reduzir movimento», e o Chromium sem as transições de vista (a maneira A); Apple Music, Spotify e o Firebase de produção abortados em todo contexto. Trocar de tela, voltar, tela lenta (o esqueleto, as barras esperando, nunca a linha laranja), tela que falha («Sem conexão», as barras baixas, nada preso), dois toques seguidos e a folha do celular: 268 conferências passaram, nenhum erro no console. A prova achou e corrigiu: a promessa `ready` de uma transição pulada virava erro no console; o foco ficava na parada tocada do menu, ou não chegava ao título que a tela desenha depois, ou a um título escondido (Álbuns no celular: o foco vai para a própria tela); a barra do topo do celular passa a dizer o nome da tela que vem desde o toque. `reports/evidence/F94/proof.md` diz o que não cobre (a janela do álbum sem banco, o aviso de versão nova, o gesto do Safari).
 
+## [2026-11-24 21:23] step — F100: o protótipo v1 do Painel no casco do kit, com o comparador (hoje, v1 e o modelo)
+
+**Branch:** wip/f100-admin-prototype
+
+Rodada 1 de desenho (mjrp-designing-ui, converge) do pedido do MJRP: «Traga para o admin do blender : identidade e marca, ícone e aba, o texto em arquivo (.md), a visão geral e talvez topo e menu.» O Painel no casco do kit do admin (menu lateral, título com a linha embaixo, «Nesta tela», cartões numerados), na pele do Painel; ficam o português e o inglês lado a lado, «Descartar», o conflito de três versões e a aprovação em lote. Telas: Visão geral, Texto em arquivo (.md), Identidade e marca (o nome aparece em 14 lugares, escrito de 3 jeitos), Ícone e aba (o app, a página de entrada, o Painel), Topo e menu «talvez», e Textos, Caixa e Receitas no casco novo; 22 estados, 1280 e 390. Arquivos: `design/proposals/f100-admin/prototype-v1.html` (gerado por `build/build.py`), `design/proposals/f100-admin/compare.html` (Referência, v1, Modelo), `design/wireframes/f100-admin-v1-*.png`, `docs/specs/info-arch.md` § O Painel no casco do kit (F100), `docs/specs/design-system.md` (padrões pendentes). Espera o MJRP: a aprovação, e duas decisões (Topo e menu fica ou sai; o arquivo .md vai ao ar direto da revisão).
+
+## [2026-11-24 21:23] review — mjrp-critiquing-ux-ui: F100, o Painel no casco do kit, protótipo v1 · passa
+
+**Branch:** wip/f100-admin-prototype
+
+- Relatório: `reports/audits/2026-11-24-f100-admin-ux-audit.md` · P0 0 · P1 0 · P2 3 · quem julgou: troca de chapéu.
+
 ## [2026-11-24 21:05] step — F94: a passagem entre as telas, a maneira C, construída (TASK-01)
 
 **Branch:** claude/f94-smooth-transitions
 
 Um mecanismo só no roteador (`utils/screenPassage.js`, dado pelo `app.js` com `router.setPassage`; o padrão do roteador continua o corte de sempre, e os testes dele não mudaram de sentido): a parada tocada acende na hora e o fogo da barra corre até ela em 280 ms (`shell/fireTravel.ts`); a tela de agora fica à vista como uma cópia inerte; com as transições de vista do navegador ela sai em 90 ms e a nova entra em 210 ms crescendo de 98 %; sem elas, a A (100 e 200 ms, só esmaecendo); com «reduzir movimento», na hora. A linha laranja saiu (`shell/GlobalProgress.tsx`, `stores/progress.js`, o `start` do roteador e o CSS morto dela): depois de 150 ms, o esqueleto da tela (`utils/screenSkeleton.js`: o título de verdade, «Carregando…», blocos parados), as barras do trecho se mexendo; a tela toma o lugar dele em 150 ms depois de pelo menos 300 ms. Falha: o «Sem conexão» de hoje entra como tela, as barras baixam; versão nova, as barras seguem se mexendo; um toque novo ou uma falha encerram na hora o que se move (a promessa `ready` de uma transição pulada é tratada: a primeira prova no navegador mostrou o erro no console). Foco no título da tela nova e o nome dela num anúncio educado. A janela do álbum nasce da capa tocada (280/220 ms, `ui/albumWindow/growFromCover.ts`, `utils/tapOrigin.js`); as folhas do celular sobem em 280 ms e descem em 200 ms com as curvas da família (`utils/motion.js`, `css/mobile.css`). Orçamento de peso: o script principal subiu 2.272 B (o mecanismo e dois textos em inglês); tetos pela regra, medido + 150 B. `behavior.md`, `info-arch.md` e `design-system.md` atualizados.
+
+## [2026-11-24 20:57] decision — F100 criada: o admin com identidade e marca, ícone e aba, texto em arquivo, visão geral e talvez topo e menu (S-82)
+
+**Branch:** main
+
+O MJRP: «Traga para o admin do blender : identidade e marca, ícone e aba, o texto em arquivo (.md), a visão geral e talvez topo e menu.» Criadas a S-82 (no PRD, EP-10) e a F100 em esboço (via padrão, feature). Espera: a ordem dele, o padrão de menu e o README do kit (harness) e o protótipo.
+
+## [2026-11-24 20:56] harness-feedback — o kit do admin precisa de um padrão de menu e de um README
+
+**Branch:** main
+
+O MJRP: «O CMS kit deveria ter uma padrão de menu e um readme no mínimo, precisamos levar isso ao master agent do harness pra que isso seja arrumado». Achado: o Painel do V0 saiu do casco do kit (`KitApp`) por decisão de agente em 2026-11-23 14:43 (sem PT/EN lado a lado, sem «Descartar», sem conflito de 3 versões, sem aprovação em lote); `kits/admin-kit` não tem README. Levado ao agente mestre do harness (nota 2026-11-24-v0-admin-kit-menu-and-readme.md nas notas compartilhadas). O Painel do V0 passar ao casco do kit espera a palavra dele.
 
 ## [2026-11-24 20:36] step — F94: o TASK-01 escrito em subtarefas
 

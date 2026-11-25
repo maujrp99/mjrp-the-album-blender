@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador · Painel no kit</title>
+<meta name="description" content="F100: o Painel de hoje («Referência») ao lado de cada versão do Painel no casco do kit do admin, e o admin do site profissional («Modelo») para julgar o padrão.">
+<style>
+  /* the comparator's contract: mjrp-designing-ui, reference/versions-and-previews.md (CURRENT, VERSIONS newest first, the filter, the widths);
+     plus MODEL, the professional admin recreated from the kit, the pattern the MJRP asked the Painel to follow (F100). */
+  :root { --bg:#0b0b0d; --panel:#16161a; --line:#2a2a30; --text:#f2f2f3; --muted:#a0a0a8; --amber:#fbbf24; --orange:#f97316; --on:#0b0b0b; --link:#93c5fd; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+  :focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+  [hidden] { display:none!important; }
+  header { padding:16px 16px 10px; border-bottom:1px solid var(--line); }
+  h1 { font-size:20px; margin:0 0 4px; }
+  header p { margin:0; color:var(--muted); font-size:13.5px; max-width:95ch; }
+  header p b { color:var(--text); }
+  .bar { display:flex; gap:10px 14px; flex-wrap:wrap; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  .grp { display:inline-flex; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .grp button { min-height:44px; background:transparent; color:var(--muted); border:0; padding:0 12px; cursor:pointer; font:inherit; font-weight:600; }
+  .grp button[aria-pressed="true"] { background:var(--orange); color:var(--on); }
+  .bar label { color:var(--muted); font-size:13px; display:flex; gap:8px; align-items:center; min-height:44px; max-width:100%; }
+  .bar select { min-height:44px; max-width:min(100%,420px); background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:0 10px; font:inherit; }
+  .cols { display:flex; gap:18px; padding:16px; overflow-x:auto; align-items:flex-start; }
+  .col { flex:none; max-width:100%; }
+  .col h2 { font-size:15px; margin:0; }
+  .col h2 .mark { color:var(--amber); }
+  .col .say { color:var(--muted); font-size:12.5px; margin:2px 0 8px; max-width:640px; }
+  .col a { color:var(--link); font-size:13px; display:inline-flex; align-items:center; min-height:44px; }
+  .frame { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#000; }
+  .frame iframe { border:0; display:block; transform-origin:0 0; }
+  .hint { margin:0 16px 18px; color:var(--muted); font-size:12.5px; max-width:95ch; }
+  @media (max-width:700px) { .cols { flex-direction:column; } .grp { flex-wrap:wrap; } .bar label { flex-wrap:wrap; } .bar select { width:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Comparador · O Painel no casco do kit (F100)</h1>
+  <p>À esquerda, <b>hoje</b>: o Painel com a barra feita à mão. No meio, a <b>proposta</b>: o mesmo Painel com o menu lateral do kit, a Visão geral e as telas de identidade. À direita, o <b>modelo</b>: o admin do site profissional, recriado do código do kit, para você julgar o padrão. Escolha o estado e a largura; cada coluna se usa como a tela de verdade.</p>
+</header>
+<div class="bar">
+  <div class="grp" id="width" role="group" aria-label="Largura"></div>
+  <div class="grp" id="filter" role="group" aria-label="Versões"></div>
+  <div class="grp" id="model" role="group" aria-label="Mostrar o modelo"></div>
+  <label>Estado da versão <select id="scenario"></select></label>
+</div>
+<div class="cols" id="cols"></div>
+<p class="hint">Uma versão nova entra aqui com um nome que diz o que mudou; a versão que você viu nunca é sobrescrita. Os números de textos pendentes, álbuns e datas são de exemplo; os lugares onde o nome aparece e os títulos das abas são os de hoje, lidos do código.</p>
+<script>
+// The screen of today.
+const CURRENT = { name: 'Referência · o Painel de hoje', say: 'A barra feita à mão (Textos, Caixa, Funções · depois, Receitas da Mistura), aberta em Textos. Sem visão geral e sem telas de identidade, ícone ou arquivo.', file: 'prototype-v1.html', fixed: 's=ref' };
+// Newest first. `old: true` on every version that is not one of the last two.
+const VERSIONS = [
+  { id: 'v1', name: 'v1 · Nova', say: 'O casco do kit na pele do The Album Blender: menu lateral com Visão geral, Texto em arquivo (.md), Identidade e marca, Ícone e aba, Topo e menu (talvez) e as seções de hoje. Ficam o português e o inglês lado a lado, «Descartar», o conflito entre versões e a aprovação em lote.', file: 'prototype-v1.html' },
+];
+// The pattern to follow: the professional admin (MJRPpersonal), the screen that matches the chosen state.
+const MODEL = { name: 'Modelo · o admin do site profissional', say: 'Content Ops, recriado do código do kit (KitApp) e do pro-schema.ts, na pele dele. Não é uma captura: a forma é a real; os valores dentro dos campos e as contagens são de exemplo.', file: 'prototype-v1.html' };
+const MODEL_OF = { overview: 'model-overview', file: 'model-file', identity: 'model-identity', tab: 'model-tab', menu: 'model-menu' };
+const SCENARIOS = [
+  ['overview', 'Visão geral: o que espera você', 'overview'], ['file', 'Texto em arquivo: baixar e enviar', 'file'], ['file-review', 'Arquivo enviado: o que muda e o que foi recusado', 'file'],
+  ['file-refused', 'Arquivo recusado: não é o arquivo de textos', 'file'], ['file-save-first', 'Há mudanças não salvas: salve antes de enviar', 'file'], ['file-done', 'Arquivo aplicado: no ar', 'file'],
+  ['identity', 'Identidade e marca', 'identity'], ['identity-unsaved', 'O nome mudado, ainda não salvo', 'identity'], ['identity-confirm', 'Salvar: o que vai ao ar', 'identity'],
+  ['identity-saving', 'Salvando', 'identity'], ['identity-saved', 'Salvo e no ar', 'identity'], ['identity-conflict', 'Conflito: o nome mudou noutro aparelho', 'identity'],
+  ['tab', 'Ícone e aba', 'tab'], ['tab-unsaved', 'Ícone novo enviado, ainda não salvo', 'tab'], ['menu', 'Topo e menu (talvez)', 'menu'], ['menu-moved', 'Topo e menu: Playlists subiu, não salvo', 'menu'],
+  ['texts', 'Textos: a aprovação em lote', 'texts'], ['texts-conflict', 'Textos: conflito entre versões', 'texts'], ['crate', 'Caixa, no casco novo', 'crate'], ['recipes', 'Receitas da Mistura, no casco novo', 'recipes'],
+  ['phone-menu', 'Celular: o menu aberto', 'overview'], ['load-failed', 'Não carregou', 'overview'],
+];
+const WIDTHS = [[1280, 0.5], [390, 1]];
+const q = new URLSearchParams(location.hash.slice(1));
+let width = q.get('w') === '390' ? 390 : 1280, all = q.get('all') === '1', showModel = q.get('model') !== '0';
+let scenario = SCENARIOS.some((s) => s[0] === q.get('s')) ? q.get('s') : 'overview';
+
+const group = (id, items, current) => { document.getElementById(id).innerHTML = items.map(([value, label]) => `<button type="button" data-v="${value}" aria-pressed="${String(value) === String(current)}">${label}</button>`).join(''); };
+function draw() {
+  if (scenario === 'phone-menu') width = 390;
+  group('width', WIDTHS.map(([w]) => [w, w === 390 ? 'Celular · 390' : 'Computador · 1280']), width);
+  group('filter', [['last', 'Últimas duas'], ['all', 'Todas']], all ? 'all' : 'last');
+  group('model', [['1', 'Com o modelo'], ['0', 'Sem o modelo']], showModel ? '1' : '0');
+  document.getElementById('scenario').innerHTML = SCENARIOS.map(([id, label]) => `<option value="${id}" ${id === scenario ? 'selected' : ''}>${label}</option>`).join('');
+  const columns = 1 + VERSIONS.filter((v) => all || !v.old).length + (showModel ? 1 : 0);
+  const vw = document.documentElement.clientWidth;
+  const room = vw <= 700 ? vw - 32 : (vw - 32 - 18 * (columns - 1)) / columns;
+  const fitScale = Math.min(WIDTHS.find(([w]) => w === width)[1], Math.max(0.28, room / width));
+  const height = width === 390 ? 844 : 900;
+  const screen = SCENARIOS.find((s) => s[0] === scenario)[2];
+  const column = (item, hash) => {
+    const src = `${item.file}#${hash}&w=${width}&bare=1`;
+    const [title, mark] = item.name.split(' · ');
+    return `<section class="col" style="width:${Math.max(240, Math.round(width * fitScale))}px"><h2>${title}${mark ? ` <span class="mark">· ${mark}</span>` : ''}</h2><p class="say">${item.say}</p>
+      <div class="frame" style="width:${Math.round(width * fitScale)}px;height:${Math.round(height * fitScale)}px"><iframe title="${item.name}" loading="lazy" src="${src}" style="width:${width}px;height:${height}px;transform:scale(${fitScale})"></iframe></div>
+      <a href="${src.replace('&bare=1', '')}" target="_blank" rel="noopener">abrir sozinha ↗</a></section>`;
+  };
+  const versions = VERSIONS.filter((version) => all || !version.old);
+  document.getElementById('cols').innerHTML = column(CURRENT, CURRENT.fixed) + versions.map((version) => column(version, `s=${scenario}`)).join('')
+    + (showModel ? column(MODEL, `s=${MODEL_OF[screen] || 'model-overview'}`) : '');
+  history.replaceState(null, '', `#s=${scenario}&w=${width}${all ? '&all=1' : ''}${showModel ? '' : '&model=0'}`);
+}
+document.getElementById('width').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { width = Number(b.dataset.v); if (width === 1280 && scenario === 'phone-menu') scenario = 'overview'; draw(); } });
+document.getElementById('filter').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { all = b.dataset.v === 'all'; draw(); } });
+document.getElementById('model').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { showModel = b.dataset.v === '1'; draw(); } });
+document.getElementById('scenario').addEventListener('change', (e) => { scenario = e.target.value; draw(); });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
+draw();
+</script>
+</body>
+</html>

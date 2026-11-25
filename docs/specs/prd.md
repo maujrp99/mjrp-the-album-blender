@@ -241,6 +241,7 @@ serves:: [[ROADMAP#^OUT-04]] ^EP-10
 ![[S-63-use-the-album-blender-in-my-language]]
 
 ![[S-64-edit-the-site-content-from-an-admin]]
+![[S-82-manage-the-app-identity-from-the-admin]]
 
 ![[S-65-keep-the-site-screens-on-one-framework]]
 
