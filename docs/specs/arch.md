@@ -1160,15 +1160,17 @@ Uma função que o dono liga e desliga no CMS vive num módulo próprio, atrás 
 
 | Função | O módulo atrás do registro | Quem pede à porta |
 |---|---|---|
-| `discogsValues` | `features/discogs/` (`index.js`, `InventoryValueService.js`: o leitor dos valores) | `services/inventory/GatedInventoryValues.js`, quando o inventário abre |
+| `discogsValues` | `features/discogs/` (`index.js`; `InventoryValueService.js`, o leitor dos valores; `pieces.tsx` e `valueBodies.tsx`, tudo o que a função desenha nas telas) | `services/inventory/GatedInventoryValues.js`, quando o inventário abre |
 | `usageMeasurement` | `services/usage/posthogAdapter.js` (e a biblioteca do PostHog) | `app.js`, que entrega a porta ao `usageWiring.js` |
 | `portugueseForAll` | nenhum | ninguém ainda |
 
-**O que ainda não está atrás do registro.** As peças de tela que desenham um valor do Discogs, os modelos que misturam o valor escrito e a leitura, e a frase do rodapé (ainda na página, escondida) são escondidas pela chave mas baixadas com o inventário: 17 arquivos, listados um a um no sensor, numa lista que só encolhe.
+**As peças de tela vêm com o módulo.** O que a função desenha (os avisos dos valores, o crédito, a origem de um valor lido no cartão, na lista e no telefone, os corpos da seção «Estimated value» da janela do álbum, o que as folhas do telefone dizem de um valor lido, a frase do rodapé, a loja Discogs de «Onde comprar») mora em `features/discogs/pieces.tsx` e `valueBodies.tsx`. A tela guarda só o **lugar**: lê as peças em `stores/featureModules.js` (estado puro; a porta põe o módulo ali quando a função liga e o tira quando não está ligada; os componentes leem por `react-bridge/useFeaturePieces.ts`) e, sem elas, não desenha nada, nem caixa escondida. Uma tela só importa das peças o tipo (`import type`), que não deixa código.
+
+**O que ainda não está atrás do registro.** A rodada de «Update values» no controlador (`controllers/InventoryValues.js`), os modelos de um valor e de uma rodada (`models/inventoryValue.js`, `inventoryCard.js`, `inventoryValueRun.js`), os textos deles (`i18n/inventoryTexts.js` e as entradas dos dicionários) e o campo `discogsReading` no serviço do inventário são baixados com o inventário com a chave ligada ou não; nada deles desenha. Estão listados um a um no sensor, numa lista que só encolhe.
 
 **O Painel** (`screens/admin/SwitchesSection.tsx`, `useSwitches.ts`, `switchesStore.ts`) grava `published/site` pelo `shared/data/PublishedSiteRepository.js`: uma transação, `rev` em sequência, o valor anterior em `previous`, quem salvou em `cmsWork/save_site`.
 
-**Sensores.** `test/architecture/featuresBehindTheRegistry.test.js` (o registro é só dados; o módulo de uma função só pelo `import()` do registro; só a porta chama o `import()`; as funções e o Painel fora da pré-carga; a lista de exceções do Discogs só encolhe), `usageBehindThePort.test.js` (o adaptador só pelo registro) e, no navegador real, `test/visual/discogsOffLeavesNoTrace.mjs` (com o Discogs desligado, nenhuma marca na página e nenhum pedido do arquivo da função; evidência em `reports/evidence/F93/browser-proof.txt`).
+**Sensores.** `test/architecture/featuresBehindTheRegistry.test.js` (o registro é só dados; o módulo de uma função só pelo `import()` do registro; só a porta chama o `import()`; as funções e o Painel fora da pré-carga; a lista de exceções do Discogs só encolhe), `usageBehindThePort.test.js` (o adaptador só pelo registro) e, no navegador real, `test/visual/discogsOffLeavesNoTrace.mjs` (com o Discogs desligado, nenhuma marca na página e nenhum pedido do arquivo da função; evidência em `reports/evidence/F93/browser-proof.txt`) e `test/visual/switchesOnTheEmulator.mjs` (com conta de administrador nos emuladores locais e um inventário com álbuns: ligar e desligar pelo Painel, e o inventário segue; `reports/evidence/F93/browser-proof-signed-in.txt`; roda com `firebase emulators:exec --config firebase.proof.json`).
 
 ## A fonte de valor do Discogs e o seu interruptor (F75) — construída no ramo
 

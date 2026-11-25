@@ -29,8 +29,9 @@ const codeOf = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[
  * The files outside features/discogs/ whose CODE still names Discogs. The reader of the values and the pieces the screens
  * draw (the notices, the credit, the origin of a value on a card and on a row, the sentence of the footer, the store of
  * «Where to buy») are in the module of the feature; a screen keeps only the PLACE, which asks stores/featureModules.js for
- * the pieces and draws nothing without them. What is still code of Discogs outside the module: the window of an album and
- * the sheets of the phone, the models and the run. Each line says what is left there. ONLY SHRINKS.
+ * the pieces and draws nothing without them. What is still code of Discogs outside the module, and downloaded with the
+ * inventory whatever the switch says: the run of «Update values» in the controller, the models of a value and of a run, and
+ * their texts. Each line says what is left there. ONLY SHRINKS.
  */
 const DISCOGS_STILL_OUTSIDE = [
     'controllers/InventoryValues.js', // the run of «Update values» and the readings, with the written values and the currency
@@ -42,12 +43,12 @@ const DISCOGS_STILL_OUTSIDE = [
     'screens/inventory/Inventory.tsx', // only the places: the notices and the sentence are pieces of the feature
     'screens/inventory/Totals.tsx', // only the place: the credit is a piece of the feature
     'screens/inventory/phone/PhoneRow.tsx', // only the place: the origin of a read value is said by the pieces of the feature
-    'screens/inventory/phone/Sheets.tsx', // the credit in the sheets of the phone
+    'screens/inventory/phone/Sheets.tsx', // only the places: what the sheets say of a read value is a piece of the feature
     'screens/inventory/types.ts', // the shape of what the screen is given
     'services/inventory/InventoryService.js', // keeps the reading in the item (the database's field is `discogsReading`)
     'shell/Footer.tsx', // only the place: the sentence is a piece of the feature, not in the page until the values are on
     'stores/discogsNotice.js', // whether that sentence shows
-    'ui/inventoryItem/ValueSection.tsx' // the value of an album in its window
+    'ui/inventoryItem/ValueSection.tsx' // only the places: the bodies of a read value are pieces of the feature (and the name of one text)
 ]
 
 describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
@@ -75,7 +76,7 @@ describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
         expect(reaching).toEqual([])
         expect(offenders(outside, (specifier, file) => toModule(specifier, file) && file !== REGISTRY && !/\/pieces$/.test(specifier))).toEqual([])
         expect(read(REGISTRY)).toMatch(/import\(\s*'\.\/discogs\/index\.js'\s*\)/)
-        expect(listJs('features/discogs').sort()).toEqual(['features/discogs/InventoryValueService.js', 'features/discogs/index.js', 'features/discogs/pieces.tsx'])
+        expect(listJs('features/discogs').sort()).toEqual(['features/discogs/InventoryValueService.js', 'features/discogs/index.js', 'features/discogs/pieces.tsx', 'features/discogs/valueBodies.tsx'])
     })
 
     it('the adapter of the measurement is reached only through the registry', () => {

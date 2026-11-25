@@ -13,6 +13,7 @@ import { DISCOGS_CREDIT, SourceState, readOnText } from '../../models/inventoryV
 import { discogsHint, lowestPricesNote, readingNotice, waitingNotice } from '../../i18n/inventoryTexts.js'
 import { kindWordOf } from '../../models/inventoryCard.js'
 import { safeUrl } from '../../utils/safeUrl.js'
+import { FoldCredit, SheetValue, SheetValues, foldOrigin, valueBodies } from './valueBodies'
 
 /** What the pieces are given, in the words they use of it (the inventory screen's own types hold more). */
 interface ItemValue { release?: { url?: string } | null; [more: string]: unknown }
@@ -150,7 +151,8 @@ const buyStore = Object.freeze({
 })
 
 export const pieces = Object.freeze({
-    FooterNotice, ScreenNotice, Notices, PhoneNotices, SellerSettings, TotalsCredit, PhoneTotalsCredit, CardOrigin, rowLine, phoneOrigin, buyStore
+    FooterNotice, ScreenNotice, Notices, PhoneNotices, SellerSettings, TotalsCredit, PhoneTotalsCredit, CardOrigin, rowLine, phoneOrigin, buyStore,
+    valueBodies, foldOrigin, FoldCredit, SheetValue, SheetValues
 })
 
 export type DiscogsPieces = typeof pieces
