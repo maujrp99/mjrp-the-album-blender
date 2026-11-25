@@ -6,7 +6,7 @@
  */
 import { textOf } from '../../ui/admin-kit/index'
 import { t } from '../../i18n/t.js'
-import { Card, NamedFields } from './NamedFields'
+import { NamedFields } from './NamedFields'
 import { SaveBar } from './SaveBar'
 import type { RowDeps } from './TextRow'
 import { LOCALES } from './model'
@@ -30,24 +30,29 @@ function TabSample({ title, locale }: { title: string; locale: string }) {
     )
 }
 
-export function TabSection({ panel, deps }: { panel: Panel; deps: RowDeps }) {
+/** Card 1, «Título da aba»: the title as a field with a name, and the sample of the tab in each language. */
+export function TabTitle({ panel, deps }: { panel: Panel; deps: RowDeps }) {
     return (
-        <>
+        <div data-block="tab-title">
             <SaveBar panel={panel} />
-            <Card id="tab-title" n={1} title={t('admin.tab.titleBlock')} hint={t('admin.tab.titleHint')}>
-                <NamedFields texts={[{ key: TAB_TITLE, label: t('admin.tab.titleBlock') }]} panel={panel} deps={deps} />
-                {LOCALES.map((locale) => <TabSample key={locale} locale={locale} title={textOf(panel.values, TAB_TITLE, locale)} />)}
-            </Card>
-            <Card id="tab-icon" n={2} title={t('admin.tab.icon.title')} hint={t('admin.tab.icon.hint')}>
-                <div className="cms-mark"><img src={ICON} alt={t('admin.tab.icon.alt')} width={64} height={64} /><p className="ak-hint">{t('admin.tab.icon.delivery')}</p></div>
-            </Card>
-            <Card id="tab-when" n={3} title={t('admin.tab.when.title')}>
-                <ul className="cms-when">
-                    <li data-when="title">{t('admin.tab.when.saved')}</li>
-                    <li data-when="icon">{t('admin.tab.when.icon')}</li>
-                    <li data-when="others">{t('admin.tab.when.others')}</li>
-                </ul>
-            </Card>
-        </>
+            <NamedFields texts={[{ key: TAB_TITLE, label: t('admin.tab.titleBlock') }]} panel={panel} deps={deps} />
+            {LOCALES.map((locale) => <TabSample key={locale} locale={locale} title={textOf(panel.values, TAB_TITLE, locale)} />)}
+        </div>
+    )
+}
+
+/** Card 2, «O ícone»: the icon of today. */
+export function TabIcon() {
+    return <div className="cms-mark" data-block="tab-icon"><img src={ICON} alt={t('admin.tab.icon.alt')} width={64} height={64} /><p className="ak-hint">{t('admin.tab.icon.delivery')}</p></div>
+}
+
+/** Card 3, «Quando vale». */
+export function TabWhen() {
+    return (
+        <ul className="cms-when" data-block="tab-when">
+            <li data-when="title">{t('admin.tab.when.saved')}</li>
+            <li data-when="icon">{t('admin.tab.when.icon')}</li>
+            <li data-when="others">{t('admin.tab.when.others')}</li>
+        </ul>
     )
 }

@@ -14,7 +14,7 @@ import { useMemo, useState } from 'react'
 import { textOf, type KitValues } from '../../ui/admin-kit/index'
 import { t, tPlural } from '../../i18n/t.js'
 import wordmarkUrl from '../../../splash/wordmark.jpg'
-import { Card, NamedFields } from './NamedFields'
+import { NamedFields } from './NamedFields'
 import { SaveBar } from './SaveBar'
 import type { RowDeps } from './TextRow'
 import { screenOf, type Locale } from './model'
@@ -39,13 +39,15 @@ export function handWritten(values: KitValues, saved: KitValues, locale: Locale 
     })
 }
 
-function Places({ panel, locale, onOpen }: { panel: Panel; locale: Locale; onOpen: (screen: string) => void }) {
+/** Card 2, «Onde o nome aparece»: the places, read from the texts, and how each follows the name. */
+export function IdentityPlaces({ panel, locale, onOpen }: { panel: Panel; locale: Locale; onOpen: (screen: string) => void }) {
     const [all, setAll] = useState(false)
     const places = useMemo(() => handWritten(panel.values, panel.saved, locale), [panel.values, panel.saved, locale])
     const shown = all ? places : places.slice(0, SHOWN)
     const count = NAME_KEYS.length + places.length + CODE_PLACES.length
     return (
-        <Card id="name-places" n={2} title={t('admin.identity.places.title')} hint={tPlural('admin.identity.places.count', count, { count })}>
+        <div data-block="name-places">
+            <p className="ak-hint" data-places-count={count}>{tPlural('admin.identity.places.count', count, { count })}</p>
             <ul className="cms-places">
                 {NAME_KEYS.map((key) => (
                     <li key={key} data-place={key} data-how="follows"><b>{t(`admin.identity.place.${key}`)}</b><span>{textOf(panel.values, key, locale)}</span><em className="ak-badge accent">{t('admin.identity.how.follows')}</em></li>
@@ -61,22 +63,22 @@ function Places({ panel, locale, onOpen }: { panel: Panel; locale: Locale; onOpe
                     <li key={id} data-place={id} data-how="code"><b>{t(`admin.identity.code.${id}`)}</b><span>{t('admin.identity.code.note')}</span><em className="ak-badge">{t('admin.identity.how.code')}</em></li>
                 ))}
             </ul>
-        </Card>
+        </div>
     )
 }
 
-export function IdentitySection({ panel, deps, locale, onOpenTexts }: { panel: Panel; deps: RowDeps; locale: Locale; onOpenTexts: (screen: string) => void }) {
+/** Card 1, «O nome do app»: the two texts that are the name, as fields with a name; the screen's «Descartar · Salvar» goes to the top bar from here. */
+export function IdentityName({ panel, deps }: { panel: Panel; deps: RowDeps }) {
     const names = NAME_KEYS.map((key) => ({ key, label: t(`admin.identity.place.${key}`) }))
     return (
-        <>
+        <div data-block="app-name">
             <SaveBar panel={panel} />
-            <Card id="app-name" n={1} title={t('admin.identity.name.title')} hint={t('admin.identity.name.hint')}>
-                <NamedFields texts={names} panel={panel} deps={deps} />
-            </Card>
-            <Places panel={panel} locale={locale} onOpen={onOpenTexts} />
-            <Card id="mark" n={3} title={t('admin.identity.mark.title')} hint={t('admin.identity.mark.hint')}>
-                <div className="cms-mark"><img className="cms-wordmark" src={wordmarkUrl} alt={t('admin.identity.mark.alt')} width={300} height={50} /><p className="ak-hint">{t('admin.identity.mark.delivery')}</p></div>
-            </Card>
-        </>
+            <NamedFields texts={names} panel={panel} deps={deps} />
+        </div>
     )
+}
+
+/** Card 3, «A marca»: the image of the name, as the site has it. */
+export function IdentityMark() {
+    return <div className="cms-mark" data-block="mark"><img className="cms-wordmark" src={wordmarkUrl} alt={t('admin.identity.mark.alt')} width={300} height={50} /><p className="ak-hint">{t('admin.identity.mark.delivery')}</p></div>
 }

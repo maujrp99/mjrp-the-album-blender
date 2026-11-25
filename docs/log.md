@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:35] step — F100: «Nesta tela» nas telas novas e o selo do contador no menu (UAT-336)
+**Branch:** claude/f100-admin-identity-kit
+
+As duas sobras da UAT-336. **«Nesta tela» (ADM-05):** as quatro telas novas (Texto em arquivo, Identidade e marca, Ícone e aba, Topo e menu) passam a ser cartões numerados que o próprio kit desenha (o número, o título, a linha embaixo, o respiro dele), cada um com uma peça do Painel dentro, e por isso ganham o índice do kit, «Nesta tela», à esquerda dos cartões (some no celular e em tela com menos de dois cartões, como no kit). **O selo do contador (ADM-08):** «Textos» no menu leva o número do que espera o dono num selo ao lado do nome, não mais «Textos · 12» em texto.
+[revisável] O selo entra no menu do kit por um portal do React (como as teclas da barra do topo): o kit 1.0.1 só aceita texto no nome de uma entrada. **Textos, Caixa e Receitas da Mistura não viraram cartões numerados** (CRT-01 e RCP-01 do protótipo): cada uma continua uma peça só, com o desenho de hoje, e sem «Nesta tela»; partir a Caixa e as Receitas em cartões mexe em telas que o juiz conferiu funcionando, e fica para decidir.
+Conferido: `test/screens/admin` e `test/architecture` passando (560), com os casos novos em `TextsPanel.test.tsx` («Nesta tela») e `CratePanel.test.tsx` (o selo); typecheck e eslint sem erro.
+
 ## [2026-11-25 13:31] step — F100: «Última publicação» na Visão geral, do que o Painel já registra (UAT-334)
 **Branch:** claude/f100-admin-identity-kit
 

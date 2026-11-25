@@ -334,8 +334,9 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms .ak-top > .cms-bar .cms-bar-info span { display: none; }
 .cms .ak-top h1 small { max-width: 78ch; font-family: inherit; font-size: 12.5px; line-height: 1.35; }
 /* UAT-333: the piece of the Painel that fills a section is not one more card around the cards; a card of the Painel has the kit's own padding. */
-.cms .ak-blk:not(.cms-card) { padding: 0; border: 0; background: none; box-shadow: none; }
-.cms .ak-blk:not(.cms-card) > .ak-fields { padding: 0; }
+.cms .ak-blk:not(.cms-card):not(:has(> .ak-blk-h)) { padding: 0; border: 0; background: none; box-shadow: none; }
+.cms .ak-blk:not(.cms-card):not(:has(> .ak-blk-h)) > .ak-fields { padding: 0; }
+.cms .ak-nav a .cms-n { margin-left: auto; }
 .cms .cms-card { margin-bottom: 14px; }
 .cms .cms-card > .ak-fields { display: grid; gap: 12px; padding: 14px 16px 16px; }
 /* UAT-332: a text edited as a field with a name: the name, and English and Portuguese side by side. */

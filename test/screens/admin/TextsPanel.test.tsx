@@ -347,7 +347,7 @@ describe('the overview of the Painel on the shell of the kit (F100, REQ-01)', ()
         expect(area('switches')).toEqual(['Switches · later', 'Not built yet']) // nothing to open
         await click('[data-act="approve-in-texts"]')
         expect(props.went.at(-1)).toEqual({ path: 'texts', itemId: 'albums', replace: true })
-        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Texts · 2')
+        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.firstChild?.textContent).toBe('Texts')
         expect(app.querySelectorAll('.cms-row').length).toBeGreaterThan(0)
     })
 
@@ -424,6 +424,30 @@ describe('«Descartar · Salvar» in the top bar, at the same place on every scr
         await click('.ak-top [data-act="save"]')
         expect(app.querySelector('.ak-pad [data-state="confirm"]')).not.toBeNull()
         expect(app.querySelector('.ak-top [data-state="confirm"]')).toBeNull()
+    })
+})
+
+describe('«Nesta tela»: the kit draws the numbered cards of the new screens and their index (F100, UAT-336; ADM-05)', () => {
+    const cards = (app: HTMLElement) => [...app.querySelectorAll('.ak-blk > .ak-blk-h')].map((head) => `${head.querySelector('.ak-num')?.textContent} ${head.querySelector('b')?.textContent}`)
+
+    it('each new screen is numbered cards of the kit, and the index «On this screen» lists them', async () => {
+        const expected = {
+            file: ['1 Download', '2 Send'],
+            identity: ["1 The app's name", '2 Where the name shows', '3 The mark'],
+            tab: ['1 Title of the tab', '2 The icon', '3 When it counts'],
+            menu: ['1 The order of the menu', '2 The names', '3 How it reads'],
+        }
+        for (const [section, titles] of Object.entries(expected)) {
+            const { app } = await show({ section: section as 'file' })
+            expect(cards(app), section).toEqual(titles)
+            expect([...app.querySelectorAll('.ak-ix a')].map((entry) => entry.textContent), section).toEqual(titles.map((title) => title.slice(2)))
+            await open?.leave(); open = null
+        }
+    })
+
+    it('«Texts», the crate and the recipes keep their own layout: one piece, no card of the kit around it', async () => {
+        const { app } = await show()
+        expect(cards(app)).toEqual([])
     })
 })
 

@@ -15,17 +15,18 @@ import { t, tPlural } from '../../i18n/t.js'
 import { useLocale } from '../../react-bridge/useLocale'
 import { downloadFile } from '../../utils/downloadFile.js'
 import { CrateSection, CrateSource } from './CratePanel'
-import { FileSection } from './FileSection'
-import { IdentitySection } from './IdentitySection'
-import { MenuSection } from './MenuSection'
+import { FileDownload, FileUpload } from './FileSection'
+import { IdentityMark, IdentityName, IdentityPlaces } from './IdentitySection'
+import { MenuNames, MenuOrder, MenuPreview } from './MenuSection'
 import { RecipesSection, RecipesSource } from './RecipesPanel'
-import { TabSection } from './TabSection'
+import { TabIcon, TabTitle, TabWhen } from './TabSection'
 import { SaveBar } from './SaveBar'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
 import { TopBarContext } from './TopKeys'
 import type { LastSave } from './kitPorts'
 import { STOP_KEY } from './MenuSection'
 import { TAB_TITLE } from './TabSection'
+import { createPortal } from 'react-dom'
 import { screensOf, type Locale } from './model'
 import { useCrate, type Crate } from './useCrate'
 import { useIdentity, type Identity } from './useIdentity'
@@ -45,12 +46,30 @@ const pieceOf = (id: string, title: string, menuTitle: string, subtitle?: string
     id, path: id, title, menuTitle, ...(subtitle ? { subtitle } : {}), blocks: [{ id, title: '', elements: [{ kind: 'custom', id }] }],
 })
 
-/** The schema the shell is built from: one entry per section; «Textos» carries how many Portuguese texts wait for the owner. */
-export function panelSchema(waiting: number): KitSchema {
+/**
+ * The numbered cards of a new screen, in order: each is a block the KIT draws (the number, the title, the line under it, its
+ * own padding) with one piece of the Painel inside, so the kit's own index, «Nesta tela», lists them (ADM-05).
+ * The card's id, the word of its title and, when it has one, of the line under it.
+ */
+const CARDS: Partial<Record<typeof MENU[number], ReadonlyArray<readonly [string, string, string?]>>> = {
+    file: [['file-download', 'admin.file.download.title'], ['file-upload', 'admin.file.upload.title', 'admin.file.upload.hint']],
+    identity: [['app-name', 'admin.identity.name.title', 'admin.identity.name.hint'], ['name-places', 'admin.identity.places.title'], ['mark', 'admin.identity.mark.title', 'admin.identity.mark.hint']],
+    tab: [['tab-title', 'admin.tab.titleBlock', 'admin.tab.titleHint'], ['tab-icon', 'admin.tab.icon.title', 'admin.tab.icon.hint'], ['tab-when', 'admin.tab.when.title']],
+    menu: [['menu-order', 'admin.menu.order.title', 'admin.menu.order.hint'], ['menu-names', 'admin.menu.names.title', 'admin.menu.names.hint'], ['menu-preview', 'admin.menu.preview.title', 'admin.menu.preview.hint']],
+}
+
+const cardsOf = (section: KitSection, cards: ReadonlyArray<readonly [string, string, string?]>): KitSection => ({
+    ...section,
+    blocks: cards.map(([id, title, hint], index) => ({ id, number: String(index + 1), title: t(title), ...(hint ? { subtitle: t(hint) } : {}), elements: [{ kind: 'custom' as const, id }] })),
+})
+
+/** The schema the shell is built from: one entry per section, in the order of the menu. */
+export function panelSchema(): KitSchema {
     const sections = MENU.map((id) => {
         const name = t(`admin.nav.${id}`)
         if (id === 'switches') return pieceOf(id, name, name)
-        return pieceOf(id, t(`admin.${id}.title`), id === 'texts' && waiting > 0 ? `${name} · ${waiting}` : name, t(`admin.${id}.lead`))
+        const section = pieceOf(id, t(`admin.${id}.title`), name, t(`admin.${id}.lead`))
+        return CARDS[id] ? cardsOf(section, CARDS[id]) : section
     })
     // The menu follows what the Painel read, not the kit's own content (empty here): the count is the Painel's.
     return { name: t('admin.nav.label'), languages: ['en'], states: {}, sections, arrange: () => sections }
@@ -220,17 +239,28 @@ export function PanelShell(props: PanelProps) {
     useEffect(() => guardLeave?.(() => draft.unsaved > 0), [guardLeave, draft])
     const screens = useMemo(() => (panel.phase === 'ready' ? screensOf(panel.values) : []), [panel.phase, panel.values])
     const waiting = screens.reduce((sum, entry) => sum + entry.waiting, 0)
-    const schema = panelSchema(waiting)
+    const schema = panelSchema()
     const language: Locale = locale === 'pt' ? 'pt' : 'en'
     // every section but the crate and the recipes works on the texts that were read
     const phase = section === 'crate' ? crate.phase : section === 'recipes' ? recipes.phase : section === 'switches' ? 'ready' : panel.phase
     const openTexts = (screen: string) => ports.navigation.go({ path: TEXTS_PATH, itemId: screen }, { replace: true })
     const rows = { ...props, ports }
+    const fileDeps = { ...rows, saveFile: props.saveFile ?? ((name: string, content: string) => downloadFile(name, content, 'text/markdown;charset=utf-8')) }
+    const first = (piece: ReactNode) => () => (panel.phase === 'ready' ? piece : <Gate panel={panel} />)
+    const rest = (piece: ReactNode) => () => (panel.phase === 'ready' ? piece : null)
     const extensions: Record<string, KitExtension> = {
-        file: () => (panel.phase === 'ready' ? <FileSection panel={panel} deps={{ ...rows, saveFile: props.saveFile ?? ((name, content) => downloadFile(name, content, 'text/markdown;charset=utf-8')) }} /> : <Gate panel={panel} />),
-        menu: () => (panel.phase === 'ready' ? <MenuSection panel={panel} identity={identity} deps={rows} /> : <Gate panel={panel} />),
-        tab: () => (panel.phase === 'ready' ? <TabSection panel={panel} deps={rows} /> : <Gate panel={panel} />),
-        identity: () => (panel.phase === 'ready' ? <IdentitySection panel={panel} deps={rows} locale={language} onOpenTexts={openTexts} /> : <Gate panel={panel} />),
+        // the pieces of the new screens, one per card (CARDS); only the first of a screen says the read is going or failed
+        'file-download': first(<FileDownload panel={panel} deps={fileDeps} />),
+        'file-upload': rest(<FileUpload panel={panel} deps={fileDeps} />),
+        'app-name': first(<IdentityName panel={panel} deps={rows} />),
+        'name-places': rest(<IdentityPlaces panel={panel} locale={language} onOpen={openTexts} />),
+        mark: rest(<IdentityMark />),
+        'tab-title': first(<TabTitle panel={panel} deps={rows} />),
+        'tab-icon': rest(<TabIcon />),
+        'tab-when': rest(<TabWhen />),
+        'menu-order': first(<MenuOrder panel={panel} identity={identity} />),
+        'menu-names': rest(<MenuNames panel={panel} identity={identity} deps={rows} />),
+        'menu-preview': rest(<MenuPreview panel={panel} identity={identity} />),
         texts: () => (
             <>
                 <Lead>{panel.phase === 'ready' && <SiteLine state={props.siteState(language)} />}</Lead>
@@ -271,12 +301,16 @@ export function PanelShell(props: PanelProps) {
     const [root, setRoot] = useState<HTMLDivElement | null>(null)
     const [bar, setBar] = useState<Element | null>(null)
     useLayoutEffect(() => setBar(root?.querySelector('.ak-top') ?? null), [root])
+    // «Textos» in the menu carries how many Portuguese texts wait for the owner, as a badge beside the name (ADM-08): the same portal as the keys
+    const [textsLink, setTextsLink] = useState<Element | null>(null)
+    useLayoutEffect(() => setTextsLink(root?.querySelector('.ak-nav a[href$="/texts"]') ?? null), [root])
     return (
         <div ref={setRoot} className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}>
             <TopBarContext.Provider value={bar}>
                 <KitApp schema={schema} ports={ports} brand={{ name: t('admin.shell.brand'), small: `${t('admin.shell.small')} · ${window.location.host}` }} group={t('admin.shell.group')}
                     foot={<Foot signOut={props.signOut} />} overview={{ title: t('admin.overview.title'), subtitle: t('admin.overview.subtitle'), lead }}
                     extensions={extensions} tone="night" onTone={() => {}} />
+                {textsLink && waiting > 0 && createPortal(<span className="cms-n" data-menu-count={waiting} title={t('admin.tag.pending')}>{waiting}</span>, textsLink)}
             </TopBarContext.Provider>
         </div>
     )

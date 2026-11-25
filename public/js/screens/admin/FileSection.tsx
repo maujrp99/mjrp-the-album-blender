@@ -80,11 +80,24 @@ function Review({ sent, picks, onPick, onApply, onCancel }: {
     )
 }
 
-export function FileSection({ panel, deps }: { panel: Panel; deps: FileDeps }) {
-    const [sent, setSent] = useState<Sent>({ step: 'none' })
-    const [picks, setPicks] = useState<Record<string, Pick2>>({})
+/** Card 1, «Baixar»: every text saved, as one file. */
+export function FileDownload({ panel, deps }: { panel: Panel; deps: FileDeps }) {
     const count = useMemo(() => Object.keys(panel.values).length, [panel.values])
     const screens = useMemo(() => new Set(Object.keys(panel.values).map((key) => key.split('.')[0])).size, [panel.values])
+    return (
+        <div data-block="file-download">
+            <SaveBar panel={panel} />
+            <p data-file-count={count}>{t('admin.file.download.count', { count, screens })}</p>
+            <p className="ak-hint">{t('admin.file.download.hint')}</p>
+            <button type="button" className="ak-btn pri" data-act="file-download" onClick={() => deps.saveFile(FILE_NAME, writeTextsFile(panel.saved))}>{t('admin.file.download.go')}</button>
+        </div>
+    )
+}
+
+/** Card 2, «Enviar»: the file sent, checked, and what it changes, before anything counts. */
+export function FileUpload({ panel, deps }: { panel: Panel; deps: FileDeps }) {
+    const [sent, setSent] = useState<Sent>({ step: 'none' })
+    const [picks, setPicks] = useState<Record<string, Pick2>>({})
     const unsaved = panel.unsaved.length
     const english = (key: string) => panel.stored?.sources.code.en[key]
 
@@ -106,23 +119,16 @@ export function FileSection({ panel, deps }: { panel: Panel; deps: FileDeps }) {
     }
 
     return (
-        <>
-            <SaveBar panel={panel} />
-            <Card id="file-download" n={1} title={t('admin.file.download.title')} hint={t('admin.file.download.count', { count, screens })}>
-                <p className="ak-hint">{t('admin.file.download.hint')}</p>
-                <button type="button" className="ak-btn pri" data-act="file-download" onClick={() => deps.saveFile(FILE_NAME, writeTextsFile(panel.saved))}>{t('admin.file.download.go')}</button>
-            </Card>
-            <Card id="file-upload" n={2} title={t('admin.file.upload.title')} hint={t('admin.file.upload.hint')}>
-                {unsaved > 0 && sent.step !== 'applied' && <div className="ak-notice warn" role="status" data-file="save-first">{tPlural('admin.file.saveFirst', unsaved, { count: unsaved })}</div>}
-                <label className="ak-btn pri" data-act="file-upload" aria-disabled={unsaved > 0 || undefined}>
-                    {t('admin.file.upload.go')}
-                    <input type="file" className="ak-vh" accept=".md,text/markdown,text/plain" disabled={unsaved > 0}
-                        onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void read(file) }} />
-                </label>
-                {sent.step === 'refused' && <div className="ak-notice err" role="alert" data-file="refused"><b>{t('admin.file.notSent.title')}</b> {t('admin.file.notSent.body', { name: sent.name })}</div>}
-                {sent.step === 'applied' && <div className="ak-notice" role="status" data-file="applied">{tPlural('admin.file.applied', sent.count, { count: sent.count })}</div>}
-            </Card>
+        <div data-block="file-upload">
+            {unsaved > 0 && sent.step !== 'applied' && <div className="ak-notice warn" role="status" data-file="save-first">{tPlural('admin.file.saveFirst', unsaved, { count: unsaved })}</div>}
+            <label className="ak-btn pri" data-act="file-upload" aria-disabled={unsaved > 0 || undefined}>
+                {t('admin.file.upload.go')}
+                <input type="file" className="ak-vh" accept=".md,text/markdown,text/plain" disabled={unsaved > 0}
+                    onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void read(file) }} />
+            </label>
+            {sent.step === 'refused' && <div className="ak-notice err" role="alert" data-file="refused"><b>{t('admin.file.notSent.title')}</b> {t('admin.file.notSent.body', { name: sent.name })}</div>}
+            {sent.step === 'applied' && <div className="ak-notice" role="status" data-file="applied">{tPlural('admin.file.applied', sent.count, { count: sent.count })}</div>}
             {sent.step === 'review' && <Review sent={sent} picks={picks} onPick={(id, pick) => setPicks((now) => ({ ...now, [id]: pick }))} onApply={apply} onCancel={() => setSent({ step: 'none' })} />}
-        </>
+        </div>
     )
 }

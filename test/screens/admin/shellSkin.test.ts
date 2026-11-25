@@ -25,7 +25,7 @@ describe('the skin of the Painel on the shell of the kit', () => {
     })
 
     it('the piece that fills a section is not one more card, and a card of the Painel has padding inside (UAT-333)', () => {
-        expect(css).toMatch(/\.cms \.ak-blk:not\(\.cms-card\) \{ padding: 0; border: 0; background: none;/)
+        expect(css).toMatch(/\.cms \.ak-blk:not\(\.cms-card\):not\(:has\(> \.ak-blk-h\)\) \{ padding: 0; border: 0; background: none;/)
         expect(css).toMatch(/\.cms \.cms-card > \.ak-fields \{[^}]*padding: 14px 16px 16px;/)
     })
 

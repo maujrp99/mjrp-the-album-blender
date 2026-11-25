@@ -8,7 +8,7 @@
  */
 import { textOf } from '../../ui/admin-kit/index'
 import { t } from '../../i18n/t.js'
-import { Card, NamedFields } from './NamedFields'
+import { NamedFields } from './NamedFields'
 import { IdentityMessage, SaveBar, extraOf } from './SaveBar'
 import type { RowDeps } from './TextRow'
 import { LOCALES } from './model'
@@ -56,28 +56,32 @@ function Order({ panel, identity }: { panel: Panel; identity: Identity }) {
     )
 }
 
-export function MenuSection({ panel, identity, deps }: { panel: Panel; identity: Identity; deps: RowDeps }) {
-    // a stop is named by the name the code gave it: «Create», «Albums»…
-    const stops = identity.value.order.map((stop) => ({ key: STOP_KEY[stop], label: t('admin.menu.stop', { name: panel.stored?.sources.code.en[STOP_KEY[stop]] ?? stop }) }))
+/** Card 1, «A ordem do menu»; the screen's one «Descartar · Salvar» (the order and the names) goes to the top bar from here. */
+export function MenuOrder({ panel, identity }: { panel: Panel; identity: Identity }) {
     return (
-        <>
+        <div data-block="menu-order">
             <SaveBar panel={panel} extra={extraOf(identity)} />
             <IdentityMessage identity={identity} />
-            <Card id="menu-order" n={1} title={t('admin.menu.order.title')} hint={t('admin.menu.order.hint')}>
-                <Order panel={panel} identity={identity} />
-            </Card>
-            <Card id="menu-names" n={2} title={t('admin.menu.names.title')} hint={t('admin.menu.names.hint')}>
-                <NamedFields texts={stops} panel={panel} deps={deps} />
-            </Card>
-            <Card id="menu-preview" n={3} title={t('admin.menu.preview.title')} hint={t('admin.menu.preview.hint')}>
-                <div className="cms-barsample">
-                    {LOCALES.map((locale) => (
-                        <ol key={locale} data-bar-lang={locale} aria-label={t(`admin.lang.${locale}`)}>
-                            {identity.value.order.map((stop) => <li key={stop}>{textOf(panel.values, STOP_KEY[stop], locale)}</li>)}
-                        </ol>
-                    ))}
-                </div>
-            </Card>
-        </>
+            <Order panel={panel} identity={identity} />
+        </div>
+    )
+}
+
+/** Card 2, «Os nomes»: a stop is named by the name the code gave it: «Create», «Albums»… */
+export function MenuNames({ panel, identity, deps }: { panel: Panel; identity: Identity; deps: RowDeps }) {
+    const stops = identity.value.order.map((stop) => ({ key: STOP_KEY[stop], label: t('admin.menu.stop', { name: panel.stored?.sources.code.en[STOP_KEY[stop]] ?? stop }) }))
+    return <div data-block="menu-names"><NamedFields texts={stops} panel={panel} deps={deps} /></div>
+}
+
+/** Card 3, «Como fica»: the bar with the order and the names on screen now. */
+export function MenuPreview({ panel, identity }: { panel: Panel; identity: Identity }) {
+    return (
+        <div className="cms-barsample" data-block="menu-preview">
+            {LOCALES.map((locale) => (
+                <ol key={locale} data-bar-lang={locale} aria-label={t(`admin.lang.${locale}`)}>
+                    {identity.value.order.map((stop) => <li key={stop}>{textOf(panel.values, STOP_KEY[stop], locale)}</li>)}
+                </ol>
+            ))}
+        </div>
     )
 }

@@ -61,7 +61,7 @@ describe('«Identidade e marca» (F100, REQ-02)', () => {
         expect(app.querySelector('[data-how="hand"] b')?.textContent).toBe('Create')
         expect(app.querySelector('[data-block="name-places"]')?.textContent).not.toContain('start.welcome')
         expect(how('code')).toEqual(['entryPage', 'exports', 'appleMusic'])
-        expect(app.querySelector('[data-block="name-places"] header p')?.textContent).toBe('6 places')
+        expect(app.querySelector('[data-places-count]')?.textContent).toBe('6 places')
         await click('[data-act="open-place"]')
         expect(props.went.at(-1)).toEqual({ path: 'texts', itemId: 'start', replace: true })
     })
