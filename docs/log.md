@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:27] step — F99, fatia 1: o teste dourado da «equilibrada» e os sensores
+**Branch:** claude/f99-source-language
+
+O teste dourado (TASK-01c · REQ-03): a «equilibrada» escrita na linguagem dá a mesma ordem que `BalancedRankingStrategy` nos 16 álbuns da amostra dourada (`test/fixtures/ranking-source/balancedGoldenSample.js`: os 11 feitos à mão do corpus dourado mais 5 próprios), com asserções de que a amostra cobre as três listas base, empates, faixa sem posição, sem nota, sem nada e títulos iguais. Achado, não consertado: a terceira regra da classe lê `normalizedScore`, que a faixa transformada nunca tem, e nunca decide; a definição da proposta, com a pontuação como terceira chave, não dá a ordem de hoje. Os sensores (TASK-01d): validador, intérprete e leitura dos sinais sem `eval`, `Function`, `import()`, relógio nem sorteio; a página sem `unsafe-eval`; um validador só; o intérprete carregado tarde só pela porta das estratégias.
+
 ## [2026-11-25 10:24] step — F99, fatia 1: a linguagem das fontes de ranking, o validador, a leitura dos sinais e o intérprete
 **Branch:** claude/f99-source-language
 
