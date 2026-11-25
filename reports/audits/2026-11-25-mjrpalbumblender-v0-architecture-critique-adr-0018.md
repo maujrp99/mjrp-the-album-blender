@@ -4,7 +4,7 @@ subject: "ADR-0018 · modularização fina dos serviços (serviço orquestrador,
 feature: F38
 project: MJRP_AlbumsBalancedPlaylists_v0
 moment: decision
-judged: "2026-11-25 10:50"
+judged: "2026-11-25 10:48"
 who_judged: separate-agent
 verdict: can-go
 p0: 0
@@ -16,7 +16,7 @@ status: open
 supersedes: "none"
 ---
 
-# Architecture audit — ADR-0018 · modularização fina dos serviços · 2026-11-25 10:50
+# Architecture audit — ADR-0018 · modularização fina dos serviços · 2026-11-25 10:48
 
 > Momento: decisão (ADR em `Proposed`), com os checks de marco para a deriva, porque a decisão já foi construída (Sprint 19, janeiro de 2026)
 > Objeto: `docs/decisions/0018-fine-grained-services.md` e o código que ela nomeia (`public/js/services/`) · Critérios: as regras técnicas de architecture-review (IDs com nome)

@@ -2,6 +2,15 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0021, Tailwind compilado junto com o site · pode ir ao aceite
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0021.md` · P0 0 · P1 0 · P2 3 · higiene 3 · quem julgou: agente separado.
+- O principal: a decisão está certa e o código a cumpre; sobra texto envelhecido (a `safelist` que o arquivo não tem, o `content` que hoje lê `.tsx`, as quatro páginas que não existem mais).
+- Decisões do humano: nenhuma pergunta nova. O aceite é do MJRP, pela linha da própria ADR.
+- A hora do julgamento no relatório da ADR-0018 foi acertada para a do relógio (10:48) neste mesmo commit.
+
 ## [2026-11-25 10:47] review — mjrp-critiquing-architecture: ADR-0018, modularização fina dos serviços · pode ir ao aceite depois de duas correções
 
 **Branch:** wip/adr-critiques-0018-0024
