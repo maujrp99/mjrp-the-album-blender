@@ -318,6 +318,10 @@
 .cms-refused { display: grid; gap: 6px; margin-top: 12px; }
 .cms-refused ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .cms-refused li { display: grid; gap: 2px; }
+/* «Topo e menu» (F100): the two bars as they read, one row per language. */
+.cms-barsample { display: grid; gap: 6px; margin-top: 10px; }
+.cms-barsample ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 8px; list-style: none; background: var(--ak-panel-2); border-radius: var(--ak-radius); }
+.cms-barsample li { padding: 4px 10px; border: 1px solid var(--ak-line); border-radius: 999px; font-weight: 600; font-size: 13px; }
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }

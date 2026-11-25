@@ -17,6 +17,7 @@ import { downloadFile } from '../../utils/downloadFile.js'
 import { CrateSection, CrateSource } from './CratePanel'
 import { FileSection } from './FileSection'
 import { IdentitySection } from './IdentitySection'
+import { MenuSection } from './MenuSection'
 import { RecipesSection, RecipesSource } from './RecipesPanel'
 import { TabSection } from './TabSection'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
@@ -30,7 +31,7 @@ export type { PanelProps } from './TextsPanel'
 /** A section of the Painel that is built; `switches` is in the menu, still to come. */
 export type Section = 'texts' | 'crate' | 'recipes'
 /** The menu in the prototype's order: the switches, still to come, stand last and dimmed. */
-const MENU = ['file', 'identity', 'tab', 'texts', 'crate', 'recipes', 'switches'] as const
+const MENU = ['file', 'identity', 'tab', 'menu', 'texts', 'crate', 'recipes', 'switches'] as const
 type Place = typeof MENU[number] | 'overview'
 
 /** One piece of the project fills a whole section: a block with no title, the piece inside. */
@@ -140,6 +141,7 @@ export function PanelShell(props: PanelProps) {
     const rows = { ...props, ports }
     const extensions: Record<string, KitExtension> = {
         file: () => (panel.phase === 'ready' ? <FileSection panel={panel} deps={{ ...rows, saveFile: props.saveFile ?? ((name, content) => downloadFile(name, content, 'text/markdown;charset=utf-8')) }} /> : <Gate panel={panel} />),
+        menu: () => (panel.phase === 'ready' ? <MenuSection panel={panel} deps={rows} /> : <Gate panel={panel} />),
         tab: () => (panel.phase === 'ready' ? <TabSection panel={panel} deps={rows} /> : <Gate panel={panel} />),
         identity: () => (panel.phase === 'ready' ? <IdentitySection panel={panel} deps={rows} onOpenTexts={openTexts} /> : <Gate panel={panel} />),
         texts: () => (

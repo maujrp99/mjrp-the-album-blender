@@ -2,6 +2,14 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:43] step — F100 TASK-05 (em parte): Topo e menu no Painel, os nomes; a ordem fica devendo
+**Branch:** claude/f100-admin-identity-kit
+
+Tela nova no menu do Painel, `/admin/menu` (`public/js/screens/admin/MenuSection.tsx`): os nomes das cinco paradas do menu do app em inglês e português lado a lado, com a barra de salvar de sempre, e «Como fica», a barra com os nomes que estão na tela, salvos ou não. A barra do computador e a de baixo do celular são uma lista só (`shell/phoneTabs.ts`) e leem os mesmos textos publicados (`shell.phone.tab*`): um nome por parada, para as duas. Nenhum dado novo, nenhuma regra nova.
+[revisável] **A ordem do menu não entrou** (TOP-02 do protótipo aprovado: alça, ↑ ↓, a posição, as linhas fora do lugar marcadas): pede um lugar publicado próprio, a regra do banco que o guarda e o casco do app lendo a ordem; a tela diz que a ordem ainda é a do código. A REQ-05 fica cumprida pela metade (os nomes sim, a ordem não) e a TASK-05 continua aberta por isso. O protótipo separa nomes do computador e do celular (TOP-03); no app eles são os mesmos textos, então a tela tem uma lista só. O cartão «talvez» (TOP-01) saiu, como o MJRP decidiu («fica»).
+Achado da prova no navegador: as chaves `shell.nav.start`, `shell.nav.blend`, `shell.nav.playlists` e `shell.nav.inventory` existem nos dicionários e nenhuma tela do app as lê (a primeira versão desta tela as editava, e o nome salvo não aparecia na barra); ficam como estão, para o dono decidir se saem. Na «Identidade e marca», o lugar «A barra do computador» passa a dizer que é o texto da imagem do nome (o nome ali é uma imagem).
+Conferido na árvore final (TASK-01 a TASK-05): os números e a prova no navegador estão na entrada seguinte, da evidência.
+
 ## [2026-11-25 11:42] step — F100 TASK-04: Texto em arquivo (.md) no Painel
 **Branch:** claude/f100-admin-identity-kit
 

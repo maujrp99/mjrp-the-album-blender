@@ -531,7 +531,7 @@ export const admin = {
     'admin.identity.places.count.one': "{count} place",
     'admin.identity.places.count.other': "{count} places",
     'admin.identity.places.more': "See the other {count}",
-    'admin.identity.place.shell.logo.title': "The computer's bar",
+    'admin.identity.place.shell.logo.title': "The computer's bar (the text of the name's image)",
     'admin.identity.place.shell.phone.appName': "The phone's bar",
     'admin.identity.how.follows': "follows the name",
     'admin.identity.how.hand': "written by hand",
@@ -593,5 +593,13 @@ export const admin = {
     'admin.file.refused.line': "line {line}",
     'admin.file.refused.unknown_key': "The site has no such key.",
     'admin.file.refused.unreadable': "This line could not be read: the text goes between quotes, after «- en:» or «- pt:».",
+    'admin.nav.menu': "Top and menu",
+    'admin.menu.title': "Top and menu",
+    'admin.menu.lead': "The names of the five stops of the app's menu, in English and in Portuguese. The computer's bar and the phone's bar read the same names.",
+    'admin.menu.names.title': "The names",
+    'admin.menu.names.hint': "One name per stop, for both bars. Short names fit the phone better.",
+    'admin.menu.preview.title': "How it reads",
+    'admin.menu.preview.hint': "The bar with the names on screen now, saved or not.",
+    'admin.menu.order.later': "The order of the items is still the code's: changing the order from here comes in a later delivery.",
     'admin.leave': "There are changes not saved. Leave the admin and lose them?"
 }

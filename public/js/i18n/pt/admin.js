@@ -530,7 +530,7 @@ export const admin = {
     'admin.identity.places.count.one': "{count} lugar",
     'admin.identity.places.count.other': "{count} lugares",
     'admin.identity.places.more': "Ver os outros {count}",
-    'admin.identity.place.shell.logo.title': "A barra do computador",
+    'admin.identity.place.shell.logo.title': "A barra do computador (o texto da imagem do nome)",
     'admin.identity.place.shell.phone.appName': "A barra do celular",
     'admin.identity.how.follows': "segue o nome",
     'admin.identity.how.hand': "escrito à mão",
@@ -592,5 +592,13 @@ export const admin = {
     'admin.file.refused.line': "linha {line}",
     'admin.file.refused.unknown_key': "Essa chave não existe no site.",
     'admin.file.refused.unreadable': "Não deu para ler esta linha: o texto fica entre aspas, depois de «- en:» ou «- pt:».",
+    'admin.nav.menu': "Topo e menu",
+    'admin.menu.title': "Topo e menu",
+    'admin.menu.lead': "Os nomes das cinco paradas do menu do app, em inglês e em português. A barra do computador e a barra do celular leem os mesmos nomes.",
+    'admin.menu.names.title': "Os nomes",
+    'admin.menu.names.hint': "Um nome por parada, para as duas barras. Nomes curtos cabem melhor no celular.",
+    'admin.menu.preview.title': "Como fica",
+    'admin.menu.preview.hint': "A barra com os nomes que estão na tela agora, salvos ou não.",
+    'admin.menu.order.later': "A ordem dos itens ainda é a do código: mudar a ordem por aqui chega numa próxima entrega.",
     'admin.leave': "Há mudanças não salvas. Sair do admin e perdê-las?"
 }
