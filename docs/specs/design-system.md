@@ -527,6 +527,20 @@ Do protótipo `design/proposals/f100-admin/prototype-v1.html` (2026-11-24). *(pr
 - **A revisão de um arquivo enviado:** a frase do total em Syne 18 px; uma linha por texto em quatro colunas — a tela, o idioma e a chave em mono; «No site agora» riscado; «No arquivo»; «Gravar» marcado; a linha que mudou nos dois lados com borda rosa e as duas escolhas; as recusadas com borda tracejada e o porquê em `#f87171`.
 - **A prévia da barra do menu:** sobre o preto, a barra do computador (a marca em fogo e os itens, o atual em `#fb923c`) e, embaixo, a barra de baixo do celular em cinco colunas.
 
+## Textos organizados (F101) · padrões propostos, pendentes de aprovação do MJRP
+
+Dos protótipos em `design/proposals/f101-texts/` (2026-11-25). *(proposto pelo agente — pendente de aprovação do MJRP)* Reusados sem mudança: o casco do kit e a pele do Painel (o menu lateral, a barra do topo com o estado de salvar, `.ak-btn`, `.ak-input`, `.ak-badge`, `.ak-notice`), as peças de Textos (`.cms-row`, `.cms-bulk`, `.cms-msg`, `.cms-conflict-grid`, `.cms-empty`, `.cms-n`, `.cms-chip`), o índice «Nesta tela» do kit (`.ak-ix`) e o cartão «Espera você» da Visão geral. Novos, cada um só existe na opção que o usa, e só fica o da opção escolhida:
+
+- **A lista de telas por área** (opção A, `.tx-list`): uma caixa de 236 px ao lado do conteúdo, fixa na rolagem; o nome da área em mono 10 px caixa alta, como o grupo do menu, e é o botão que dobra a área; cada tela numa linha de 36 px (48 no celular) com o nome, o que aguarda (`.cms-n`) e o total em mono 11,5 px `#a0a0a8`; a tela aberta com o fundo laranja suave e o fio de 3 px, como a entrada atual do menu. Na busca, a tela sem resultado fica a 60%, sem sair do lugar (IN-12). No celular, a lista abre numa folha por um botão de 52 px com a área e a tela.
+- **A linha de texto em largura média** (560 a 860 px da lista): a chave e as ações na primeira linha, o inglês e o português lado a lado na segunda.
+- **O cabeçalho da tela aberta** (`.tx-head`): o nome em Syne 20 px e, na mesma linha, a área, o total de textos e o que aguarda (este em `#fb923c`), em 12,5 px.
+- **O grupo de um resultado** (`.tx-gh`): o nome da tela em Syne 16 px, a área e «N de M» em mono, as ações do grupo à direita.
+- **A linha de um texto com tela própria** (`.cms-row.owned`): borda tracejada, sem fundo, o selo tracejado «muda em <tela>» e o botão «Abrir <tela> →» no lugar de «Editar».
+- **A nota de quem é o quê** (`.tx-note`): um fio de 3 px à esquerda, texto em 12,5 px `#a0a0a8`.
+- **As áreas dentro do menu do Painel** (opção B, `.ak-sub`): entradas de 36 px recuadas sob «Textos», com um fio à esquerda; **a seção dobrada** (`.tx-sec`): um cartão com o nome em Syne 16 px, o que aguarda, o total e a seta.
+- **A abertura com a busca** (opção C, `.tx-hero`): um cartão com o convite em Syne 20 px e o campo de 52 px; **o mapa das telas** (`.tx-map`): um cartão por área, em duas colunas (uma no celular), uma linha de 40 px por tela.
+- **Texto proposto no protótipo:** sublinhado tracejado, como nos outros protótipos.
+
 ## Arquivo
 
 Texto substituído na F86 (2026-11-21), guardado palavra por palavra para as referências antigas (UAT, log). O que vale está nas seções acima.

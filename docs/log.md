@@ -2,6 +2,17 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+
+## [2026-11-25 17:35] step — F101: rodada 1 de desenho dos Textos do Painel, três opções num comparador
+**Branch:** wip/f101-texts-prototype
+
+Rodada de desenho (`mjrp-designing-ui`, convergir) sobre o pedido do MJRP de 2026-11-25. Eixo único: como se acha a tela de um texto. Três opções, um arquivo cada, com os textos reais dos dicionários (1.328 do app, 639 do Painel) e 13 cenários: A, a lista ao lado por área; B, as áreas no menu do Painel com as telas dobradas; C, a busca primeiro com o mapa das telas. «Referência»: os Textos de hoje, com as 15 pílulas. Nas três, os textos do próprio Painel entram numa área nova, «O Painel» (11 telas), e os oito textos com tela própria (os nomes do menu, o título da aba, o nome do app) aparecem em Textos e mudam só na tela dona. Comparador: `design/proposals/f101-texts/compare.html`. Recomendação do agente: A. `info-arch.md` e `design-system.md` ganharam as seções da F101, em esboço, à espera do MJRP. Não feito: as capturas com os IDs do inventário (`design/wireframes/`); nada foi publicado. Para o plano: como os textos do Painel entram já aprovados, e a ordem das seções do arquivo .md.
+
+## [2026-11-25 17:35] review — mjrp-critiquing-ux-ui: F101, Textos organizados (rodada 1) · passa
+**Branch:** wip/f101-texts-prototype
+
+`reports/audits/2026-11-25-f101-texts-ux-audit.md` · P0 0 · P1 0 (dois achados consertados na passada: a lista da opção A passava da janela e escondia «O Painel»; na B, as áreas rolavam de lado no celular) · P2 5 · três decisões do MJRP (qual opção; os nomes das áreas e de três telas; «só os que aguardam você» em todas as telas). Quem julgou: mesmo agente, troca de chapéu declarada.
+
 ## [2026-11-25 17:18] decision — F101 e S-83 criadas: os Textos do Painel organizados, com os textos do admin e do menu
 **Branch:** main
 

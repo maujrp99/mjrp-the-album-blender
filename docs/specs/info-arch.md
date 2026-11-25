@@ -12,6 +12,7 @@
 > A fonte do ranking própria, com IA (F99), rodada 1 de desenho, 2026-11-24: design/proposals/f99-ai-source/prototype-v1.html (a tela nova do Painel, a conversa à esquerda e a prévia à direita, mais o construtor com a entrada e a saída); comparador design/proposals/f99-ai-source/compare.html, com o construtor de hoje como «Referência»; v1 aprovada pelo MJRP em 2026-11-24 17:50 (§ Protótipos aprovados); § A fonte do ranking própria, com IA (F99)
 > As transições entre as telas (F94), rodada 1 de desenho, 2026-11-24: design/proposals/f94-transitions/prototype-v1.html (a troca de tela de hoje e três maneiras num eixo só, «quanto movimento»: A · Consolidar, B · Elevar, C · Transformar, esta recomendada); comparador design/proposals/f94-transitions/compare.html, com a troca de hoje como «Referência»; a C aprovada pelo MJRP em 2026-11-24 («2.C») e construída na F94 (`claude/f94-smooth-transitions`); § As transições entre as telas (F94)
 > O Painel no casco do kit (F100), rodada 1 de desenho, 2026-11-24: design/proposals/f100-admin/prototype-v1.html (o Painel com o menu lateral do kit do admin, como o admin do site profissional: Visão geral, Texto em arquivo (.md), Identidade e marca, Ícone e aba, Topo e menu «talvez» e as seções de hoje); comparador design/proposals/f100-admin/compare.html, com o Painel de hoje como «Referência» e o admin do site profissional como «Modelo»; nenhuma aprovada; § O Painel no casco do kit (F100)
+> Os Textos do Painel organizados (F101), rodada 1 de desenho, 2026-11-25: três opções num eixo, «como se acha a tela de um texto» — design/proposals/f101-texts/option-a-side-list.html, option-b-areas-in-menu.html e option-c-search-first.html, com os Textos de hoje como «Referência» (reference-today.html); comparador design/proposals/f101-texts/compare.html; nenhuma aprovada (esboço, à espera do MJRP); § Os Textos do Painel organizados (F101)
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -1048,3 +1049,88 @@ Os textos de hoje (a barra, a confirmação, o conflito, Textos, Caixa) vêm de 
 - **Onde o nome aparece** mostra a verdade de hoje: o nome está escrito de três jeitos («The Album Blender», «Album Blender» no ícone do celular e «MJRP Album Blender» na exportação para o Spotify), e só 3 dos 14 lugares seguiriam o nome sem mais trabalho.
 - **Topo e menu** fica no menu com «talvez» e abre dizendo o que só ela traz (a ordem); se ela sair, os nomes continuam em Textos. **Decisão para o MJRP.**
 - **A aba do Painel** ganha um título próprio sugerido, «Painel · The Album Blender», para não se confundir com a aba do app.
+
+## Os Textos do Painel organizados (F101) · rodada 1 de desenho
+
+**Esboço, à espera da aprovação do MJRP.** Fonte: `design/proposals/f101-texts/` (2026-11-25; nenhuma aprovada), um arquivo por opção, gerados por `design/proposals/f101-texts/build/build.mjs` com os textos reais dos dicionários (`public/js/i18n/{en,pt}/*.js`: 1.328 do app, 639 do Painel); comparador `design/proposals/f101-texts/compare.html`, com os Textos de hoje como «Referência», o seletor de cenário e as larguras 1280 e 390. Parte do pedido do MJRP de 2026-11-25 («e se eu quiser ajustar os textos do proprio admin, do menu, como faço? Gostaria de incluir isso em Textos, e tb melhorar a UI e UX de Textos, muitas pilulas, está clutter, nao tem uma boa organizacao»), da F101 (S-83) e do Painel aprovado na F100. Requisitos: F101 REQ-01 a REQ-03. Auditoria: `reports/audits/2026-11-25-f101-texts-ux-audit.md` (passa: P0 0, P1 0, P2 5; três decisões do MJRP). As capturas com os IDs do inventário (`design/wireframes/f101-texts-*`) **não foram gravadas** nesta rodada.
+
+**Três opções num eixo (MP-01): como se acha a tela de um texto.** As três mostram os mesmos textos, as mesmas linhas e as mesmas ações; só a navegação muda.
+- **A · Lista ao lado, por área** (recomendada pelo agente): as telas numa lista fixa ao lado dos textos, em quatro áreas, com quantos textos cada tela tem e quantos aguardam; a área sem a tela aberta e sem nada aguardando fica dobrada numa linha. No celular, o botão «Tela · <área> / <tela>» abre a lista numa folha.
+- **B · Áreas no menu, telas dobradas:** as quatro áreas entram no menu do Painel, embaixo de «Textos»; a página de uma área mostra as telas dela como seções dobradas, com o índice «Nesta área» (o «Nesta tela» do kit). No celular, as áreas ficam em quatro pílulas no alto.
+- **C · Busca primeiro:** Textos abre na busca e em «Espera você»; embaixo, o mapa das telas por área. Abrir uma tela troca a página, com «← Todas as telas».
+
+**Sitemap:** `/admin` › «Textos» › área › tela (`/admin/texts/<tela>` continua o endereço de uma tela). Organização: as áreas são **por parte do app** (um atributo real da chave do texto); dentro de «Telas do app», **na ordem do menu do app** (Criar, Álbuns, Mistura, Playlists, Playlists salvas, Acervo, Em breve); dentro de «O Painel», **na ordem do menu do Painel**. Navegação: global, o menu do Painel; local, a lista por área (A), «Nesta área» (B) ou o mapa (C); contextual, «Abrir a tela» no grupo de um resultado e «Abrir Topo e menu →» (ou Ícone e aba, Identidade e marca) na linha de um texto com tela própria. Busca: uma caixa, olha o inglês, o português e a chave, em todas as telas; o resultado vem **agrupado por tela**, na ordem das áreas, com «N de M» e seis linhas por tela antes do «Ver mais».
+
+**As áreas e as telas** (os rótulos das áreas e os três marcados com * são propostos pelo agente; os outros são os de hoje, `admin.screens.*` e `admin.nav.*`):
+
+| Área | Telas (chave de origem · textos) |
+|---|---|
+| Telas do app | Criar (`start` · 138) · Álbuns (`albums` · 187) · Mistura (`blend` · 73) · Playlists (`playlists` · 68) · Playlists salvas (`savedPlaylists` · 86) · Acervo (`inventory` · 308) · Em breve (`comingSoon` · 9) |
+| Exportar | Janela de exportar (`exportWindow` · 18) · Janela de exportar para o Spotify (`spotifyWindow` · 54) · Relatórios de exportação (os dois serviços) (`exportReport` · 3) · Relatório da exportação para o Apple Music (`appleReport` · 33) |
+| Em todas as telas | Menu e moldura (`shell` · 124) · Avisos (`notices` · 54) · Perguntas e confirmações (`ask` · 29) · Peças comuns (`ui` · 144) |
+| O Painel (nova) | Menu e moldura do Painel* · Visão geral · Texto em arquivo (.md) · Identidade e marca · Ícone e aba · Topo e menu · Textos · Salvar, confirmar e conflito* · Caixa · Receitas da Mistura · Editor e peças do Painel* — 639 textos (`admin.*`), repartidos pela segunda parte da chave (a tabela `PANEL` de `design/proposals/f101-texts/build/app.js`); a contagem de cada tela está no protótipo |
+
+**Um dono por texto (REQ-03):** oito textos de «Menu e moldura» têm tela própria no Painel e mudam só lá: os cinco nomes do menu (`shell.phone.tabStart`, `tabAlbums`, `tabBlend`, `tabPlaylists`, `tabInventory`) em **Topo e menu**; o título da aba (`shell.tab.title`) em **Ícone e aba**; o nome do app (`shell.logo.title`, `shell.phone.appName`) em **Identidade e marca**. Em Textos eles aparecem (a busca os acha, a aprovação do português continua aqui), com o selo «muda em <tela>» e o botão «Abrir <tela> →» no lugar de «Editar».
+
+### Inventário do protótipo · os Textos organizados (F101)
+
+| ID | Hoje | Proposta | Função | Requisito |
+|---|---|---|---|---|
+| TXT-01 | 15 pílulas, uma por tela, na ordem do dicionário | As telas em quatro áreas, com a contagem de textos e o que aguarda (lista ao lado, áreas no menu ou mapa, conforme a opção) | agir (navegar) | F101 REQ-01 |
+| TXT-02 | A busca acha em todas as telas, numa lista corrida | A mesma busca; o resultado agrupado por tela, com «N de M», «Abrir a tela» e «Ver mais» | agir | F101 REQ-01 |
+| TXT-03 | «Só os que aguardam você (N)» conta e filtra só a tela aberta | Conta e mostra o que aguarda em todas as telas, agrupado por tela, com a aprovação em lote por tela | agir | F101 REQ-01 · decisão do MJRP |
+| TXT-04 | A linha: chave, inglês, português, etiquetas, «Aprovar o português», «Editar» | A mesma linha; com a lista ao lado, a chave e as ações numa linha e os dois idiomas na outra | informar, agir | F101 REQ-01 |
+| TXT-05 | «N textos em português desta tela aguardam você», aprovar os selecionados, aprovar todos | Igual, no alto da tela aberta e em cada grupo do filtro | agir | F101 REQ-01 |
+| TXT-06 | A barra de salvar, a confirmação, salvo, o conflito de três versões | Iguais | agir | F101 REQ-01 |
+| TXT-07 | — | O cabeçalho da tela aberta: o nome, a área, quantos textos, quantos aguardam | informar | F101 REQ-01 |
+| TXT-08 | — | A área «O Painel»: os 639 textos do próprio Painel, em 11 telas, editados como os outros | agir | F101 REQ-02 |
+| TXT-09 | Os nomes do menu editáveis em Textos e em Topo e menu | A linha de um texto com tela própria: selo «muda em <tela>» e «Abrir <tela> →», sem «Editar» | informar, agir | F101 REQ-03 |
+| TXT-10 | — | A nota no alto de uma tela que explica de quem é o quê (Menu e moldura; Topo e menu e Textos do Painel) | informar | F101 REQ-02, REQ-03 |
+| TXT-11 | Todas as linhas da tela de uma vez (308 em Acervo) | As primeiras 30 e «Ver mais N · faltam M» | informar | F101 REQ-01 |
+| TXT-12 | — | Só na C: a abertura com a busca grande, «Espera você» e o mapa das telas | agir | F101 REQ-01 |
+
+### Estados · os Textos organizados (F101)
+
+Valem para as três opções (cada uma os mostra com a sua navegação); o cenário do protótipo vai entre parênteses.
+- **Uma tela aberta, 2 aguardam noutra tela.** A tela com o nome, a área e a contagem; o que aguarda aparece ao lado do nome da tela onde está e no menu do Painel. (`today`) ^f101-texts-screen
+- **Muitos aguardam, em cinco telas.** A faixa «N textos em português desta tela aguardam você», com aprovar os selecionados e todos. (`waiting`) ^f101-texts-waiting
+- **Só os que aguardam você.** O que aguarda em todas as telas, agrupado por tela, com a aprovação por tela. (`only`) ^f101-texts-only-pending
+- **Só os que aguardam você · nada aguarda.** «Nada aguardando você.» e «Mostrar todos os textos». (`only-none`) ^f101-texts-only-pending-empty
+- **Busca com resultado.** «N textos com «palavra», em M telas», um grupo por tela. (`search`) ^f101-texts-search
+- **Busca sem resultado.** «Nenhum texto com «palavra».», o que a busca olha e «Limpar a busca». (`search-none`) ^f101-texts-search-empty
+- **Um texto com tela própria.** Em Menu e moldura, a nota de quem é o quê e as linhas com «muda em <tela>» e «Abrir <tela> →». (`menu`) ^f101-texts-owned-elsewhere
+- **Um texto do próprio Painel.** Uma tela da área «O Painel» aberta, as linhas iguais às outras. (`panel`) ^f101-texts-panel-own
+- **Editando.** A linha aberta com os dois campos e «Traduzir do …»; «N mudanças não salvas» no topo. (`edit`) ^f101-texts-editing
+- **Confirmar.** «N textos vão ao ar agora.», as chaves, «Salvar e pôr no ar» e «Voltar». (`confirm`) ^f101-texts-confirm
+- **Conflito.** «Este texto mudou noutro aparelho…», as três versões, «Salvar a minha» e «Ficar com a outra». (`conflict`) ^f101-texts-conflict
+- **Lendo.** «Lendo o que está publicado…» (`reading`) ^f101-texts-reading
+- **A leitura falhou.** «Não foi possível ler o que está publicado…» e «Ler de novo». (`failed`) ^f101-texts-read-failed
+- **A · a lista numa folha, no celular.** «Escolha a tela», as quatro áreas abertas, «Fechar». ^f101-texts-a-phone-sheet
+- **B · a página de uma área.** O nome da área, «Nesta área» e as telas dobradas, uma aberta. ^f101-texts-b-area
+- **C · a abertura.** A busca grande, «Espera você» e o mapa das telas por área. ^f101-texts-c-home
+
+### Content Map · os Textos organizados (F101)
+
+Os textos de hoje vêm de `public/js/i18n/pt/admin.js`. O resto é **texto proposto pelo agente** (sublinhado tracejado no protótipo), à espera do MJRP.
+
+| Onde | Texto | Nota |
+|---|---|---|
+| Linha sob o título | «Ache a tela pela área, veja o inglês e o português lado a lado e mude o que quiser. Salvar põe no ar na hora, depois de você confirmar o que vai.» | hoje: «Escolha a tela, veja…» |
+| Áreas | «Telas do app» · «Exportar» · «Em todas as telas» · «O Painel» · «novo» | propostos |
+| Telas novas do Painel | «Menu e moldura do Painel» · «Salvar, confirmar e conflito» · «Editor e peças do Painel» | propostos; as outras oito usam o nome do menu do Painel |
+| Legenda da lista (A) | «à direita, quantos textos a tela tem · [2] quantos aguardam você» · na busca: «à direita, quantos textos a lista de agora achou em cada tela» | diz o que o número conta (CO-04) |
+| Cabeçalho da tela | «<área> · N textos · N aguardam você» | |
+| Texto com tela própria | «muda em Topo e menu» · «Abrir Topo e menu →» (e Ícone e aba, Identidade e marca) | |
+| Notas | «Oito textos daqui têm tela própria no Painel: o nome do app (Identidade e marca), o título da aba (Ícone e aba) e os cinco nomes do menu (Topo e menu). Aparecem aqui para a busca achar; mudam lá.» · «Os rótulos e as dicas da tela Topo e menu do Painel. Os nomes do menu do app estão em Menu e moldura.» · «Os textos desta tela que você está usando: os nomes das telas, a busca, as etiquetas e os avisos.» | |
+| Resultado | «N textos com «palavra», em M telas» · «N textos aguardam você, em M telas» · «Abrir a tela» · «Ver mais N · faltam M» | |
+| Vazio do filtro | «Nada aguardando você.» · «Todos os textos em português já foram aprovados.» | hoje dizem «nesta tela» / «daqui» |
+| C · abertura | «Ache um texto pela palavra que aparece na tela» · «Em: <telas>» · «Ver os N que aguardam» · «Ou vá pela tela» · «← Todas as telas» | |
+| A · celular | «Tela · <área>» · «Escolha a tela» | |
+| B | «Nesta área» · «na ordem do menu do app» · «as janelas e os relatórios» · «o menu, os avisos e as peças comuns» · «os textos destas telas do próprio Painel» | |
+
+### Decisões e pendências · os Textos organizados (F101)
+
+- **Recomendação do agente: a opção A.** O mapa das telas fica sempre à vista, com a contagem; trocar de tela custa um toque; no celular a primeira linha de texto começa em 365 px (hoje, 729 px). A B usa só peças que o Painel já tem, mas espalha a navegação entre o menu e a página e deixa a página longa. A C é a mais rápida para quem sabe a palavra, e custa um passo de volta a cada troca de tela.
+- **Decisão do agente — revisável:** «só os que aguardam você» vale para todas as telas; uma tela mostra 30 linhas e «Ver mais»; a ordem das telas deixa de ser a do dicionário.
+- **Para o plano (viabilidade, não desenhada):** os textos do Painel em português entrariam todos como «aguardando você» pela regra de hoje (português que não está na lista de aprovados): o plano decide como entram já aprovados. O arquivo de textos (.md) segue «a ordem de Textos»: a ordem nova muda a ordem das seções do arquivo.
+- **Não visto:** as capturas com os IDs do inventário não foram gravadas; Safari, um celular de verdade e o toque.
