@@ -2,159 +2,164 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:30] step — as entradas de fechamento nomeiam o ramo na linha Session
+**Branch:** main
+
+As 31 entradas de fechamento dos subagentes passam a dizer `Session: claude-code:<ramo> (<id>, …)`, como o `session-check` lê.
+
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-wave-0-base (subagente já entregue)
 Branch: claude/f83-wave-0-base
-Session: agent-a0f9da6a9f38c150d (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-wave-0-base (agent-a0f9da6a9f38c150d, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f99-source-language (subagente já entregue)
 Branch: claude/f99-source-language
-Session: agent-a1a352f4a0765b65a (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f99-source-language (agent-a1a352f4a0765b65a, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f92-deep-cuts-and-least-played (subagente já entregue)
 Branch: claude/f92-deep-cuts-and-least-played
-Session: agent-a1d5fec707851c22a (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f92-deep-cuts-and-least-played (agent-a1d5fec707851c22a, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f78-first-simulator-run (subagente já entregue)
 Branch: feat/f78-first-simulator-run
-Session: agent-a27867d9f30ec4eba (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f78-first-simulator-run (agent-a27867d9f30ec4eba, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f82-cms-slice-0-foundation (subagente já entregue)
 Branch: claude/f82-cms-slice-0-foundation
-Session: agent-a2ad1a0dbf35019c0 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f82-cms-slice-0-foundation (agent-a2ad1a0dbf35019c0, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-wave-6a-fix-show-more (subagente já entregue)
 Branch: claude/f83-wave-6a-fix-show-more
-Session: agent-a31e1857af6a20997 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-wave-6a-fix-show-more (agent-a31e1857af6a20997, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-sync-main-and-the-new-menu (subagente já entregue)
 Branch: claude/f83-sync-main-and-the-new-menu
-Session: agent-a3f82d1f2869de070 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-sync-main-and-the-new-menu (agent-a3f82d1f2869de070, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f82-cms-content-core (subagente já entregue)
 Branch: claude/f82-cms-content-core
-Session: agent-a43e2e23d79b58b71 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f82-cms-content-core (agent-a43e2e23d79b58b71, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f80-splash-page-for-album-lovers (subagente já entregue)
 Branch: feat/f80-splash-page-for-album-lovers
-Session: agent-a4806cd05ee3c9cc0 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f80-splash-page-for-album-lovers (agent-a4806cd05ee3c9cc0, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f76-inventory-gallery-on-the-phone (subagente já entregue)
 Branch: feat/f76-inventory-gallery-on-the-phone
-Session: agent-a4bb323b5bdf5bb87 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f76-inventory-gallery-on-the-phone (agent-a4bb323b5bdf5bb87, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-wave-7-blend-map (subagente já entregue)
 Branch: claude/f83-wave-7-blend-map
-Session: agent-a4dd1279d01d73745 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-wave-7-blend-map (agent-a4dd1279d01d73745, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f99-ai-draft-route (subagente já entregue)
 Branch: claude/f99-ai-draft-route
-Session: agent-a5240b9df9867f1fc (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f99-ai-draft-route (agent-a5240b9df9867f1fc, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-sync-5-lean-create-and-albums-loading (subagente já entregue)
 Branch: claude/f83-sync-5-lean-create-and-albums-loading
-Session: agent-a620862a20e827528 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-sync-5-lean-create-and-albums-loading (agent-a620862a20e827528, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-wave-7b-fix-scroll-and-weight (subagente já entregue)
 Branch: claude/f83-wave-7b-fix-scroll-and-weight
-Session: agent-a733b09c5773a2508 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-wave-7b-fix-scroll-and-weight (agent-a733b09c5773a2508, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-wave-6c-inventory-texts (subagente já entregue)
 Branch: claude/f83-wave-6c-inventory-texts
-Session: agent-a7ea44658aa228afc (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-wave-6c-inventory-texts (agent-a7ea44658aa228afc, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f99-draft-daily-cap (subagente já entregue)
 Branch: claude/f99-draft-daily-cap
-Session: agent-a8f57d41d355e30ed (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f99-draft-daily-cap (agent-a8f57d41d355e30ed, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-wave-6-inventory (subagente já entregue)
 Branch: claude/f83-wave-6-inventory
-Session: agent-a9360cda5e4d29e74 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-wave-6-inventory (agent-a9360cda5e4d29e74, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f86-design-system-artifact (subagente já entregue)
 Branch: feat/f86-design-system-artifact
-Session: agent-a93da128eb2a224c6 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f86-design-system-artifact (agent-a93da128eb2a224c6, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f92-recipes-in-the-panel (subagente já entregue)
 Branch: claude/f92-recipes-in-the-panel
-Session: agent-aa43f344dac882beb (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f92-recipes-in-the-panel (agent-aa43f344dac882beb, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f79-home-that-explains-itself (subagente já entregue)
 Branch: feat/f79-home-that-explains-itself
-Session: agent-ab02e260ef0d377e1 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f79-home-that-explains-itself (agent-ab02e260ef0d377e1, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo fix/f80-home-opens-in-portuguese (subagente já entregue)
 Branch: fix/f80-home-opens-in-portuguese
-Session: agent-ab78039389431c2dd (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:fix/f80-home-opens-in-portuguese (agent-ab78039389431c2dd, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f78-spike-s1-core-on-hermes (subagente já entregue)
 Branch: feat/f78-spike-s1-core-on-hermes
-Session: agent-ac0891fb935133065 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f78-spike-s1-core-on-hermes (agent-ac0891fb935133065, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f94-skeleton-timing (subagente já entregue)
 Branch: claude/f94-skeleton-timing
-Session: agent-ac49e3e4c8038b6ab (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f94-skeleton-timing (agent-ac49e3e4c8038b6ab, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f95-crate-managed-in-the-panel (subagente já entregue)
 Branch: feat/f95-crate-managed-in-the-panel
-Session: agent-acf5ee4f20ea8f9da (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f95-crate-managed-in-the-panel (agent-acf5ee4f20ea8f9da, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-wave-6b-inventory-windows (subagente já entregue)
 Branch: claude/f83-wave-6b-inventory-windows
-Session: agent-ae997fc53a12ffab0 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-wave-6b-inventory-windows (agent-ae997fc53a12ffab0, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f96-entry-page-on-the-phone (subagente já entregue)
 Branch: feat/f96-entry-page-on-the-phone
-Session: agent-af064b57a2b14c093 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f96-entry-page-on-the-phone (agent-af064b57a2b14c093, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f82-cms-texts-panel (subagente já entregue)
 Branch: claude/f82-cms-texts-panel
-Session: agent-afdfca7c72b7a19fe (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f82-cms-texts-panel (agent-afdfca7c72b7a19fe, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f83-wave-3-shell (subagente já entregue)
 Branch: claude/f83-wave-3-shell
-Session: agent-aff916c71882553e7 (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f83-wave-3-shell (agent-aff916c71882553e7, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f94-smooth-transitions (subagente já entregue)
 Branch: claude/f94-smooth-transitions
-Session: f94-build (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f94-smooth-transitions (f94-build, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo claude/f99-architecture-critique (subagente já entregue)
 Branch: claude/f99-architecture-critique
-Session: f99-critique (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:claude/f99-architecture-critique (f99-critique, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:26] session — fechamento do ramo feat/f72-albums-screen-says-how-many (subagente já entregue)
 Branch: feat/f72-albums-screen-says-how-many
-Session: fix-albums-loading-and-cache-d92daf (subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
+Session: claude-code:feat/f72-albums-screen-says-how-many (fix-albums-loading-and-cache-d92daf, subagente do orquestrador do V0; fechado pelo orquestrador, porque o subagente terminou e não recebe mais pedidos)
 Entregue e na `main`. Nada mais em curso neste ramo; o que ficou aberto da feature está nas tasks e na `uat.md`.
 
 ## [2026-11-25 13:20] step — F99: teto de 50 pedidos por dia no rascunho da IA
