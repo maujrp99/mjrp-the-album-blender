@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:17] step — F94: o fogo da barra corre uma vez só, e a linha sob o menu fala da tela de destino (UAT-326, UAT-329)
+
+**Branch:** fix/f94-transition-fixes
+
+O menu passa a falar da tela para onde se vai até ser desenhado de novo com o endereço dela (`public/js/shell/passageDestination.ts`, usado por `BarMenu.tsx` e `TopNav.tsx`): quando a passagem terminava, a barra voltava por um instante ao endereço da tela deixada, o fogo recomeçava (na chegada da tela, ~50 ms numa tela rápida, ~140 ms sem as transições de vista, e de novo depois do esqueleto) e, no computador, as abas de Álbuns ficavam sob o menu durante a espera. Testes: `test/shell/fireTravel.test.tsx`, `test/shell/Menu.test.tsx`.
+
 ## [2026-11-25 10:12] step — F94: sem contorno no título que recebe o foco depois da troca de tela (UAT-325)
 
 **Branch:** fix/f94-transition-fixes

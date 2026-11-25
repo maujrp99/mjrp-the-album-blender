@@ -97,3 +97,41 @@ describe('the bar hears the passage between the screens (F94)', () => {
         expect(row().className).toBe('eqbar')
     })
 })
+
+describe('the fire runs once, from the touch (F94, UAT-326)', () => {
+    const runs = () => played.filter(play => 'clipPath' in play.frames[0])
+
+    it('the passage ends while the bar still holds the address of the screen left: the stop of the new screen stays lit and no second run starts', () => {
+        animates()
+        draw('/albums')
+        played = [] // a run from the stop the bar had before this case is not counted
+        act(() => screenPassageStore.set('leaving', '/inventory'))
+        expect(runs()).toHaveLength(1)
+        expect(runs()[0].frames).toEqual([{ clipPath: stretchOf(1, 5) }, { clipPath: stretchOf(4, 5) }])
+        act(() => screenPassageStore.set('waiting'))
+        act(() => screenPassageStore.set('idle'))
+        expect(document.querySelector('a.stop.cur')!.getAttribute('href')).toBe('/inventory')
+        expect(runs()).toHaveLength(1)
+    })
+
+    it('the bar drawn anew at the end of the navigation, with the new address: still the one run', () => {
+        animates()
+        draw('/albums')
+        played = [] // a run from the stop the bar had before this case is not counted
+        act(() => screenPassageStore.set('leaving', '/inventory'))
+        act(() => screenPassageStore.set('idle'))
+        act(() => root!.render(<div key="anew"><BarMenu path="/inventory" /></div>))
+        expect(document.querySelector('a.stop.cur')!.getAttribute('href')).toBe('/inventory')
+        // the bar drawn anew goes on with the run on its way (the same stretch, from where it is); none starts from another stop
+        expect(runs().map(run => run.frames)).toEqual(runs().map(() => [{ clipPath: stretchOf(1, 5) }, { clipPath: stretchOf(4, 5) }]))
+    })
+
+    it('the bar is given a new address by hand after a passage: it follows the address', () => {
+        draw('/albums')
+        act(() => screenPassageStore.set('leaving', '/inventory'))
+        act(() => screenPassageStore.set('idle'))
+        draw('/blend')
+        expect(document.querySelector('a.stop.cur')!.getAttribute('href')).toBe('/blend')
+    })
+})
+

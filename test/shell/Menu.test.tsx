@@ -263,6 +263,24 @@ describe('the top menu of the computer (TopNav)', () => {
         shell.stop()
     })
 
+    it('F94 (UAT-329): while a screen is on its way, the line under the bar is the one of the screen being gone to, not of the screen left', async () => {
+        const { screenPassageStore } = await import('../../public/js/stores/screenPassage.js')
+        const shell = await startOn('/albums')
+        expect(document.querySelector('#top-menu-sub nav')!.getAttribute('aria-label')).toBe('Albums')
+        await shell.act(async () => { screenPassageStore.set('leaving', '/inventory') })
+        expect(document.getElementById('top-menu-sub')!.children.length).toBe(0)
+        await shell.act(async () => { screenPassageStore.set('waiting') })
+        expect(document.getElementById('top-menu-sub')!.children.length).toBe(0)
+        expect(current()).toEqual(['Inventory'])
+        // the screen arrived: the passage ends before the menu is drawn again, and the line of the screen left does not come back
+        await shell.act(async () => { screenPassageStore.set('idle') })
+        expect(document.getElementById('top-menu-sub')!.children.length).toBe(0)
+        await shell.act(async () => { screenPassageStore.set('leaving', '/playlists') })
+        expect(document.querySelector('#top-menu-sub nav')!.getAttribute('aria-label')).toBe('Playlists')
+        await shell.act(async () => { screenPassageStore.set('idle', null) })
+        shell.stop()
+    })
+
     it('signed out: «Sign In» and the connections button; no account name, no Sign Out', async () => {
         const shell = await startOn('/albums')
         expect(document.getElementById('loginBtn')!.textContent!.trim()).toBe('Sign In')
