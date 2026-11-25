@@ -2,10 +2,21 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+
 ## [2026-11-25 20:13] step — F99 e F93 publicados em produção (servidor e site)
 **Branch:** main
 
 O MJRP: «3. sim , publica pls». Servidor publicado da `main` (27cce0e; a rota de rascunho com IA, o teto de 50 por dia, a segunda trava do Discogs) e site publicado da `main` (c7285a8; a tela da fonte com IA, a fonte nas receitas, a seção Funções). Falta o MJRP publicar as regras do banco (`published/sources` e as das chaves) para salvar uma fonte e ligar uma chave.
+
+## [2026-11-25 20:11] step — F101: rodada 2 de desenho dos Textos do Painel, a A2 (a lista da A no formato do índice da B)
+**Branch:** wip/f101-texts-prototype
+
+Rodada de desenho (`mjrp-designing-ui`, convergir) sobre a escolha do MJRP de 2026-11-25: «1. Podemos ir com A, mas com o menu interno no formato do print (B)? 2. pode». Versão nova, sem tocar no que ele viu: `design/proposals/f101-texts/option-a2-side-list-b-index.html` — a opção A com a lista ao lado desenhada como o índice «Nesta área» da B (um bloco por área, cada tela um ponto numa linha, o nome à esquerda, o que aguarda e o total à direita, a tela aberta marcada); «só os que aguardam você» conta todas as telas. No comparador (`compare.html`) a A2 é a mais nova, marcada «Direção escolhida», com a A e a B ao lado; a C e os Textos de hoje ficam em «Todas». O gerador só reescreve os arquivos da rodada 1 com `--all`. `info-arch.md` (§ Rodada 2) e `design-system.md` descrevem a A2, em esboço, à espera da confirmação dele. Não feito: as capturas com os IDs do inventário; nada foi publicado.
+
+## [2026-11-25 20:11] review — mjrp-critiquing-ux-ui: F101, Textos organizados (rodada 2, A2) · passa
+**Branch:** wip/f101-texts-prototype
+
+`reports/audits/2026-11-25-f101-texts-a2-ux-audit.md` · P0 0 · P1 0 (um achado consertado na passada: a lista voltava ao topo a cada toque, passava do fim da janela e podia esconder a tela aberta) · P2 4 (dois herdados da A) · uma decisão do MJRP (a A2 é o que ele pediu?). Quem julgou: mesmo agente, troca de chapéu declarada, passada curta sobre o que mudou.
 
 ## [2026-11-25 20:06] decision — F101: a opção A, com o índice interno no formato da B; F99 e F93 vão à produção
 **Branch:** main
@@ -76,6 +87,16 @@ Peso medido de novo e declarado pela regra (`//f93-bodies`); o módulo da funç�
 **Branch:** claude/f99-chat-and-recipes
 
 O juiz (agente que não construiu) começou a reconferência pré-merge: a tela «fonte própria com IA» contra o protótipo aprovado (`design/proposals/f99-ai-source/prototype-v1.html`), a entrada no construtor de receitas e a Mistura, em Chromium e WebKit, 1280 e 390. Relatório (rodando): `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-chat.md`.
+
+## [2026-11-25 17:35] step — F101: rodada 1 de desenho dos Textos do Painel, três opções num comparador
+**Branch:** wip/f101-texts-prototype
+
+Rodada de desenho (`mjrp-designing-ui`, convergir) sobre o pedido do MJRP de 2026-11-25. Eixo único: como se acha a tela de um texto. Três opções, um arquivo cada, com os textos reais dos dicionários (1.328 do app, 639 do Painel) e 13 cenários: A, a lista ao lado por área; B, as áreas no menu do Painel com as telas dobradas; C, a busca primeiro com o mapa das telas. «Referência»: os Textos de hoje, com as 15 pílulas. Nas três, os textos do próprio Painel entram numa área nova, «O Painel» (11 telas), e os oito textos com tela própria (os nomes do menu, o título da aba, o nome do app) aparecem em Textos e mudam só na tela dona. Comparador: `design/proposals/f101-texts/compare.html`. Recomendação do agente: A. `info-arch.md` e `design-system.md` ganharam as seções da F101, em esboço, à espera do MJRP. Não feito: as capturas com os IDs do inventário (`design/wireframes/`); nada foi publicado. Para o plano: como os textos do Painel entram já aprovados, e a ordem das seções do arquivo .md.
+
+## [2026-11-25 17:35] review — mjrp-critiquing-ux-ui: F101, Textos organizados (rodada 1) · passa
+**Branch:** wip/f101-texts-prototype
+
+`reports/audits/2026-11-25-f101-texts-ux-audit.md` · P0 0 · P1 0 (dois achados consertados na passada: a lista da opção A passava da janela e escondia «O Painel»; na B, as áreas rolavam de lado no celular) · P2 5 · três decisões do MJRP (qual opção; os nomes das áreas e de três telas; «só os que aguardam você» em todas as telas). Quem julgou: mesmo agente, troca de chapéu declarada.
 
 ## [2026-11-25 17:33] step — F93: as peças de tela do Discogs atrás do registro, e a prova com conta nos emuladores
 **Branch:** claude/f93-feature-switches

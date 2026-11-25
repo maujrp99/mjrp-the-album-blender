@@ -1,0 +1,277 @@
+/*
+ * F101 · the Painel's «Textos», reorganized (mjrp-designing-ui, one design round). One stylesheet for the five files the build writes
+ * (reference-today, option-a, option-a2 of round 2, option-b, option-c): the kit's shell and today's .cms-* rules as in design/proposals/f100-admin (the approved
+ * look; public/css/admin-skin.css), plus the patterns this round ADDS, marked NEW (F101) and listed in docs/specs/design-system.md,
+ * pending the MJRP's approval.
+ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#0a0a0c;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,p{margin:0}
+[data-admin-skin]{
+  --ak-bg:#0a0a0c; --ak-panel:#101014; --ak-panel-2:#1c1c22; --ak-fg:#ffffff; --ak-soft:#a0a0a8; --ak-line:rgba(255,255,255,.18);
+  --ak-accent:#f97316; --ak-accent-fg:#0b0b0b; --ak-accent-soft:rgba(249,115,22,.18);
+  --ak-ok:#4ade80; --ak-ok-soft:rgba(74,222,128,.14); --ak-warn:#fca5a5; --ak-warn-soft:rgba(220,38,38,.14);
+  --ak-err:#f87171; --ak-err-soft:rgba(220,38,38,.16); --ak-new:#fb923c; --ak-new-soft:rgba(249,115,22,.16);
+  --ak-display:"Syne",system-ui,sans-serif; --ak-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ak-mono:ui-monospace,SFMono-Regular,Menlo,monospace; --ak-radius:12px;
+  background:var(--ak-bg);color:var(--ak-fg);font:400 14px/1.5 var(--ak-sans)
+}
+[data-admin-skin] button{color:var(--ak-fg)}
+[data-admin-skin] :focus-visible{outline:2px solid var(--ak-accent);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the prototype's own strip (hidden with bare=1) */
+.proto{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px;background:#000;border-bottom:1px solid rgba(255,255,255,.18);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#a0a0a8}
+.proto b{color:#fff}
+.proto select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:#16161a;color:#fff}
+.proto u{text-decoration:underline dashed;text-underline-offset:3px}
+.bare .proto{display:none}
+
+/* ===== the kit's shell ===== */
+.ak{position:relative;display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.ak-side{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:12px;height:100vh;overflow:auto;padding:14px 10px;background:var(--ak-panel);border-right:1px solid var(--ak-line)}
+.ak-logo{display:grid;gap:1px;padding:2px 8px 6px}
+.ak-logo b{font:600 18px var(--ak-display)}
+.ak-logo small{font:500 10px var(--ak-mono);color:var(--ak-soft)}
+.ak-group{padding:0 8px 2px;font:700 10px var(--ak-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ak-soft)}
+.ak-nav{display:grid;gap:2px}
+.ak-nav a,.ak-nav span.off{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;border-radius:var(--ak-radius);font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;color:var(--ak-fg)}
+.ak-nav a:hover{background:var(--ak-panel-2)}
+.ak-nav a[aria-current="page"]{background:var(--ak-accent-soft);box-shadow:inset 3px 0 0 var(--ak-accent)}
+.ak-nav span.off{color:var(--ak-soft);cursor:default}
+.ak-nav .cms-n{margin-left:auto}
+.ak-side-end{margin-top:auto;display:grid;gap:2px;border-top:1px solid var(--ak-line);padding-top:8px}
+.ak-side-end a{display:flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:var(--ak-radius);font-weight:600;font-size:13.5px;cursor:pointer}
+.ak-who{display:flex;align-items:center;gap:10px;padding:4px 10px 8px}
+.ak-who small{display:block;color:var(--ak-soft);font-size:12px}
+.ak-avatar{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ak-accent);color:var(--ak-accent-fg);font:700 13px var(--ak-display)}
+.ak-main{display:flex;flex-direction:column;min-width:0}
+.ak-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px;background:var(--ak-panel);border-bottom:1px solid var(--ak-line)}
+.ak-top h1{flex:1 1 320px;min-width:0;font:600 20px/1.2 var(--ak-display)}
+.ak-top h1 small{display:block;margin-top:2px;font:500 11px/1.45 var(--ak-mono);color:var(--ak-soft);max-width:92ch}
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 12px;background:transparent;border:1px solid var(--ak-line);border-radius:var(--ak-radius);font-size:13px;font-weight:700;text-decoration:none;color:var(--ak-fg)}
+.ak-btn:hover{background:var(--ak-panel-2)}
+[data-admin-skin] .ak-btn.pri{background:var(--ak-accent);color:var(--ak-accent-fg);border-color:var(--ak-accent)}
+.ak-btn:disabled{opacity:.5;cursor:not-allowed}
+.ak-btn.sm{min-height:30px;padding:3px 10px;font-size:12.5px}
+.ak-menu-btn{display:none}
+.ak-pad{display:flex;flex-direction:column;gap:14px;width:100%;max-width:1180px;margin:0 auto;padding:16px}
+.ak-notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:var(--ak-radius);font-size:13.5px;background:var(--ak-panel-2)}
+.ak-notice.err{background:var(--ak-err-soft);color:var(--ak-err)}
+.ak-notice .ak-btn{color:inherit;border-color:currentColor;min-height:44px;margin-left:auto}
+.ak-input{width:100%;min-height:44px;padding:8px 12px;background:var(--ak-bg);border:1px solid var(--ak-line);border-radius:calc(var(--ak-radius) - 2px);color:var(--ak-fg);font-size:14px}
+.ak-input.changed{border-color:var(--ak-accent)}
+.ak-hint{font-size:12.5px;color:var(--ak-soft);margin:0}
+.ak-hint b{color:var(--ak-fg)}
+.ak-lb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:700}
+.ak-badge{display:inline-block;padding:0 7px;border-radius:999px;font:700 10.5px/18px var(--ak-mono);background:var(--ak-panel-2);color:var(--ak-soft);border:1px solid var(--ak-line);white-space:nowrap}
+.ak-badge.accent{background:var(--ak-accent-soft);color:var(--ak-fg);border-color:transparent}
+.ak-badge.new{background:var(--ak-new-soft);color:var(--ak-new);border-color:transparent}
+.ak-badge.maybe{border-style:dashed;background:transparent;color:var(--ak-soft)}
+/* the index «Nesta tela» (the kit's SectionIndex) */
+.ak-ix-wrap{display:grid;grid-template-columns:216px minmax(0,1fr);column-gap:24px;align-items:start}
+.ak-ix-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.ak-ix{position:sticky;top:92px;padding:2px}
+.ak-ix-h{margin:0 0 8px;color:var(--ak-soft);font:700 11px var(--ak-mono);letter-spacing:.06em;text-transform:uppercase}
+.ak-ix ol{position:relative;display:grid;margin:0;padding:0;list-style:none}
+.ak-ix li{position:relative}
+.ak-ix li+li::before,.ak-ix li:not(:last-child)::after{content:'';position:absolute;left:4px;width:1px;background:var(--ak-line)}
+.ak-ix li+li::before{top:0;height:16px}
+.ak-ix li:not(:last-child)::after{top:16px;bottom:0}
+.ak-ix a{position:relative;display:flex;gap:8px;align-items:baseline;padding:7px 4px 7px 22px;color:var(--ak-soft);font-size:13px;font-weight:600;line-height:1.3;cursor:pointer}
+.ak-ix a::before{content:'';position:absolute;z-index:1;left:0;top:12px;width:9px;height:9px;border:1.5px solid var(--ak-soft);border-radius:50%;background:var(--ak-bg)}
+.ak-ix a[aria-current="location"]{color:var(--ak-fg);font-weight:800}
+.ak-ix a[aria-current="location"]::before{background:var(--ak-accent);border-color:var(--ak-accent)}
+.ak-ix a .tx-c{margin-left:auto}
+
+/* ===== today's Textos (admin-skin.css .cms-*) ===== */
+.cms-soft{color:var(--ak-soft)}
+.cms-site{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin:0}
+.cms-site b{color:var(--ak-fg)}
+.cms-bar{display:flex;align-items:center;gap:8px 12px}
+.cms-bar-info{text-align:right;font-size:12.5px}
+.cms-bar.has .cms-bar-info b{color:var(--ak-accent)}
+.cms-acts{display:flex;flex-wrap:wrap;gap:8px}
+.cms-msg{display:grid;gap:8px;padding:12px 14px;border-radius:var(--ak-radius);background:var(--ak-panel-2);font-size:13.5px}
+.cms-msg.conf{border:1px solid var(--ak-accent)}
+.cms-msg.ok{background:var(--ak-ok-soft);color:var(--ak-ok)}
+.cms-msg .ak-btn{min-height:44px}
+.cms-keys{font:500 12px var(--ak-mono);overflow-wrap:anywhere}
+.cms-conflict{display:grid;gap:6px}
+.cms-conflict-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cms-conflict-grid>div{padding:8px 10px;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-panel)}
+.cms-conflict-grid small{display:block;margin-bottom:3px;color:var(--ak-soft);font:700 10.5px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase}
+.cms-screens{display:flex;flex-wrap:wrap;gap:6px}
+.cms-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:5px 12px;border:1px solid var(--ak-line);border-radius:999px;background:none;font-weight:600;font-size:13px}
+[data-admin-skin] .cms-chip[aria-pressed="true"]{background:var(--ak-accent);color:var(--ak-accent-fg);border-color:var(--ak-accent)}
+.cms-n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--ak-panel-2);color:var(--ak-new);font:700 11px var(--ak-mono)}
+.cms-chip[aria-pressed="true"] .cms-n{background:var(--ak-accent-fg)}
+.cms-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+.cms-tools .ak-input{flex:1 1 260px;min-height:44px;border-radius:var(--ak-radius);background:var(--ak-panel)}
+.cms-only{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px}
+.cms-only input,.cms-chk input{width:18px;height:18px;accent-color:var(--ak-accent)}
+.cms-bulk{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-radius:var(--ak-radius);background:var(--ak-new-soft);font-size:13.5px}
+.cms-bulk span{margin-right:auto}
+.cms-rows{display:grid;gap:8px;container-type:inline-size}
+.cms-row{display:grid;grid-template-columns:28px minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.5fr) auto;gap:8px 12px;align-items:start;padding:12px;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-panel)}
+.cms-row.is-edit{border-color:var(--ak-accent)}
+.cms-chk label{display:grid;place-items:center;min-width:28px;min-height:28px}
+.cms-key{font:500 12px/1.5 var(--ak-mono);color:var(--ak-soft);overflow-wrap:anywhere}
+.cms-cell{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;align-content:start}
+.cms-cell.ch .cms-text{color:var(--ak-accent)}
+.cms-lbl{color:var(--ak-soft);font:700 10.5px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase}
+.cms-tags{display:flex;flex-wrap:wrap;gap:4px}
+.cms-row-acts{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.cms-editor{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding-top:10px;border-top:1px solid var(--ak-line)}
+.cms-field{display:grid;gap:5px;min-width:0}
+.cms-empty{display:grid;gap:6px;justify-items:start;padding:22px 16px;border:1px dashed var(--ak-line);border-radius:var(--ak-radius);color:var(--ak-soft)}
+.cms-empty b{color:var(--ak-fg);font:600 17px var(--ak-display)}
+.cms-lnk{min-height:44px;padding:0;border:0;background:none;font-weight:700;text-decoration:underline;text-decoration-color:var(--ak-accent);text-underline-offset:3px}
+/* today's rule at 860 px, here by the width of the list itself (the side list of option A narrows it at 1280) */
+@container (max-width:860px){
+  .cms-row{grid-template-columns:28px minmax(0,1fr)}
+  .cms-key,.cms-cell,.cms-row-acts{grid-column:2}
+  .cms-row-acts{justify-content:flex-start}
+  .cms-editor{grid-template-columns:minmax(0,1fr)}
+  .cms-row .ak-btn.sm,.cms-chip{min-height:44px}
+}
+/* NEW (F101): between 560 and 860 px the key takes its own line and the two languages stay side by side */
+@container (min-width:560px) and (max-width:860px){
+  [data-new] .cms-row{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}
+  [data-new] .cms-key{grid-column:2;grid-row:1;align-self:center}
+  [data-new] .cms-row-acts{grid-column:3;grid-row:1;justify-content:flex-end}
+  [data-new] .cms-row>:nth-child(3){grid-column:2;grid-row:2}
+  [data-new] .cms-row>:nth-child(4){grid-column:3;grid-row:2}
+  [data-new] .cms-editor{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-new] .cms-row .ak-btn.sm{min-height:36px}
+}
+
+/* ===== NEW (F101) ===== */
+u.pp{text-decoration:underline dashed;text-decoration-color:var(--ak-soft);text-underline-offset:3px}
+.tx-c{font:500 11.5px var(--ak-mono);color:var(--ak-soft);white-space:nowrap}
+/* the head of an open screen: its name, where it belongs, how many texts and how many wait */
+.tx-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.tx-head h2{font:600 20px/1.2 var(--ak-display)}
+.tx-head p{font-size:12.5px;color:var(--ak-soft)}
+.tx-head p b{color:var(--ak-new)}
+.tx-note{padding:8px 12px;border-left:3px solid var(--ak-line);font-size:12.5px;color:var(--ak-soft)}
+.tx-note b{color:var(--ak-fg)}
+.tx-more{justify-self:start;min-height:44px}
+/* a row whose text has its own screen in the Painel: shown, found by the search, changed there */
+.cms-row.owned{background:transparent;border-style:dashed}
+/* the screens grouped by area: a list with a count per screen (option A: beside the texts; on the phone, in a sheet) */
+.tx-split{display:grid;grid-template-columns:236px minmax(0,1fr);gap:20px;align-items:start}
+.tx-list{position:sticky;top:92px;max-height:calc(100vh - 108px);overflow:auto;display:grid;gap:2px;padding:10px 8px;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-panel)}
+.tx-list .ak-group{display:flex;align-items:center;gap:6px;padding:10px 8px 4px}
+.tx-list .ak-group:first-child{padding-top:2px}
+.tx-list .ak-group .ak-badge{letter-spacing:0;text-transform:none}
+.tx-list button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:5px 8px;border:0;border-radius:10px;background:none;text-align:left;font-weight:600;font-size:13px;line-height:1.25}
+.tx-list button:hover{background:var(--ak-panel-2)}
+.tx-list button[aria-current="true"]{background:var(--ak-accent-soft);box-shadow:inset 3px 0 0 var(--ak-accent)}
+.tx-list button span:first-child{flex:1;min-width:0}
+.tx-list button.dim{opacity:.6}
+.tx-list button.tx-fold{margin-top:6px;font:700 10px var(--ak-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ak-soft)}
+.tx-list button.tx-fold .ak-badge,.tx-list button.tx-fold .tx-c{letter-spacing:0;text-transform:none}
+.tx-list button.tx-fold i{font-style:normal;width:12px;text-align:center}
+.tx-sheet .tx-list button.tx-fold{font-size:11px}
+.tx-legend{padding:2px 8px 6px;font-size:11.5px;color:var(--ak-soft);border-bottom:1px solid var(--ak-line);margin-bottom:4px}
+.tx-legend .cms-n{min-width:16px;height:16px;font-size:10px}
+.tx-body{display:grid;gap:12px;min-width:0}
+.tx-pick{display:none}
+.tx-sheet{position:fixed;inset:0;z-index:30;display:grid;align-items:end;background:rgba(0,0,0,.6)}
+.tx-sheet-in{max-height:86vh;overflow:auto;padding:8px 10px calc(16px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;background:var(--ak-panel);border-top:1px solid var(--ak-line)}
+.tx-sheet-h{position:sticky;top:-8px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 6px;background:var(--ak-panel);font:600 17px var(--ak-display)}
+.tx-sheet .tx-list{position:static;max-height:none;border:0;padding:0}
+.tx-sheet .tx-list button{min-height:48px;font-size:15px}
+/* NEW (F101, round 2 · A2): the side list drawn as the index «Nesta área» of B: one block per area under its small-caps heading,
+   each screen a dot on a thin line, the name left, what waits and the count right; the screen on view has the ring and the tint */
+.tx-list.ix{gap:0;padding:10px 10px 12px}
+.tx-list.ix button.tx-fold{margin-top:12px;padding-left:4px;font:700 11px var(--ak-mono);letter-spacing:.06em}
+.tx-list.ix .tx-legend+button.tx-fold{margin-top:2px}
+.tx-ix{display:grid;margin:0;padding:0;list-style:none}
+.tx-ix li{position:relative}
+.tx-ix li::before,.tx-ix li::after{content:'';position:absolute;left:10px;width:1px;background:var(--ak-line)}
+.tx-ix li::before{top:0;height:50%}
+.tx-ix li::after{top:50%;bottom:0}
+.tx-ix li:first-child::before,.tx-ix li:last-child::after{display:none}
+.tx-list .tx-ix button{position:relative;padding:5px 6px 5px 26px;font-weight:700}
+.tx-ix button::before{content:'';position:absolute;z-index:1;left:6px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ak-accent)}
+.tx-list .tx-ix button[aria-current="true"]{background:var(--ak-accent-soft);box-shadow:none;font-weight:800}
+.tx-ix button[aria-current="true"]::before{box-shadow:0 0 0 2px var(--ak-panel),0 0 0 4px var(--ak-accent)}
+.tx-ix button.dim::before{background:var(--ak-panel);border:1.5px solid var(--ak-soft)}
+.tx-sheet .tx-list.ix button.tx-fold{font-size:12px;min-height:44px}
+/* the results of the search and of «só os que aguardam você», grouped by screen */
+.tx-sum{font-size:13.5px;color:var(--ak-soft)}
+.tx-sum b{color:var(--ak-fg)}
+.tx-g{display:grid;gap:8px;scroll-margin-top:96px}
+.tx-gh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-top:6px}
+.tx-gh h3{font:600 16px var(--ak-display)}
+.tx-gh .tx-c{margin-right:auto}
+/* option B: the areas inside the Painel's menu, the screens as folded sections */
+.ak-sub{display:grid;gap:1px;margin:0 0 4px 14px;padding-left:8px;border-left:1px solid var(--ak-line)}
+.ak-sub a{min-height:36px;font-size:13px;font-weight:600}
+.ak-nav .ak-sub a[aria-current="page"]{box-shadow:none}
+.tx-areas{display:none}
+.tx-sec{border:1px solid var(--ak-line);border-radius:calc(var(--ak-radius) + 2px);background:var(--ak-panel);scroll-margin-top:96px}
+.tx-sec>button{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border:0;background:none;text-align:left}
+.tx-sec>button b{font:600 16px var(--ak-display)}
+.tx-sec>button .tx-c{margin-left:auto}
+.tx-sec>button i{font-style:normal;color:var(--ak-soft);width:14px;text-align:center}
+.tx-sec-in{display:grid;gap:10px;padding:2px 12px 12px}
+.tx-sec .cms-row{background:var(--ak-bg)}
+/* option C: the search first, then the map of the areas */
+.tx-hero{display:grid;gap:8px;padding:18px;border:1px solid var(--ak-line);border-radius:calc(var(--ak-radius) + 2px);background:var(--ak-panel)}
+.tx-hero label{font:600 20px/1.2 var(--ak-display)}
+.tx-hero .ak-input{min-height:52px;font-size:16px}
+.tx-wait{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;border:1px solid var(--ak-accent);border-radius:var(--ak-radius);background:var(--ak-panel)}
+.tx-wait small{display:block;font:700 10.5px var(--ak-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ak-soft)}
+.tx-wait strong{display:block;font:700 20px/1.2 var(--ak-display)}
+.tx-wait>div{flex:1 1 260px}
+.tx-wait .ak-btn{min-height:44px}
+.tx-map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.tx-area{display:grid;gap:2px;padding:12px;border:1px solid var(--ak-line);border-radius:calc(var(--ak-radius) + 2px);background:var(--ak-panel)}
+.tx-area h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:0 6px 6px;font:600 16px var(--ak-display)}
+.tx-area h3 .tx-c{margin-left:auto}
+.tx-area button{display:flex;align-items:center;gap:8px;min-height:40px;padding:5px 6px;border:0;border-top:1px solid var(--ak-line);background:none;text-align:left;font-weight:600;font-size:13.5px}
+.tx-area button:hover{background:var(--ak-panel-2)}
+.tx-area button span:first-child{flex:1;min-width:0}
+.tx-crumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13px;color:var(--ak-soft)}
+.tx-crumb .cms-lnk{color:var(--ak-fg)}
+.tx-toast{position:fixed;left:50%;bottom:18px;z-index:40;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 14px;border-radius:12px;background:#fff;color:#0b0b0b;font-size:13px;font-weight:600}
+
+/* ===== the phone and the narrow window (the kit's 960 px rule) ===== */
+@media (max-width:960px){
+  .ak{grid-template-columns:minmax(0,1fr)}
+  .ak-side{position:fixed;inset:0 auto 0 0;z-index:20;width:min(300px,86vw);height:100dvh;transform:translateX(-102%);transition:transform .2s}
+  .ak.drawer .ak-side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+  .ak-nav a,.ak-side-end a{min-height:44px}
+  .ak-menu-btn{display:inline-flex;min-height:44px}
+  .ak-top{padding:8px 12px}
+  .ak-top h1{flex:1 1 0;font-size:18px}
+  .ak-top h1 small{display:none}
+  .ak-top .cms-bar{flex:1 1 100%;justify-content:space-between}
+  .ak-top .cms-bar-info{text-align:left}
+  .ak-top .ak-btn{min-height:44px}
+  .ak-pad{padding:12px}
+  .cms-conflict-grid{grid-template-columns:minmax(0,1fr)}
+  .cms-chip{min-height:44px}
+  .cms-bulk .ak-btn{min-height:44px}
+  .ak-ix-wrap{grid-template-columns:minmax(0,1fr)}
+  .ak-ix{display:none}
+  .tx-split{grid-template-columns:minmax(0,1fr);gap:12px}
+  .tx-split>.tx-list{display:none}
+  .tx-pick{display:flex;align-items:center;gap:8px;width:100%;min-height:52px;padding:8px 12px;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-panel);text-align:left}
+  .tx-pick small{display:block;font:700 10.5px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ak-soft)}
+  .tx-pick b{display:block;font:600 16px var(--ak-display)}
+  .tx-pick>span:first-child{flex:1;min-width:0}
+  .tx-areas{display:flex;flex-wrap:wrap;gap:6px}
+  .tx-split .tx-head h2{display:none}
+  .tx-areas .cms-chip{flex:none;min-height:44px}
+  .tx-map{grid-template-columns:minmax(0,1fr)}
+  .tx-area button{min-height:48px}
+  .tx-gh .ak-btn.sm{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){ .ak-side{transition:none} }
