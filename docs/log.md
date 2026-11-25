@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:42] review — mjrp-critiquing-architecture: ADR-0018, ADR-0021, ADR-0022, ADR-0023 e ADR-0024 · a crítica independente começou
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Cinco relatórios abertos com `verdict: running` em `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-00NN.md` (0018, 0021, 0022, 0023, 0024); quem julga: agente separado, que não escreveu as ADRs. O veredito de cada uma entra no próprio arquivo, com a sua entrada no log.
+- O ramo pedido era `review/adr-critiques-0018-0024`; a trava de nomes de ramo só aceita `claude/fNN-…` ou um prefixo livre, e as cinco ADRs são de features diferentes: ficou `wip/adr-critiques-0018-0024`.
+
 ## [2026-11-25 10:15] step — arrumação: passos de preparação já cumpridos marcados com evidência no idioma (F81), no CMS (F82), no React (F83) e nas receitas (F92); o que segue aberto nas features mescladas, e por quê
 
 **Branch:** wip/close-merged-features
