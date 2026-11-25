@@ -371,6 +371,8 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms-order-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ak-panel-2); font: 600 12px var(--ak-mono); }
 .cms-order-name small { display: block; color: var(--ak-soft); font-size: 12.5px; }
 .cms-order-row .ak-btn { min-width: 44px; min-height: 44px; }
+.cms-last { margin: 0 0 14px; color: var(--ak-soft); font-size: 13.5px; }
+.cms-last b { color: var(--ak-text, inherit); font-weight: 600; }
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }

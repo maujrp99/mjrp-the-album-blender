@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:31] step — F100: «Última publicação» na Visão geral, do que o Painel já registra (UAT-334)
+**Branch:** claude/f100-admin-identity-kit
+
+«Última publicação» entra na Visão geral (OVW-02), **sem campo novo e sem regra nova**: cada gravação do Painel já registra quem e quando em `cmsWork/save_<documento>` (textos em inglês e em português, Caixa, Receitas, identidade); a Visão geral lê os cinco registros (`contentStore.lastSaves`), mostra o mais novo («hoje, 14:32 · 3 textos de Textos (Português), por você», ou «por outra conta») e lê de novo depois de cada gravação. Sem nenhum registro, diz que nada foi publicado pelo Painel ainda. Um registro que não dá para ler é só um documento a menos.
+[revisável] O protótipo diz «3 textos de Textos»; aqui vai também o idioma, porque inglês e português são gravados em documentos separados e o registro é por documento. Um registro guarda só a última gravação de cada documento: não há histórico.
+Conferido: `test/screens/admin/TextsPanel.test.tsx` (4 casos novos) e `test/screens/admin/lastSaves.test.ts`; `test/screens/admin` e `test/architecture` passando; typecheck e eslint sem erro.
+
 ## [2026-11-25 13:29] step — F100: a prova e o orçamento de peso depois do merge e da ordem do menu; o que falta do «Entra agora»
 **Branch:** claude/f100-admin-identity-kit
 

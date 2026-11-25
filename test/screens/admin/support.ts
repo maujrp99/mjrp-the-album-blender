@@ -24,6 +24,7 @@ import type { IdentityRead, IdentitySaveAnswer, IdentityStore, IdentityValue } f
 import { codeIdentity } from '../../../shared/content/identity.js'
 import type { TranslateAsk, TranslateReason } from '../../../public/js/screens/admin/translate'
 import type { Check } from '../../../public/js/screens/admin/usePanel'
+import type { LastSave } from '../../../public/js/screens/admin/kitPorts'
 import type { KitLocation, KitNavigation, KitResult } from '../../../public/js/ui/admin-kit/index'
 
 registerTexts('en', adminEn)
@@ -54,6 +55,8 @@ export interface FakeStore extends ContentStore {
 
 export interface FakeOptions {
     start?: Stored
+    /** The last saves the Painel's work area keeps («Última publicação»). */
+    lastSaves?: () => Promise<LastSave[]>
     /** What the read does instead of answering. */
     read?: () => Promise<Stored>
     /** What a save answers instead of «saved» (once; the next save goes through). */
@@ -67,6 +70,7 @@ export function fakeStore(options: FakeOptions = {}): FakeStore {
         saves: [],
         approved: [],
         read: options.read ?? (async () => now),
+        lastSaves: options.lastSaves ?? (async () => []),
         async saveTexts(locale, ask) {
             store.saves.push({ locale, loadedRev: ask.loadedRev, edits: ask.edits })
             if (answer) {

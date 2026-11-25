@@ -5,7 +5,7 @@
  * saved, refused by the check, failed with the reason, and the conflict between two devices.
  */
 import { describe, it, expect, afterEach } from 'vitest'
-import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
+import { PanelShell, momentOf, newestOf, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
 import type { SiteState } from '../../../public/js/screens/admin/TextsPanel'
 import type { SaveAnswer, Stored } from '../../../public/js/screens/admin/kitPorts'
 import { renderScreen, itLeavesNoListeners, type RenderedScreen } from '../../support/renderScreen'
@@ -358,6 +358,44 @@ describe('the overview of the Painel on the shell of the kit (F100, REQ-01)', ()
         expect(app.querySelector('[data-waiting]')).not.toBeNull()
         await click('.ak-nav a[href="/admin/texts"]')
         expect(app.querySelector('[data-key="albums.title"]')?.textContent).toContain('Records')
+    })
+})
+
+describe('«Última publicação» on the overview (F100, UAT-334; OVW-02)', () => {
+    const at = new Date(2026, 10, 25, 14, 32).getTime()
+
+    it('says when, what and who, from the newest of the saves the Painel recorded', async () => {
+        const lastSaves = async () => [{ doc: 'crate', at: at - 86_400_000, mine: false, keys: 1 }, { doc: 'texts_pt', at, mine: true, keys: 3 }]
+        const { app } = await show({ section: '', lastSaves })
+        expect(app.querySelector('[data-last-publication]')?.getAttribute('data-last-publication')).toBe('texts_pt')
+        expect(app.querySelector('[data-last-publication]')?.textContent).toMatch(/^Last publication: .*2:32.* · 3 texts of Texts \(Portuguese\), by you$/)
+    })
+
+    it('another account, another document; and nothing published yet says so', async () => {
+        const other = await show({ section: '', lastSaves: async () => [{ doc: 'identity', at, mine: false, keys: 1 }] })
+        expect(other.app.querySelector('[data-last-publication]')?.textContent).toContain("the app's identity (menu, tabs, images), by another account")
+        await open?.leave(); open = null
+        const none = await show({ section: '' })
+        expect(none.app.querySelector('[data-last-publication="none"]')?.textContent).toBe('Last publication: nothing was published from the Panel yet.')
+    })
+
+    it('a moment of today is «today, HH:MM»; another day carries its date; a save the server has not dated yet is «now» and the newest', () => {
+        const now = new Date(2026, 10, 25, 18, 0).getTime()
+        expect(momentOf(at, 'pt', now)).toBe('today, 14:32') // the words follow the language of the Painel (English here), the clock the locale asked for
+        expect(momentOf(at - 86_400_000, 'pt', now)).toMatch(/^24\/11\/2026, 14:32$/)
+        expect(momentOf(null, 'en', now)).toBe('now')
+        expect(newestOf([{ doc: 'crate', at, mine: true, keys: 1 }, { doc: 'recipes', at: null, mine: true, keys: 1 }])?.doc).toBe('recipes')
+        expect(newestOf([])).toBeNull()
+    })
+
+    it('is read again after a save', async () => {
+        let reads = 0
+        const { edit, click } = await show({ lastSaves: async () => { reads++; return [] } })
+        const before = reads
+        await edit('albums.title', 'en', 'Records')
+        await click('[data-act="save"]')
+        await click('[data-act="save-confirm"]')
+        expect(reads).toBeGreaterThan(before)
     })
 })
 

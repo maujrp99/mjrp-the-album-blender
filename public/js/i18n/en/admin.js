@@ -617,5 +617,16 @@ export const admin = {
     'admin.menu.order.changed': "Out of the saved place: {names}. Saving puts the new order live.",
     'admin.menu.order.same': "The order on screen is the one that is live.",
     'admin.menu.stop': "Stop «{name}»",
+    'admin.overview.last.title': "Last publication:",
+    'admin.overview.last.none': "nothing was published from the Panel yet.",
+    'admin.overview.last.now': "now",
+    'admin.overview.last.today': "today, {time}",
+    'admin.overview.last.texts.one': "{count} text of Texts ({language})",
+    'admin.overview.last.texts.other': "{count} texts of Texts ({language})",
+    'admin.overview.last.doc.crate': "the Crate",
+    'admin.overview.last.doc.recipes': "the Blend recipes",
+    'admin.overview.last.doc.identity': "the app's identity (menu, tabs, images)",
+    'admin.overview.last.you': "by you",
+    'admin.overview.last.other': "by another account",
     'admin.leave': "There are changes not saved. Leave the admin and lose them?"
 }

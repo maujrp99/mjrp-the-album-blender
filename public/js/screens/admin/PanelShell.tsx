@@ -23,6 +23,7 @@ import { TabSection } from './TabSection'
 import { SaveBar } from './SaveBar'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
 import { TopBarContext } from './TopKeys'
+import type { LastSave } from './kitPorts'
 import { STOP_KEY } from './MenuSection'
 import { TAB_TITLE } from './TabSection'
 import { screensOf, type Locale } from './model'
@@ -151,6 +152,42 @@ function Areas({ at, onOpen }: { at: AreaAt; onOpen: (id: string) => void }) {
     )
 }
 
+/** The newest of the saves the Painel made, or null: a save the server has not dated yet is the newest. */
+export const newestOf = (saves: readonly LastSave[]): LastSave | null => saves.reduce<LastSave | null>((best, save) => (!best || (save.at ?? Infinity) > (best.at ?? Infinity) ? save : best), null)
+
+/** The moment in the owner's words: «today, 14:32», or the date and the time. */
+export function momentOf(at: number | null, locale: Locale, now = Date.now()): string {
+    if (at === null) return t('admin.overview.last.now')
+    const tag = locale === 'pt' ? 'pt-BR' : 'en-US'
+    const time = new Intl.DateTimeFormat(tag, { hour: '2-digit', minute: '2-digit' }).format(at)
+    if (new Date(at).toDateString() === new Date(now).toDateString()) return t('admin.overview.last.today', { time })
+    return `${new Intl.DateTimeFormat(tag, { dateStyle: 'short' }).format(at)}, ${time}`
+}
+
+/** «Última publicação» (OVW-02): when, what and who, from the Painel's own record of its saves; read again after each save. */
+function useLastSave(store: PanelProps['store'], saves: number): LastSave | null | undefined {
+    const [last, setLast] = useState<LastSave | null | undefined>(undefined)
+    useEffect(() => {
+        let alive = true
+        const read = store.lastSaves
+        if (!read) { setLast(null); return undefined }
+        read().then((all) => { if (alive) setLast(newestOf(all)) }, () => { if (alive) setLast(null) })
+        return () => { alive = false }
+    }, [store, saves])
+    return last
+}
+
+function LastPublication({ last, locale }: { last: LastSave | null | undefined; locale: Locale }) {
+    if (last === undefined) return null
+    if (!last) return <p className="cms-last" data-last-publication="none"><b>{t('admin.overview.last.title')}</b> {t('admin.overview.last.none')}</p>
+    const what = last.doc.startsWith('texts_') ? tPlural('admin.overview.last.texts', last.keys, { count: last.keys, language: t(`admin.lang.${last.doc.slice(6)}`) }) : t(`admin.overview.last.doc.${last.doc}`)
+    return (
+        <p className="cms-last" data-last-publication={last.doc}>
+            <b>{t('admin.overview.last.title')}</b> {momentOf(last.at, locale)} · {what}, {t(last.mine ? 'admin.overview.last.you' : 'admin.overview.last.other')}
+        </p>
+    )
+}
+
 /** The foot of the side menu: who is in, the way to the site and the way out. */
 function Foot({ signOut }: { signOut?: () => void }) {
     return (
@@ -215,11 +252,17 @@ export function PanelShell(props: PanelProps) {
         ),
         switches: () => <div className="ak-notice" data-later="switches">{t('admin.switches.later')}</div>,
     }
+    // every save that ends, in any section, asks again which was the last publication
+    const [saves, setSaves] = useState(0)
+    const ended = [panel.save.step, crate.save.step, recipes.save.step, identity.save.step].filter((step) => step === 'saved').length
+    useEffect(() => { if (ended) setSaves((count) => count + 1) }, [ended, panel.stored, identity.saved])
+    const last = useLastSave(props.store, saves)
     const lead = () => (panel.phase === 'ready'
         ? (
             <>
                 <SaveBar panel={panel} />
                 <Waiting screens={screens} onOpen={openTexts} />
+                <LastPublication last={last} locale={language} />
                 <Areas at={{ panel, crate, recipes, identity, waiting, locale: language }} onOpen={(id) => ports.navigation.go({ path: id }, { replace: true })} />
             </>
         )

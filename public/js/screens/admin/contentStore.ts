@@ -4,7 +4,7 @@
  * shape of the documents, the transaction with `rev` and `previous` and the conflict are the repository's
  * (shared/data/PublishedContentRepository); this only asks.
  */
-import type { ContentStore, SaveAnswer, Stored } from './kitPorts'
+import type { ContentStore, LastSave, SaveAnswer, Stored } from './kitPorts'
 import type { Dict, Locale } from './model'
 
 /** The work document that keeps the keys whose Portuguese the owner approved. */
@@ -61,8 +61,29 @@ function keysOf(work: object | null): string[] {
     return Array.isArray(keys) ? keys.filter((key): key is string => typeof key === 'string') : []
 }
 
+/** The documents the Painel publishes; the work area keeps the last save of each in `save_<doc>` (who and when: shared/data). */
+export const PUBLISHED_DOCS = ['texts_en', 'texts_pt', 'crate', 'recipes', 'identity'] as const
+
+/** The moment a stored timestamp says, in milliseconds: Firestore's own (`toMillis`), or its seconds; null when there is none. */
+export function millisOf(stamp: unknown): number | null {
+    const given = stamp as { toMillis?: () => number; seconds?: number } | null
+    if (typeof given?.toMillis === 'function') return given.toMillis()
+    return typeof given?.seconds === 'number' ? given.seconds * 1000 : null
+}
+
+function lastSaveOf(doc: string, work: object | null, uid: string): LastSave | null {
+    const saved = work as { updatedBy?: unknown; updatedAt?: unknown } | null
+    if (!saved || typeof saved.updatedBy !== 'string') return null
+    return { doc, at: millisOf(saved.updatedAt), mine: saved.updatedBy === uid, keys: keysOf(work).length }
+}
+
 export function contentStore(deps: ContentStoreDeps): ContentStore {
     return {
+        async lastSaves() {
+            const repository = await deps.repository()
+            const works = await Promise.all(PUBLISHED_DOCS.map((doc) => repository.readWork(`save_${doc}`).catch(() => null)))
+            return works.flatMap((work, index) => { const save = lastSaveOf(PUBLISHED_DOCS[index], work, deps.uid()); return save ? [save] : [] })
+        },
         async read(): Promise<Stored> {
             const repository = await deps.repository()
             const [en, pt, record] = await Promise.all([repository.readTexts('en'), repository.readTexts('pt'), repository.readAdmin(deps.uid())])

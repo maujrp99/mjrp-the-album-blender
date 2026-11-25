@@ -616,5 +616,16 @@ export const admin = {
     'admin.menu.order.changed': "Fora do lugar salvo: {names}. Salvar põe a ordem nova no ar.",
     'admin.menu.order.same': "A ordem na tela é a que está no ar.",
     'admin.menu.stop': "Parada «{name}»",
+    'admin.overview.last.title': "Última publicação:",
+    'admin.overview.last.none': "nada foi publicado pelo Painel ainda.",
+    'admin.overview.last.now': "agora",
+    'admin.overview.last.today': "hoje, {time}",
+    'admin.overview.last.texts.one': "{count} texto de Textos ({language})",
+    'admin.overview.last.texts.other': "{count} textos de Textos ({language})",
+    'admin.overview.last.doc.crate': "a Caixa",
+    'admin.overview.last.doc.recipes': "as Receitas da Mistura",
+    'admin.overview.last.doc.identity': "a identidade do app (menu, abas, imagens)",
+    'admin.overview.last.you': "por você",
+    'admin.overview.last.other': "por outra conta",
     'admin.leave': "Há mudanças não salvas. Sair do admin e perdê-las?"
 }

@@ -98,7 +98,12 @@ export interface ContentStore {
     saveTexts: (locale: Locale, ask: { loadedRev: number; loadedTexts: Dict; edits: Dict }) => Promise<SaveAnswer>
     /** Keeps the keys whose Portuguese the owner approved (the whole list). */
     saveApproved: (keys: string[]) => Promise<void>
+    /** The last save of each published document, as the Painel's work area keeps it (who, when, how many keys). */
+    lastSaves?: () => Promise<LastSave[]>
 }
+
+/** One save the Painel made: the document, when (milliseconds; null while the server has not said), whether this account made it, and how many keys it changed. */
+export interface LastSave { doc: string; at: number | null; mine: boolean; keys: number }
 
 const versionOf = (revs: Record<Locale, number>): string => `${revs.en}.${revs.pt}`
 
