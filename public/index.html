@@ -35,15 +35,16 @@
   <!-- Main app container -->
   <!-- Main app container -->
   <div id="header-container"></div>
-  <div id="app" class="min-h-screen">Loading...</div>
-  <!-- F81: the wait speaks the language the person chose on this device (the key of js/i18n/language.js); with no choice yet it
-       waits with no words, until the app knows the country, so the page never shows the other language first -->
+  <div id="app" class="min-h-screen" aria-busy="true"></div>
+  <!-- F81: the page takes the language the person chose on this device (the key of js/i18n/language.js). F94 (UAT, MJRP 2026-11-24:
+       «aparece rapidamente um Loading...» going from the home to the app): the first paint waits with no words in every language;
+       the wait has one face, the screen's own skeleton, drawn by the app -->
   <script data-first-language>
     (function () {
       var place = document.getElementById('app'), choice = null
       try { choice = window.localStorage.getItem('albumblender:lang') } catch (refused) { choice = null }
-      if (choice === 'pt') { document.documentElement.lang = 'pt-BR'; place.textContent = 'Carregando...' }
-      else if (choice !== 'en') place.textContent = ''
+      if (choice === 'pt') document.documentElement.lang = 'pt-BR'
+      place.textContent = ''
     })()
   </script>
   <div id="footer-container"></div>

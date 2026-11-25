@@ -183,9 +183,9 @@ describe('the first paint of the app does not speak the other language (F81)', (
         expect(html.indexOf('<div id="app"')).toBeLessThan(html.indexOf('<script data-first-language>'))
     })
 
-    it('who chose Portuguese waits in Portuguese; who chose English, in English; who has not chosen waits with no words until the country is known', () => {
-        expect(paint('pt')).toEqual({ text: 'Carregando...', lang: 'pt-BR' })
-        expect(paint('en')).toEqual({ text: 'Loading...', lang: 'en' })
+    it('the first paint waits with no words in any language (F94: no «Loading...» flash between the home and the app); a Portuguese choice still sets the page language', () => {
+        expect(paint('pt')).toEqual({ text: '', lang: 'pt-BR' })
+        expect(paint('en')).toEqual({ text: '', lang: 'en' })
         expect(paint(null)).toEqual({ text: '', lang: 'en' })
         expect(paint('fr')).toEqual({ text: '', lang: 'en' })
     })

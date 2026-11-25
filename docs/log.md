@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 21:53] step — F94: sem o «Loading...» entre a página de entrada e o app (UAT-324)
+
+**Branch:** claude/f94-smooth-transitions
+
+O MJRP, na pré-visualização: «unico bug que achei é na transicao da home para outros itens de menu, aparece rapidamente um Loading...». Causa: o texto fixo do lugar do app em `public/index.html` (o «Carregando...»/«Loading...» da F81). A primeira pintura passa a esperar sem palavras em qualquer idioma; o teste da F81 ajustado.
+
 ## [2026-11-24 21:47] step — F94: a main (com as F99 e F100 aprovadas) trazida para o ramo das transições
 
 **Branch:** claude/f94-smooth-transitions
