@@ -2,6 +2,15 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:12] review — mjrp-critiquing-architecture: F99, a fonte de ranking própria como dados (lang 1) · pode seguir, com correções antes da fatia 1
+
+**Branch:** claude/f99-architecture-critique
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md` · P0 0 · P1 8 · P2 4 · higiene 5 · quem julgou: agente separado.
+- O principal: a «equilibrada» escrita na proposta não é a do código (a 3ª regra da classe é morta, o desempate é pela lista base) e o teste dourado não nomeia a amostra; a amostra do Painel só tem popularidade.
+- Decisões do humano: o sinal «a sua nota» numa fonte publicada é de quem gera (como hoje) ou do dono, publicado para todos.
+- O ramo pedido era `review/f99-architecture-critique`; a trava de nomes de ramo só aceita `claude/fNN-…`, então foi renomeado. A reserva da sessão moveu o card da F99 de «Priorizada» para «Em andamento».
+
 ## [2026-11-25 10:07] decision — F99: as três decisões da fonte de ranking criada com IA
 **Branch:** main
 
