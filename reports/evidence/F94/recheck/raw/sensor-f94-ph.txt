@@ -1,0 +1,7 @@
+chromium-w390-dark · ph-waiting
+chromium-w390-dark · ph-failed
+webkit-w390-dark · ph-waiting
+webkit-w390-dark · ph-failed
+visual: P0 2 · P1 2 · P2 2 — /Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/f94-judge/reports/evidence/F94/recheck/sensor-f94/ph/2026-11-24/summary.md
+visual: pasta da rodada recolhida em /Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/f94-judge/reports/evidence/F94/recheck/sensor-f94/ph/2026-11-24 — 0 MB liberados; ficam o resumo, o diff e 4 par(es) de evidência
+exit=1

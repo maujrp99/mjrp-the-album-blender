@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 22:40] review — F94: reconferência visual independente, não passa com 0 P0 (2 P1, 3 P2)
+
+**Branch:** wip/f94-judge
+
+O juiz que não construiu conferiu as transições (cb73b08, com o 995eb48) contra a maneira C aprovada, nas 10 condições: as durações e as curvas batem no relógio de verdade; a linha laranja saiu; a espera, a falha, os dois toques e «reduzir movimento» seguem o protótipo. O UAT-324 está consertado: nenhum «Loading...» nem «Carregando...» de `/home` para as cinco telas (50 de 50). Abertas, `fixing (F94)`: UAT-325 (P1, o contorno de foco no título no Safari), UAT-326 (P1, o fogo corre de novo quando a tela que demorou chega), UAT-327, UAT-328 e UAT-329 (P2). Relatório: `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f94.md`; evidência em `reports/evidence/F94/recheck/`.
+
 ## [2026-11-24 22:10] decision — F94: o MJRP aprova as transições na pré-visualização e pede produção
 
 **Branch:** claude/f94-smooth-transitions
