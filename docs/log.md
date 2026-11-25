@@ -2,13 +2,18 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 18:20] step — F93: a linha do aceite do comando da rodada passa de UAT-340 para UAT-344
+**Branch:** claude/f93-feature-switches
+
+A `main` já usa UAT-340 a UAT-343 para a F99; a coordenação reservou UAT-344 para a linha da F93. Renomeada em `docs/specs/uat.md`, no `tasks.md` da F93 e na entrada de 18:19 deste log.
+
 ## [2026-11-25 18:19] step — F93: as frases do Discogs seguem editáveis em «Textos», e o publicado vale com a chave ligada
 **Branch:** claude/f93-feature-switches
 
 Pedido da coordenação antes do juiz: **as frases do Discogs seguem editáveis em «Textos» do Painel, e o texto já publicado para elas segue valendo com a chave ligada.**
 **No Painel:** `screens/admin/panelCode.ts` junta os dicionários do site ao dicionário da função (inglês e português); o Painel, que só o administrador baixa, o carrega sempre. É a única importação de fora do módulo que o sensor `featuresBehindTheRegistry` admite, e só do dicionário. Teste: `test/screens/admin/panelCode.test.ts` (as 62 frases não estão nos dicionários do site, estão no Painel nas duas línguas, aparecem em «Textos» na tela delas, e um texto escrito para uma delas é conferido contra o inglês da função).
 **No site:** o leitor do conteúdo publicado ganhou `extendReserve`: quando o módulo da função chega (só com a chave ligada), o inglês dela entra na reserva e o que foi lido é conferido de novo, então o texto publicado para uma frase da função passa a valer, com o resto da camada publicada como estava; a cópia do navegador também é conferida de novo. Teste: `test/services/content/featureTextsPublished.test.js` (com a função desligada o texto é recusado como desconhecido e nunca aplicado; a função chega e ele é aplicado; a função chegou antes da leitura; um texto que quebra a regra da frase segue recusado, sozinho; nada publicado, nada muda). **Um custo:** como o texto publicado só vale quando a função chega, a frase pode aparecer um instante com o texto do código antes do publicado.
-**O comando da rodada no controlador do inventário fica como lacuna P2:** UAT-340 em `docs/specs/uat.md` e na TASK-02 do `tasks.md`.
+**O comando da rodada no controlador do inventário fica como lacuna P2:** UAT-344 em `docs/specs/uat.md` e na TASK-02 do `tasks.md`.
 Peso medido de novo e declarado pela regra (`//f93-texts`). Conferido no fim: tipos e estilo sem erro, a suíte inteira uma vez, e `node scripts/publication-budget.mjs`.
 
 ## [2026-11-25 18:10] step — F93: o modelo do valor partido, a leitura e a rodada no módulo da função, e a prova no site construído (TASK-02)
