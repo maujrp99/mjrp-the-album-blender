@@ -1,5 +1,5 @@
 import { sortInventory, sortingFor, choiceOf, SORT_OPTIONS } from '../../public/js/models/inventorySort.js'
-import { sortOptions } from '../../public/js/i18n/inventoryTexts.js'
+import { sortOptions } from '../../public/js/features/discogs/runTexts.js'
 
 const titles = (items) => items.map(item => item.title)
 

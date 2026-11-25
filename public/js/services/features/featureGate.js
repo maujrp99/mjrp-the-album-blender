@@ -56,9 +56,16 @@ export function createFeatureGate({ registry, switches, settled, askServer = {},
         return said
     }
 
+    /** The file of the registry that asks the server about a feature, or null (none, or it did not come). */
+    async function lockOf(id) {
+        const { lock } = registry[id]
+        if (typeof lock !== 'function') return null
+        try { return await lock() } catch { return null }
+    }
+
     async function fromServer(id, cms, signal) {
-        if (cms.state === OFF) return cms // the owner turned it off: the server is not asked
-        const ask = askServer[id]
+        if (cms.state === OFF) return cms // the owner turned it off: the server is not asked, and the file that asks is not downloaded
+        const ask = askServer[id] ?? (await lockOf(id))?.ask
         if (!ask) return answer(UNKNOWN, 'no_server')
         let said
         try { said = await ask({ signal }) } catch { said = null }
@@ -120,6 +127,8 @@ export function createFeatureGate({ registry, switches, settled, askServer = {},
                 return null
             }
         },
+        /** The file that asks the server about a feature (the Painel shows its answer), or null. */
+        lock: (id) => { feature(id); return lockOf(id) },
         /** Be told when the state of a feature changes. @returns {() => void} stops listening */
         onChange(listener) {
             listeners.add(listener)

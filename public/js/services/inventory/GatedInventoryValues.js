@@ -13,7 +13,6 @@
  * Pure: every piece is given (services/inventory/inventoryValueWiring.js puts the real ones together).
  */
 import { SourceState } from '../../models/inventoryValue.js'
-import { emptyCount } from '../../models/inventoryValueRun.js'
 
 export const RATES_KEY = 'exchangerates:v1'
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -91,7 +90,7 @@ export class GatedInventoryValues {
 
     /** @returns {Promise<Object>} the count of the run; with the feature off, a run that stopped because it is off */
     async readMany(items, options) {
-        return this.reader ? this.reader.readMany(items, options) : { ...emptyCount(items.length), stopped: 'off' }
+        return this.reader ? this.reader.readMany(items, options) : { total: items.length, done: 0, read: 0, noEdition: 0, noSuggestion: 0, failed: {}, stopped: 'off', aborted: false }
     }
 
     /** @returns {Promise<number>} how many readings were NOT kept: all of them with the feature off */

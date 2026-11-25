@@ -10,6 +10,7 @@ import { describe, it, expect, vi } from 'vitest'
 import {
     InventoryValueService, READING_PREFIX, READING_TTL_MS, READING_WRITE_SIZE
 } from '../../../public/js/features/discogs/InventoryValueService.js'
+import { readingWrites } from '../../../public/js/features/discogs/keptReadings.js'
 import { createValueApi, VALUE_TIMEOUT_MS } from '../../../public/js/api/valueApi.js'
 import { InventoryService } from '../../../public/js/services/inventory/InventoryService.js'
 
@@ -273,22 +274,22 @@ describe('the inventory keeps the reading, and only the reading', () => {
     it('one write for all the items, then the store; an item that left the inventory is left out', async () => {
         const albums = [{ id: 'a', title: 'A', value: { amount: 25, currency: 'USD' } }, { id: 'b', title: 'B' }]
         const store = { getAlbums: () => albums.slice(), replaceAlbums: vi.fn() }
-        const repository = { setReadings: vi.fn(async () => ['a']) }
+        const repository = { updateMany: vi.fn(async () => ['a']) }
         const service = new InventoryService({ store, createRepository: () => repository })
         const discogs = { releaseId: 5012948, title: 'Harvest 1984, Europe', url: RELEASE.url }
         const reading = { kind: 'found', readAt: '2026-11-20T12:00:00.000Z' }
 
-        await service.setReadings([{ id: 'a', reading, discogs }, { id: 'gone', reading }])
+        await service.setItemFields(readingWrites([{ id: 'a', reading, discogs }, { id: 'gone', reading }]))
 
-        expect(repository.setReadings).toHaveBeenCalledWith([{ id: 'a', reading, discogs }])
+        expect(repository.updateMany).toHaveBeenCalledWith([{ id: 'a', data: { discogsReading: expect.objectContaining({ source: 'discogs', kind: 'found', readAt: '2026-11-20T12:00:00.000Z' }), discogs } }])
         expect(store.replaceAlbums).toHaveBeenCalledWith([{ id: 'a', title: 'A', value: { amount: 25, currency: 'USD' }, discogsReading: reading, discogs }, { id: 'b', title: 'B' }])
     })
 
     it('a write that fails leaves the store as it was', async () => {
         const store = { getAlbums: () => [{ id: 'a' }], replaceAlbums: vi.fn() }
-        const service = new InventoryService({ store, createRepository: () => ({ setReadings: vi.fn(async () => { throw new Error('offline') }) }) })
+        const service = new InventoryService({ store, createRepository: () => ({ updateMany: vi.fn(async () => { throw new Error('offline') }) }) })
 
-        await expect(service.setReadings([{ id: 'a', reading: { kind: 'found' } }])).rejects.toThrow('offline')
+        await expect(service.setItemFields(readingWrites([{ id: 'a', reading: { kind: 'found', readAt: '2026-11-20T12:00:00.000Z' } }]))).rejects.toThrow('offline')
         expect(store.replaceAlbums).not.toHaveBeenCalled()
     })
 })

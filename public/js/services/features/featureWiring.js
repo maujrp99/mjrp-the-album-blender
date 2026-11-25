@@ -1,18 +1,13 @@
 /**
  * featureWiring - where the gate of the features with a switch is put together with its real pieces (F93; like the other
  * *Wiring.js files, the one place that knows which ones they are): the registry and the switches the site read from the CMS
- * (services/content/contentWiring.js). The question a feature asks the server (the Discogs values: discogsServerLock.js)
- * is plugged in by its own file when that file comes down, so the first screen carries the gate and nothing of a feature.
+ * (services/content/contentWiring.js). The question a feature asks the server is a file the registry names (`lock`), which
+ * the gate asks for only when the CMS did not turn the feature off: the first screen carries the gate and nothing of a feature.
  */
 import { FEATURES } from '../../features/registry.js'
 import { publishedSwitches, startPublishedContent } from '../content/contentWiring.js'
 import { featureModules } from '../../stores/featureModules.js'
 import { createFeatureGate } from './featureGate.js'
-
-/** The question each feature asks the server, by feature; filled by `plugServerLock`. */
-const askServer = {}
-/** @param {string} id - a feature @param {(options: { signal?: AbortSignal }) => Promise<'on'|'off'|'unknown'>} ask */
-export const plugServerLock = (id, ask) => { askServer[id] = ask }
 
 /** What the build of the site says of the measurement of use: known when its wiring asks for the adapter (usageWiring.js). */
 let usageInTheBuild = false
@@ -21,7 +16,6 @@ export const featureGate = createFeatureGate({
     registry: FEATURES,
     switches: publishedSwitches,
     settled: () => startPublishedContent().done,
-    askServer,
     buildSays: { usageMeasurement: () => usageInTheBuild }
 })
 
@@ -43,3 +37,13 @@ export const usageFeature = Object.freeze({
     turnedOff: () => featureGate.turnedOff('usageMeasurement'),
     load: () => { usageInTheBuild = true; return featureGate.load('usageMeasurement') }
 })
+
+/**
+ * The second lock of a feature for the Painel: what the server answers now to who is on it, asked apart from the gate (the
+ * Painel shows the lock even with the switch off). `no_answer` when it did not answer, or when the file that asks did not come.
+ * @returns {Promise<'on'|'off'|'unknown'|'no_answer'>}
+ */
+export async function serverLockOf(id) {
+    const lock = await featureGate.lock(id)
+    return lock ? lock.askForThePanel() : 'no_answer'
+}

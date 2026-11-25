@@ -19,10 +19,10 @@
  * would repeat stops it. The caller's signal drops the run where it is.
  */
 
-import { SIX_HOURS_MS, isFresh } from '../../models/inventoryValue.js'
+import { SIX_HOURS_MS, isFresh } from './readValue.js'
 import {
     WAITS_PER_ALBUM, askOfItem, countAfter, editionOf, editionToKeep, emptyCount, readOutcomeOf
-} from '../../models/inventoryValueRun.js'
+} from './valueRun.js'
 
 /**
  * v2 (2026-11-20): the readings of the first run in production were wrong («No CD edition found»

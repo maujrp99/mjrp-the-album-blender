@@ -7,7 +7,7 @@ import { describe, it, expect } from 'vitest'
 import {
     InventoryStatus, ALL_STATUSES, statusOf, ownedValueOf, passesStatusFilter, countByStatus
 } from '../../public/js/models/inventoryStatus.js'
-import { statusLabel, statusCountLabel, statusChangeMessage, statusFilterOptions, statusSelectOptions } from '../../public/js/i18n/inventoryTexts.js'
+import { statusLabel, statusCountLabel, statusChangeMessage, statusFilterOptions, statusSelectOptions } from '../../public/js/features/discogs/runTexts.js'
 
 const items = [
     { id: 'a', owned: true },

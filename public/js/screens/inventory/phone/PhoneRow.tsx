@@ -41,7 +41,7 @@ export const statusText = (status: string): string => `${(STATUS_MARK as Record<
 export function originText(value: ItemValue): string {
     const origin = originOf(value) as { kind: string; date?: string }
     // a value read by the feature «Discogs values» is said by the pieces of that feature (F93)
-    if (origin.kind === 'discogs') return (featurePieces('discogsValues') as DiscogsPieces | null)?.phoneOrigin(origin.date) ?? ''
+    if (origin.kind === 'read') return (featurePieces('discogsValues') as DiscogsPieces | null)?.phoneOrigin(origin.date) ?? ''
     if (origin.kind === 'yours') return t('inventory.phone.yours')
     return noValueText(value)
 }

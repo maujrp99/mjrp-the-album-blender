@@ -34,18 +34,12 @@ const codeOf = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[
  * their texts. Each line says what is left there. ONLY SHRINKS.
  */
 const DISCOGS_STILL_OUTSIDE = [
-    'controllers/InventoryValues.js', // the run of «Update values» and the readings, with the written values and the currency
-    'i18n/inventoryTexts.js', // the texts of the notices of the values
-    'models/inventoryCard.js', // the origin line of a card
-    'models/inventoryValue.js', // the value of an item: the written one and the Discogs reading, in one model
-    'models/inventoryValueRun.js', // the rules of a run
+    'controllers/InventoryValues.js', // only the place: it asks the module of the feature for the rules of a read value and of a round (the id of the feature)
     'screens/inventory/CardValue.tsx', // only the place: a value read by the feature is handed to the pieces of the feature
     'screens/inventory/Inventory.tsx', // only the places: the notices and the sentence are pieces of the feature
     'screens/inventory/Totals.tsx', // only the place: the credit is a piece of the feature
     'screens/inventory/phone/PhoneRow.tsx', // only the place: the origin of a read value is said by the pieces of the feature
     'screens/inventory/phone/Sheets.tsx', // only the places: what the sheets say of a read value is a piece of the feature
-    'screens/inventory/types.ts', // the shape of what the screen is given
-    'services/inventory/InventoryService.js', // keeps the reading in the item (the database's field is `discogsReading`)
     'shell/Footer.tsx', // only the place: the sentence is a piece of the feature, not in the page until the values are on
     'stores/discogsNotice.js', // whether that sentence shows
     'ui/inventoryItem/ValueSection.tsx' // only the places: the bodies of a read value are pieces of the feature (and the name of one text)
@@ -59,11 +53,11 @@ describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
         const { FEATURES } = await import('../../public/js/features/registry.js')
         expect(Object.keys(FEATURES).sort()).toEqual([...SWITCH_IDS].sort())
         for (const [id, feature] of Object.entries(FEATURES)) {
-            expect(Object.keys(feature).sort(), id).toEqual(['id', 'load'])
+            expect(Object.keys(feature).sort(), id).toEqual(['id', 'load', 'lock'])
             expect(feature.id).toBe(id)
         }
-        expect(importsOf(REGISTRY).sort()).toEqual(['../services/usage/posthogAdapter.js', './discogs/index.js'])
-        expect(codeOf(source).match(/import\(/g)).toHaveLength(2)
+        expect(importsOf(REGISTRY).sort()).toEqual(['../services/usage/posthogAdapter.js', './discogs/index.js', './discogs/serverLock.js'])
+        expect(codeOf(source).match(/import\(/g)).toHaveLength(3)
     })
 
     it('the module of the Discogs values is reached only through the registry', () => {
@@ -76,7 +70,7 @@ describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
         expect(reaching).toEqual([])
         expect(offenders(outside, (specifier, file) => toModule(specifier, file) && file !== REGISTRY && !/\/pieces$/.test(specifier))).toEqual([])
         expect(read(REGISTRY)).toMatch(/import\(\s*'\.\/discogs\/index\.js'\s*\)/)
-        expect(listJs('features/discogs').sort()).toEqual(['features/discogs/InventoryValueService.js', 'features/discogs/index.js', 'features/discogs/pieces.tsx', 'features/discogs/valueBodies.tsx'])
+        expect(listJs('features/discogs').sort()).toEqual(['features/discogs/InventoryValueService.js', 'features/discogs/index.js', 'features/discogs/keptReadings.js', 'features/discogs/parts.js', 'features/discogs/pieces.tsx', 'features/discogs/readValue.js', 'features/discogs/runTexts.js', 'features/discogs/serverLock.js', 'features/discogs/texts.js', 'features/discogs/valueBodies.tsx', 'features/discogs/valueRun.js'])
     })
 
     it('the adapter of the measurement is reached only through the registry', () => {
@@ -112,7 +106,7 @@ describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
         const naming = appFiles()
             .filter(file => !file.startsWith(DISCOGS) && !file.startsWith('i18n/en/') && !file.startsWith('i18n/pt/') && !file.startsWith('ui/admin-kit/'))
             .filter(file => /discogs/i.test(codeOf(read(file))))
-            .filter(file => ![REGISTRY, GATE, WIRING, 'services/features/discogsServerLock.js', 'api/valueApi.js', 'services/inventory/inventoryValueWiring.js', 'services/inventory/GatedInventoryValues.js', 'screens/admin/SwitchesSection.tsx', 'screens/admin/switchesStore.ts', 'screens/admin/useSwitches.ts', 'screens/admin/adminPanel.ts'].includes(file))
+            .filter(file => ![REGISTRY, GATE, WIRING, 'api/valueApi.js', 'services/inventory/inventoryValueWiring.js', 'services/inventory/GatedInventoryValues.js', 'screens/admin/SwitchesSection.tsx', 'screens/admin/switchesStore.ts', 'screens/admin/useSwitches.ts', 'screens/admin/adminPanel.ts'].includes(file))
         expect(naming.sort()).toEqual([...DISCOGS_STILL_OUTSIDE].sort())
     })
 })

@@ -2,7 +2,8 @@
  * InventoryValues - the part of the inventory controller that knows what the albums are worth
  * (F75, S-57). It holds what the screen needs of the values (the switch, the rates, the readings
  * the browser keeps, the run of "Update values") and asks the value service for everything that
- * leaves the app. The rules are the models' (models/inventoryValue.js, inventoryValueRun.js).
+ * leaves the app. The rules of the written value are the model's (models/inventoryValue.js); the rules of a read value and
+ * of a run are the reading feature's, asked of its module (F93: features/discogs/, through stores/featureModules.js).
  *
  * The host is the InventoryController: it gives the items, is told when the values changed, and
  * draws. Nothing here touches the page.
@@ -13,16 +14,19 @@
  * run kept, on any device; the browser holds a reading six hours as the guard.
  */
 
-import {
-    BASE_CURRENCY, CURRENCIES, SourceState, itemsWithDiscogsValue, lowestValuesShown, shownCurrency, totalsOf, usdOf, valueOfItem,
-    writtenValueFrom
-} from '../models/inventoryValue.js'
-import { itemsNeverRead, itemsToRead, readingsToKeep, valuesRunOutcome } from '../models/inventoryValueRun.js'
-import { readFailedText, unkeptValueText, valuesOutcome, valuesProgressText } from '../i18n/inventoryTexts.js'
+import { BASE_CURRENCY, CURRENCIES, SourceState, shownCurrency, storedValueOf, totalsOf, usdOf, writtenValueFrom } from '../models/inventoryValue.js'
+import { featureModules } from '../stores/featureModules.js'
 import { t } from '../i18n/t.js'
 import { track } from '../services/usage/track.js'
 
 export const CURRENCY_KEY = 'inventoryCurrency'
+
+/**
+ * The feature that READS values (F93, NFR-03): its module, when the feature is on, gives the rules of a read value and of a
+ * run of «Update values» and what the run says (`value`, `run`). With the feature off there is no module: this controller
+ * knows the value the person wrote, the currency and the totals, and nothing else.
+ */
+const readingFeature = () => featureModules.get('discogsValues')
 
 /** F77: one album read from its window, as the measurement says it. */
 const oneReadEvent = (outcome) => (outcome.reading
@@ -121,7 +125,9 @@ export class InventoryValues {
 
     /** The value of one item, as of now. */
     valueOf(item) {
-        return valueOfItem(item, {
+        const read = readingFeature()
+        if (!read) return storedValueOf(item, this.source)
+        return read.value.valueOfItem(item, {
             reading: this.readings.get(item.id) ?? null,
             now: this.now(),
             source: this.source,
@@ -149,16 +155,18 @@ export class InventoryValues {
         const values = new Map(items.map(item => [item.id, this.valueOf(item)]))
         const money = this.money()
         const valueFor = (item) => values.get(item.id)
+        const read = this.source === SourceState.ON ? readingFeature() : null
+        const lowest = read ? read.value.lowestValuesShown(values) : 0
         return {
             source: this.source,
             values,
             money,
             totals: totalsOf(counted, valueFor, money.rates),
-            waiting: this.source === SourceState.ON ? itemsNeverRead(items, this.readings).length : 0,
-            discogsShown: itemsWithDiscogsValue(values) > 0,
-            lowestShown: lowestValuesShown(values) > 0,
+            waiting: read ? read.run.itemsNeverRead(items, this.readings).length : 0,
+            readShown: read ? read.value.readValuesShown(values) > 0 : false,
+            lowestShown: lowest > 0,
             // Discogs refuses suggestions to the account: known by the service, or seen in a value on the screen
-            sellerSettingsMissing: this.source === SourceState.ON && (lowestValuesShown(values) > 0 || Boolean(this.service.sellerSettingsMissing?.())),
+            sellerSettingsMissing: Boolean(read) && (lowest > 0 || Boolean(this.service.sellerSettingsMissing?.())),
             run: this.run,
             usdOf: (item) => usdOf(valueFor(item), money.rates)
         }
@@ -182,10 +190,11 @@ export class InventoryValues {
      * A second press while it runs does nothing.
      */
     async updateAll({ onlyNeverRead = false } = {}) {
-        if (this.run.busy || this.source !== SourceState.ON) return
+        const rules = this._round()
+        if (!rules) return
         const all = this.host.items()
-        const toKeep = readingsToKeep(all, this.readings)
-        const items = onlyNeverRead ? itemsNeverRead(all, this.readings) : itemsToRead(all, this.readings, this.now())
+        const toKeep = rules.readingsToKeep(all, this.readings)
+        const items = onlyNeverRead ? rules.itemsNeverRead(all, this.readings) : rules.itemsToRead(all, this.readings, this.now())
         if (items.length === 0) {
             if (toKeep.length > 0) await this.service.keepReadings(toKeep)
             this.toast.info(t('inventory.toast.valuesFresh'))
@@ -212,13 +221,19 @@ export class InventoryValues {
         this._endRun(count)
     }
 
+    /** The rules of a round, when one may start now: the reading feature is on, and no run is under way. Else null. */
+    _round() {
+        const rules = readingFeature()?.run
+        return rules && this.source === SourceState.ON && !this.run.busy ? rules : null
+    }
+
     /** "Stop": the run ends after the album it is reading. */
     stop() {
         this._stop?.abort()
     }
 
     _showRun(count) {
-        this.run = { busy: true, text: valuesProgressText(count), count }
+        this.run = { busy: true, text: readingFeature()?.run.texts.valuesProgressText(count) ?? null, count }
         this.host.drawRun()
     }
 
@@ -231,10 +246,12 @@ export class InventoryValues {
     }
 
     _endRun(count) {
-        track('inventory_values_read', { scope: 'all', count: count.read, outcome: valuesRunOutcome(count) })
+        const rules = readingFeature()?.run
+        if (!rules) return
+        track('inventory_values_read', { scope: 'all', count: count.read, outcome: rules.valuesRunOutcome(count) })
         if (this.leaving.aborted) return
         if (count.stopped === 'off') this.source = SourceState.OFF
-        const outcome = valuesOutcome(count)
+        const outcome = rules.texts.valuesOutcome(count)
         if (outcome.ok) this.toast.success(outcome.text)
         else this.toast.error(outcome.text)
         this.host.changed()
@@ -279,15 +296,16 @@ export class InventoryValues {
      * browser keeps. Says what failed when it fails.
      */
     async readOne(item) {
-        if (this.source !== SourceState.ON || this.run.busy) return
+        const texts = this._round()?.texts
+        if (!texts) return
         this._showItem(item, { state: 'reading' })
         const outcome = await this.service.readItem(item, { signal: this.leaving })
         track('inventory_values_read', oneReadEvent(outcome))
         const unkept = outcome.reading ? await this.service.keepReadings([{ item, reading: outcome.reading }]) : 0
         if (outcome.off) this.source = SourceState.OFF
         this._showItem(item, outcome.failure ? { state: 'failed', failure: outcome.failure } : { reading: outcome.reading })
-        if (outcome.failure) this.toast.error(readFailedText(outcome.failure))
-        if (unkept > 0) this.toast.error(unkeptValueText())
+        if (outcome.failure) this.toast.error(texts.readFailedText(outcome.failure))
+        if (unkept > 0) this.toast.error(texts.unkeptValueText())
         if (outcome.off) this.toast.info(t('inventory.toast.valuesOff'))
         if (!this.leaving.aborted) this.host.changed()
     }

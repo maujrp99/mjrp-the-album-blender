@@ -121,7 +121,7 @@ describe('InventoryController: the values (F75)', () => {
 
             expect(valueOf(controller, 'wanted')).toMatchObject({ origin: 'discogs', amount: 11.2, readAt: saved.readAt })
             expect(values.readMany).not.toHaveBeenCalled()
-            expect(controller.state.value.discogsShown).toBe(true)
+            expect(controller.state.value.readShown).toBe(true)
         })
 
         it('the notice counts only the albums that never had a reading: a kept one, however old, is not waiting', async () => {
@@ -183,7 +183,7 @@ describe('InventoryController: the values (F75)', () => {
             await vi.waitFor(() => expect(controller.state.value.values.has('wanted')).toBe(false))
 
             expect(valueOf(controller, 'other')).toEqual({ origin: null, reason: 'waiting' })
-            expect(controller.state.value.discogsShown).toBe(false)
+            expect(controller.state.value.readShown).toBe(false)
         })
     })
 

@@ -8,7 +8,7 @@
  * long wait). The end says what happened, in numbers, and invents nothing.
  */
 
-import { ReadFailure, ReadingKind, failureCodeOf, needsKeeping, needsReading, neverRead } from './inventoryValue.js'
+import { ReadFailure, ReadingKind, failureCodeOf, needsKeeping, needsReading, neverRead } from './readValue.js'
 
 /** About how long one album takes: up to three requests to Discogs, one a second, and their answers. */
 const SECONDS_PER_ALBUM = 3.5

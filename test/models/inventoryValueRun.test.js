@@ -6,8 +6,8 @@
 import { describe, it, expect } from 'vitest'
 import {
     itemsToRead, askOfItem, readOutcomeOf, editionToKeep, editionOf, emptyCount, countAfter, LONGEST_WAIT_MS, DEFAULT_WAIT_MS
-} from '../../public/js/models/inventoryValueRun.js'
-import { valuesProgressText, readingNotice, waitingNotice, valuesOutcome, readFailedText, unkeptValueText, buyLinksNote, sellTradeSoon } from '../../public/js/i18n/inventoryTexts.js'
+} from '../../public/js/features/discogs/valueRun.js'
+import { valuesProgressText, readingNotice, waitingNotice, valuesOutcome, readFailedText, unkeptValueText, buyLinksNote, sellTradeSoon } from '../../public/js/features/discogs/runTexts.js'
 import { buyLinksOf as linksOf } from '../../public/js/models/buyLinks.js'
 import { pieces } from '../../public/js/features/discogs/pieces'
 

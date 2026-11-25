@@ -12,9 +12,19 @@ import { createValueApi } from '../../api/valueApi.js'
 import { cacheManager } from '../../cache/CacheManager.js'
 import { inventoryService } from '../../services/inventory/inventoryWiring.js'
 import { InventoryValueService } from './InventoryValueService.js'
+import { readingWrites } from './keptReadings.js'
+import { registerTexts } from '../../i18n/t.js'
+import { en, pt } from './texts.js'
+
+// the words of the feature, in the two languages: here before anything of it is drawn
+registerTexts('en', en)
+registerTexts('pt', pt)
 
 /** What the feature draws on the screens (stores/featureModules.js hands it to them). */
 export { pieces } from './pieces.tsx'
+
+/** What the feature gives the inventory's controller: the rules of a read value and of a run, and what the run says. */
+export { value, run } from './parts.js'
 
 const API_BASE = window.__api_base || '/api'
 
@@ -22,5 +32,9 @@ const API_BASE = window.__api_base || '/api'
 export const reader = new InventoryValueService({
     api: createValueApi({ fetchServer: serverFetch, base: API_BASE }),
     cache: cacheManager,
-    inventory: inventoryService
+    // the reader asks who the person is and keeps what it read: the fields kept are the feature's (keptReadings.js)
+    inventory: {
+        get userId() { return inventoryService.userId },
+        setReadings: (entries) => inventoryService.setItemFields(readingWrites(entries))
+    }
 })

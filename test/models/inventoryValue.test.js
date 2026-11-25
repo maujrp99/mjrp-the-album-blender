@@ -9,9 +9,9 @@ import {
     SIX_HOURS_MS, NoValue, ValueOrigin, valueOfItem, isFresh, needsReading, meanOfConditions, convert, toUsd, shownCurrency,
     formatMoney, roundToCents, moneyOf, parseAmount, writtenValueFrom, totalsOf, usdOf,
     itemsWithDiscogsValue, shortDayText, readOnText, DISCOGS_CREDIT, newestReading, neverRead, needsKeeping
-} from '../../public/js/models/inventoryValue.js'
+} from '../../public/js/features/discogs/readValue.js'
 import { sortInventory, sortingFor } from '../../public/js/models/inventorySort.js'
-import { noValueText, valueLabel, ownedNote, toBuyNote, rateNote, ratesMissingText } from '../../public/js/i18n/inventoryTexts.js'
+import { noValueText, valueLabel, ownedNote, toBuyNote, rateNote, ratesMissingText } from '../../public/js/features/discogs/runTexts.js'
 
 const NOW = Date.parse('2026-11-20T12:00:00Z')
 const RATES = { USD: 1, EUR: 0.91, GBP: 0.76, BRL: 5.89 }

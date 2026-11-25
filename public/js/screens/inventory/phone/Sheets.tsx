@@ -21,7 +21,7 @@ import { useSheetWindow } from '../../../ui/SheetWindow'
 import { BuyLinkPlace, buyLinkMarks, buyLinksOf } from '../../../models/buyLinks.js'
 import { featureBuyStores } from '../../../stores/featureModules.js'
 import { InventoryStatus, statusOf } from '../../../models/inventoryStatus.js'
-import { BASE_CURRENCY, ValueOrigin } from '../../../models/inventoryValue.js'
+import { BASE_CURRENCY, ValueOrigin, isReadValue } from '../../../models/inventoryValue.js'
 import { useFeaturePieces } from '../../../react-bridge/useFeaturePieces'
 import type { DiscogsPieces } from '../../../features/discogs/pieces'
 import { choiceOf } from '../../../models/inventorySort.js'
@@ -83,7 +83,7 @@ function StatusSheet({ item, close, onChoose }: { item: InventoryItem; close: ()
 function ValueGroup({ item, value, money }: { item: InventoryItem; value: ItemValue; money: Money }) {
     const amount = amountText(value, money)
     const pieces = useReadPieces()
-    const read = value.origin === ValueOrigin.DISCOGS ? pieces : null
+    const read = isReadValue(value) ? pieces : null
     return (
         <Group>
             <Heading>{valueLabel(item)}</Heading>
@@ -223,7 +223,7 @@ function detailsOf(known: ValueView) {
             { label: t('inventory.sheet.values.toBuy'), sum: totalText(totals.toBuy, money), note: toBuyNote(totals.toBuy) }
         ],
         rate: money.currency !== BASE_CURRENCY && money.rates?.[money.currency] ? rateNote(money.currency, money.rates) : null,
-        read: { sellerSettingsMissing: Boolean(known.sellerSettingsMissing), discogsShown: Boolean(known.discogsShown), lowestShown: Boolean(known.lowestShown) }
+        read: { sellerSettingsMissing: Boolean(known.sellerSettingsMissing), readShown: Boolean(known.readShown), lowestShown: Boolean(known.lowestShown) }
     }
 }
 

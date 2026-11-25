@@ -74,7 +74,7 @@ export interface ValueView {
     money: Money
     totals: { owned: Total; toBuy: Total }
     waiting: number
-    discogsShown: boolean
+    readShown: boolean
     lowestShown: boolean
     sellerSettingsMissing: boolean
     run: ActionState

@@ -61,7 +61,7 @@ function Notes({ known }: { known: ValueView }) {
         <>
             {money.currency !== BASE_CURRENCY ? <div className={NOTE} data-role="rate">{rateNote(money.currency, money.rates)}</div> : null}
             {money.ratesMissing ? <div className={NOTE} data-role="rates-missing" role="status">{ratesMissingText()}</div> : null}
-            {known.discogsShown && discogs ? <discogs.TotalsCredit known={known} className={NOTE} /> : null}
+            {known.readShown && discogs ? <discogs.TotalsCredit known={known} className={NOTE} /> : null}
         </>
     )
 }
@@ -98,7 +98,7 @@ export function PhoneTotals({ known, controller, onAbout }: { known: ValueView; 
             </div>
             {money.ratesMissing ? <div className="inv-values__note" data-role="rates-missing" role="status">{ratesMissingText()}</div> : null}
             <div className="inv-values__foot">
-                {known.discogsShown && discogs ? <discogs.PhoneTotalsCredit /> : null}
+                {known.readShown && discogs ? <discogs.PhoneTotalsCredit /> : null}
                 <button type="button" className="inv-values__about" data-values-about="true" aria-haspopup="dialog" onClick={onAbout}>{known.sellerSettingsMissing ? t('inventory.phone.why') : t('inventory.phone.about')}</button>
             </div>
         </div>

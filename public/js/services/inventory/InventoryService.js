@@ -295,25 +295,25 @@ export class InventoryService {
     }
 
     /**
-     * Keep in the items the reading of Discogs of each one (F75, REQ-14), and the edition it was of
-     * when the entry carries a new one: one write for all of them, then the store. Only
-     * `discogsReading` and `discogs` change; the value the person wrote is never touched.
-     * @param {Array<{ id: string, reading: Object, discogs?: Object }>} entries
-     * @returns {Promise<string[]>} the ids of the items kept (an item that left, or an invalid reading, is not among them)
-     * @throws when the write fails (the store is not changed)
+     * Write fields of several items in ONE write, then the store (F75, REQ-14; F93). What the fields are is the caller's
+     * business (a feature that keeps something in the items says it: features/discogs/keptReadings.js); an item that left
+     * the inventory meanwhile is left out, and the value the person wrote is never among the fields.
+     * @param {Array<{ id: string, data: Object, local?: Object }>} writes - `data` goes to the database; `local`, when given,
+     *   is what the item in memory gets instead
+     * @returns {Promise<string[]>} the ids written
+     * @throws when the write fails (the store is left as it was)
      */
-    async setReadings(entries) {
+    async setItemFields(writes) {
         this.init()
         const repository = this.repository
         const present = new Set(this.store.getAlbums().map(item => item.id))
-        const kept = entries.filter(entry => present.has(entry.id))
+        const kept = writes.filter(write => present.has(write.id))
         if (kept.length === 0) return []
-        const ids = await repository.setReadings(kept)
+        const ids = await repository.updateMany(kept.map(({ id, data }) => ({ id, data })))
         if (repository !== this.repository) return []
         const written = new Set(ids)
-        const byId = new Map(kept.filter(entry => written.has(entry.id)).map(entry => [entry.id, entry]))
-        const withReading = (item, { reading, discogs }) => ({ ...item, discogsReading: reading, ...(discogs && { discogs }) })
-        this.store.replaceAlbums(this.store.getAlbums().map(item => (byId.has(item.id) ? withReading(item, byId.get(item.id)) : item)))
+        const byId = new Map(kept.filter(write => written.has(write.id)).map(write => [write.id, write.local ?? write.data]))
+        this.store.replaceAlbums(this.store.getAlbums().map(item => (byId.has(item.id) ? { ...item, ...byId.get(item.id) } : item)))
         return ids
     }
 

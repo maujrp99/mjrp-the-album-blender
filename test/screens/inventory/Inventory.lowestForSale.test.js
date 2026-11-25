@@ -21,9 +21,9 @@ vi.mock('../../../public/js/ui/dialogs/dialogs', () => ({ dialogService: { confi
 
 import { openInventory } from '../../support/inventoryHost'
 import { inventoryStore } from '../../../public/js/stores/inventory.js'
-import { valueOfItem, NoValue, ValueBasis, totalsOf } from '../../../public/js/models/inventoryValue.js'
-import { noValueText } from '../../../public/js/i18n/inventoryTexts.js'
-import { readOutcomeOf, askOfItem } from '../../../public/js/models/inventoryValueRun.js'
+import { valueOfItem, NoValue, ValueBasis, totalsOf } from '../../../public/js/features/discogs/readValue.js'
+import { noValueText } from '../../../public/js/features/discogs/runTexts.js'
+import { readOutcomeOf, askOfItem } from '../../../public/js/features/discogs/valueRun.js'
 import { InventoryValueService, READING_PREFIX } from '../../../public/js/features/discogs/InventoryValueService.js'
 
 const NOW = Date.parse('2026-11-20T12:00:00Z')

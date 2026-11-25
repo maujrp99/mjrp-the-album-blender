@@ -23,7 +23,7 @@ import { recordUsage, stopRecording } from '../../helpers/usageRecorder.js'
 import { InventoryController } from '../../../public/js/controllers/InventoryController.js'
 import { InventoryService } from '../../../public/js/services/inventory/InventoryService.js'
 import { inventoryStore, InventoryStore } from '../../../public/js/stores/inventory.js'
-import { valuesRunOutcome } from '../../../public/js/models/inventoryValueRun.js'
+import { valuesRunOutcome } from '../../../public/js/features/discogs/valueRun.js'
 
 const owned = { id: 'owned', artist: 'Pink Floyd', title: 'Animals', owned: true }
 const wanted = { id: 'wanted', artist: 'Joni Mitchell', title: 'Hejira', owned: null }

@@ -11,7 +11,7 @@
  */
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { t } from '../../i18n/t.js'
-import { NoValue, ValueOrigin, dayText, meanOfConditions } from '../../models/inventoryValue.js'
+import { NoValue, ValueOrigin, dayText, isReadValue, meanOfConditions } from '../../models/inventoryValue.js'
 import { noValueText } from '../../i18n/inventoryTexts.js'
 import { useFeaturePieces } from '../../react-bridge/useFeaturePieces'
 import type { DiscogsPieces } from '../../features/discogs/pieces'
@@ -33,10 +33,15 @@ export interface ValueHost {
     onRead: () => Promise<unknown>
 }
 
+/** The pieces of the feature «Discogs values» (F93): the bodies of a read value come with them; with the feature off there are none. */
+type ReadPieces = Pick<DiscogsPieces, 'valueBodies' | 'foldOrigin' | 'FoldCredit' | 'backToRead'>
+
 function Yours({ shown }: BodyProps) {
     const { value, money } = shown
     const on = isOn(shown)
-    const back = t(on ? 'inventory.value.useDiscogs' : 'inventory.value.removeMine')
+    const read = useFeaturePieces<ReadPieces>('discogsValues')
+    // with the reading feature on, taking the written value away brings the read one back, and the feature says so
+    const back = on && read ? read.backToRead() : t('inventory.value.removeMine')
     return (
         <>
             <Lead>{t(on ? 'inventory.value.yoursLeadOn' : 'inventory.value.yoursLead')}</Lead>
@@ -62,9 +67,6 @@ const BODIES: Record<string, (props: BodyProps) => ReactNode> = {
     [NoValue.SOURCE_OFF]: NothingWritten,
     [NoValue.NEVER_READ]: NothingWritten
 }
-
-/** The pieces of the feature «Discogs values» (F93): the bodies of a read value come with them; with the feature off there are none. */
-type ReadPieces = Pick<DiscogsPieces, 'valueBodies' | 'foldOrigin' | 'FoldCredit'>
 
 /** What the person was typing before the section was drawn again, and whether the cursor was in the field. */
 export interface Typed {
@@ -151,7 +153,7 @@ export function ValueSection({ host, draws, draw, typed, sectionRef }: ValueSect
 function summaryOf({ value, money }: Shown, read: ReadPieces | null): { amount: string; origin: string; release: Release | null } {
     const amount = value.amount ?? (value.conditions ? meanOfConditions(value.conditions) : null)
     if (!value.origin || amount === null || amount === undefined) return { amount: '—', origin: noValueText(value), release: null }
-    const discogs = value.origin === ValueOrigin.DISCOGS && read !== null
+    const discogs = isReadValue(value) && read !== null
     return {
         amount: `≈ ${moneyText({ amount, currency: value.currency }, money)}`,
         origin: discogs ? read.foldOrigin(value) : t('inventory.value.yours'),

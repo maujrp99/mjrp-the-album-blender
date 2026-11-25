@@ -8,6 +8,7 @@
  * To record again (only on purpose, and say why in the commit):
  *   RECORD_WRITE_SEQUENCE=1 npx vitest run test/repositories/writeSequence.test.js
  */
+import { editionsKeptBy, readingsKeptBy } from '../../public/js/features/discogs/keptReadings.js'
 import { describe, it, expect, vi, beforeEach, afterEach, afterAll } from 'vitest'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -125,7 +126,7 @@ const scenarios = {
         await repository.updateAlbum(itemId, { format: 'cd', owned: true, value: { amount: 25.5, currency: 'USD', at: '2026-11-20T12:00:00.000Z' }, ignored: 'x' })
         recorder.note('setAverages, setEditions, updatePrice')
         await repository.setAverages([{ id: itemId, averages: { bea: 85, undefinedOne: undefined } }, { id: secondId, coverUrl: 'https://example.com/vs.jpg' }])
-        await repository.setEditions([{ id: itemId, discogs: { releaseId: 123, title: 'Ten (LP)' } }])
+        await editionsKeptBy(repository)([{ id: itemId, discogs: { releaseId: 123, title: 'Ten (LP)' } }])
         await repository.updatePrice(itemId, 40, 'USD')
         recorder.note('findByAlbumId twice, findByFormat, getStatistics, search')
         await repository.findByAlbumId('alb-1')

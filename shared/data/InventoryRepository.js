@@ -11,7 +11,8 @@ const VALID_CURRENCIES = ['USD', 'BRL']
 /**
  * The value the person wrote for an album (F75), as it is kept: an amount above zero, in USD, and
  * when it was written. `null` takes the written value away (the album goes back to its reading).
- * A reading of Discogs is not written by this door: it has its own (`setReadings`).
+ * A value READ from a source is not written by this door: the feature that reads it says which fields it keeps in an item
+ * and writes them through the generic `updateMany` (F93).
  */
 function writtenValue(value) {
     if (value === null) return null
@@ -19,58 +20,6 @@ function writtenValue(value) {
     if (!Number.isFinite(amount) || amount <= 0) throw new Error('A written value needs an amount above zero')
     if (value.currency !== 'USD') throw new Error('A written value is kept in USD')
     return { amount, currency: 'USD', at: value.at || new Date().toISOString() }
-}
-
-/** Which Discogs edition the value of an album is read from (F75): catalogue data, no price. */
-function discogsEdition(edition) {
-    if (!Number.isInteger(edition?.releaseId) || edition.releaseId <= 0) throw new Error('An edition needs the id of its Discogs release')
-    return { releaseId: edition.releaseId, title: edition.title ?? null, url: edition.url ?? null }
-}
-
-const READING_KINDS = ['found', 'not_found', 'no_value']
-const CONDITION_NAMES = ['mint', 'nearMint', 'veryGoodPlus']
-const isAmountAbove0 = (value) => typeof value === 'number' && Number.isFinite(value) && value > 0
-const orNull = (value) => value ?? null
-
-function readingConditions(conditions) {
-    if (!conditions) return null
-    // a condition Discogs did not give stays null (the value rule then says "no price suggested")
-    if (!CONDITION_NAMES.every(name => conditions[name] == null || isAmountAbove0(conditions[name]))) throw new Error('A reading keeps each condition as an amount above zero, or none')
-    return Object.fromEntries(CONDITION_NAMES.map(name => [name, orNull(conditions[name])]))
-}
-
-function readingLowest(lowest) {
-    if (!lowest) return null
-    if (!isAmountAbove0(lowest.value)) throw new Error('The lowest price for sale is an amount above zero')
-    return { value: lowest.value, currency: lowest.currency ?? 'USD' }
-}
-
-function readingRelease(release) {
-    if (!release) return null
-    if (!Number.isInteger(release.id) || release.id <= 0) throw new Error('The edition of a reading needs the id of its Discogs release')
-    return { id: release.id, title: orNull(release.title), url: orNull(release.url) }
-}
-
-/**
- * The reading of Discogs of an album (F75, REQ-14; decision of the MJRP, 2026-11-21: constitution
- * VI.1): what the three conditions or the lowest price for sale said, the currency, the edition
- * and its page, which kind of reading it was, and WHEN it was read. It lives in the item of the
- * person beside the value the person wrote, never mixed with it. Checked here, the one door.
- */
-function discogsReading(reading) {
-    if (!reading || !READING_KINDS.includes(reading.kind)) throw new Error('A reading is found, not_found or no_value')
-    if (!Number.isFinite(Date.parse(reading.readAt))) throw new Error('A reading says when it was read')
-    return {
-        source: 'discogs',
-        kind: reading.kind,
-        basis: orNull(reading.basis),
-        conditions: readingConditions(reading.conditions),
-        lowest: readingLowest(reading.lowest),
-        forSale: Number.isInteger(reading.forSale) ? reading.forSale : null,
-        currency: orNull(reading.currency),
-        release: readingRelease(reading.release),
-        readAt: new Date(reading.readAt).toISOString()
-    }
 }
 
 /** An album can be kept only with its names and its id. */
@@ -211,46 +160,6 @@ export class InventoryRepository extends BaseRepository {
             if (!id || (!hasAverages && !coverUrl)) throw new Error('Each update needs the id of an item and its averages or its cover')
         })
         return this.updateMany(entries.map(({ id, averages, coverUrl }) => ({ id, data: readFacts(averages, coverUrl) })))
-    }
-
-    /**
-     * Write which Discogs edition the value of each item is read from, in ONE write (F75): only
-     * the `discogs` field of each item changes. No price goes with it.
-     * @param {Array<{ id: string, discogs: { releaseId: number, title?: string, url?: string } }>} entries - at most what one batch holds
-     * @returns {Promise<string[]>} the ids of the items, in the order given
-     * @throws when an entry lacks its id or its edition (nothing is written), and when the write fails
-     */
-    async setEditions(entries) {
-        const data = entries.map(({ id, discogs }) => {
-            if (!id) throw new Error('Each edition needs the id of an item')
-            return { id, data: { discogs: discogsEdition(discogs) } }
-        })
-        return this.updateMany(data)
-    }
-
-    /**
-     * Write the reading of Discogs of each item, in ONE write (F75, REQ-14): the `discogsReading`
-     * field of each item is replaced by the new one (the newest reading wins), and the `discogs`
-     * edition too when the entry carries a new one. Nothing else of the item changes: never the
-     * value the person wrote.
-     * @param {Array<{ id: string, reading: Object, discogs?: Object }>} entries - at most what one batch holds
-     * An entry that is not a valid reading (no id, an amount that is not above zero, no date) is
-     * SKIPPED and the others are written: one bad reading never costs the batch. The caller compares
-     * what it gave with the ids it gets back to know how many were refused.
-     * @returns {Promise<string[]>} the ids of the items written, in the order given
-     * @throws when the write fails
-     */
-    async setReadings(entries) {
-        const data = entries.flatMap(({ id, reading, discogs }) => {
-            try {
-                if (!id) throw new Error('Each reading needs the id of an item')
-                return [{ id, data: { discogsReading: discogsReading(reading), ...(discogs && { discogs: discogsEdition(discogs) }) } }]
-            } catch (error) {
-                console.warn(`[InventoryRepository] A reading of ${id ?? 'an item with no id'} was not kept: ${error.message}`)
-                return []
-            }
-        })
-        return this.updateMany(data)
     }
 
     /**

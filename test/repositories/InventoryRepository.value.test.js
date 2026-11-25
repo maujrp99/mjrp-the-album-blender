@@ -4,6 +4,7 @@
  * (constitution VI.1, REQ-14), the reading of Discogs itself (`discogsReading`) with the moment it
  * was read. The reading has its own door (`setReadings`) and is never mixed with the written value.
  */
+import { editionsKeptBy, readingsKeptBy } from '../../public/js/features/discogs/keptReadings.js'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 
 const firestore = vi.hoisted(() => {
@@ -73,7 +74,7 @@ describe('the edition used', () => {
     it('is written for many items in ONE batch: the id of the release, its title and its page, and no price (the reading has its own door)', async () => {
         const discogs = { releaseId: 5012948, title: 'Harvest 1984, Europe', url: 'https://www.discogs.com/release/5012948', conditions: { mint: 15 }, currency: 'USD' }
 
-        const ids = await build().setEditions([{ id: 'a', discogs }, { id: 'b', discogs: { releaseId: 7 } }])
+        const ids = await editionsKeptBy(build())([{ id: 'a', discogs }, { id: 'b', discogs: { releaseId: 7 } }])
 
         expect(ids).toEqual(['a', 'b'])
         expect(firestore.state.batches).toHaveLength(1)
@@ -83,8 +84,8 @@ describe('the edition used', () => {
     })
 
     it('an entry with no item or no release is refused, and nothing is written', async () => {
-        await expect(build().setEditions([{ id: 'a', discogs: { releaseId: 'x' } }])).rejects.toThrow()
-        await expect(build().setEditions([{ discogs: { releaseId: 7 } }])).rejects.toThrow()
+        await expect(editionsKeptBy(build())([{ id: 'a', discogs: { releaseId: 'x' } }])).rejects.toThrow()
+        await expect(editionsKeptBy(build())([{ discogs: { releaseId: 7 } }])).rejects.toThrow()
         expect(firestore.state.batches).toHaveLength(0)
     })
 })
@@ -105,7 +106,7 @@ describe('the reading of Discogs (REQ-14, constitution VI.1)', () => {
     })
 
     it('is written in the item of the person, many items in ONE batch, with when it was read and where it comes from', async () => {
-        const ids = await build().setReadings([{ id: 'a', reading: FOUND }, { id: 'b', reading: { kind: 'not_found', readAt: '2026-11-21T14:06:00.000Z' } }])
+        const ids = await readingsKeptBy(build())([{ id: 'a', reading: FOUND }, { id: 'b', reading: { kind: 'not_found', readAt: '2026-11-21T14:06:00.000Z' } }])
 
         expect(ids).toEqual(['a', 'b'])
         expect(firestore.state.batches).toHaveLength(1)
@@ -116,20 +117,20 @@ describe('the reading of Discogs (REQ-14, constitution VI.1)', () => {
     })
 
     it('keeps the lowest price for sale and how many are for sale', async () => {
-        await build().setReadings([{ id: 'a', reading: { ...FOUND, conditions: null, basis: 'lowest_for_sale', lowest: { value: 12.93, currency: 'USD' }, forSale: 37 } }])
+        await readingsKeptBy(build())([{ id: 'a', reading: { ...FOUND, conditions: null, basis: 'lowest_for_sale', lowest: { value: 12.93, currency: 'USD' }, forSale: 37 } }])
 
         expect(updatesOf()[0].data.discogsReading).toMatchObject({ basis: 'lowest_for_sale', lowest: { value: 12.93, currency: 'USD' }, forSale: 37 })
     })
 
     it('a newer reading replaces the one kept: the whole field is written, nothing of the old one stays', async () => {
-        await build().setReadings([{ id: 'a', reading: { kind: 'not_found', readAt: '2026-11-22T10:00:00.000Z' } }])
+        await readingsKeptBy(build())([{ id: 'a', reading: { kind: 'not_found', readAt: '2026-11-22T10:00:00.000Z' } }])
 
         expect(updatesOf()[0].data.discogsReading.conditions).toBeNull()
         expect(updatesOf()[0].data.discogsReading.readAt).toBe('2026-11-22T10:00:00.000Z')
     })
 
     it('touches only the reading, and the edition it was of when it is given: never the value the person wrote', async () => {
-        await build().setReadings([{ id: 'a', reading: FOUND, discogs: { releaseId: 5012948, title: 'Harvest', url: 'https://www.discogs.com/release/5012948' } }, { id: 'b', reading: FOUND }])
+        await readingsKeptBy(build())([{ id: 'a', reading: FOUND, discogs: { releaseId: 5012948, title: 'Harvest', url: 'https://www.discogs.com/release/5012948' } }, { id: 'b', reading: FOUND }])
 
         expect(Object.keys(updatesOf()[0].data).sort()).toEqual(['discogs', 'discogsReading', 'updatedAt'])
         expect(Object.keys(updatesOf()[1].data).sort()).toEqual(['discogsReading', 'updatedAt'])
@@ -137,7 +138,7 @@ describe('the reading of Discogs (REQ-14, constitution VI.1)', () => {
 
     it('one invalid reading is skipped and the others of the batch are written: it never costs the batch', async () => {
         vi.spyOn(console, 'warn').mockImplementation(() => { })
-        const ids = await build().setReadings([
+        const ids = await readingsKeptBy(build())([
             { id: 'a', reading: FOUND },
             { id: 'bad', reading: { ...FOUND, conditions: { mint: 'x', nearMint: 1, veryGoodPlus: 1 } } },
             { id: 'c', reading: { kind: 'not_found', readAt: FOUND.readAt } },
@@ -158,7 +159,7 @@ describe('the reading of Discogs (REQ-14, constitution VI.1)', () => {
             { id: 'a', reading: null },
             { reading: FOUND }
         ]
-        for (const entry of bad) expect(await repository.setReadings([entry])).toEqual([])
+        for (const entry of bad) expect(await readingsKeptBy(repository)([entry])).toEqual([])
         expect(firestore.state.batches.flatMap(batch => batch.updates)).toHaveLength(0)
     })
 })

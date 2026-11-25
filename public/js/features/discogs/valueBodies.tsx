@@ -6,8 +6,8 @@
  */
 import type { ComponentType, ReactNode } from 'react'
 import { t } from '../../i18n/t.js'
-import { DISCOGS_CREDIT, NoValue, ValueBasis, ValueOrigin, meanOfConditions, momentText, readOnText } from '../../models/inventoryValue.js'
-import { discogsKindNote, failureText, lowestPricesNote } from '../../i18n/inventoryTexts.js'
+import { DISCOGS_CREDIT, NoValue, ValueBasis, ValueOrigin, meanOfConditions, momentText, readOnText } from './readValue.js'
+import { discogsKindNote, failureText, lowestPricesNote } from './runTexts.js'
 import { safeUrl } from '../../utils/safeUrl.js'
 import { moneyText, type Money } from '../../ui/inventoryItem/money'
 import { BOX, Field, Lead, ReadButton, SMALL, type BodyProps, type Release, type Value } from '../../ui/inventoryItem/valueParts'
@@ -169,6 +169,9 @@ export const valueBodies: Record<string, (props: BodyProps) => ReactNode> = {
 }
 
 /** The folded line of the phone: where a read value comes from, in a few words. */
+/** «Use the Discogs value instead»: the way back from a written value to the read one. */
+export const backToRead = (): string => t('inventory.value.useDiscogs')
+
 export const foldOrigin = (value: Value): string => ['Discogs', readOnText(value)].filter(Boolean).join(' · ')
 
 /** The credit beside the folded line (a term of use: never folded away). */
@@ -194,7 +197,7 @@ export function SheetValue({ value, Note }: { value: Value; Note: NoteOf }) {
 }
 
 /** The sheet of the values on the phone: the seller settings, that each value links to its edition, and the credit. */
-export function SheetValues({ known, Note }: { known: { discogsShown: boolean; lowestShown: boolean; sellerSettingsMissing: boolean }; Note: NoteOf }) {
+export function SheetValues({ known, Note }: { known: { readShown: boolean; lowestShown: boolean; sellerSettingsMissing: boolean }; Note: NoteOf }) {
     return (
         <>
             {known.sellerSettingsMissing ? (
@@ -203,8 +206,8 @@ export function SheetValues({ known, Note }: { known: { discogsShown: boolean; l
                     <a className="inv-values-sheet__link" href="https://www.discogs.com/settings/seller" target="_blank" rel="noopener">discogs.com/settings/seller</a>{t('inventory.seller.after')}
                 </p>
             ) : null}
-            {known.discogsShown ? <Note>{[t('inventory.totals.discogsEach'), known.lowestShown ? lowestPricesNote() : null].filter(Boolean).join(' ')}</Note> : null}
-            {known.discogsShown ? <SheetCredit /> : null}
+            {known.readShown ? <Note>{[t('inventory.totals.discogsEach'), known.lowestShown ? lowestPricesNote() : null].filter(Boolean).join(' ')}</Note> : null}
+            {known.readShown ? <SheetCredit /> : null}
         </>
     )
 }

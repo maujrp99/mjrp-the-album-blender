@@ -9,7 +9,7 @@ import {
     RATING_SOURCES, RATINGS_SERIES_ID, CONFIRM_FROM, ratingsAskOf, queryOfItem, mergeAverages, planAverages,
     missingCoverOf
 } from '../../public/js/models/inventoryRatings.js'
-import { ratingsQuestion, ratingsProgressText, ratingsOutcome } from '../../public/js/i18n/inventoryTexts.js'
+import { ratingsQuestion, ratingsProgressText, ratingsOutcome } from '../../public/js/features/discogs/runTexts.js'
 import { SourceGap } from '../../public/js/models/albumAsk.js'
 
 const AT = '2026-11-20T12:00:00.000Z'
@@ -218,7 +218,7 @@ describe('missingCoverOf: the cover the album has and the item lacks (UAT-222)',
 
 describe('ratingsOutcome says the covers that were added', () => {
     it('adds one sentence when some album got its cover', async () => {
-        const { ratingsOutcome } = await import('../../public/js/i18n/inventoryTexts.js')
+        const { ratingsOutcome } = await import('../../public/js/features/discogs/runTexts.js')
         const base = { total: 211, planned: 209, saved: 209, error: null, notFound: 0, withoutRatings: 0, popularityNotConnected: 0, unanswered: 0 }
         expect(ratingsOutcome({ ...base, covers: 15 }).text).toBe('Ratings updated for 209 of 211 albums. 15 albums got their cover.')
         expect(ratingsOutcome({ ...base, covers: 1 }).text).toBe('Ratings updated for 209 of 211 albums. 1 album got its cover.')

@@ -1,26 +1,24 @@
 /**
- * The app's Firebase on the LOCAL emulators, for the browser proofs that need a person signed in (F93,
- * test/visual/switchesOnTheEmulator.mjs). It takes the place of public/js/firebase-init.js in the page of the proof and
- * nowhere else: the same three exports, the login and the database pointed at 127.0.0.1, and the way to sign in the proof's own
- * test account (made by the proof in the emulator, never a real one).
+ * The app's Firebase on the LOCAL emulators, for the browser proof that needs a person signed in on the BUILT site (F93,
+ * test/visual/switchesOnTheBuiltSite.mjs). It takes the place of public/js/firebase-init.js in the build the proof makes, and
+ * nowhere else: the same three exports, with the login and the database asked at the page's OWN address (the proof's server
+ * hands those requests on to the emulators), so the content policy of the page stays as it is published.
+ *
+ * `window.__signInTheProofAccount(name, word)` signs in the test account the proof made in the login emulator (never a real
+ * one). The app does not wait for it: the proof calls it on a page that is already open, and the browser keeps the session.
  */
 import { initializeApp } from 'firebase/app'
 import { getAuth, connectAuthEmulator, signInWithEmailAndPassword } from 'firebase/auth'
 import { getFirestore, connectFirestoreEmulator } from 'firebase/firestore'
 
-const world = window.__proofWorld
+const PROJECT = 'demo-f93-proof'
 
-const app = initializeApp({ apiKey: 'demo-key', projectId: world.project, authDomain: `${world.project}.firebaseapp.com` })
+const app = initializeApp({ apiKey: 'demo-key', projectId: PROJECT, authDomain: `${PROJECT}.firebaseapp.com` })
 const auth = getAuth(app)
-connectAuthEmulator(auth, `http://127.0.0.1:${world.authPort}`, { disableWarnings: true })
+connectAuthEmulator(auth, window.location.origin, { disableWarnings: true })
 const db = getFirestore(app)
-connectFirestoreEmulator(db, '127.0.0.1', world.firestorePort)
+connectFirestoreEmulator(db, window.location.hostname, Number(window.location.port))
 
-/**
- * Signs the proof's test account in; the browser keeps the session, so the pages of the app opened after it start signed in.
- * Called once by the proof, on a page of its own, BEFORE the app is opened: the app must not wait for it (a module that waits
- * at its top would make the app's own start miss the page's «ready» event).
- */
-export const signInTheProofAccount = () => signInWithEmailAndPassword(auth, world.account.name, world.account.word).then(() => true)
+window.__signInTheProofAccount = (name, word) => signInWithEmailAndPassword(auth, name, word).then(() => true)
 
 export { app, auth, db }

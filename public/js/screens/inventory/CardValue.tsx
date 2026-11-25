@@ -17,7 +17,7 @@ import { t } from '../../i18n/t.js'
 import { safeUrl } from '../../utils/safeUrl.js'
 import { Icon } from '../../ui/Icon'
 import { popularityValue, ratingValue, tracksMadeOf } from '../../models/albumAverages.js'
-import { ValueOrigin } from '../../models/inventoryValue.js'
+import { ValueOrigin, isReadValue } from '../../models/inventoryValue.js'
 import { noValueText, sellTradeSoon, valueLabel } from '../../i18n/inventoryTexts.js'
 import { featureBuyStores, featurePieces } from '../../stores/featureModules.js'
 import type { DiscogsPieces } from '../../features/discogs/pieces'
@@ -37,7 +37,7 @@ const readPieces = () => featurePieces('discogsValues') as DiscogsPieces | null
 
 /** Line 2, left: the Discogs value on two short lines that never shrink, anything else on one that gives way (its whole text is in the `title`). */
 function Origin({ item, value }: { item: InventoryItem; value: ItemValue }) {
-    if (value.origin === ValueOrigin.DISCOGS) {
+    if (isReadValue(value)) {
         const read = readPieces()
         return read ? <read.CardOrigin value={value} /> : null
     }
@@ -122,7 +122,7 @@ export function RowValue({ item, value, money }: { item: InventoryItem; value: I
     const amount = amountText(value, money)
     let line: ReactNode
     let hint: string
-    const read = value.origin === ValueOrigin.DISCOGS ? readPieces() : null
+    const read = isReadValue(value) ? readPieces() : null
     if (read) {
         ({ line, hint } = read.rowLine(value))
     } else {

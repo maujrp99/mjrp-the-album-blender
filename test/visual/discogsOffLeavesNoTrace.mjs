@@ -25,7 +25,9 @@ const browser = await chromium.launch()
 const results = []
 const check = (name, value, expected) => results.push({ name, value, ok: JSON.stringify(value) === JSON.stringify(expected), expected })
 
-const FEATURE_FILE = /\/js\/features\/discogs\//
+/** The files of the module of the feature; the file that asks the server about it (serverLock.js) is counted apart: it comes down whenever the CMS did not turn the feature off. */
+const FEATURE_FILE = /\/js\/features\/discogs\/(?!serverLock)/
+const LOCK_FILE = /\/js\/features\/discogs\/serverLock/
 /** What the feature draws: any of these on the page is a trace of it. */
 const MARKS = '#updateValuesBtn, #valuesReadingNotice, #valuesWaitingNotice, #valuesSellerSettingsNotice, .inv-discogs-notice, [data-role="discogs-credit"], #discogsApiNotice:not([hidden]), [data-feature="discogsValues"]'
 
@@ -55,12 +57,13 @@ export const mayUsePaidRoutes = () => true
 async function open({ site, server: said, copy = null }) {
     const context = await browser.newContext()
     const page = await context.newPage()
-    const asked = { feature: [], valueSources: 0, outside: 0 }
+    const asked = { feature: [], lock: [], valueSources: 0, outside: 0 }
     if (copy) await context.addInitScript(([key, value]) => { window.localStorage.setItem(key, value) }, ['mjrp.cms.site', JSON.stringify({ at: Date.now(), switches: copy })])
     await page.route('**/*', async (route) => {
         const url = new URL(route.request().url())
         if (!LOCAL.includes(url.hostname) || !/^https?:$/.test(url.protocol)) { asked.outside++; return route.abort() }
         if (FEATURE_FILE.test(url.pathname)) asked.feature.push(url.pathname)
+        if (LOCK_FILE.test(url.pathname)) asked.lock.push(url.pathname)
         if (url.pathname === '/js/repositories/publishedContent.js') return route.fulfill({ contentType: 'application/javascript', body: repositoryDouble(site) })
         if (url.pathname === '/js/api/paidRoutes.js') return route.fulfill({ contentType: 'application/javascript', body: PAID_ROUTES_DOUBLE })
         if (url.pathname === '/api/value-sources') {
@@ -89,6 +92,7 @@ const off = (label, seen, { serverAsked }) => {
     check(`${label}: the word Discogs is nowhere on the screen`, seen.visibleDiscogs, false)
     check(`${label}: the file of the feature was never asked for`, seen.feature, [])
     check(`${label}: the server ${serverAsked ? 'was asked' : 'was not even asked'}`, seen.valueSources > 0, serverAsked)
+    check(`${label}: the file that asks the server ${serverAsked ? 'came down' : 'was not downloaded either'}`, seen.lock.length > 0, serverAsked)
 }
 
 // ---- the control: both locks on -------------------------------------------------------------------------------------------
