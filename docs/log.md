@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:27] review — F94: a reconferência visual dos consertos das transições começou
+
+**Branch:** fix/f94-transition-fixes
+
+O juiz (um agente que não construiu) começou a reconferência visual independente dos consertos de UAT-325, 326, 328 e 329 no ramo. O relatório nasce com `verdict: running` em `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f94-fixes.md`.
+
 ## [2026-11-25 10:25] step — F94: UAT-325, 326, 328 e 329 marcadas como consertadas; UAT-327 segue aberta
 
 **Branch:** fix/f94-transition-fixes
