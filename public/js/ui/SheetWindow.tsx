@@ -12,8 +12,8 @@
  *           button always in view, a body that scrolls, and an optional footer that stays in view for the main action;
  *   bottom  a short choice: comes from the bottom with a drag handle, closes on a tap outside, on Escape and on a drag down.
  * Both hold the page behind (and give its place back: utils/pageScrollLock.js, kept as it was: a utility of the page that writes the style of the
- * `body`, which React has no equivalent for), keep the focus inside, are a `dialog` for a screen reader, respect the safe areas of the iPhone and slide
- * in 200 ms (no slide for who asked the system for less motion). The sheet is of the phone: its styles live inside the phone's media query, and a
+ * `body`, which React has no equivalent for), keep the focus inside, are a `dialog` for a screen reader, respect the safe areas of the iPhone, rise
+ * in 280 ms and fall in 200 ms with the curves of the screens (F94; no slide for who asked the system for less motion). The sheet is of the phone: its styles live inside the phone's media query, and a
  * sheet that is open when the screen stops being a phone closes.
  *
  * The sheet draws through a portal into the end of `body`, from the tree of the screen that opened it (so what is inside keeps the context of the
@@ -33,7 +33,7 @@ import { showWindow } from './windowLayer'
 import { lockPageScroll, unlockPageScroll } from '../utils/pageScrollLock.js'
 import { onPhoneChange } from '../utils/isPhone.js'
 
-/** How long the slide takes; the stylesheet says the same. */
+/** How long the fall takes (the rise is 280 ms, F94); the stylesheet says the same (--phone-slide, --phone-rise). */
 export const SHEET_SLIDE_MS = 200
 /** How far down, in px, a bottom sheet is dragged before it closes. */
 const DRAG_TO_CLOSE_PX = 80

@@ -11,11 +11,12 @@
  *   `above`              what the window shows above the tracks (the inventory's «Estimated value» and «Where to buy», screens/inventory/).
  *   `phone`              whether the screen was the phone when the window was opened (it is not asked again: the hand-made one never was).
  *
- * It leaves as the hand-made one did: 200 ms of fading, then off the page. Escape (heard on the page) and a click on the backdrop close it.
+ * It is born from the cover that was touched and goes back to it (F94: 280 ms in, 220 ms out, ./growFromCover.ts); the backdrop fades as the hand-made
+ * one did, and the window is off the page 220 ms after closing. Escape (heard on the page) and a click on the backdrop close it.
  * On the phone (F76, REQ-06): a bar that stays on top with close, the title that comes to the bar when the header rolls away, and the cover,
  * blurred, behind the header. Existing defects are kept (no focus on opening or closing, no focus trap: an issue candidate).
  */
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { createPortal } from 'react-dom'
 import { t } from '../../i18n/t.js'
 import { Album } from '../../models/Album.js'
@@ -26,6 +27,9 @@ import { CoverImage } from '../CoverImage'
 import { Icon } from '../Icon'
 import { TracksComparison } from '../tracks/TracksComparison'
 import { readSources, sourceProps, stateKey, watchSources, type AlbumSources, type SourceState } from './sources'
+import { growOut, shrinkBack } from './growFromCover'
+import { MOTION } from '../../utils/motion.js'
+import { tappedImage } from '../../utils/tapOrigin.js'
 
 /** What an album, or an inventory item, is as the window is given it. */
 export type AlbumInput = object
@@ -227,6 +231,10 @@ export function AlbumWindow({ album: input, loadAlbum = null, sources, above = n
     const titleRef = useRef<HTMLHeadingElement>(null)
     const latest = useRef({ close, onClosing })
     latest.current = { close, onClosing }
+    // F94: the window is born from the cover that was touched and goes back to it (asked once, when the window opens)
+    const [cover] = useState(() => tappedImage())
+    useLayoutEffect(() => { growOut(containerRef.current, cover) }, [cover])
+    useLayoutEffect(() => { if (leaving) shrinkBack(containerRef.current, cover) }, [leaving, cover])
 
     const closeWindow = (): void => {
         if (leavingNow.current) return
@@ -234,7 +242,7 @@ export function AlbumWindow({ album: input, loadAlbum = null, sources, above = n
         closing.current.abort()
         latest.current.onClosing?.()
         setLeaving(true)
-        window.setTimeout(() => latest.current.close(), 200)
+        window.setTimeout(() => latest.current.close(), MOTION.window.out)
     }
     const showCover = (loaded: Album): void => {
         setCoverAlbum(loaded)

@@ -101,39 +101,6 @@
    "the end": "<body><div class=\"fixed flex flex-col gap-2 pointer-events-none right-4 top-4 z-[9999]\" id=\"toast-container\"></div></body>\n[]"
   }
  },
- "progress": {
-  "progress: one loader, hidden 200 ms after it finishes": {
-   "idle": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "started": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: block;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "active": "true",
-   "active after finish": "false",
-   "finished, 0 ms": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: block;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "199 ms": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: block;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "200 ms": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "the end": "<body><div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div></body>\n[]"
-  },
-  "progress: the bar stays while any loader is on, and an extra finish does not go below zero": {
-   "one of two done": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: block;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "active": "true",
-   "active after the extra finish": "false",
-   "both done": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "active after a new start": "true",
-   "one again": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: block;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "hidden": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "the end": "<body><div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div></body>\n[]"
-  },
-  "progress: a loader that starts inside the 200 ms keeps the bar": {
-   "kept by the new loader": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: block;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "hidden": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "the end": "<body><div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div></body>\n[]"
-  },
-  "progress: forceHide hides it now and forgets the loaders": {
-   "forced": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "active": "false",
-   "a new one shows it": "<div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: block;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div>\n[]",
-   "the end": "<body><div class=\"fixed h-1.5 left-0 pointer-events-none top-0 w-full z-[9999]\" id=\"globalProgress\" style=\"display: none;\"><div class=\"animate-progress-indeterminate bg-brand-orange h-full origin-left shadow-[0_0_15px_rgba(255,100,0,0.8)] w-full\"></div></div></body>\n[]"
-  }
- },
  "dialogs": {
   "confirm: the window, with no focus taken, and nothing a click on the backdrop or the panel does": {
    "focus at the start": "\"button opener\"",

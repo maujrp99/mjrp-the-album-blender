@@ -1,0 +1,17 @@
+{
+ "passageClass": false,
+ "transitionAnimations": [],
+ "appAnimations": [],
+ "travel": [],
+ "atAfter": {
+  "held": false,
+  "skeleton": false,
+  "passage": false
+ },
+ "atTouch": {
+  "held": true,
+  "skeleton": false
+ },
+ "stopLit": "/blend",
+ "rowClass": "eqbar"
+}

@@ -1,0 +1,1236 @@
+{
+  "date": "2026-11-24",
+  "total": {
+    "P0": 29,
+    "P1": 16,
+    "P2": 50
+  },
+  "lines": [
+    {
+      "scenario": "f79-removed",
+      "title": "Home · removido, com Undo",
+      "id": "capture",
+      "sev": "P0",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "ok",
+      "product": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:1:219)\n    at async <anonymous>:337:30"
+    },
+    {
+      "scenario": "f79-reorder",
+      "title": "Home · mudando a ordem",
+      "id": "capture",
+      "sev": "P0",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "ok",
+      "product": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:1:219)\n    at async <anonymous>:337:30"
+    },
+    {
+      "scenario": "f80-a2",
+      "title": "Entrada · Lado A · 2 — Series",
+      "id": "capture",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "ok",
+      "product": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'scrollIntoView')\n    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:1:30)\n    at eval (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "scenario": "f80-a3",
+      "title": "Entrada · Lado A · 3 — Ranking",
+      "id": "capture",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "ok",
+      "product": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'scrollIntoView')\n    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:1:30)\n    at eval (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "scenario": "f80-a5",
+      "title": "Entrada · Lado A · 5 — Your shelf",
+      "id": "capture",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "ok",
+      "product": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'scrollIntoView')\n    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:1:30)\n    at eval (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "scenario": "f80-b1",
+      "title": "Entrada · Lado B · 1",
+      "id": "capture",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "ok",
+      "product": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'scrollIntoView')\n    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:1:30)\n    at eval (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "scenario": "f80-b2",
+      "title": "Entrada · Lado B · 2 — o convite",
+      "id": "capture",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "ok",
+      "product": "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'scrollIntoView')\n    at eval (eval at <anonymous> (eval at evaluate (:311:30)), <anonymous>:1:30)\n    at eval (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:1:20)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "font: cardTitle",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "Syne (Syne, sans-serif)",
+      "product": "-apple-system (-apple-system, \"system-ui\", \"Segoe UI\", Inter, system-ui, sans-serif)"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "font: cardTitle",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "Syne (Syne, sans-serif)",
+      "product": "-apple-system (-apple-system, \"system-ui\", \"Segoe UI\", Inter, system-ui, sans-serif)"
+    },
+    {
+      "scenario": "f79-chosen",
+      "title": "Home · vários",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-chosen1",
+      "title": "Home · um álbum",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-created",
+      "title": "Home · criada",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-createfail",
+      "title": "Home · não deu para gravar",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-creating",
+      "title": "Home · criando",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-empty",
+      "title": "Home · primeira visita",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-error",
+      "title": "Home · o catálogo não respondeu",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-guest",
+      "title": "Home · visitante",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-many",
+      "title": "Home · muitos",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-noname",
+      "title": "Home · nome faltando",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-notfound",
+      "title": "Home · artista não encontrado",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-paste",
+      "title": "Home · colando uma lista",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-pastereport",
+      "title": "Home · lista adicionada, uma linha pulada",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-removed",
+      "title": "Home · removido, com Undo",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-reorder",
+      "title": "Home · mudando a ordem",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-results",
+      "title": "Home · discografia",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-scanning",
+      "title": "Home · buscando",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f79-typing",
+      "title": "Home · digitando",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "header › main",
+      "product": "main › footer"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "main",
+      "product": ""
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "shell-order",
+      "sev": "P0",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "main",
+      "product": ""
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "card-padding",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "56px 0px 56px 0px",
+      "product": "0px 16px 0px 16px"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "card-padding",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "56px 0px 56px 0px",
+      "product": "0px 16px 0px 16px"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "cards-count",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "7: Gather the albums that belong together. · Rank every track, not just the singles. · Blend the series into one playlist. · Keep count of the records you own. · Flip the record. · Side B · 1 — Why whole albums · Drop the needle on your first series.",
+      "product": "3: Como funciona · ⟲ Vire o lado · Coloque sua primeira série para tocar."
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "cards-count",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "7: Gather the albums that belong together. · Rank every track, not just the singles. · Blend the series into one playlist. · Keep count of the records you own. · Flip the record. · Side B · 1 — Why whole albums · Drop the needle on your first series.",
+      "product": "3: Como funciona · ⟲ Vire o lado · Coloque sua primeira série para tocar."
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "font-size: cardTitle",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "42.24px",
+      "product": "25.5px"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "font-size: cardTitle",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "42.24px",
+      "product": "25.5px"
+    },
+    {
+      "scenario": "f79-empty",
+      "title": "Home · primeira visita",
+      "id": "font-size: h1",
+      "sev": "P1",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "30px",
+      "product": "26px"
+    },
+    {
+      "scenario": "f79-guest",
+      "title": "Home · visitante",
+      "id": "font-size: h1",
+      "sev": "P1",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "30px",
+      "product": "26px"
+    },
+    {
+      "scenario": "f79-notfound",
+      "title": "Home · artista não encontrado",
+      "id": "font-size: h1",
+      "sev": "P1",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "30px",
+      "product": "26px"
+    },
+    {
+      "scenario": "f79-typing",
+      "title": "Home · digitando",
+      "id": "font-size: h1",
+      "sev": "P1",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "30px",
+      "product": "26px"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "font-weight: cardTitle",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "800",
+      "product": "700"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "font-weight: cardTitle",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "800",
+      "product": "700"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "horizontal-scroll",
+      "sev": "P1",
+      "projects": [
+        "webkit-w1280-dark"
+      ],
+      "proto": "não",
+      "product": "sim"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "horizontal-scroll",
+      "sev": "P1",
+      "projects": [
+        "webkit-w1280-dark"
+      ],
+      "proto": "não",
+      "product": "sim"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "text-overflow",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "sem transbordo no componente",
+      "product": "2: [Como funciona] \"Como funciona\" +179px ‖ [Como funciona] \"Pink Floyd\" +77px"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "text-overflow",
+      "sev": "P1",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "sem transbordo no componente",
+      "product": "2: [Como funciona] \"Como funciona\" +179px ‖ [Como funciona] \"Pink Floyd\" +77px"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "card-border",
+      "sev": "P2",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "1px solid rgba(255, 255, 255, 0.12)",
+      "product": "0px none rgb(255, 255, 255)"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "card-border",
+      "sev": "P2",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "1px solid rgba(255, 255, 255, 0.12)",
+      "product": "0px none rgb(255, 255, 255)"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "card-gap",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "0px",
+      "product": "-1931px"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "card-gap",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "0px",
+      "product": "-1931px"
+    },
+    {
+      "scenario": "f79-chosen",
+      "title": "Home · vários",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-chosen1",
+      "title": "Home · um álbum",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-created",
+      "title": "Home · criada",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "44px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-createfail",
+      "title": "Home · não deu para gravar",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-creating",
+      "title": "Home · criando",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-empty",
+      "title": "Home · primeira visita",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "611px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-error",
+      "title": "Home · o catálogo não respondeu",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "611px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-guest",
+      "title": "Home · visitante",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "611px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-many",
+      "title": "Home · muitos",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-noname",
+      "title": "Home · nome faltando",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-notfound",
+      "title": "Home · artista não encontrado",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "611px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-paste",
+      "title": "Home · colando uma lista",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "611px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-pastereport",
+      "title": "Home · lista adicionada, uma linha pulada",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "611px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-removed",
+      "title": "Home · removido, com Undo",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-reorder",
+      "title": "Home · mudando a ordem",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-results",
+      "title": "Home · discografia",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "100px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-scanning",
+      "title": "Home · buscando",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "611px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f79-typing",
+      "title": "Home · digitando",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "611px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "64px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "header-height",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "64px",
+      "product": "72px"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "text-case-spacing: cardTitle",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "none -0.6336px",
+      "product": "none normal"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "text-case-spacing: cardTitle",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "none -0.6336px",
+      "product": "none normal"
+    },
+    {
+      "scenario": "f79-empty",
+      "title": "Home · primeira visita",
+      "id": "text-case-spacing: h1",
+      "sev": "P2",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "none -0.3px",
+      "product": "none -0.26px"
+    },
+    {
+      "scenario": "f79-guest",
+      "title": "Home · visitante",
+      "id": "text-case-spacing: h1",
+      "sev": "P2",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "none -0.3px",
+      "product": "none -0.26px"
+    },
+    {
+      "scenario": "f79-notfound",
+      "title": "Home · artista não encontrado",
+      "id": "text-case-spacing: h1",
+      "sev": "P2",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "none -0.3px",
+      "product": "none -0.26px"
+    },
+    {
+      "scenario": "f79-typing",
+      "title": "Home · digitando",
+      "id": "text-case-spacing: h1",
+      "sev": "P2",
+      "projects": [
+        "chromium-w393-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "none -0.3px",
+      "product": "none -0.26px"
+    },
+    {
+      "scenario": "f79-chosen",
+      "title": "Home · vários",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-chosen1",
+      "title": "Home · um álbum",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-created",
+      "title": "Home · criada",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-createfail",
+      "title": "Home · não deu para gravar",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-creating",
+      "title": "Home · criando",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-empty",
+      "title": "Home · primeira visita",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-error",
+      "title": "Home · o catálogo não respondeu",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-guest",
+      "title": "Home · visitante",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-many",
+      "title": "Home · muitos",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-noname",
+      "title": "Home · nome faltando",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-notfound",
+      "title": "Home · artista não encontrado",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-paste",
+      "title": "Home · colando uma lista",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-pastereport",
+      "title": "Home · lista adicionada, uma linha pulada",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-removed",
+      "title": "Home · removido, com Undo",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-reorder",
+      "title": "Home · mudando a ordem",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "webkit-w1280-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-results",
+      "title": "Home · discografia",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-scanning",
+      "title": "Home · buscando",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f79-typing",
+      "title": "Home · digitando",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: --eq-grad --flame --flame-a --flame-b --flame-text --t-dock-h --t-line --t-muted --t-panel --t-soft",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --pbar-h --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-rise"
+    },
+    {
+      "scenario": "f80-flip",
+      "title": "Entrada · Flip the record",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: —",
+      "product": "só no produto: --bar-w --pbar-h"
+    },
+    {
+      "scenario": "f80-hero",
+      "title": "Entrada · Lado A · 1 (primeira tela)",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w1280-dark",
+        "chromium-w393-dark",
+        "webkit-w1280-dark",
+        "webkit-w393-dark"
+      ],
+      "proto": "só no protótipo: —",
+      "product": "só no produto: --bar-w --pbar-h"
+    }
+  ]
+}

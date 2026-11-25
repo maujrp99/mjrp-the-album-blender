@@ -10,7 +10,7 @@
 > O menu do topo do app (F88), rodada 1 de desenho, 2026-11-21: dois níveis, design/inception/f88-top-menu-elevar-v1.html e design/inception/f88-top-menu-transformar-v1.html, com o menu de hoje como «Referência»; nenhum aprovado; comparador https://claude.ai/artifact/AtUiGYy1YAL9iLd58yJ3aF (cópia local design/proposals/f88-top-menu/comparator.html; gerador design/proposals/f88-top-menu/build/)
 > As receitas da mistura (F92), rodada 1 de desenho, 2026-11-24: design/proposals/f92-recipes/prototype-v1.html (a tela de Blend no computador e no celular, a seção «Receitas da Mistura» do Painel e o construtor de receita, cada uma com hoje ao lado); nenhuma aprovada; § As receitas da mistura (F92)
 > A fonte do ranking própria, com IA (F99), rodada 1 de desenho, 2026-11-24: design/proposals/f99-ai-source/prototype-v1.html (a tela nova do Painel, a conversa à esquerda e a prévia à direita, mais o construtor com a entrada e a saída); comparador design/proposals/f99-ai-source/compare.html, com o construtor de hoje como «Referência»; v1 aprovada pelo MJRP em 2026-11-24 17:50 (§ Protótipos aprovados); § A fonte do ranking própria, com IA (F99)
-> As transições entre as telas (F94), rodada 1 de desenho, 2026-11-24: design/proposals/f94-transitions/prototype-v1.html (a troca de tela de hoje e três maneiras num eixo só, «quanto movimento»: A · Consolidar, B · Elevar, C · Transformar, esta recomendada); comparador design/proposals/f94-transitions/compare.html, com a troca de hoje como «Referência»; nenhuma aprovada; § As transições entre as telas (F94)
+> As transições entre as telas (F94), rodada 1 de desenho, 2026-11-24: design/proposals/f94-transitions/prototype-v1.html (a troca de tela de hoje e três maneiras num eixo só, «quanto movimento»: A · Consolidar, B · Elevar, C · Transformar, esta recomendada); comparador design/proposals/f94-transitions/compare.html, com a troca de hoje como «Referência»; a C aprovada pelo MJRP em 2026-11-24 («2.C») e construída na F94 (`claude/f94-smooth-transitions`); § As transições entre as telas (F94)
 > O Painel no casco do kit (F100), rodada 1 de desenho, 2026-11-24: design/proposals/f100-admin/prototype-v1.html (o Painel com o menu lateral do kit do admin, como o admin do site profissional: Visão geral, Texto em arquivo (.md), Identidade e marca, Ícone e aba, Topo e menu «talvez» e as seções de hoje); comparador design/proposals/f100-admin/compare.html, com o Painel de hoje como «Referência» e o admin do site profissional como «Modelo»; nenhuma aprovada; § O Painel no casco do kit (F100)
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
@@ -903,13 +903,17 @@ Referências (2026-11-24, pesquisa na web): Material Design, o padrão *fade thr
 | TRN-08 | Folha do celular: sobe e desce em 200 ms | A: aparece no lugar (200 / 150 ms) · B: sobe e desce (240 / 200 ms) · C: a folha de baixo sobe com a curva de ênfase (280 / 200 ms) e a janela do álbum nasce da capa | agir | F94 REQ-02 |
 | TRN-09 | Com «reduzir movimento», as folhas não deslizam; as telas já são secas | Tudo troca na hora: a tela de agora fica até a nova chegar (ou o esqueleto, depois de 150 ms); as barras ficam paradas | — (acessibilidade) | F94 REQ-03 |
 | TRN-10 | Um segundo toque durante a espera troca o destino | Um toque novo ou uma falha encerram na hora a animação em curso; vale o último toque, sem fila | agir | F94 REQ-04 |
-| TRN-11 | (a conferir no código) | O leitor de tela ouve «Carregando <tela>» no esqueleto e o nome da tela quando ela chega; o foco vai para o título da tela nova | informar | F94 REQ-01 |
+| TRN-11 | o foco ficava onde estava e nada era dito ao leitor de tela (conferido no código na construção da F94) | O leitor de tela ouve «Carregando <tela>» no esqueleto e o nome da tela quando ela chega; o foco vai para o título da tela nova | informar | F94 REQ-01 |
 | TRN-12 | A linha laranja do topo (`GlobalProgress`) | Sai, nas três maneiras | — | decisão do MJRP, 2026-11-22 |
 
 #### Lacunas
 - A home (página à parte) entrar no mesmo mecanismo é pergunta aberta (F85, S-70): não desenhada.
 - O gesto de voltar do Safari no iPhone faz a sua própria animação; somada à B ou à C pode dar dois movimentos. A construção confere no aparelho e, se somar, pula a da página nesse caso.
 - Capturas com os itens do inventário marcados (`design/wireframes/f94-transitions-v1-*.png`) não foram geradas nesta rodada: a ferramenta de captura não estava disponível no ramo; o protótipo mostra cada estado pelo seletor.
+
+### Construído (F94, 2026-11-24)
+
+A maneira C está no produto, com os estados abaixo: o mecanismo é `public/js/utils/screenPassage.js`, dado ao roteador pelo `app.js`; o esqueleto é `public/js/utils/screenSkeleton.js` (o título de cada tela é o dela hoje: «Todas as séries de álbuns», «O Menu de Mistura», «Suas séries de playlists», «Minha coleção»; Criar, que não tem título de uma linha, usa o nome do menu, «Criar»); o fogo que corre é `public/js/shell/fireTravel.ts`; a janela do álbum que nasce da capa, `public/js/ui/albumWindow/growFromCover.ts`. Diferença do protótipo, decidida pelo agente (revisável): a janela pequena «Ordenar» do computador e as outras janelas do computador seguem como hoje (o pedido da construção nomeou a janela do álbum e as folhas do celular). A prova no navegador está em `reports/evidence/F94/`.
 
 ### Estados · transições (F94)
 

@@ -19,6 +19,7 @@ import { useLocale } from '../react-bridge/useLocale'
 import { useNotices, useStore } from '../react-bridge/useStore'
 import { usePageHold } from './windowsHoldThePage'
 import { screenNameStore } from '../stores/screenName.js'
+import { screenPassageStore } from '../stores/screenPassage.js'
 import { isSignedIn } from '../utils/isSignedIn.js'
 import { t } from '../i18n/t.js'
 import { currentTab, screenName, type PhoneTab } from './phoneTabs'
@@ -85,6 +86,8 @@ function PhoneParts() {
     const ticks = useRouteTicks()
     const user = useStore(userStore, store => store.getState().currentUser)
     const named = useStore(screenNameStore, store => store.getName())
+    // F94: the top bar names the screen being gone to as soon as the stop is touched (it waits for it with the skeleton), not the one left
+    const passing = useStore(screenPassageStore, store => store.getState().phase !== 'idle')
     const drawnAnew = `${useNotices(userStore)}-${ticks}-${useNotices(screenNameStore)}`
     const path = window.location.pathname
     const menus = usePhoneMenus(user)
@@ -105,7 +108,7 @@ function PhoneParts() {
     const bars = (
         <>
             <header id="phone-topbar" className="phone-topbar">
-                <Fragment key={drawnAnew}><TopBarContent path={path} user={user} named={named} openMenu={menus.open} /></Fragment>
+                <Fragment key={drawnAnew}><TopBarContent path={path} user={user} named={passing ? null : named} openMenu={menus.open} /></Fragment>
             </header>
             <div id="phone-tabbar" className="phone-tabbar pbar">
                 <Fragment key={ticks}><BarMenu path={path} bars={PHONE_BARS} icons flip={false} onStop={(event, tab) => tabTapped(event, tab, path)} /></Fragment>

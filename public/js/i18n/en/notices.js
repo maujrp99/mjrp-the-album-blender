@@ -18,6 +18,8 @@ export const notices = {
     'notices.router.notFoundBack': 'Go to Create',
     'notices.router.checkTitle': 'Could not check right now',
     'notices.router.checkBody': 'The site could not confirm in time whether this page is for you. Try again in a moment.',
+    'notices.router.loading': 'Loading…',
+    'notices.router.loadingScreen': 'Loading {screen}',
 
     'notices.blend.cancelled': 'The blend was cancelled',
     'notices.blend.generating': 'Generating playlists with {recipe}...',

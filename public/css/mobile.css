@@ -37,7 +37,10 @@
     --phone-bar-line: rgba(255, 255, 255, 0.1);
     --phone-sheet-bg: #101014;
     --phone-accent: #f97316;
-    --phone-slide: 200ms;
+    --phone-slide: 200ms; /* a sheet falls (F94: 200 ms) */
+    --phone-rise: 280ms; /* a sheet rises (F94, the way «C»: utils/motion.js MOTION.sheet) */
+    --phone-ease-rise: cubic-bezier(.3, 0, 0, 1);
+    --phone-ease-fall: cubic-bezier(.3, 0, 1, 1);
     /* The two families (recheck N4, design-system.md § Celular): the title of a row (album, track,
        playlist, series) is Syne, the display face; everything else is the text face of the system
        (SF Pro on the iPhone), which stays legible at 12 to 16 px */
@@ -361,7 +364,7 @@
     position: absolute;
     inset: 0;
     background: rgba(0, 0, 0, 0.62);
-    animation: sheet-fade-in var(--phone-slide) ease-out both;
+    animation: sheet-fade-in var(--phone-rise) var(--phone-ease-rise) both;
   }
 
   .sheet__panel {
@@ -373,7 +376,7 @@
     background: var(--phone-sheet-bg);
     color: #fff;
     outline: none;
-    animation: sheet-slide-in var(--phone-slide) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: sheet-slide-in var(--phone-rise) var(--phone-ease-rise) both;
   }
 
   .sheet--full .sheet__panel {
@@ -475,11 +478,11 @@
   }
 
   .sheet--closing .sheet__panel {
-    animation: sheet-slide-out var(--phone-slide) ease-in both;
+    animation: sheet-slide-out var(--phone-slide) var(--phone-ease-fall) both;
   }
 
   .sheet--closing .sheet__backdrop {
-    animation: sheet-fade-out var(--phone-slide) ease-in both;
+    animation: sheet-fade-out var(--phone-slide) var(--phone-ease-fall) both;
   }
 
   @keyframes sheet-slide-in {
@@ -595,7 +598,7 @@
     border-radius: 16px 16px 0 0;
     border-width: 1px 0 0;
     background: var(--phone-sheet-bg);
-    animation: sheet-slide-in var(--phone-slide) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: sheet-slide-in var(--phone-rise) var(--phone-ease-rise) both;
   }
 
   .app-modal--bottom > .app-modal__panel::before {
@@ -734,7 +737,7 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--phone-sheet-bg);
-    animation: sheet-slide-in var(--phone-slide) cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation: sheet-slide-in var(--phone-rise) var(--phone-ease-rise) both;
   }
 
   .login-window .modal-header {

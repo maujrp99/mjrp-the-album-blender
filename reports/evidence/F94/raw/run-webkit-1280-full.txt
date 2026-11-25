@@ -1,0 +1,27 @@
+PASS  webkit-1280-full · the first screen: Álbuns, and the focus is not moved on the first screen of a visit  {"title":"Todas as séries de álbuns","focusOnTitle":false,"focus":"BODY","announced":null,"held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  webkit-1280-full · change · the stop touched lights at once  /blend
+PASS  webkit-1280-full · change · a view transition of #app: the screen of now out in 90 ms  [{"pseudo":"::view-transition-old(root)","target":"moving","duration":250,"delay":0,"easing":"linear","name":"-ua-view-transition-fade-out"},{"pseudo":"::view-transition-old(root)","target":"moving","duration":250,"delay":0,"easing":"linear
+PASS  webkit-1280-full · change · the new screen in 210 ms, after 90 ms  {"pseudo":"::view-transition-new(app-screen)","target":"moving","duration":210,"delay":90,"easing":"linear","name":"screen-in"}
+PASS  webkit-1280-full · change · the fire of the bar runs to the new stop in 280 ms  [{"pseudo":null,"target":"eqbar eqtravel","duration":280,"delay":0,"easing":"cubic-bezier(0.3, 0, 0, 1)","name":null},{"pseudo":null,"target":"eqbar eqtravel","duration":280,"delay":0,"easing":"cubic-bezier(0.3, 0, 0, 1)","name":null}]
+PASS  webkit-1280-full · change · Mistura arrived: its title, the focus on it, its name said to a screen reader  {"title":"O Menu de Mistura","focusOnTitle":true,"focus":"H1","announced":"Mistura","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  webkit-1280-full · change · nothing left moving or held (no copy, no transition, no fire row)  {"title":"O Menu de Mistura","focusOnTitle":true,"focus":"H1","announced":"Mistura","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  webkit-1280-full · back · the fire runs back, from Mistura to Álbuns  {"travel":[["inset(0px 40%)","inset(0px 60% 0px 20%)"]],"passage":true}
+PASS  webkit-1280-full · back · Álbuns arrived, the focus on its title  {"title":"Todas as séries de álbuns","focusOnTitle":true,"focus":"H1","announced":"Álbuns","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  webkit-1280-full · slow · at the touch: the screen of now stays (an inert copy), no skeleton yet  {"held":true,"skeleton":false}
+PASS  webkit-1280-full · slow · the skeleton: the real title «Minha coleção», «Carregando…», still blocks  {"title":"Minha coleção","words":"Carregando…","blocks":8,"busy":"true","rowClass":"eqbar waiting","barAnimation":"eqb","announced":"Carregando Acervo","topBar":null,"orangeLine":0}
+PASS  webkit-1280-full · slow · a screen reader hears «Carregando Acervo»  Carregando Acervo
+PASS  webkit-1280-full · slow · the lit stretch of the bars moves («esperando»)  {"rowClass":"eqbar waiting","barAnimation":"eqb"}
+PASS  webkit-1280-full · slow · the orange line never comes  0
+PASS  webkit-1280-full · slow · the screen took the place of the skeleton, the focus on its title; the bars rest  {"title":"Minha coleção","focusOnTitle":true,"focus":"H1","announced":"Acervo","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  webkit-1280-full · failed · «Sem conexão», today's words, with «Tentar de novo»  Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo
+PASS  webkit-1280-full · failed · the bars of the stretch go flat; no animation stuck in the middle (REQ-04)  {"alert":"Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo","retry":true,"rowClass":"eqbar flat","moving":0,"passage":false}
+PASS  webkit-1280-full · failed · «Tentar de novo» brings the screen, the bars rest  {"title":"Suas séries de playlists","focusOnTitle":true,"focus":"H1","announced":"Playlists","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  webkit-1280-full · two touches · the last touch wins: Mistura, and the slow Acervo never draws over it  {"title":"O Menu de Mistura","focusOnTitle":true,"focus":"H1","announced":"Mistura","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  webkit-1280-full · two touches · nothing left moving, no transition left open (REQ-04)  []
+PASS  webkit-1280-full · two touches · the stop of the last touch is the lit one
+PASS  webkit-1280-full · the page never scrolls sideways
+PASS  webkit-1280-full · the orange line never came in the whole run  0
+PASS  webkit-1280-full · no error in the console, no page error
+PASS  webkit-1280-full · the page never left the site
+PASS  webkit-1280-full · Apple Music, Spotify and the production Firebase were never reached (every ask aborted)  https://fonts.googleapis.com/css2 | https://apis.google.com/js/api.js | https://identitytoolkit.googleapis.com/v1/accounts:signUp | https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel | https://www.google.com/image
+webkit-1280-full: 26 passed, 0 failed

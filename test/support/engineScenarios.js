@@ -1,13 +1,13 @@
 /**
  * The scenarios of the engines of F83 wave 8b (the notices, the question windows and the loading bar), written once so the hand-made engines
- * (components/Toast.js, services/DialogService.js with BaseModal, ConfirmModal and InputModal, components/GlobalProgress.js) and the React ones
+ * (components/Toast.js, services/DialogService.js with BaseModal, ConfirmModal and InputModal) and the React ones
  * are asked the same thing: the same calls, the same presses and keys, the same passing of time (fake timers), and what stands in the page
  * after each step, the focus, and what the caller was answered.
  *
  * Used by reports/evidence/F83/wave-8b/capture-before.test.js (run once, on the hand-made engines, before they were deleted: it wrote
  * test/fixtures/engines*BeforeF83.json) and by test/ui/engines.sameAsBefore.test.tsx (the React engines, against those files).
  *
- * A scenario is `{ name, run(w) }`; `w` is the world the test builds: the engine under test (`toast`, `showToast`, `dialogs`, `progress`), the
+ * A scenario is `{ name, run(w) }`; `w` is the world the test builds: the engine under test (`toast`, `showToast`, `dialogs`), the
  * clock (`advance(ms)`), the person (`click`, `type`, `key`), and the notebook (`snap`, `note`).
  */
 import { normalize } from './savedPlaylistsScenarios.js'
@@ -197,74 +197,6 @@ const TOASTS = [
             await w.snap('late')
             await w.advance(4300)
             await w.snap('empty again')
-        }
-    }
-]
-
-const PROGRESS = [
-    {
-        name: 'progress: one loader, hidden 200 ms after it finishes',
-        run: async (w) => {
-            await w.snapBar('idle')
-            w.progress.start()
-            await w.snapBar('started')
-            w.note('active', w.progress.isActive())
-            w.progress.finish()
-            w.note('active after finish', w.progress.isActive())
-            await w.snapBar('finished, 0 ms')
-            await w.advance(199)
-            await w.snapBar('199 ms')
-            await w.advance(1)
-            await w.snapBar('200 ms')
-        }
-    },
-    {
-        name: 'progress: the bar stays while any loader is on, and an extra finish does not go below zero',
-        run: async (w) => {
-            w.progress.start()
-            w.progress.start()
-            w.progress.finish()
-            await w.advance(500)
-            await w.snapBar('one of two done')
-            w.note('active', w.progress.isActive())
-            w.progress.finish()
-            w.progress.finish()
-            w.note('active after the extra finish', w.progress.isActive())
-            await w.advance(200)
-            await w.snapBar('both done')
-            w.progress.start()
-            w.note('active after a new start', w.progress.isActive())
-            await w.snapBar('one again')
-            w.progress.finish()
-            await w.advance(200)
-            await w.snapBar('hidden')
-        }
-    },
-    {
-        name: 'progress: a loader that starts inside the 200 ms keeps the bar',
-        run: async (w) => {
-            w.progress.start()
-            w.progress.finish()
-            await w.advance(100)
-            w.progress.start()
-            await w.advance(300)
-            await w.snapBar('kept by the new loader')
-            w.progress.finish()
-            await w.advance(200)
-            await w.snapBar('hidden')
-        }
-    },
-    {
-        name: 'progress: forceHide hides it now and forgets the loaders',
-        run: async (w) => {
-            w.progress.start()
-            w.progress.start()
-            w.progress.forceHide()
-            await w.snapBar('forced')
-            w.note('active', w.progress.isActive())
-            w.progress.start()
-            await w.snapBar('a new one shows it')
-            w.progress.forceHide()
         }
     }
 ]
@@ -471,7 +403,6 @@ const DIALOGS = [
 ]
 
 export const TOAST_SCENARIOS = TOASTS
-export const PROGRESS_SCENARIOS = PROGRESS
 export const DIALOG_SCENARIOS = DIALOGS
 export const keyOf = (scenario) => scenario.name
 

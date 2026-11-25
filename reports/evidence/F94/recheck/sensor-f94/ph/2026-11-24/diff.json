@@ -1,0 +1,82 @@
+{
+  "date": "2026-11-24",
+  "total": {
+    "P0": 2,
+    "P1": 2,
+    "P2": 2
+  },
+  "lines": [
+    {
+      "scenario": "ph-failed",
+      "title": "A tela falhou: «Sem conexão» e «Tentar de novo»",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"Segoe UI\", system-ui, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-waiting",
+      "title": "Esperando a tela: o esqueleto de Acervo («Minha coleção», «Carregando…»)",
+      "id": "font: body",
+      "sev": "P0",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "-apple-system (-apple-system, \"system-ui\", \"Segoe UI\", system-ui, sans-serif)",
+      "product": "Syne (Syne, sans-serif)"
+    },
+    {
+      "scenario": "ph-failed",
+      "title": "A tela falhou: «Sem conexão» e «Tentar de novo»",
+      "id": "font-size: body",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "14px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-waiting",
+      "title": "Esperando a tela: o esqueleto de Acervo («Minha coleção», «Carregando…»)",
+      "id": "font-size: body",
+      "sev": "P1",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "14px",
+      "product": "16px"
+    },
+    {
+      "scenario": "ph-failed",
+      "title": "A tela falhou: «Sem conexão» e «Tentar de novo»",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --amber --bg --on --orange --tline --tmuted --tpanel --ttext",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-rise --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    },
+    {
+      "scenario": "ph-waiting",
+      "title": "Esperando a tela: o esqueleto de Acervo («Minha coleção», «Carregando…»)",
+      "id": "token-names",
+      "sev": "P2",
+      "projects": [
+        "chromium-w390-dark",
+        "webkit-w390-dark"
+      ],
+      "proto": "só no protótipo: --amber --bg --on --orange --tline --tmuted --tpanel --ttext",
+      "product": "só no produto: --bar-w --home-dock-h --home-eq-grad --home-flame --home-flame-a --home-flame-b --home-flame-text --home-line --home-muted --home-panel --home-soft --home-text-font --neon-blue --neon-green --neon-orange --pbar-h --phone-accent --phone-action-bar-h --phone-bar-bg --phone-bar-line --phone-cover-columns --phone-cover-gap-x --phone-cover-gap-y --phone-cover-radius --phone-ease-fall --phone-ease-rise --phone-font-text --phone-font-title --phone-gutter --phone-gutter-left --phone-gutter-right --phone-rise --phone-safe-bottom --phone-safe-top --phone-seg-line --phone-seg-on --phone-seg-on-line --phone-seg-text --phone-seg-track --phone-sheet-bg --phone-slide --phone-tabbar-h --phone-target --phone-topbar-h --pl-base --pl-chips-h --pl-danger --pl-line --pl-raised --pl-sans --pl-sticky-top --pl-text --pl-text-2 --tech-bg --tech-border --tech-green --tech-green-dim --tech-orange --tech-orange-dim"
+    }
+  ]
+}

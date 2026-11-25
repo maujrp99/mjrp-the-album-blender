@@ -6,7 +6,7 @@
 
 import { errorPanelModel, errorPanelHtml } from './utils/failurePanel.js'
 import { isMissingBuildFile, isLoadTimeout, reloadOnceForNewBuild, publicationState, PUBLICATION } from './utils/staleBuild.js'
-import { globalProgress } from './stores/progress.js'
+import { instantPassage } from './utils/screenPassage.js'
 import { t } from './i18n/t.js'
 import { escapeHtml } from './utils/stringUtils.js'
 
@@ -17,19 +17,17 @@ export class Router {
      *        runs a version that is no longer published; false when that was just tried (F64)
      * @param {Function} [options.checkPublication] - () => Promise<'newer'|'same'|'unreachable'>: whether the site was
      *        published again since this tab loaded; a lost network is not a new version (F83, REQ-10)
-     * @param {{ start: Function, finish: Function }} [options.progress] - the progress bar shown while a screen file comes
-     * @param {number} [options.progressDelayMs] - how long a screen may take before the bar shows (no blink on a fast move)
+     * @param {{ begin: Function }} [options.passage] - how one screen gives way to the next (F94, utils/screenPassage.js): a cut by default;
+     *        app.js gives the site's own with `setPassage`. The orange line that said «loading» left with F94: the passage shows the skeleton.
      */
     constructor({
         reloadForNewBuild = reloadOnceForNewBuild,
         checkPublication = publicationState,
-        progress = globalProgress,
-        progressDelayMs = 150
+        passage = instantPassage
     } = {}) {
         this.reloadForNewBuild = reloadForNewBuild
         this.checkPublication = checkPublication
-        this.progress = progress
-        this.progressDelayMs = progressDelayMs
+        this.passage = passage
         this.routes = new Map()
         this.currentView = null
         this.beforeNavigateHooks = []
@@ -199,12 +197,23 @@ export class Router {
     }
 
     /**
+     * How one screen gives way to the next (F94): the passage is told when a route begins, when its screen arrives and when it fails.
+     * @param {{ begin: Function }} passage
+     */
+    setPassage(passage) {
+        this.passage = passage
+    }
+
+    /**
      * Render a view.
      *
      * Each call has an identity (`renderRun`). Two calls can run at the same time (a route whose
      * factory navigates and returns null, two navigations in the same turn, a slow view that the
      * person leaves): only the newest draws, mounts and shows a failure. The view that is mounted
      * is the one this call created, never "whatever `currentView` is by now".
+     *
+     * The passage (F94) is begun with the destruction of the view of now, as before; the new view is put in #app, and mounted, inside
+     * the passage's `arrive`, which shows the change with the motion the browser and the person allow and never draws for a route left behind.
      * @private
      */
     async renderView(viewFactory, params) {
@@ -216,58 +225,52 @@ export class Router {
 
         const run = ++this.renderRun
         const leftBehind = () => run !== this.renderRun
+        let passage = null
 
         try {
-            // Cleanup current view
-            if (this.currentView && this.currentView.destroy) {
-                this.currentView.destroy()
-            }
-            this.currentView = null
+            passage = this.passage.begin(container, window.location.pathname, () => this.leaveCurrentView())
 
-            // Create new view instance (the file of a screen may take a while to come: the progress bar says so)
-            const view = await this.withProgress(viewFactory)
+            // Create new view instance (the file of a screen may take a while to come: the passage shows its skeleton)
+            const view = await viewFactory()
             if (leftBehind()) return
             this.currentView = view
-            if (!view) return
-
-            const drawn = await this.drawView(view, container, params, leftBehind)
-
-            // Call view's mount lifecycle
-            if (drawn && view.mount) {
-                await view.mount(params)
+            if (!view) {
+                passage.end()
+                return
             }
+
+            const content = view.render ? await view.render(params) : undefined
+            if (leftBehind()) return
+            await passage.arrive(() => this.placeView(view, content, container, params, leftBehind))
         } catch (error) {
-            await this.showFailure(container, error, leftBehind)
+            await this.showFailure(container, error, leftBehind, passage)
         }
+    }
+
+    /** The screen being shown is destroyed: nothing it started goes on. @private */
+    leaveCurrentView() {
+        if (this.currentView && this.currentView.destroy) {
+            this.currentView.destroy()
+        }
+        this.currentView = null
     }
 
     /**
      * Put the panel of a failure in the container, unless a newer route change took the screen meanwhile.
      * @private
      */
-    async showFailure(container, error, leftBehind) {
+    async showFailure(container, error, leftBehind, passage) {
         console.error('[Router] Render failed:', error)
         if (leftBehind()) return
         const panel = await this._failurePanel(error)
         if (leftBehind()) return
-        container.innerHTML = panel
-        this.wireRetry(container)
-    }
-
-    /**
-     * Runs the factory of a route and shows the progress bar if it takes longer than `progressDelayMs`; the bar is
-     * taken away when the factory ends, well or not. A factory that answers at once never shows it.
-     * @private
-     */
-    async withProgress(viewFactory) {
-        let shown = false
-        const timer = setTimeout(() => { shown = true; this.progress.start() }, this.progressDelayMs)
-        try {
-            return await viewFactory()
-        } finally {
-            clearTimeout(timer)
-            if (shown) this.progress.finish()
+        const put = () => {
+            container.innerHTML = panel
+            this.wireRetry(container)
         }
+        // a new version keeps the bars moving: the app is being loaded again
+        if (passage) await passage.fail(put, { renewing: panel === this._newVersionPanel() })
+        else put()
     }
 
     /** «Try again» of the «no connection» panel asks for the same screen again; the app is not loaded again. @private */
@@ -285,9 +288,7 @@ export class Router {
         if (!isMissingBuildFile(error)) return errorPanelHtml(errorPanelModel(error)) // the same panel the React bridge draws (F83)
         // The file is gone, or the network is: only asking the site tells which (a lost network is not a new version, F83)
         if (await this.checkPublication() === PUBLICATION.UNREACHABLE) return this._noConnectionPanel()
-        if (this.reloadForNewBuild()) {
-            return `<div class="p-8 text-center text-white/70" role="status">${escapeHtml(t('notices.router.newVersion'))}</div>`
-        }
+        if (this.reloadForNewBuild()) return this._newVersionPanel()
         return `
             <div class="p-8 text-center" role="alert">
                 <div class="text-white text-xl font-bold mb-2">${escapeHtml(t('notices.router.staleTitle'))}</div>
@@ -295,6 +296,11 @@ export class Router {
                 <button class="btn btn-primary" data-action="reload-app" onclick="window.location.reload()">${escapeHtml(t('notices.router.staleButton'))}</button>
             </div>
         `
+    }
+
+    /** The app is being loaded again to get the version just published. @private */
+    _newVersionPanel() {
+        return `<div class="p-8 text-center text-white/70" role="status">${escapeHtml(t('notices.router.newVersion'))}</div>`
     }
 
     /**
@@ -312,26 +318,21 @@ export class Router {
     }
 
     /**
-     * Put what the view renders in the container.
+     * Put what the view rendered in the container and mount the view. A route left behind meanwhile draws nothing.
      * @returns {Promise<boolean>} false when a newer route change took the screen meanwhile
      * @private
      */
-    async drawView(view, container, params, leftBehind) {
-        if (!view.render) return true
-        const result = await view.render(params)
+    async placeView(view, content, container, params, leftBehind) {
         if (leftBehind()) return false
-
         // SafeDOM Support (DOM Node)
-        if (result instanceof Node) {
-            while (container.firstChild) {
-                container.removeChild(container.firstChild)
-            }
-            container.appendChild(result)
+        if (content instanceof Node) {
+            container.replaceChildren(content)
         }
         // Legacy Support (HTML String)
-        else if (typeof result === 'string') {
-            container.innerHTML = result
+        else if (typeof content === 'string') {
+            container.innerHTML = content
         }
+        if (view.mount) await view.mount(params)
         return true
     }
 

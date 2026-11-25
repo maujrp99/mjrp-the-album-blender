@@ -1,0 +1,2 @@
+chromium-1280: the screen arrived at 1227 ms; travelling fire animations then: 1; the fire's clip: inset(0px 59.9993% 0px 20.0007%)
+webkit-390: the screen arrived at 1237 ms; travelling fire animations then: 1; the fire's clip: null

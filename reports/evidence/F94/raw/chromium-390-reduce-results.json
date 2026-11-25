@@ -1,0 +1,146 @@
+{
+ "tag": "chromium-390-reduce",
+ "results": [
+  {
+   "what": "the first screen: Álbuns, and the focus is not moved on the first screen of a visit",
+   "ok": true,
+   "detail": "{\"title\":\"Todas as séries de álbuns\",\"focusOnTitle\":false,\"focus\":\"BODY\",\"announced\":null,\"held\":false,\"skeleton\":false,\"passageClass\":false,\"stillMoving\":[],\"rowClass\":\"eqbar\",\"travel\":false,\"noSideways\":true,\"orangeLine\":0}"
+  },
+  {
+   "what": "change · the stop touched lights at once",
+   "ok": true,
+   "detail": "/blend"
+  },
+  {
+   "what": "change · reduce motion: no view transition, nothing on #app, no fire running (REQ-03)",
+   "ok": true,
+   "detail": "{\"passageClass\":false,\"transitionAnimations\":[],\"appAnimations\":[],\"travel\":[],\"atAfter\":{\"held\":false,\"skeleton\":false,\"passage\":false},\"atTouch\":{\"held\":true,\"skeleton\":false},\"stopLit\":\"/blend\",\"rowClass\":\"eqbar\"}"
+  },
+  {
+   "what": "change · Mistura arrived: its title, the focus on it, its name said to a screen reader",
+   "ok": true,
+   "detail": "{\"title\":\"O Menu de Mistura\",\"focusOnTitle\":true,\"focus\":\"H1\",\"announced\":\"Mistura\",\"held\":false,\"skeleton\":false,\"passageClass\":false,\"stillMoving\":[],\"rowClass\":\"eqbar\",\"travel\":false,\"noSideways\":true,\"orangeLine\":0}"
+  },
+  {
+   "what": "change · nothing left moving or held (no copy, no transition, no fire row)",
+   "ok": true,
+   "detail": "{\"title\":\"O Menu de Mistura\",\"focusOnTitle\":true,\"focus\":\"H1\",\"announced\":\"Mistura\",\"held\":false,\"skeleton\":false,\"passageClass\":false,\"stillMoving\":[],\"rowClass\":\"eqbar\",\"travel\":false,\"noSideways\":true,\"orangeLine\":0}"
+  },
+  {
+   "what": "back · reduce motion: nothing runs",
+   "ok": true,
+   "detail": "{\"travel\":null,\"passage\":false}"
+  },
+  {
+   "what": "back · Álbuns arrived, the focus on its title",
+   "ok": true,
+   "detail": "{\"title\":\"Todas as séries de álbuns\",\"focusOnTitle\":true,\"focus\":\"DIV\",\"announced\":\"Álbuns\",\"held\":false,\"skeleton\":false,\"passageClass\":false,\"stillMoving\":[],\"rowClass\":\"eqbar\",\"travel\":false,\"noSideways\":true,\"orangeLine\":0}"
+  },
+  {
+   "what": "slow · at the touch: the screen of now stays (an inert copy), no skeleton yet",
+   "ok": true,
+   "detail": "{\"held\":true,\"skeleton\":false}"
+  },
+  {
+   "what": "slow · the skeleton: the real title «Minha coleção», «Carregando…», still blocks",
+   "ok": true,
+   "detail": "{\"title\":\"Minha coleção\",\"words\":\"Carregando…\",\"blocks\":8,\"busy\":\"true\",\"rowClass\":\"eqbar waiting\",\"barAnimation\":\"none\",\"announced\":\"Carregando Acervo\",\"topBar\":\"Acervo\",\"orangeLine\":0}"
+  },
+  {
+   "what": "slow · a screen reader hears «Carregando Acervo»",
+   "ok": true,
+   "detail": "Carregando Acervo"
+  },
+  {
+   "what": "slow · the top bar of the phone names the screen on its way, «Acervo»",
+   "ok": true,
+   "detail": "Acervo"
+  },
+  {
+   "what": "slow · reduce motion: the bars of the stretch stay still (REQ-03)",
+   "ok": true,
+   "detail": "{\"rowClass\":\"eqbar waiting\",\"barAnimation\":\"none\"}"
+  },
+  {
+   "what": "slow · the orange line never comes",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "slow · the screen took the place of the skeleton, the focus on its title; the bars rest",
+   "ok": true,
+   "detail": "{\"title\":\"Minha coleção\",\"focusOnTitle\":true,\"focus\":\"H1\",\"announced\":\"Acervo\",\"held\":false,\"skeleton\":false,\"passageClass\":false,\"stillMoving\":[],\"rowClass\":\"eqbar\",\"travel\":false,\"noSideways\":true,\"orangeLine\":0}"
+  },
+  {
+   "what": "failed · «Sem conexão», today's words, with «Tentar de novo»",
+   "ok": true,
+   "detail": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo"
+  },
+  {
+   "what": "failed · the bars of the stretch go flat; no animation stuck in the middle (REQ-04)",
+   "ok": true,
+   "detail": "{\"alert\":\"Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo\",\"retry\":true,\"rowClass\":\"eqbar flat\",\"moving\":0,\"passage\":false}"
+  },
+  {
+   "what": "failed · «Tentar de novo» brings the screen, the bars rest",
+   "ok": true,
+   "detail": "{\"title\":\"Suas séries de playlists\",\"focusOnTitle\":true,\"focus\":\"H1\",\"announced\":\"Playlists\",\"held\":false,\"skeleton\":false,\"passageClass\":false,\"stillMoving\":[],\"rowClass\":\"eqbar\",\"travel\":false,\"noSideways\":true,\"orangeLine\":0}"
+  },
+  {
+   "what": "two touches · the last touch wins: Mistura, and the slow Acervo never draws over it",
+   "ok": true,
+   "detail": "{\"title\":\"O Menu de Mistura\",\"focusOnTitle\":true,\"focus\":\"H1\",\"announced\":\"Mistura\",\"held\":false,\"skeleton\":false,\"passageClass\":false,\"stillMoving\":[],\"rowClass\":\"eqbar\",\"travel\":false,\"noSideways\":true,\"orangeLine\":0}"
+  },
+  {
+   "what": "two touches · nothing left moving, no transition left open (REQ-04)",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "what": "two touches · the stop of the last touch is the lit one",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "sheet · reduce motion: the sheet does not slide",
+   "ok": true,
+   "detail": "{\"name\":\"none\",\"duration\":\"0s\",\"easing\":\"ease\"}"
+  },
+  {
+   "what": "sheet · gone after it fell",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "the page never scrolls sideways",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "the orange line never came in the whole run",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "no error in the console, no page error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "the page never left the site",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "Apple Music, Spotify and the production Firebase were never reached (every ask aborted)",
+   "ok": true,
+   "detail": "https://fonts.googleapis.com/css2 | https://identitytoolkit.googleapis.com/v1/accounts:signUp | https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel | https://www.google.com/images/cleardot.gif"
+  }
+ ],
+ "aborted": [
+  "https://fonts.googleapis.com/css2",
+  "https://identitytoolkit.googleapis.com/v1/accounts:signUp",
+  "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel",
+  "https://www.google.com/images/cleardot.gif"
+ ]
+}

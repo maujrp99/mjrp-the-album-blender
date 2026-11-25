@@ -1,0 +1,7 @@
+chromium-w1280-dark · pc-waiting
+chromium-w1280-dark · pc-failed
+webkit-w1280-dark · pc-waiting
+webkit-w1280-dark · pc-failed
+visual: P0 2 · P1 2 · P2 4 — /Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/f94-judge/reports/evidence/F94/recheck/sensor-f94/pc/2026-11-24/summary.md
+visual: pasta da rodada recolhida em /Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/f94-judge/reports/evidence/F94/recheck/sensor-f94/pc/2026-11-24 — 0 MB liberados; ficam o resumo, o diff e 4 par(es) de evidência
+exit=1

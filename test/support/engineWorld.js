@@ -42,7 +42,6 @@ export async function play(scenario, makeEngine, change = (page) => page) {
         },
         // a React engine draws in the microtask after the call, before any paint: the picture is taken after it
         snap: async (label) => { act(() => { }); await flush(); snaps[label] = change(pageOf(document.body)) },
-        snapBar: async (label) => { act(() => { }); await flush(); snaps[label] = change(pageOf(document.getElementById('globalProgress'))) },
         note: (label, value) => { snaps[label] = JSON.stringify(value) }
     }
     try {

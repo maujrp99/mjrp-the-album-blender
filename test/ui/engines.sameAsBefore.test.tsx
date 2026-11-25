@@ -1,9 +1,9 @@
 /**
- * F83 wave 8b: the notices, the loading bar and the question windows in React draw what the hand-made engines (components/Toast.js,
+ * F83 wave 8b: the notices and the question windows (the loading bar left with F94: a slow screen shows its skeleton) in React draw what the hand-made engines (components/Toast.js,
  * components/GlobalProgress.js, services/DialogService.js with BaseModal, ConfirmModal and InputModal) drew, and act the same.
  *
  * The proof: for every scenario of test/support/engineScenarios.js (every kind of notice and its clock to the millisecond, the stacking, the close
- * button, the loading bar's count and its 200 ms, every question window: its pieces, focus, Escape, backdrop, Enter, the one-at-a-time rule) the page after
+ * button, every question window: its pieces, focus, Escape, backdrop, Enter, the one-at-a-time rule) the page after
  * each step, the focus and what the caller was answered equal what the hand-made engine gave at the same step. The pictures are in
  * test/fixtures/enginesBeforeF83.json and windowShellBeforeF83.json, written once by the hand-made engines (reports/evidence/F83/wave-8b/capture-before.test.js).
  *
@@ -14,12 +14,10 @@ import { describe, it, expect } from 'vitest'
 import { act } from 'react'
 import { createRoot } from 'react-dom/client'
 import { play } from '../support/engineWorld.js'
-import { TOAST_SCENARIOS, PROGRESS_SCENARIOS, DIALOG_SCENARIOS, SHELL_CASES, keyOf } from '../support/engineScenarios.js'
+import { TOAST_SCENARIOS, DIALOG_SCENARIOS, SHELL_CASES, keyOf } from '../support/engineScenarios.js'
 import { normalize } from '../support/savedPlaylistsScenarios.js'
 import { createToasts } from '../../public/js/stores/toasts.js'
-import { createProgress } from '../../public/js/stores/progress.js'
 import { Toasts } from '../../public/js/shell/Toasts'
-import { GlobalProgress } from '../../public/js/shell/GlobalProgress'
 import { ModalShell } from '../../public/js/ui/ModalShell'
 import before from '../fixtures/enginesBeforeF83.json'
 import shells from '../fixtures/windowShellBeforeF83.json'
@@ -39,11 +37,6 @@ const engines = {
         const teardown = await mounted(<Toasts store={store} />)
         return { toast: store.toast, showToast: store.showToast, teardown }
     },
-    progress: async () => {
-        const store = createProgress()
-        const teardown = await mounted(<GlobalProgress store={store} />)
-        return { progress: store, teardown }
-    },
     dialogs: async () => {
         const { DialogService } = await import('../../public/js/ui/dialogs/dialogs')
         const { closeAllWindows } = await import('../../public/js/ui/windowLayer')
@@ -56,7 +49,7 @@ const engines = {
     }
 } as const
 
-const groups = [['toast', TOAST_SCENARIOS], ['progress', PROGRESS_SCENARIOS], ['dialogs', DIALOG_SCENARIOS]] as const
+const groups = [['toast', TOAST_SCENARIOS], ['dialogs', DIALOG_SCENARIOS]] as const
 
 describe('the engines in React draw what the hand-made ones drew', () => {
     for (const [group, scenarios] of groups) {

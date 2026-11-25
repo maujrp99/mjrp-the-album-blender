@@ -1,0 +1,103 @@
+chromium-w1280-dark · f79-empty
+chromium-w1280-dark · f79-typing
+chromium-w1280-dark · f79-scanning
+chromium-w1280-dark · f79-results
+chromium-w1280-dark · f79-chosen1
+chromium-w1280-dark · f79-chosen
+chromium-w1280-dark · f79-many
+chromium-w1280-dark · f79-reorder
+chromium-w1280-dark · f79-removed
+chromium-w1280-dark · f79-paste
+chromium-w1280-dark · f79-pastereport
+chromium-w1280-dark · f79-notfound
+chromium-w1280-dark · f79-error
+chromium-w1280-dark · f79-noname
+chromium-w1280-dark · f79-creating
+chromium-w1280-dark · f79-created
+chromium-w1280-dark · f79-createfail
+chromium-w1280-dark · f79-guest
+chromium-w1280-dark · f80-hero
+chromium-w1280-dark · f80-a2 · captura falhou
+chromium-w1280-dark · f80-a3 · captura falhou
+chromium-w1280-dark · f80-a5 · captura falhou
+chromium-w1280-dark · f80-flip
+chromium-w1280-dark · f80-b1 · captura falhou
+chromium-w1280-dark · f80-b2 · captura falhou
+chromium-w393-dark · f79-empty
+chromium-w393-dark · f79-typing
+chromium-w393-dark · f79-scanning
+chromium-w393-dark · f79-results
+chromium-w393-dark · f79-chosen1
+chromium-w393-dark · f79-chosen
+chromium-w393-dark · f79-many
+chromium-w393-dark · f79-reorder · captura falhou
+chromium-w393-dark · f79-removed · captura falhou
+chromium-w393-dark · f79-paste
+chromium-w393-dark · f79-pastereport
+chromium-w393-dark · f79-notfound
+chromium-w393-dark · f79-error
+chromium-w393-dark · f79-noname
+chromium-w393-dark · f79-creating
+chromium-w393-dark · f79-created
+chromium-w393-dark · f79-createfail
+chromium-w393-dark · f79-guest
+chromium-w393-dark · f80-hero
+chromium-w393-dark · f80-a2 · captura falhou
+chromium-w393-dark · f80-a3 · captura falhou
+chromium-w393-dark · f80-a5 · captura falhou
+chromium-w393-dark · f80-flip
+chromium-w393-dark · f80-b1 · captura falhou
+chromium-w393-dark · f80-b2 · captura falhou
+webkit-w1280-dark · f79-empty
+webkit-w1280-dark · f79-typing
+webkit-w1280-dark · f79-scanning
+webkit-w1280-dark · f79-results
+webkit-w1280-dark · f79-chosen1
+webkit-w1280-dark · f79-chosen
+webkit-w1280-dark · f79-many
+webkit-w1280-dark · f79-reorder
+webkit-w1280-dark · f79-removed
+webkit-w1280-dark · f79-paste
+webkit-w1280-dark · f79-pastereport
+webkit-w1280-dark · f79-notfound
+webkit-w1280-dark · f79-error
+webkit-w1280-dark · f79-noname
+webkit-w1280-dark · f79-creating
+webkit-w1280-dark · f79-created
+webkit-w1280-dark · f79-createfail
+webkit-w1280-dark · f79-guest
+webkit-w1280-dark · f80-hero
+webkit-w1280-dark · f80-a2 · captura falhou
+webkit-w1280-dark · f80-a3 · captura falhou
+webkit-w1280-dark · f80-a5 · captura falhou
+webkit-w1280-dark · f80-flip
+webkit-w1280-dark · f80-b1 · captura falhou
+webkit-w1280-dark · f80-b2 · captura falhou
+webkit-w393-dark · f79-empty
+webkit-w393-dark · f79-typing
+webkit-w393-dark · f79-scanning
+webkit-w393-dark · f79-results
+webkit-w393-dark · f79-chosen1
+webkit-w393-dark · f79-chosen
+webkit-w393-dark · f79-many
+webkit-w393-dark · f79-reorder · captura falhou
+webkit-w393-dark · f79-removed · captura falhou
+webkit-w393-dark · f79-paste
+webkit-w393-dark · f79-pastereport
+webkit-w393-dark · f79-notfound
+webkit-w393-dark · f79-error
+webkit-w393-dark · f79-noname
+webkit-w393-dark · f79-creating
+webkit-w393-dark · f79-created
+webkit-w393-dark · f79-createfail
+webkit-w393-dark · f79-guest
+webkit-w393-dark · f80-hero
+webkit-w393-dark · f80-a2 · captura falhou
+webkit-w393-dark · f80-a3 · captura falhou
+webkit-w393-dark · f80-a5 · captura falhou
+webkit-w393-dark · f80-flip
+webkit-w393-dark · f80-b1 · captura falhou
+webkit-w393-dark · f80-b2 · captura falhou
+visual: P0 29 · P1 16 · P2 50 — /Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/f94-judge/reports/evidence/F94/recheck/sensor/2026-11-24/summary.md
+visual: pasta da rodada recolhida em /Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/f94-judge/reports/evidence/F94/recheck/sensor/2026-11-24 — 125 MB liberados; ficam o resumo, o diff e 76 par(es) de evidência
+exit=1

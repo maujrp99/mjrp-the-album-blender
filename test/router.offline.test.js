@@ -1,6 +1,6 @@
 /**
  * F83 TASK-05 (REQ-10, risk R19): the router tells «no network» from «a new version» when a screen file cannot be had, and
- * shows the progress bar while a slow one comes. Three outcomes: it arrived; it is gone because of a publication (the repair
+ * hands a slow one to the passage between screens (F94: its skeleton; the orange progress bar left). Three outcomes: it arrived; it is gone because of a publication (the repair
  * of F64: load the app again, once); the network did not answer (the state «no network», with «Try again», and no reload).
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
@@ -11,9 +11,9 @@ const settle = (ms = 10) => new Promise(resolve => setTimeout(resolve, ms))
 const gone = () => new TypeError('Failed to fetch dynamically imported module: https://x/assets/Saved-old.js')
 
 describe('Router: a screen file that cannot be had (F83)', () => {
-    let app, reloadForNewBuild, checkPublication, progress, router
+    let app, reloadForNewBuild, checkPublication, passage, router
 
-    const build = (extra = {}) => new Router({ reloadForNewBuild, checkPublication, progress, progressDelayMs: 5, ...extra })
+    const build = (extra = {}) => new Router({ reloadForNewBuild, checkPublication, passage, ...extra })
 
     beforeEach(() => {
         app = document.createElement('div')
@@ -22,7 +22,16 @@ describe('Router: a screen file that cannot be had (F83)', () => {
         window.history.pushState({}, '', '/')
         reloadForNewBuild = vi.fn(() => true)
         checkPublication = vi.fn(async () => PUBLICATION.NEWER)
-        progress = { start: vi.fn(), finish: vi.fn() }
+        // a passage that cuts, as the router's own, and writes down what it was told (F94)
+        passage = { told: [], begin(container, path, leave) {
+            leave()
+            passage.told.push(`begin ${path}`)
+            return {
+                arrive: async (update) => { passage.told.push('arrive'); return update() },
+                fail: async (update, how = {}) => { passage.told.push(how.renewing ? 'fail renewing' : 'fail'); return update() },
+                end: () => passage.told.push('end')
+            }
+        } }
         router = build()
         vi.spyOn(console, 'log').mockImplementation(() => {})
         vi.spyOn(console, 'error').mockImplementation(() => {})
@@ -105,39 +114,39 @@ describe('Router: a screen file that cannot be had (F83)', () => {
         expect(app.textContent).toContain('View Error')
     })
 
-    it('a screen that is slow to come shows the progress bar and takes it away when it is there', async () => {
+    it('a screen that is slow to come is begun and then arrives through the passage, which shows its skeleton meanwhile (no progress bar)', async () => {
         router.register('/slow', async () => {
             await settle(30)
             return { render: () => '<p id="slow">here</p>' }
         })
         router.navigate('/slow')
         await settle(15)
-        expect(progress.start).toHaveBeenCalledTimes(1)
-        expect(progress.finish).not.toHaveBeenCalled()
+        expect(passage.told).toEqual(['begin /slow'])
 
         await settle(40)
-        expect(progress.finish).toHaveBeenCalledTimes(1)
+        expect(passage.told).toEqual(['begin /slow', 'arrive'])
         expect(app.querySelector('#slow')).not.toBeNull()
     })
 
-    it('a screen that comes at once never shows the bar (no blink on every move)', async () => {
-        router.register('/fast', () => ({ render: () => '<p>fast</p>' }))
-        router.navigate('/fast')
-        await settle(20)
+    it('a screen that fails is shown through the passage too: «no connection» fails, «a new version» fails renewing (the bars keep moving)', async () => {
+        checkPublication.mockResolvedValue(PUBLICATION.UNREACHABLE)
+        router.register('/saved', async () => { throw gone() })
+        router.navigate('/saved')
+        await settle()
+        expect(passage.told).toEqual(['begin /saved', 'fail'])
 
-        expect(progress.start).not.toHaveBeenCalled()
-        expect(progress.finish).not.toHaveBeenCalled()
+        checkPublication.mockResolvedValue(PUBLICATION.NEWER)
+        router.register('/other', async () => { throw gone() })
+        router.navigate('/other')
+        await settle()
+        expect(passage.told.slice(2)).toEqual(['begin /other', 'fail renewing'])
+        expect(app.textContent).toContain('A new version of the app was published')
     })
 
-    it('a screen that fails slowly takes the bar away too', async () => {
-        router.register('/slowfail', async () => {
-            await settle(30)
-            throw new Error('x')
-        })
-        router.navigate('/slowfail')
-        await settle(60)
-
-        expect(progress.start).toHaveBeenCalledTimes(1)
-        expect(progress.finish).toHaveBeenCalledTimes(1)
+    it('a route that leaves without a screen ends its passage', async () => {
+        router.register('/gone', () => null)
+        router.navigate('/gone')
+        await settle()
+        expect(passage.told).toEqual(['begin /gone', 'end'])
     })
 })

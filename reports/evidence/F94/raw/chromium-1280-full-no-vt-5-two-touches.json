@@ -1,0 +1,67 @@
+{
+ "second": {
+  "passageClass": false,
+  "transitionAnimations": [],
+  "appAnimations": [
+   {
+    "pseudo": null,
+    "target": "app",
+    "duration": 100,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "name": null
+   },
+   {
+    "pseudo": null,
+    "target": "app",
+    "duration": 200,
+    "delay": 0,
+    "easing": "cubic-bezier(0, 0, 0.2, 1)",
+    "name": null
+   }
+  ],
+  "travel": [
+   {
+    "pseudo": null,
+    "target": "eqbar eqtravel",
+    "duration": 280,
+    "delay": 0,
+    "easing": "cubic-bezier(0.3, 0, 0, 1)",
+    "name": null
+   },
+   {
+    "pseudo": null,
+    "target": "eqbar eqtravel",
+    "duration": 280,
+    "delay": 0,
+    "easing": "cubic-bezier(0.3, 0, 0, 1)",
+    "name": null
+   }
+  ],
+  "atAfter": {
+   "held": true,
+   "skeleton": false,
+   "passage": false
+  },
+  "atTouch": {
+   "held": true,
+   "skeleton": false
+  },
+  "stopLit": "/blend",
+  "rowClass": "eqbar"
+ },
+ "afterTwo": {
+  "title": "O Menu de Mistura",
+  "focusOnTitle": true,
+  "focus": "H1",
+  "announced": "Mistura",
+  "held": false,
+  "skeleton": false,
+  "passageClass": false,
+  "stillMoving": [],
+  "rowClass": "eqbar",
+  "travel": false,
+  "noSideways": true,
+  "orangeLine": 0
+ }
+}
