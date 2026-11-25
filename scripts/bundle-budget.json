@@ -4,11 +4,12 @@
     "//f92-panel": "F92 Panel slice (2026-11-24, merged with main after F98): the Painel's recipes section, the block builder and the recipe catalog read by the Blend; measured on the publication-shaped build: main script 202,674 B, after the first screen 267,347 B (sum 470,021 B). Ceilings: main 202,824 B (measured + 150), background 96,734 B so the cap is 470,171 B. F92 REQ-13 and REQ-14 (the longest tracks left out; the builder's preview on a sample series of three albums, run by the recipe itself) measured on the publication-shaped build: main script 202,675 B, after the first screen 267,472 B (sum 470,147 B), react-vendor 68,691 B; ceilings by the rule: main 202,825 B, background 96,860 B so the cap is 301,437 + 72,000 + 96,860 = 470,297 B (margin 150 B each). The main script moved by 1 B from the merge of main (202,674 B measured there); after the first screen grew by 125 B (267,347 B there): the bound of the longest tracks in the validator and the engine, in the file the Blend and the playlists screens share. Measured again with the judge's fixes of the Painel (UAT-318 to UAT-323): main script 202,676 B (+1 B), after the first screen 267,426 B (-46 B), sum 470,102 B; ceilings by the rule: main 202,826 B, background 96,815 B (cap 470,252 B).",
     "//f94": "F94 (2026-11-24, the passage between the screens, the way C): the router's one passage (utils/screenPassage.js with the skeleton, the family of motion, the tap that a window grows from), the fire that runs on the bar (shell/fireTravel.ts) and two English texts are in the main script; the orange line (shell/GlobalProgress.tsx, stores/progress.js) left it. Measured on the publication-shaped build: main script 205,098 B, after the first screen 267,907 B (sum 473,005 B). Ceilings by the rule: main 205,248 B, background 99,718 B so the cap is 301,437 + 72,000 + 99,718 = 473,155 B (margin 150 B each). Measured again with the fixes of the browser proof (the skipped transition's promise, the focus rules, the phone's top bar naming the screen on its way): main script 205,334 B, after the first screen 267,892 B (sum 473,226 B); ceilings main 205,484 B, background 99,939 B (cap 473,376 B).",
     "//f100": "F100 TASK-01 (2026-11-25, the Painel on the admin kit's shell): the Painel now draws the kit's KitApp, so the files shared with it export a few more names; the Painel itself stays out of the count (allowed.adminPanel) and the route pattern in app.js got shorter. Measured on the publication-shaped build: main script 205,340 B (+6), after the first screen 268,012 B (+120), sum 473,352 B. Ceilings by the rule: main 205,490 B, background 100,065 B so the cap is 301,437 + 72,000 + 100,065 = 473,502 B (margin 150 B each).",
-    "main": 205490,
+    "//f100-tab": "F100 TASK-03 to TASK-05 (2026-11-25): the title of the tab became a published text (two dictionary entries and the top bar handing it to useScreenTitle, in the main script) and the download of a file made on the page became one shared helper (utils/downloadFile.js). Measured on the publication-shaped build: main script 205,414 B (+74), after the first screen 268,015 B (+3), sum 473,429 B. Ceilings by the rule: main 205,564 B, background 100,142 B so the cap is 301,437 + 72,000 + 100,142 = 473,579 B (margin 150 B each).",
+    "main": 205564,
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 100065,
+    "background": 100142,
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
@@ -24,8 +25,8 @@
             "VITE_USAGE_MEASUREMENT": 3
         },
         "measured": {
-            "main": 205340,
-            "afterFirstScreen": 268012
+            "main": 205414,
+            "afterFirstScreen": 268015
         }
     }
 }

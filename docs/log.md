@@ -2,6 +2,14 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:42] step — F100 TASK-03: Ícone e aba no Painel; o título da aba vira texto publicado
+**Branch:** claude/f100-admin-identity-kit
+
+Tela nova no menu do Painel, `/admin/tab` (`public/js/screens/admin/TabSection.tsx`): o título da aba do navegador em inglês e português lado a lado, com a prévia da aba (escura e clara) que acompanha o que é digitado, o ícone de hoje e «Quando vale». O título passa a ser um texto publicado, a chave nova `shell.tab.title` nos dois dicionários (o valor de hoje, «MJRP The Album Blender - Playlist Generator», igual ao `index.html`): salvar no Painel muda a aba na hora, sem publicar código. Quem escreve a aba continua sendo um lugar só (`react-bridge/useScreenTitle`), agora chamado pela barra do topo do app (`shell/TopNav.tsx`), em qualquer tela; a tela Criar deixa de fixar o título por conta própria.
+[revisável] O teste `test/architecture/oneTabTitle.test.js` mudou junto: antes cobrava que todo título posto por uma tela fosse o literal do `index.html`; agora cobra que o título seja o texto `shell.tab.title`, igual ao da página nos dois idiomas até o dono mudar, entregue pela barra do topo, e que nenhuma tela escreva um literal diferente. A regra «um título só para o app» (UAT-192) fica.
+[revisável] Diferenças do protótipo aprovado (TAB-01, TAB-02, TAB-03): uma aba só é editável (a do app); a da página de entrada fica no código e a do Painel não tem título próprio («sugerido» não entrou); não há «Enviar outro ícone» (o ícone enviado só valeria depois de uma entrega). O português nasce igual ao inglês e entra na fila «Espera você» até o dono aprovar.
+Conferido junto com TASK-04 e TASK-05 (a árvore final): suíte inteira, typecheck e eslint; os números estão na entrada da TASK-05.
+
 ## [2026-11-25 11:25] step — F100 TASK-02: Identidade e marca no Painel
 **Branch:** claude/f100-admin-identity-kit
 

@@ -16,6 +16,7 @@ import { useLocale } from '../../react-bridge/useLocale'
 import { CrateSection, CrateSource } from './CratePanel'
 import { IdentitySection } from './IdentitySection'
 import { RecipesSection, RecipesSource } from './RecipesPanel'
+import { TabSection } from './TabSection'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
 import { screensOf } from './model'
 import { useCrate } from './useCrate'
@@ -27,7 +28,7 @@ export type { PanelProps } from './TextsPanel'
 /** A section of the Painel that is built; `switches` is in the menu, still to come. */
 export type Section = 'texts' | 'crate' | 'recipes'
 /** The menu in the prototype's order: the switches, still to come, stand last and dimmed. */
-const MENU = ['identity', 'texts', 'crate', 'recipes', 'switches'] as const
+const MENU = ['identity', 'tab', 'texts', 'crate', 'recipes', 'switches'] as const
 type Place = typeof MENU[number] | 'overview'
 
 /** One piece of the project fills a whole section: a block with no title, the piece inside. */
@@ -136,6 +137,7 @@ export function PanelShell(props: PanelProps) {
     const openTexts = (screen: string) => ports.navigation.go({ path: TEXTS_PATH, itemId: screen }, { replace: true })
     const rows = { ...props, ports }
     const extensions: Record<string, KitExtension> = {
+        tab: () => (panel.phase === 'ready' ? <TabSection panel={panel} deps={rows} /> : <Gate panel={panel} />),
         identity: () => (panel.phase === 'ready' ? <IdentitySection panel={panel} deps={rows} onOpenTexts={openTexts} /> : <Gate panel={panel} />),
         texts: () => (
             <>

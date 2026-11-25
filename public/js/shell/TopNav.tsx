@@ -10,6 +10,7 @@
  */
 import { useEffect } from 'react'
 import { useLocale } from '../react-bridge/useLocale'
+import { useScreenTitle } from '../react-bridge/useScreenTitle'
 import { useNotices, useStore } from '../react-bridge/useStore'
 import { t } from '../i18n/t.js'
 import { AccountDesktop } from './Account'
@@ -40,6 +41,7 @@ function Menu({ path, state, ticks }: { path: string; state: UserState; ticks: n
 export function TopNav() {
     const { userStore } = useShell()
     useLocale()
+    useScreenTitle({ tab: t('shell.tab.title') }) // one title for the whole app (UAT-192), a published text since F100
     const ticks = useRouteTicks() // the bar and the line under it follow the address
     const state = useStore(userStore, store => store.getState())
     const drawnAnew = useNotices(userStore) // the hand-made menu was drawn again at each notice of the user store

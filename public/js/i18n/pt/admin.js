@@ -544,5 +544,18 @@ export const admin = {
     'admin.identity.mark.hint': "A imagem que acompanha o nome no app e na página de entrada.",
     'admin.identity.mark.alt': "A marca de hoje",
     'admin.identity.mark.delivery': "A marca é um arquivo do site: trocar por outra pede uma entrega. Ainda não dá para enviar por aqui.",
+    'admin.nav.tab': "Ícone e aba",
+    'admin.tab.title': "Ícone e aba",
+    'admin.tab.lead': "O título da aba do navegador, em inglês e em português, com a prévia da aba, e o ícone de hoje.",
+    'admin.tab.titleBlock': "Título da aba",
+    'admin.tab.titleHint': "O que o navegador escreve na aba do app, em qualquer tela.",
+    'admin.tab.icon.title': "O ícone",
+    'admin.tab.icon.hint': "O ícone que aparece na aba, ao lado do título.",
+    'admin.tab.icon.alt': "O ícone de hoje",
+    'admin.tab.icon.delivery': "O ícone é um arquivo do site (PNG, 512 × 512): trocar por outro pede uma entrega. Ainda não dá para enviar por aqui.",
+    'admin.tab.when.title': "Quando vale",
+    'admin.tab.when.saved': "O título: ao salvar, na hora.",
+    'admin.tab.when.icon': "O ícone: na próxima entrega.",
+    'admin.tab.when.others': "A aba da página de entrada fica no código e muda numa entrega.",
     'admin.leave': "Há mudanças não salvas. Sair do admin e perdê-las?"
 }

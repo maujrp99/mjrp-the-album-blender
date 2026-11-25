@@ -35,7 +35,7 @@ describe('the menu of the Painel', () => {
         const { app } = await show()
         const entries = [...app.querySelectorAll('.ak-nav a')].map((entry) => entry.textContent)
         // «Texts» carries how many Portuguese texts wait for the owner (ADM-08)
-        expect(entries).toEqual(['Overview', 'Identity and brand', 'Texts · 2', 'Crate', 'Blend recipes', 'Switches · later'])
+        expect(entries).toEqual(['Overview', 'Identity and brand', 'Icon and tab', 'Texts · 2', 'Crate', 'Blend recipes', 'Switches · later'])
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Crate')
         expect(app.querySelector('h1')?.textContent).toBe("The Album Blender's crate")
     })

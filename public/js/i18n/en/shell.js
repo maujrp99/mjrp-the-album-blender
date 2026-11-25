@@ -4,6 +4,7 @@ export const shell = {
     'shell.logo.mark': 'MJRP Logo',
     'shell.logo.markShort': 'MJRP',
     'shell.logo.title': 'The Album Blender',
+    'shell.tab.title': 'MJRP The Album Blender - Playlist Generator',
     'shell.nav.start': 'Create',
     'shell.nav.blend': 'The Blending Menu',
     'shell.nav.playlists': 'Playlists',

@@ -545,5 +545,18 @@ export const admin = {
     'admin.identity.mark.hint': "The image that goes with the name in the app and on the entry page.",
     'admin.identity.mark.alt': "Today's mark",
     'admin.identity.mark.delivery': "The mark is a file of the site: replacing it takes a delivery. It cannot be uploaded from here yet.",
+    'admin.nav.tab': "Icon and tab",
+    'admin.tab.title': "Icon and tab",
+    'admin.tab.lead': "The title of the browser's tab, in English and in Portuguese, with the sample of the tab, and today's icon.",
+    'admin.tab.titleBlock': "Title of the tab",
+    'admin.tab.titleHint': "What the browser writes on the app's tab, on any screen.",
+    'admin.tab.icon.title': "The icon",
+    'admin.tab.icon.hint': "The icon that shows on the tab, beside the title.",
+    'admin.tab.icon.alt': "Today's icon",
+    'admin.tab.icon.delivery': "The icon is a file of the site (PNG, 512 × 512): replacing it takes a delivery. It cannot be uploaded from here yet.",
+    'admin.tab.when.title': "When it counts",
+    'admin.tab.when.saved': "The title: at the save, at once.",
+    'admin.tab.when.icon': "The icon: at the next delivery.",
+    'admin.tab.when.others': "The tab of the entry page lives in the code and changes in a delivery.",
     'admin.leave': "There are changes not saved. Leave the admin and lose them?"
 }

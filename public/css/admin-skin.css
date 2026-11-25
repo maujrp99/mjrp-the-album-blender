@@ -305,6 +305,9 @@
 .cms-mark { display: flex; align-items: center; gap: 14px; }
 .cms-mark img { border-radius: var(--ak-radius); background: var(--ak-panel-2); }
 @media (max-width: 720px) { .cms-places li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+/* «Ícone e aba» (F100): the sample of the tab in each language, and when each thing counts. */
+.cms-tabsample { display: grid; gap: 4px; margin-top: 10px; }
+.cms-when { display: grid; gap: 4px; margin: 0; padding-left: 18px; color: var(--ak-soft); }
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }
