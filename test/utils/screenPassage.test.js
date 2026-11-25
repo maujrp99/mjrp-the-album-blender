@@ -200,6 +200,29 @@ describe('the passage between the screens (F94)', () => {
         expect(announcer.textContent).toBe('Blend')
     })
 
+    it('a screen whose title is not shown (the phone\'s Albums: the top bar names it) takes the focus itself', async () => {
+        await passage.begin(app, '/albums', () => { }).arrive(screen('<h1>All Albums Series</h1>'))
+        await passage.begin(app, '/blend', () => { }).arrive(() => { app.innerHTML = '<h1 hidden>Blend</h1>'; app.querySelector('h1').checkVisibility = () => false; return true })
+        expect(document.activeElement).toBe(app)
+    })
+
+    it('a title drawn after the screen arrived (the screen read what it shows first) takes the focus from the screen', async () => {
+        vi.useRealTimers()
+        await passage.begin(app, '/albums', () => { }).arrive(screen('<h1>All Albums Series</h1>'))
+        await passage.begin(app, '/inventory', () => { }).arrive(screen('<p>reading…</p>'))
+        app.insertAdjacentHTML('beforeend', '<h1>My Collection</h1>')
+        await new Promise(resolve => setTimeout(resolve, 0))
+        expect(document.activeElement).toBe(app.querySelector('h1'))
+    })
+
+    it('the stop of the menu that was touched does not keep the focus: the title takes it', async () => {
+        document.body.insertAdjacentHTML('beforeend', '<nav class="ms"><a href="/blend" id="stop">Blend</a></nav>')
+        await passage.begin(app, '/albums', () => { }).arrive(screen('<h1>All Albums Series</h1>'))
+        document.getElementById('stop').focus()
+        await passage.begin(app, '/blend', () => { }).arrive(screen('<h1>The Blending Menu</h1>'))
+        expect(document.activeElement).toBe(app.querySelector('h1'))
+    })
+
     it('a screen that put the focus somewhere itself keeps it', async () => {
         await passage.begin(app, '/albums', () => { }).arrive(screen('<h1>All Albums Series</h1>'))
         await passage.begin(app, '/start', () => { }).arrive(() => { app.innerHTML = '<h1>Create</h1><input id="field">'; app.querySelector('#field').focus(); return true })

@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 21:39] step — F94: a prova no navegador, 268 de 268 (TASK-02)
+
+**Branch:** claude/f94-smooth-transitions
+
+`reports/evidence/F94/browser-proof.mjs` e `run-all.sh`, sobre o site construído: Chromium e WebKit, 1280 e 390, com e sem «reduzir movimento», e o Chromium sem as transições de vista (a maneira A); Apple Music, Spotify e o Firebase de produção abortados em todo contexto. Trocar de tela, voltar, tela lenta (o esqueleto, as barras esperando, nunca a linha laranja), tela que falha («Sem conexão», as barras baixas, nada preso), dois toques seguidos e a folha do celular: 268 conferências passaram, nenhum erro no console. A prova achou e corrigiu: a promessa `ready` de uma transição pulada virava erro no console; o foco ficava na parada tocada do menu, ou não chegava ao título que a tela desenha depois, ou a um título escondido (Álbuns no celular: o foco vai para a própria tela); a barra do topo do celular passa a dizer o nome da tela que vem desde o toque. `reports/evidence/F94/proof.md` diz o que não cobre (a janela do álbum sem banco, o aviso de versão nova, o gesto do Safari).
+
 ## [2026-11-24 21:05] step — F94: a passagem entre as telas, a maneira C, construída (TASK-01)
 
 **Branch:** claude/f94-smooth-transitions

@@ -1,0 +1,33 @@
+{
+ "second": {
+  "passageClass": false,
+  "transitionAnimations": [],
+  "appAnimations": [],
+  "travel": [],
+  "atAfter": {
+   "held": false,
+   "skeleton": false,
+   "passage": false
+  },
+  "atTouch": {
+   "held": true,
+   "skeleton": true
+  },
+  "stopLit": "/blend",
+  "rowClass": "eqbar"
+ },
+ "afterTwo": {
+  "title": "O Menu de Mistura",
+  "focusOnTitle": true,
+  "focus": "H1",
+  "announced": "Mistura",
+  "held": false,
+  "skeleton": false,
+  "passageClass": false,
+  "stillMoving": [],
+  "rowClass": "eqbar",
+  "travel": false,
+  "noSideways": true,
+  "orangeLine": 0
+ }
+}

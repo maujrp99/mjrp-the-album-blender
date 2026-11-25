@@ -21,7 +21,7 @@
   - [x] 1i. o orçamento de peso, os testes de arquitetura (o que escreve o DOM fora do React, nada morto) e o typecheck, o eslint e a suíte inteira verdes
 
 ## Verification
-- [ ] TASK-02 a prova no navegador (iPhone e 1280 px; com e sem «reduzir movimento»; sem erro no console) · implements:: REQ-01, REQ-02, REQ-03, REQ-04 · model:: sonnet
+- [x] TASK-02 a prova no navegador (iPhone e 1280 px; com e sem «reduzir movimento»; sem erro no console) · implements:: REQ-01, REQ-02, REQ-03, REQ-04 · model:: sonnet · rounds:: 4 · evidência: `reports/evidence/F94/proof.md` (268 de 268, Chromium e WebKit)
 
 ## Documentation
-- [ ] `docs/specs/behavior.md`, `docs/specs/info-arch.md` e `design-system.md`, se mudarem
+- [x] `docs/specs/behavior.md` (^app-screen-passage, ^phone-sheet-motion), `docs/specs/info-arch.md` (§ As transições entre as telas: Construído) e `design-system.md` (§ Movimento entre as telas: a C aprovada; § Folha)

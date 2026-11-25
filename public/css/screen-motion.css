@@ -22,6 +22,9 @@ html.screen-passage #app { view-transition-name: app-screen; }
 @keyframes screen-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes screen-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
 
+/* a screen whose title is not shown takes the focus itself after a passage: no ring around the whole screen */
+#app[tabindex="-1"]:focus { outline: none; }
+
 /* the screen being left, held in view while the next one comes: nobody can touch it */
 .screen-held { pointer-events: none; }
 

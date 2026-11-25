@@ -1,0 +1,91 @@
+{
+ "passageClass": false,
+ "transitionAnimations": [
+  {
+   "pseudo": "::view-transition-old(root)",
+   "target": "moving",
+   "duration": 250,
+   "delay": 0,
+   "easing": "linear",
+   "name": "-ua-view-transition-fade-out"
+  },
+  {
+   "pseudo": "::view-transition-old(root)",
+   "target": "moving",
+   "duration": 250,
+   "delay": 0,
+   "easing": "linear",
+   "name": "-ua-mix-blend-mode-plus-lighter"
+  },
+  {
+   "pseudo": "::view-transition-group(root)",
+   "target": "moving",
+   "duration": 250,
+   "delay": 0,
+   "easing": "linear",
+   "name": "-ua-view-transition-group-anim-root"
+  },
+  {
+   "pseudo": "::view-transition-old(root)",
+   "target": "moving",
+   "duration": 250,
+   "delay": 0,
+   "easing": "linear",
+   "name": "-ua-view-transition-fade-out"
+  },
+  {
+   "pseudo": "::view-transition-old(root)",
+   "target": "moving",
+   "duration": 250,
+   "delay": 0,
+   "easing": "linear",
+   "name": "-ua-mix-blend-mode-plus-lighter"
+  },
+  {
+   "pseudo": "::view-transition-old(app-screen)",
+   "target": "moving",
+   "duration": 90,
+   "delay": 0,
+   "easing": "linear",
+   "name": "screen-out"
+  },
+  {
+   "pseudo": "::view-transition-new(app-screen)",
+   "target": "moving",
+   "duration": 210,
+   "delay": 90,
+   "easing": "linear",
+   "name": "screen-in"
+  }
+ ],
+ "appAnimations": [],
+ "travel": [
+  {
+   "pseudo": null,
+   "target": "eqbar eqtravel",
+   "duration": 280,
+   "delay": 0,
+   "easing": "cubic-bezier(0.3, 0, 0, 1)",
+   "name": null
+  },
+  {
+   "pseudo": null,
+   "target": "eqbar eqtravel",
+   "duration": 280,
+   "delay": 0,
+   "easing": "cubic-bezier(0.3, 0, 0, 1)",
+   "name": null
+  }
+ ],
+ "atAfter": {
+  "held": false,
+  "skeleton": false,
+  "passage": true
+ },
+ "atTouch": {
+  "held": true,
+  "skeleton": false
+ },
+ "stopLit": "/blend",
+ "rowClass": "eqbar"
+}

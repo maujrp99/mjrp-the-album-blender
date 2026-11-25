@@ -41,15 +41,24 @@ function heldCopy(container, doc) {
     return held
 }
 
-/** The title of the screen that arrived takes the focus, unless the screen put it somewhere itself. @returns {boolean} whether it has it */
+/** Whether nobody chose where the focus is: nowhere, the page, the screen itself, or the stop of the menu that was touched. */
+const focusIsFree = (active, container, doc) => !active || active === doc.body || active === container || !active.isConnected || Boolean(active.closest?.('nav.ms'))
+
+/** Whether an element is drawn (a browser without the question: taken as drawn). */
+const shown = (element) => (typeof element.checkVisibility === 'function' ? element.checkVisibility() : true)
+
+/**
+ * The title of the screen that arrived takes the focus, unless the screen (or a window it opened) put it somewhere itself. The stop of the menu that
+ * was touched, which the bar draws again at the end of the passage, does not keep it.
+ */
 function focusTitle(container, doc) {
-    const active = doc.activeElement
-    if (active && active !== doc.body && active.isConnected) return active.tagName === 'H1'
-    const title = container.querySelector('h1')
-    if (!title) return false
-    if (!title.hasAttribute('tabindex')) title.setAttribute('tabindex', '-1')
-    title.focus({ preventScroll: true })
-    return true
+    if (!focusIsFree(doc.activeElement, container, doc)) return
+    const titles = [...container.querySelectorAll('h1')]
+    if (titles.length === 0) return
+    // a screen whose title is not shown (the phone's Albums: the top bar names it) gives the focus to the screen itself
+    const target = titles.find(shown) ?? container
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    if (doc.activeElement !== target) target.focus({ preventScroll: true })
 }
 
 /** How long a screen that draws its title late, or draws it again (it read what it shows first), keeps being given the focus on its title. */

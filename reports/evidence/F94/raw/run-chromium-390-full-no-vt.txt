@@ -1,0 +1,30 @@
+PASS  chromium-390-full-no-vt · the first screen: Álbuns, and the focus is not moved on the first screen of a visit  {"title":"Todas as séries de álbuns","focusOnTitle":false,"focus":"BODY","announced":null,"held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  chromium-390-full-no-vt · change · the stop touched lights at once  /blend
+PASS  chromium-390-full-no-vt · change · without view transitions, the way A: #app fades out in 100 ms and in in 200 ms  [{"pseudo":null,"target":"app","duration":100,"delay":0,"easing":"cubic-bezier(0.4, 0, 1, 1)","name":null},{"pseudo":null,"target":"app","duration":200,"delay":0,"easing":"cubic-bezier(0, 0, 0.2, 1)","name":null}]
+PASS  chromium-390-full-no-vt · change · the fire of the bar runs to the new stop in 280 ms  [{"pseudo":null,"target":"eqbar eqtravel","duration":280,"delay":0,"easing":"cubic-bezier(0.3, 0, 0, 1)","name":null},{"pseudo":null,"target":"eqbar eqtravel","duration":280,"delay":0,"easing":"cubic-bezier(0.3, 0, 0, 1)","name":null},{"pse
+PASS  chromium-390-full-no-vt · change · Mistura arrived: its title, the focus on it, its name said to a screen reader  {"title":"O Menu de Mistura","focusOnTitle":true,"focus":"H1","announced":"Mistura","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  chromium-390-full-no-vt · change · nothing left moving or held (no copy, no transition, no fire row)  {"title":"O Menu de Mistura","focusOnTitle":true,"focus":"H1","announced":"Mistura","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  chromium-390-full-no-vt · back · the fire runs back, from Mistura to Álbuns  {"travel":[["inset(0px 40%)","inset(0px 60% 0px 20%)"]],"passage":false}
+PASS  chromium-390-full-no-vt · back · Álbuns arrived, the focus on its title  {"title":"Todas as séries de álbuns","focusOnTitle":true,"focus":"DIV","announced":"Álbuns","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  chromium-390-full-no-vt · slow · at the touch: the screen of now stays (an inert copy), no skeleton yet  {"held":true,"skeleton":false}
+PASS  chromium-390-full-no-vt · slow · the skeleton: the real title «Minha coleção», «Carregando…», still blocks  {"title":"Minha coleção","words":"Carregando…","blocks":8,"busy":"true","rowClass":"eqbar waiting","barAnimation":"eqb","announced":"Carregando Acervo","topBar":"Acervo","orangeLine":0}
+PASS  chromium-390-full-no-vt · slow · a screen reader hears «Carregando Acervo»  Carregando Acervo
+PASS  chromium-390-full-no-vt · slow · the top bar of the phone names the screen on its way, «Acervo»  Acervo
+PASS  chromium-390-full-no-vt · slow · the lit stretch of the bars moves («esperando»)  {"rowClass":"eqbar waiting","barAnimation":"eqb"}
+PASS  chromium-390-full-no-vt · slow · the orange line never comes  0
+PASS  chromium-390-full-no-vt · slow · the screen took the place of the skeleton, the focus on its title; the bars rest  {"title":"Minha coleção","focusOnTitle":true,"focus":"H1","announced":"Acervo","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  chromium-390-full-no-vt · failed · «Sem conexão», today's words, with «Tentar de novo»  Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo
+PASS  chromium-390-full-no-vt · failed · the bars of the stretch go flat; no animation stuck in the middle (REQ-04)  {"alert":"Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo","retry":true,"rowClass":"eqbar flat","moving":0,"passage":false}
+PASS  chromium-390-full-no-vt · failed · «Tentar de novo» brings the screen, the bars rest  {"title":"Suas séries de playlists","focusOnTitle":true,"focus":"H1","announced":"Playlists","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  chromium-390-full-no-vt · two touches · the last touch wins: Mistura, and the slow Acervo never draws over it  {"title":"O Menu de Mistura","focusOnTitle":true,"focus":"H1","announced":"Mistura","held":false,"skeleton":false,"passageClass":false,"stillMoving":[],"rowClass":"eqbar","travel":false,"noSideways":true,"orangeLine":0}
+PASS  chromium-390-full-no-vt · two touches · nothing left moving, no transition left open (REQ-04)  []
+PASS  chromium-390-full-no-vt · two touches · the stop of the last touch is the lit one
+PASS  chromium-390-full-no-vt · sheet · the sheet rises in 280 ms with the curve of what travels  {"name":"sheet-slide-in","duration":"0.28s","easing":"cubic-bezier(0.3, 0, 0, 1)"}
+PASS  chromium-390-full-no-vt · sheet · it falls in 200 ms  {"name":"sheet-slide-out","duration":"0.2s","easing":"cubic-bezier(0.3, 0, 1, 1)"}
+PASS  chromium-390-full-no-vt · sheet · gone after it fell
+PASS  chromium-390-full-no-vt · the page never scrolls sideways
+PASS  chromium-390-full-no-vt · the orange line never came in the whole run  0
+PASS  chromium-390-full-no-vt · no error in the console, no page error
+PASS  chromium-390-full-no-vt · the page never left the site
+PASS  chromium-390-full-no-vt · Apple Music, Spotify and the production Firebase were never reached (every ask aborted)  https://fonts.googleapis.com/css2 | https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel | https://identitytoolkit.googleapis.com/v1/accounts:signUp | https://www.google.com/images/cleardot.gif
+chromium-390-full-no-vt: 29 passed, 0 failed

@@ -1,0 +1,7 @@
+{
+ "alert": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo",
+ "retry": true,
+ "rowClass": "eqbar flat",
+ "moving": 0,
+ "passage": false
+}

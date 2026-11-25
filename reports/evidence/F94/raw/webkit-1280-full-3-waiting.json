@@ -1,0 +1,11 @@
+{
+ "title": "Minha coleção",
+ "words": "Carregando…",
+ "blocks": 8,
+ "busy": "true",
+ "rowClass": "eqbar waiting",
+ "barAnimation": "eqb",
+ "announced": "Carregando Acervo",
+ "topBar": null,
+ "orangeLine": 0
+}
