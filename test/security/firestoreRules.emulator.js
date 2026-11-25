@@ -31,6 +31,8 @@ import { PublishedCrateRepository } from '../../shared/data/PublishedCrateReposi
 import { CRATE, crateAlbums, crateLine, crateSide, longestLine } from './support/crateFixtures.js'
 import { PublishedRecipesRepository } from '../../shared/data/PublishedRecipesRepository.js'
 import { PublishedIdentityRepository } from '../../shared/data/PublishedIdentityRepository.js'
+import { PublishedSourcesRepository } from '../../shared/data/PublishedSourcesRepository.js'
+import { BALANCED_AS_SOURCE } from '../../shared/content/rankingSource.js'
 import { ICON_MAX, MARK_MAX, codeIdentity } from '../../shared/content/identity.js'
 
 const RULES = readFileSync(resolve(__dirname, '../../firestore.rules'), 'utf8')
@@ -820,5 +822,69 @@ suite('published/identity: the order of the menu, the titles of the tabs, the ic
         await assertSucceeds(setDoc(identity(), IDENTITY))
         await assertFails(setDoc(identity(), { ...IDENTITY, rev: 3 }))
         await assertSucceeds(setDoc(identity(), { ...IDENTITY, rev: 2 }))
+    })
+})
+
+// ---------------------------------------------------------------------------------------------
+// The ranking sources the owner made (F99, REQ-03, REQ-04; ADR-0025): `published/sources`
+// ---------------------------------------------------------------------------------------------
+suite('published/sources: the ranking sources the owner made, as data (F99 REQ-03, REQ-04)', () => {
+    const store = (db) => ({ db, doc, getDoc, setDoc, writeBatch, serverTimestamp })
+    const repository = (db) => { const given = store(db); return new PublishedSourcesRepository({ ...given, runTransaction: batchTransaction(given) }) }
+    const sources = (db = as.admin()) => doc(db, 'published', 'sources')
+    const DEFINITION = JSON.parse(JSON.stringify(BALANCED_AS_SOURCE))
+    const SOURCE = (version = 1) => ({ name: { pt: 'A minha equilibrada', en: 'My balanced' }, version, definition: DEFINITION })
+    const SOURCES = { _schemaVersion: 1, rev: 1, sources: { 'source-1': SOURCE() } }
+
+    beforeEach(async () => { await seedAdmin() })
+
+    it('everybody reads it, with no login (who generates with a recipe that uses an own source reads it)', async () => {
+        await seed((db) => setDoc(sources(db), SOURCES))
+        for (const who of ['nobody', 'guest', 'other', 'admin']) await assertSucceeds(getDoc(sources(as[who]())))
+    })
+
+    it('only the administrator writes it: another account, a guest, the administrator by the anonymous login and a person with no login are refused', async () => {
+        for (const who of ['nobody', 'guest', 'other', 'adminAnonymous']) await assertFails(setDoc(sources(as[who]()), SOURCES))
+        await assertSucceeds(setDoc(sources(), SOURCES))
+    })
+
+    it('the Painel saves a source, then another, then the first again: rev follows, the version of that source rises, and who saved is in cmsWork', async () => {
+        const repo = repository(as.admin())
+        const first = await repo.saveSource({ name: SOURCE().name, definition: DEFINITION, updatedBy: ADMIN })
+        expect(first).toMatchObject({ status: 'saved', rev: 1, id: 'source-1', version: 1 })
+        const second = await repo.saveSource({ name: { pt: 'Outra', en: '' }, definition: { lang: 1, kind: 'order', keys: [{ signals: ['duration'], direction: 'desc' }] }, updatedBy: ADMIN })
+        expect(second).toMatchObject({ rev: 2, id: 'source-2', version: 1 })
+        const again = await repo.saveSource({ id: 'source-1', name: SOURCE().name, definition: { lang: 1, kind: 'order', keys: [{ signals: ['ownRank'], direction: 'asc' }] }, updatedBy: ADMIN })
+        expect(again).toMatchObject({ rev: 3, id: 'source-1', version: 2 })
+        const stored = (await getDoc(sources(as.nobody()))).data()
+        expect(Object.keys(stored.sources).sort()).toEqual(['source-1', 'source-2'])
+        expect(stored.sources['source-1']).toMatchObject({ version: 2, definition: { keys: [{ signals: ['ownRank'], direction: 'asc', missing: 'last' }] } })
+        expect((await getDoc(doc(as.admin(), 'cmsWork', 'save_sources'))).data()).toMatchObject({ doc: 'sources', rev: 3, keys: ['source-1'], updatedBy: ADMIN })
+        await assertFails(getDoc(doc(as.nobody(), 'cmsWork', 'save_sources')))
+    })
+
+    it('a source that is not of the language is refused by the repository before the database is asked', async () => {
+        const repo = repository(as.admin())
+        await expect(repo.saveSource({ name: SOURCE().name, definition: { lang: 1, kind: 'order', keys: [{ signals: ['applePlays'], direction: 'desc' }] }, updatedBy: ADMIN })).rejects.toThrow(/does not pass the check/)
+        expect((await getDoc(sources(as.nobody()))).exists()).toBe(false)
+    })
+
+    it('refuses a document out of its shape: a field more, no sources, sources that are not a map, none, more than 20', async () => {
+        const many = Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`source-${i + 1}`, SOURCE()]))
+        const refused = [
+            { ...SOURCES, texts: {} }, { ...SOURCES, updatedBy: ADMIN },
+            { _schemaVersion: 1, rev: 1 }, { ...SOURCES, sources: [SOURCE()] }, { ...SOURCES, sources: {} },
+            { ...SOURCES, sources: many }, { ...SOURCES, rev: 2 }, { ...SOURCES, _schemaVersion: 0 }
+        ]
+        for (const data of refused) await assertFails(setDoc(sources(), data))
+        await assertSucceeds(setDoc(sources(), SOURCES))
+    })
+
+    it('a source is never deleted, and the rev follows: an update that drops a stored source, or skips a rev, is refused', async () => {
+        await seed((db) => setDoc(sources(db), { ...SOURCES, sources: { 'source-1': SOURCE(), 'source-2': SOURCE() } }))
+        await assertFails(setDoc(sources(), { ...SOURCES, rev: 2, sources: { 'source-2': SOURCE() } }))
+        await assertFails(setDoc(sources(), { ...SOURCES, rev: 3, sources: { 'source-1': SOURCE(), 'source-2': SOURCE(), 'source-3': SOURCE() } }))
+        await assertSucceeds(setDoc(sources(), { ...SOURCES, rev: 2, sources: { 'source-1': SOURCE(2), 'source-2': SOURCE(), 'source-3': SOURCE() } }))
+        await assertFails(deleteDoc(sources()))
     })
 })

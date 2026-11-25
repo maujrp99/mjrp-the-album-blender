@@ -20,6 +20,7 @@ import { ICON_NAMES, cardsOf, looksOf } from '../../models/recipeLooks.js'
 import { FailedMessage, SavingMessage } from './SaveBar'
 import { TopKeys } from './TopKeys'
 import { RecipeBuilder } from './RecipeBuilder'
+import type { OwnSources } from './useSources'
 import { INGREDIENTS, LOCALES, TEXT_FIELDS, ingredientBlocked, type Ingredient, type Locale, type RecipeDraft, type StartValue } from './recipesModel'
 import { nameOf, type Recipes } from './useRecipes'
 
@@ -402,8 +403,8 @@ function List({ recipes }: { recipes: Recipes }) {
     )
 }
 
-export function RecipesSection({ recipes }: { recipes: Recipes }) {
-    if (recipes.builder) return <RecipeBuilder recipes={recipes} />
+export function RecipesSection({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
+    if (recipes.builder) return <RecipeBuilder recipes={recipes} own={own} />
     return (
         <>
             <RecipesBar recipes={recipes} />

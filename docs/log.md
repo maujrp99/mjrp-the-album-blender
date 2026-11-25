@@ -2,6 +2,17 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:10] step — F99: a tela do chat no Painel, a prévia e o documento das fontes (published/sources)
+**Branch:** claude/f99-chat-and-recipes
+
+A tela «Uma fonte do ranking, criada com IA» no Painel, conforme o protótipo aprovado (`design/proposals/f99-ai-source/prototype-v1.html`): a conversa à esquerda, a prévia à direita; no celular, as abas «Conversa» e «Prévia» (`SourceScreen.tsx`, `useSources.ts`, estilos no `admin-skin.css` sob a classe da tela). Uma mensagem por vez à rota `POST /api/admin/ranking-sources/draft`, com a regra de agora (`sourceDraft.ts`); a definição que volta é conferida de novo aqui pelo validador único antes de chegar à prévia. A regra aparece em palavras montadas da própria definição (nunca do texto da IA), com «Ver como dados»; o texto da IA é só texto. Os três tipos de recusa (fora da linguagem, não é da linguagem, versão mais nova) e cada falha com nome (sem resposta, sem chave, sem crédito, resposta inútil, limite por hora, limite do dia, sessão, não é administrador, mensagem longa, pedido inválido, prévia) são coisas diferentes na tela, e nenhuma muda a prévia. A prévia roda o intérprete único (pela porta das estratégias) em três álbuns fixos (`sourceSample.ts`: faixas e durações reais, números de exemplo), com o porquê de cada faixa, «entra / fica de fora / sem dado», ▲▼ desde a versão anterior e «Top 2 · 3 · 4» (`sourceModel.ts`).
+
+Salvar grava UMA fonte num documento novo, `published/sources` (`shared/content/rankingSources.js`, o leitor único: cada fonte lida por si, a recusada sai sozinha e nomeada; `shared/data/PublishedSourcesRepository.js`), com a regra nova no `firestore.rules` (`validSources`: só o administrador, até 20 fontes, nenhuma some, `rev` segue) e 6 testes no emulador (78 de 78). **As regras não foram publicadas: publicar é do MJRP.** Uma receita aponta a fonte por `source: 'own:<id>'` (`recipeDefinition.js`). No construtor, a ficha «Uma fonte própria, criada com IA» abre a tela, e a fonte salva volta como ficha do bloco 1, com o selo «própria», escolhida (REQ-04).
+
+Fora do protótipo, dito aqui: os nomes da fonte não vêm sugeridos pela IA (a rota não devolve nome; ele digita); no celular os nomes aparecem direto, sem o passo «Salvar fonte…»; a prévia do construtor com uma fonte própria segue ordenando pelo Spotify e diz isso. O protótipo não tem editor à mão: não foi feito.
+
+Conferido: vitest da tela 27 de 27, do modelo, da porta e do leitor 26 de 26; `npm run test:rules` 78 de 78; typecheck e eslint sem erro.
+
 ## [2026-11-25 16:39] step — F99: os três achados da crítica da ADR-0025 (receita a receita, o sinal de quem gera, o significado dos sinais)
 **Branch:** claude/f99-chat-and-recipes
 
