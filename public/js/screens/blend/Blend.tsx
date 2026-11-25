@@ -113,6 +113,8 @@ export interface CatalogRecipe extends RecipeOfCard {
     skipRange: { min: number; max: number; take: number } | null
     start: Partial<Choices>
     run: Record<string, unknown>
+    /** F99: why the recipe cannot be generated in this visit (its own ranking source is missing, refused or was not read), when it cannot. */
+    unavailable?: string
 }
 
 /** The catalog the screen draws from (the site's by default; a test hands its own). */
@@ -121,13 +123,13 @@ export interface CatalogPort {
     subscribe: (listener: () => void) => () => void
 }
 
-interface Entry { id: string; shown: CatalogRecipe['shown']; skipRange: CatalogRecipe['skipRange']; start: Partial<Choices> }
+interface Entry { id: string; shown: CatalogRecipe['shown']; skipRange: CatalogRecipe['skipRange']; start: Partial<Choices>; unavailable?: string }
 
 /** The visible recipes of the catalog, as this screen draws them. */
 function recipesOfCatalog(catalog: unknown): CatalogRecipe[] {
     const entries = visibleRecipes(catalog as Parameters<typeof visibleRecipes>[0]) as Entry[]
     const cards = cardsOf(entries as Parameters<typeof cardsOf>[0]) as RecipeOfCard[]
-    return cards.map((card, index) => ({ ...card, shown: entries[index].shown, skipRange: entries[index].skipRange, start: entries[index].start, run: runOf(entries[index], getLocale()) }))
+    return cards.map((card, index) => ({ ...card, shown: entries[index].shown, skipRange: entries[index].skipRange, start: entries[index].start, run: runOf(entries[index], getLocale()), ...(entries[index].unavailable ? { unavailable: entries[index].unavailable } : {}) }))
 }
 
 /** The words that name a recipe on this screen: the owner's, else the dictionary's (what a generation writes into a batch name stays the metadata's). */
@@ -322,11 +324,14 @@ export function Blend({ visit, catalog = siteCatalog }: Props) {
         const start = recipes.find(candidate => candidate.id === next.id)?.start
         if (start && Object.keys(start).length) setChoices(now => ({ ...now, ...start }))
         startOver()
+        // F99: a recipe whose own ranking source this visit could not read says so at once, and is never generated with another order
+        if (recipes.find(candidate => candidate.id === next.id)?.unavailable) setResults({ kind: 'error', message: t('blend.sourceUnavailable') })
     }
     const change = (next: Choices) => { setChoices(next); drawnAnew() }
 
     const run = async () => {
         if (!chosen || !recipe) return
+        if (recipe.unavailable) { setResults({ kind: 'error', message: t('blend.sourceUnavailable') }); return }
         setGenerating(true)
         drawnAnew()
         const failure = await generate({ visit, chosen, recipe, choices, onProgress: (message) => setResults({ kind: 'progress', message }) })

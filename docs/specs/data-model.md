@@ -119,6 +119,15 @@ Coleção **global**, compartilhada por todos os usuários, sem dono: qualquer v
 | schemaVersion, _schemaVersion | número `1` | ✅ | versão diferente de 1 invalida o registro |
 | updatedAt | Timestamp (servidor) | ✅ | última gravação |
 
+### RankingSources (as fontes de ranking que o dono criou) - `published/sources` (F99, ADR-0025)
+Um documento só, lido por qualquer pessoa e escrito só pelo administrador (`firestore.rules`, `validSources`): `{ _schemaVersion, rev, sources: { <id>: { name: { pt, en }, version, definition } } }`, até 20 fontes.
+- `id`: `source-<n>`, nunca reaproveitado; uma receita aponta a fonte por `definition.source: 'own:<id>'` (`shared/content/recipeDefinition.js`). Uma fonte nunca é apagada (a regra do banco recusa a escrita que tira um id).
+- `version`: 1 ao salvar, mais um a cada vez que a mesma fonte é salva de novo. A playlist gerada guarda `rankingId: 'own:<id>'` e `sourceVersion` no seu `_meta`.
+- `definition`: a fonte, como DADOS na linguagem fechada `lang: 1` (`shared/content/rankingSource.js`): `{ lang, kind: 'order', keys: [{ signals, direction, missing }] }`. Nunca código. O que cada sinal significa faz parte da linguagem (`RANKING_SIGNALS`, `RANKING_SIGNAL_RULES`).
+- Quem lê: `shared/content/rankingSources.js` (`readSourcesDocument`), no Painel antes de salvar e no site ao ler. A moldura é conferida inteira; cada fonte é lida por si, e a que o leitor recusa (versão mais nova, fora da linguagem, nome fora da forma) sai sozinha, nomeada.
+- Quem salva e quando: `cmsWork/save_sources` (só o administrador lê).
+- O site lê o documento só quando uma receita na tela usa uma fonte própria (`services/content/recipeCatalog.js`), e o Painel ao abrir.
+
 ### Ranking consolidado (não persistido)
 Resultado da consolidação do servidor (`server/lib/ranking.js`, Borda Count) devolvido pela API: faixas com nota final, posição e as fontes que a compuseram. A forma exata está no manual (`05_Backend_Data_Schema.md` §4) e não foi conferida contra o código: TBD.
 

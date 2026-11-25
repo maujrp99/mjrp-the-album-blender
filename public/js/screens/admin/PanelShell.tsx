@@ -31,7 +31,10 @@ import { screensOf, type Locale } from './model'
 import { useCrate, type Crate } from './useCrate'
 import { useIdentity, type Identity } from './useIdentity'
 import { usePanel, type Panel } from './usePanel'
-import { useRecipes, type Recipes } from './useRecipes'
+import { nameOf, useRecipes, type Recipes } from './useRecipes'
+import { ownSourceRef } from '@shared/content/recipeDefinition.js'
+import { SourceScreen } from './SourceScreen'
+import { useSources } from './useSources'
 
 export type { PanelProps } from './TextsPanel'
 
@@ -225,6 +228,19 @@ export function PanelShell(props: PanelProps) {
     const crate = useCrate(props.crate)
     const recipes = useRecipes(props.recipes)
     const identity = useIdentity(props.identity)
+    // the owner's ranking sources and the chat that makes one (F99): kept here, so the builder and that screen lose nothing of each other
+    const own = useSources(props.sources)
+    /** Back from the «own source» screen to the builder: a source saved in the chat comes back chosen in block 1. */
+    const leaveSource = () => {
+        const saved = own.chat.saved?.source
+        const builder = recipes.builder
+        if (saved && builder?.recipe.definition) recipes.shape({ recipe: { ...builder.recipe, definition: { ...builder.recipe.definition, source: ownSourceRef(saved.id) } } })
+        own.hide()
+    }
+    const sourceCrumbs = () => {
+        const editing = recipes.builder?.editing ? recipes.draft.recipes[recipes.builder.editing] : undefined
+        return { list: t('admin.recipes.builder.crumb'), builder: editing ? t('admin.recipes.builder.editCrumb', { name: nameOf(editing) }) : t('admin.recipes.builder.newTitle') }
+    }
     const { ports, where } = useShellPorts(props.ports)
     const section = sectionOf(where)
     // What is not saved now, in any section, for the question at the moment of leaving.
@@ -277,7 +293,10 @@ export function PanelShell(props: PanelProps) {
             <>
                 {/* the builder has its own way back and its own title (RecipeBuilder.tsx), as the prototype draws it */}
                 {!recipes.builder && <Lead>{recipes.phase === 'ready' && <RecipesSource recipes={recipes} />}</Lead>}
-                {recipes.phase === 'ready' ? <RecipesSection recipes={recipes} /> : <Gate panel={{ phase: recipes.phase, read: recipes.reread }} />}
+                {/* the «own source» screen is reached from the builder and takes its place while it is open (F99) */}
+                {recipes.phase !== 'ready' ? <Gate panel={{ phase: recipes.phase, read: recipes.reread }} />
+                    : recipes.builder && own.open ? <SourceScreen own={own} crumbs={sourceCrumbs()} onBack={leaveSource} />
+                        : <RecipesSection recipes={recipes} own={own} />}
             </>
         ),
         switches: () => <div className="ak-notice" data-later="switches">{t('admin.switches.later')}</div>,

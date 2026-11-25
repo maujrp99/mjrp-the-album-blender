@@ -14,6 +14,7 @@ import { pendingOf, screensOf, visibleKeys, type Locale } from './model'
 import type { CrateDeps } from './useCrate'
 import type { IdentityDeps } from './useIdentity'
 import type { RecipesDeps } from './useRecipes'
+import type { SourcesDeps } from './useSources'
 import type { Panel, PanelDeps } from './usePanel'
 
 /** What the site shows of a language now, as its reader says (services/content). */
@@ -30,6 +31,8 @@ export interface PanelProps extends PanelDeps, RowDeps {
     crate: CrateDeps
     /** The recipes of the Blend screen: their storage, the site's dictionary of a recipe of the code, the mark of a copy (F92). */
     recipes: RecipesDeps
+    /** The owner's ranking sources: their storage, the draft by the AI and the strategy of a definition (F99; `published/sources`). */
+    sources: SourcesDeps
     /** The identity of the app: the order of the menu, the titles of the tabs, the icon and the mark (F100; `published/identity`). */
     identity: IdentityDeps
     /** Hands the person a file to keep (the download of «Texto em arquivo»); without it, the browser's own download. */

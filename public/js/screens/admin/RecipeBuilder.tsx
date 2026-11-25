@@ -6,13 +6,16 @@
  * side, the preview on a sample album by the one engine (recipePreview.ts) and the card as the Blend screen draws it. A recipe out of the
  * limits cannot be put on the list; one with no name is refused and says why. A new recipe joins the list at its end, hidden.
  */
-import { RECIPE_GROUPINGS, RECIPE_LIMITS, RECIPE_SOURCES, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
+import { RECIPE_GROUPINGS, RECIPE_LIMITS, RECIPE_SOURCES, ownSourceIdOf, ownSourceRef, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 import { t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
 import { LookPicker, TextsFields, WhereItShows } from './RecipesPanel'
 import { FATES, SAMPLE_SERIES, clockOf, lengthOf, previewOf, type AlbumPreview, type Fate, type SeriesPreview } from './recipePreview'
 import { builderProblem, type Definition, type RecipeDraft } from './recipesModel'
 import { nameOf, type Builder, type Recipes } from './useRecipes'
+import type { OwnSources } from './useSources'
+import type { OwnSource } from './sourcesStore'
+import { getLocale } from '../../i18n/t.js'
 
 /** REQ-13: with both exclusions on, the longest kept must be above the shortest. */
 const lengthsCrossed = (definition: Definition): boolean => definition.minSeconds > 0 && definition.maxSeconds > 0 && definition.maxSeconds <= definition.minSeconds
@@ -79,7 +82,7 @@ function Preview({ builder }: { builder: Builder }) {
     return (
         <aside className="rcp-pv" aria-label={t('admin.recipes.builder.previewLabel')} data-preview="series">
             <h3>{t('admin.recipes.builder.preview')}</h3>
-            <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.builder.guide', { count: SAMPLE_SERIES.length })}{definition.source !== 'spotify' ? ` ${t('admin.recipes.builder.guideOther')}` : ''}</p>
+            <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.builder.guide', { count: SAMPLE_SERIES.length })}{definition.source === 'spotify' ? '' : ` ${t(ownSourceIdOf(definition.source) === null ? 'admin.recipes.builder.guideOther' : 'admin.recipes.builder.guideOwn')}`}</p>
             {preview ? (
                 <>
                     <p className="rcp-pvtotal" data-playlist-tracks={preview.playlist.tracks} data-playlist-seconds={preview.playlist.seconds}>
@@ -107,7 +110,40 @@ function StartFrom({ recipes }: { recipes: Recipes }) {
     )
 }
 
-function Blocks({ recipes }: { recipes: Recipes }) {
+/** The name of an own source in the language of the Painel, else in the other. */
+export const sourceNameOf = (source: OwnSource): string => (getLocale() === 'pt' ? source.name.pt || source.name.en : source.name.en || source.name.pt)
+
+/**
+ * Block 1's own part (F99, REQ-04): each source the owner saved, as one more chip with the mark «própria»; the chip that opens the
+ * screen where one is made with AI; and, when the recipe points to a source this Painel cannot read, the notice that says so.
+ */
+function OwnSourceChips({ own, source, onChoose }: { own: OwnSources; source: string; onChoose: (source: string) => void }) {
+    const list = own.read?.sources ?? []
+    const chosen = ownSourceIdOf(source)
+    const gone = chosen !== null && !list.some((entry) => entry.id === chosen)
+    return (
+        <>
+            {list.map((entry) => (
+                <Chip key={entry.id} pressed={chosen === entry.id} onPress={() => onChoose(ownSourceRef(entry.id))}>
+                    <span data-own-source={entry.id}>{sourceNameOf(entry)}</span><span className="ak-badge">{t('admin.recipes.builder.ownBadge')}</span>
+                </Chip>
+            ))}
+            {gone && <Chip pressed disabled><span data-own-source-gone={chosen}>{t('admin.recipes.builder.ownGone')}</span></Chip>}
+            <button type="button" className="rcp-chip" data-act="to-own-source" onClick={own.show}><Icon name="Wand" className="w-4 h-4" />{t(list.length ? 'admin.recipes.builder.ownSourceMore' : 'admin.recipes.builder.ownSource')}<Icon name="ChevronRight" className="w-4 h-4" /></button>
+        </>
+    )
+}
+
+function OwnSourceNotes({ own, source }: { own: OwnSources; source: string }) {
+    const list = own.read?.sources ?? []
+    const chosen = ownSourceIdOf(source)
+    const entry = list.find((one) => one.id === chosen)
+    if (chosen !== null && !entry) return <p className="ak-err-t" role="alert" data-own-gone>{t('admin.recipes.builder.ownGoneHint')}</p>
+    if (entry && own.chat.saved?.source.id === entry.id) return <div className="cms-msg ok" role="status" data-own-chosen={entry.id}><span>{t('admin.recipes.builder.ownChosen', { name: sourceNameOf(entry) })}</span></div>
+    return list.length ? null : <p className="ak-hint" data-own-hint>{t('admin.recipes.builder.ownHint')}</p>
+}
+
+function Blocks({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
     const builder = recipes.builder!
     const definition = builder.recipe.definition!
     const set = (change: Partial<Definition>) => recipes.shape({ recipe: { ...builder.recipe, definition: { ...definition, ...change } } })
@@ -119,8 +155,9 @@ function Blocks({ recipes }: { recipes: Recipes }) {
             <Block n={1} title={t('admin.recipes.builder.source')} hint={t('admin.recipes.builder.sourceHint')}>
                 <div className="rcp-chips">
                     {RECIPE_SOURCES.map((source: string) => <Chip key={source} pressed={definition.source === source} onPress={() => set({ source })}>{t(`admin.recipes.builder.sources.${source}`)}</Chip>)}
-                    <Chip pressed={false} disabled title={t('admin.recipes.builder.later')}><Icon name="Wand" className="w-4 h-4" />{t('admin.recipes.builder.ownSource')}</Chip>
+                    {own && <OwnSourceChips own={own} source={definition.source} onChoose={(source) => set({ source })} />}
                 </div>
+                {own && <OwnSourceNotes own={own} source={definition.source} />}
             </Block>
             <Block n={2} title={t('admin.recipes.builder.direction')} hint={t('admin.recipes.builder.directionHint')}>
                 <span className="rcp-seg" role="group" aria-label={t('admin.recipes.builder.direction')}>
@@ -171,7 +208,7 @@ function Names({ recipes }: { recipes: Recipes }) {
     )
 }
 
-export function RecipeBuilder({ recipes }: { recipes: Recipes }) {
+export function RecipeBuilder({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
     const builder = recipes.builder!
     const editing = builder.editing ? recipes.draft.recipes[builder.editing] : null
     const definition = builder.recipe.definition!
@@ -187,7 +224,7 @@ export function RecipeBuilder({ recipes }: { recipes: Recipes }) {
             {!editing && <StartFrom recipes={recipes} />}
             <div className="rcp-bld">
                 <div className="rcp-col">
-                    <Blocks recipes={recipes} />
+                    <Blocks recipes={recipes} own={own} />
                     <div className="rcp-fixed"><b>{t('admin.recipes.builder.fixedTitle')}</b> {t('admin.recipes.builder.fixed')}</div>
                     <Names recipes={recipes} />
                 </div>

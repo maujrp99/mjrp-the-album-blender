@@ -8,9 +8,9 @@ Parte da proposta `design/proposals/f92-own-algorithms/architecture-proposal.md`
 | Fatia | O que traz | Estado |
 |---|---|---|
 | **1 · A linguagem, sem tela e sem IA** | a linguagem `lang: 1`, o validador, a leitura dos sinais, o intérprete, o teste dourado da «equilibrada», o teste de determinismo | construída no ramo `claude/f99-source-language` |
-| 2 · A tela do Painel | o chat e a prévia numa série de exemplo, com a definição feita à mão; a linguagem congela na primeira fonte salva | a fazer |
+| **2 · A tela do Painel** | o chat e a prévia numa série de exemplo, salvar a fonte em `published/sources`; a linguagem `lang: 1` está congelada | construída no ramo `claude/f99-chat-and-recipes` (sem o editor à mão: o protótipo aprovado não tem) |
 | **3 · O rascunho com IA, sem tela** | a rota no servidor, com saída estruturada e validada | construída no ramo `claude/f99-ai-draft-route` (antes da fatia 2: a tela vai encontrá-la pronta) |
-| 4 · A fonte nas receitas | a fonte salva como fonte do ranking no construtor; o registro de fontes | a fazer |
+| **4 · A fonte nas receitas** | a fonte salva como fonte do ranking no construtor (`source: 'own:<id>'`); o site lê as fontes só quando uma receita usa uma; a receita com fonte indisponível avisa e não gera | construída no ramo `claude/f99-chat-and-recipes` |
 
 ## Technical Design
 | Módulo | O que é | REQ |
@@ -21,6 +21,16 @@ Parte da proposta `design/proposals/f92-own-algorithms/architecture-proposal.md`
 | `public/js/ranking/index.js` | a porta `createOwnRankingStrategy(definição)`, que carrega o intérprete tarde (fora do primeiro carregamento) e recusa a definição inválida | 03 |
 | `test/fixtures/ranking-source/balancedGoldenSample.js` (novo) | a amostra dourada, com nome: os 11 álbuns feitos à mão de `test/fixtures/golden-core/` mais 5 álbuns próprios, um por caso | 03 |
 | `test/ranking/`, `test/shared/content/`, `test/architecture/rankingSourceIsData.test.js` | o teste dourado, o de determinismo, a tabela de significados, o validador e os sensores | 03 |
+
+### As fatias 2 e 4 (ramo `claude/f99-chat-and-recipes`)
+| Módulo | O que é | REQ |
+|---|---|---|
+| `shared/content/rankingSources.js`, `shared/data/PublishedSourcesRepository.js`, `firestore.rules` (`validSources`) | o documento `published/sources`: o leitor único (cada fonte por si, a recusada sai sozinha), o salvar de uma fonte e a regra do banco | 03, 04 |
+| `public/js/screens/admin/SourceScreen.tsx`, `useSources.ts`, `sourceDraft.ts`, `sourceModel.ts`, `sourceSample.ts`, `sourcesStore.ts` | a tela: a conversa, a regra em palavras, as recusas e as falhas, a prévia em três álbuns fixos, salvar | 01, 02, 03 |
+| `shared/content/recipeDefinition.js`, `recipes.js` | a receita aponta a fonte por `own:<id>`; as receitas lidas receita a receita (a crítica da ADR-0025, achado 1) | 04 |
+| `public/js/models/ownSources.js`, `services/content/ownSources.js`, `services/content/recipeCatalog.js`, `algorithms/recipeCatalog.js`, `selectByBlocks.js`, `services/PlaylistGenerationService.js` | a fonte na geração: lida só quando uma receita usa uma, a faixa sem dado nunca conta, a fonte indisponível recusa a geração com nome | 04 |
+
+Decisões do agente nestas fatias (revisáveis): cada «Salvar fonte» numa conversa nova cria uma fonte nova, e salvar de novo na mesma conversa sobe a versão da mesma fonte; uma fonte nunca é apagada; o teto é de 20 fontes; a playlist guardada não muda quando a fonte é salva de novo (ela guarda as faixas, e a versão da fonte que a ordenou); a receita cujo `recommended` foi recusado sozinho passa a marca para a primeira receita visível.
 
 ### A linguagem `lang: 1`
 `{ lang: 1, kind: 'order', keys: [ { signals, direction, missing? } ] }` — de 1 a 6 chaves; em cada chave, de 1 a 3 sinais em cadeia de reserva, o sentido (`asc`, `desc`) e o que fazer com a faixa sem nenhum dos sinais (`missing`: `last`, o padrão; `first`; ou um número que ela vale, entre −1.000.000 e 1.000.000). O tamanho de uma definição se mede só por esses limites: não há outra medida de complexidade.
@@ -49,7 +59,7 @@ Parte da proposta `design/proposals/f92-own-algorithms/architecture-proposal.md`
 O validador recusa a definição **inteira**, com uma mensagem por falha (`field`, `reason`, `message`); o intérprete devolve a mesma recusa e nenhuma ordem; a classe e a porta `createOwnRankingStrategy` lançam `RankingSourceRefused` com os motivos. Uma fonte própria recusada nunca vira a «equilibrada» (o que `createRankingStrategy` faria com um nome desconhecido). A receita que usa uma fonte recusada fica indisponível com aviso: isso é do registro de fontes, na fatia 4.
 
 ### O que sobe `lang`
-Toda mudança no que uma definição pode dizer ou na ordem que ela dá: sinal, forma, campo ou valor novo. Um leitor lê a sua `lang` e as anteriores; uma definição de `lang` maior é recusada inteira com o motivo `unknown_version` («este site lê até a versão 1: recarregue»), com teste de uma definição «do futuro». A `lang: 1` só congela quando a primeira fonte for salva (fatia 2); até lá pode mudar sem número novo.
+Toda mudança no que uma definição pode dizer ou na ordem que ela dá: sinal, forma, campo ou valor novo. Um leitor lê a sua `lang` e as anteriores; uma definição de `lang` maior é recusada inteira com o motivo `unknown_version` («este site lê até a versão 1: recarregue»), com teste de uma definição «do futuro». A `lang: 1` está congelada desde a fatia 2 (o Painel salva fontes): o vocabulário e o significado de cada sinal (`RANKING_SIGNALS`, `RANKING_SIGNAL_RULES`, com a tabela escrita à mão em `test/ranking/trackSignals.byHand.test.js`).
 
 ### A rota de rascunho (fatia 3)
 `POST /api/admin/ranking-sources/draft`, atrás da porta do administrador (`guards.admin`) e de um limite próprio (`RANKING_DRAFT_CALLS_PER_HOUR`, 40 por hora, e um teto por dia, `RANKING_DRAFT_CALLS_PER_DAY`, 50 por dia civil de America/Sao_Paulo, com a razão `daily-draft-limit-reached` que o chat mostra). Não grava nada: salvar é do Painel, depois da prévia.

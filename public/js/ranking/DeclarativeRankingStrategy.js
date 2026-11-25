@@ -6,10 +6,13 @@
  * A definition the validator refuses is refused here too, with the same reasons: there is no order to fall back on.
  *
  * The class makes a source a ranking strategy like the others (`rank(album)`), reading the signals with trackSignals.js.
+ * Each track it returns says whether it has data of the source (`_hasSourceData`: at least one of the signals the definition reads),
+ * which is what the engine of the recipes asks before it counts a track (algorithms/selectByBlocks.js, REQ-12 of F92).
  *
  * @module ranking/DeclarativeRankingStrategy
  */
 import { validateRankingSource } from '@shared/content/rankingSource.js'
+import { trackHasData } from '@shared/content/rankingSource.js'
 import { RankingStrategy } from './RankingStrategy.js'
 import { signalRowsOfAlbum } from './trackSignals.js'
 
@@ -87,6 +90,6 @@ export class DeclarativeRankingStrategy extends RankingStrategy {
     rank(album) {
         if (!album) return []
         const ordered = orderBySource(this.definition, signalRowsOfAlbum(album))
-        return ordered.rows.map((row, index) => ({ ...row.track, _rank: index + 1 }))
+        return ordered.rows.map((row, index) => ({ ...row.track, _rank: index + 1, _hasSourceData: trackHasData(this.definition, row.signals) }))
     }
 }
