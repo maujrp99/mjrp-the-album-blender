@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:30] step — F99 fatia 3: os interruptores lidos pelo site dizem quando a leitura falhou (crítica da ADR-0024, achado 1; TASK-03d)
+
+**Branch:** claude/f99-ai-draft-route
+
+`publishedContentReader.switches()` passa a dizer o motivo (`timeout`, `failed`, `bad_document`, diferente de `not_found`) e as chaves que o validador recusou; os valores e a origem não mudam. O achado 2 (leitor diante de versão mais nova) está em código na rota de rascunho: uma definição de `lang` maior é recusada inteira, com `unknown_version`, no pedido e na resposta da IA.
+
 ## [2026-11-25 11:29] step — F99 fatia 3: a rota de rascunho de fonte de ranking com IA, no servidor (TASK-03a a 03c)
 
 **Branch:** claude/f99-ai-draft-route
