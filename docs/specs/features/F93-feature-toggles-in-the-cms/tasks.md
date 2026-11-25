@@ -3,11 +3,11 @@
 
 ## Pre-Implementation
 - [ ] o MJRP põe a F93 na «Priorizada» (depois do CMS, F82)
-- [ ] o MJRP aceita, ou muda, o NFR-03 (proposta do agente) · waiting:: human — é uma regra de arquitetura que vale para as outras features e só ele a aceita · action:: dizer sim ou não ao NFR-03 (a fatia 2 só segue com a resposta), no lote `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md` (D-01)
+- [x] o MJRP aceita, ou muda, o NFR-03 (proposta do agente) · decidido: «a», 2026-11-25 11:30, no Remote · antes: waiting:: human — é uma regra de arquitetura que vale para as outras features e só ele a aceita · action:: dizer sim ou não ao NFR-03 (a fatia 2 só segue com a resposta), no lote `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md` (D-01)
 - [ ] FEITO: proposta de arquitetura (`mjrp-designing-architecture`): `design/proposals/f82-cms/architecture-proposal.md` (o registro das features, a leitura das chaves, o Discogs com duas travas), com a crítica separada
 - [ ] FEITO: rodada de desenho da seção de chaves do Painel: o protótipo aprovado como direção (`design/proposals/f82-cms/prototype.html`)
 - [ ] o MJRP aceita a ADR-0024 · waiting:: human — só ele aceita uma ADR da rota dele · action:: ler a ADR-0024 e carimbá-la no commit dele
-- [ ] o MJRP liga a chave do Discogs no console do Firebase (sem Painel ainda), depois de as regras estarem publicadas (F82) e de o servidor com a TASK-05 estar no ar · waiting:: human — o documento de conteúdo e a variável do serviço são dele; nenhum pipeline grava no console · action:: criar a chave `discogsValues` no documento de conteúdo do console (e conferir a variável `DISCOGS_VALUES` no serviço), no lote `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md` (D-02)
+- [ ] (depois da F93 no ar, pela resposta «a» dele de 2026-11-25 11:30) o MJRP liga a chave do Discogs no console do Firebase (sem Painel ainda), depois de as regras estarem publicadas (F82) e de o servidor com a TASK-05 estar no ar · waiting:: human — o documento de conteúdo e a variável do serviço são dele; nenhum pipeline grava no console · action:: criar a chave `discogsValues` no documento de conteúdo do console (e conferir a variável `DISCOGS_VALUES` no serviço), no lote `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md` (D-02)
 
 ## Implementation
 

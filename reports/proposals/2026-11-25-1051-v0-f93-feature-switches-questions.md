@@ -13,6 +13,9 @@ Base: forte — é a resposta à sua pergunta; a proposta de arquitetura da F82 
 - a) Sim, a regra vale para todas as funções com interruptor (Recomendado)
 - b) Sim, mas só esconder da tela; carregar o código pode
 - c) Não; cada função decide
+→ respondida em 2026-11-25 11:30
+  - a
+→ aplicada em 2026-11-25 11:32: o NFR-03 deixa de ser proposta do agente e vale para todas as funções com interruptor (texto do NFR-03 e tarefa da F93); a fatia 2 da F93 segue com ele
 
 ### D-02 · Ligar o valor do Discogs no console
 Pergunta: Quando você quer ligar a chave dos valores do Discogs no console do Firebase?
@@ -20,3 +23,6 @@ Contexto: Os valores e onde comprar CDs, do Discogs, ficam atrás de duas travas
 Base: média — a ordem depende da construção da F93
 - a) Depois que a F93 estiver no ar; você me manda o passo a passo nessa hora (Recomendado)
 - b) Agora, pelo console: criar a chave `discogsValues` no documento de conteúdo e conferir a variável `DISCOGS_VALUES` no serviço
+→ respondida em 2026-11-25 11:30
+  - a
+→ aplicada em 2026-11-25 11:32: a chave do Discogs fica para depois que a F93 estiver no ar; o agente manda o passo a passo nessa hora (tarefa da F93)

@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:32] decision — F93: o NFR-03 vale; a chave do Discogs depois da F93 no ar
+**Branch:** main
+
+O MJRP respondeu no Remote (lote `2026-11-25-1051-v0-f93-feature-switches-questions`, 11:30): D-01 «a» — uma função desligada não deixa rastro na tela e não carrega código próprio, para todas as funções com interruptor (NFR-03 deixa de ser proposta); D-02 «a» — a chave `discogsValues` ele liga depois que a F93 estiver no ar, com o passo a passo do agente.
+
 ## [2026-11-25 11:31] decision — F99: a ADR-0025 nasce na main, em Proposed (fontes de ranking próprias são dados)
 **Branch:** main
 
