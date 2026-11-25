@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:42] decision — F99: «a sua nota» é o ranking de quem gera
+**Branch:** main
+
+O MJRP, sobre o sinal de ranking do usuário numa fonte própria (crítica da F99): «3 manter assim». A fonte lê o ranking de faixas de quem gera a playlist; a mesma fonte dá ordens diferentes por pessoa. Publicar o ranking do dono para todos fica fora (seria dado novo, outra feature).
+
 ## [2026-11-25 10:42] decision — a análise de viabilidade é só fonte; a ordem não muda
 **Branch:** main
 
