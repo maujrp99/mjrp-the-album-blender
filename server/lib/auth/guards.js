@@ -18,6 +18,8 @@
  *   TRANSLATE_CALLS_PER_HOUR          the limit of the administrator's translations (default 120)
  *   RANKING_DRAFT_CALLS_PER_HOUR      the limit of the ranking sources the administrator drafts with the AI (default 40),
  *                                     counted after the door and on top of the limit above (F99)
+ *   RANKING_DRAFT_CALLS_PER_DAY       the same, per calendar day of America/Sao_Paulo (default 50), on top of the hourly one;
+ *                                     over it, 429 with the reason `daily-draft-limit-reached` (F99)
  *   ADMIN_CHECKS_PER_HOUR             the limit of knocks on the administrator's door per signed-in person, counted before
  *                                     the record is read (default 600)
  *   FIREBASE_PROJECT_ID               the project whose logins are accepted
@@ -26,7 +28,7 @@ const axios = require('axios')
 const { createIdTokenVerifier } = require('./verifyIdToken')
 const { requireUser } = require('./requireUser')
 const { requireCmsAdmin } = require('./requireCmsAdmin')
-const { createRateLimiter } = require('../rateLimit')
+const { createRateLimiter, createDailyLimiter } = require('../rateLimit')
 
 const GOOGLE_KEYS_URL = 'https://www.googleapis.com/robot/v1/metadata/x509/securetoken@system.gserviceaccount.com'
 const DEFAULT_PROJECT_ID = 'mjrp-playlist-generator'
@@ -62,7 +64,9 @@ function buildGuards (env = {}, { fetchKeys = fetchGoogleKeys, logger = console,
 
   // The draft of a ranking source spends the AI key with the larger model: a limit of its own, after the door (F99, REQ-03)
   const rankingDraft = [
-    createRateLimiter({ limit: positiveNumber(env.RANKING_DRAFT_CALLS_PER_HOUR, 40), windowMs: HOUR_MS, reason: 'too-many-requests' })
+    createRateLimiter({ limit: positiveNumber(env.RANKING_DRAFT_CALLS_PER_HOUR, 40), windowMs: HOUR_MS, reason: 'too-many-requests' }),
+    // and a cap per day (the day of America/Sao_Paulo), with a reason of its own that the chat can show
+    createDailyLimiter({ limit: positiveNumber(env.RANKING_DRAFT_CALLS_PER_DAY, 50), reason: 'daily-draft-limit-reached' })
   ]
 
   if (env.REQUIRE_SIGN_IN === 'false') {

@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:20] step — F99: teto de 50 pedidos por dia no rascunho da IA
+**Branch:** claude/f99-draft-daily-cap
+- Novo limitador por dia civil de America/Sao_Paulo (`createDailyLimiter`, `server/lib/rateLimit.js`), depois do limite de 40 por hora em `guards.rankingDraft`; env `RANKING_DRAFT_CALLS_PER_DAY` (padrão 50). Acima do teto: 429 `rate_limited`, razão `daily-draft-limit-reached`, `Retry-After` até a meia-noite de lá.
+- Custo estimado por rascunho, ~US$ 0,09 no `claude-opus-5-5` (US$ 4 / US$ 20 por milhão de tokens), anotado no ADR-0025 e no plan.md da F99.
+- Testes: `test/server/rankingDraftDailyCap.test.js` (abaixo, no teto, acima, virada do dia) e ajuste em `adminRankingSourceDraft.test.js`.
+
 ## [2026-11-25 13:12] decision — F100: o que falta do protótipo entra agora; F99: teto de 50 pedidos por dia; a espera das transições vai à produção
 **Branch:** main
 

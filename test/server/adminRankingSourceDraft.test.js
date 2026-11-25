@@ -350,7 +350,7 @@ describe('the draft of a ranking source', () => {
     })
 
     it('the names of the failures and of the refusals are closed lists', () => {
-        expect(Object.values(REASONS).sort()).toEqual(['credit-exhausted', 'draft-not-configured', 'draft-unusable', 'invalid-request', 'message-too-long', 'not-an-administrator', 'service-unavailable', 'session-expired', 'too-many-requests'])
+        expect(Object.values(REASONS).sort()).toEqual(['credit-exhausted', 'daily-draft-limit-reached', 'draft-not-configured', 'draft-unusable', 'invalid-request', 'message-too-long', 'not-an-administrator', 'service-unavailable', 'session-expired', 'too-many-requests'])
         expect(Object.values(WHY).sort()).toEqual(['not_in_language', 'out_of_language', 'unknown_version'])
         expect(WHY.UNKNOWN_VERSION).toBe(language.REASON_UNKNOWN_VERSION)
         expect(ERROR_CODES).toContain('not_configured')
@@ -476,7 +476,7 @@ describe('POST /api/admin/ranking-sources/draft', () => {
         for (const env of [{}, { REQUIRE_SIGN_IN: 'false' }]) {
             const guards = buildGuards(env, { logger: quiet() })
             expect(guards.admin).toHaveLength(2)
-            expect(guards.rankingDraft).toHaveLength(1)
+            expect(guards.rankingDraft).toHaveLength(2) // the hour, then the day (F99)
         }
         expect(readFileSync('server/lib/auth/guards.js', 'utf8')).toMatch(/positiveNumber\(env\.RANKING_DRAFT_CALLS_PER_HOUR, 40\)/)
     })
