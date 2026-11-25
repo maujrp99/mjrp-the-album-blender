@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 21:47] step — F94: o orçamento de peso medido de novo, e os portões verdes
+
+**Branch:** claude/f94-smooth-transitions
+
+Com as correções da prova, o build no formato da publicação mediu o script principal em 205.334 B e o que vem depois da primeira tela em 267.892 B: tetos pela regra (medido + 150 B), `main` 205.484 B e `background` 99.939 B. Portões: typecheck e eslint sem erro, vitest 445 arquivos e 6.158 testes passando, `npm run test:rules` 64 de 64. Nota: `test/shell/Language.test.tsx` falha (2 casos) quando a fila roda em prioridade baixa (espera fixa de 25 ms pela carga do dicionário em português) e passa em prioridade normal, também sem as mudanças desta feature: a suíte final rodou com `MJRP_HEAVY_NICE=off`. O doctor segue com 5 erros que não são desta feature (o kit do admin, o `## Now` do MEMORY.md, o sensor do quadro, a evidência da F98).
+
 ## [2026-11-24 21:39] step — F94: a prova no navegador, 268 de 268 (TASK-02)
 
 **Branch:** claude/f94-smooth-transitions
