@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:16] review — F94: o juiz passa os consertos das transições (pass, p0 0)
+**Branch:** fix/f94-transition-fixes
+
+Reconferência independente dos consertos (UAT-325, 326, 328, 329), Chromium e WebKit, 1280 e 390, toque real e tela lenta: verdict pass, p0 0, p1 0, p2 1 (o resto do UAT-326: a animação do fogo criada duas vezes na troca rápida, sem segunda corrida visível). O roteiro do juiz anterior passa 411 de 413; as 2 falhas são o UAT-327, aberto de propósito. Relatório `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f94-fixes.md`, evidência em `reports/evidence/F94/fixes-recheck/`. O juiz escreveu o relatório final fora do worktree (uma trava recusou a escrita); o orquestrador o trouxe para cá.
+
 ## [2026-11-25 10:27] review — F94: a reconferência visual dos consertos das transições começou
 
 **Branch:** fix/f94-transition-fixes

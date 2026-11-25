@@ -1,0 +1,1 @@
+proto frames: 23; pairs in /Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/f94-fixes/reports/evidence/F94/fixes-recheck/pairs
