@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:49] review — F99: a reconferência visual da tela do chat e das receitas com fonte própria passa (0 P0 · 0 P1 · 4 P2)
+**Branch:** claude/f99-chat-and-recipes
+
+O juiz (agente que não construiu) comparou a tela «fonte própria com IA» com o protótipo aprovado, em Chromium e WebKit, a 1280 e 390: o roteiro do construtor de novo (100 de 100), a passada em português estado a estado (as três recusas, as falhas com nome, o limite do dia, salvar) e a geração na Mistura com uma receita de fonte própria (20 de 20: a playlist sai na ordem da fonte). Quatro issues P2 abertas: UAT-340 (o cabeçalho da seção no celular), UAT-341 (o aviso da receita indisponível fora da parte visível), UAT-342 («gerar de novo» em inglês), UAT-343 (o que o construtor declarou de fora do protótipo, para o MJRP decidir). Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-chat.md`; evidência: `reports/evidence/F99/chat-recheck/`.
+
 ## [2026-11-25 17:40] review — F99: a reconferência visual independente da tela do chat e das receitas com fonte própria começou
 **Branch:** claude/f99-chat-and-recipes
 

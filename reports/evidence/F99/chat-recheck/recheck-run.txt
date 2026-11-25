@@ -1,0 +1,250 @@
+PASS chromium 1280 the builder's block 1 has «A source of your own, made with AI», on, with the line that says what it does — A source of your own, made with AI
+PASS chromium 1280 it opens the screen «A ranking source, made with AI», with no sideways scroll
+PASS chromium 1280 on the computer: the chat at the left and the preview at the right, side by side, the tabs not drawn — 458 + 526
+PASS chromium 1280 the first visit: the seven signals, four examples, nothing to send yet
+PASS chromium 1280 the preview has no rule and nothing to save: the three sample albums
+PASS chromium 1280 while the AI writes, the chat says so; one message went, with no rule yet
+PASS chromium 1280 the rule: «checked», its steps in words, the data it uses, and «See as data» closed — 1
+Your ranking: your no. 1 first. Where there is none, the Spotify popularity, from the lowest number to the highest. A track with no data: it goes after the ones that have it.
+PASS chromium 1280 the preview follows: version 1, OK Computer by the owner's ranking, 9 tracks would go in
+PASS chromium 1280 the names and «Save source» are under the preview, «Save source» off until there is a name
+PASS chromium 1280 the preview has no sideways scroll
+PASS chromium 1280 «Top 2» changes how many go in
+PASS chromium 1280 out of the language: «not yet», what is missing, no rule, and the message carried the rule of now
+PASS chromium 1280 a failure is named («the AI is not switched on in the server yet»), keeps the message, and is not a rule
+PASS chromium 1280 «Try again» sends the same message; version 2 arrives, version 1 stays in one line with «go back to this one»
+PASS chromium 1280 not of the language: «the check refused this proposal», with why; the preview stays on version 2
+PASS chromium 1280 the preview is still version 2 (the most played first), and each track says how far it moved
+PASS chromium 1280 «Save source» writes ONE source in published/sources: rev 1, source-1, version 1, the rule as data — {"pt":"As mais tocadas","en":"The most played"}
+PASS chromium 1280 the work area keeps who saved
+PASS chromium 1280 back in the builder the source is one more chip of block 1, «own», chosen, and the notice says so
+PASS chromium 1280 the list saved has the new recipe pointing to the source: source «own:source-1» — own:source-1
+PASS chromium 1280 the Blend screen lists the recipe, and read the sources because a recipe uses one — published/texts_en published/site published/identity published/recipes published/sources
+PASS chromium 1280 with its source read, choosing the recipe says nothing is wrong
+PASS chromium 1280 with its source of a later version of the language, the recipe is still listed and says it cannot be generated now
+PASS chromium 1280 no console error; Apple and Spotify never asked; the draft route was answered here 5 times —  aborted: 
+PASS pt chromium 1280 the Painel's first screen has no sideways scroll
+PASS pt chromium 1280 the recipes list has no sideways scroll
+PASS pt chromium 1280 the builder's entry says «Uma fonte própria, criada com IA» — Uma fonte própria, criada com IA
+PASS pt chromium 1280 the screen's title is «Uma fonte do ranking, criada com IA»
+PASS pt chromium 1280 a first rule arrived (version 1) — re, em toda fonte).
+
+Usa:
+Popularidade no Spotify
+Ver como dados
+Passou na conferência: só dados que existem, 1 de no máximo 6 critérios. A prévia já mostra esta versão.
+Mensagem para a IA
+
+A IA vê só o que você escreve e a lista de dados; nunca os seus álbuns. Ela propõe; nada muda sem você salvar.
+PASS pt chromium 1280 proposal: no sideways scroll
+PASS pt chromium 1280 refusal 1 «A conferência recusou esta proposta», in Portuguese, the validator's reason in words — REGRA PROPOSTA · NÃO PASSOU A conferência recusou esta proposta recusada A regra escrita não cabe na linguagem das fontes. O que a conferência achou: «keys» passa do limite: uma fonte vai até 6 critérios, cada um com até 3 dados. Nada mudou: a prévia continua na versão 2, a última que passou.
+FAIL pt chromium 1280 refusal 2 «Ainda não temos esse dado» — DADO QUE FALTA ainda não temos quantas vezes você tocou cada faixa no Apple Music Nenhuma regra foi escrita, e a prévia não mudou.
+PASS pt chromium 1280 refusal 3 «Esta regra é de uma versão mais nova da linguagem», with «Recarregar»
+PASS pt chromium 1280 failure «upstream-timeout» is named «A IA não respondeu a tempo», keeps the message, offers «Tentar de novo» — service: SEM RESPOSTA A IA não respondeu a tempo Tente de novo; se falhar outra vez, a fonte de hoje continua valendo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt chromium 1280 failure «insufficient-credit» is named «O crédito da IA acabou», keeps the message, offers «Tentar de novo» — service: SEM RESPOSTA A IA não respondeu a tempo Tente de novo; se falhar outra vez, a fonte de hoje continua valendo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt chromium 1280 failure «too-many-requests» is named «Muitos pedidos em pouco tempo», keeps the message, offers «Tentar de novo» — tooMany: SEM RESPOSTA Muitos pedidos em pouco tempo O limite é de 40 pedidos por hora. Espere um pouco e tente de novo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt chromium 1280 failure «daily-draft-limit-reached» is named «O limite de hoje acabou», keeps the message, offers «Tentar de novo» — dailyLimit: SEM RESPOSTA O limite de hoje acabou São 50 pedidos por dia. Amanhã ele volta. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt chromium 1280 «Recomeçar» asks before erasing — Recomeçar apaga esta conversa e as versões dela. Apagar e recomeçar Manter
+PASS pt chromium 1280 «Manter» keeps the conversation and the rule
+PASS pt chromium 1280 back in the builder the source is chosen, with «própria» — 1 Fonte do ranking o que ordena as faixas de cada álbum Popularidade no Spotify Escolha da crítica (BestEverAlbums) Combinada Minha classificação Meu ranking, com o Spotify própria Outra fonte, criada com IA A fonte «Meu ranking, com o Spotify» foi salva e está escolhida no bloco 1. A receita muda quando você guardar os blocos e salvar a lista.
+PASS pt chromium 1280 JUDGE-NOTE generate on the Blend screen with the own-source recipe: button on; url /blend?seriesId=proof-series — o Agrupa por artista Intercalado equilibrado Revezamento por posição Sem «Aleatório»: esta receita dá sempre as mesmas faixas. Estrutura da playlist Uma playlist Uma playlist com todas as faixas Várias playlists Dividida pelos limites de duração Automático Uma playlist, dividida quando passa da meta Duração alvo (minutos) 60m Quanto tempo cada volume deve ter? Misture! Passo 4 MISTURE A SUA PLAYLIST DE ÁLBUNS! Usando Ordem própria em Proof mix (60 min, modo automático) Esta série não tem álbuns.
+PASS pt chromium 1280 /start has no sideways scroll
+PASS pt chromium 1280 /albums has no sideways scroll
+PASS pt chromium 1280 /playlists has no sideways scroll
+PASS pt chromium 1280 /inventory has no sideways scroll
+FAIL pt chromium 1280 no console error; Apple and Spotify never asked — [Blend] Generation error: Error: Esta série não tem álbuns.
+    at Fe._albumsFor (http://127.0.0.1:63722/assets/BlendingController-B47zRQcI.js:2:15670)
+    at async Fe.generateFromSeries (http://127.0.0.1:63722/assets/BlendingController-B47zRQcI.js:2:14960)
+    at async Te (http://127.0.0.1:63722/assets/index-vuZ9ktTP.js:1:7454)
+    at async re (http://127.0.0.1:63722/assets/index-vuZ9ktTP.js:5:2452) aborted: 
+PASS chromium 390 the builder's block 1 has «A source of your own, made with AI», on, with the line that says what it does — A source of your own, made with AI
+PASS chromium 390 it opens the screen «A ranking source, made with AI», with no sideways scroll
+PASS chromium 390 on the phone: two tabs, «Chat» on, the preview not drawn
+PASS chromium 390 the first visit: the seven signals, four examples, nothing to send yet
+PASS chromium 390 the preview has no rule and nothing to save: the three sample albums
+PASS chromium 390 while the AI writes, the chat says so; one message went, with no rule yet
+PASS chromium 390 the rule: «checked», its steps in words, the data it uses, and «See as data» closed — 1
+Your ranking: your no. 1 first. Where there is none, the Spotify popularity, from the lowest number to the highest. A track with no data: it goes after the ones that have it.
+PASS chromium 390 on the phone the «Preview» tab carries a dot: a new version it has not shown
+PASS chromium 390 the preview follows: version 1, OK Computer by the owner's ranking, 9 tracks would go in
+PASS chromium 390 on the phone the names are closed: one line and «Save source…», so the preview keeps its room
+PASS chromium 390 the preview has no sideways scroll
+PASS chromium 390 «Top 2» changes how many go in
+PASS chromium 390 out of the language: «not yet», what is missing, no rule, and the message carried the rule of now
+PASS chromium 390 a failure is named («the AI is not switched on in the server yet»), keeps the message, and is not a rule
+PASS chromium 390 «Try again» sends the same message; version 2 arrives, version 1 stays in one line with «go back to this one»
+PASS chromium 390 not of the language: «the check refused this proposal», with why; the preview stays on version 2
+PASS chromium 390 the preview is still version 2 (the most played first), and each track says how far it moved
+PASS chromium 390 «Save source» writes ONE source in published/sources: rev 1, source-1, version 1, the rule as data — {"pt":"As mais tocadas","en":"The most played"}
+PASS chromium 390 the work area keeps who saved
+PASS chromium 390 back in the builder the source is one more chip of block 1, «own», chosen, and the notice says so
+PASS chromium 390 the list saved has the new recipe pointing to the source: source «own:source-1» — own:source-1
+PASS chromium 390 the Blend screen lists the recipe, and read the sources because a recipe uses one — published/texts_en published/site published/identity published/recipes published/sources
+PASS chromium 390 with its source read, choosing the recipe says nothing is wrong
+PASS chromium 390 with its source of a later version of the language, the recipe is still listed and says it cannot be generated now
+PASS chromium 390 no console error; Apple and Spotify never asked; the draft route was answered here 5 times —  aborted: 
+PASS pt chromium 390 the Painel's first screen has no sideways scroll
+PASS pt chromium 390 the recipes list has no sideways scroll
+PASS pt chromium 390 the builder's entry says «Uma fonte própria, criada com IA» — Uma fonte própria, criada com IA
+PASS pt chromium 390 the screen's title is «Uma fonte do ranking, criada com IA»
+PASS pt chromium 390 a first rule arrived (version 1) — nte).
+
+Usa:
+Popularidade no Spotify
+Ver como dados
+Passou na conferência: só dados que existem, 1 de no máximo 6 critérios. A prévia já mostra esta versão.
+Ver na prévia
+Mensagem para a IA
+
+A IA vê só o que você escreve e a lista de dados; nunca os seus álbuns. Ela propõe; nada muda sem você salvar.
+PASS pt chromium 390 proposal: no sideways scroll
+PASS pt chromium 390 refusal 1 «A conferência recusou esta proposta», in Portuguese, the validator's reason in words — REGRA PROPOSTA · NÃO PASSOU A conferência recusou esta proposta recusada A regra escrita não cabe na linguagem das fontes. O que a conferência achou: «keys» passa do limite: uma fonte vai até 6 critérios, cada um com até 3 dados. Nada mudou: a prévia continua na versão 2, a última que passou.
+FAIL pt chromium 390 refusal 2 «Ainda não temos esse dado» — DADO QUE FALTA ainda não temos quantas vezes você tocou cada faixa no Apple Music Nenhuma regra foi escrita, e a prévia não mudou.
+PASS pt chromium 390 refusal 3 «Esta regra é de uma versão mais nova da linguagem», with «Recarregar»
+PASS pt chromium 390 failure «upstream-timeout» is named «A IA não respondeu a tempo», keeps the message, offers «Tentar de novo» — service: SEM RESPOSTA A IA não respondeu a tempo Tente de novo; se falhar outra vez, a fonte de hoje continua valendo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt chromium 390 failure «insufficient-credit» is named «O crédito da IA acabou», keeps the message, offers «Tentar de novo» — service: SEM RESPOSTA A IA não respondeu a tempo Tente de novo; se falhar outra vez, a fonte de hoje continua valendo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt chromium 390 failure «too-many-requests» is named «Muitos pedidos em pouco tempo», keeps the message, offers «Tentar de novo» — tooMany: SEM RESPOSTA Muitos pedidos em pouco tempo O limite é de 40 pedidos por hora. Espere um pouco e tente de novo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt chromium 390 failure «daily-draft-limit-reached» is named «O limite de hoje acabou», keeps the message, offers «Tentar de novo» — dailyLimit: SEM RESPOSTA O limite de hoje acabou São 50 pedidos por dia. Amanhã ele volta. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+FAIL pt chromium 390 ran to its end — locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-act="restart"]')
+    - locator resolved to <button type="button" class="ak-btn" data-act="restart">Recomeçar</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+    at ptStates (/Users/maujrp/mjrp/proje
+PASS webkit 1280 the builder's block 1 has «A source of your own, made with AI», on, with the line that says what it does — A source of your own, made with AI
+PASS webkit 1280 it opens the screen «A ranking source, made with AI», with no sideways scroll
+PASS webkit 1280 on the computer: the chat at the left and the preview at the right, side by side, the tabs not drawn — 458 + 526
+PASS webkit 1280 the first visit: the seven signals, four examples, nothing to send yet
+PASS webkit 1280 the preview has no rule and nothing to save: the three sample albums
+PASS webkit 1280 while the AI writes, the chat says so; one message went, with no rule yet
+PASS webkit 1280 the rule: «checked», its steps in words, the data it uses, and «See as data» closed — 1
+Your ranking: your no. 1 first. Where there is none, the Spotify popularity, from the lowest number to the highest. A track with no data: it goes after the ones that have it.
+PASS webkit 1280 the preview follows: version 1, OK Computer by the owner's ranking, 9 tracks would go in
+PASS webkit 1280 the names and «Save source» are under the preview, «Save source» off until there is a name
+PASS webkit 1280 the preview has no sideways scroll
+PASS webkit 1280 «Top 2» changes how many go in
+PASS webkit 1280 out of the language: «not yet», what is missing, no rule, and the message carried the rule of now
+PASS webkit 1280 a failure is named («the AI is not switched on in the server yet»), keeps the message, and is not a rule
+PASS webkit 1280 «Try again» sends the same message; version 2 arrives, version 1 stays in one line with «go back to this one»
+PASS webkit 1280 not of the language: «the check refused this proposal», with why; the preview stays on version 2
+PASS webkit 1280 the preview is still version 2 (the most played first), and each track says how far it moved
+PASS webkit 1280 «Save source» writes ONE source in published/sources: rev 1, source-1, version 1, the rule as data — {"pt":"As mais tocadas","en":"The most played"}
+PASS webkit 1280 the work area keeps who saved
+PASS webkit 1280 back in the builder the source is one more chip of block 1, «own», chosen, and the notice says so
+PASS webkit 1280 the list saved has the new recipe pointing to the source: source «own:source-1» — own:source-1
+PASS webkit 1280 the Blend screen lists the recipe, and read the sources because a recipe uses one — published/texts_en published/site published/identity published/recipes published/sources
+PASS webkit 1280 with its source read, choosing the recipe says nothing is wrong
+PASS webkit 1280 with its source of a later version of the language, the recipe is still listed and says it cannot be generated now
+PASS webkit 1280 no console error; Apple and Spotify never asked; the draft route was answered here 5 times —  aborted: apis.google.com
+PASS pt webkit 1280 the Painel's first screen has no sideways scroll
+PASS pt webkit 1280 the recipes list has no sideways scroll
+PASS pt webkit 1280 the builder's entry says «Uma fonte própria, criada com IA» — Uma fonte própria, criada com IA
+PASS pt webkit 1280 the screen's title is «Uma fonte do ranking, criada com IA»
+PASS pt webkit 1280 a first rule arrived (version 1) — re, em toda fonte).
+
+Usa:
+Popularidade no Spotify
+Ver como dados
+Passou na conferência: só dados que existem, 1 de no máximo 6 critérios. A prévia já mostra esta versão.
+Mensagem para a IA
+
+A IA vê só o que você escreve e a lista de dados; nunca os seus álbuns. Ela propõe; nada muda sem você salvar.
+PASS pt webkit 1280 proposal: no sideways scroll
+PASS pt webkit 1280 refusal 1 «A conferência recusou esta proposta», in Portuguese, the validator's reason in words — REGRA PROPOSTA · NÃO PASSOU A conferência recusou esta proposta recusada A regra escrita não cabe na linguagem das fontes. O que a conferência achou: «keys» passa do limite: uma fonte vai até 6 critérios, cada um com até 3 dados. Nada mudou: a prévia continua na versão 2, a última que passou.
+FAIL pt webkit 1280 refusal 2 «Ainda não temos esse dado» — DADO QUE FALTA ainda não temos quantas vezes você tocou cada faixa no Apple Music Nenhuma regra foi escrita, e a prévia não mudou.
+PASS pt webkit 1280 refusal 3 «Esta regra é de uma versão mais nova da linguagem», with «Recarregar»
+PASS pt webkit 1280 failure «upstream-timeout» is named «A IA não respondeu a tempo», keeps the message, offers «Tentar de novo» — service: SEM RESPOSTA A IA não respondeu a tempo Tente de novo; se falhar outra vez, a fonte de hoje continua valendo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt webkit 1280 failure «insufficient-credit» is named «O crédito da IA acabou», keeps the message, offers «Tentar de novo» — service: SEM RESPOSTA A IA não respondeu a tempo Tente de novo; se falhar outra vez, a fonte de hoje continua valendo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt webkit 1280 failure «too-many-requests» is named «Muitos pedidos em pouco tempo», keeps the message, offers «Tentar de novo» — tooMany: SEM RESPOSTA Muitos pedidos em pouco tempo O limite é de 40 pedidos por hora. Espere um pouco e tente de novo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt webkit 1280 failure «daily-draft-limit-reached» is named «O limite de hoje acabou», keeps the message, offers «Tentar de novo» — dailyLimit: SEM RESPOSTA O limite de hoje acabou São 50 pedidos por dia. Amanhã ele volta. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt webkit 1280 «Recomeçar» asks before erasing — Recomeçar apaga esta conversa e as versões dela. Apagar e recomeçar Manter
+PASS pt webkit 1280 «Manter» keeps the conversation and the rule
+PASS pt webkit 1280 back in the builder the source is chosen, with «própria» — 1 Fonte do ranking o que ordena as faixas de cada álbum Popularidade no Spotify Escolha da crítica (BestEverAlbums) Combinada Minha classificação Meu ranking, com o Spotify própria Outra fonte, criada com IA A fonte «Meu ranking, com o Spotify» foi salva e está escolhida no bloco 1. A receita muda quando você guardar os blocos e salvar a lista.
+PASS pt webkit 1280 JUDGE-NOTE generate on the Blend screen with the own-source recipe: button on; url /blend?seriesId=proof-series — o Agrupa por artista Intercalado equilibrado Revezamento por posição Sem «Aleatório»: esta receita dá sempre as mesmas faixas. Estrutura da playlist Uma playlist Uma playlist com todas as faixas Várias playlists Dividida pelos limites de duração Automático Uma playlist, dividida quando passa da meta Duração alvo (minutos) 60m Quanto tempo cada volume deve ter? Misture! Passo 4 MISTURE A SUA PLAYLIST DE ÁLBUNS! Usando Ordem própria em Proof mix (60 min, modo automático) Esta série não tem álbuns.
+PASS pt webkit 1280 /start has no sideways scroll
+PASS pt webkit 1280 /albums has no sideways scroll
+PASS pt webkit 1280 /playlists has no sideways scroll
+PASS pt webkit 1280 /inventory has no sideways scroll
+FAIL pt webkit 1280 no console error; Apple and Spotify never asked — [Blend] Generation error: Error: Esta série não tem álbuns. aborted: apis.google.com
+PASS webkit 390 the builder's block 1 has «A source of your own, made with AI», on, with the line that says what it does — A source of your own, made with AI
+PASS webkit 390 it opens the screen «A ranking source, made with AI», with no sideways scroll
+PASS webkit 390 on the phone: two tabs, «Chat» on, the preview not drawn
+PASS webkit 390 the first visit: the seven signals, four examples, nothing to send yet
+PASS webkit 390 the preview has no rule and nothing to save: the three sample albums
+PASS webkit 390 while the AI writes, the chat says so; one message went, with no rule yet
+PASS webkit 390 the rule: «checked», its steps in words, the data it uses, and «See as data» closed — 1
+Your ranking: your no. 1 first. Where there is none, the Spotify popularity, from the lowest number to the highest. A track with no data: it goes after the ones that have it.
+PASS webkit 390 on the phone the «Preview» tab carries a dot: a new version it has not shown
+PASS webkit 390 the preview follows: version 1, OK Computer by the owner's ranking, 9 tracks would go in
+PASS webkit 390 on the phone the names are closed: one line and «Save source…», so the preview keeps its room
+PASS webkit 390 the preview has no sideways scroll
+PASS webkit 390 «Top 2» changes how many go in
+PASS webkit 390 out of the language: «not yet», what is missing, no rule, and the message carried the rule of now
+PASS webkit 390 a failure is named («the AI is not switched on in the server yet»), keeps the message, and is not a rule
+PASS webkit 390 «Try again» sends the same message; version 2 arrives, version 1 stays in one line with «go back to this one»
+PASS webkit 390 not of the language: «the check refused this proposal», with why; the preview stays on version 2
+PASS webkit 390 the preview is still version 2 (the most played first), and each track says how far it moved
+PASS webkit 390 «Save source» writes ONE source in published/sources: rev 1, source-1, version 1, the rule as data — {"pt":"As mais tocadas","en":"The most played"}
+PASS webkit 390 the work area keeps who saved
+PASS webkit 390 back in the builder the source is one more chip of block 1, «own», chosen, and the notice says so
+PASS webkit 390 the list saved has the new recipe pointing to the source: source «own:source-1» — own:source-1
+PASS webkit 390 the Blend screen lists the recipe, and read the sources because a recipe uses one — published/texts_en published/site published/identity published/recipes published/sources
+PASS webkit 390 with its source read, choosing the recipe says nothing is wrong
+PASS webkit 390 with its source of a later version of the language, the recipe is still listed and says it cannot be generated now
+PASS webkit 390 no console error; Apple and Spotify never asked; the draft route was answered here 5 times —  aborted: apis.google.com
+PASS pt webkit 390 the Painel's first screen has no sideways scroll
+PASS pt webkit 390 the recipes list has no sideways scroll
+PASS pt webkit 390 the builder's entry says «Uma fonte própria, criada com IA» — Uma fonte própria, criada com IA
+PASS pt webkit 390 the screen's title is «Uma fonte do ranking, criada com IA»
+PASS pt webkit 390 a first rule arrived (version 1) — nte).
+
+Usa:
+Popularidade no Spotify
+Ver como dados
+Passou na conferência: só dados que existem, 1 de no máximo 6 critérios. A prévia já mostra esta versão.
+Ver na prévia
+Mensagem para a IA
+
+A IA vê só o que você escreve e a lista de dados; nunca os seus álbuns. Ela propõe; nada muda sem você salvar.
+PASS pt webkit 390 proposal: no sideways scroll
+PASS pt webkit 390 refusal 1 «A conferência recusou esta proposta», in Portuguese, the validator's reason in words — REGRA PROPOSTA · NÃO PASSOU A conferência recusou esta proposta recusada A regra escrita não cabe na linguagem das fontes. O que a conferência achou: «keys» passa do limite: uma fonte vai até 6 critérios, cada um com até 3 dados. Nada mudou: a prévia continua na versão 2, a última que passou.
+FAIL pt webkit 390 refusal 2 «Ainda não temos esse dado» — DADO QUE FALTA ainda não temos quantas vezes você tocou cada faixa no Apple Music Nenhuma regra foi escrita, e a prévia não mudou.
+PASS pt webkit 390 refusal 3 «Esta regra é de uma versão mais nova da linguagem», with «Recarregar»
+PASS pt webkit 390 failure «upstream-timeout» is named «A IA não respondeu a tempo», keeps the message, offers «Tentar de novo» — service: SEM RESPOSTA A IA não respondeu a tempo Tente de novo; se falhar outra vez, a fonte de hoje continua valendo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt webkit 390 failure «insufficient-credit» is named «O crédito da IA acabou», keeps the message, offers «Tentar de novo» — service: SEM RESPOSTA A IA não respondeu a tempo Tente de novo; se falhar outra vez, a fonte de hoje continua valendo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt webkit 390 failure «too-many-requests» is named «Muitos pedidos em pouco tempo», keeps the message, offers «Tentar de novo» — tooMany: SEM RESPOSTA Muitos pedidos em pouco tempo O limite é de 40 pedidos por hora. Espere um pouco e tente de novo. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+PASS pt webkit 390 failure «daily-draft-limit-reached» is named «O limite de hoje acabou», keeps the message, offers «Tentar de novo» — dailyLimit: SEM RESPOSTA O limite de hoje acabou São 50 pedidos por dia. Amanhã ele volta. A sua mensagem está guardada, e a prévia não mudou. Tentar de novo
+FAIL pt webkit 390 ran to its end — locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[data-act="restart"]')
+    - locator resolved to <button type="button" class="ak-btn" data-act="restart">Recomeçar</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+    at ptStates (/Users/maujrp/mjrp/proje
+
+162 of 170 passed
