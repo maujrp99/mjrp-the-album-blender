@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:40] review — F99: a reconferência visual independente da tela do chat e das receitas com fonte própria começou
+**Branch:** claude/f99-chat-and-recipes
+
+O juiz (agente que não construiu) começou a reconferência pré-merge: a tela «fonte própria com IA» contra o protótipo aprovado (`design/proposals/f99-ai-source/prototype-v1.html`), a entrada no construtor de receitas e a Mistura, em Chromium e WebKit, 1280 e 390. Relatório (rodando): `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-chat.md`.
+
 ## [2026-11-25 17:29] step — F99: o atraso na leitura das fontes não derruba mais a lista publicada; «Fonte própria» no resumo dos blocos
 **Branch:** claude/f99-chat-and-recipes
 
