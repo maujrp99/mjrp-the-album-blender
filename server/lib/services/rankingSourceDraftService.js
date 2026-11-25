@@ -40,6 +40,7 @@ const REASONS = Object.freeze({
   SERVICE_UNAVAILABLE: 'service-unavailable', // 502, 503, 504: ask again later
   MESSAGE_TOO_LONG: 'message-too-long', // 413
   TOO_MANY_REQUESTS: 'too-many-requests', // 429, with Retry-After
+  DAILY_LIMIT: 'daily-draft-limit-reached', // 429, with Retry-After until the next midnight of America/Sao_Paulo (50 a day)
   INVALID_REQUEST: 'invalid-request', // 400: a bug of the caller
   UNUSABLE: 'draft-unusable' // 502: the model's answer is not an answer in the shape asked
 })

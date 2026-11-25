@@ -40,4 +40,42 @@ function createRateLimiter ({ limit, windowMs, now = () => Date.now(), reason })
   return limiter
 }
 
-module.exports = { createRateLimiter }
+const DAY_ZONE = 'America/Sao_Paulo'
+const dayFormat = new Intl.DateTimeFormat('en-CA', { timeZone: DAY_ZONE, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+
+/** The calendar day of a moment in America/Sao_Paulo ('YYYY-MM-DD') and the seconds left until that day ends. */
+function dayOf (moment) {
+  const parts = Object.fromEntries(dayFormat.formatToParts(new Date(moment)).map(part => [part.type, part.value]))
+  const secondsIn = Number(parts.hour) * 3600 + Number(parts.minute) * 60 + Number(parts.second)
+  return { key: `${parts.year}-${parts.month}-${parts.day}`, secondsLeft: Math.max(1, 86400 - secondsIn) }
+}
+
+/**
+ * So many calls per person per CALENDAR DAY of America/Sao_Paulo (F99): the count starts again at midnight there, not
+ * a day after the first call. Same place in the chain, same count by `req.user.uid`, same answer (429 `rate_limited`,
+ * `Retry-After` until the next midnight there, and the name `reason`); memory of this instance, as above.
+ */
+function createDailyLimiter ({ limit, now = () => Date.now(), reason }) {
+  const seen = new Map() // uid -> { count, day }
+
+  function limiter (req, res, next) {
+    const uid = req.user && req.user.uid
+    if (!uid) return respond(res, failure('unauthorized'))
+
+    const { key, secondsLeft } = dayOf(now())
+    for (const [other, entry] of seen) {
+      if (entry.day !== key) seen.delete(other)
+    }
+
+    const entry = seen.get(uid) || { count: 0, day: key }
+    if (entry.count >= limit) return respond(res, failure('rate_limited', { retryAfterSeconds: secondsLeft, reason }))
+    entry.count += 1
+    seen.set(uid, entry)
+    return next()
+  }
+
+  limiter.size = () => seen.size
+  return limiter
+}
+
+module.exports = { createRateLimiter, createDailyLimiter, DAY_ZONE }

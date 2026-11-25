@@ -52,7 +52,7 @@ O validador recusa a definição **inteira**, com uma mensagem por falha (`field
 Toda mudança no que uma definição pode dizer ou na ordem que ela dá: sinal, forma, campo ou valor novo. Um leitor lê a sua `lang` e as anteriores; uma definição de `lang` maior é recusada inteira com o motivo `unknown_version` («este site lê até a versão 1: recarregue»), com teste de uma definição «do futuro». A `lang: 1` só congela quando a primeira fonte for salva (fatia 2); até lá pode mudar sem número novo.
 
 ### A rota de rascunho (fatia 3)
-`POST /api/admin/ranking-sources/draft`, atrás da porta do administrador (`guards.admin`) e de um limite próprio (`RANKING_DRAFT_CALLS_PER_HOUR`, 40 por hora). Não grava nada: salvar é do Painel, depois da prévia.
+`POST /api/admin/ranking-sources/draft`, atrás da porta do administrador (`guards.admin`) e de um limite próprio (`RANKING_DRAFT_CALLS_PER_HOUR`, 40 por hora, e um teto por dia, `RANKING_DRAFT_CALLS_PER_DAY`, 50 por dia civil de America/Sao_Paulo, com a razão `daily-draft-limit-reached` que o chat mostra). Não grava nada: salvar é do Painel, depois da prévia.
 
 | Módulo | O que é |
 |---|---|
