@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:42] decision — a análise de viabilidade é só fonte; a ordem não muda
+**Branch:** main
+
+O MJRP, sobre mudar a ordem por causa de `reports/research/2026-11-24-the-album-blender-analise-do-produto-v0.pdf`: «a análise era apenas um artefato pra salvar em source, nao muda nada do que estamos construindo por ora». A ordem segue a dele: F99 → F100 → F93; o app do celular (F78) segue planejado.
+
 ## [2026-11-25 10:15] step — arrumação: passos de preparação já cumpridos marcados com evidência no idioma (F81), no CMS (F82), no React (F83) e nas receitas (F92); o que segue aberto nas features mescladas, e por quê
 
 **Branch:** wip/close-merged-features
