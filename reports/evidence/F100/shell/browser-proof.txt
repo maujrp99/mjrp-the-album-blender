@@ -49,6 +49,8 @@ PASS chromium 1280 identity: a name typed is «not saved», with «Discard» on
 PASS chromium 1280 identity: the save goes through after the confirmation
 PASS chromium 1280 tab: the sample of the tab follows what is typed
 PASS chromium 1280 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
+PASS chromium 1280 menu: a stop moved is marked out of its saved place, and the bar sample follows
+PASS chromium 1280 menu: the order is saved from the top bar and nothing stays out of place
 PASS chromium 1280 menu: the bar sample reads the name being typed
 PASS chromium 1280 file: the download is the file of texts, with the names just saved — 199317 characters
 PASS chromium 1280 file: a file that is not the file of texts is not sent
@@ -57,7 +59,8 @@ ON THE SITE NOWShelf
 IN THE FILEInventory, from the file
 PASS chromium 1280 file: what is brought in is «not saved» until the owner saves
 PASS chromium 1280 file: the save puts it live
-PASS chromium 1280 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ Create Albums Blend Playlists Inventory, from the file ⟲
+PASS chromium 1280 the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists») — Create | Albums | Blend | Inventory, from the file | Playlists
+PASS chromium 1280 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ Create Albums Blend Inventory, from the file Playlists ⟲
 PASS chromium 1280 no console error; Apple and Spotify never asked
 PASS chromium 390 /admin is the overview, on the kit's shell, with the whole menu in the prototype's order — Overview | Texts as a file (.md) | Identity and brand | Icon and tab | Top and menu | Texts | Crate | Blend recipes | Switches · later
 PASS chromium 390 UAT-330: the bars of the app and the site's footer are not drawn on the Painel
@@ -113,6 +116,8 @@ PASS chromium 390 identity: a name typed is «not saved», with «Discard» on
 PASS chromium 390 identity: the save goes through after the confirmation
 PASS chromium 390 tab: the sample of the tab follows what is typed
 PASS chromium 390 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
+PASS chromium 390 menu: a stop moved is marked out of its saved place, and the bar sample follows
+PASS chromium 390 menu: the order is saved from the top bar and nothing stays out of place
 PASS chromium 390 menu: the bar sample reads the name being typed
 PASS chromium 390 file: the download is the file of texts, with the names just saved — 199317 characters
 PASS chromium 390 file: a file that is not the file of texts is not sent
@@ -121,7 +126,8 @@ ON THE SITE NOWShelf
 IN THE FILEInventory, from the file
 PASS chromium 390 file: what is brought in is «not saved» until the owner saves
 PASS chromium 390 file: the save puts it live
-PASS chromium 390 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ CreateAlbumsBlendPlaylistsInventory, from the file⟲ Create Albums Blend Playlists Inventory, from the file
+PASS chromium 390 the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists») — Create | Albums | Blend | Inventory, from the file | Playlists
+PASS chromium 390 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ CreateAlbumsBlendInventory, from the filePlaylists⟲ Create Albums Blend Inventory, from the file Playlists
 PASS chromium 390 no console error; Apple and Spotify never asked
 
-53 of 53 passed
+59 of 59 passed

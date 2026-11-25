@@ -189,6 +189,12 @@ async function painel(engine, width, height) {
     await page.locator('.ak-menu-btn').click({ timeout: 1000 }).catch(() => {})
     await page.locator('.ak-nav a[href="/admin/menu"]').click()
     await ready(page, 'menu')
+    // the order of the menu (TASK-05): «Inventory» one place up, saved at once in the published identity
+    await page.locator('[data-stop="inventory"] [data-act="stop-up"]').click()
+    say(`${tag} menu: a stop moved is marked out of its saved place, and the bar sample follows`, await page.locator('.cms-order-row[data-moved]').count() === 2 && (await page.locator('.cms-order').getAttribute('data-order')) === 'home albums blend inventory playlists')
+    await page.locator('.ak-top [data-act="save"]').click()
+    await page.waitForSelector('[data-identity-state="saved"]', { timeout: 10000 })
+    say(`${tag} menu: the order is saved from the top bar and nothing stays out of place`, await page.locator('.cms-order-row[data-moved]').count() === 0)
     await typeIn(page, 'shell.phone.tabInventory', 'en', 'Shelf')
     say(`${tag} menu: the bar sample reads the name being typed`, (await page.locator('[data-bar-lang="en"] li').allInnerTexts()).includes('Shelf'))
     await saveNow(page)
@@ -218,6 +224,9 @@ async function painel(engine, width, height) {
     await page.goto(SITE + '/start', { waitUntil: 'domcontentloaded' })
     await page.waitForFunction(() => document.title === 'The Album Blender · proof' && [...document.querySelectorAll('nav.ms')].some((bar) => bar.textContent.includes('Inventory, from the file')), null, { timeout: 15000 }).catch(() => {})
     const bars = await page.locator('nav.ms').allInnerTexts()
+    const stops = await page.locator('nav.ms').first().locator('.stop, a').allInnerTexts()
+    const places = stops.map((text) => text.trim()).filter(Boolean)
+    say(`${tag} the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists»)`, places.findIndex((text) => text.includes('Inventory, from the file')) >= 0 && places.findIndex((text) => text.includes('Inventory, from the file')) < places.findIndex((text) => text.includes('Playlists')), places.join(' | '))
     say(`${tag} the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab`, bars.some((bar) => bar.includes('Inventory, from the file')) && await page.title() === 'The Album Blender · proof', `${await page.title()} ¦ ${bars.join(' ').replace(/\s+/g, ' ').slice(0, 120)}`)
     say(`${tag} no console error; Apple and Spotify never asked`, real(run.errors).length === 0 && !run.net.aborted.some((host) => NEVER.includes(host)), real(run.errors).slice(0, 2).join(' ¦ '))
   } finally { await run.browser.close() }

@@ -8,11 +8,12 @@
     "//f100-recheck": "F100, the fixes of the visual recheck (2026-11-25): «Sair» at the foot of the Painel's menu leaves the app and Spotify from the Painel's own file, so the files it shares with the site export a few more names. Measured on the publication-shaped build: main script 205,438 B (+24), after the first screen 268,023 B (+8), sum 473,461 B. Ceilings by the rule: main 205,588 B, background 100,174 B so the cap is 301,437 + 72,000 + 100,174 = 473,611 B (margin 150 B each).",
     "//f94-fixes": "F94 fixes of the judge (2026-11-25, UAT-325, 326, 328, 329): the menu keeps the destination of the passage (shell/passageDestination.ts, in the main script) and the album window opens with the cover flying, the text after the first third and its shade darkening by colour (ui/albumWindow/growFromCover.ts, after the first screen). Measured on the publication-shaped build: main script 205,456 B, after the first screen 268,477 B (sum 473,933 B), react-vendor 68,691 B; ceilings by the rule: main 205,606 B, background 100,646 B so the cap is 301,437 + 72,000 + 100,646 = 474,083 B (margin 150 B each).",
     "//f94-skeleton": "F94, UAT-327 (2026-11-25, the screen of now leaves on the touch and the skeleton comes in at 150 ms): the fade of the copy on the touch, the skeleton's own entrance and «only come in» once the copy is gone are in utils/screenPassage.js, in the main script. Measured on the publication-shaped build: main script 205,849 B (+393 B), after the first screen 268,447 B (sum 474,296 B), react-vendor 68,691 B; ceilings by the rule: main 205,999 B, background 101,009 B so the cap is 301,437 + 72,000 + 101,009 = 474,446 B (margin 150 B each).",
-    "main": 205999,
+    "//f100-order": "F100 merged with main (F94 fixes) and with the order of the menu (2026-11-25, TASK-05): the app reads the published identity when it opens (services/content/publishedIdentity.js and the one validator, shared/content/identity.js, in the main script; the bars follow the order). Measured on the publication-shaped build: main script 207,159 B (+1,310 over main's 205,849), after the first screen 268,563 B (+116), sum 475,722 B. Ceilings by the rule: main 207,309 B, background 102,435 B so the cap is 301,437 + 72,000 + 102,435 = 475,872 B (margin 150 B each).",
+    "main": 207309,
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 101009,
+    "background": 102435,
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
@@ -28,8 +29,8 @@
             "VITE_USAGE_MEASUREMENT": 3
         },
         "measured": {
-            "main": 205849,
-            "afterFirstScreen": 268447
+            "main": 207159,
+            "afterFirstScreen": 268563
         }
     }
 }

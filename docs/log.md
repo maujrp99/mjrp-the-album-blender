@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:29] step — F100: a prova e o orçamento de peso depois do merge e da ordem do menu; o que falta do «Entra agora»
+**Branch:** claude/f100-admin-identity-kit
+
+Depois do merge da `main` (6a8ee8d) e da ordem do menu: a prova no navegador do Painel rodou de novo no site construído (`reports/evidence/F100/shell/browser-proof.txt`, Chromium a 1280 e 390): **59 de 59**, agora com a ordem (uma parada movida fica marcada, a ordem é salva pela barra do topo, e o app, fora do Painel, mostra as paradas na ordem salva). Apple, Spotify e o Firebase de produção bloqueados ou respondidos por dublê.
+**Orçamento de peso medido de novo, e subiu de verdade:** script principal 207.159 B (+1.310 B sobre os 205.849 B da `main`), depois da primeira tela 268.563 B (+116 B). A leitura da identidade publicada e o seu validador entram no script principal, porque as barras precisam da ordem ao abrir. Tetos pela regra (medido + 150 B): `main` 207.309 B, `background` 102.435 B. [revisável] É o maior aumento da F100; se o MJRP preferir, a leitura pode sair do script principal (o menu abriria na ordem do código e trocaria de lugar quando a leitura chegasse).
+O que a decisão «Entra agora» pediu e **ainda não entrou** (o prazo de 90 minutos desta rodada acabou na primeira fatia): as abas da página de entrada e do Painel com o envio do ícone; «Trocar pelo nome» e o envio da marca; o arquivo de texto em um passo; «Última publicação»; o selo do contador e «Nesta tela». O documento `published/identity` e a regra já trazem os campos dos títulos, do ícone e da marca; faltam as telas e a leitura (no app e na página de entrada). As issues UAT-334, UAT-335 e UAT-336 continuam `fixing`.
+
 ## [2026-11-25 13:27] step — F100 TASK-05: a ordem do menu, com o documento novo e a regra do banco em rascunho
 **Branch:** claude/f100-admin-identity-kit
 
