@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 20:41] decision — F101: o protótipo A2 de Textos aprovado; as regras do banco da F99 e da F93 publicadas
+**Branch:** main
+
+O MJRP: «1. sim .2.publicado». (1) Aprovada a A2 de Textos (a opção A com a lista ao lado no formato do índice «Nesta área» da B), registrada em `docs/specs/info-arch.md` § Protótipos aprovados com os estados que mostra. (2) Ele publicou `firestore.rules` da `main` («released rules»): `published/sources` (F99) e as chaves (F93) valem em produção.
+
 ## [2026-11-25 20:13] step — F99 e F93 publicados em produção (servidor e site)
 **Branch:** main
 

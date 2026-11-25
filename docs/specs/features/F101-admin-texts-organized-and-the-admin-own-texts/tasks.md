@@ -2,9 +2,9 @@
 **Approved**: pendente (em esboço)
 
 ## Pre-Implementation
-- [ ] a rodada de protótipo da seção Textos, com opções num comparador (`mjrp-designing-ui`), e a crítica de UX antes de ir ao MJRP
-- [ ] o MJRP aprova uma opção do protótipo
-- [ ] o MJRP põe a F101 na ordem
+- [x] a rodada de protótipo da seção Textos, com opções num comparador (`mjrp-designing-ui`), e a crítica de UX antes de ir ao MJRP · evidência: design/proposals/f101-texts/compare.html; reports/audits/2026-11-25-f101-texts-ux-audit.md, reports/audits/2026-11-25-f101-texts-a2-ux-audit.md
+- [x] o MJRP aprova uma opção do protótipo · evidência: A2 (option-a2-side-list-b-index.html), «1. sim»; info-arch.md § Protótipos aprovados
+- [x] o MJRP põe a F101 na ordem · evidência: commit c7285a8 (priority.md, Human-prioritized)
 
 ## Implementation
 - [ ] TASK-01 a navegação de Textos com hierarquia, no lugar das pílulas · implements:: REQ-01
