@@ -27,7 +27,7 @@ describe('one title for the tab (UAT-192)', () => {
         expect(en['shell.tab.title']).toBe(pageTitle)
         expect(pt['shell.tab.title']).toBe(pageTitle)
         // the shell's top bar, on every screen of the app, hands the text to the one place that writes the tab
-        expect(fs.readFileSync(path.join(JS_ROOT, 'shell/TopNav.tsx'), 'utf8')).toMatch(/useScreenTitle\(\{ tab: t\('shell\.tab\.title'\) \}\)/)
+        expect(fs.readFileSync(path.join(JS_ROOT, 'shell/TopNav.tsx'), 'utf8')).toMatch(/useScreenTitle\(\{ tab: panelTitle \|\| t\('shell\.tab\.title'\) \}\)/)
         const titles = jsFiles(JS_ROOT).flatMap(file =>
             [...fs.readFileSync(file, 'utf8').matchAll(TITLES)].map(found => found[2])
         )

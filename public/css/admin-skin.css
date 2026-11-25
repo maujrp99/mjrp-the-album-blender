@@ -377,6 +377,10 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms-image-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cms-image-acts .ak-hint, .cms-image-acts .ak-err-t { flex-basis: 100%; }
 .cms-places li { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto auto auto; }
+.cms-band { display: grid; gap: 10px; padding: 12px 0; border-top: 1px solid var(--ak-line); }
+.cms-band:first-of-type { border-top: 0; padding-top: 0; }
+.cms-band h3 { font: 600 15px var(--ak-display); }
+.cms-band .cms-editor { margin: 0; padding: 0; border: 0; }
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }
