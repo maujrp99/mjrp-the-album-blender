@@ -22,8 +22,9 @@ html.screen-passage #app { view-transition-name: app-screen; }
 @keyframes screen-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes screen-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
 
-/* a screen whose title is not shown takes the focus itself after a passage: no ring around the whole screen */
-#app[tabindex="-1"]:focus { outline: none; }
+/* a screen whose title is not shown takes the focus itself after a passage: no ring around the whole screen; nor around the title the passage
+   gave the focus to (UAT-325: Safari takes a focus given by a script after a touch as the keyboard's and drew its blue ring) */
+#app[tabindex="-1"]:focus, #app [data-passage-focus]:focus, #app [data-passage-focus]:focus-visible { outline: none; }
 
 /* the screen being left, held in view while the next one comes: nobody can touch it */
 .screen-held { pointer-events: none; }

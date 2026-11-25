@@ -36,6 +36,10 @@ describe('the stylesheets move with the numbers of utils/motion.js (F94)', () =>
         expect(reduced).toContain('::view-transition-old(app-screen), ::view-transition-new(app-screen) { animation: none; }')
     })
 
+    it('UAT-325: no ring is drawn around the title the passage gave the focus to, whatever the browser takes that focus for', () => {
+        expect(motion).toContain('#app [data-passage-focus]:focus, #app [data-passage-focus]:focus-visible { outline: none; }')
+    })
+
     it('the orange line at the top is gone from the stylesheets too', () => {
         expect(css('animations.css')).not.toContain('progress-indeterminate')
     })

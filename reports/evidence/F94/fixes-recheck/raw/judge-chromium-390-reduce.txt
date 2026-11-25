@@ -1,0 +1,38 @@
+PASS  chromium-390-reduce · way in · /home → /start: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-reduce · way in · /home → /albums: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-reduce · way in · /home → /blend: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-reduce · way in · /home → /saved-playlists: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-reduce · way in · /home → /inventory: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-reduce · the albums world is drawn (covers to touch)  12
+PASS  chromium-390-reduce · reduce · the change is a cut: no animation of the screen  []
+PASS  chromium-390-reduce · reduce · the fire does not travel
+PASS  chromium-390-reduce · no orange top line  0
+PASS  chromium-390-reduce · arrived: «O Menu de Mistura», nothing held, no passage class, #app opacity 1  {"t":911,"held":false,"skeleton":false,"h1":"O Menu de Mistura","wait":"","text":"🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":0,"focus":"H1:O Me
+PASS  chromium-390-reduce · the focus goes to the new title  H1:O Menu de Mistura
+PASS  chromium-390-reduce · real touch · the focus is on the new title, with no focus ring drawn  {"el":"H1:O Menu de Mistura","focusVisible":false,"outline":"none 3px rgba(0, 0, 0, 0)"}
+PASS  chromium-390-reduce · back: arrived at Álbuns  Todas as séries de álbuns
+PASS  chromium-390-reduce · slow · no orange top line, ever  0
+PASS  chromium-390-reduce · slow · the skeleton comes ~150 ms after the touch (real clock, 120–260 ms)  155
+PASS  chromium-390-reduce · slow · the skeleton shows the real title «Minha coleção» and «Carregando…»  {"h1":"Minha coleção","wait":"Carregando…"}
+PASS  chromium-390-reduce · slow · reduce: the bars stay still  {"bar":"eqbar waiting","moving":0}
+PASS  chromium-390-reduce · slow · the screen arrives, the skeleton gone, the bars rest  {"h1":"Minha coleção","bar":"eqbar","skelUntil":2388}
+PASS  chromium-390-reduce · fail · «Sem conexão» and «Tentar de novo» are shown  Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo
+PASS  chromium-390-reduce · fail · the bars of the stretch go flat  eqbar flat
+PASS  chromium-390-reduce · fail · nothing left mid-animation (no passage class, #app opacity 1)  {"t":1504,"held":false,"skeleton":false,"h1":"","wait":"","text":"Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar flat","barMoving":0,"focus":"DIV#app:Sem conexão\
+PASS  chromium-390-reduce · fail · «Tentar de novo» brings the screen   Suas séries de playlists
+PASS  chromium-390-reduce · double 60 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1307,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":0,"focus":"H1:Minha col
+PASS  chromium-390-reduce · double 60 ms · Playlists never drawn after the second touch
+PASS  chromium-390-reduce · double 60 ms · no animation left running at the end  0
+PASS  chromium-390-reduce · double 20 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1310,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":0,"focus":"H1:Minha col
+PASS  chromium-390-reduce · double 20 ms · Playlists never drawn after the second touch
+PASS  chromium-390-reduce · double 20 ms · no animation left running at the end  0
+PASS  chromium-390-reduce · double 160 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1304,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":0,"focus":"H1:Minha col
+PASS  chromium-390-reduce · double 160 ms · Playlists never drawn after the second touch
+PASS  chromium-390-reduce · double 160 ms · no animation left running at the end  0
+PASS  chromium-390-reduce · window · reduce: the album window does not grow
+PASS  chromium-390-reduce · window · gone after closing  0
+PASS  chromium-390-reduce · sheet · reduce: the bottom sheet does not slide
+PASS  chromium-390-reduce · sheet · gone after closing  0
+PASS  chromium-390-reduce · no «discos» in what the passage showed
+PASS  chromium-390-reduce · no error on the page
+chromium-390-reduce: 37 of 37 pass

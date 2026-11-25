@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:16] review — F94: o juiz passa os consertos das transições (pass, p0 0)
+**Branch:** fix/f94-transition-fixes
+
+Reconferência independente dos consertos (UAT-325, 326, 328, 329), Chromium e WebKit, 1280 e 390, toque real e tela lenta: verdict pass, p0 0, p1 0, p2 1 (o resto do UAT-326: a animação do fogo criada duas vezes na troca rápida, sem segunda corrida visível). O roteiro do juiz anterior passa 411 de 413; as 2 falhas são o UAT-327, aberto de propósito. Relatório `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f94-fixes.md`, evidência em `reports/evidence/F94/fixes-recheck/`. O juiz escreveu o relatório final fora do worktree (uma trava recusou a escrita); o orquestrador o trouxe para cá.
+
 ## [2026-11-25 11:07] step — os fechos de máquina das issues de agente que travavam três aceites
 **Branch:** wip/uat-machine-closures
 
@@ -86,10 +91,34 @@ O `plan.md` da F99 ganhou o desenho técnico (a linguagem, a tabela de significa
 
 O teste dourado (TASK-01c · REQ-03): a «equilibrada» escrita na linguagem dá a mesma ordem que `BalancedRankingStrategy` nos 16 álbuns da amostra dourada (`test/fixtures/ranking-source/balancedGoldenSample.js`: os 11 feitos à mão do corpus dourado mais 5 próprios), com asserções de que a amostra cobre as três listas base, empates, faixa sem posição, sem nota, sem nada e títulos iguais. Achado, não consertado: a terceira regra da classe lê `normalizedScore`, que a faixa transformada nunca tem, e nunca decide; a definição da proposta, com a pontuação como terceira chave, não dá a ordem de hoje. Os sensores (TASK-01d): validador, intérprete e leitura dos sinais sem `eval`, `Function`, `import()`, relógio nem sorteio; a página sem `unsafe-eval`; um validador só; o intérprete carregado tarde só pela porta das estratégias.
 
+## [2026-11-25 10:27] review — F94: a reconferência visual dos consertos das transições começou
+
+**Branch:** fix/f94-transition-fixes
+
+O juiz (um agente que não construiu) começou a reconferência visual independente dos consertos de UAT-325, 326, 328 e 329 no ramo. O relatório nasce com `verdict: running` em `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f94-fixes.md`.
+
+## [2026-11-25 10:25] step — F94: UAT-325, 326, 328 e 329 marcadas como consertadas; UAT-327 segue aberta
+
+**Branch:** fix/f94-transition-fixes
+
+As quatro linhas do `docs/specs/uat.md` passam a `fixed (F94)` com o commit e o teste de cada uma; falta o recheck independente do juiz. UAT-327 (a tela deixada sair no toque e o esqueleto em 150 ms) fica `fixing (F94)`: pede mudar a troca rápida de tela, que o juiz já aprovou, e não coube no prazo.
+
+## [2026-11-25 10:25] step — F94: a janela do álbum abre com a capa voando, o texto depois e opaca desde o começo (UAT-328)
+
+**Branch:** fix/f94-transition-fixes
+
+Ao abrir (`public/js/ui/albumWindow/growFromCover.ts`): uma cópia da capa da janela voa da capa tocada até o lugar dela, o texto entra depois do primeiro terço (35 %, o número do protótipo) e o fundo escurece pela cor em vez de esmaecer com a janela dentro (no celular a lista de faixas aparecia por cima da grade). Teste: `test/ui/albumWindow/growFromCover.test.ts`. Prova no navegador (Chromium e WebKit, 1280 e 390, hosts de fora bloqueados): `reports/evidence/F94/fixes/proof.txt`, que também prova UAT-325, 326 e 329. Peso remedido pela regra (`scripts/bundle-budget.json`, `//f94-fixes`). Suíte: 445 arquivos, 6166 testes passam. UAT-327 (o esqueleto em 150 ms) segue aberta.
+
 ## [2026-11-25 10:24] step — F99, fatia 1: a linguagem das fontes de ranking, o validador, a leitura dos sinais e o intérprete
 **Branch:** claude/f99-source-language
 
 A fonte de ranking própria como dados, sem tela e sem IA (TASK-01a, TASK-01b · REQ-03): a linguagem `lang: 1` e o validador único em `shared/content/rankingSource.js` (uma forma, `order`: de 1 a 6 chaves, cada uma com cadeia de sinais, sentido e o que fazer com a faixa sem dado; os sete sinais que o app já tem); a leitura dos sinais do álbum em `public/js/ranking/trackSignals.js` (sinal ausente é nulo, nunca 0); o intérprete puro em `public/js/ranking/DeclarativeRankingStrategy.js`, carregado tarde pela porta `createOwnRankingStrategy`. Uma definição inválida ou de versão maior é recusada com motivo, nunca trocada pela «equilibrada». `BalancedRankingStrategy` não foi tocada. A forma por pesos (`score`) saiu desta fatia (decisão do agente, revisável: a prova não a usa).
+
+## [2026-11-25 10:17] step — F94: o fogo da barra corre uma vez só, e a linha sob o menu fala da tela de destino (UAT-326, UAT-329)
+
+**Branch:** fix/f94-transition-fixes
+
+O menu passa a falar da tela para onde se vai até ser desenhado de novo com o endereço dela (`public/js/shell/passageDestination.ts`, usado por `BarMenu.tsx` e `TopNav.tsx`): quando a passagem terminava, a barra voltava por um instante ao endereço da tela deixada, o fogo recomeçava (na chegada da tela, ~50 ms numa tela rápida, ~140 ms sem as transições de vista, e de novo depois do esqueleto) e, no computador, as abas de Álbuns ficavam sob o menu durante a espera. Testes: `test/shell/fireTravel.test.tsx`, `test/shell/Menu.test.tsx`.
 
 ## [2026-11-25 10:15] step — arrumação: passos de preparação já cumpridos marcados com evidência no idioma (F81), no CMS (F82), no React (F83) e nas receitas (F92); o que segue aberto nas features mescladas, e por quê
 
@@ -113,6 +142,12 @@ Conferido no git o que a trava de fim de sessão listava como «mesclada e ainda
 - O principal: a «equilibrada» escrita na proposta não é a do código (a 3ª regra da classe é morta, o desempate é pela lista base) e o teste dourado não nomeia a amostra; a amostra do Painel só tem popularidade.
 - Decisões do humano: o sinal «a sua nota» numa fonte publicada é de quem gera (como hoje) ou do dono, publicado para todos.
 - O ramo pedido era `review/f99-architecture-critique`; a trava de nomes de ramo só aceita `claude/fNN-…`, então foi renomeado. A reserva da sessão moveu o card da F99 de «Priorizada» para «Em andamento».
+
+## [2026-11-25 10:12] step — F94: sem contorno no título que recebe o foco depois da troca de tela (UAT-325)
+
+**Branch:** fix/f94-transition-fixes
+
+O título da tela nova recebe o foco marcado (`data-passage-focus`, `public/js/utils/screenPassage.js`) e a folha de estilos não desenha contorno nele, nem como foco de teclado (`public/css/screen-motion.css`): o Safari desenhava o contorno azul em toda troca. Testes: `test/utils/screenPassage.test.js`, `test/utils/screenMotionCss.test.js`.
 
 ## [2026-11-25 10:07] decision — F99: as três decisões da fonte de ranking criada com IA
 **Branch:** main

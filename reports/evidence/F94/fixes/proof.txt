@@ -1,0 +1,18 @@
+chromium-1280: UAT-325 focus on H1 (marked true, :focus-visible false); outline: none 3px
+chromium-1280: UAT-326 the screen arrived at 1226 ms; runs of the fire (start ms): 10 [inset(0px 60% 0px 20%) → inset(0px 0% 0px 80%)]
+chromium-1280: UAT-329 the line under the menu while waiting: «»
+chromium-1280: UAT-328 {"window":true,"shadeOpacity":"1","shadeColour":"rgba(0, 0, 0, 0.58)","windowColour":"rgba(0, 0, 0, 0.4)","flyingCopy":true,"textOpacity":"0","animations":11}
+chromium-1280: page errors: none
+webkit-1280: UAT-325 focus on H1 (marked true, :focus-visible true); outline: none 3px
+webkit-1280: UAT-326 the screen arrived at 1227 ms; runs of the fire (start ms): 19 [inset(0px 60% 0px 20%) → inset(0px 0% 0px 80%)] | 40 [inset(0px 60% 0px 20%) → inset(0px 0% 0px 80%)]
+webkit-1280: UAT-329 the line under the menu while waiting: «»
+webkit-1280: UAT-328 {"window":true,"shadeOpacity":"1","shadeColour":"rgba(0, 0, 0, 0.58)","windowColour":"rgba(0, 0, 0, 0.4)","flyingCopy":true,"textOpacity":"0","animations":13}
+webkit-1280: page errors: none
+webkit-390: UAT-325 focus on H1 (marked true, :focus-visible true); outline: none 3px
+webkit-390: UAT-326 the screen arrived at 1217 ms; runs of the fire (start ms): 14 [inset(0px 60% 0px 20%) → inset(0px 0% 0px 80%)] | 35 [inset(0px 60% 0px 20%) → inset(0px 0% 0px 80%)]
+webkit-390: UAT-328 {"window":true,"shadeOpacity":"1","shadeColour":"rgba(0, 0, 0, 0.58)","windowColour":"rgb(16, 16, 20)","flyingCopy":true,"textOpacity":"0","animations":15}
+webkit-390: page errors: none
+chromium-390: UAT-325 focus on H1 (marked true, :focus-visible false); outline: none 3px
+chromium-390: UAT-326 the screen arrived at 1219 ms; runs of the fire (start ms): 4 [inset(0px 60% 0px 20%) → inset(0px 0% 0px 80%)]
+chromium-390: UAT-328 {"window":true,"shadeOpacity":"1","shadeColour":"rgba(0, 0, 0, 0.58)","windowColour":"rgb(16, 16, 20)","flyingCopy":true,"textOpacity":"0","animations":13}
+chromium-390: page errors: none

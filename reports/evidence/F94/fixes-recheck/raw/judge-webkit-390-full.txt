@@ -1,0 +1,48 @@
+PASS  webkit-390-full · way in · /home → /start: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  webkit-390-full · way in · /home → /albums: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  webkit-390-full · way in · /home → /blend: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  webkit-390-full · way in · /home → /saved-playlists: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  webkit-390-full · way in · /home → /inventory: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  webkit-390-full · the albums world is drawn (covers to touch)  12
+PASS  webkit-390-full · screen out: 90 ms, cubic-bezier(.4,0,1,1)  {"first":59,"name":"screen-out","pseudo":"::view-transition-old(app-screen)","target":"moving screen-passage","duration":90,"delay":0,"easing":"linear","finished":158,"state":"finished","from":{"opacity":"1","easing":"cubic-bezier(0.4, 0, 1, 1)"},"to":{"opacit
+PASS  webkit-390-full · screen in: 210 ms after 90 ms, cubic-bezier(0,0,.2,1)  {"first":59,"name":"screen-in","pseudo":"::view-transition-new(app-screen)","target":"moving screen-passage","duration":210,"delay":90,"easing":"linear","finished":358,"state":"finished","from":{"opacity":"0","transform":"scale(0.98)","easing":"cubic-bezier(0,
+PASS  webkit-390-full · screen in grows 98 % → 100 %  {"opacity":"0","transform":"scale(0.98)","easing":"cubic-bezier(0, 0, 0.2, 1)"}
+PASS  webkit-390-full · the passage ends ~300 ms after the touch (real clock, 250–420 ms)  finished at 358 ms; first seen at 59 ms
+PASS  webkit-390-full · the fire travels: 280 ms, cubic-bezier(.3,0,0,1)  {"d":280,"e":"cubic-bezier(.3,0,0,1)","from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)","fin":"cancelled@41"}
+PASS  webkit-390-full · the fire runs on the real clock until ~280 ms after the touch (±80 ms)  fire seen from 26 to 326 ms (10 frames)
+PASS  webkit-390-full · no orange top line  0
+PASS  webkit-390-full · arrived: «O Menu de Mistura», nothing held, no passage class, #app opacity 1  {"t":926,"held":false,"skeleton":false,"h1":"O Menu de Mistura","wait":"","text":"🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":4,"focus":"H1:O Me
+PASS  webkit-390-full · the focus goes to the new title  H1:O Menu de Mistura
+PASS  webkit-390-full · real touch · the focus is on the new title, with no focus ring drawn  {"el":"H1:O Menu de Mistura","focusVisible":true,"outline":"none 3px rgba(0, 0, 0, 0)"}
+PASS  webkit-390-full · back: the same passage (90 / 210 ms)  {"first":26,"name":"screen-in","pseudo":"::view-transition-new(app-screen)","target":"moving screen-passage","duration":210,"delay":90,"easing":"linear","finished":360,"state":"finished","from":{"opacity":"0","transform":"scale(0.98)","easing":"cubic-bezier(0,
+PASS  webkit-390-full · back: the fire runs back (Mistura → Álbuns)  ["inset(0px 40%)","inset(0px 60% 0px 20%)"]
+PASS  webkit-390-full · back: arrived at Álbuns  Todas as séries de álbuns
+PASS  webkit-390-full · slow · no orange top line, ever  0
+PASS  webkit-390-full · slow · the skeleton comes ~150 ms after the touch (real clock, 120–260 ms)  217
+PASS  webkit-390-full · slow · the skeleton shows the real title «Minha coleção» and «Carregando…»  {"h1":"Minha coleção","wait":"Carregando…"}
+PASS  webkit-390-full · slow · the lit bars move while waiting  {"bar":"eqbar waiting","moving":13}
+PASS  webkit-390-full · slow · the screen arrives, the skeleton gone, the bars rest  {"h1":"Minha coleção","bar":"eqbar","skelUntil":2385}
+PASS  webkit-390-full · slow · the screen takes the skeleton's place fading in 150 ms  [[150,2420,2586]]
+PASS  webkit-390-full · fail · «Sem conexão» and «Tentar de novo» are shown  Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo
+PASS  webkit-390-full · fail · the bars of the stretch go flat  eqbar flat
+PASS  webkit-390-full · fail · nothing left mid-animation (no passage class, #app opacity 1)  {"t":1500,"held":false,"skeleton":false,"h1":"","wait":"","text":"Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar flat","barMoving":0,"focus":"DIV#app:Sem conexão\
+PASS  webkit-390-full · fail · «Tentar de novo» brings the screen   Suas séries de playlists
+PASS  webkit-390-full · double 60 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1316,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":4,"focus":"H1:Minha col
+PASS  webkit-390-full · double 60 ms · Playlists never drawn after the second touch
+PASS  webkit-390-full · double 60 ms · no animation left running at the end  0
+PASS  webkit-390-full · double 20 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1332,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":4,"focus":"H1:Minha col
+PASS  webkit-390-full · double 20 ms · Playlists never drawn after the second touch
+PASS  webkit-390-full · double 20 ms · no animation left running at the end  0
+PASS  webkit-390-full · double 160 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1320,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":4,"focus":"H1:Minha col
+PASS  webkit-390-full · double 160 ms · Playlists never drawn after the second touch
+PASS  webkit-390-full · double 160 ms · no animation left running at the end  0
+PASS  webkit-390-full · window · the album window grows: 280 ms, cubic-bezier(.3,0,0,1)  {"d":280,"e":"cubic-bezier(.3,0,0,1)","from":{"clipPath":"inset(229px 201px 442px 16px round 10px)","easing":"linear"},"target":"modal-container glass-panel max-w-5xl w-full mx-4 ","fin":306}
+PASS  webkit-390-full · window · it closes back in 220 ms, cubic-bezier(.3,0,.8,.15)  {"d":220,"e":"cubic-bezier(.3,0,.8,.15)","to":{"clipPath":"inset(249px 201px 422px 16px round 10px)","easing":"linear"},"target":"modal-container glass-panel max-w-5xl w-full mx-4 "}
+PASS  webkit-390-full · window · gone after closing  0
+PASS  webkit-390-full · sheet · the bottom sheet rises in 280 ms, cubic-bezier(.3,0,0,1)  {"d":280,"e":"cubic-bezier(.3,0,0,1)","name":"sheet-slide-in","fin":315}
+PASS  webkit-390-full · sheet · it ends ~280 ms after the touch (real clock, ±100 ms)  315
+PASS  webkit-390-full · sheet · it falls in 200 ms, cubic-bezier(.3,0,1,1)  {"d":200,"e":"cubic-bezier(.3,0,1,1)","name":"sheet-slide-out","fin":"cancelled@203"}
+PASS  webkit-390-full · sheet · gone after closing  0
+PASS  webkit-390-full · no «discos» in what the passage showed
+PASS  webkit-390-full · no error on the page
+webkit-390-full: 47 of 47 pass

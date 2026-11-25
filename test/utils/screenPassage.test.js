@@ -194,6 +194,8 @@ describe('the passage between the screens (F94)', () => {
 
         await passage.begin(app, '/blend', () => { }).arrive(screen('<h1>The Blending Menu</h1>'))
         expect(document.activeElement).toBe(app.querySelector('h1'))
+        // UAT-325: the title the passage gave the focus to is marked, so the stylesheet draws no ring around it (Safari drew its blue one)
+        expect(app.querySelector('h1').hasAttribute('data-passage-focus')).toBe(true)
         await vi.advanceTimersByTimeAsync(40)
         const announcer = document.getElementById('screen-announcer')
         expect(announcer.getAttribute('aria-live')).toBe('polite')
@@ -204,6 +206,7 @@ describe('the passage between the screens (F94)', () => {
         await passage.begin(app, '/albums', () => { }).arrive(screen('<h1>All Albums Series</h1>'))
         await passage.begin(app, '/blend', () => { }).arrive(() => { app.innerHTML = '<h1 hidden>Blend</h1>'; app.querySelector('h1').checkVisibility = () => false; return true })
         expect(document.activeElement).toBe(app)
+        expect(app.hasAttribute('data-passage-focus')).toBe(false)
     })
 
     it('a title drawn after the screen arrived (the screen read what it shows first) takes the focus from the screen', async () => {
