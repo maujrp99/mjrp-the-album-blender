@@ -16,6 +16,8 @@
  *   PAID_ROUTES_ALLOW_ANONYMOUS=true  lets guests use the paid routes
  *   PAID_CALLS_PER_HOUR, COSTLY_CALLS_PER_HOUR, VALUE_CALLS_PER_HOUR   the limits per person (defaults 60, 900 and 900)
  *   TRANSLATE_CALLS_PER_HOUR          the limit of the administrator's translations (default 120)
+ *   RANKING_DRAFT_CALLS_PER_HOUR      the limit of the ranking sources the administrator drafts with the AI (default 40),
+ *                                     counted after the door and on top of the limit above (F99)
  *   ADMIN_CHECKS_PER_HOUR             the limit of knocks on the administrator's door per signed-in person, counted before
  *                                     the record is read (default 600)
  *   FIREBASE_PROJECT_ID               the project whose logins are accepted
@@ -58,15 +60,21 @@ function buildGuards (env = {}, { fetchKeys = fetchGoogleKeys, logger = console,
     createRateLimiter({ limit: positiveNumber(env.TRANSLATE_CALLS_PER_HOUR, 120), windowMs: HOUR_MS, reason: 'too-many-requests' })
   ]
 
+  // The draft of a ranking source spends the AI key with the larger model: a limit of its own, after the door (F99, REQ-03)
+  const rankingDraft = [
+    createRateLimiter({ limit: positiveNumber(env.RANKING_DRAFT_CALLS_PER_HOUR, 40), windowMs: HOUR_MS, reason: 'too-many-requests' })
+  ]
+
   if (env.REQUIRE_SIGN_IN === 'false') {
     if (logger && logger.warn) logger.warn('Sign-in is NOT required on the paid routes (REQUIRE_SIGN_IN=false). Never in production.')
     const open = (req, res, next) => next()
-    return { paid: [open], costly: [open], value: [open], admin, required: false }
+    return { paid: [open], costly: [open], value: [open], admin, rankingDraft, required: false }
   }
 
   return {
     required: true,
     admin,
+    rankingDraft,
     paid: [
       requireUser({ verifier, allowAnonymous: env.PAID_ROUTES_ALLOW_ANONYMOUS === 'true', logger }),
       createRateLimiter({ limit: positiveNumber(env.PAID_CALLS_PER_HOUR, 60), windowMs: HOUR_MS })

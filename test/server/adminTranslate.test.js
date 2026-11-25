@@ -505,7 +505,9 @@ describe('the server with no key for the translation', () => {
         expect(door).toBeGreaterThan(-1)
         expect(routes).toBeGreaterThan(door)
         expect(readFileSync(require.resolve('../../server/routes/admin.js'), 'utf8')).toContain("router.post('/admin/translate'")
-        const translator = readFileSync(require.resolve('../../server/lib/translation/claudeTranslator.js'), 'utf8')
+        // the call to Claude is one file's (F99 asks through it too): the translator itself no longer knows the SDK
+        expect(readFileSync(require.resolve('../../server/lib/translation/claudeTranslator.js'), 'utf8')).not.toMatch(/@anthropic-ai\/sdk'\)/)
+        const translator = readFileSync(require.resolve('../../server/lib/claude/claudeMessages.js'), 'utf8')
         // one `require` of the SDK, inside the function that builds the client (never at the top of the file)
         expect(translator.match(/require\('@anthropic-ai\/sdk'\)/g)).toHaveLength(1)
         expect(translator).toMatch(/function clientFor \(key\) \{\n\s+if \(!Anthropic\) Anthropic = require\('@anthropic-ai\/sdk'\)/)

@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:29] step — F99 fatia 3: a rota de rascunho de fonte de ranking com IA, no servidor (TASK-03a a 03c)
+
+**Branch:** claude/f99-ai-draft-route
+
+`POST /api/admin/ranking-sources/draft`: só o administrador, com limite próprio (40 por hora) e limites de tamanho. A IA (API da Claude, modelo `claude-opus-5-5`, saída estruturada) propõe uma definição em `lang: 1`; o validador único julga o rascunho enviado e a resposta; volta a definição válida com a explicação, ou a recusa com os motivos; nada é gravado. A chamada à Claude passa a morar num arquivo só (`server/lib/claude/claudeMessages.js`), que a tradução da F82 também usa; o segredo é o mesmo (`ANTHROPIC_API_KEY`), nunca lido nem escrito aqui. Testes com a IA simulada: `test/server/adminRankingSourceDraft.test.js`; suíte inteira verde (451 arquivos, 6339 testes). O servidor não foi publicado. Decisão de custo que fica com o MJRP: o modelo padrão é maior que o da tradução (`RANKING_DRAFT_MODEL` troca).
+
 ## [2026-11-25 11:05] review — reconferência visual independente da F99 slice 1: nenhuma tela muda (pass, p0 0)
 
 **Branch:** claude/f99-source-language
