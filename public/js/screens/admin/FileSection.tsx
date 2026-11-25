@@ -4,8 +4,8 @@
  * text is checked by the site's own rule (the one «Textos» uses); a key the site does not have, or a line that cannot be
  * read, stays out and says why; a text that changed in the file AND on the site since the download asks which one stays.
  *
- * What the owner accepts becomes changes NOT SAVED of the Painel, the same as if typed in «Textos»: the save bar below puts
- * them live after its confirmation, with «Descartar» and the conflict of versions. Nothing reaches the site without that.
+ * «Pôr no ar N mudanças» saves what the owner accepted in ONE step (the review is the confirmation), through the Painel's own
+ * save: the same check, and the same conflict of versions when another device saved in between. Nothing else reaches the site.
  */
 import { useMemo, useState } from 'react'
 import { t, tPlural } from '../../i18n/t.js'
@@ -28,7 +28,7 @@ const contentOf = (file: File): Promise<string> => new Promise((resolve, reject)
     reader.readAsText(file)
 })
 
-type Sent = { step: 'none' } | { step: 'refused'; name: string } | { step: 'review'; name: string; review: FileReview } | { step: 'applied'; count: number }
+type Sent = { step: 'none' } | { step: 'refused'; name: string } | { step: 'review'; name: string; review: FileReview } | { step: 'sent'; count: number }
 type Pick2 = 'site' | 'file'
 const idOf = (change: FileChange): string => `${change.key}@${change.locale}`
 
@@ -114,20 +114,21 @@ export function FileUpload({ panel, deps }: { panel: Panel; deps: FileDeps }) {
     const apply = () => {
         if (sent.step !== 'review') return
         const going = sent.review.changes.filter((change) => !change.both || picks[idOf(change)] === 'file')
-        for (const change of going) panel.edit(change.key, change.locale, change.file)
-        setSent({ step: 'applied', count: going.length })
+        // one step, as approved (MDF-03): the review above is the confirmation; the save is the Painel's own (the check, the conflict of versions)
+        panel.publish(going.map((change) => ({ key: change.key, locale: change.locale, text: change.file })))
+        setSent({ step: 'sent', count: going.length })
     }
 
     return (
         <div data-block="file-upload">
-            {unsaved > 0 && sent.step !== 'applied' && <div className="ak-notice warn" role="status" data-file="save-first">{tPlural('admin.file.saveFirst', unsaved, { count: unsaved })}</div>}
+            {unsaved > 0 && sent.step !== 'sent' && <div className="ak-notice warn" role="status" data-file="save-first">{tPlural('admin.file.saveFirst', unsaved, { count: unsaved })}</div>}
             <label className="ak-btn pri" data-act="file-upload" aria-disabled={unsaved > 0 || undefined}>
                 {t('admin.file.upload.go')}
                 <input type="file" className="ak-vh" accept=".md,text/markdown,text/plain" disabled={unsaved > 0}
                     onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; if (file) void read(file) }} />
             </label>
             {sent.step === 'refused' && <div className="ak-notice err" role="alert" data-file="refused"><b>{t('admin.file.notSent.title')}</b> {t('admin.file.notSent.body', { name: sent.name })}</div>}
-            {sent.step === 'applied' && <div className="ak-notice" role="status" data-file="applied">{tPlural('admin.file.applied', sent.count, { count: sent.count })}</div>}
+            {sent.step === 'sent' && panel.save.step === 'saved' && <div className="ak-notice" role="status" data-file="done">{tPlural('admin.file.done', sent.count, { count: sent.count })}</div>}
             {sent.step === 'review' && <Review sent={sent} picks={picks} onPick={(id, pick) => setPicks((now) => ({ ...now, [id]: pick }))} onApply={apply} onCancel={() => setSent({ step: 'none' })} />}
         </div>
     )

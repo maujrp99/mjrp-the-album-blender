@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:36] step — F100: o arquivo de texto em um passo, «Pôr no ar N mudanças» (UAT-335)
+**Branch:** claude/f100-admin-identity-kit
+
+O arquivo de texto em um passo, como aprovado (MDF-03, MDF-08; UAT-335): depois de enviar o arquivo e ver «O que muda», o botão é **«Pôr no ar N mudanças»** e grava na hora, sem uma segunda confirmação (a revisão é a confirmação). A gravação é a do próprio Painel (`usePanel.publish`): a mesma conferência de cada texto e o mesmo conflito de versões se outro aparelho salvou no meio; no fim, «N textos no ar. O arquivo que você baixou antes ficou velho: baixe de novo antes de mudar outra vez». Continua valendo: com mudança não salva no Painel não se envia arquivo; um texto «mudou nos dois lados» pede a escolha antes; os recusados ficam de fora com o porquê.
+Conferido: `test/screens/admin/FileSection.test.tsx` (o passo único, o conflito depois do envio); `test/screens/admin`, `test/architecture` e `test/i18n` passando (648); typecheck e eslint sem erro.
+
 ## [2026-11-25 13:35] step — F100: «Nesta tela» nas telas novas e o selo do contador no menu (UAT-336)
 **Branch:** claude/f100-admin-identity-kit
 

@@ -108,7 +108,7 @@ describe('«Texto em arquivo (.md)» in the Painel (F100, REQ-04)', () => {
         expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('0')
     })
 
-    it('shows what changes and what is refused; what the owner brings in is saved only after the confirmation', async () => {
+    it('shows what changes and what is refused; «Put N changes live» saves them in one step, and nothing is saved before it (UAT-335; MDF-03, MDF-08)', async () => {
         const { app, click, send, props } = await show()
         await send('album-blender-texts.md', edited('albums.title', 'pt', 'Álbuns', 'Os álbuns') + '\n### ghost.key\n- en: "Boo"\n')
         expect(app.querySelector('[data-block="file-review"] header p')?.textContent).toContain('1 text changes')
@@ -116,13 +116,23 @@ describe('«Texto em arquivo (.md)» in the Painel (F100, REQ-04)', () => {
         expect(app.querySelector('[data-change="albums.title@pt"] ins')?.textContent).toBe('Os álbuns')
         expect([...app.querySelectorAll('[data-refused-reason]')].map((entry) => entry.getAttribute('data-refused-reason'))).toEqual(['unknown_key'])
         expect(props.store.saves).toEqual([])
+        expect(app.querySelector('[data-act="file-apply"]')?.textContent).toBe('Put 1 change live')
         await click('[data-act="file-apply"]')
-        expect(app.querySelector('[data-file="applied"]')).not.toBeNull()
-        expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('1')
-        expect(props.store.saves).toEqual([])
-        await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'albums.title': 'Os álbuns' } }])
+        expect(app.querySelector('[data-state="confirm"]')).toBeNull() // no second confirmation: the review was it
+        expect(app.querySelector('[data-file="done"]')?.textContent).toContain('1 text live. The file you downloaded before is old now')
+        expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('0')
+        expect(app.querySelector('[data-block="file-review"]')).toBeNull()
+    })
+
+    it('a text of the file that breaks the rule of the site never reaches the save, and a save another device beat comes back as the conflict of always', async () => {
+        const conflict = async () => ({ status: 'conflict' as const, rev: 6, texts: { 'albums.title': 'Álbuns de outro' }, conflicts: [{ key: 'albums.title', loaded: null, other: 'Álbuns de outro', yours: 'Os álbuns' }] })
+        const { app, click, send, props } = await show({ answer: conflict })
+        await send('album-blender-texts.md', edited('albums.title', 'pt', 'Álbuns', 'Os álbuns'))
+        await click('[data-act="file-apply"]')
+        expect(props.store.saves).toHaveLength(1)
+        expect(app.querySelector('[data-state="conflict"]')).not.toBeNull()
+        expect(app.querySelector('[data-file="done"]')).toBeNull()
     })
 
     it('a text changed on both sides asks which one stays, and nothing is brought in before the choice', async () => {

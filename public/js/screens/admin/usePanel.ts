@@ -118,6 +118,8 @@ export interface Panel {
     back: () => void
     confirm: () => void
     approve: (keys: readonly string[]) => void
+    /** Puts these texts on the screen and saves them at once, through the same check and the same conflict as a save (the file of texts, whose review is the confirmation). */
+    publish: (changes: ReadonlyArray<{ key: string; locale: Locale; text: string }>) => void
     resolve: (choice: 'mine' | 'theirs') => void
 }
 
@@ -172,11 +174,11 @@ export function usePanel(deps: PanelDeps): Panel {
         }
     }
 
-    const checked = (edits: Edits, approving: string[]) => {
+    const checked = (edits: Edits, approving: string[], now: KitValues = values) => {
         if (!stored) return
         const bad = invalidEdits(deps, stored, edits)
         if (bad.length) setSave({ step: 'invalid', count: bad.length })
-        else void run(stored, values, edits, approving)
+        else void run(stored, now, edits, approving)
     }
 
     return {
@@ -188,6 +190,12 @@ export function usePanel(deps: PanelDeps): Panel {
         askSave: () => setSave({ step: 'confirm' }),
         back: () => setSave({ step: 'idle' }),
         confirm: () => { if (stored) checked(forSave(stored, saved, values), []) },
+        publish: (changes) => {
+            if (!stored || !changes.length) return
+            const next = changes.reduce((now, change) => withEdit(now, change.key, change.locale, change.text), values)
+            setValues(next)
+            checked(forSave(stored, saved, next), [], next)
+        },
         approve: (keys) => {
             const waiting = keys.filter((key) => isPending(values, key) && textOf(values, key, 'pt'))
             if (stored && waiting.length) checked({ en: {}, pt: forSave(stored, saved, values, waiting).pt }, waiting)
