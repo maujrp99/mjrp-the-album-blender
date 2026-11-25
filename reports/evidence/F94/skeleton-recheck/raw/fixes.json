@@ -1,0 +1,4049 @@
+{
+ "chromium-1280": {
+  "fast Álbuns→Mistura": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 76,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 0.40000009536743164,
+     "until": 76
+    },
+    {
+     "id": 2,
+     "seenAt": 110,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 376
+    }
+   ],
+   "lit": [
+    [
+     8,
+     "/albums"
+    ],
+    [
+     76,
+     "/blend"
+    ]
+   ],
+   "sub": [
+    [
+     8,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     76,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     8,
+     null
+    ],
+    [
+     76,
+     "inset(0px 59.9998% 0px 20.0002%)"
+    ],
+    [
+     110,
+     "inset(0px 59.5861% 0px 20.4139%)"
+    ],
+    [
+     126,
+     "inset(0px 57.8631% 0px 22.1369%)"
+    ],
+    [
+     142,
+     "inset(0px 53.7144% 0px 26.2856%)"
+    ],
+    [
+     159,
+     "inset(0px 49.6744% 0px 30.3256%)"
+    ],
+    [
+     174,
+     "inset(0px 47.0194% 0px 32.9806%)"
+    ],
+    [
+     192,
+     "inset(0px 45.1943% 0px 34.8057%)"
+    ],
+    [
+     209,
+     "inset(0px 43.8605% 0px 36.1395%)"
+    ],
+    [
+     226,
+     "inset(0px 42.8558% 0px 37.1442%)"
+    ],
+    [
+     240,
+     "inset(0px 42.0756% 0px 37.9244%)"
+    ],
+    [
+     259,
+     "inset(0px 41.4731% 0px 38.5269%)"
+    ],
+    [
+     275,
+     "inset(0px 41.0039% 0px 38.9961%)"
+    ],
+    [
+     291,
+     "inset(0px 40.646% 0px 39.354%)"
+    ],
+    [
+     308,
+     "inset(0px 40.3806% 0px 39.6194%)"
+    ],
+    [
+     325,
+     "inset(0px 40.1942% 0px 39.8058%)"
+    ],
+    [
+     342,
+     "inset(0px 40.0738% 0px 39.9262%)"
+    ],
+    [
+     359,
+     "inset(0px 40.0123% 0px 39.9877%)"
+    ],
+    [
+     376,
+     "inset(0px 40%)"
+    ],
+    [
+     393,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "O Menu de Mistura"
+  },
+  "fast Mistura→Álbuns": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 79,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 0.30000007152557373,
+     "until": 79
+    },
+    {
+     "id": 2,
+     "seenAt": 101,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 365
+    }
+   ],
+   "lit": [
+    [
+     15,
+     "/blend"
+    ],
+    [
+     79,
+     "/albums"
+    ]
+   ],
+   "sub": [
+    [
+     15,
+     ""
+    ],
+    [
+     79,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ]
+   ],
+   "clip": [
+    [
+     15,
+     null
+    ],
+    [
+     79,
+     "inset(0px 40.0001% 0px 39.9999%)"
+    ],
+    [
+     101,
+     "inset(0px 40.4087% 0px 39.5913%)"
+    ],
+    [
+     114,
+     "inset(0px 42.1287% 0px 37.8713%)"
+    ],
+    [
+     131,
+     "inset(0px 46.2433% 0px 33.7567%)"
+    ],
+    [
+     148,
+     "inset(0px 50.3162% 0px 29.6838%)"
+    ],
+    [
+     165,
+     "inset(0px 52.9614% 0px 27.0386%)"
+    ],
+    [
+     181,
+     "inset(0px 54.792% 0px 25.208%)"
+    ],
+    [
+     198,
+     "inset(0px 56.1293% 0px 23.8707%)"
+    ],
+    [
+     217,
+     "inset(0px 57.1417% 0px 22.8583%)"
+    ],
+    [
+     230,
+     "inset(0px 57.9183% 0px 22.0817%)"
+    ],
+    [
+     248,
+     "inset(0px 58.5253% 0px 21.4747%)"
+    ],
+    [
+     265,
+     "inset(0px 58.9949% 0px 21.0051%)"
+    ],
+    [
+     279,
+     "inset(0px 59.3512% 0px 20.6488%)"
+    ],
+    [
+     298,
+     "inset(0px 59.6175% 0px 20.3825%)"
+    ],
+    [
+     314,
+     "inset(0px 59.8054% 0px 20.1946%)"
+    ],
+    [
+     331,
+     "inset(0px 59.9254% 0px 20.0746%)"
+    ],
+    [
+     348,
+     "inset(0px 59.9876% 0px 20.0124%)"
+    ],
+    [
+     365,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     382,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "Todas as séries de álbuns"
+  },
+  "slow 1200 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 74,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 358
+    }
+   ],
+   "lit": [
+    [
+     8,
+     "/albums"
+    ],
+    [
+     74,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     8,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     74,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     8,
+     null
+    ],
+    [
+     74,
+     "inset(0px 59.9997% 0px 20.0003%)"
+    ],
+    [
+     90,
+     "inset(0px 58.9424% 0px 21.0576%)"
+    ],
+    [
+     108,
+     "inset(0px 54.2095% 0px 25.7905%)"
+    ],
+    [
+     124,
+     "inset(0px 42.1356% 0px 37.8644%)"
+    ],
+    [
+     141,
+     "inset(0px 29.7086% 0px 50.2914%)"
+    ],
+    [
+     158,
+     "inset(0px 21.5511% 0px 58.4489%)"
+    ],
+    [
+     173,
+     "inset(0px 15.9337% 0px 64.0663%)"
+    ],
+    [
+     190,
+     "inset(0px 11.8433% 0px 68.1567%)"
+    ],
+    [
+     207,
+     "inset(0px 8.75202% 0px 71.248%)"
+    ],
+    [
+     225,
+     "inset(0px 6.38244% 0px 73.6176%)"
+    ],
+    [
+     240,
+     "inset(0px 4.53069% 0px 75.4693%)"
+    ],
+    [
+     258,
+     "inset(0px 3.09744% 0px 76.9026%)"
+    ],
+    [
+     274,
+     "inset(0px 2.0084% 0px 77.9916%)"
+    ],
+    [
+     291,
+     "inset(0px 1.19278% 0px 78.8072%)"
+    ],
+    [
+     307,
+     "inset(0px 0.617467% 0px 79.3825%)"
+    ],
+    [
+     324,
+     "inset(0px 0.242182% 0px 79.7578%)"
+    ],
+    [
+     340,
+     "inset(0px 0.0445975% 0px 79.9554%)"
+    ],
+    [
+     358,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     375,
+     null
+    ]
+   ],
+   "skeletonFrom": 225,
+   "skeletonUntil": 1274,
+   "title": "Minha coleção"
+  },
+  "slow 2400 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 81,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 363
+    }
+   ],
+   "lit": [
+    [
+     13,
+     "/albums"
+    ],
+    [
+     81,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     13,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     81,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     13,
+     null
+    ],
+    [
+     81,
+     "inset(0px 59.9997% 0px 20.0003%)"
+    ],
+    [
+     97,
+     "inset(0px 58.9472% 0px 21.0528%)"
+    ],
+    [
+     115,
+     "inset(0px 54.178% 0px 25.822%)"
+    ],
+    [
+     131,
+     "inset(0px 42.2514% 0px 37.7486%)"
+    ],
+    [
+     148,
+     "inset(0px 29.7292% 0px 50.2708%)"
+    ],
+    [
+     164,
+     "inset(0px 21.5247% 0px 58.4753%)"
+    ],
+    [
+     181,
+     "inset(0px 15.915% 0px 64.085%)"
+    ],
+    [
+     198,
+     "inset(0px 11.8505% 0px 68.1495%)"
+    ],
+    [
+     215,
+     "inset(0px 8.75751% 0px 71.2425%)"
+    ],
+    [
+     232,
+     "inset(0px 6.37416% 0px 73.6258%)"
+    ],
+    [
+     248,
+     "inset(0px 4.52426% 0px 75.4757%)"
+    ],
+    [
+     265,
+     "inset(0px 3.09999% 0px 76.9%)"
+    ],
+    [
+     281,
+     "inset(0px 2.00465% 0px 77.9953%)"
+    ],
+    [
+     297,
+     "inset(0px 1.19418% 0px 78.8058%)"
+    ],
+    [
+     313,
+     "inset(0px 0.615602% 0px 79.3844%)"
+    ],
+    [
+     331,
+     "inset(0px 0.242757% 0px 79.7572%)"
+    ],
+    [
+     348,
+     "inset(0px 0.0448344% 0px 79.9552%)"
+    ],
+    [
+     363,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     382,
+     null
+    ]
+   ],
+   "skeletonFrom": 232,
+   "skeletonUntil": 2481,
+   "title": "Minha coleção"
+  },
+  "slowPlaylists": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 83,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 20% 0px 60%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 365
+    }
+   ],
+   "lit": [
+    [
+     16,
+     "/albums"
+    ],
+    [
+     83,
+     "/saved-playlists"
+    ]
+   ],
+   "sub": [
+    [
+     16,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     83,
+     "SalvasNovasSéries"
+    ]
+   ],
+   "clip": [
+    [
+     16,
+     null
+    ],
+    [
+     83,
+     "inset(0px 59.9998% 0px 20.0002%)"
+    ],
+    [
+     99,
+     "inset(0px 59.2968% 0px 20.7032%)"
+    ],
+    [
+     116,
+     "inset(0px 56.1142% 0px 23.8858%)"
+    ],
+    [
+     131,
+     "inset(0px 48.1595% 0px 31.8405%)"
+    ],
+    [
+     149,
+     "inset(0px 39.8138% 0px 40.1862%)"
+    ],
+    [
+     166,
+     "inset(0px 34.3461% 0px 45.6539%)"
+    ],
+    [
+     183,
+     "inset(0px 30.6074% 0px 49.3926%)"
+    ],
+    [
+     198,
+     "inset(0px 27.8984% 0px 52.1016%)"
+    ],
+    [
+     216,
+     "inset(0px 25.8368% 0px 54.1632%)"
+    ],
+    [
+     233,
+     "inset(0px 24.2566% 0px 55.7434%)"
+    ],
+    [
+     249,
+     "inset(0px 23.0218% 0px 56.9782%)"
+    ],
+    [
+     266,
+     "inset(0px 22.066% 0px 57.934%)"
+    ],
+    [
+     283,
+     "inset(0px 21.3359% 0px 58.6641%)"
+    ],
+    [
+     299,
+     "inset(0px 20.7957% 0px 59.2043%)"
+    ],
+    [
+     316,
+     "inset(0px 20.4101% 0px 59.5899%)"
+    ],
+    [
+     333,
+     "inset(0px 20.1617% 0px 59.8383%)"
+    ],
+    [
+     349,
+     "inset(0px 20.0298% 0px 59.9702%)"
+    ],
+    [
+     365,
+     "inset(0px 20% 0px 60%)"
+    ],
+    [
+     383,
+     null
+    ]
+   ],
+   "skeletonFrom": 233,
+   "skeletonUntil": 1583,
+   "title": "Suas séries de playlists"
+  },
+  "slowFromPlaylists": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 80,
+     "from": "inset(0px 20% 0px 60%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 364
+    }
+   ],
+   "lit": [
+    [
+     14,
+     "/saved-playlists"
+    ],
+    [
+     80,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     14,
+     "SalvasNovasSéries"
+    ],
+    [
+     80,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     14,
+     null
+    ],
+    [
+     80,
+     "inset(0px 19.9998% 0px 60.0002%)"
+    ],
+    [
+     97,
+     "inset(0px 19.644% 0px 60.356%)"
+    ],
+    [
+     114,
+     "inset(0px 18.0424% 0px 61.9576%)"
+    ],
+    [
+     131,
+     "inset(0px 14.0245% 0px 65.9755%)"
+    ],
+    [
+     148,
+     "inset(0px 9.88839% 0px 70.1116%)"
+    ],
+    [
+     164,
+     "inset(0px 7.16085% 0px 72.8392%)"
+    ],
+    [
+     181,
+     "inset(0px 5.30445% 0px 74.6956%)"
+    ],
+    [
+     198,
+     "inset(0px 3.9427% 0px 76.0573%)"
+    ],
+    [
+     214,
+     "inset(0px 2.91885% 0px 77.0812%)"
+    ],
+    [
+     231,
+     "inset(0px 2.1203% 0px 77.8797%)"
+    ],
+    [
+     248,
+     "inset(0px 1.50789% 0px 78.4921%)"
+    ],
+    [
+     262,
+     "inset(0px 1.03068% 0px 78.9693%)"
+    ],
+    [
+     281,
+     "inset(0px 0.666216% 0px 79.3338%)"
+    ],
+    [
+     298,
+     "inset(0px 0.396601% 0px 79.6034%)"
+    ],
+    [
+     314,
+     "inset(0px 0.204204% 0px 79.7958%)"
+    ],
+    [
+     331,
+     "inset(0px 0.0803218% 0px 79.9197%)"
+    ],
+    [
+     346,
+     "inset(0px 0.0146993% 0px 79.9853%)"
+    ],
+    [
+     364,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     382,
+     null
+    ]
+   ],
+   "skeletonFrom": 231,
+   "skeletonUntil": 1581,
+   "title": "Minha coleção"
+  },
+  "slow Playlists→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 80,
+     "from": "inset(0px 20% 0px 60%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 364
+    }
+   ],
+   "lit": [
+    [
+     14,
+     "/saved-playlists"
+    ],
+    [
+     80,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     14,
+     "SalvasNovasSéries"
+    ],
+    [
+     80,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     14,
+     null
+    ],
+    [
+     80,
+     "inset(0px 19.9998% 0px 60.0002%)"
+    ],
+    [
+     97,
+     "inset(0px 19.644% 0px 60.356%)"
+    ],
+    [
+     114,
+     "inset(0px 18.0424% 0px 61.9576%)"
+    ],
+    [
+     131,
+     "inset(0px 14.0245% 0px 65.9755%)"
+    ],
+    [
+     148,
+     "inset(0px 9.88839% 0px 70.1116%)"
+    ],
+    [
+     164,
+     "inset(0px 7.16085% 0px 72.8392%)"
+    ],
+    [
+     181,
+     "inset(0px 5.30445% 0px 74.6956%)"
+    ],
+    [
+     198,
+     "inset(0px 3.9427% 0px 76.0573%)"
+    ],
+    [
+     214,
+     "inset(0px 2.91885% 0px 77.0812%)"
+    ],
+    [
+     231,
+     "inset(0px 2.1203% 0px 77.8797%)"
+    ],
+    [
+     248,
+     "inset(0px 1.50789% 0px 78.4921%)"
+    ],
+    [
+     262,
+     "inset(0px 1.03068% 0px 78.9693%)"
+    ],
+    [
+     281,
+     "inset(0px 0.666216% 0px 79.3338%)"
+    ],
+    [
+     298,
+     "inset(0px 0.396601% 0px 79.6034%)"
+    ],
+    [
+     314,
+     "inset(0px 0.204204% 0px 79.7958%)"
+    ],
+    [
+     331,
+     "inset(0px 0.0803218% 0px 79.9197%)"
+    ],
+    [
+     346,
+     "inset(0px 0.0146993% 0px 79.9853%)"
+    ],
+    [
+     364,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     382,
+     null
+    ]
+   ],
+   "skeletonFrom": 231,
+   "skeletonUntil": 1581,
+   "title": "Minha coleção"
+  }
+ },
+ "webkit-1280": {
+  "fast Álbuns→Mistura": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 120,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 0,
+     "until": 120
+    },
+    {
+     "id": 2,
+     "seenAt": 156,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 423
+    }
+   ],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     120,
+     "/blend"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     120,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ],
+    [
+     120,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     156,
+     "inset(0px 56.356445% 0px 23.643555%)"
+    ],
+    [
+     189,
+     "inset(0px 48.613152% 0px 31.386847%)"
+    ],
+    [
+     222,
+     "inset(0px 44.630886% 0px 35.369114%)"
+    ],
+    [
+     254,
+     "inset(0px 42.592747% 0px 37.407253%)"
+    ],
+    [
+     289,
+     "inset(0px 41.265209% 0px 38.734791%)"
+    ],
+    [
+     321,
+     "inset(0px 40.54969% 0px 39.45031%)"
+    ],
+    [
+     356,
+     "inset(0px 40.134838% 0px 39.865162%)"
+    ],
+    [
+     388,
+     "inset(0px 40.003105% 0px 39.996895%)"
+    ],
+    [
+     423,
+     "inset(0px 40%)"
+    ],
+    [
+     455,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "O Menu de Mistura"
+  },
+  "fast Mistura→Álbuns": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 130,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 0,
+     "until": 130
+    },
+    {
+     "id": 2,
+     "seenAt": 163,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 429
+    }
+   ],
+   "lit": [
+    [
+     30,
+     "/blend"
+    ],
+    [
+     130,
+     "/albums"
+    ]
+   ],
+   "sub": [
+    [
+     30,
+     ""
+    ],
+    [
+     130,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ]
+   ],
+   "clip": [
+    [
+     30,
+     null
+    ],
+    [
+     130,
+     "inset(0px 40%)"
+    ],
+    [
+     163,
+     "inset(0px 43.896408% 0px 36.103592%)"
+    ],
+    [
+     198,
+     "inset(0px 52.023979% 0px 27.976023%)"
+    ],
+    [
+     228,
+     "inset(0px 55.369114% 0px 24.630884%)"
+    ],
+    [
+     264,
+     "inset(0px 57.550636% 0px 22.449364%)"
+    ],
+    [
+     297,
+     "inset(0px 58.791283% 0px 21.208719%)"
+    ],
+    [
+     330,
+     "inset(0px 59.499165% 0px 20.500837%)"
+    ],
+    [
+     364,
+     "inset(0px 59.87962% 0px 20.12038%)"
+    ],
+    [
+     398,
+     "inset(0px 59.999657% 0px 20.000341%)"
+    ],
+    [
+     429,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     462,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "Todas as séries de álbuns"
+  },
+  "slow 1200 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 108,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 408
+    }
+   ],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     108,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     108,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ],
+    [
+     108,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     141,
+     "inset(0px 54.480408% 0px 25.519594%)"
+    ],
+    [
+     174,
+     "inset(0px 30.308216% 0px 49.691784%)"
+    ],
+    [
+     208,
+     "inset(0px 16.013062% 0px 63.986938%)"
+    ],
+    [
+     242,
+     "inset(0px 8.862391% 0px 71.137611%)"
+    ],
+    [
+     275,
+     "inset(0px 4.52864% 0px 75.471359%)"
+    ],
+    [
+     307,
+     "inset(0px 2.08181% 0px 77.91819%)"
+    ],
+    [
+     342,
+     "inset(0px 0.605622% 0px 79.394379%)"
+    ],
+    [
+     373,
+     "inset(0px 0.059468% 0px 79.940529%)"
+    ],
+    [
+     408,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     442,
+     null
+    ]
+   ],
+   "skeletonFrom": 242,
+   "skeletonUntil": 1309,
+   "title": "Minha coleção"
+  },
+  "slow 2400 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 111,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 411
+    }
+   ],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     111,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     111,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ],
+    [
+     111,
+     "inset(0px 59.997128% 0px 20.002872%)"
+    ],
+    [
+     144,
+     "inset(0px 54.006313% 0px 25.993687%)"
+    ],
+    [
+     177,
+     "inset(0px 29.69595% 0px 50.30405%)"
+    ],
+    [
+     210,
+     "inset(0px 16.013062% 0px 63.986938%)"
+    ],
+    [
+     246,
+     "inset(0px 8.383385% 0px 71.616615%)"
+    ],
+    [
+     277,
+     "inset(0px 4.52864% 0px 75.471359%)"
+    ],
+    [
+     311,
+     "inset(0px 1.967735% 0px 78.032265%)"
+    ],
+    [
+     343,
+     "inset(0px 0.63397% 0px 79.366028%)"
+    ],
+    [
+     378,
+     "inset(0px 0.037785% 0px 79.962212%)"
+    ],
+    [
+     411,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     443,
+     null
+    ]
+   ],
+   "skeletonFrom": 246,
+   "skeletonUntil": 2512,
+   "title": "Minha coleção"
+  },
+  "slowPlaylists": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 126,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 20% 0px 60%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 427
+    }
+   ],
+   "lit": [
+    [
+     1,
+     "/albums"
+    ],
+    [
+     126,
+     "/saved-playlists"
+    ]
+   ],
+   "sub": [
+    [
+     1,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     126,
+     "SalvasNovasSéries"
+    ]
+   ],
+   "clip": [
+    [
+     1,
+     null
+    ],
+    [
+     126,
+     "inset(0px 59.998085% 0px 20.001915%)"
+    ],
+    [
+     162,
+     "inset(0px 55.310833% 0px 24.689167%)"
+    ],
+    [
+     194,
+     "inset(0px 39.013386% 0px 40.986614%)"
+    ],
+    [
+     227,
+     "inset(0px 30.302334% 0px 49.697666%)"
+    ],
+    [
+     261,
+     "inset(0px 25.693724% 0px 54.306274%)"
+    ],
+    [
+     294,
+     "inset(0px 22.89122% 0px 57.10878%)"
+    ],
+    [
+     329,
+     "inset(0px 21.238428% 0px 58.761574%)"
+    ],
+    [
+     361,
+     "inset(0px 20.367401% 0px 59.632599%)"
+    ],
+    [
+     394,
+     "inset(0px 20.021116% 0px 59.978886%)"
+    ],
+    [
+     427,
+     "inset(0px 20% 0px 60%)"
+    ],
+    [
+     462,
+     null
+    ]
+   ],
+   "skeletonFrom": 261,
+   "skeletonUntil": 1626,
+   "title": "Suas séries de playlists"
+  },
+  "slowFromPlaylists": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 113,
+     "from": "inset(0px 20% 0px 60%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 414
+    }
+   ],
+   "lit": [
+    [
+     13,
+     "/saved-playlists"
+    ],
+    [
+     113,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     13,
+     "SalvasNovasSéries"
+    ],
+    [
+     113,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     13,
+     null
+    ],
+    [
+     113,
+     "inset(0px 19.999043% 0px 60.000957%)"
+    ],
+    [
+     147,
+     "inset(0px 18.002104% 0px 61.997894%)"
+    ],
+    [
+     180,
+     "inset(0px 9.700027% 0px 70.299973%)"
+    ],
+    [
+     213,
+     "inset(0px 5.243556% 0px 74.756447%)"
+    ],
+    [
+     247,
+     "inset(0px 2.846862% 0px 77.153137%)"
+    ],
+    [
+     279,
+     "inset(0px 1.509547% 0px 78.490456%)"
+    ],
+    [
+     312,
+     "inset(0px 0.693937% 0px 79.306061%)"
+    ],
+    [
+     347,
+     "inset(0px 0.192667% 0px 79.807335%)"
+    ],
+    [
+     380,
+     "inset(0px 0.012595% 0px 79.987404%)"
+    ],
+    [
+     414,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     447,
+     null
+    ]
+   ],
+   "skeletonFrom": 247,
+   "skeletonUntil": 1616,
+   "title": "Minha coleção"
+  },
+  "slow Playlists→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 113,
+     "from": "inset(0px 20% 0px 60%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 414
+    }
+   ],
+   "lit": [
+    [
+     13,
+     "/saved-playlists"
+    ],
+    [
+     113,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     13,
+     "SalvasNovasSéries"
+    ],
+    [
+     113,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     13,
+     null
+    ],
+    [
+     113,
+     "inset(0px 19.999043% 0px 60.000957%)"
+    ],
+    [
+     147,
+     "inset(0px 18.002104% 0px 61.997894%)"
+    ],
+    [
+     180,
+     "inset(0px 9.700027% 0px 70.299973%)"
+    ],
+    [
+     213,
+     "inset(0px 5.243556% 0px 74.756447%)"
+    ],
+    [
+     247,
+     "inset(0px 2.846862% 0px 77.153137%)"
+    ],
+    [
+     279,
+     "inset(0px 1.509547% 0px 78.490456%)"
+    ],
+    [
+     312,
+     "inset(0px 0.693937% 0px 79.306061%)"
+    ],
+    [
+     347,
+     "inset(0px 0.192667% 0px 79.807335%)"
+    ],
+    [
+     380,
+     "inset(0px 0.012595% 0px 79.987404%)"
+    ],
+    [
+     414,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     447,
+     null
+    ]
+   ],
+   "skeletonFrom": 247,
+   "skeletonUntil": 1616,
+   "title": "Minha coleção"
+  }
+ },
+ "chromium-390": {
+  "fast Álbuns→Mistura": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 93,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 0.6999999284744263,
+     "until": 93
+    },
+    {
+     "id": 2,
+     "seenAt": 110,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 376
+    }
+   ],
+   "lit": [
+    [
+     10,
+     "/albums"
+    ],
+    [
+     93,
+     "/blend"
+    ]
+   ],
+   "sub": [
+    [
+     10,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     93,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     10,
+     null
+    ],
+    [
+     93,
+     "inset(0px 59.9995% 0px 20.0005%)"
+    ],
+    [
+     110,
+     "inset(0px 59.3653% 0px 20.6347%)"
+    ],
+    [
+     126,
+     "inset(0px 57.164% 0px 22.836%)"
+    ],
+    [
+     143,
+     "inset(0px 52.7183% 0px 27.2817%)"
+    ],
+    [
+     160,
+     "inset(0px 48.9939% 0px 31.0061%)"
+    ],
+    [
+     176,
+     "inset(0px 46.5764% 0px 33.4236%)"
+    ],
+    [
+     193,
+     "inset(0px 44.8763% 0px 35.1237%)"
+    ],
+    [
+     210,
+     "inset(0px 43.6221% 0px 36.3779%)"
+    ],
+    [
+     226,
+     "inset(0px 42.6725% 0px 37.3275%)"
+    ],
+    [
+     243,
+     "inset(0px 41.9334% 0px 38.0666%)"
+    ],
+    [
+     259,
+     "inset(0px 41.3597% 0px 38.6403%)"
+    ],
+    [
+     276,
+     "inset(0px 40.9168% 0px 39.0832%)"
+    ],
+    [
+     293,
+     "inset(0px 40.5823% 0px 39.4177%)"
+    ],
+    [
+     309,
+     "inset(0px 40.3345% 0px 39.6655%)"
+    ],
+    [
+     326,
+     "inset(0px 40.1624% 0px 39.8376%)"
+    ],
+    [
+     343,
+     "inset(0px 40.056% 0px 39.944%)"
+    ],
+    [
+     359,
+     "inset(0px 40.0058% 0px 39.9942%)"
+    ],
+    [
+     376,
+     "inset(0px 40%)"
+    ],
+    [
+     393,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "O Menu de Mistura"
+  },
+  "fast Mistura→Álbuns": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 99,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 0.7999999523162842,
+     "until": 99
+    },
+    {
+     "id": 2,
+     "seenAt": 116,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 383
+    }
+   ],
+   "lit": [
+    [
+     16,
+     "/blend"
+    ],
+    [
+     99,
+     "/albums"
+    ]
+   ],
+   "sub": [
+    [
+     16,
+     ""
+    ],
+    [
+     99,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ]
+   ],
+   "clip": [
+    [
+     16,
+     null
+    ],
+    [
+     99,
+     "inset(0px 40.0006% 0px 39.9994%)"
+    ],
+    [
+     116,
+     "inset(0px 40.5801% 0px 39.4199%)"
+    ],
+    [
+     133,
+     "inset(0px 42.6477% 0px 37.3523%)"
+    ],
+    [
+     150,
+     "inset(0px 47.0861% 0px 32.9139%)"
+    ],
+    [
+     165,
+     "inset(0px 50.8603% 0px 29.1397%)"
+    ],
+    [
+     183,
+     "inset(0px 53.3374% 0px 26.6626%)"
+    ],
+    [
+     199,
+     "inset(0px 55.0616% 0px 24.9384%)"
+    ],
+    [
+     215,
+     "inset(0px 56.3246% 0px 23.6754%)"
+    ],
+    [
+     231,
+     "inset(0px 57.2915% 0px 22.7085%)"
+    ],
+    [
+     250,
+     "inset(0px 58.0347% 0px 21.9653%)"
+    ],
+    [
+     265,
+     "inset(0px 58.6156% 0px 21.3844%)"
+    ],
+    [
+     282,
+     "inset(0px 59.0643% 0px 20.9357%)"
+    ],
+    [
+     300,
+     "inset(0px 59.4053% 0px 20.5947%)"
+    ],
+    [
+     315,
+     "inset(0px 59.6553% 0px 20.3447%)"
+    ],
+    [
+     333,
+     "inset(0px 59.8308% 0px 20.1692%)"
+    ],
+    [
+     350,
+     "inset(0px 59.9401% 0px 20.0599%)"
+    ],
+    [
+     366,
+     "inset(0px 59.9929% 0px 20.0071%)"
+    ],
+    [
+     383,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     399,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "Todas as séries de álbuns"
+  },
+  "slow 1200 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 101,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 383
+    }
+   ],
+   "lit": [
+    [
+     1,
+     "/albums"
+    ],
+    [
+     101,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     1,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     101,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     1,
+     null
+    ],
+    [
+     101,
+     "inset(0px 59.9971% 0px 20.0029%)"
+    ],
+    [
+     116,
+     "inset(0px 58.8503% 0px 21.1497%)"
+    ],
+    [
+     134,
+     "inset(0px 53.8557% 0px 26.1443%)"
+    ],
+    [
+     150,
+     "inset(0px 41.5955% 0px 38.4045%)"
+    ],
+    [
+     167,
+     "inset(0px 29.3335% 0px 50.6665%)"
+    ],
+    [
+     184,
+     "inset(0px 21.2636% 0px 58.7364%)"
+    ],
+    [
+     201,
+     "inset(0px 15.7293% 0px 64.2707%)"
+    ],
+    [
+     217,
+     "inset(0px 11.6908% 0px 68.3092%)"
+    ],
+    [
+     234,
+     "inset(0px 8.65128% 0px 71.3487%)"
+    ],
+    [
+     252,
+     "inset(0px 6.30426% 0px 73.6957%)"
+    ],
+    [
+     267,
+     "inset(0px 4.46036% 0px 75.5396%)"
+    ],
+    [
+     284,
+     "inset(0px 3.05072% 0px 76.9493%)"
+    ],
+    [
+     301,
+     "inset(0px 1.96745% 0px 78.0325%)"
+    ],
+    [
+     316,
+     "inset(0px 1.16706% 0px 78.8329%)"
+    ],
+    [
+     334,
+     "inset(0px 0.594348% 0px 79.4057%)"
+    ],
+    [
+     351,
+     "inset(0px 0.230068% 0px 79.7699%)"
+    ],
+    [
+     367,
+     "inset(0px 0.0396937% 0px 79.9603%)"
+    ],
+    [
+     383,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     402,
+     null
+    ]
+   ],
+   "skeletonFrom": 252,
+   "skeletonUntil": 1302,
+   "title": "Minha coleção"
+  },
+  "slow 2400 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 98,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 381
+    }
+   ],
+   "lit": [
+    [
+     15,
+     "/albums"
+    ],
+    [
+     98,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     15,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     98,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     15,
+     null
+    ],
+    [
+     98,
+     "inset(0px 59.999% 0px 20.001%)"
+    ],
+    [
+     113,
+     "inset(0px 58.895% 0px 21.105%)"
+    ],
+    [
+     131,
+     "inset(0px 54.0526% 0px 25.9474%)"
+    ],
+    [
+     148,
+     "inset(0px 41.9404% 0px 38.0596%)"
+    ],
+    [
+     163,
+     "inset(0px 29.5725% 0px 50.4275%)"
+    ],
+    [
+     181,
+     "inset(0px 21.3818% 0px 58.6182%)"
+    ],
+    [
+     198,
+     "inset(0px 15.8416% 0px 64.1584%)"
+    ],
+    [
+     215,
+     "inset(0px 11.7957% 0px 68.2043%)"
+    ],
+    [
+     231,
+     "inset(0px 8.71554% 0px 71.2845%)"
+    ],
+    [
+     247,
+     "inset(0px 6.35413% 0px 73.6459%)"
+    ],
+    [
+     264,
+     "inset(0px 4.50871% 0px 75.4913%)"
+    ],
+    [
+     281,
+     "inset(0px 3.08052% 0px 76.9195%)"
+    ],
+    [
+     297,
+     "inset(0px 1.98995% 0px 78.0101%)"
+    ],
+    [
+     314,
+     "inset(0px 1.17934% 0px 78.8207%)"
+    ],
+    [
+     331,
+     "inset(0px 0.608283% 0px 79.3917%)"
+    ],
+    [
+     346,
+     "inset(0px 0.236701% 0px 79.7633%)"
+    ],
+    [
+     363,
+     "inset(0px 0.0423591% 0px 79.9576%)"
+    ],
+    [
+     381,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     399,
+     null
+    ]
+   ],
+   "skeletonFrom": 247,
+   "skeletonUntil": 2497,
+   "title": "Minha coleção"
+  }
+ },
+ "webkit-390": {
+  "fast Álbuns→Mistura": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 114,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 1,
+     "until": 114
+    },
+    {
+     "id": 2,
+     "seenAt": 145,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 413
+    }
+   ],
+   "lit": [
+    [
+     12,
+     "/albums"
+    ],
+    [
+     114,
+     "/blend"
+    ]
+   ],
+   "sub": [
+    [
+     12,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     114,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     12,
+     null
+    ],
+    [
+     114,
+     "inset(0px 59.999043% 0px 20.000957%)"
+    ],
+    [
+     145,
+     "inset(0px 57.833981% 0px 22.166018%)"
+    ],
+    [
+     180,
+     "inset(0px 49.31847% 0px 30.681532%)"
+    ],
+    [
+     214,
+     "inset(0px 44.971424% 0px 35.028576%)"
+    ],
+    [
+     246,
+     "inset(0px 42.79446% 0px 37.20554%)"
+    ],
+    [
+     280,
+     "inset(0px 41.414371% 0px 38.585629%)"
+    ],
+    [
+     312,
+     "inset(0px 40.65591% 0px 39.34409%)"
+    ],
+    [
+     347,
+     "inset(0px 40.183701% 0px 39.816299%)"
+    ],
+    [
+     381,
+     "inset(0px 40.007034% 0px 39.992966%)"
+    ],
+    [
+     413,
+     "inset(0px 40%)"
+    ],
+    [
+     447,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "O Menu de Mistura"
+  },
+  "fast Mistura→Álbuns": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 129,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 1,
+     "until": 129
+    },
+    {
+     "id": 2,
+     "seenAt": 165,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 430
+    }
+   ],
+   "lit": [
+    [
+     29,
+     "/blend"
+    ],
+    [
+     129,
+     "/albums"
+    ]
+   ],
+   "sub": [
+    [
+     29,
+     ""
+    ],
+    [
+     129,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ]
+   ],
+   "clip": [
+    [
+     29,
+     null
+    ],
+    [
+     129,
+     "inset(0px 40.000957% 0px 39.999043%)"
+    ],
+    [
+     165,
+     "inset(0px 43.896408% 0px 36.103592%)"
+    ],
+    [
+     196,
+     "inset(0px 51.386848% 0px 28.613153%)"
+    ],
+    [
+     229,
+     "inset(0px 55.286247% 0px 24.713751%)"
+    ],
+    [
+     262,
+     "inset(0px 57.407253% 0px 22.592745%)"
+    ],
+    [
+     297,
+     "inset(0px 58.734791% 0px 21.265209%)"
+    ],
+    [
+     329,
+     "inset(0px 59.45031% 0px 20.549692%)"
+    ],
+    [
+     363,
+     "inset(0px 59.857597% 0px 20.142403%)"
+    ],
+    [
+     396,
+     "inset(0px 59.996895% 0px 20.003105%)"
+    ],
+    [
+     430,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     463,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "Todas as séries de álbuns"
+  },
+  "slow 1200 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 120,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 420
+    }
+   ],
+   "lit": [
+    [
+     21,
+     "/albums"
+    ],
+    [
+     120,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     21,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     120,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     21,
+     null
+    ],
+    [
+     120,
+     "inset(0px 59.997128% 0px 20.002872%)"
+    ],
+    [
+     154,
+     "inset(0px 53.501945% 0px 26.498055%)"
+    ],
+    [
+     187,
+     "inset(0px 29.10008% 0px 50.899921%)"
+    ],
+    [
+     220,
+     "inset(0px 15.73067% 0px 64.269333%)"
+    ],
+    [
+     253,
+     "inset(0px 8.70024% 0px 71.299759%)"
+    ],
+    [
+     287,
+     "inset(0px 4.432% 0px 75.568001%)"
+    ],
+    [
+     320,
+     "inset(0px 1.967735% 0px 78.032265%)"
+    ],
+    [
+     355,
+     "inset(0px 0.551102% 0px 79.448898%)"
+    ],
+    [
+     386,
+     "inset(0px 0.044452% 0px 79.955551%)"
+    ],
+    [
+     420,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     452,
+     null
+    ]
+   ],
+   "skeletonFrom": 253,
+   "skeletonUntil": 1321,
+   "title": "Minha coleção"
+  },
+  "slow 2400 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 129,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 426
+    }
+   ],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     129,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     129,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ],
+    [
+     129,
+     "inset(0px 59.997128% 0px 20.002872%)"
+    ],
+    [
+     161,
+     "inset(0px 54.480408% 0px 25.519594%)"
+    ],
+    [
+     196,
+     "inset(0px 29.69595% 0px 50.30405%)"
+    ],
+    [
+     228,
+     "inset(0px 16.013062% 0px 63.986938%)"
+    ],
+    [
+     261,
+     "inset(0px 8.862391% 0px 71.137611%)"
+    ],
+    [
+     293,
+     "inset(0px 4.72641% 0px 75.27359%)"
+    ],
+    [
+     328,
+     "inset(0px 2.024269% 0px 77.975731%)"
+    ],
+    [
+     360,
+     "inset(0px 0.663051% 0px 79.336952%)"
+    ],
+    [
+     395,
+     "inset(0px 0.044452% 0px 79.955551%)"
+    ],
+    [
+     426,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     462,
+     null
+    ]
+   ],
+   "skeletonFrom": 261,
+   "skeletonUntil": 2530,
+   "title": "Minha coleção"
+  }
+ },
+ "chromium-1280-novt": {
+  "fast Álbuns→Mistura": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 77,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 100.10400004927078,
+     "until": 176
+    },
+    {
+     "id": 2,
+     "seenAt": 196,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 360
+    }
+   ],
+   "lit": [
+    [
+     10,
+     "/albums"
+    ],
+    [
+     77,
+     "/blend"
+    ]
+   ],
+   "sub": [
+    [
+     10,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     77,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     10,
+     null
+    ],
+    [
+     77,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     93,
+     "inset(0px 59.6557% 0px 20.3443%)"
+    ],
+    [
+     110,
+     "inset(0px 58.0817% 0px 21.9183%)"
+    ],
+    [
+     127,
+     "inset(0px 54.0956% 0px 25.9044%)"
+    ],
+    [
+     143,
+     "inset(0px 49.918% 0px 30.082%)"
+    ],
+    [
+     160,
+     "inset(0px 47.1937% 0px 32.8063%)"
+    ],
+    [
+     176,
+     "inset(0px 45.3278% 0px 34.6722%)"
+    ],
+    [
+     196,
+     "inset(0px 42.9596% 0px 37.0404%)"
+    ],
+    [
+     227,
+     "inset(0px 42.157% 0px 37.843%)"
+    ],
+    [
+     243,
+     "inset(0px 41.5332% 0px 38.4668%)"
+    ],
+    [
+     259,
+     "inset(0px 41.0527% 0px 38.9473%)"
+    ],
+    [
+     276,
+     "inset(0px 40.6828% 0px 39.3172%)"
+    ],
+    [
+     293,
+     "inset(0px 40.4088% 0px 39.5912%)"
+    ],
+    [
+     309,
+     "inset(0px 40.2116% 0px 39.7884%)"
+    ],
+    [
+     325,
+     "inset(0px 40.0847% 0px 39.9153%)"
+    ],
+    [
+     342,
+     "inset(0px 40.0165% 0px 39.9835%)"
+    ],
+    [
+     360,
+     "inset(0px 40%)"
+    ],
+    [
+     377,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "O Menu de Mistura"
+  },
+  "fast Mistura→Álbuns": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 82,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 100.29000006280953,
+     "until": 181
+    },
+    {
+     "id": 2,
+     "seenAt": 203,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 365
+    }
+   ],
+   "lit": [
+    [
+     15,
+     "/blend"
+    ],
+    [
+     82,
+     "/albums"
+    ]
+   ],
+   "sub": [
+    [
+     15,
+     ""
+    ],
+    [
+     82,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ]
+   ],
+   "clip": [
+    [
+     15,
+     null
+    ],
+    [
+     82,
+     "inset(0px 40.0001% 0px 39.9999%)"
+    ],
+    [
+     98,
+     "inset(0px 40.3531% 0px 39.6469%)"
+    ],
+    [
+     114,
+     "inset(0px 41.9319% 0px 38.0681%)"
+    ],
+    [
+     131,
+     "inset(0px 45.9292% 0px 34.0708%)"
+    ],
+    [
+     148,
+     "inset(0px 50.0993% 0px 29.9007%)"
+    ],
+    [
+     164,
+     "inset(0px 52.8311% 0px 27.1689%)"
+    ],
+    [
+     181,
+     "inset(0px 54.6898% 0px 25.3102%)"
+    ],
+    [
+     203,
+     "inset(0px 57.2417% 0px 22.7583%)"
+    ],
+    [
+     232,
+     "inset(0px 58.0025% 0px 21.9975%)"
+    ],
+    [
+     249,
+     "inset(0px 58.5876% 0px 21.4124%)"
+    ],
+    [
+     264,
+     "inset(0px 59.0427% 0px 20.9573%)"
+    ],
+    [
+     282,
+     "inset(0px 59.3873% 0px 20.6127%)"
+    ],
+    [
+     298,
+     "inset(0px 59.6436% 0px 20.3564%)"
+    ],
+    [
+     315,
+     "inset(0px 59.823% 0px 20.177%)"
+    ],
+    [
+     331,
+     "inset(0px 59.9357% 0px 20.0643%)"
+    ],
+    [
+     348,
+     "inset(0px 59.9914% 0px 20.0086%)"
+    ],
+    [
+     365,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     382,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "Todas as séries de álbuns"
+  },
+  "slow 1200 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 73,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 356
+    }
+   ],
+   "lit": [
+    [
+     5,
+     "/albums"
+    ],
+    [
+     73,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     5,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     73,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     5,
+     null
+    ],
+    [
+     73,
+     "inset(0px 59.9995% 0px 20.0005%)"
+    ],
+    [
+     90,
+     "inset(0px 58.9221% 0px 21.0779%)"
+    ],
+    [
+     105,
+     "inset(0px 54.1421% 0px 25.8579%)"
+    ],
+    [
+     123,
+     "inset(0px 42.1001% 0px 37.8999%)"
+    ],
+    [
+     138,
+     "inset(0px 29.6236% 0px 50.3764%)"
+    ],
+    [
+     156,
+     "inset(0px 21.4949% 0px 58.5051%)"
+    ],
+    [
+     172,
+     "inset(0px 15.8938% 0px 64.1062%)"
+    ],
+    [
+     188,
+     "inset(0px 11.8347% 0px 68.1653%)"
+    ],
+    [
+     206,
+     "inset(0px 8.74539% 0px 71.2546%)"
+    ],
+    [
+     224,
+     "inset(0px 6.36477% 0px 73.6352%)"
+    ],
+    [
+     240,
+     "inset(0px 4.52669% 0px 75.4733%)"
+    ],
+    [
+     255,
+     "inset(0px 3.09437% 0px 76.9056%)"
+    ],
+    [
+     273,
+     "inset(0px 2.0004% 0px 77.9996%)"
+    ],
+    [
+     290,
+     "inset(0px 1.19108% 0px 78.8089%)"
+    ],
+    [
+     306,
+     "inset(0px 0.613486% 0px 79.3865%)"
+    ],
+    [
+     323,
+     "inset(0px 0.239803% 0px 79.7602%)"
+    ],
+    [
+     340,
+     "inset(0px 0.0436221% 0px 79.9564%)"
+    ],
+    [
+     356,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     374,
+     null
+    ]
+   ],
+   "skeletonFrom": 224,
+   "skeletonUntil": 1273,
+   "title": "Minha coleção"
+  },
+  "slow 2400 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 81,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 364
+    }
+   ],
+   "lit": [
+    [
+     16,
+     "/albums"
+    ],
+    [
+     81,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     16,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     81,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     16,
+     null
+    ],
+    [
+     81,
+     "inset(0px 59.9995% 0px 20.0005%)"
+    ],
+    [
+     98,
+     "inset(0px 58.9365% 0px 21.0635%)"
+    ],
+    [
+     115,
+     "inset(0px 54.1421% 0px 25.8579%)"
+    ],
+    [
+     132,
+     "inset(0px 42.1001% 0px 37.8999%)"
+    ],
+    [
+     149,
+     "inset(0px 29.6236% 0px 50.3764%)"
+    ],
+    [
+     165,
+     "inset(0px 21.4551% 0px 58.5449%)"
+    ],
+    [
+     182,
+     "inset(0px 15.9221% 0px 64.0779%)"
+    ],
+    [
+     199,
+     "inset(0px 11.8347% 0px 68.1653%)"
+    ],
+    [
+     216,
+     "inset(0px 8.74539% 0px 71.2546%)"
+    ],
+    [
+     233,
+     "inset(0px 6.36477% 0px 73.6352%)"
+    ],
+    [
+     248,
+     "inset(0px 4.52669% 0px 75.4733%)"
+    ],
+    [
+     266,
+     "inset(0px 3.09437% 0px 76.9056%)"
+    ],
+    [
+     282,
+     "inset(0px 2.0004% 0px 77.9996%)"
+    ],
+    [
+     297,
+     "inset(0px 1.18696% 0px 78.813%)"
+    ],
+    [
+     316,
+     "inset(0px 0.613486% 0px 79.3865%)"
+    ],
+    [
+     332,
+     "inset(0px 0.239803% 0px 79.7602%)"
+    ],
+    [
+     348,
+     "inset(0px 0.0443127% 0px 79.9557%)"
+    ],
+    [
+     364,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     383,
+     null
+    ]
+   ],
+   "skeletonFrom": 233,
+   "skeletonUntil": 2482,
+   "title": "Minha coleção"
+  },
+  "slowPlaylists": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 66,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 20% 0px 60%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 351
+    }
+   ],
+   "lit": [
+    [
+     18,
+     "/albums"
+    ],
+    [
+     66,
+     "/saved-playlists"
+    ]
+   ],
+   "sub": [
+    [
+     18,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     66,
+     "SalvasNovasSéries"
+    ]
+   ],
+   "clip": [
+    [
+     18,
+     null
+    ],
+    [
+     66,
+     "inset(0px 59.9998% 0px 20.0002%)"
+    ],
+    [
+     85,
+     "inset(0px 59.2929% 0px 20.7071%)"
+    ],
+    [
+     101,
+     "inset(0px 56.133% 0px 23.867%)"
+    ],
+    [
+     117,
+     "inset(0px 48.1359% 0px 31.8641%)"
+    ],
+    [
+     134,
+     "inset(0px 39.7973% 0px 40.2027%)"
+    ],
+    [
+     152,
+     "inset(0px 34.3618% 0px 45.6382%)"
+    ],
+    [
+     168,
+     "inset(0px 30.6185% 0px 49.3815%)"
+    ],
+    [
+     185,
+     "inset(0px 27.8926% 0px 52.1074%)"
+    ],
+    [
+     200,
+     "inset(0px 25.8324% 0px 54.1676%)"
+    ],
+    [
+     218,
+     "inset(0px 24.2532% 0px 55.7468%)"
+    ],
+    [
+     234,
+     "inset(0px 23.0191% 0px 56.9809%)"
+    ],
+    [
+     252,
+     "inset(0px 22.0689% 0px 57.9311%)"
+    ],
+    [
+     268,
+     "inset(0px 21.3381% 0px 58.6619%)"
+    ],
+    [
+     285,
+     "inset(0px 20.7946% 0px 59.2054%)"
+    ],
+    [
+     300,
+     "inset(0px 20.4112% 0px 59.5888%)"
+    ],
+    [
+     318,
+     "inset(0px 20.1612% 0px 59.8388%)"
+    ],
+    [
+     335,
+     "inset(0px 20.0296% 0px 59.9704%)"
+    ],
+    [
+     351,
+     "inset(0px 20% 0px 60%)"
+    ],
+    [
+     369,
+     null
+    ]
+   ],
+   "skeletonFrom": 218,
+   "skeletonUntil": 1569,
+   "title": "Suas séries de playlists"
+  },
+  "slowFromPlaylists": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 81,
+     "from": "inset(0px 20% 0px 60%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 365
+    }
+   ],
+   "lit": [
+    [
+     14,
+     "/saved-playlists"
+    ],
+    [
+     81,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     14,
+     "SalvasNovasSéries"
+    ],
+    [
+     81,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     14,
+     null
+    ],
+    [
+     81,
+     "inset(0px 19.9999% 0px 60.0001%)"
+    ],
+    [
+     98,
+     "inset(0px 19.6468% 0px 60.3532%)"
+    ],
+    [
+     113,
+     "inset(0px 18.0678% 0px 61.9322%)"
+    ],
+    [
+     131,
+     "inset(0px 14.0702% 0px 65.9298%)"
+    ],
+    [
+     147,
+     "inset(0px 9.90026% 0px 70.0997%)"
+    ],
+    [
+     163,
+     "inset(0px 7.18196% 0px 72.818%)"
+    ],
+    [
+     181,
+     "inset(0px 5.31002% 0px 74.69%)"
+    ],
+    [
+     198,
+     "inset(0px 3.94686% 0px 76.0531%)"
+    ],
+    [
+     213,
+     "inset(0px 2.92203% 0px 77.078%)"
+    ],
+    [
+     232,
+     "inset(0px 2.12694% 0px 77.8731%)"
+    ],
+    [
+     248,
+     "inset(0px 1.50981% 0px 78.4902%)"
+    ],
+    [
+     264,
+     "inset(0px 1.03466% 0px 78.9653%)"
+    ],
+    [
+     281,
+     "inset(0px 0.669219% 0px 79.3308%)"
+    ],
+    [
+     298,
+     "inset(0px 0.397413% 0px 79.6026%)"
+    ],
+    [
+     314,
+     "inset(0px 0.2057% 0px 79.7943%)"
+    ],
+    [
+     331,
+     "inset(0px 0.080654% 0px 79.9193%)"
+    ],
+    [
+     348,
+     "inset(0px 0.0150683% 0px 79.9849%)"
+    ],
+    [
+     365,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     382,
+     null
+    ]
+   ],
+   "skeletonFrom": 232,
+   "skeletonUntil": 1580,
+   "title": "Minha coleção"
+  },
+  "slow Playlists→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 81,
+     "from": "inset(0px 20% 0px 60%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 365
+    }
+   ],
+   "lit": [
+    [
+     14,
+     "/saved-playlists"
+    ],
+    [
+     81,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     14,
+     "SalvasNovasSéries"
+    ],
+    [
+     81,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     14,
+     null
+    ],
+    [
+     81,
+     "inset(0px 19.9999% 0px 60.0001%)"
+    ],
+    [
+     98,
+     "inset(0px 19.6468% 0px 60.3532%)"
+    ],
+    [
+     113,
+     "inset(0px 18.0678% 0px 61.9322%)"
+    ],
+    [
+     131,
+     "inset(0px 14.0702% 0px 65.9298%)"
+    ],
+    [
+     147,
+     "inset(0px 9.90026% 0px 70.0997%)"
+    ],
+    [
+     163,
+     "inset(0px 7.18196% 0px 72.818%)"
+    ],
+    [
+     181,
+     "inset(0px 5.31002% 0px 74.69%)"
+    ],
+    [
+     198,
+     "inset(0px 3.94686% 0px 76.0531%)"
+    ],
+    [
+     213,
+     "inset(0px 2.92203% 0px 77.078%)"
+    ],
+    [
+     232,
+     "inset(0px 2.12694% 0px 77.8731%)"
+    ],
+    [
+     248,
+     "inset(0px 1.50981% 0px 78.4902%)"
+    ],
+    [
+     264,
+     "inset(0px 1.03466% 0px 78.9653%)"
+    ],
+    [
+     281,
+     "inset(0px 0.669219% 0px 79.3308%)"
+    ],
+    [
+     298,
+     "inset(0px 0.397413% 0px 79.6026%)"
+    ],
+    [
+     314,
+     "inset(0px 0.2057% 0px 79.7943%)"
+    ],
+    [
+     331,
+     "inset(0px 0.080654% 0px 79.9193%)"
+    ],
+    [
+     348,
+     "inset(0px 0.0150683% 0px 79.9849%)"
+    ],
+    [
+     365,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     382,
+     null
+    ]
+   ],
+   "skeletonFrom": 232,
+   "skeletonUntil": 1580,
+   "title": "Minha coleção"
+  }
+ },
+ "chromium-390-novt": {
+  "fast Álbuns→Mistura": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 96,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 100.99799999855463,
+     "until": 195
+    },
+    {
+     "id": 2,
+     "seenAt": 219,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 40%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 379
+    }
+   ],
+   "lit": [
+    [
+     13,
+     "/albums"
+    ],
+    [
+     96,
+     "/blend"
+    ]
+   ],
+   "sub": [
+    [
+     13,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     96,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     13,
+     null
+    ],
+    [
+     96,
+     "inset(0px 59.999% 0px 20.001%)"
+    ],
+    [
+     111,
+     "inset(0px 59.6171% 0px 20.3829%)"
+    ],
+    [
+     129,
+     "inset(0px 57.9531% 0px 22.0469%)"
+    ],
+    [
+     146,
+     "inset(0px 53.8672% 0px 26.1328%)"
+    ],
+    [
+     163,
+     "inset(0px 49.7792% 0px 30.2208%)"
+    ],
+    [
+     178,
+     "inset(0px 47.0888% 0px 32.9112%)"
+    ],
+    [
+     195,
+     "inset(0px 45.2437% 0px 34.7563%)"
+    ],
+    [
+     219,
+     "inset(0px 42.9596% 0px 37.0404%)"
+    ],
+    [
+     245,
+     "inset(0px 42.1573% 0px 37.8427%)"
+    ],
+    [
+     262,
+     "inset(0px 41.5334% 0px 38.4666%)"
+    ],
+    [
+     279,
+     "inset(0px 41.0528% 0px 38.9472%)"
+    ],
+    [
+     296,
+     "inset(0px 40.683% 0px 39.317%)"
+    ],
+    [
+     312,
+     "inset(0px 40.4074% 0px 39.5926%)"
+    ],
+    [
+     329,
+     "inset(0px 40.2126% 0px 39.7874%)"
+    ],
+    [
+     345,
+     "inset(0px 40.0848% 0px 39.9152%)"
+    ],
+    [
+     362,
+     "inset(0px 40.0168% 0px 39.9832%)"
+    ],
+    [
+     379,
+     "inset(0px 40%)"
+    ],
+    [
+     395,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "O Menu de Mistura"
+  },
+  "fast Mistura→Álbuns": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 99,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 100.7840001761906,
+     "until": 199
+    },
+    {
+     "id": 2,
+     "seenAt": 221,
+     "from": "inset(0px 40%)",
+     "to": "inset(0px 60% 0px 20%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 383
+    }
+   ],
+   "lit": [
+    [
+     14,
+     "/blend"
+    ],
+    [
+     99,
+     "/albums"
+    ]
+   ],
+   "sub": [
+    [
+     14,
+     ""
+    ],
+    [
+     99,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ]
+   ],
+   "clip": [
+    [
+     14,
+     null
+    ],
+    [
+     99,
+     "inset(0px 40.0006% 0px 39.9994%)"
+    ],
+    [
+     114,
+     "inset(0px 40.3772% 0px 39.6228%)"
+    ],
+    [
+     131,
+     "inset(0px 42.0116% 0px 37.9884%)"
+    ],
+    [
+     148,
+     "inset(0px 46.1001% 0px 33.8999%)"
+    ],
+    [
+     166,
+     "inset(0px 50.1982% 0px 29.8018%)"
+    ],
+    [
+     183,
+     "inset(0px 52.8831% 0px 27.1169%)"
+    ],
+    [
+     199,
+     "inset(0px 54.7363% 0px 25.2637%)"
+    ],
+    [
+     221,
+     "inset(0px 57.1794% 0px 22.8206%)"
+    ],
+    [
+     249,
+     "inset(0px 57.954% 0px 22.046%)"
+    ],
+    [
+     266,
+     "inset(0px 58.5499% 0px 21.4501%)"
+    ],
+    [
+     281,
+     "inset(0px 59.0113% 0px 20.9887%)"
+    ],
+    [
+     299,
+     "inset(0px 59.3655% 0px 20.6345%)"
+    ],
+    [
+     316,
+     "inset(0px 59.6278% 0px 20.3722%)"
+    ],
+    [
+     332,
+     "inset(0px 59.8115% 0px 20.1885%)"
+    ],
+    [
+     348,
+     "inset(0px 59.9295% 0px 20.0705%)"
+    ],
+    [
+     366,
+     "inset(0px 59.9892% 0px 20.0108%)"
+    ],
+    [
+     383,
+     "inset(0px 60% 0px 20%)"
+    ],
+    [
+     399,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "Todas as séries de álbuns"
+  },
+  "slow 1200 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 101,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 385
+    }
+   ],
+   "lit": [
+    [
+     2,
+     "/albums"
+    ],
+    [
+     101,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     2,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     101,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     2,
+     null
+    ],
+    [
+     101,
+     "inset(0px 59.9977% 0px 20.0023%)"
+    ],
+    [
+     117,
+     "inset(0px 58.8589% 0px 21.1411%)"
+    ],
+    [
+     135,
+     "inset(0px 53.8841% 0px 26.1159%)"
+    ],
+    [
+     152,
+     "inset(0px 41.7308% 0px 38.2692%)"
+    ],
+    [
+     168,
+     "inset(0px 29.3674% 0px 50.6326%)"
+    ],
+    [
+     185,
+     "inset(0px 21.3253% 0px 58.6746%)"
+    ],
+    [
+     201,
+     "inset(0px 15.7733% 0px 64.2267%)"
+    ],
+    [
+     217,
+     "inset(0px 11.7237% 0px 68.2763%)"
+    ],
+    [
+     235,
+     "inset(0px 8.66041% 0px 71.3396%)"
+    ],
+    [
+     250,
+     "inset(0px 6.31135% 0px 73.6887%)"
+    ],
+    [
+     268,
+     "inset(0px 4.4755% 0px 75.5245%)"
+    ],
+    [
+     285,
+     "inset(0px 3.06239% 0px 76.9376%)"
+    ],
+    [
+     300,
+     "inset(0px 1.97065% 0px 78.0294%)"
+    ],
+    [
+     318,
+     "inset(0px 1.1653% 0px 78.8347%)"
+    ],
+    [
+     335,
+     "inset(0px 0.598704% 0px 79.4013%)"
+    ],
+    [
+     352,
+     "inset(0px 0.232659% 0px 79.7673%)"
+    ],
+    [
+     367,
+     "inset(0px 0.0407292% 0px 79.9593%)"
+    ],
+    [
+     385,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     401,
+     null
+    ]
+   ],
+   "skeletonFrom": 250,
+   "skeletonUntil": 1301,
+   "title": "Minha coleção"
+  },
+  "slow 2400 ms Álbuns→Acervo": {
+   "fires": [
+    {
+     "id": 1,
+     "seenAt": 96,
+     "from": "inset(0px 60% 0px 20%)",
+     "to": "inset(0px 0% 0px 80%)",
+     "duration": 280,
+     "back": 0,
+     "lastTime": 280,
+     "until": 379
+    }
+   ],
+   "lit": [
+    [
+     12,
+     "/albums"
+    ],
+    [
+     96,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     12,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     96,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     12,
+     null
+    ],
+    [
+     96,
+     "inset(0px 59.9977% 0px 20.0023%)"
+    ],
+    [
+     111,
+     "inset(0px 58.8589% 0px 21.1411%)"
+    ],
+    [
+     128,
+     "inset(0px 53.8841% 0px 26.1159%)"
+    ],
+    [
+     146,
+     "inset(0px 41.7308% 0px 38.2692%)"
+    ],
+    [
+     161,
+     "inset(0px 29.3674% 0px 50.6326%)"
+    ],
+    [
+     179,
+     "inset(0px 21.286% 0px 58.714%)"
+    ],
+    [
+     196,
+     "inset(0px 15.7733% 0px 64.2267%)"
+    ],
+    [
+     212,
+     "inset(0px 11.7237% 0px 68.2763%)"
+    ],
+    [
+     228,
+     "inset(0px 8.67645% 0px 71.3235%)"
+    ],
+    [
+     247,
+     "inset(0px 6.31135% 0px 73.6887%)"
+    ],
+    [
+     262,
+     "inset(0px 4.4755% 0px 75.5245%)"
+    ],
+    [
+     278,
+     "inset(0px 3.06239% 0px 76.9376%)"
+    ],
+    [
+     294,
+     "inset(0px 1.97626% 0px 78.0237%)"
+    ],
+    [
+     312,
+     "inset(0px 1.16939% 0px 78.8306%)"
+    ],
+    [
+     328,
+     "inset(0px 0.601488% 0px 79.3985%)"
+    ],
+    [
+     345,
+     "inset(0px 0.232659% 0px 79.7673%)"
+    ],
+    [
+     361,
+     "inset(0px 0.0407292% 0px 79.9593%)"
+    ],
+    [
+     379,
+     "inset(0px 0% 0px 80%)"
+    ],
+    [
+     397,
+     null
+    ]
+   ],
+   "skeletonFrom": 247,
+   "skeletonUntil": 2496,
+   "title": "Minha coleção"
+  }
+ },
+ "webkit-1280-reduce": {
+  "fast Álbuns→Mistura": {
+   "fires": [],
+   "lit": [
+    [
+     1,
+     "/albums"
+    ],
+    [
+     127,
+     "/blend"
+    ]
+   ],
+   "sub": [
+    [
+     1,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     127,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     1,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "O Menu de Mistura"
+  },
+  "fast Mistura→Álbuns": {
+   "fires": [],
+   "lit": [
+    [
+     29,
+     "/blend"
+    ],
+    [
+     128,
+     "/albums"
+    ]
+   ],
+   "sub": [
+    [
+     29,
+     ""
+    ],
+    [
+     128,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ]
+   ],
+   "clip": [
+    [
+     29,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "Todas as séries de álbuns"
+  },
+  "slow 1200 ms Álbuns→Acervo": {
+   "fires": [],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     115,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     115,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ]
+   ],
+   "skeletonFrom": 251,
+   "skeletonUntil": 1318,
+   "title": "Minha coleção"
+  },
+  "slow 2400 ms Álbuns→Acervo": {
+   "fires": [],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     127,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     127,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ]
+   ],
+   "skeletonFrom": 261,
+   "skeletonUntil": 2530,
+   "title": "Minha coleção"
+  },
+  "slowPlaylists": {
+   "fires": [],
+   "lit": [
+    [
+     1,
+     "/albums"
+    ],
+    [
+     132,
+     "/saved-playlists"
+    ]
+   ],
+   "sub": [
+    [
+     1,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     132,
+     "SalvasNovasSéries"
+    ]
+   ],
+   "clip": [
+    [
+     1,
+     null
+    ]
+   ],
+   "skeletonFrom": 264,
+   "skeletonUntil": 1631,
+   "title": "Suas séries de playlists"
+  },
+  "slowFromPlaylists": {
+   "fires": [],
+   "lit": [
+    [
+     28,
+     "/saved-playlists"
+    ],
+    [
+     128,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     28,
+     "SalvasNovasSéries"
+    ],
+    [
+     128,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     28,
+     null
+    ]
+   ],
+   "skeletonFrom": 261,
+   "skeletonUntil": 1629,
+   "title": "Minha coleção"
+  },
+  "slow Playlists→Acervo": {
+   "fires": [],
+   "lit": [
+    [
+     28,
+     "/saved-playlists"
+    ],
+    [
+     128,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     28,
+     "SalvasNovasSéries"
+    ],
+    [
+     128,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     28,
+     null
+    ]
+   ],
+   "skeletonFrom": 261,
+   "skeletonUntil": 1629,
+   "title": "Minha coleção"
+  }
+ },
+ "chromium-390-reduce": {
+  "fast Álbuns→Mistura": {
+   "fires": [],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     103,
+     "/blend"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     103,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "O Menu de Mistura"
+  },
+  "fast Mistura→Álbuns": {
+   "fires": [],
+   "lit": [
+    [
+     15,
+     "/blend"
+    ],
+    [
+     98,
+     "/albums"
+    ]
+   ],
+   "sub": [
+    [
+     15,
+     ""
+    ],
+    [
+     98,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ]
+   ],
+   "clip": [
+    [
+     15,
+     null
+    ]
+   ],
+   "skeletonFrom": null,
+   "skeletonUntil": null,
+   "title": "Todas as séries de álbuns"
+  },
+  "slow 1200 ms Álbuns→Acervo": {
+   "fires": [],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     101,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     101,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ]
+   ],
+   "skeletonFrom": 253,
+   "skeletonUntil": 1303,
+   "title": "Minha coleção"
+  },
+  "slow 2400 ms Álbuns→Acervo": {
+   "fires": [],
+   "lit": [
+    [
+     0,
+     "/albums"
+    ],
+    [
+     89,
+     "/inventory"
+    ]
+   ],
+   "sub": [
+    [
+     0,
+     "Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"
+    ],
+    [
+     89,
+     ""
+    ]
+   ],
+   "clip": [
+    [
+     0,
+     null
+    ]
+   ],
+   "skeletonFrom": 238,
+   "skeletonUntil": 2489,
+   "title": "Minha coleção"
+  }
+ }
+}
