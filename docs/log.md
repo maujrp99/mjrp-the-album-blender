@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 22:10] decision — F94: o MJRP aprova as transições na pré-visualização e pede produção
+
+**Branch:** claude/f94-smooth-transitions
+
+O MJRP: «perfeito, podemos ir pra prod» (pré-visualização 995eb48, sem o «Loading...»). O merge espera o relatório do juiz visual independente, depois do último commit de tela; então o site vai ao ar.
+
 ## [2026-11-24 21:53] step — F94: sem o «Loading...» entre a página de entrada e o app (UAT-324)
 
 **Branch:** claude/f94-smooth-transitions
