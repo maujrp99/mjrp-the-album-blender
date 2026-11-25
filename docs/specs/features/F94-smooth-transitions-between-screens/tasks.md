@@ -2,9 +2,9 @@
 **Approved**: pendente
 
 ## Pre-Implementation
-- [ ] a F83 chega à produção (a feature só começa depois)
+- [x] a F83 chega à produção (a feature só começa depois) · evidência: o site inteiro em React em produção da `main` `b36d2f1` (`docs/log.md` de 2026-11-23 01:40)
 - [x] o MJRP põe a F94 na «Priorizada» · evidência: commit carimbado 79e4135 (2026-11-24)
-- [ ] a foto do MJRP da barra laranja do topo, para responder qual é e se sai
+- [x] a foto do MJRP da barra laranja do topo, para responder qual é e se sai · respondido sem a foto: a barra é a linha de carregamento (`GlobalProgress`) e sai, nas palavras do MJRP («1. Creio que sim»; `docs/log.md` de 2026-11-22 13:38, commit `bf012cf`); saiu na TASK-01 1c
 - [x] rodada de desenho: protótipo que compara duas ou três maneiras, dentro do design system, respeitando «reduzir movimento», e o comparador (`design/proposals/f94-transitions/prototype-v1.html`, `compare.html`; crítica de UX passa, `reports/audits/2026-11-24-f94-transitions-ux-audit.md`)
 - [x] a aprovação do MJRP de uma das maneiras, no comparador · evidência: a maneira C, «2.C» (2026-11-24 20:29); info-arch.md § Protótipos aprovados
 
