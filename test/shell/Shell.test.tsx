@@ -81,15 +81,30 @@ describe('the shell in React', () => {
         adapter.stop()
     })
 
-    it('the sentence about Discogs is on the page, hidden, until a screen turns it on', async () => {
+    it('the sentence about Discogs is not in the page at all, hidden or not, until a screen turns it on (F93, NFR-03)', async () => {
         const adapter = await startOnPage('/inventory')
-        const notice = () => document.getElementById('discogsApiNotice')!
-        expect(notice().hidden).toBe(true)
+        const notice = () => document.getElementById('discogsApiNotice')
+        expect(notice()).toBeNull()
         await adapter.act(async () => { showDiscogsNotice(true); await flush() })
-        expect(notice().hidden).toBe(false)
+        expect(notice()?.hidden).toBe(false)
+        expect(notice()?.getAttribute('data-feature')).toBe('discogsValues')
         await adapter.act(async () => { showDiscogsNotice(false); await flush() })
-        expect(notice().hidden).toBe(true)
+        expect(notice()).toBeNull()
         adapter.stop()
+    })
+
+    it('with the feature «Discogs values» off there is no module of it: nothing is drawn even when a screen asks (F93, NFR-03)', async () => {
+        const { discogsFeature } = await import('../support/discogsPieces')
+        discogsFeature(false)
+        try {
+            const adapter = await startOnPage('/inventory')
+            await adapter.act(async () => { showDiscogsNotice(true); await flush() })
+            expect(document.getElementById('discogsApiNotice')).toBeNull()
+            expect(document.body.textContent).not.toMatch(/discogs/i)
+            adapter.stop()
+        } finally {
+            discogsFeature(true)
+        }
     })
 
     it('in Portuguese (the owner\'s preview) the shell speaks Portuguese, and an English reserve covers what is missing', async () => {

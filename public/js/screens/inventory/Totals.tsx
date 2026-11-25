@@ -5,8 +5,10 @@
  * short rows, and one button that opens the rest in a sheet. The money is written by the models; with nothing summed the total is a dash.
  */
 import { t } from '../../i18n/t.js'
-import { BASE_CURRENCY, CURRENCIES, DISCOGS_CREDIT } from '../../models/inventoryValue.js'
-import { lowestPricesNote, ownedNote, rateNote, ratesMissingText, toBuyNote } from '../../i18n/inventoryTexts.js'
+import { BASE_CURRENCY, CURRENCIES } from '../../models/inventoryValue.js'
+import { ownedNote, rateNote, ratesMissingText, toBuyNote } from '../../i18n/inventoryTexts.js'
+import { useFeaturePieces } from '../../react-bridge/useFeaturePieces'
+import type { DiscogsPieces } from '../../features/discogs/pieces'
 import { totalText } from '../../models/inventoryCard.js'
 import type { InventoryController, Money, Total, ValueView } from './types'
 
@@ -53,17 +55,13 @@ function CurrencyButtons({ money, onChoose }: { money: Money; onChoose: (code: s
 }
 
 function Notes({ known }: { known: ValueView }) {
+    const discogs = useFeaturePieces<DiscogsPieces>('discogsValues')
     const { money } = known
     return (
         <>
             {money.currency !== BASE_CURRENCY ? <div className={NOTE} data-role="rate">{rateNote(money.currency, money.rates)}</div> : null}
             {money.ratesMissing ? <div className={NOTE} data-role="rates-missing" role="status">{ratesMissingText()}</div> : null}
-            {known.discogsShown ? (
-                <div className={NOTE} data-role="discogs-credit">
-                    <a className="underline hover:text-white" href="https://www.discogs.com/" target="_blank" rel="noopener">{DISCOGS_CREDIT}</a>
-                    {` ${t('inventory.totals.discogsEach')}${known.lowestShown ? ` ${lowestPricesNote()}` : ''}`}
-                </div>
-            ) : null}
+            {known.readShown && discogs ? <discogs.TotalsCredit known={known} className={NOTE} /> : null}
         </>
     )
 }
@@ -83,6 +81,7 @@ export function Totals({ known, controller }: { known: ValueView; controller: In
 
 /** The two short rows of the phone: «Owned $1,948» and «To buy $611» one above the other, the currency at their right, and under them the credit and the button of the sheet. */
 export function PhoneTotals({ known, controller, onAbout }: { known: ValueView; controller: InventoryController; onAbout: () => void }) {
+    const discogs = useFeaturePieces<DiscogsPieces>('discogsValues')
     const { totals, money } = known
     const line = (id: string, label: string, total: Total) => (
         <div className="inv-values__total" data-total={id}><span className="inv-values__label">{label}</span> <span className="inv-values__sum" data-role="sum">{totalText(total, money)}</span></div>
@@ -99,7 +98,7 @@ export function PhoneTotals({ known, controller, onAbout }: { known: ValueView; 
             </div>
             {money.ratesMissing ? <div className="inv-values__note" data-role="rates-missing" role="status">{ratesMissingText()}</div> : null}
             <div className="inv-values__foot">
-                {known.discogsShown ? <a className="inv-values__credit" data-role="discogs-credit" href="https://www.discogs.com/" target="_blank" rel="noopener">{DISCOGS_CREDIT}</a> : null}
+                {known.readShown && discogs ? <discogs.PhoneTotalsCredit /> : null}
                 <button type="button" className="inv-values__about" data-values-about="true" aria-haspopup="dialog" onClick={onAbout}>{known.sellerSettingsMissing ? t('inventory.phone.why') : t('inventory.phone.about')}</button>
             </div>
         </div>

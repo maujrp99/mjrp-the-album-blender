@@ -32,6 +32,7 @@ import { getContentState, onContentState } from '../../services/content/contentW
 import { PanelShell, type PanelProps } from './PanelShell'
 import { searchAlbums } from './appleAlbums'
 import { contentStore, type ContentRepository } from './contentStore'
+import { panelEnglish, panelPortuguese } from './panelCode'
 import { crateStore, type CrateRepository } from './crateStore'
 import { recipesStore, type RecipesRepository } from './recipesStore'
 import { draftSource, type DraftAsk } from './sourceDraft'
@@ -40,6 +41,9 @@ import { sourcesStore, type SourcesRepository } from './sourcesStore'
 import { identityStore, type IdentityRepository } from './identityStore'
 import { publishedIdentity } from '../../services/content/publishedIdentity.js'
 import { identityWriter } from '../../services/content/adminIdentity.js'
+import { switchesWriter } from '../../services/content/adminSwitches.js'
+import { serverLockOf } from '../../services/features/featureWiring.js'
+import { switchesStore, type ServerLock, type SwitchesRepository } from './switchesStore'
 import type { Dictionary } from './recipesModel'
 import { recipeKeyOf } from '../../ui/recipe/RecipeCards'
 import { fixedCrateOf } from './fixedCrate'
@@ -90,8 +94,8 @@ function panelProps(): PanelProps {
     const store = contentStore({
         repository: (): Promise<ContentRepository> => contentWriter(),
         uid: () => AuthService.getCurrentUser()?.uid ?? '',
-        // The site's own dictionaries only: the Painel's words (admin.*) are not edited here in this iteration (the site's reader knows the site's keys alone)
-        code: { en, pt },
+        // The site's dictionaries and the dictionary of each feature with a switch (panelCode.ts); the Painel's own words (admin.*) are not edited here in this iteration
+        code: { en: panelEnglish, pt: panelPortuguese },
         readDocument: readTextsDocument,
     })
     const ports = albumBlenderPorts({
@@ -124,6 +128,7 @@ function panelProps(): PanelProps {
             strategy: (definition: SourceDefinition) => strategyOfSource(definition) as Promise<SourceStrategy>,
         },
         identity: { store: identityStore({ repository: (): Promise<IdentityRepository> => identityWriter() as Promise<IdentityRepository>, uid, published: (value) => publishedIdentity.set(value) }) },
+        switches: { store: switchesStore({ repository: (): Promise<SwitchesRepository> => switchesWriter() as Promise<SwitchesRepository>, uid, serverLock: () => serverLockOf('discogsValues') as Promise<ServerLock> }) },
         signOut: () => { void leavePanel() },
         kindOf: (key): TextKind => kindOf(key),
         check: (text, english, of) => {

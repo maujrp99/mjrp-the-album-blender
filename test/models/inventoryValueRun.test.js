@@ -6,9 +6,13 @@
 import { describe, it, expect } from 'vitest'
 import {
     itemsToRead, askOfItem, readOutcomeOf, editionToKeep, editionOf, emptyCount, countAfter, LONGEST_WAIT_MS, DEFAULT_WAIT_MS
-} from '../../public/js/models/inventoryValueRun.js'
-import { valuesProgressText, readingNotice, waitingNotice, valuesOutcome, readFailedText, unkeptValueText, buyLinksNote, sellTradeSoon } from '../../public/js/i18n/inventoryTexts.js'
-import { buyLinksOf } from '../../public/js/models/buyLinks.js'
+} from '../../public/js/features/discogs/valueRun.js'
+import { valuesProgressText, readingNotice, waitingNotice, valuesOutcome, readFailedText, unkeptValueText, buyLinksNote, sellTradeSoon } from '../../public/js/features/discogs/runTexts.js'
+import { buyLinksOf as linksOf } from '../../public/js/models/buyLinks.js'
+import { pieces } from '../../public/js/features/discogs/pieces'
+
+/** «Where to buy» with the feature «Discogs values» on: its store comes first (F93). */
+const buyLinksOf = (album) => linksOf(album, [pieces.buyStore])
 
 const NOW = Date.parse('2026-11-20T12:00:00Z')
 const AT = '2026-11-20T12:00:00.000Z'

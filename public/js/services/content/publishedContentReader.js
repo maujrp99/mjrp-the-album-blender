@@ -11,6 +11,8 @@
  *     kept for the next opening, never drawn in the middle of this one
  *   - who speaks a language asks for the document of that language only
  *   - from the copy a switch can only be OFF; turning one on waits for a new read (F93)
+ *   - a feature with a switch brings its own words when it comes down: `extendReserve` adds its English to the reserve and
+ *     checks again what was read, so a text published for one of them works with the feature on (F93)
  *   - the switches say why they are what they are, as the texts do: a read that FAILED (`timeout`, `failed`,
  *     `bad_document`) is never the same as a document that is not there (`not_found`), and a key the validator refused
  *     is named (the critique of ADR-0024, finding 1; ADR-0025)
@@ -59,7 +61,11 @@ export function createPublishedContentReader({ repository, storage, english, get
         return copy
     }
 
-    const check = (texts) => validateTexts(texts, english, { kindOf, parseRich })
+    // the English every published text is checked against: the code's, and what a feature that came down added to it (F93)
+    let reserve = english
+    /** What was read of each language, as it came: checked again when the reserve grows. */
+    const asRead = {}
+    const check = (texts) => validateTexts(texts, reserve, { kindOf, parseRich })
     const setState = (locale, state) => {
         states[locale] = state
         listeners.forEach(listener => listener({ ...state, locale }))
@@ -84,7 +90,7 @@ export function createPublishedContentReader({ repository, storage, english, get
         if (!answer?.exists) return null
         const document = readTextsDocument(answer.data)
         if (!document.ok || Object.keys(document.texts).length > MAX_TEXTS) return false
-        return { rev: document.rev, ...check(document.texts) }
+        return { rev: document.rev, texts: document.texts, ...check(document.texts) }
     }
     const keepTexts = (locale, read) => {
         if (read === null) forget(textsCopyKey(locale))
@@ -96,6 +102,7 @@ export function createPublishedContentReader({ repository, storage, english, get
         const copy = copyOf(textsCopyKey(locale), 'texts')
         if (copy) {
             const { values, rejected } = check(copy.texts)
+            asRead[locale] = { rev: Number.isInteger(copy.rev) ? copy.rev : null, texts: copy.texts, fromCopy: true }
             applyTexts(locale, values)
             setState(locale, { source: 'copy', reason: 'copy', rev: Number.isInteger(copy.rev) ? copy.rev : null, rejected })
         }
@@ -103,6 +110,8 @@ export function createPublishedContentReader({ repository, storage, english, get
             const read = reason ? undefined : readAnswer(answer)
             if (read === undefined || read === false) return setState(locale, { ...stateOf(locale), reason: reason ?? 'bad_document' })
             keepTexts(locale, read)
+            if (read) asRead[locale] = { rev: read.rev, texts: read.texts }
+            else delete asRead[locale]
             applyTexts(locale, read ? read.values : {})
             setState(locale, read
                 ? { source: 'published', reason: 'read', rev: read.rev, rejected: read.rejected }
@@ -150,6 +159,23 @@ export function createPublishedContentReader({ repository, storage, english, get
                 started = { done: Promise.all([readTexts(getLocale()), readSite()]).then(() => { }) }
             }
             return started
+        },
+        /**
+         * A feature with a switch came down with its own words (F93, NFR-03: they are not in the code's dictionaries, so a
+         * visitor with the feature off never downloads them). Its English joins the reserve, and what was read of each
+         * language is checked AGAIN: a text the owner published for one of those words, refused a moment ago as unknown, is
+         * applied now, with the rest of the published layer as it was.
+         * @param {Record<string, string>} entries - key -> the English of the feature
+         */
+        extendReserve(entries) {
+            reserve = { ...reserve, ...entries }
+            for (const [locale, read] of Object.entries(asRead)) {
+                const { values, rejected } = check(read.texts)
+                // what came from the copy keeps its age: only a fresh read is kept again
+                if (!read.fromCopy) keep(textsCopyKey(locale), { at: now(), rev: read.rev, texts: values })
+                applyTexts(locale, values)
+                setState(locale, { ...stateOf(locale), rejected })
+            }
         },
         /**
          * Where the texts of a language come from now.

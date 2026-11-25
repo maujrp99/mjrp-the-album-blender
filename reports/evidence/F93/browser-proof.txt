@@ -1,0 +1,53 @@
+PASS  ON (the CMS on, the server on): the file of the feature was asked for
+PASS  ON: the feature shows on the page
+PASS  the CMS off, the server on: the screen is drawn
+PASS  the CMS off, the server on: no mark of the feature on the page
+PASS  the CMS off, the server on: the word Discogs is nowhere on the screen
+PASS  the CMS off, the server on: the file of the feature was never asked for
+PASS  the CMS off, the server on: the server was not even asked
+PASS  the CMS off, the server on: the file that asks the server was not downloaded either
+PASS  the CMS on, the server off (the variable of the service): the screen is drawn
+PASS  the CMS on, the server off (the variable of the service): no mark of the feature on the page
+PASS  the CMS on, the server off (the variable of the service): the word Discogs is nowhere on the screen
+PASS  the CMS on, the server off (the variable of the service): the file of the feature was never asked for
+PASS  the CMS on, the server off (the variable of the service): the server was asked
+PASS  the CMS on, the server off (the variable of the service): the file that asks the server came down
+PASS  the CMS off, the server off: the screen is drawn
+PASS  the CMS off, the server off: no mark of the feature on the page
+PASS  the CMS off, the server off: the word Discogs is nowhere on the screen
+PASS  the CMS off, the server off: the file of the feature was never asked for
+PASS  the CMS off, the server off: the server was not even asked
+PASS  the CMS off, the server off: the file that asks the server was not downloaded either
+PASS  the CMS on, the server «unknown» (it could not read the key): the screen is drawn
+PASS  the CMS on, the server «unknown» (it could not read the key): no mark of the feature on the page
+PASS  the CMS on, the server «unknown» (it could not read the key): the word Discogs is nowhere on the screen
+PASS  the CMS on, the server «unknown» (it could not read the key): the file of the feature was never asked for
+PASS  the CMS on, the server «unknown» (it could not read the key): the server was asked
+PASS  the CMS on, the server «unknown» (it could not read the key): the file that asks the server came down
+PASS  the CMS on, the server does not answer: the screen is drawn
+PASS  the CMS on, the server does not answer: no mark of the feature on the page
+PASS  the CMS on, the server does not answer: the word Discogs is nowhere on the screen
+PASS  the CMS on, the server does not answer: the file of the feature was never asked for
+PASS  the CMS on, the server does not answer: the server was asked
+PASS  the CMS on, the server does not answer: the file that asks the server came down
+PASS  no document published: the screen is drawn
+PASS  no document published: no mark of the feature on the page
+PASS  no document published: the word Discogs is nowhere on the screen
+PASS  no document published: the file of the feature was never asked for
+PASS  no document published: the server was not even asked
+PASS  no document published: the file that asks the server was not downloaded either
+PASS  a returning visitor, the copy says off and the database is out: the screen is drawn
+PASS  a returning visitor, the copy says off and the database is out: no mark of the feature on the page
+PASS  a returning visitor, the copy says off and the database is out: the word Discogs is nowhere on the screen
+PASS  a returning visitor, the copy says off and the database is out: the file of the feature was never asked for
+PASS  a returning visitor, the copy says off and the database is out: the server was not even asked
+PASS  a returning visitor, the copy says off and the database is out: the file that asks the server was not downloaded either
+PASS  a returning visitor, the copy says ON, the database is out and the server says off: the copy turns nothing on: the screen is drawn
+PASS  a returning visitor, the copy says ON, the database is out and the server says off: the copy turns nothing on: no mark of the feature on the page
+PASS  a returning visitor, the copy says ON, the database is out and the server says off: the copy turns nothing on: the word Discogs is nowhere on the screen
+PASS  a returning visitor, the copy says ON, the database is out and the server says off: the copy turns nothing on: the file of the feature was never asked for
+PASS  a returning visitor, the copy says ON, the database is out and the server says off: the copy turns nothing on: the server was asked
+PASS  a returning visitor, the copy says ON, the database is out and the server says off: the copy turns nothing on: the file that asks the server came down
+PASS  the database out, no copy that turns it off: the server is the authority, and on there it shows
+
+51 of 51 passed

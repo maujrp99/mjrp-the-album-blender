@@ -19,6 +19,7 @@ import { FileDownload, FileUpload } from './FileSection'
 import { IdentityMark, IdentityName, IdentityPlaces } from './IdentitySection'
 import { MenuNames, MenuOrder, MenuPreview } from './MenuSection'
 import { RecipesSection, RecipesSource } from './RecipesPanel'
+import { SwitchesSection, switchesOn } from './SwitchesSection'
 import { TabIcon, TabTitle, TabWhen } from './TabSection'
 import { SaveBar } from './SaveBar'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
@@ -35,12 +36,13 @@ import { nameOf, useRecipes, type Recipes } from './useRecipes'
 import { ownSourceRef } from '@shared/content/recipeDefinition.js'
 import { SourceScreen } from './SourceScreen'
 import { useSources } from './useSources'
+import { useSwitches, type Switches } from './useSwitches'
 
 export type { PanelProps } from './TextsPanel'
 
-/** A section of the Painel that is built; `switches` is in the menu, still to come. */
-export type Section = 'texts' | 'crate' | 'recipes'
-/** The menu in the prototype's order: the switches, still to come, stand last and dimmed. */
+/** A section of the Painel that keeps a state of its own. */
+export type Section = 'texts' | 'crate' | 'recipes' | 'switches'
+/** The menu in the prototype's order: the switches of the features stand last (F93). */
 const MENU = ['file', 'identity', 'tab', 'menu', 'texts', 'crate', 'recipes', 'switches'] as const
 type Place = typeof MENU[number] | 'overview'
 
@@ -70,7 +72,6 @@ const cardsOf = (section: KitSection, cards: ReadonlyArray<readonly [string, str
 export function panelSchema(): KitSchema {
     const sections = MENU.map((id) => {
         const name = t(`admin.nav.${id}`)
-        if (id === 'switches') return pieceOf(id, name, name)
         const section = pieceOf(id, t(`admin.${id}.title`), name, t(`admin.${id}.lead`))
         return CARDS[id] ? cardsOf(section, CARDS[id]) : section
     })
@@ -133,7 +134,7 @@ function Waiting({ screens, onOpen }: { screens: Array<{ id: string; waiting: nu
 
 interface AreaState { state: string; badge?: string }
 
-interface AreaAt { panel: Panel; crate: Crate; recipes: Recipes; identity: Identity; waiting: number; locale: Locale }
+interface AreaAt { panel: Panel; crate: Crate; recipes: Recipes; identity: Identity; switches: Switches; waiting: number; locale: Locale }
 const savedOr = (changed: boolean): AreaState => (changed ? { state: '', badge: t('admin.overview.area.unsaved') } : { state: t('admin.bar.saved') })
 /** The texts as an area: what waits for the owner is the badge; what is not saved, or «all approved», the state. */
 function textsArea({ panel, waiting }: AreaAt): AreaState {
@@ -151,22 +152,21 @@ const AREAS: Record<typeof MENU[number], (at: AreaAt) => AreaState> = {
     texts: textsArea,
     crate: ({ crate }) => savedOr(crate.unsaved),
     recipes: ({ recipes }) => savedOr(recipes.unsaved > 0),
-    switches: () => ({ state: t('admin.overview.area.later') }),
+    switches: ({ switches }) => (switches.phase === 'ready' ? { state: tPlural('admin.overview.area.switchesOn', switchesOn(switches), { count: switchesOn(switches) }) } : { state: '', ...(switches.phase === 'failed' ? { badge: t('admin.switches.tag.unknown') } : {}) }),
 }
 
-/** One line per area, in the order of the menu: the name, its state, what asks for attention and «Abrir →»; «Funções · depois» opens nothing. */
+/** One line per area, in the order of the menu: the name, its state, what asks for attention and «Abrir →». */
 function Areas({ at, onOpen }: { at: AreaAt; onOpen: (id: string) => void }) {
     return (
         <ul className="cms-areas" aria-label={t('admin.overview.areas')}>
             {MENU.map((id) => {
                 const area = AREAS[id](at)
-                const later = id === 'switches'
                 return (
-                    <li key={id} className={later ? 'cms-area later' : 'cms-area'} data-area={id}>
+                    <li key={id} className="cms-area" data-area={id}>
                         <b>{t(`admin.nav.${id}`)}</b>
                         <span className="cms-area-state">{area.state}</span>
                         {area.badge && <em className="ak-badge warn" data-area-badge="">{area.badge}</em>}
-                        {!later && <button type="button" className="cms-lnk" data-act="open-area" onClick={() => onOpen(id)}>{t('admin.overview.area.open')}</button>}
+                        <button type="button" className="cms-lnk" data-act="open-area" onClick={() => onOpen(id)}>{t('admin.overview.area.open')}</button>
                     </li>
                 )
             })}
@@ -228,6 +228,7 @@ export function PanelShell(props: PanelProps) {
     const crate = useCrate(props.crate)
     const recipes = useRecipes(props.recipes)
     const identity = useIdentity(props.identity)
+    const switches = useSwitches(props.switches)
     // the owner's ranking sources and the chat that makes one (F99): kept here, so the builder and that screen lose nothing of each other
     const own = useSources(props.sources)
     /** Back from the «own source» screen to the builder: a source saved in the chat comes back chosen in block 1. */
@@ -258,7 +259,7 @@ export function PanelShell(props: PanelProps) {
     const schema = panelSchema()
     const language: Locale = locale === 'pt' ? 'pt' : 'en'
     // every section but the crate and the recipes works on the texts that were read
-    const phase = section === 'crate' ? crate.phase : section === 'recipes' ? recipes.phase : section === 'switches' ? 'ready' : panel.phase
+    const phase = section === 'crate' ? crate.phase : section === 'recipes' ? recipes.phase : section === 'switches' ? switches.phase : panel.phase
     const openTexts = (screen: string) => ports.navigation.go({ path: TEXTS_PATH, itemId: screen }, { replace: true })
     const rows = { ...props, ports }
     const fileDeps = { ...rows, saveFile: props.saveFile ?? ((name: string, content: string) => downloadFile(name, content, 'text/markdown;charset=utf-8')) }
@@ -299,11 +300,11 @@ export function PanelShell(props: PanelProps) {
                         : <RecipesSection recipes={recipes} own={own} />}
             </>
         ),
-        switches: () => <div className="ak-notice" data-later="switches">{t('admin.switches.later')}</div>,
+        switches: () => (switches.phase === 'ready' ? <SwitchesSection switches={switches} /> : <Gate panel={{ phase: switches.phase, read: switches.reread }} />),
     }
     // every save that ends, in any section, asks again which was the last publication
     const [saves, setSaves] = useState(0)
-    const ended = [panel.save.step, crate.save.step, recipes.save.step, identity.save.step].filter((step) => step === 'saved').length
+    const ended = [panel.save.step, crate.save.step, recipes.save.step, identity.save.step, switches.save.step].filter((step) => step === 'saved').length
     useEffect(() => { if (ended) setSaves((count) => count + 1) }, [ended, panel.stored, identity.saved])
     const last = useLastSave(props.store, saves)
     const lead = () => (panel.phase === 'ready'
@@ -312,7 +313,7 @@ export function PanelShell(props: PanelProps) {
                 <SaveBar panel={panel} />
                 <Waiting screens={screens} onOpen={openTexts} />
                 <LastPublication last={last} locale={language} />
-                <Areas at={{ panel, crate, recipes, identity, waiting, locale: language }} onOpen={(id) => ports.navigation.go({ path: id }, { replace: true })} />
+                <Areas at={{ panel, crate, recipes, identity, switches, waiting, locale: language }} onOpen={(id) => ports.navigation.go({ path: id }, { replace: true })} />
             </>
         )
         : <Gate panel={panel} />)

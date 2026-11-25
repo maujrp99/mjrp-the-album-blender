@@ -7,7 +7,10 @@
  *   off    nothing: no adapter, no hook, the measurement library is never downloaded
  *   debug  the events go to window.__usageEvents (memoryAdapter.js) and nowhere else
  *   on     the PostHog adapter, loaded lazily: its file and the library are a chunk of their own,
- *          asked for only here, only now
+ *          asked for only through the registry of the features (features/registry.js), only now
+ * Since F93 (REQ-07) the owner can turn the measurement OFF in the CMS, and only off: a key that is false, read now or in
+ * the copy kept in the browser, is `off` here, at once; with no reading the build decides, as before, so the first screen
+ * of a new visitor is still measured.
  *
  * Two things are measured here because they have one place each in the whole app:
  *   - the screen: after the router shows a route, `screen_viewed` with the NAME of the screen
@@ -75,26 +78,38 @@ function watchScreens(router) {
     })
 }
 
-const loadPosthogAdapter = () => import('./posthogAdapter.js')
+/** With no way to the adapter given, there is none: its module is reached only through the gate of the features. */
+const noAdapter = async () => null
 
 function adapterLoaderFor(mode, { env, win, loadPosthog }) {
     if (mode === UsageMode.DEBUG) return async () => createMemoryAdapter(win)
     return async () => {
-        const { createPosthogAdapter } = await loadPosthog()
+        const module = await loadPosthog()
+        if (!module) throw new Error('the measurement is turned off in the CMS')
+        const { createPosthogAdapter } = module
         return createPosthogAdapter({ key: env.VITE_POSTHOG_KEY, host: env.VITE_POSTHOG_HOST })
     }
+}
+
+/** The mode the build and this browser ask for; the CMS can only turn the measurement off (debug sends nothing anywhere, and stays the developer's). */
+function modeNow(env, storage, turnedOffInTheCms) {
+    const mode = usageMode({ key: env.VITE_POSTHOG_KEY, buildSwitch: env.VITE_USAGE_MEASUREMENT, flag: readUsageFlag(storage) })
+    return mode === UsageMode.ON && turnedOffInTheCms() ? UsageMode.OFF : mode
 }
 
 /**
  * Turn the measurement on or leave it off, as the build and this browser say.
  * @param {Object} [given] - what the app has; tests give their own
+ * @param {() => Promise<Object|null>} [given.loadPosthog] - the adapter's module through the gate of the features
+ *   (services/features/featureWiring.js, `usageFeature.load`): null when the measurement is not on
+ * @param {() => boolean} [given.turnedOffInTheCms] - `usageFeature.turnedOff`
  * @returns {Promise<'off'|'on'|'debug'>} the mode, once the adapter is in use (or failed: then off)
  */
 export async function startUsageMeasurement({
     env = import.meta.env, storage = globalThis.localStorage, win = globalThis.window, doc = globalThis.document,
-    router, loadPosthog = loadPosthogAdapter
+    router, loadPosthog = noAdapter, turnedOffInTheCms = () => false
 } = {}) {
-    const mode = usageMode({ key: env.VITE_POSTHOG_KEY, buildSwitch: env.VITE_USAGE_MEASUREMENT, flag: readUsageFlag(storage) })
+    const mode = modeNow(env, storage, turnedOffInTheCms)
     if (mode === UsageMode.OFF) return mode
 
     watchScreens(router)

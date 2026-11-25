@@ -8,7 +8,7 @@ import { describe, it, expect } from 'vitest'
 import {
     SkipReason, ADDED_FROM_SERIES, inventoryAlbumFromQuery, findInInventory, planSeriesAlbums
 } from '../../public/js/models/inventoryFromSeries.js'
-import { confirmationText, nothingToAddText, progressText, outcomeText } from '../../public/js/i18n/inventoryTexts.js'
+import { confirmationText, nothingToAddText, progressText, outcomeText } from '../../public/js/features/discogs/runTexts.js'
 
 // Queries as the series store them: an object written by toAlbumQuery, or the text "Artist - Album"
 const core = { artist: 'Stone Temple Pilots', title: 'Core', appleMusicId: '1440863531', year: 1992, coverUrl: 'https://is1-ssl.mzstatic.com/image/thumb/core/600x600bb.jpg' }

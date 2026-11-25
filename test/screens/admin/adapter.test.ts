@@ -190,10 +190,12 @@ describe('the ports the kit is given', () => {
     })
 })
 
-describe('the Painel lists the texts of the site only (the judge of 2026-11-23, P2-2)', () => {
+describe('the Painel lists the texts of the site, and of the features with a switch, only (the judge of 2026-11-23, P2-2; F93)', () => {
     it('its own words (admin.*) are not offered for editing: the reader of the site would refuse them as unknown keys', () => {
         const wiring = fs.readFileSync('public/js/screens/admin/adminPanel.ts', 'utf8')
-        expect(wiring).toContain('code: { en, pt },')
+        // the site's dictionaries and the dictionary of each feature with a switch (panelCode.ts), which the site's reader knows too once the feature came down
+        expect(wiring).toContain('code: { en: panelEnglish, pt: panelPortuguese },')
+        expect(fs.readFileSync('public/js/screens/admin/panelCode.ts', 'utf8')).not.toMatch(/admin\.js|adminEn|adminPt/)
         expect(wiring).not.toMatch(/OWN_RICH|\.\.\.adminEn|\.\.\.adminPt/)
         expect(Object.keys(adminEn).filter((key) => /^admin\.(help|screens\.admin)/.test(key))).toEqual([])
     })

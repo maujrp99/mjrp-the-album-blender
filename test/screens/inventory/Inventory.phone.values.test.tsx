@@ -6,18 +6,20 @@
  * InventoryPhoneValues.test.js and InventoryPhoneItemSheet.test.js, carried over: the assertions are the same; the pieces are drawn by React now.)
  */
 import { describe, it, expect, afterEach } from 'vitest'
-import { PhoneNotices } from '../../../public/js/screens/inventory/Notices'
+import { pieces } from '../../../public/js/features/discogs/pieces'
+
+const { PhoneNotices } = pieces
 import { PhoneTotals as Totals } from '../../../public/js/screens/inventory/Totals'
 import { InventoryBridge } from '../../../public/js/screens/inventory/InventoryBridge'
 import { usePhoneSheets } from '../../../public/js/screens/inventory/phone/Sheets'
-import { ValueBasis, ValueOrigin } from '../../../public/js/models/inventoryValue.js'
+import { ValueBasis, ValueOrigin } from '../../../public/js/features/discogs/readValue.js'
 import { draw, press, undraw } from '../../support/inventoryHost'
 
 const known = (over = {}) => ({
     source: 'on',
     totals: { owned: { sum: 1948.36, valued: 130, total: 160 }, toBuy: { sum: 611.32, valued: 42, total: 51 } },
     money: { currency: 'USD', rates: { USD: 1, EUR: 0.91, GBP: 0.76, BRL: 5.89 }, ratesMissing: false },
-    discogsShown: true,
+    readShown: true,
     lowestShown: true,
     sellerSettingsMissing: true,
     run: { busy: false },
@@ -62,7 +64,7 @@ describe('the values of the inventory on the phone (F76, recheck N2)', () => {
 
     it('says «About the values» when the account has its seller settings, and no credit with Discogs off', async () => {
         expect(text((await totals({ sellerSettingsMissing: false })).querySelector('[data-values-about]')!)).toBe('About the values')
-        expect((await totals({ discogsShown: false })).querySelector('[data-role="discogs-credit"]')).toBe(null)
+        expect((await totals({ readShown: false })).querySelector('[data-role="discogs-credit"]')).toBe(null)
     })
 
     it('gives the albums waiting one line and its button; nothing with the source off', async () => {

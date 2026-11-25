@@ -1,0 +1,23 @@
+PASS  the build keeps the feature in files of its own (nothing of another screen is in them)
+PASS  the build made files for the feature
+PASS  the built page carries its content policy, and the proof leaves it on
+PASS  the Painel, signed in as the administrator: Discogs was off, the switch asks, and then it is on
+PASS  the Painel: the second lock shows what the server answers
+PASS  the database: published/site says on, rev 1
+PASS  ON: the albums of the inventory are on the page
+PASS  ON: every file of the feature was asked for
+PASS  ON: the value read shows on its card, with the button, the credit and the sentence of the footer
+PASS  ON: Discogs is among the stores of «Where to buy»
+PASS  the Painel: Discogs was on, the switch asks, and then it is off
+PASS  the database: published/site says off, rev 2
+PASS  OFF: the same albums are on the page
+PASS  OFF: no file of the feature was asked for
+PASS  OFF: nothing of the feature on the page (no value read, no button, no credit, no sentence, no Discogs store)
+PASS  OFF: the word Discogs is nowhere on the screen, nor in the HTML of the page
+PASS  OFF: the server was not even asked
+PASS  OFF: «Discogs» is in no JavaScript and no HTML the browser downloaded, but for the words listed below
+PASS  the content policy of the page blocked nothing the app asked for
+19 of 19 passed
+the files of the feature in this build: /assets/index-DbQlzmbC.js, /assets/texts-KbX4P1U3.js, /assets/serverLock-DNejcsHm.js
+OFF: the scripts and pages downloaded: 32; the words with «discogs» still in them: discogs (/assets/main.js) · discogsValues (/assets/index.js) · discogsValues (/assets/main.js)
+hosts outside this machine the pages asked for, all refused: fonts.googleapis.com, www.google.com

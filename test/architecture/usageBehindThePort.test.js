@@ -3,8 +3,9 @@
  *
  *   1. Only the adapter (services/usage/posthogAdapter.js) imports the measurement library; no
  *      other file of the app or of shared/ imports it, nor names its global (window.posthog).
- *   2. The adapter is loaded only by the wiring, and only lazily (import()), so a build with the
- *      switch off never downloads it.
+ *   2. The adapter is loaded only by the registry of the features (features/registry.js; F93), and only
+ *      lazily (import()), so a build with the switch off, or a site whose owner turned the measurement
+ *      off in the CMS, never downloads it.
  *   3. Outside services/usage/, a file that measures imports track.js and nothing else of it.
  *   4. The list of events (shared/usageEvents.js) is imported by the port, not by the screens:
  *      nobody goes around the port's check.
@@ -17,6 +18,7 @@ import { appFiles, importsOf, offenders, read } from './support/sourceImports.js
 const USAGE = 'services/usage/'
 const ADAPTER = 'services/usage/posthogAdapter.js'
 const WIRING = 'services/usage/usageWiring.js'
+const REGISTRY = 'features/registry.js'
 
 const sharedFiles = () => fs.readdirSync(path.join(process.cwd(), 'shared'), { recursive: true })
     .filter(file => file.endsWith('.js')).map(file => path.join('shared', file))
@@ -40,16 +42,18 @@ describe('the measurement service is behind one port (F77)', () => {
         expect(naming).toEqual([])
     })
 
-    it('the adapter is loaded by the wiring only, and only with import()', () => {
+    it('the adapter is loaded by the registry of the features only, and only with import()', () => {
         const toAdapter = (specifier) => /posthogAdapter(\.js)?$/.test(specifier)
-        expect(offenders(appFiles().filter(file => file !== WIRING), toAdapter)).toEqual([])
-        expect(read(WIRING)).toMatch(/import\(\s*'\.\/posthogAdapter\.js'\s*\)/)
-        expect(read(WIRING)).not.toMatch(/^import[^\n]*posthogAdapter/m)
+        expect(offenders(appFiles().filter(file => file !== REGISTRY), toAdapter)).toEqual([])
+        expect(read(REGISTRY)).toMatch(/import\(\s*'\.\.\/services\/usage\/posthogAdapter\.js'\s*\)/)
+        expect(read(REGISTRY)).not.toMatch(/^import\s/m)
+        // the wiring is handed the way to it (app.js gives it the gate of the features): it names no file of the adapter
+        expect(read(WIRING)).not.toMatch(/posthogAdapter\.js'/)
     })
 
-    it('outside services/usage/, only track.js is imported from it (and the wiring, by app.js)', () => {
+    it('outside services/usage/, only track.js is imported from it (and the wiring, by app.js; the adapter, by the registry of the features)', () => {
         const usageFile = (specifier) => /services\/usage\/|^\.\/(track|usageWiring|usageSwitch|memoryAdapter|posthogAdapter)\.js$/.test(specifier)
-        const allowed = (specifier, file) => /\/track\.js$/.test(specifier) || (file === 'app.js' && /usageWiring\.js$/.test(specifier))
+        const allowed = (specifier, file) => /\/track\.js$/.test(specifier) || (file === 'app.js' && /usageWiring\.js$/.test(specifier)) || (file === REGISTRY && /posthogAdapter\.js$/.test(specifier))
         const outside = appFiles().filter(file => !file.startsWith(USAGE))
         expect(offenders(outside, (specifier, file) => usageFile(specifier) && !allowed(specifier, file))).toEqual([])
     })

@@ -15,11 +15,6 @@ const text = (value) => String(value ?? '').replace(/\s+/g, ' ').trim()
 /** The stores, in the order the screen shows them. `address` gets the artist and the title as written. */
 const STORES = Object.freeze([
     {
-        id: 'discogs',
-        name: 'Discogs',
-        address: (artist, title) => ['https://www.discogs.com/search/', { q: `${artist} ${title}`, format_exact: 'CD', type: 'release' }]
-    },
-    {
         id: 'amazon',
         name: 'Amazon',
         address: (artist, title) => ['https://www.amazon.com/s', { k: `${artist} ${title} CD` }]
@@ -36,13 +31,15 @@ const withParameters = (base, parameters) => `${base}?${new URLSearchParams(para
 /**
  * The links of an album, one per store.
  * @param {{ artist?: string, title?: string }} album
+ * @param {Array<{ id: string, name: string, address: Function }>} [more] - the stores of the features that are on (F93:
+ *   the store of the Discogs values comes with its feature, stores/featureModules.js), shown first
  * @returns {Array<{ id: string, name: string, url: string }>} empty when the album has neither artist nor title
  */
-export function buyLinksOf(album) {
+export function buyLinksOf(album, more = []) {
     const artist = text(album?.artist)
     const title = text(album?.title)
     if (!artist && !title) return []
-    return STORES.map(store => {
+    return [...more, ...STORES].map(store => {
         const [base, parameters] = store.address(artist, title)
         const search = Object.fromEntries(Object.entries(parameters).map(([name, value]) => [name, text(value)]))
         return { id: store.id, name: store.name, url: withParameters(base, { ...search, ...AFFILIATE_PARAMETERS[store.id] }) }

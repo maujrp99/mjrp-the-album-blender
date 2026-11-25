@@ -22,8 +22,13 @@ vi.mock('../../../public/js/ui/dialogs/dialogs', async () => (await import('../.
 import { act } from 'react'
 import { setLocale, PREVIEW_KEY, localeListenerCount, t } from '../../../public/js/i18n/t.js'
 import { en } from '../../../public/js/i18n/en/index.js'
-import { inventory as inventoryEn } from '../../../public/js/i18n/en/inventory.js'
-import { inventory as inventoryPt } from '../../../public/js/i18n/pt/inventory.js'
+import { inventory as ownEn } from '../../../public/js/i18n/en/inventory.js'
+import { inventory as ownPt } from '../../../public/js/i18n/pt/inventory.js'
+import { en as featureEn, pt as featurePt } from '../../../public/js/features/discogs/texts.js'
+
+// the texts of the inventory, and the ones the feature «Discogs values» brings with it (F93)
+const inventoryEn: Record<string, string> = { ...ownEn, ...featureEn }
+const inventoryPt: Record<string, string> = { ...ownPt, ...featurePt }
 import { countTsx } from '../../../scripts/lib/stringSites.mjs'
 import { openInventory, press } from '../../support/inventoryHost'
 import { ITEMS, world, outside } from '../../support/inventoryStandIns.js'
@@ -47,7 +52,7 @@ describe('no text is written in the files of the screen', () => {
 
 describe('every key the screen asks for is in the dictionary, in both languages', () => {
     const asked = new Set<string>()
-    const files = [...sources(ROOT), 'public/js/controllers/InventoryController.js', 'public/js/controllers/InventoryValues.js', 'public/js/i18n/inventoryTexts.js']
+    const files = [...sources(ROOT), 'public/js/controllers/InventoryController.js', 'public/js/controllers/InventoryValues.js', 'public/js/features/discogs/runTexts.js']
     for (const file of files) {
         for (const match of fs.readFileSync(file, 'utf8').matchAll(/\bt(?:Plural)?\(\s*'(inventory\.[A-Za-z.]+)'/g)) asked.add(match[1])
     }
@@ -61,7 +66,7 @@ describe('every key the screen asks for is in the dictionary, in both languages'
 
     it('English and Portuguese have the same keys, and the dictionary of the site holds them', () => {
         expect(Object.keys(inventoryPt).sort()).toEqual(Object.keys(inventoryEn).sort())
-        expect(Object.keys(inventoryEn).every(key => key in en)).toBe(true)
+        expect(Object.keys(ownEn).every(key => key in en)).toBe(true)
     })
 })
 

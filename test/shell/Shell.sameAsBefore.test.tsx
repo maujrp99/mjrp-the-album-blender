@@ -41,11 +41,23 @@ const captured = before as Record<string, Record<string, string | null>>
 const keepOpen = (page: string): string => page
     .replace('aria-expanded="false" aria-haspopup="dialog"', 'aria-expanded="true" aria-haspopup="dialog"')
     .replace('class="invisible opacity-0 top-panel" id="userMenu"', 'class="top-panel" id="userMenu"')
+/**
+ *  - The sentence about the Discogs API is not in the page while the Discogs values are off (F93, NFR-03: a feature turned off leaves no trace, not
+ *    even a hidden box). The hand-made footer kept it in the page, hidden; the old page of those two steps is «nothing». Shown, it carries the mark of
+ *    its feature.
+ */
+const marked = (page: string): string => (page.includes('data-feature="discogsValues"') ? page : page.replace(' id="discogsApiNotice"', ' data-feature="discogsValues" id="discogsApiNotice"'))
 const KNOWN_DIFFERENCES: Record<string, (page: string) => string> = {
-    'the computer: Apple Music is asked when the panel opens: not connected · connected': keepOpen
+    'the computer: Apple Music is asked when the panel opens: not connected · connected': keepOpen,
+    'the computer: the notice of the Discogs API · shown': marked
 }
+/** The hand-made footer kept the sentence about the Discogs API in every page, hidden: with the values off it is not there at all now (F93). */
+const HIDDEN_NOTICE = /<p class="[^"]*" hidden="" id="discogsApiNotice">[^<]*<\/p>/g
 const expectedPage = (key: string, label: string): string | null => {
-    const page = tidy(captured[key][label])
+    const old = captured[key][label]
+    // a step that showed only the hidden sentence shows nothing now
+    if (typeof old === 'string' && old !== '' && old.replace(HIDDEN_NOTICE, '') === '') return null
+    const page = tidy(typeof old === 'string' ? old.replace(HIDDEN_NOTICE, '') : old)
     const change = KNOWN_DIFFERENCES[`${key} · ${label}`]
     return page && change ? change(page) : page
 }

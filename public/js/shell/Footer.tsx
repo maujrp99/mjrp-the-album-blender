@@ -3,13 +3,15 @@
  * was loaded and, while the Discogs values are on, what the app has to say about the Discogs API (F75, REQ-06; Discogs API Terms of Use).
  *
  * «Clear Cache» forgets only the album caches (the logins and the choices of the screens stay), says so, and loads the page again a moment
- * later so the albums in memory go too. The sentence about Discogs is hidden until the server says the values are on: an inventory screen,
- * hand-made until wave 6, turns it on and off through stores/discogsNotice.js.
+ * later so the albums in memory go too. The sentence about Discogs is a piece of the feature «Discogs values» (F93; features/discogs/pieces.tsx):
+ * it is not in the page at all until the values are on (the inventory screen says so through stores/discogsNotice.js) and the module of the feature came down.
  */
 import { useState } from 'react'
 import { useLocale } from '../react-bridge/useLocale'
 import { useStore } from '../react-bridge/useStore'
 import { discogsNoticeStore } from '../stores/discogsNotice.js'
+import { useFeaturePieces } from '../react-bridge/useFeaturePieces'
+import type { DiscogsPieces } from '../features/discogs/pieces'
 import { t } from '../i18n/t.js'
 import { dateTimeText } from '../i18n/dates.js'
 import { useShell } from './context'
@@ -44,6 +46,7 @@ function useClearCache() {
 export function Footer() {
     useLocale()
     const discogsOn = useStore(discogsNoticeStore, store => store.isOn())
+    const discogs = useFeaturePieces<DiscogsPieces>('discogsValues')
     const [lastUpdate] = useState(() => new Date()) // written when drawn, in the language of the app (F81)
     const { busy, message, clear } = useClearCache()
     return (
@@ -71,7 +74,7 @@ export function Footer() {
                     <div className="last-update text-xs text-white/30">{` ${t('shell.footer.lastUpdated', { time: dateTimeText(lastUpdate) })} `}</div>
                 </div>
             </div>
-            <p id="discogsApiNotice" className="text-xs text-muted text-center mt-6" hidden={!discogsOn}>{t('shell.footer.discogsNotice')}</p>
+            {discogsOn && discogs ? <discogs.FooterNotice /> : null}
         </footer>
     )
 }

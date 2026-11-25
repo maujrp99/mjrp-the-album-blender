@@ -27,7 +27,7 @@ const open = async (context) => {
 /** Builds the real service on the page; `at` moves its clock, `user` is who is signed in. */
 const probe = (page, { at = 0, user = 'user-1', action }) => page.evaluate(async ({ at, user, action }) => {
     const { CacheManager } = await import('/js/cache/CacheManager.js')
-    const { InventoryValueService } = await import('/js/services/inventory/InventoryValueService.js')
+    const { InventoryValueService } = await import('/js/features/discogs/InventoryValueService.js')
     const { clearAlbumCaches } = await import('/js/services/albums/clearAlbumCaches.js')
     let calls = 0
     const api = { albumValue: async () => { calls++; return { kind: 'found', data: { release: { id: 1, title: 'R', url: 'u' }, conditions: { mint: 15, nearMint: 12, veryGoodPlus: 9 }, currency: 'USD' } } } }
@@ -43,8 +43,8 @@ const probe = (page, { at = 0, user = 'user-1', action }) => page.evaluate(async
     if (action === 'clear') await clearAlbumCaches({ loadService: { stop() { } }, cache, storage: localStorage })
     const kept = await service.readingsOf([item])
     // what the inventory screen would show and ask for: the value of the item, and the "waiting for a value" notice
-    const { valueOfItem, SourceState } = await import('/js/models/inventoryValue.js')
-    const { itemsToRead, waitingNotice } = await import('/js/models/inventoryValueRun.js')
+    const { valueOfItem, SourceState } = await import('/js/features/discogs/readValue.js')
+    const { itemsToRead, waitingNotice } = await import('/js/features/discogs/valueRun.js')
     const now = Date.now() + at
     const shown = valueOfItem(item, { reading: kept.get(item.id) ?? null, now, source: SourceState.ON })
     const waiting = itemsToRead([item], kept, now).length

@@ -17,10 +17,12 @@ import { t } from '../../i18n/t.js'
 import { safeUrl } from '../../utils/safeUrl.js'
 import { Icon } from '../../ui/Icon'
 import { popularityValue, ratingValue, tracksMadeOf } from '../../models/albumAverages.js'
-import { DISCOGS_CREDIT, readOnText, ValueOrigin } from '../../models/inventoryValue.js'
-import { discogsHint, noValueText, sellTradeSoon, valueLabel } from '../../i18n/inventoryTexts.js'
+import { ValueOrigin, isReadValue } from '../../models/inventoryValue.js'
+import { noValueText, sellTradeSoon, valueLabel } from '../../i18n/inventoryTexts.js'
+import { featureBuyStores, featurePieces } from '../../stores/featureModules.js'
+import type { DiscogsPieces } from '../../features/discogs/pieces'
 import { BuyLinkPlace, buyLinkMarks, buyLinksOf } from '../../models/buyLinks.js'
-import { formatOf, isOwned, kindWordOf } from '../../models/inventoryCard.js'
+import { formatOf, isOwned } from '../../models/inventoryCard.js'
 import { amountText } from './money'
 import type { Averages, InventoryItem, ItemValue, Money } from './types'
 
@@ -30,33 +32,14 @@ const EDGE = { owned: '#22c55e', other: '#f97316' }
 
 const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value)
 
-/** "Discogs", linked to the page of the edition the value is of. */
-function DiscogsName({ value }: { value: ItemValue }) {
-    const url = safeUrl(value.release?.url)
-    if (!url) return <>Discogs</>
-    return <a href={url} target="_blank" rel="noopener" className="underline hover:text-white" title={`${DISCOGS_CREDIT} ${t('inventory.card.edition')}`}>Discogs</a>
-}
-
-/**
- * "Discogs" and the text after it. Without a link it is one text node, as the old HTML wrote it (React would write two, and Chromium draws a line of
- * two text nodes 1/64 px wider); with a link, the link and then the text.
- */
-function DiscogsLead({ value, before = '', rest }: { value: ItemValue; before?: string; rest: string }) {
-    if (!safeUrl(value.release?.url)) return <>{`${before}Discogs${rest}`}</>
-    return <>{before}<DiscogsName value={value} />{rest}</>
-}
+/** A value read by the feature «Discogs values» is drawn by the pieces of that feature (F93): with the feature off there is no such value and no such code. */
+const readPieces = () => featurePieces('discogsValues') as DiscogsPieces | null
 
 /** Line 2, left: the Discogs value on two short lines that never shrink, anything else on one that gives way (its whole text is in the `title`). */
 function Origin({ item, value }: { item: InventoryItem; value: ItemValue }) {
-    if (value.origin === ValueOrigin.DISCOGS) {
-        const tail = readOnText(value)
-        return (
-            <span className="min-w-0 flex flex-col text-[11px] leading-[13px] text-gray-400 whitespace-nowrap" title={discogsHint(value)}>
-                <span data-role="origin-source"><DiscogsLead value={value} rest={tail ? ` · ${tail}` : ''} /></span>
-                {'\n'}
-                <span data-role="origin-kind">{`CD · ${t(`inventory.card.kind.${kindWordOf(value)}`)}`}</span>
-            </span>
-        )
+    if (isReadValue(value)) {
+        const read = readPieces()
+        return read ? <read.CardOrigin value={value} /> : null
     }
     const text = value.origin === ValueOrigin.YOURS ? `${formatOf(item)} · ${t('inventory.card.writtenByYou')}` : noValueText(value)
     return <span className="min-w-0 flex text-xs text-gray-400 whitespace-nowrap" title={text}><span className="truncate">{text}</span></span>
@@ -90,7 +73,7 @@ function Actions({ item }: { item: InventoryItem }) {
     if (!isOwned(item)) {
         return (
             <>
-                {buyLinksOf(item).map(({ id, name, url }: { id: string; name: string; url: string }, index: number) => {
+                {buyLinksOf(item, featureBuyStores()).map(({ id, name, url }: { id: string; name: string; url: string }, index: number) => {
                     const marks = buyLinkMarks(id, BuyLinkPlace.CARD)
                     return (
                         <Fragment key={id}>
@@ -139,10 +122,9 @@ export function RowValue({ item, value, money }: { item: InventoryItem; value: I
     const amount = amountText(value, money)
     let line: ReactNode
     let hint: string
-    if (value.origin === ValueOrigin.DISCOGS) {
-        const tail = readOnText(value)
-        line = <DiscogsLead value={value} before="CD · " rest={` · ${t(`inventory.card.kind.${kindWordOf(value)}`)}${tail ? ` · ${tail}` : ''} `} />
-        hint = discogsHint(value)
+    const read = isReadValue(value) ? readPieces() : null
+    if (read) {
+        ({ line, hint } = read.rowLine(value))
     } else {
         const text = value.origin === ValueOrigin.YOURS ? `${formatOf(item)} · ${t('inventory.card.writtenByYou')}` : noValueText(value)
         // the old HTML wrote the text and the space after it as one piece (here and in the Discogs line above); two text nodes are drawn 1/64 px wider by Chromium

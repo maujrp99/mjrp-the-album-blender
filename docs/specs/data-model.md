@@ -119,6 +119,19 @@ Coleção **global**, compartilhada por todos os usuários, sem dono: qualquer v
 | schemaVersion, _schemaVersion | número `1` | ✅ | versão diferente de 1 invalida o registro |
 | updatedAt | Timestamp (servidor) | ✅ | última gravação |
 
+### Conteúdo publicado: as chaves das funções - `published/site` (F93; ADR-0024)
+
+Um documento só, lido por todos sem login (o site ao abrir, o servidor a cada 60 s) e gravado só pelo administrador, pela seção «Funções» do Painel.
+
+| Campo | Tipo | Regra |
+|---|---|---|
+| `_schemaVersion` | inteiro | a versão do formato (1); nunca desce |
+| `rev` | inteiro | a sequência dos salvamentos: 1 no primeiro, o anterior mais 1 nos seguintes (as regras recusam outro valor) |
+| `switches` | mapa | só as chaves da lista fechada (`discogsValues`, `usageMeasurement`, `portugueseForAll`), cada uma `true` ou `false`; uma chave ausente vale o padrão dela (`shared/content/switches.js`) |
+| `previous` | mapa | o valor anterior só das chaves que o último salvamento mudou (`null` quando a chave não existia); no máximo 10 |
+
+Quem salvou e quando fica em `cmsWork/save_site` (`_schemaVersion`, `doc`, `rev`, `keys`, `updatedBy`, `updatedAt`), que só o administrador lê. O validador único é `shared/content/switches.js` (o Painel, o site e o servidor); o caminho e a gravação, `shared/data/PublishedSiteRepository.js`. No navegador, o site guarda uma cópia das chaves em `localStorage` (`mjrp.cms.site`, até 30 dias), da qual uma chave só pode **desligar**.
+
 ### RankingSources (as fontes de ranking que o dono criou) - `published/sources` (F99, ADR-0025)
 Um documento só, lido por qualquer pessoa e escrito só pelo administrador (`firestore.rules`, `validSources`): `{ _schemaVersion, rev, sources: { <id>: { name: { pt, en }, version, definition } } }`, até 20 fontes.
 - `id`: `source-<n>`, nunca reaproveitado; uma receita aponta a fonte por `definition.source: 'own:<id>'` (`shared/content/recipeDefinition.js`). Uma fonte nunca é apagada (a regra do banco recusa a escrita que tira um id).

@@ -58,7 +58,6 @@ export const shell = {
     'shell.footer.poweredBy': 'Feito por',
     'shell.footer.company': 'MJRP Software',
     'shell.footer.lastUpdated': 'Última atualização: {time}',
-    'shell.footer.discogsNotice': "Este aplicativo usa a API do Discogs, mas não é afiliado, patrocinado nem aprovado pelo Discogs. 'Discogs' é marca registrada da Zink Media, LLC.",
     'shell.phone.tabsLabel': 'Principal',
     'shell.phone.tabStart': 'Criar',
     'shell.phone.tabAlbums': 'Álbuns',

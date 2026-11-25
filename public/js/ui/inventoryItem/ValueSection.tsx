@@ -11,46 +11,19 @@
  */
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { t } from '../../i18n/t.js'
-import {
-    DISCOGS_CREDIT, NoValue, SourceState, ValueBasis, ValueOrigin, dayText, formatMoney, meanOfConditions, momentText, readOnText
-} from '../../models/inventoryValue.js'
-import { failureText, noValueText } from '../../i18n/inventoryTexts.js'
-import { safeUrl } from '../../utils/safeUrl.js'
+import { NoValue, ValueOrigin, dayText, isReadValue, meanOfConditions } from '../../models/inventoryValue.js'
+import { noValueText } from '../../i18n/inventoryTexts.js'
+import { useFeaturePieces } from '../../react-bridge/useFeaturePieces'
+import type { DiscogsPieces } from '../../features/discogs/pieces'
 import { Icon } from '../Icon'
-import { moneyText, type Money } from './money'
+import { moneyText } from './money'
+import { BOX, Field, HEADING, INPUT_ID, Lead, SMALL, TAG, TextButton, isOn, type BodyProps, type Release, type Shown } from './valueParts'
+
+export type { Shown } from './valueParts'
 import { BuyLinks, PhoneBuyLinks } from './BuyLinks'
 import type { ItemLike } from './types'
 
 type Item = ItemLike
-
-/** The edition of Discogs a value was read from. */
-interface Release {
-    title?: string
-    url?: string
-}
-
-/** The value of an item as models/inventoryValue.js gives it (valueOfItem): what it is made of depends on where it comes from, or why it has none. */
-interface Value {
-    origin?: string | null
-    reason?: string
-    basis?: string
-    failure?: string
-    amount?: number | null
-    currency?: string
-    at?: string | null
-    readAt?: string
-    forSale?: number | null
-    release?: Release | null
-    conditions?: { mint: number; nearMint: number; veryGoodPlus: number }
-}
-
-/** What the section draws: the value of the item, the money of the screen, whether the switch is on and whether «Update values» runs. */
-export interface Shown {
-    value: Value
-    money: Money
-    source: string | null
-    busy: boolean
-}
 
 /** What the section asks of the inventory: every action, answered when it ends. */
 export interface ValueHost {
@@ -60,195 +33,21 @@ export interface ValueHost {
     onRead: () => Promise<unknown>
 }
 
-const BOX = 'bg-black/20 rounded-xl border border-white/10 p-3'
-const TAG = 'text-[10px] px-1.5 py-0.5 rounded bg-white/5 text-gray-400 border border-white/5'
-const HEADING = 'text-xs font-bold text-gray-400 uppercase tracking-widest mb-1'
-const LEAD = 'text-sm text-gray-400 mb-3'
-const SMALL = 'text-xs text-gray-400 mt-3'
-const INPUT_ID = 'inventoryValueInput'
-
-const Lead = ({ children }: { children: ReactNode }) => <p className={LEAD}>{children}</p>
-const TextButton = ({ action, label }: { action: string; label: string }) => <button type="button" className="text-accent-primary underline" data-action={action}>{label}</button>
-
-/** A link to a page of Discogs, or the plain text when the address is not a web address. */
-function discogsLink(url: string | undefined, label: string): ReactNode {
-    const address = safeUrl(url)
-    if (!address) return label
-    return <a className="text-accent-primary underline" href={address} target="_blank" rel="noopener">{label}</a>
-}
-
-/** «Data provided by Discogs.», linked to the page of the edition the data is of. */
-const Credit = ({ release }: { release?: Release | null }) => <p className="text-xs text-gray-400 mt-1" data-role="discogs-credit">{discogsLink(release?.url, DISCOGS_CREDIT)}</p>
-
-/** The field where the person writes a value, in the currency the screen shows. */
-function Field({ label, money }: { label: string; money: Money }) {
-    const symbol = formatMoney(0, money.currency).replace(/[\d.,]+$/, '').trim()
-    return (
-        <>
-            <div className="flex flex-wrap items-center gap-3 mt-3">
-                <label className="text-sm text-gray-400" htmlFor={INPUT_ID}>{label}</label>
-                <input id={INPUT_ID} className="form-control" style={{ width: '140px' }} inputMode="decimal" autoComplete="off" placeholder={`${symbol} 0.00`} />
-                <button type="button" className="btn btn-secondary" data-action="save-value">{t('inventory.value.save')}</button>
-            </div>
-            {money.currency === 'USD' ? null : <p className="text-xs text-gray-400 mt-1">{t('inventory.value.writtenIn', { currency: money.currency })}</p>}
-        </>
-    )
-}
-
-/** The button that reads the value of this album now; it waits while «Update values» runs. */
-function ReadButton({ label, busy, primary = false }: { label: string; busy: boolean; primary?: boolean }) {
-    const waits = busy ? { disabled: true, title: t('inventory.value.runWaits') } : {}
-    return primary
-        ? <button type="button" className="btn btn-primary" data-action="read-value" {...waits}>{label}</button>
-        : <button type="button" className="text-accent-primary underline" data-action="read-value" {...waits}>{label}</button>
-}
-
-const isOn = (shown: Shown): boolean => shown.source === SourceState.ON
-
-type BodyProps = { shown: Shown }
+/** The pieces of the feature «Discogs values» (F93): the bodies of a read value come with them; with the feature off there are none. */
+type ReadPieces = Pick<DiscogsPieces, 'valueBodies' | 'foldOrigin' | 'FoldCredit' | 'backToRead'>
 
 function Yours({ shown }: BodyProps) {
     const { value, money } = shown
     const on = isOn(shown)
-    const back = t(on ? 'inventory.value.useDiscogs' : 'inventory.value.removeMine')
+    const read = useFeaturePieces<ReadPieces>('discogsValues')
+    // with the reading feature on, taking the written value away brings the read one back, and the feature says so
+    const back = on && read ? read.backToRead() : t('inventory.value.removeMine')
     return (
         <>
             <Lead>{t(on ? 'inventory.value.yoursLeadOn' : 'inventory.value.yoursLead')}</Lead>
             <div className="flex items-center gap-2"><span className="text-2xl font-bold text-white" data-role="amount">{moneyText(value, money)}</span><span className={TAG}>{t('inventory.value.yours')}</span></div>
             <Field label={t('inventory.value.changeIt')} money={money} />
             <p className={SMALL}>{`${value.at ? t('inventory.value.writtenByOn', { day: dayText(value.at) }) : t('inventory.value.writtenBy')} `}<TextButton action="forget-value" label={back} /></p>
-        </>
-    )
-}
-
-function Cell({ label, amount, value, money, strong = false }: { label: string; amount: number | null; value: Value; money: Money; strong?: boolean }) {
-    return (
-        <div className={BOX} style={strong ? { borderColor: '#f97316' } : undefined}>
-            <div className="text-xs text-gray-400">{label}</div>
-            <div className="text-lg font-bold text-white">{moneyText({ amount, currency: value.currency }, money)}</div>
-        </div>
-    )
-}
-
-/** "Edition: Harvest 1984, Europe (CD), the most common CD edition on Discogs." */
-function EditionLine({ release, link = true }: { release?: Release | null; link?: boolean }) {
-    const line = release?.title ? t('inventory.value.editionNamed', { title: release.title }) : t('inventory.value.editionUnnamed')
-    return <>{link ? `${line} ` : line}{link ? discogsLink(release?.url, t('inventory.value.seeIt')) : null}</>
-}
-
-/** «Read on …» with the currency the reading was in, when it is not the one shown. */
-const readOnLine = (value: Value, money: Money): string => (value.currency === money.currency
-    ? t('inventory.value.readOn', { moment: momentText(value.readAt) })
-    : t('inventory.value.readOnConverted', { moment: momentText(value.readAt), currency: value.currency ?? '' }))
-
-function FromDiscogs({ shown }: BodyProps) {
-    const { value, money } = shown
-    const { mint, nearMint, veryGoodPlus } = value.conditions as NonNullable<Value['conditions']>
-    return (
-        <>
-            <Lead>{t('inventory.value.discogsLead')}</Lead>
-            <div className="flex flex-wrap gap-3" data-role="conditions">
-                <Cell label={t('inventory.value.mint')} amount={mint} value={value} money={money} />
-                <Cell label={t('inventory.value.nearMint')} amount={nearMint} value={value} money={money} />
-                <Cell label={t('inventory.value.veryGoodPlus')} amount={veryGoodPlus} value={value} money={money} />
-                <Cell label={t('inventory.value.mean')} amount={meanOfConditions(value.conditions)} value={value} money={money} strong />
-            </div>
-            <p className={SMALL}><EditionLine release={value.release} /><br />{` ${readOnLine(value, money)} `}<ReadButton label={t('inventory.value.readAgain')} busy={shown.busy} /></p>
-            <Credit release={value.release} />
-            <Field label={t('inventory.value.writeYours')} money={money} />
-        </>
-    )
-}
-
-/** The weaker Discogs value: the lowest price the edition is for sale at. Never called a suggestion or a mean. */
-function LowestForSale({ shown }: BodyProps) {
-    const { value, money } = shown
-    return (
-        <>
-            <Lead>{t('inventory.value.lowestLead')}</Lead>
-            <div className="flex flex-wrap items-center gap-2" data-role="lowest">
-                <span className="text-sm text-gray-400">{t('inventory.value.lowestLabel')}</span>{' '}
-                <span className="text-2xl font-bold text-white" data-role="amount">{moneyText(value, money)}</span>{' '}
-                {Number.isInteger(value.forSale) && (value.forSale ?? 0) > 0 ? <span className="text-xs text-gray-400">{`(${t('inventory.value.forSale', { count: value.forSale ?? 0 })})`}</span> : null}
-            </div>
-            <p className={SMALL}><EditionLine release={value.release} /><br />{` ${readOnLine(value, money)} `}<ReadButton label={t('inventory.value.readAgain')} busy={shown.busy} /></p>
-            <Credit release={value.release} />
-            <p className="text-xs text-gray-400 mt-1">{t('inventory.value.needsSettings')}</p>
-            <Field label={t('inventory.value.writeYours')} money={money} />
-        </>
-    )
-}
-
-const LookedFor = ({ value, busy }: { value: Value; busy: boolean }) => (
-    <p className={SMALL}>{`${t('inventory.value.lookedFor', { moment: momentText(value.readAt) })} `}<ReadButton label={t('inventory.value.lookAgain')} busy={busy} /></p>
-)
-
-function NoneForSale({ shown }: BodyProps) {
-    const { value, money } = shown
-    return (
-        <>
-            <Lead>{t('inventory.value.noneForSaleLead')}</Lead>
-            <p className="text-sm text-white">{t('inventory.value.noneForSale')}</p>
-            <p className="text-xs text-gray-400 mt-1"><EditionLine release={value.release} /></p>
-            <Credit release={value.release} />
-            <Field label={t('inventory.value.writeYourself')} money={money} />
-            <LookedFor value={value} busy={shown.busy} />
-        </>
-    )
-}
-
-function NoEdition({ shown }: BodyProps) {
-    const { value, money } = shown
-    return (
-        <>
-            <Lead>{t('inventory.value.noEditionLead')}</Lead>
-            <p className="text-sm text-white">{t('inventory.value.noEdition')}</p>
-            <Field label={t('inventory.value.writeYourself')} money={money} />
-            <LookedFor value={value} busy={shown.busy} />
-        </>
-    )
-}
-
-function NoSuggestion({ shown }: BodyProps) {
-    const { value, money } = shown
-    return (
-        <>
-            <Lead>{t('inventory.value.noSuggestionLead')}</Lead>
-            <p className="text-sm text-white">{t('inventory.value.noSuggestion')}</p>
-            <p className="text-xs text-gray-400 mt-1"><EditionLine release={value.release} /></p>
-            <Credit release={value.release} />
-            <Field label={t('inventory.value.writeYourself')} money={money} />
-            <LookedFor value={value} busy={shown.busy} />
-        </>
-    )
-}
-
-function NotReadYet({ shown }: BodyProps) {
-    return (
-        <>
-            <Lead>{t('inventory.value.notReadLead')}</Lead>
-            <ReadButton label={t('inventory.value.readNow')} busy={shown.busy} primary />
-            <Field label={t('inventory.value.orWriteYourself')} money={shown.money} />
-        </>
-    )
-}
-
-function Reading({ shown }: BodyProps) {
-    return (
-        <>
-            <Lead>{t('inventory.value.readingLead')}</Lead>
-            <button type="button" className="btn btn-primary" disabled aria-busy="true">{t('inventory.value.reading')}</button>
-            <Field label={t('inventory.value.orWriteYourself')} money={shown.money} />
-        </>
-    )
-}
-
-function Failed({ shown }: BodyProps) {
-    return (
-        <>
-            <Lead>{t('inventory.value.notRead', { reason: failureText(shown.value.failure) })}</Lead>
-            <ReadButton label={t('inventory.value.tryAgain')} busy={shown.busy} primary />
-            <Field label={t('inventory.value.orWriteYourself')} money={shown.money} />
         </>
     )
 }
@@ -265,14 +64,6 @@ function NothingWritten({ shown }: BodyProps) {
 /** What the section shows for each origin of a value, and for each reason of having none. */
 const BODIES: Record<string, (props: BodyProps) => ReactNode> = {
     [ValueOrigin.YOURS]: Yours,
-    [ValueOrigin.DISCOGS]: FromDiscogs,
-    [NoValue.NO_CD_EDITION]: NoEdition,
-    [NoValue.NO_SUGGESTION]: NoSuggestion,
-    [NoValue.NONE_FOR_SALE]: NoneForSale,
-    [ValueBasis.LOWEST_FOR_SALE]: LowestForSale,
-    [NoValue.WAITING]: NotReadYet,
-    [NoValue.READING]: Reading,
-    [NoValue.FAILED]: Failed,
     [NoValue.SOURCE_OFF]: NothingWritten,
     [NoValue.NEVER_READ]: NothingWritten
 }
@@ -330,8 +121,10 @@ export function ValueSection({ host, draws, draw, typed, sectionRef }: ValueSect
         }
     }
 
+    const read = useFeaturePieces<ReadPieces>('discogsValues')
     const shown = host.view()
-    const Body = BODIES[shown.value.basis || shown.value.origin || shown.value.reason || ''] || NothingWritten
+    const kind = shown.value.basis || shown.value.origin || shown.value.reason || ''
+    const Body = BODIES[kind] || read?.valueBodies[kind] || NothingWritten
     return (
         <div
             ref={sectionRef}
@@ -357,13 +150,13 @@ export function ValueSection({ host, draws, draw, typed, sectionRef }: ValueSect
 /* ── The phone (F76, recheck N7) ─────────────────────────────────────────────────────────────── */
 
 /** The value in one line: the amount (or what stands for none) and where it comes from, and the edition of Discogs it was read from, for the credit. */
-function summaryOf({ value, money }: Shown): { amount: string; origin: string; release: Release | null } {
+function summaryOf({ value, money }: Shown, read: ReadPieces | null): { amount: string; origin: string; release: Release | null } {
     const amount = value.amount ?? (value.conditions ? meanOfConditions(value.conditions) : null)
     if (!value.origin || amount === null || amount === undefined) return { amount: '—', origin: noValueText(value), release: null }
-    const discogs = value.origin === ValueOrigin.DISCOGS
+    const discogs = isReadValue(value) && read !== null
     return {
         amount: `≈ ${moneyText({ amount, currency: value.currency }, money)}`,
-        origin: discogs ? ['Discogs', readOnText(value)].filter(Boolean).join(' · ') : t('inventory.value.yours'),
+        origin: discogs ? read.foldOrigin(value) : t('inventory.value.yours'),
         release: discogs ? value.release || {} : null
     }
 }
@@ -374,7 +167,8 @@ function summaryOf({ value, money }: Shown): { amount: string; origin: string; r
  */
 function ValueFold({ host, draws, section }: { host: ValueHost; draws: number; section: ReactNode }) {
     const [open, setOpen] = useState(false)
-    const { amount, origin, release } = summaryOf(host.view())
+    const read = useFeaturePieces<ReadPieces>('discogsValues')
+    const { amount, origin, release } = summaryOf(host.view(), read)
     return (
         <div className="value-fold" data-role="value-fold">
             {/* drawn again each time the section is, and a button that was drawn again loses the focus, as the hand-made line did */}
@@ -384,7 +178,7 @@ function ValueFold({ host, draws, section }: { host: ValueHost; draws: number; s
                     <span className="value-fold__value"><span className="value-fold__amount" data-role="amount">{amount}</span><span className="value-fold__origin">{origin}</span></span>
                     <Icon name="ChevronDown" className="value-fold__chevron" />
                 </button>
-                {release ? <a className="value-fold__credit" href={safeUrl(release.url) || 'https://www.discogs.com/'} target="_blank" rel="noopener" data-role="discogs-credit">{DISCOGS_CREDIT}</a> : null}
+                {release && read ? <read.FoldCredit release={release} /> : null}
             </div>
             <div id="albumWindowValueDetails" className="value-fold__panel" hidden={!open}>{section}</div>
         </div>

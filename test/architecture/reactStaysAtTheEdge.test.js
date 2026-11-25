@@ -3,7 +3,7 @@
  * Fitness function of F83 (REQ-04, risk R3): React stays at the edge. The dependency rule of the site does not change
  * (screen -> controller -> service -> repository); React is a way to draw a screen, so nothing below the screen may know it.
  *
- *   1. only screens/, ui/, shell/ and react-bridge/ import `react`, `react-dom` or the Vite plugin;
+ *   1. only screens/, ui/, shell/, react-bridge/ and features/ (the pieces a feature with a switch draws) import `react`, `react-dom` or the Vite plugin;
  *   2. ui/ (the pieces of the design system) imports no store, service, controller, repository, API or cache: a piece draws
  *      what it is given;
  *   3. only app.js (the route factories and the mounting of the shell) imports screens/ and shell/;
@@ -18,7 +18,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { SITE_ROOT, siteFiles, importsOfFiles, folderOf, doubleCastsIn } from './support/siteImports.js'
 
-const REACT_HOUSES = ['screens', 'ui', 'shell', 'react-bridge']
+// features/: the module of a feature with a switch holds the pieces it draws on the screens (F93, NFR-03), so they come down with it
+const REACT_HOUSES = ['screens', 'ui', 'shell', 'react-bridge', 'features']
 const REACT_PACKAGE = /^(react|react-dom|@vitejs\/plugin-react)(\/|$)/
 const BELOW_A_PIECE = ['stores', 'services', 'controllers', 'repositories', 'api', 'cache']
 const ONLY_THE_MOUNTING_FILE_IMPORTS = ['screens', 'shell']

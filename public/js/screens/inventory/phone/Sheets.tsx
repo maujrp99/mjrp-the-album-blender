@@ -19,11 +19,14 @@ import { safeUrl } from '../../../utils/safeUrl.js'
 import { Icon } from '../../../ui/Icon'
 import { useSheetWindow } from '../../../ui/SheetWindow'
 import { BuyLinkPlace, buyLinkMarks, buyLinksOf } from '../../../models/buyLinks.js'
+import { featureBuyStores } from '../../../stores/featureModules.js'
 import { InventoryStatus, statusOf } from '../../../models/inventoryStatus.js'
-import { BASE_CURRENCY, DISCOGS_CREDIT, ValueOrigin, momentText } from '../../../models/inventoryValue.js'
+import { BASE_CURRENCY, ValueOrigin, isReadValue } from '../../../models/inventoryValue.js'
+import { useFeaturePieces } from '../../../react-bridge/useFeaturePieces'
+import type { DiscogsPieces } from '../../../features/discogs/pieces'
 import { choiceOf } from '../../../models/inventorySort.js'
 import {
-    buyLinksNote, discogsKindNote, lowestPricesNote, noValueText, ownedNote, rateNote, sellTradeSoon, sortOptions, statusLabel, toBuyNote, valueLabel
+    buyLinksNote, noValueText, ownedNote, rateNote, sellTradeSoon, sortOptions, statusLabel, toBuyNote, valueLabel
 } from '../../../i18n/inventoryTexts.js'
 import { ViewMode, viewForPhone } from '../../../models/inventoryViewMode.js'
 import { jumpTargets, jumpsByLetter } from '../../../models/inventoryJump.js'
@@ -54,8 +57,8 @@ function ActionRow({ icon, label, onPick, danger = false }: { icon: string; labe
     return <button type="button" className={`inv-action${danger ? ' inv-action--danger' : ''}`} onClick={onPick}><Icon name={icon} className="inv-action__icon" /><span>{label}</span></button>
 }
 
-/** «Data provided by Discogs.», with its link: beside every value of Discogs (F75, REQ-06). */
-const DiscogsCredit = ({ className }: { className: string }) => <a className={className} href="https://www.discogs.com/" target="_blank" rel="noopener">{DISCOGS_CREDIT}</a>
+/** The pieces of the feature «Discogs values» (F93): what the sheets say of a read value comes with them. */
+const useReadPieces = () => useFeaturePieces<DiscogsPieces>('discogsValues')
 
 const unknownTitle = (item: InventoryItem) => item.title || t('inventory.phone.unknownTitle')
 const unknownArtist = (item: InventoryItem) => item.artist || t('inventory.phone.unknownArtist')
@@ -79,24 +82,21 @@ function StatusSheet({ item, close, onChoose }: { item: InventoryItem; close: ()
 /** The value of the album: the amount, where it comes from and, from Discogs, the edition and the credit. */
 function ValueGroup({ item, value, money }: { item: InventoryItem; value: ItemValue; money: Money }) {
     const amount = amountText(value, money)
-    const url = value.origin === ValueOrigin.DISCOGS ? safeUrl(value.release?.url) : null
-    const readOn = value.origin === ValueOrigin.DISCOGS ? momentText(value.readAt) : ''
+    const pieces = useReadPieces()
+    const read = isReadValue(value) ? pieces : null
     return (
         <Group>
             <Heading>{valueLabel(item)}</Heading>
             <p className="inv-sheet__amount">{amount}</p>
             {value.origin === ValueOrigin.YOURS ? <Note>{t('inventory.sheet.item.writtenByYou')}</Note> : null}
             {!value.origin ? <Note>{noValueText(value)}</Note> : null}
-            {value.origin === ValueOrigin.DISCOGS ? <Note>{`${discogsKindNote(value)}.`}</Note> : null}
-            {readOn ? <Note>{t('inventory.sheet.item.readOn', { when: readOn })}</Note> : null}
-            {url ? <a className="inv-link" href={url as string} target="_blank" rel="noopener">{t('inventory.sheet.item.edition')}</a> : null}
-            {value.origin === ValueOrigin.DISCOGS ? <DiscogsCredit className="inv-sheet__credit" /> : null}
+            {read ? <read.SheetValue value={value} Note={Note} /> : null}
         </Group>
     )
 }
 
 function ItemSheet({ item, known, close, controller, bridge }: { item: InventoryItem; known: { value: ItemValue; money: Money }; close: () => void; controller: InventoryController; bridge: InventoryBridge }) {
-    const links = buyLinksOf(item) as Array<{ id: string; name: string; url: string }>
+    const links = buyLinksOf(item, featureBuyStores()) as Array<{ id: string; name: string; url: string }>
     const pick = (act: () => void) => () => { close(); act() }
     return (
         <div className="inv-sheet">
@@ -223,13 +223,12 @@ function detailsOf(known: ValueView) {
             { label: t('inventory.sheet.values.toBuy'), sum: totalText(totals.toBuy, money), note: toBuyNote(totals.toBuy) }
         ],
         rate: money.currency !== BASE_CURRENCY && money.rates?.[money.currency] ? rateNote(money.currency, money.rates) : null,
-        discogs: known.discogsShown ? [t('inventory.totals.discogsEach'), known.lowestShown ? lowestPricesNote() : null].filter(Boolean).join(' ') : null,
-        sellerSettingsMissing: Boolean(known.sellerSettingsMissing),
-        discogsShown: Boolean(known.discogsShown)
+        read: { sellerSettingsMissing: Boolean(known.sellerSettingsMissing), readShown: Boolean(known.readShown), lowestShown: Boolean(known.lowestShown) }
     }
 }
 
 function ValuesBody({ details }: { details: ReturnType<typeof detailsOf> }) {
+    const read = useReadPieces()
     return (
         <>
             <Group>
@@ -238,14 +237,7 @@ function ValuesBody({ details }: { details: ReturnType<typeof detailsOf> }) {
                 ))}
             </Group>
             {details.rate ? <Note>{details.rate}</Note> : null}
-            {details.sellerSettingsMissing ? (
-                <p className="inv-values-sheet__seller" id="valuesSellerSettingsSheetText">
-                    <strong>{t('inventory.seller.strong')}</strong>{` ${t('inventory.seller.rest')} `}
-                    <a className="inv-values-sheet__link" href="https://www.discogs.com/settings/seller" target="_blank" rel="noopener">discogs.com/settings/seller</a>{t('inventory.seller.after')}
-                </p>
-            ) : null}
-            {details.discogs ? <Note>{details.discogs}</Note> : null}
-            {details.discogsShown ? <DiscogsCredit className="inv-sheet__credit" /> : null}
+            {read ? <read.SheetValues known={details.read} Note={Note} /> : null}
         </>
     )
 }
@@ -301,7 +293,7 @@ export function usePhoneSheets(controller: InventoryController, bridge: Inventor
         /** «Lowest asking prices · Why?» / «About the values»: what the computer shows around its totals, in a sheet. */
         openValues: () => {
             const details = detailsOf(controller.state.value)
-            sheet.show({ id: 'inventoryValuesSheet', title: details.sellerSettingsMissing ? t('inventory.sheet.values.why') : t('inventory.phone.about'), closeLabel, render: () => <ValuesBody details={details} /> })
+            sheet.show({ id: 'inventoryValuesSheet', title: details.read.sellerSettingsMissing ? t('inventory.sheet.values.why') : t('inventory.phone.about'), closeLabel, render: () => <ValuesBody details={details} /> })
         }
     }
 }

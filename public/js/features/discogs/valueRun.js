@@ -2,13 +2,13 @@
  * inventoryValueRun - "Update values" (F75, REQ-09), as pure rules: which items a run reads, what
  * an answer of the server is worth, and what the person is told while it runs and when it ends.
  *
- * A run asks the server for one album at a time (services/inventory/InventoryValueService.js).
+ * A run asks the server for one album at a time (features/discogs/InventoryValueService.js).
  * A failure of one album does not stop it; a failure that every album would repeat does (the
  * token was refused, the person is not signed in, the source was turned off, the limit asks for a
  * long wait). The end says what happened, in numbers, and invents nothing.
  */
 
-import { ReadFailure, ReadingKind, failureCodeOf, needsKeeping, needsReading, neverRead } from './inventoryValue.js'
+import { ReadFailure, ReadingKind, failureCodeOf, needsKeeping, needsReading, neverRead } from './readValue.js'
 
 /** About how long one album takes: up to three requests to Discogs, one a second, and their answers. */
 const SECONDS_PER_ALBUM = 3.5

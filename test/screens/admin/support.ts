@@ -27,6 +27,7 @@ import { albumBlenderPorts, kitTexts, type ContentStore, type SaveAnswer, type S
 import type { Dict, Locale } from '../../../public/js/screens/admin/model'
 import type { IdentityRead, IdentitySaveAnswer, IdentityStore, IdentityValue } from '../../../public/js/screens/admin/identityStore'
 import { codeIdentity } from '../../../shared/content/identity.js'
+import { statesOf, type ServerLock, type SwitchId, type SwitchesSaveAnswer, type SwitchesStore } from '../../../public/js/screens/admin/switchesStore'
 import type { TranslateAsk, TranslateReason } from '../../../public/js/screens/admin/translate'
 import type { Check } from '../../../public/js/screens/admin/usePanel'
 import type { LastSave } from '../../../public/js/screens/admin/kitPorts'
@@ -225,6 +226,41 @@ export function fakeIdentity(options: IdentityOptions = {}): { store: FakeIdenti
     return { store }
 }
 
+export interface SwitchesOptions {
+    /** The `switches` map of the stored document (nothing: no document). */
+    start?: Record<string, unknown>
+    rev?: number
+    lock?: ServerLock
+    /** The read fails. */
+    unread?: boolean
+    /** What a save answers instead of «saved» (once); it may throw. */
+    answer?: (ask: { loadedRev: number; id: SwitchId; on: boolean }) => Promise<SwitchesSaveAnswer>
+}
+export type FakeSwitches = SwitchesStore & { saves: Array<{ loadedRev: number; id: SwitchId; on: boolean }>; asked: number }
+
+/** The storage of the switches, in memory: it keeps what was saved, counts the revs and the questions to the server. */
+export function fakeSwitches(options: SwitchesOptions = {}): { store: FakeSwitches } {
+    let now: Record<string, unknown> = { ...(options.start ?? {}) }
+    let rev = options.rev ?? 0
+    let answer = options.answer
+    const store: FakeSwitches = {
+        saves: [], asked: 0,
+        async read() {
+            if (options.unread) throw new Error('unavailable')
+            return { states: statesOf(now), rev }
+        },
+        async save(ask) {
+            store.saves.push(ask)
+            if (answer) { const once = answer; answer = undefined; return once(ask) }
+            now = { ...now, [ask.id]: ask.on }
+            rev = ask.loadedRev + 1
+            return { status: 'saved', rev, switches: now as Record<string, boolean> }
+        },
+        async serverLock() { store.asked++; return options.lock ?? 'off' },
+    }
+    return { store }
+}
+
 export interface FakeSources extends SourcesStore { saves: Array<{ id?: string | null; name: { pt: string; en: string }; definition: SourceDefinition }> }
 export interface SourcesOptions {
     start?: OwnSource[]
@@ -267,6 +303,7 @@ export function fakeSources(options: SourcesOptions = {}): SourcesDeps & { store
 }
 
 export interface PropsOptions extends FakeOptions {
+    switches?: SwitchesOptions
     sources?: SourcesOptions
     identity?: IdentityOptions
     crate?: CrateOptions
@@ -282,7 +319,7 @@ export interface PropsOptions extends FakeOptions {
     onSiteState?: PanelProps['onSiteState']
 }
 
-export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes }; identity: { store: FakeIdentity }; sources: ReturnType<typeof fakeSources> } {
+export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes }; identity: { store: FakeIdentity }; switches: { store: FakeSwitches }; sources: ReturnType<typeof fakeSources> } {
     const store = fakeStore(options)
     const translate = options.translate ?? (async (ask) => ({ ok: true as const, value: `[${ask.target}] ${ask.text}` }))
     const navigation = memoryNavigation(options.section === undefined ? { path: TEXTS_PATH, itemId: options.screen ?? 'albums' } : { path: options.section })
@@ -293,7 +330,7 @@ export function panelProps(options: PropsOptions = {}): PanelProps & { store: Fa
     })
     return {
         store, ports, translate, check, went: navigation.went, guardLeave: options.guardLeave,
-        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), identity: fakeIdentity(options.identity), sources: fakeSources(options.sources),
+        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), identity: fakeIdentity(options.identity), switches: fakeSwitches(options.switches), sources: fakeSources(options.sources),
         kindOf: (key) => (key === 'start.lead' ? 'rich' : 'plain'),
         siteState: options.siteState ?? (() => options.site ?? { source: 'published', reason: 'read', rejected: [] }),
         onSiteState: options.onSiteState,

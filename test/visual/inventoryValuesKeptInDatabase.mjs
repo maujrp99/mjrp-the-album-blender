@@ -45,7 +45,7 @@ const pageA = await contextA.newPage()
 await bind(pageA)
 const read = await pageA.evaluate(async ({ sharedRepository, answer }) => {
     const { CacheManager } = await import('/js/cache/CacheManager.js')
-    const { InventoryValueService } = await import('/js/services/inventory/InventoryValueService.js')
+    const { InventoryValueService } = await import('/js/features/discogs/InventoryValueService.js')
     const { InventoryRepository } = await import(sharedRepository)
     const store = {
         db: {}, collection: (db, path) => ({ path }), doc: (db, path, id) => ({ id, path: `${path}/${id}` }), serverTimestamp: () => 'now',
@@ -55,7 +55,7 @@ const read = await pageA.evaluate(async ({ sharedRepository, answer }) => {
     const repository = new InventoryRepository(store, { get: async () => null, set() { }, invalidate: async () => { } }, 'user-1')
     const service = new InventoryValueService({
         api: { albumValue: async () => answer }, cache: new CacheManager(),
-        inventory: { userId: 'user-1', setReadings: (entries) => repository.setReadings(entries) }
+        inventory: { userId: 'user-1', setReadings: async (entries) => (await import('/js/features/discogs/keptReadings.js')).readingsKeptBy(repository)(entries) }
     })
     const item = { id: 'item-1', artist: 'Neil Young', title: 'Harvest' }
     const outcome = await service.readItem(item)
@@ -75,11 +75,11 @@ const pageB = await contextB.newPage()
 await bind(pageB)
 const shown = await pageB.evaluate(async ({ path, short }) => {
     const { CacheManager } = await import('/js/cache/CacheManager.js')
-    const { InventoryValueService } = await import('/js/services/inventory/InventoryValueService.js')
-    const { valueOfItem, momentText, SourceState } = await import('/js/models/inventoryValue.js')
-    const { itemsNeverRead, itemsToRead } = await import('/js/models/inventoryValueRun.js')
-    const { waitingNotice } = await import('/js/models/inventoryValueRun.js')
-    const { readOnText, DISCOGS_CREDIT } = await import('/js/models/inventoryValue.js') // the card (screens/inventory/CardValue.tsx) writes the day with readOnText and carries the credit in the title of the link
+    const { InventoryValueService } = await import('/js/features/discogs/InventoryValueService.js')
+    const { valueOfItem, momentText, SourceState } = await import('/js/features/discogs/readValue.js')
+    const { itemsNeverRead, itemsToRead } = await import('/js/features/discogs/valueRun.js')
+    const { waitingNotice } = await import('/js/features/discogs/valueRun.js')
+    const { readOnText, DISCOGS_CREDIT } = await import('/js/features/discogs/readValue.js') // the card (screens/inventory/CardValue.tsx) writes the day with readOnText and carries the credit in the title of the link
     const service = new InventoryValueService({ api: {}, cache: new CacheManager(), inventory: { userId: 'user-1' } })
     const stored = await window.dbRead(path)
     const item = { id: 'item-1', artist: 'Neil Young', title: 'Harvest', owned: true, ...stored }

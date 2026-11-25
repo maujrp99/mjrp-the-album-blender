@@ -62,7 +62,7 @@ function keysOf(work: object | null): string[] {
 }
 
 /** The documents the Painel publishes; the work area keeps the last save of each in `save_<doc>` (who and when: shared/data). */
-export const PUBLISHED_DOCS = ['texts_en', 'texts_pt', 'crate', 'recipes', 'identity'] as const
+export const PUBLISHED_DOCS = ['texts_en', 'texts_pt', 'crate', 'recipes', 'identity', 'site'] as const
 
 /** The moment a stored timestamp says, in milliseconds: Firestore's own (`toMillis`), or its seconds; null when there is none. */
 export function millisOf(stamp: unknown): number | null {

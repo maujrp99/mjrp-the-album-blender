@@ -2,26 +2,25 @@
  * inventoryValueWiring - where the value of the inventory is put together with its real sources
  * (F75; like services/inventory/inventoryWiring.js, the one place that knows which ones they are).
  *
- * Exports the app's InventoryValueService: the app's own server through the one way the app calls
- * it (api/serverFetch.js, with the person's login), the browser cache with its time to live
- * (cache/CacheManager.js), and the InventoryService, which writes to the items.
- *
- * A visitor (the guest login) is never asked for: the route of the values answers only to a
- * person with an account, like the paid routes (api/paidRoutes.js).
+ * Exports what the inventory asks about the values (GatedInventoryValues.js): the rates of the day, from the app's own
+ * server and kept in the browser cache, and the Discogs values, whose reader is the module of a feature with a switch
+ * (F93): it comes through the gate of the features (services/features/featureWiring.js) and only when the feature is on.
+ * The gate asks the server for who is on the app (features/discogs/serverLock.js, a file it asks for only when the CMS did
+ * not turn the feature off); a visitor (the guest login) is never asked for.
  */
 
 import { serverFetch } from '../../api/serverFetch.js'
-import { mayUsePaidRoutes } from '../../api/paidRoutes.js'
 import { createValueApi } from '../../api/valueApi.js'
 import { cacheManager } from '../../cache/CacheManager.js'
+import { loadFeature } from '../features/featureWiring.js'
 import { inventoryService } from './inventoryWiring.js'
-import { InventoryValueService } from './InventoryValueService.js'
+import { GatedInventoryValues } from './GatedInventoryValues.js'
 
 const API_BASE = window.__api_base || '/api'
 
-export const inventoryValues = new InventoryValueService({
+export const inventoryValues = new GatedInventoryValues({
+    loadReader: (options) => loadFeature('discogsValues', options),
     api: createValueApi({ fetchServer: serverFetch, base: API_BASE }),
     cache: cacheManager,
-    inventory: inventoryService,
-    mayAsk: mayUsePaidRoutes
+    inventory: inventoryService
 })

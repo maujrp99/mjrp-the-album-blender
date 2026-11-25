@@ -10,19 +10,24 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest'
 import fs from 'node:fs'
 import { setLocale, PREVIEW_KEY } from '../../public/js/i18n/t.js'
-import { inventory as inventoryEn } from '../../public/js/i18n/en/inventory.js'
-import { inventory as inventoryPt } from '../../public/js/i18n/pt/inventory.js'
+import { inventory as ownEn } from '../../public/js/i18n/en/inventory.js'
+import { inventory as ownPt } from '../../public/js/i18n/pt/inventory.js'
+import { en as featureEn, pt as featurePt } from '../../public/js/features/discogs/texts.js'
+
+// the texts of the inventory, and the ones the feature «Discogs values» brings with it (F93)
+const inventoryEn = { ...ownEn, ...featureEn }
+const inventoryPt = { ...ownPt, ...featurePt }
 import {
     statusLabel, statusCountLabel, statusChangeMessage, statusFilterOptions, statusSelectOptions, sortOptions, failureText, noValueText, valueLabel,
     discogsHint, discogsKindNote, lowestPricesNote, ratesMissingText, ownedNote, toBuyNote, rateNote, buyLinksNote, sellTradeSoon, valuesProgressText,
     readingNotice, waitingNotice, valuesOutcome, unkeptValueText, readFailedText, confirmationText, nothingToAddText, progressText, outcomeText,
     ratingsQuestion, ratingsProgressText, ratingsOutcome
-} from '../../public/js/i18n/inventoryTexts.js'
-import { DISCOGS_CREDIT } from '../../public/js/models/inventoryValue.js'
-import { emptyCount } from '../../public/js/models/inventoryValueRun.js'
+} from '../../public/js/features/discogs/runTexts.js'
+import { DISCOGS_CREDIT } from '../../public/js/features/discogs/readValue.js'
+import { emptyCount } from '../../public/js/features/discogs/valueRun.js'
 
 describe('every key the texts of the inventory ask for is in both dictionaries', () => {
-    const source = fs.readFileSync('public/js/i18n/inventoryTexts.js', 'utf8')
+    const source = ['public/js/i18n/inventoryTexts.js', 'public/js/features/discogs/runTexts.js'].map(file => fs.readFileSync(file, 'utf8')).join('\n')
     const keys = [...new Set([...source.matchAll(/'(inventory\.[A-Za-z.]+)'/g)].map(match => match[1]))]
     const known = (dictionary, key) => key in dictionary || (`${key}.one` in dictionary && `${key}.other` in dictionary)
 
