@@ -181,6 +181,7 @@ export const admin = {
     'admin.recipes.builder.sources.bea': "Critics' choice (BestEverAlbums)",
     'admin.recipes.builder.sources.combined': "Combined",
     'admin.recipes.builder.sources.user': "My own ranking",
+    'admin.recipes.builder.sources.own': "Own source",
     'admin.recipes.builder.direction': "Where to start",
     'admin.recipes.builder.directionHint': "from the top of the list or from the bottom",
     'admin.recipes.builder.top': "From the top (the most)",

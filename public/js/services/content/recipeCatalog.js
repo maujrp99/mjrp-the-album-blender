@@ -17,10 +17,14 @@ import { setOwnSources } from '../../models/ownSources.js'
 
 export const RECIPES_DEADLINE_MS = 3000
 
+const LATE = Symbol('late')
+/** The sources could not be read in time, or at all: no source is available. */
+const UNREAD = Object.freeze({ state: 'failed', sources: [], rejected: [] })
+
 /**
  * @param {{ read: () => Promise<{ exists: boolean, data?: Object }>, readOwn?: () => Promise<Object>, deadlineMs?: number }} pieces
  */
-export function createRecipeCatalog({ read, readOwn = async () => ({ state: 'failed', sources: [], rejected: [] }), deadlineMs = RECIPES_DEADLINE_MS }) {
+export function createRecipeCatalog({ read, readOwn = async () => UNREAD, deadlineMs = RECIPES_DEADLINE_MS }) {
     let catalog = codeCatalog('not_read')
     const listeners = new Set()
     const set = (next) => { catalog = next; listeners.forEach(listener => listener()) }
@@ -28,15 +32,17 @@ export function createRecipeCatalog({ read, readOwn = async () => ({ state: 'fai
     /** One read, within the deadline; the answer (or why there is none) becomes the catalog. */
     async function open() {
         let timer
-        const late = new Promise(resolve => { timer = setTimeout(() => resolve({ why: 'timeout' }), deadlineMs) })
-        /** The owner's sources, read only when a recipe of the document points to one; a read that fails leaves those recipes unavailable. */
-        const ownOf = async (answer) => (answer?.exists && usesOwnSource(answer.data) ? readOwn().catch(() => ({ state: 'failed', sources: [], rejected: [] })) : null)
-        const asked = Promise.resolve().then(read).then(async answer => ({ answer, own: await ownOf(answer) }), () => ({ why: 'failed' }))
-        const outcome = await Promise.race([asked, late])
+        const expired = new Promise(resolve => { timer = setTimeout(() => resolve(LATE), deadlineMs) })
+        const asked = Promise.resolve().then(read).then(answer => ({ answer }), () => ({ why: 'failed' }))
+        const outcome = await Promise.race([asked, expired.then(() => ({ why: 'timeout' }))])
+        if (outcome.why) { clearTimeout(timer); set(codeCatalog(outcome.why)); return }
+        // The owner's sources, read only when a recipe of the document points to one, in what is left of the same deadline. A read
+        // that fails or is late costs only the recipes that use one (they are unavailable): the published list is still the list.
+        const needed = outcome.answer?.exists && usesOwnSource(outcome.answer.data)
+        const own = needed ? await Promise.race([Promise.resolve().then(readOwn).catch(() => UNREAD), expired.then(() => UNREAD)]) : null
         clearTimeout(timer)
-        if (outcome.why) { set(codeCatalog(outcome.why)); return }
-        setOwnSources(outcome.own?.sources ?? [])
-        set(outcome.answer?.exists ? catalogOf(outcome.answer.data, 'not_found', { sources: outcome.own }) : codeCatalog('not_found'))
+        setOwnSources(own?.sources ?? [])
+        set(outcome.answer?.exists ? catalogOf(outcome.answer.data, 'not_found', { sources: own }) : codeCatalog('not_found'))
     }
 
     return {

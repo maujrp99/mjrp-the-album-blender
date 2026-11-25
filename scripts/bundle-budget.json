@@ -11,12 +11,12 @@
     "//f100-order": "F100 merged with main (F94 fixes) and with the order of the menu (2026-11-25, TASK-05): the app reads the published identity when it opens (services/content/publishedIdentity.js and the one validator, shared/content/identity.js, in the main script; the bars follow the order). Measured on the publication-shaped build: main script 207,159 B (+1,310 over main's 205,849), after the first screen 268,563 B (+116), sum 475,722 B. Ceilings by the rule: main 207,309 B, background 102,435 B so the cap is 301,437 + 72,000 + 102,435 = 475,872 B (margin 150 B each).",
     "//f100-images": "F100, the mark, the icon and the title of the Painel's tab from the published identity (2026-11-25): the two bars draw the mark the owner sent (shell/wordmark.ts) and the top bar puts the icon and the Painel's title on the tab (shell/pageIdentity.ts), in the main script. Measured on the publication-shaped build: main script 207,403 B (+244), after the first screen 268,589 B (+26), sum 475,992 B. Ceilings by the rule: main 207,553 B, background 102,705 B so the cap is 301,437 + 72,000 + 102,705 = 476,142 B (margin 150 B each).",
     "//f100-icon": "F100, UAT-337 (2026-11-25): the app's fallback icon is the site's own file, imported, so the main script carries its built address and keeps the address the page declared. Measured on the publication-shaped build: main script 207,458 B (+55), after the first screen 268,597 B (+8), sum 476,055 B. Ceilings by the rule: main 207,608 B, background 102,768 B so the cap is 301,437 + 72,000 + 102,768 = 476,205 B (margin 150 B each).",
-    "//f99": "F99 (2026-11-25, the own ranking source made by chatting with AI): the chat screen, its preview and its words are in the Painel's own file (allowed.adminPanel), out of the count. What a visitor's site gained: a recipe may point to an own source (`own:<id>`; shared/content/recipeDefinition.js), the recipes are read one by one (shared/content/recipes.js), the catalog marks a recipe whose source is not available and the generation refuses it (algorithms/recipeCatalog.js, models/ownSources.js, selectByBlocks.js); and, in files of their own that come down ONLY when a recipe on the screen uses an own source (ADR-0025, the quota), the reader of `published/sources` and the one validator of the language (ownSources, rankingSources, rankingSource: the validator left the interpreter's file, which the Painel now shares). Measured on the publication-shaped build: main script 207,561 B (+103), after the first screen 274,973 B (+6,376), sum 482,534 B. Ceilings by the rule: main 207,711 B, background 109,247 B so the cap is 301,437 + 72,000 + 109,247 = 482,684 B (margin 150 B each).",
-    "main": 207711,
+    "//f99": "F99 (2026-11-25, the own ranking source made by chatting with AI): the chat screen, its preview and its words are in the Painel's own file (allowed.adminPanel), out of the count. What a visitor's site gained: a recipe may point to an own source (`own:<id>`; shared/content/recipeDefinition.js), the recipes are read one by one (shared/content/recipes.js), the catalog marks a recipe whose source is not available and the generation refuses it (algorithms/recipeCatalog.js, models/ownSources.js, selectByBlocks.js); and, in files of their own that come down ONLY when a recipe on the screen uses an own source (ADR-0025, the quota), the reader of `published/sources` and the one validator of the language (ownSources, rankingSources, rankingSource: the validator left the interpreter's file, which the Painel now shares). Measured on the publication-shaped build: main script 207,562 B (+104), after the first screen 274,944 B (+6,347), sum 482,506 B. Ceilings by the rule: main 207,712 B, background 109,219 B so the cap is 301,437 + 72,000 + 109,219 = 482,656 B (margin 150 B each).",
+    "main": 207712,
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 109247,
+    "background": 109219,
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
@@ -32,8 +32,8 @@
             "VITE_USAGE_MEASUREMENT": 3
         },
         "measured": {
-            "main": 207561,
-            "afterFirstScreen": 274973
+            "main": 207562,
+            "afterFirstScreen": 274944
         }
     }
 }

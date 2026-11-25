@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:29] step — F99: o atraso na leitura das fontes não derruba mais a lista publicada; «Fonte própria» no resumo dos blocos
+**Branch:** claude/f99-chat-and-recipes
+
+Dois consertos achados na releitura do próprio trabalho. (1) A leitura das fontes próprias pelo site corria dentro do prazo de 3 s da lista de receitas: se ela atrasasse, o site trocava a lista publicada inteira pelas receitas do código. Agora a leitura das fontes usa o que sobra do mesmo prazo, e o atraso (ou a falha) custa só as receitas que usam uma fonte própria, que ficam indisponíveis com aviso; a lista publicada continua valendo (`services/content/recipeCatalog.js`, com teste do atraso). (2) Na lista do Painel, o resumo dos blocos de uma receita com fonte própria mostrava uma palavra que não existe; agora diz «Fonte própria» (`RecipesPanel.tsx`).
+
+Conferido: vitest 471 arquivos, 6.543 testes passando (1 pulado); typecheck e eslint sem erro; a prova no navegador de novo, 49 de 49; orçamento de peso medido de novo no build de publicação: script principal 207.562 B, depois da primeira tela 274.944 B, tetos pela regra (207.712 e 109.219), «inside the budget, with the margin».
+
 ## [2026-11-25 17:23] step — F99: o passo retroativo das fatias 2 e 4 (info-arch, behavior, data-model, arch, plan)
 **Branch:** claude/f99-chat-and-recipes
 

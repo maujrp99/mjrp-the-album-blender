@@ -180,6 +180,7 @@ export const admin = {
     'admin.recipes.builder.sources.bea': "Escolha da crítica (BestEverAlbums)",
     'admin.recipes.builder.sources.combined': "Combinada",
     'admin.recipes.builder.sources.user': "Minha classificação",
+    'admin.recipes.builder.sources.own': "Fonte própria",
     'admin.recipes.builder.direction': "De onde começar",
     'admin.recipes.builder.directionHint': "do topo da lista ou do fim",
     'admin.recipes.builder.top': "Do topo (as mais)",

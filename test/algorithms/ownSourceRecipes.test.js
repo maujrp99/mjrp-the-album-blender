@@ -110,6 +110,14 @@ describe('the site reads the sources ONLY when a recipe uses one (ADR-0025, the 
         expect(ownSourceOf('own:source-1')).toMatchObject({ id: 'source-1', version: 2 })
     })
 
+    it('the read of the sources is late: the published list is still the list, and only that recipe is unavailable', async () => {
+        const never = new Promise(() => {})
+        const catalog = createRecipeCatalog({ read: async () => ({ exists: true, data: recipesDoc() }), readOwn: () => never, deadlineMs: 30 })
+        await catalog.open()
+        expect(catalog.get().source).toBe('published')
+        expect(catalog.get().recipes.slice(0, 2).map(one => one.unavailable)).toEqual([undefined, 'sources_unread'])
+    })
+
     it('the read of the sources fails: the recipes are still the published ones, and that recipe is unavailable', async () => {
         const catalog = catalogWith(recipesDoc(), async () => { throw new Error('offline') })
         await catalog.open()
