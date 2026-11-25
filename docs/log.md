@@ -2,6 +2,47 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0024, o conteúdo publicado do CMS no Firestore · pode ir ao aceite, com dois P1
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0024.md` · P0 0 · P1 2 · P2 3 · higiene 4 · quem julgou: agente separado.
+- O principal: quem grava, a sequência `rev` e as regras no emulador estão como escrito; no site, a leitura dos interruptores que falha fica igual a «não existe», e a ADR não diz o que um leitor antigo faz com uma forma mais nova, que é o que a emenda da F99 vai estrear (achados 2, 3 e 5 vão para a emenda).
+- Decisões do humano: nenhuma pergunta nova. O aceite é do MJRP (segurança e produto).
+
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0023, as telas do site em React e TypeScript · pode ir ao aceite, com um P1 que é do MJRP
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0023.md` · P0 0 · P1 1 · P2 2 · higiene 4 · quem julgou: agente separado.
+- O principal: a borda está construída e tem sensor; a constituição em vigor ainda proíbe o que está em produção (210 arquivos `.ts` e `.tsx` no site), porque a emenda e o aceite esperam o carimbo dele. O texto da ADR descreve o antes da migração.
+- Decisões do humano: a emenda da constituição e o aceite da ADR-0023, juntos. O aceite é do MJRP.
+
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0022, o app em React Native com Expo sobre um núcleo compartilhado · pode ir ao aceite, com dois P1
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0022.md` · P0 0 · P1 2 · P2 2 · higiene 3 · quem julgou: agente separado.
+- O principal: a trava da própria ADR («o spike S1 antes de qualquer código do app») foi passada pela metade, com `app/` já em 39 arquivos e os spikes do aparelho abertos; a versão mínima do app, que o servidor deveria dizer, não existe no código.
+- Decisões do humano: o código do app pode existir antes de os spikes S1 (no aparelho) e S2 darem «sim», ou roda-se os dois antes do carimbo. O aceite é do MJRP.
+
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0021, Tailwind compilado junto com o site · pode ir ao aceite
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0021.md` · P0 0 · P1 0 · P2 3 · higiene 3 · quem julgou: agente separado.
+- O principal: a decisão está certa e o código a cumpre; sobra texto envelhecido (a `safelist` que o arquivo não tem, o `content` que hoje lê `.tsx`, as quatro páginas que não existem mais).
+- Decisões do humano: nenhuma pergunta nova. O aceite é do MJRP, pela linha da própria ADR.
+- A hora do julgamento no relatório da ADR-0018 foi acertada para a do relógio (10:48) neste mesmo commit.
+
+## [2026-11-25 10:47] review — mjrp-critiquing-architecture: ADR-0018, modularização fina dos serviços · pode ir ao aceite depois de duas correções
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0018.md` · P0 0 · P1 2 · P2 3 · higiene 5 · quem julgou: agente separado.
+- O principal: «orquestrador com menos de 200 linhas» não tem sensor e é falso hoje (`PlaylistsService`, 565 linhas); o «invólucro único do `localStorage`» é um entre vários acessos diretos.
+- Decisões do humano: nenhuma. A ADR é técnica: o aceite é do tech lead (agente), que pede P1 zero.
+
 ## [2026-11-25 10:42] decision — F99: «a sua nota» é o ranking de quem gera
 **Branch:** main
 
@@ -11,6 +52,13 @@ O MJRP, sobre o sinal de ranking do usuário numa fonte própria (crítica da F9
 **Branch:** main
 
 O MJRP, sobre mudar a ordem por causa de `reports/research/2026-11-24-the-album-blender-analise-do-produto-v0.pdf`: «a análise era apenas um artefato pra salvar em source, nao muda nada do que estamos construindo por ora». A ordem segue a dele: F99 → F100 → F93; o app do celular (F78) segue planejado.
+
+## [2026-11-25 10:42] review — mjrp-critiquing-architecture: ADR-0018, ADR-0021, ADR-0022, ADR-0023 e ADR-0024 · a crítica independente começou
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Cinco relatórios abertos com `verdict: running` em `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-00NN.md` (0018, 0021, 0022, 0023, 0024); quem julga: agente separado, que não escreveu as ADRs. O veredito de cada uma entra no próprio arquivo, com a sua entrada no log.
+- O ramo pedido era `review/adr-critiques-0018-0024`; a trava de nomes de ramo só aceita `claude/fNN-…` ou um prefixo livre, e as cinco ADRs são de features diferentes: ficou `wip/adr-critiques-0018-0024`.
 
 ## [2026-11-25 10:15] step — arrumação: passos de preparação já cumpridos marcados com evidência no idioma (F81), no CMS (F82), no React (F83) e nas receitas (F92); o que segue aberto nas features mescladas, e por quê
 
