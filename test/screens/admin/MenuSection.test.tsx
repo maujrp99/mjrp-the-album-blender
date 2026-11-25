@@ -38,7 +38,10 @@ describe('«Topo e menu» (F100, REQ-05)', () => {
     it('is a section of the side menu, with the name of each stop in English and Portuguese', async () => {
         const { app } = await show()
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Top and menu')
-        expect([...app.querySelectorAll('[data-block="menu-names"] .cms-row')].map((row) => row.getAttribute('data-key'))).toEqual([...STOP_KEYS])
+        const fields = [...app.querySelectorAll('[data-block="menu-names"] [data-field]')]
+        expect(fields.map((field) => field.getAttribute('data-field'))).toEqual([...STOP_KEYS])
+        expect(fields.map((field) => field.querySelector('.cms-named-h b')?.textContent)).toEqual(['Stop 1 · Create', 'Stop 2 · Albums', 'Stop 3 · Blend', 'Stop 4 · Playlists', 'Stop 5 · Inventory'])
+        expect(app.querySelector('[data-block="menu-names"]')?.textContent).not.toContain('shell.phone')
         expect(app.querySelectorAll('.cms-bar')).toHaveLength(1)
     })
 
@@ -51,8 +54,7 @@ describe('«Topo e menu» (F100, REQ-05)', () => {
 
     it('a new name shows on the bar at once and is saved as the published text it is', async () => {
         const { app, act, click, bar, props } = await show()
-        await click('[data-key="shell.phone.tabInventory"] [data-act="edit"]')
-        await act(() => type(app.querySelector('[data-key="shell.phone.tabInventory"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'Coleção'))
+        await act(() => type(app.querySelector('[data-field="shell.phone.tabInventory"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'Coleção'))
         expect(bar('pt')).toEqual(['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Coleção'])
         await click('[data-act="save"]')
         await click('[data-act="save-confirm"]')

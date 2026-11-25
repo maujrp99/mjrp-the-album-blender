@@ -33,15 +33,18 @@ describe('«Identidade e marca» (F100, REQ-02)', () => {
         const { app } = await show()
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Identity and brand')
         expect(app.querySelector('h1')?.firstChild?.textContent).toBe('Identity and brand')
-        const rows = [...app.querySelectorAll('[data-block="app-name"] .cms-row')]
-        expect(rows.map((row) => row.getAttribute('data-key'))).toEqual(['shell.logo.title', 'shell.phone.appName'])
-        expect([...rows[0].querySelectorAll('[data-cell]')].map((cell) => cell.getAttribute('data-cell'))).toEqual(['en', 'pt'])
+        const fields = [...app.querySelectorAll('[data-block="app-name"] [data-field]')]
+        expect(fields.map((field) => field.getAttribute('data-field'))).toEqual(['shell.logo.title', 'shell.phone.appName'])
+        expect([...fields[0].querySelectorAll('.cms-field')].map((cell) => cell.getAttribute('data-lang'))).toEqual(['en', 'pt'])
+        // UAT-332: fields with a name, never the rows of «Texts»: no key, no checkbox, no «Approve the Portuguese»
+        expect(fields.map((field) => field.querySelector('.cms-named-h b')?.textContent)).toEqual(["The computer's bar (the text of the name's image)", "The phone's bar"])
+        expect(app.querySelector('[data-block="app-name"]')?.textContent).not.toContain('shell.')
+        expect(app.querySelector('[data-block="app-name"] .cms-row, [data-block="app-name"] input[type="checkbox"], [data-block="app-name"] [data-act="approve"]')).toBeNull()
     })
 
     it('a new name is saved as the published text it is, after the confirmation, and «Discard» is there', async () => {
         const { app, act, click, props } = await show()
-        await click('[data-key="shell.logo.title"] [data-act="edit"]')
-        await act(() => type(app.querySelector('[data-key="shell.logo.title"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'O Misturador de Álbuns'))
+        await act(() => type(app.querySelector('[data-field="shell.logo.title"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'O Misturador de Álbuns'))
         expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('1')
         expect((app.querySelector('[data-act="discard"]') as HTMLButtonElement).disabled).toBe(false)
         await click('[data-act="save"]')
@@ -54,6 +57,9 @@ describe('«Identidade e marca» (F100, REQ-02)', () => {
         const how = (kind: string) => [...app.querySelectorAll(`[data-block="name-places"] [data-how="${kind}"]`)].map((place) => place.getAttribute('data-place'))
         expect(how('follows')).toEqual(['shell.logo.title', 'shell.phone.appName'])
         expect(how('hand')).toEqual(['start.welcome'])
+        // UAT-332: a place is named by the screen it is on, never by its key
+        expect(app.querySelector('[data-how="hand"] b')?.textContent).toBe('Create')
+        expect(app.querySelector('[data-block="name-places"]')?.textContent).not.toContain('start.welcome')
         expect(how('code')).toEqual(['entryPage', 'exports', 'appleMusic'])
         expect(app.querySelector('[data-block="name-places"] header p')?.textContent).toBe('6 places')
         await click('[data-act="open-place"]')
@@ -68,7 +74,7 @@ describe('«Identidade e marca» (F100, REQ-02)', () => {
 
     it('says the mark changes in a delivery: nothing is uploaded from here', async () => {
         const { app } = await show()
-        expect(app.querySelector('[data-block="mark"] img')).not.toBeNull()
+        expect(app.querySelector('[data-block="mark"] img.cms-wordmark')).not.toBeNull() // the name in fire, not the app's icon (UAT-336)
         expect(app.querySelector('[data-block="mark"] input[type="file"]')).toBeNull()
         expect(app.querySelector('[data-block="mark"] .ak-hint')?.textContent).toContain('delivery')
     })

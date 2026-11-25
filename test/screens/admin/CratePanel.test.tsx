@@ -37,7 +37,7 @@ describe('the menu of the Painel', () => {
         // «Texts» carries how many Portuguese texts wait for the owner (ADM-08)
         expect(entries).toEqual(['Overview', 'Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts · 2', 'Crate', 'Blend recipes', 'Switches · later'])
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Crate')
-        expect(app.querySelector('h1')?.textContent).toBe("The Album Blender's crate")
+        expect(app.querySelector('h1')?.firstChild?.textContent).toBe("The Album Blender's crate")
     })
 
     it('in Portuguese the section is «Caixa», «Caixa do The Album Blender», with «álbuns»', async () => {
@@ -45,7 +45,7 @@ describe('the menu of the Painel', () => {
         expect(await setLocale('pt')).toBe(true)
         const { app, text } = await show()
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Caixa')
-        expect(app.querySelector('h1')?.textContent).toBe('Caixa do The Album Blender')
+        expect(app.querySelector('h1')?.firstChild?.textContent).toBe('Caixa do The Album Blender')
         expect(text('[data-side="a"] [data-count-tag]')).toBe('6 álbuns · de 6 a 10')
         expect(app.textContent).not.toMatch(/disco/i)
     })
@@ -57,7 +57,7 @@ describe('the menu of the Painel', () => {
         await click(`${row(2)} [data-act="up"]`)
         expect(unsaved!()).toBe(true)
         await click('.ak-nav a[href="/admin/texts"]')
-        expect(app.querySelector('h1')?.textContent).toBe('Texts')
+        expect(app.querySelector('h1')?.firstChild?.textContent).toBe('Texts')
         await click('.ak-nav a[href="/admin/crate"]')
         expect(ids('a')).toBe('2 1 3 4 5 6')
     })

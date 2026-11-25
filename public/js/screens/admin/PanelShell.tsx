@@ -8,8 +8,8 @@
  * loses nothing that was not saved. The kit's own content is empty (the Painel saves through its own stores), which is why
  * the skin hides the kit's «Tudo salvo · Salvar» of the top bar: each section says its own.
  */
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import type { KitLocation, KitPorts, KitSchema, KitSection } from '../../ui/admin-kit/index'
+import { useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
+import { textOf, type KitLocation, type KitPorts, type KitSchema, type KitSection } from '../../ui/admin-kit/index'
 import { KitApp, type KitExtension } from '../../ui/admin-kit/react'
 import { t, tPlural } from '../../i18n/t.js'
 import { useLocale } from '../../react-bridge/useLocale'
@@ -20,11 +20,15 @@ import { IdentitySection } from './IdentitySection'
 import { MenuSection } from './MenuSection'
 import { RecipesSection, RecipesSource } from './RecipesPanel'
 import { TabSection } from './TabSection'
+import { SaveBar } from './SaveBar'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
-import { screensOf } from './model'
-import { useCrate } from './useCrate'
-import { usePanel } from './usePanel'
-import { useRecipes } from './useRecipes'
+import { TopBarContext } from './TopKeys'
+import { STOP_KEYS } from './MenuSection'
+import { TAB_TITLE } from './TabSection'
+import { screensOf, type Locale } from './model'
+import { useCrate, type Crate } from './useCrate'
+import { usePanel, type Panel } from './usePanel'
+import { useRecipes, type Recipes } from './useRecipes'
 
 export type { PanelProps } from './TextsPanel'
 
@@ -34,9 +38,9 @@ export type Section = 'texts' | 'crate' | 'recipes'
 const MENU = ['file', 'identity', 'tab', 'menu', 'texts', 'crate', 'recipes', 'switches'] as const
 type Place = typeof MENU[number] | 'overview'
 
-/** One piece of the project fills a whole section: a block with no title, the piece inside. */
-const pieceOf = (id: string, title: string, menuTitle: string): KitSection => ({
-    id, path: id, title, menuTitle, blocks: [{ id, title: '', elements: [{ kind: 'custom', id }] }],
+/** One piece of the project fills a whole section: a block with no title, the piece inside; the line under the title is the kit's. */
+const pieceOf = (id: string, title: string, menuTitle: string, subtitle?: string): KitSection => ({
+    id, path: id, title, menuTitle, ...(subtitle ? { subtitle } : {}), blocks: [{ id, title: '', elements: [{ kind: 'custom', id }] }],
 })
 
 /** The schema the shell is built from: one entry per section; «Textos» carries how many Portuguese texts wait for the owner. */
@@ -44,7 +48,7 @@ export function panelSchema(waiting: number): KitSchema {
     const sections = MENU.map((id) => {
         const name = t(`admin.nav.${id}`)
         if (id === 'switches') return pieceOf(id, name, name)
-        return pieceOf(id, t(`admin.${id}.title`), id === 'texts' && waiting > 0 ? `${name} · ${waiting}` : name)
+        return pieceOf(id, t(`admin.${id}.title`), id === 'texts' && waiting > 0 ? `${name} · ${waiting}` : name, t(`admin.${id}.lead`))
     })
     // The menu follows what the Painel read, not the kit's own content (empty here): the count is the Painel's.
     return { name: t('admin.nav.label'), languages: ['en'], states: {}, sections, arrange: () => sections }
@@ -77,20 +81,20 @@ function useShellPorts(ports: KitPorts): { ports: KitPorts; where: KitLocation }
 
 const sectionOf = (where: KitLocation): Place => ((MENU as readonly string[]).includes(where.path) ? where.path as Place : 'overview')
 
-/** The line under the title and what the site shows now, at the top of a section. */
-function Lead({ text, children }: { text: string; children?: ReactNode }) {
-    return <header className="cms-head"><p>{text}</p>{children}</header>
+/** What the site shows now, at the top of a section (the line under the title is in the top bar). */
+function Lead({ children }: { children?: ReactNode }) {
+    return <header className="cms-head">{children}</header>
 }
 
 /** «Espera você»: the Portuguese texts that wait for the owner, by screen, and the way to approve them. */
 function Waiting({ screens, onOpen }: { screens: Array<{ id: string; waiting: number }>; onOpen: (screen: string) => void }) {
     const waiting = screens.filter((entry) => entry.waiting > 0)
     const count = waiting.reduce((sum, entry) => sum + entry.waiting, 0)
-    if (!count) return <div className="cms-wait" data-waiting="0"><b>{t('admin.overview.waiting.title')}</b><p>{t('admin.overview.waiting.none')}</p></div>
+    if (!count) return <div className="cms-wait" data-waiting="0"><b>{t('admin.overview.waiting.title')}</b><p className="cms-wait-big">{t('admin.overview.waiting.none')}</p></div>
     return (
-        <div className="cms-wait" data-waiting={count}>
+        <div className="cms-wait has" data-waiting={count}>
             <b>{t('admin.overview.waiting.title')}</b>
-            <p>{tPlural('admin.overview.waiting.texts', count, { count })}</p>
+            <p className="cms-wait-big">{tPlural('admin.overview.waiting.texts', count, { count })}</p>
             <div className="cms-screens">
                 {waiting.map((entry) => (
                     <button key={entry.id} type="button" className="cms-chip" data-waiting-screen={entry.id} onClick={() => onOpen(entry.id)}>
@@ -98,8 +102,51 @@ function Waiting({ screens, onOpen }: { screens: Array<{ id: string; waiting: nu
                     </button>
                 ))}
             </div>
-            <button type="button" className="cms-lnk" data-act="approve-in-texts" onClick={() => onOpen(waiting[0].id)}>{t('admin.overview.waiting.open')}</button>
+            <button type="button" className="ak-btn pri" data-act="approve-in-texts" onClick={() => onOpen(waiting[0].id)}>{t('admin.overview.waiting.open')}</button>
         </div>
+    )
+}
+
+interface AreaState { state: string; badge?: string }
+
+interface AreaAt { panel: Panel; crate: Crate; recipes: Recipes; waiting: number; locale: Locale }
+const savedOr = (changed: boolean): AreaState => (changed ? { state: '', badge: t('admin.overview.area.unsaved') } : { state: t('admin.bar.saved') })
+/** The texts as an area: what waits for the owner is the badge; what is not saved, or «all approved», the state. */
+function textsArea({ panel, waiting }: AreaAt): AreaState {
+    const count = panel.unsaved.length
+    const state = count ? tPlural('admin.bar.unsaved', count, { count }) : ''
+    if (waiting) return { state, badge: tPlural('admin.overview.area.waiting', waiting, { count: waiting }) }
+    return { state: state || t('admin.overview.area.allApproved') }
+}
+/** What an area of the Painel is at, in a few words, and what asks for attention in it (the overview's OVW-03). */
+const AREAS: Record<typeof MENU[number], (at: AreaAt) => AreaState> = {
+    file: ({ panel }) => ({ state: t('admin.overview.area.file', { count: Object.keys(panel.values).length }) }),
+    identity: ({ panel, locale }) => ({ state: textOf(panel.values, 'shell.logo.title', locale) }),
+    tab: ({ panel, locale }) => ({ state: textOf(panel.values, TAB_TITLE, locale) }),
+    menu: ({ panel, locale }) => ({ state: STOP_KEYS.map((key) => textOf(panel.values, key, locale)).filter(Boolean).join(' · ') }),
+    texts: textsArea,
+    crate: ({ crate }) => savedOr(crate.unsaved),
+    recipes: ({ recipes }) => savedOr(recipes.unsaved > 0),
+    switches: () => ({ state: t('admin.overview.area.later') }),
+}
+
+/** One line per area, in the order of the menu: the name, its state, what asks for attention and «Abrir →»; «Funções · depois» opens nothing. */
+function Areas({ at, onOpen }: { at: AreaAt; onOpen: (id: string) => void }) {
+    return (
+        <ul className="cms-areas" aria-label={t('admin.overview.areas')}>
+            {MENU.map((id) => {
+                const area = AREAS[id](at)
+                const later = id === 'switches'
+                return (
+                    <li key={id} className={later ? 'cms-area later' : 'cms-area'} data-area={id}>
+                        <b>{t(`admin.nav.${id}`)}</b>
+                        <span className="cms-area-state">{area.state}</span>
+                        {area.badge && <em className="ak-badge warn" data-area-badge="">{area.badge}</em>}
+                        {!later && <button type="button" className="cms-lnk" data-act="open-area" onClick={() => onOpen(id)}>{t('admin.overview.area.open')}</button>}
+                    </li>
+                )
+            })}
+        </ul>
     )
 }
 
@@ -135,6 +182,7 @@ export function PanelShell(props: PanelProps) {
     const screens = useMemo(() => (panel.phase === 'ready' ? screensOf(panel.values) : []), [panel.phase, panel.values])
     const waiting = screens.reduce((sum, entry) => sum + entry.waiting, 0)
     const schema = panelSchema(waiting)
+    const language: Locale = locale === 'pt' ? 'pt' : 'en'
     // every section but the crate and the recipes works on the texts that were read
     const phase = section === 'crate' ? crate.phase : section === 'recipes' ? recipes.phase : section === 'switches' ? 'ready' : panel.phase
     const openTexts = (screen: string) => ports.navigation.go({ path: TEXTS_PATH, itemId: screen }, { replace: true })
@@ -143,36 +191,48 @@ export function PanelShell(props: PanelProps) {
         file: () => (panel.phase === 'ready' ? <FileSection panel={panel} deps={{ ...rows, saveFile: props.saveFile ?? ((name, content) => downloadFile(name, content, 'text/markdown;charset=utf-8')) }} /> : <Gate panel={panel} />),
         menu: () => (panel.phase === 'ready' ? <MenuSection panel={panel} deps={rows} /> : <Gate panel={panel} />),
         tab: () => (panel.phase === 'ready' ? <TabSection panel={panel} deps={rows} /> : <Gate panel={panel} />),
-        identity: () => (panel.phase === 'ready' ? <IdentitySection panel={panel} deps={rows} onOpenTexts={openTexts} /> : <Gate panel={panel} />),
+        identity: () => (panel.phase === 'ready' ? <IdentitySection panel={panel} deps={rows} locale={language} onOpenTexts={openTexts} /> : <Gate panel={panel} />),
         texts: () => (
             <>
-                <Lead text={t('admin.texts.lead')}>{panel.phase === 'ready' && <SiteLine state={props.siteState(locale === 'pt' ? 'pt' : 'en')} />}</Lead>
+                <Lead>{panel.phase === 'ready' && <SiteLine state={props.siteState(language)} />}</Lead>
                 {panel.phase === 'ready' ? <Texts props={{ ...props, ports }} panel={panel} /> : <Gate panel={panel} />}
             </>
         ),
         crate: () => (
             <>
-                <Lead text={t('admin.crate.lead')}>{crate.phase === 'ready' && <CrateSource crate={crate} />}</Lead>
+                <Lead>{crate.phase === 'ready' && <CrateSource crate={crate} />}</Lead>
                 {crate.phase === 'ready' ? <CrateSection crate={crate} /> : <Gate panel={{ phase: crate.phase, read: crate.reread }} />}
             </>
         ),
         recipes: () => (
             <>
                 {/* the builder has its own way back and its own title (RecipeBuilder.tsx), as the prototype draws it */}
-                {!recipes.builder && <Lead text={t('admin.recipes.lead')}>{recipes.phase === 'ready' && <RecipesSource recipes={recipes} />}</Lead>}
+                {!recipes.builder && <Lead>{recipes.phase === 'ready' && <RecipesSource recipes={recipes} />}</Lead>}
                 {recipes.phase === 'ready' ? <RecipesSection recipes={recipes} /> : <Gate panel={{ phase: recipes.phase, read: recipes.reread }} />}
             </>
         ),
         switches: () => <div className="ak-notice" data-later="switches">{t('admin.switches.later')}</div>,
     }
     const lead = () => (panel.phase === 'ready'
-        ? <Waiting screens={screens} onOpen={openTexts} />
+        ? (
+            <>
+                <SaveBar panel={panel} />
+                <Waiting screens={screens} onOpen={openTexts} />
+                <Areas at={{ panel, crate, recipes, waiting, locale: language }} onOpen={(id) => ports.navigation.go({ path: id }, { replace: true })} />
+            </>
+        )
         : <Gate panel={panel} />)
+    // The kit's top bar, once drawn: the section on screen puts its «Descartar · Salvar» there (TopKeys.tsx).
+    const [root, setRoot] = useState<HTMLDivElement | null>(null)
+    const [bar, setBar] = useState<Element | null>(null)
+    useLayoutEffect(() => setBar(root?.querySelector('.ak-top') ?? null), [root])
     return (
-        <div className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}>
-            <KitApp schema={schema} ports={ports} brand={{ name: t('admin.shell.brand'), small: t('admin.shell.small') }} group={t('admin.shell.group')}
-                foot={<Foot signOut={props.signOut} />} overview={{ title: t('admin.overview.title'), subtitle: t('admin.overview.subtitle'), lead }}
-                extensions={extensions} tone="night" onTone={() => {}} />
+        <div ref={setRoot} className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}>
+            <TopBarContext.Provider value={bar}>
+                <KitApp schema={schema} ports={ports} brand={{ name: t('admin.shell.brand'), small: `${t('admin.shell.small')} · ${window.location.host}` }} group={t('admin.shell.group')}
+                    foot={<Foot signOut={props.signOut} />} overview={{ title: t('admin.overview.title'), subtitle: t('admin.overview.subtitle'), lead }}
+                    extensions={extensions} tone="night" onTone={() => {}} />
+            </TopBarContext.Provider>
         </div>
     )
 }

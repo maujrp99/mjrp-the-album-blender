@@ -322,6 +322,48 @@
 .cms-barsample { display: grid; gap: 6px; margin-top: 10px; }
 .cms-barsample ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 8px; list-style: none; background: var(--ak-panel-2); border-radius: var(--ak-radius); }
 .cms-barsample li { padding: 4px 10px; border: 1px solid var(--ak-line); border-radius: 999px; font-weight: 600; font-size: 13px; }
+/* UAT-330: on the Painel the kit's shell is the whole screen, as the approved prototype: the bars of the app (top, phone top, phone foot) and
+   the site's footer are not drawn there, so the drawer of the phone is never under them. The way back is «Ver o site» and «Sair», at the menu's foot. */
+body:has(.cms[data-admin-skin]) #header-container, body:has(.cms[data-admin-skin]) #footer-container,
+body:has(.cms[data-admin-skin]) #phone-topbar, body:has(.cms[data-admin-skin]) #phone-tabbar, body:has(.cms[data-admin-skin]) .phone-to-top { display: none !important; }
+body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; }
+/* UAT-331: the state of the save, «Descartar» and «Salvar» in the kit's top bar, at the same place on every screen (TopKeys.tsx). */
+.cms .ak-top > .cms-bar { position: static; flex: 0 1 auto; flex-wrap: nowrap; gap: 8px 12px; max-height: none; padding: 0; border: 0; background: none; overflow: visible; }
+.cms .ak-top > .cms-bar .cms-bar-info { margin-right: 0; text-align: right; font-size: 12.5px; }
+.cms .ak-top > .cms-bar.has .cms-bar-info b { color: var(--ak-accent); }
+.cms .ak-top > .cms-bar .cms-bar-info span { display: none; }
+.cms .ak-top h1 small { max-width: 78ch; font-family: inherit; font-size: 12.5px; line-height: 1.35; }
+/* UAT-333: the piece of the Painel that fills a section is not one more card around the cards; a card of the Painel has the kit's own padding. */
+.cms .ak-blk:not(.cms-card) { padding: 0; border: 0; background: none; box-shadow: none; }
+.cms .ak-blk:not(.cms-card) > .ak-fields { padding: 0; }
+.cms .cms-card { margin-bottom: 14px; }
+.cms .cms-card > .ak-fields { display: grid; gap: 12px; padding: 14px 16px 16px; }
+/* UAT-332: a text edited as a field with a name: the name, and English and Portuguese side by side. */
+.cms-named-list { display: grid; gap: 16px; }
+.cms-named { display: grid; gap: 8px; }
+.cms-named-h { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cms-named-h b { font: 600 15px var(--ak-display); }
+.cms-named .cms-editor { margin: 0; padding: 0; border: 0; }
+.cms-wordmark { width: min(300px, 100%); height: auto; }
+/* UAT-334: the overview: the sentence that asks for the owner in large, and one line per area with its state. */
+.cms-wait.has { border-color: var(--ak-accent); }
+.cms-wait-big { font: 600 22px/1.25 var(--ak-display); color: inherit !important; }
+.cms-wait .ak-btn { justify-self: start; }
+.cms .ak-map { display: none; }
+.cms-areas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cms-area { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--ak-panel); border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-area b { font: 600 16px var(--ak-display); }
+.cms-area-state { color: var(--ak-soft); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cms-area.later { opacity: .6; }
+/* UAT-336: «Funções · depois» is in the menu and opens nothing by the pointer. */
+.cms .ak-nav a[href$="/switches"] { pointer-events: none; }
+@media (max-width: 720px) {
+    .cms-area { grid-template-columns: minmax(0, 1fr) auto; }
+    .cms-area-state { grid-column: 1 / -1; white-space: normal; }
+    .cms .ak-top > .cms-bar { flex-wrap: wrap; width: 100%; justify-content: space-between; }
+    .cms .ak-top > .cms-bar .cms-bar-info { text-align: left; }
+    .cms-wait-big { font-size: 19px; }
+}
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }

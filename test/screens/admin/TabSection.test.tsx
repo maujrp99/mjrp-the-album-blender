@@ -29,7 +29,9 @@ describe('«Ícone e aba» (F100, REQ-03)', () => {
     it('is a section of the side menu, with the title of the tab in English and Portuguese and the sample of the tab, dark and light', async () => {
         const { app } = await show()
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Icon and tab')
-        expect([...app.querySelectorAll('[data-block="tab-title"] .cms-row')].map((row) => row.getAttribute('data-key'))).toEqual(['shell.tab.title'])
+        expect([...app.querySelectorAll('[data-block="tab-title"] [data-field]')].map((field) => field.getAttribute('data-field'))).toEqual(['shell.tab.title'])
+        expect(app.querySelector('[data-block="tab-title"] .cms-named-h b')?.textContent).toBe('Title of the tab')
+        expect(app.querySelector('[data-block="tab-title"]')?.textContent).not.toContain('shell.tab.title')
         const samples = [...app.querySelectorAll('[data-tab-sample]')]
         expect(samples.map((sample) => sample.getAttribute('data-tab-sample'))).toEqual(['en', 'pt'])
         expect([...samples[0].querySelectorAll('.ak-tab')].map((tab) => tab.className)).toEqual(['ak-tab dark', 'ak-tab light'])
@@ -39,8 +41,7 @@ describe('«Ícone e aba» (F100, REQ-03)', () => {
 
     it('the sample follows what is typed, and the save sends the title as the published text it is', async () => {
         const { app, act, click, props } = await show()
-        await click('[data-key="shell.tab.title"] [data-act="edit"]')
-        await act(() => type(app.querySelector('[data-key="shell.tab.title"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'The Album Blender · playlists'))
+        await act(() => type(app.querySelector('[data-field="shell.tab.title"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'The Album Blender · playlists'))
         expect(app.querySelector('[data-tab-sample="pt"] .ak-tab span')?.textContent).toBe('The Album Blender · playlists')
         expect(app.querySelector('[data-tab-sample="en"] .ak-tab span')?.textContent).toBe('MJRP The Album Blender - Playlist Generator')
         await click('[data-act="save"]')

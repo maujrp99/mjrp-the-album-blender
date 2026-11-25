@@ -5,6 +5,7 @@
  */
 import { t, tPlural } from '../../i18n/t.js'
 import type { Locale } from './model'
+import { TopKeys } from './TopKeys'
 import type { Panel, SaveState } from './usePanel'
 
 type Conflict = Extract<SaveState, { step: 'conflict' }>
@@ -82,16 +83,20 @@ export function SaveBar({ panel }: { panel: Panel }) {
     const busy = panel.save.step === 'saving'
     const held = busy || panel.save.step === 'confirm' || panel.save.step === 'conflict'
     return (
-        <div className={count ? 'cms-bar has' : 'cms-bar'} data-unsaved={count}>
-            <div className="cms-bar-info" aria-live="polite">
-                <b>{count ? tPlural('admin.bar.unsaved', count, { count }) : t('admin.bar.saved')}</b>
-                <span>{count ? t('admin.bar.unsavedHint') : t('admin.bar.savedHint')}</span>
-            </div>
-            <div className="cms-acts">
-                <button type="button" className="ak-btn pri" data-act="save" disabled={!count || held} onClick={panel.askSave}>{t('admin.bar.save')}</button>
-                <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy} onClick={panel.discard}>{t('admin.bar.discard')}</button>
-            </div>
+        <>
+            <TopKeys>
+                <div className={count ? 'cms-bar has' : 'cms-bar'} data-unsaved={count}>
+                    <div className="cms-bar-info" aria-live="polite">
+                        <b>{count ? tPlural('admin.bar.unsaved', count, { count }) : t('admin.bar.saved')}</b>
+                        <span>{count ? t('admin.bar.unsavedHint') : t('admin.bar.savedHint')}</span>
+                    </div>
+                    <div className="cms-acts">
+                        <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy} onClick={panel.discard}>{t('admin.bar.discard')}</button>
+                        <button type="button" className="ak-btn pri" data-act="save" disabled={!count || held} onClick={panel.askSave}>{t('admin.bar.save')}</button>
+                    </div>
+                </div>
+            </TopKeys>
             <Message panel={panel} />
-        </div>
+        </>
     )
 }

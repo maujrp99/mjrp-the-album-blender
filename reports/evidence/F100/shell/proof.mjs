@@ -120,8 +120,7 @@ const SECTIONS = ['file', 'identity', 'tab', 'menu', 'texts', 'crate', 'recipes'
 const menuNames = (page) => page.locator('.ak-nav a').evaluateAll((entries) => entries.map((entry) => entry.textContent.replace(/ · \d+$/, '')))
 const ready = (page, id) => page.waitForSelector(`.cms[data-section="${id}"][data-phase="ready"]`, { timeout: 20000 })
 const typeIn = async (page, key, locale, text) => {
-  await page.locator(`[data-key="${key}"] [data-act="edit"]`).first().click()
-  await page.locator(`[data-key="${key}"] [data-lang="${locale}"] input.ak-input`).first().fill(text)
+  await page.locator(`[data-field="${key}"] [data-lang="${locale}"] input.ak-input`).first().fill(text)
 }
 const saveNow = async (page) => {
   await page.locator('[data-act="save"]').first().click()
@@ -138,13 +137,21 @@ async function painel(engine, width, height) {
     await page.goto(SITE + '/admin', { waitUntil: 'domcontentloaded' })
     await ready(page, 'overview').catch(async (error) => { console.log('DEBUG', (await page.locator('#app').innerText()).slice(0, 500), real(run.errors).slice(-3).join(' ¦ ')); throw error })
     say(`${tag} /admin is the overview, on the kit's shell, with the whole menu in the prototype's order`, same(await menuNames(page), MENU) && (await page.locator('.ak-top h1').innerText()).startsWith('Overview'), (await menuNames(page)).join(' | '))
+    const hidden = await page.evaluate(() => ['#header-container', '#footer-container', '#phone-topbar', '#phone-tabbar'].filter((sel) => { const node = document.querySelector(sel); return node && getComputedStyle(node).display !== 'none' }))
+    say(`${tag} UAT-330: the bars of the app and the site's footer are not drawn on the Painel`, hidden.length === 0, hidden.join(' '))
+    const keys = await page.locator('.ak-top > .cms-bar [data-act]').evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-act')))
+    say(`${tag} UAT-331: «Discard» and «Save» are in the top bar, in that order`, same(keys, ['discard', 'save']), keys.join(' '))
+    say(`${tag} UAT-334: one line per area with its state, and the sentence in large with the orange key`, await page.locator('[data-area]').count() === 8 && await page.locator('[data-waiting] .cms-wait-big').count() === 1 && await page.locator('[data-act="approve-in-texts"].pri').count() === 1)
     say(`${tag} the overview says what waits for the owner`, await page.locator('[data-waiting]').count() === 1, await page.locator('[data-waiting]').innerText().catch(() => ''))
     await shot(page, `${file}-1-overview.jpg`)
     if (width < 600) {
       const side = () => page.locator('.ak-side').evaluate((node) => node.getBoundingClientRect().left >= 0 && getComputedStyle(node).visibility !== 'hidden' && getComputedStyle(node).display !== 'none')
       await page.locator('.ak-menu-btn').click()
-      await page.waitForTimeout(300)
+      await page.waitForTimeout(400)
       say(`${tag} on the phone the menu is a drawer the «Menu» button opens`, await side())
+      // UAT-330: nothing of the app covers the drawer: its brand at the top and its foot are the topmost thing where they are drawn
+      const onTop = (selector) => page.evaluate((sel) => { const node = document.querySelector(sel); if (!node) return false; const box = node.getBoundingClientRect(); const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2); return box.height > 0 && box.top >= 0 && box.bottom <= innerHeight && Boolean(hit && node.contains(hit)) }, selector)
+      say(`${tag} UAT-330: the drawer is whole, with the brand at the top and «See the site» at the foot, under no bar of the app`, await onTop('.ak-logo') && await onTop('.ak-side-end .cms-foot-lnk'))
       await shot(page, `${file}-1b-menu-open.jpg`)
       await page.locator('.ak-nav a[href="/admin/identity"]').click()
       await ready(page, 'identity')
@@ -162,6 +169,7 @@ async function painel(engine, width, height) {
     await page.goto(`${SITE}/admin/identity`, { waitUntil: 'domcontentloaded' })
     await ready(page, 'identity')
     await typeIn(page, 'shell.logo.title', 'pt', 'O Misturador')
+    say(`${tag} UAT-332: the name is a field with a name, with no key of a text on the screen`, await page.locator('[data-block="app-name"] .cms-row').count() === 0 && !(await page.locator('[data-block="app-name"]').innerText()).includes('shell.'))
     say(`${tag} identity: a name typed is «not saved», with «Discard» on`, await page.locator('.cms-bar').first().getAttribute('data-unsaved') === '1' && await page.locator('[data-act="discard"]').first().isEnabled())
     await saveNow(page)
     say(`${tag} identity: the save goes through after the confirmation`, await page.locator('[data-state="saved"]').count() > 0)
@@ -184,7 +192,6 @@ async function painel(engine, width, height) {
     await typeIn(page, 'shell.phone.tabInventory', 'en', 'Shelf')
     say(`${tag} menu: the bar sample reads the name being typed`, (await page.locator('[data-bar-lang="en"] li').allInnerTexts()).includes('Shelf'))
     await saveNow(page)
-    say(`${tag} menu: the saved name is on the app's own bar`, (await page.locator('nav.ms').first().innerText()).includes('Shelf'), await page.locator('nav.ms').first().innerText().catch(() => 'no bar'))
     await shot(page, `${file}-${n++}-menu-saved.jpg`)
     // Texto em arquivo: download, edit one line, send, review, bring in, save
     await page.locator('.ak-menu-btn').click({ timeout: 1000 }).catch(() => {})
@@ -207,6 +214,11 @@ async function painel(engine, width, height) {
     say(`${tag} file: what is brought in is «not saved» until the owner saves`, await page.locator('.cms-bar').first().getAttribute('data-unsaved') === '1')
     await saveNow(page)
     say(`${tag} file: the save puts it live`, await page.locator('[data-state="saved"]').count() > 0)
+    // out of the Painel: the app reads what was saved (the name of the stop on its bar, the title on the tab)
+    await page.goto(SITE + '/start', { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(() => document.title === 'The Album Blender · proof' && [...document.querySelectorAll('nav.ms')].some((bar) => bar.textContent.includes('Inventory, from the file')), null, { timeout: 15000 }).catch(() => {})
+    const bars = await page.locator('nav.ms').allInnerTexts()
+    say(`${tag} the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab`, bars.some((bar) => bar.includes('Inventory, from the file')) && await page.title() === 'The Album Blender · proof', `${await page.title()} ¦ ${bars.join(' ').replace(/\s+/g, ' ').slice(0, 120)}`)
     say(`${tag} no console error; Apple and Spotify never asked`, real(run.errors).length === 0 && !run.net.aborted.some((host) => NEVER.includes(host)), real(run.errors).slice(0, 2).join(' ¦ '))
   } finally { await run.browser.close() }
 }

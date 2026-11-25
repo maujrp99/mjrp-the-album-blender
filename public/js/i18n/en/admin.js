@@ -560,7 +560,6 @@ export const admin = {
     'admin.tab.when.others': "The tab of the entry page lives in the code and changes in a delivery.",
     'admin.nav.file': "Texts as a file (.md)",
     'admin.file.title': "Texts as a file (.md)",
-    'admin.file.lead': "Download every text as one file, change it wherever you like and send it back. The file sent is checked before it counts; nothing goes live without your save.",
     'admin.file.download.title': "Download",
     'admin.file.download.count': "{count} texts, on {screens} screens, in English and in Portuguese.",
     'admin.file.download.hint': "One section per screen, one heading per text and one line per language, the text between quotes. The file carries what is saved now.",
@@ -601,5 +600,15 @@ export const admin = {
     'admin.menu.preview.title': "How it reads",
     'admin.menu.preview.hint': "The bar with the names on screen now, saved or not.",
     'admin.menu.order.later': "The order of the items is still the code's: changing the order from here comes in a later delivery.",
+    'admin.file.lead': "Download every text as one file, change it and send it back; the file is checked before it counts.",
+    'admin.overview.areas': "The areas of the Panel",
+    'admin.overview.area.open': "Open →",
+    'admin.overview.area.file': "{count} texts in one file",
+    'admin.overview.area.allApproved': "All approved",
+    'admin.overview.area.waiting.one': "{count} waits for you",
+    'admin.overview.area.waiting.other': "{count} wait for you",
+    'admin.overview.area.unsaved': "change not saved",
+    'admin.overview.area.later': "Not built yet",
+    'admin.menu.stop': "Stop {n} · {name}",
     'admin.leave': "There are changes not saved. Leave the admin and lose them?"
 }

@@ -559,7 +559,6 @@ export const admin = {
     'admin.tab.when.others': "A aba da página de entrada fica no código e muda numa entrega.",
     'admin.nav.file': "Texto em arquivo (.md)",
     'admin.file.title': "Texto em arquivo (.md)",
-    'admin.file.lead': "Baixe todos os textos num arquivo, mude onde quiser e envie de volta. O arquivo enviado é conferido antes de valer; nada vai ao ar sem você salvar.",
     'admin.file.download.title': "Baixar",
     'admin.file.download.count': "{count} textos, em {screens} telas, em inglês e em português.",
     'admin.file.download.hint': "Uma seção por tela, um título por texto e uma linha por idioma, com o texto entre aspas. O arquivo traz o que está salvo agora.",
@@ -600,5 +599,15 @@ export const admin = {
     'admin.menu.preview.title': "Como fica",
     'admin.menu.preview.hint': "A barra com os nomes que estão na tela agora, salvos ou não.",
     'admin.menu.order.later': "A ordem dos itens ainda é a do código: mudar a ordem por aqui chega numa próxima entrega.",
+    'admin.file.lead': "Baixe todos os textos num arquivo, mude onde quiser e envie de volta; o arquivo é conferido antes de valer.",
+    'admin.overview.areas': "As áreas do Painel",
+    'admin.overview.area.open': "Abrir →",
+    'admin.overview.area.file': "{count} textos num arquivo",
+    'admin.overview.area.allApproved': "Tudo aprovado",
+    'admin.overview.area.waiting.one': "{count} espera você",
+    'admin.overview.area.waiting.other': "{count} esperam você",
+    'admin.overview.area.unsaved': "mudança não salva",
+    'admin.overview.area.later': "Ainda não existe",
+    'admin.menu.stop': "Parada {n} · {name}",
     'admin.leave': "Há mudanças não salvas. Sair do admin e perdê-las?"
 }

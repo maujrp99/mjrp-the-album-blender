@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 12:20] step — F100: o código dos consertos da reconferência visual
+**Branch:** claude/f100-admin-identity-kit
+
+O código dos consertos que o juiz pediu na reconferência visual do Painel (UAT-330 a UAT-334 e UAT-336; a UAT-335 não foi tocada, espera o MJRP): o casco do kit ocupa a tela no Painel; «Descartar · Salvar» na barra do topo; campos com nome nas telas novas; o respiro dos cartões e os botões laranja; a Visão geral com a frase grande e o estado de cada área; «Sair» ligado. O que cada issue ganhou, o que ficou de fora e os números da conferência estão na entrada seguinte, que grava as linhas do `docs/specs/uat.md` com o commit.
+
 ## [2026-11-25 11:56] review — F100: reconferência visual independente do Painel no casco do kit: não passa (fail), 0 P0 · 6 P1 · 1 P2
 **Branch:** claude/f100-admin-identity-kit
 

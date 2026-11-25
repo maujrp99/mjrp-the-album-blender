@@ -33,7 +33,7 @@ const CODE_ORDER = 'mjrp-balanced-cascade top-n-popular top-n-acclaimed top-n-us
 describe('the list that is read', () => {
     it('with nothing published: the recipes of the code in their order, all shown, the balanced one recommended, and it says so', async () => {
         const { app, order, text, row } = await show()
-        expect(app.querySelector('h1')?.textContent).toBe('Blend recipes')
+        expect(app.querySelector('h1')?.firstChild?.textContent).toBe('Blend recipes')
         expect(order()).toBe(CODE_ORDER)
         expect(text('[data-recipes-source="code"]')).toContain('the recipes of the code')
         expect(app.querySelectorAll('[role="switch"][aria-checked="true"]')).toHaveLength(6)

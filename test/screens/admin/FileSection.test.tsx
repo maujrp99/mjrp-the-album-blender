@@ -93,6 +93,9 @@ describe('«Texto em arquivo (.md)» in the Painel (F100, REQ-04)', () => {
         const { app, click, kept } = await show()
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Texts as a file (.md)')
         expect(app.querySelector('[data-block="file-download"] header p')?.textContent).toBe('4 texts, on 3 screens, in English and in Portuguese.')
+        // UAT-333: «Baixar» and «Enviar» are the orange keys, inside cards with the kit's padding
+        expect(['file-download', 'file-upload'].map((act) => app.querySelector(`[data-act="${act}"]`)?.className)).toEqual(['ak-btn pri', 'ak-btn pri'])
+        expect(app.querySelectorAll('.cms-card > .ak-fields')).toHaveLength(2)
         await click('[data-act="file-download"]')
         expect(kept).toEqual([{ name: FILE_NAME, content: writeTextsFile(values()) }])
     })

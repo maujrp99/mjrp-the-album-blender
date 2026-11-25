@@ -18,6 +18,7 @@ import { RecipeCards, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
 import { DEFAULT_CHOICES, GROUPING_STRATEGIES, OUTPUT_MODES, RANKING_TYPES } from '../../models/recipeIngredients.js'
 import { ICON_NAMES, cardsOf, looksOf } from '../../models/recipeLooks.js'
 import { FailedMessage, SavingMessage } from './SaveBar'
+import { TopKeys } from './TopKeys'
 import { RecipeBuilder } from './RecipeBuilder'
 import { INGREDIENTS, LOCALES, TEXT_FIELDS, ingredientBlocked, type Ingredient, type Locale, type RecipeDraft, type StartValue } from './recipesModel'
 import { nameOf, type Recipes } from './useRecipes'
@@ -336,17 +337,21 @@ function RecipesBar({ recipes }: { recipes: Recipes }) {
     const busy = recipes.save.step === 'saving'
     const held = busy || recipes.save.step === 'confirm' || recipes.save.step === 'conflict'
     return (
-        <div className={count ? 'cms-bar has' : 'cms-bar'} data-unsaved={count}>
-            <div className="cms-bar-info" aria-live="polite">
-                <b>{count ? tPlural('admin.recipes.bar.unsaved', count, { count }) : t('admin.bar.saved')}</b>
-                <span>{count ? t('admin.bar.unsavedHint') : t('admin.bar.savedHint')}</span>
-            </div>
-            <div className="cms-acts">
-                <button type="button" className="ak-btn pri" data-act="save" disabled={!recipes.publishable || held} onClick={recipes.askSave}>{t('admin.bar.save')}</button>
-                <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy} onClick={recipes.discard}>{t('admin.bar.discard')}</button>
-            </div>
+        <>
+            <TopKeys>
+                <div className={count ? 'cms-bar has' : 'cms-bar'} data-unsaved={count}>
+                    <div className="cms-bar-info" aria-live="polite">
+                        <b>{count ? tPlural('admin.recipes.bar.unsaved', count, { count }) : t('admin.bar.saved')}</b>
+                        <span>{count ? t('admin.bar.unsavedHint') : t('admin.bar.savedHint')}</span>
+                    </div>
+                    <div className="cms-acts">
+                        <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy} onClick={recipes.discard}>{t('admin.bar.discard')}</button>
+                        <button type="button" className="ak-btn pri" data-act="save" disabled={!recipes.publishable || held} onClick={recipes.askSave}>{t('admin.bar.save')}</button>
+                    </div>
+                </div>
+            </TopKeys>
             <Message recipes={recipes} />
-        </div>
+        </>
     )
 }
 

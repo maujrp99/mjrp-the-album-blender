@@ -5,11 +5,12 @@
     "//f94": "F94 (2026-11-24, the passage between the screens, the way C): the router's one passage (utils/screenPassage.js with the skeleton, the family of motion, the tap that a window grows from), the fire that runs on the bar (shell/fireTravel.ts) and two English texts are in the main script; the orange line (shell/GlobalProgress.tsx, stores/progress.js) left it. Measured on the publication-shaped build: main script 205,098 B, after the first screen 267,907 B (sum 473,005 B). Ceilings by the rule: main 205,248 B, background 99,718 B so the cap is 301,437 + 72,000 + 99,718 = 473,155 B (margin 150 B each). Measured again with the fixes of the browser proof (the skipped transition's promise, the focus rules, the phone's top bar naming the screen on its way): main script 205,334 B, after the first screen 267,892 B (sum 473,226 B); ceilings main 205,484 B, background 99,939 B (cap 473,376 B).",
     "//f100": "F100 TASK-01 (2026-11-25, the Painel on the admin kit's shell): the Painel now draws the kit's KitApp, so the files shared with it export a few more names; the Painel itself stays out of the count (allowed.adminPanel) and the route pattern in app.js got shorter. Measured on the publication-shaped build: main script 205,340 B (+6), after the first screen 268,012 B (+120), sum 473,352 B. Ceilings by the rule: main 205,490 B, background 100,065 B so the cap is 301,437 + 72,000 + 100,065 = 473,502 B (margin 150 B each).",
     "//f100-tab": "F100 TASK-03 to TASK-05 (2026-11-25): the title of the tab became a published text (two dictionary entries and the top bar handing it to useScreenTitle, in the main script) and the download of a file made on the page became one shared helper (utils/downloadFile.js). Measured on the publication-shaped build: main script 205,414 B (+74), after the first screen 268,015 B (+3), sum 473,429 B. Ceilings by the rule: main 205,564 B, background 100,142 B so the cap is 301,437 + 72,000 + 100,142 = 473,579 B (margin 150 B each).",
-    "main": 205564,
+    "//f100-recheck": "F100, the fixes of the visual recheck (2026-11-25): «Sair» at the foot of the Painel's menu leaves the app and Spotify from the Painel's own file, so the files it shares with the site export a few more names. Measured on the publication-shaped build: main script 205,438 B (+24), after the first screen 268,023 B (+8), sum 473,461 B. Ceilings by the rule: main 205,588 B, background 100,174 B so the cap is 301,437 + 72,000 + 100,174 = 473,611 B (margin 150 B each).",
+    "main": 205588,
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 100142,
+    "background": 100174,
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
@@ -25,8 +26,8 @@
             "VITE_USAGE_MEASUREMENT": 3
         },
         "measured": {
-            "main": 205414,
-            "afterFirstScreen": 268015
+            "main": 205438,
+            "afterFirstScreen": 268023
         }
     }
 }

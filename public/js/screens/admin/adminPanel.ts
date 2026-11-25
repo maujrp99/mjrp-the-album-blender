@@ -21,6 +21,9 @@ import { kindOf } from '../../i18n/textKinds.js'
 import { ReactView } from '../../react-bridge/ReactView'
 import { router } from '../../router.js'
 import { AuthService } from '../../services/AuthService.js'
+import { authService } from '../../services/auth/signIn.js'
+import { SpotifyAuthService } from '../../services/SpotifyAuthService.js'
+import { reloadApp } from '../../utils/reloadApp.js'
 import { contentWriter } from '../../services/content/adminContent.js'
 import { crateWriter, entryPageHtml } from '../../services/content/adminCrate.js'
 import { recipesWriter } from '../../services/content/adminRecipes.js'
@@ -64,6 +67,16 @@ async function post(path: string, body: TranslateBody | { query: string }): Prom
     return { status: response.status, body: await response.json().catch(() => null) }
 }
 
+/**
+ * «Sair», at the foot of the side menu (the bars of the app are not on the Painel): out of the app and of Spotify, then a
+ * fresh page, as the account menu does. The shell's own helper is app.js's alone (test/architecture/reactStaysAtTheEdge).
+ */
+export async function leavePanel(): Promise<void> {
+    await authService.logout()
+    SpotifyAuthService.logout()
+    reloadApp()
+}
+
 function panelProps(): PanelProps {
     let reason: TranslateReason = 'service'
     const translate = (ask: TranslateAsk) => translateText({ post, onFailure: (why) => { reason = why } }, ask)
@@ -97,6 +110,7 @@ function panelProps(): PanelProps {
             dictionary: recipeDictionary,
             copyMark: { pt: adminPt['admin.recipes.copyMark'], en: adminEn['admin.recipes.copyMark'] },
         },
+        signOut: () => { void leavePanel() },
         kindOf: (key): TextKind => kindOf(key),
         check: (text, english, of) => {
             const verdict = validateText(text, english, { kind: of, parseRich: readRich })
