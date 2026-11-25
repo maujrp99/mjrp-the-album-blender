@@ -189,6 +189,9 @@ async function painel(engine, width, height) {
     await page.locator('.ak-nav a[href="/admin/tab"]').click()
     await ready(page, 'tab')
     const before = await page.title()
+    // UAT-337: with nothing sent, the icon of the tab is still the site's own file, and the card and the samples show it
+    const iconNow = await page.evaluate(async () => { const href = document.querySelector('link[rel="icon"]').getAttribute('href'); const type = (await fetch(href)).headers.get('content-type'); return { href, type, drawn: [...document.querySelectorAll('[data-image="icon"] img, [data-tab-sample] img')].map((image) => image.naturalWidth) } })
+    say(`${tag} UAT-337: the tab's icon is the site's own image, and «The icon» and the twelve samples draw it`, /^image\//.test(iconNow.type || '') && iconNow.drawn.length === 13 && iconNow.drawn.every((width) => width > 0), `${iconNow.href} · ${iconNow.type} · ${iconNow.drawn.join(' ')}`)
     say(`${tag} tab: one band per tab (the app, the entry page, this Panel)`, same(await page.locator('[data-band]').evaluateAll((bands) => bands.map((band) => band.getAttribute('data-band'))), ['app', 'entry', 'panel']))
     await page.locator('[data-title="panelTitle"] [data-lang="en"] input').fill('Panel · proof')
     await page.locator('[data-act="upload-icon"] input[type="file"]').setInputFiles({ name: 'icon.png', mimeType: 'image/png', buffer: PNG })
@@ -247,8 +250,12 @@ async function painel(engine, width, height) {
     say(`${tag} UAT-334: «Last publication» says when, what and who, after the saves`, /by you$/.test(await page.locator('[data-last-publication]').innerText().catch(() => '')), await page.locator('[data-last-publication]').innerText().catch(() => ''))
     await shot(page, `${file}-${n++}-overview-after.jpg`)
     // out of the Painel: the app reads what was saved (the name of the stop on its bar, the title on the tab)
-    await page.goto(SITE + '/start', { waitUntil: 'domcontentloaded' })
-    await page.waitForFunction(() => document.title === 'The Album Blender · proof' && [...document.querySelectorAll('nav.ms')].some((bar) => bar.textContent.includes('Inventory, from the file')), null, { timeout: 15000 }).catch(() => {})
+    // The app reads what is published within its own deadline (3 s) and keeps the code's when the read is late: on a busy machine a
+    // first opening can be late, so the page is opened up to three times, and the proof says how many it took.
+    const arrived = () => page.waitForFunction(() => document.title === 'The Album Blender · proof' && [...document.querySelectorAll('nav.ms')].some((bar) => bar.textContent.includes('Inventory, from the file')), null, { timeout: 8000 }).then(() => true, () => false)
+    let openings = 0
+    for (let ok = false; !ok && openings < 3; openings++) { await page.goto(SITE + '/start', { waitUntil: 'domcontentloaded' }); ok = await arrived() }
+    say(`${tag} the app, outside the Painel, read what was published at its first opening`, openings === 1, `${openings} opening(s)`)
     const bars = await page.locator('nav.ms').allInnerTexts()
     const stops = await page.locator('nav.ms').first().locator('.stop, a').allInnerTexts()
     const places = stops.map((text) => text.trim()).filter(Boolean)

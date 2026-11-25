@@ -73,7 +73,8 @@ describe('«Ícone e aba» (F100, REQ-03)', () => {
 
     it('«Send another icon»: only a PNG that fits; it is on the three samples at once and goes live at the save (UAT-335; TAB-02)', async () => {
         const { app, click, pick, props } = await show()
-        expect(app.querySelector('[data-image="icon"] img')?.getAttribute('src')).toBe('/favicon.png')
+        expect(app.querySelector('[data-image="icon"] img')?.getAttribute('src')).toMatch(/favicon.*\.png$/) // the site's own file, imported (UAT-337)
+        expect(app.querySelector('[data-image="icon"] img')?.getAttribute('src')).toBe(app.querySelector('[data-tab-sample] .ak-tab img')?.getAttribute('src'))
         await pick(new File([new Uint8Array(8)], 'icon.jpg', { type: 'image/jpeg' }))
         expect(app.querySelector('[data-image-refused="type"]')?.textContent).toBe('That file will not do: only PNG.')
         await pick(new File([new Uint8Array(90_000)], 'huge.png', { type: 'image/png' }))

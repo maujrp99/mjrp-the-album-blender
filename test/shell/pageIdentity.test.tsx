@@ -10,6 +10,8 @@ import { SITE_ICON, usePanelTitle, usePublishedIcon } from '../../public/js/shel
 import { codeIdentity } from '../../shared/content/identity.js'
 
 const PNG = 'data:image/png;base64,iVBORw=='
+/** The address of the icon as the built page declares it. */
+const BUILT = '/assets/favicon-DVBstM4o.png'
 function Tab({ locale, path }: { locale: string; path: string }) {
     usePublishedIcon()
     return <output data-title="">{usePanelTitle(locale, path)}</output>
@@ -19,7 +21,7 @@ let root: Root | null = null
 afterEach(async () => { await act(async () => { root?.unmount() }); root = null; publishedIdentity.set(codeIdentity()); document.body.innerHTML = ''; document.head.innerHTML = '' })
 
 async function draw(locale: string, path: string) {
-    document.head.innerHTML = `<link rel="icon" type="image/png" href="${SITE_ICON}">`
+    document.head.innerHTML = `<link rel="icon" type="image/png" href="${BUILT}">`
     const host = document.body.appendChild(document.createElement('div'))
     root = createRoot(host)
     await act(async () => { root!.render(<Tab locale={locale} path={path} />) })
@@ -29,11 +31,18 @@ async function draw(locale: string, path: string) {
 describe('the tab of the browser, from the published identity', () => {
     it('the icon is the site\'s file, becomes the one the owner sent, and goes back when he takes it away', async () => {
         const { icon } = await draw('en', '/albums')
-        expect(icon()).toBe(SITE_ICON)
+        expect(icon()).toBe(BUILT)
         await act(async () => { publishedIdentity.set({ ...codeIdentity(), icon: PNG }) })
         expect(icon()).toBe(PNG)
         await act(async () => { publishedIdentity.set(codeIdentity()) })
-        expect(icon()).toBe(SITE_ICON)
+        expect(icon()).toBe(BUILT) // the address the page itself declared, never one written by hand (UAT-337)
+        expect(SITE_ICON).not.toBe('/favicon.png')
+    })
+
+    it('with nothing sent, the icon the page declared is never touched, on any reading of the identity (UAT-337)', async () => {
+        const { icon } = await draw('en', '/albums')
+        await act(async () => { publishedIdentity.set({ ...codeIdentity(), order: ['albums', 'home', 'blend', 'playlists', 'inventory'] }) })
+        expect(icon()).toBe(BUILT)
     })
 
     it('the Painel has the title he gave its tab, in the language on screen; no other screen has it, and none given is none', async () => {

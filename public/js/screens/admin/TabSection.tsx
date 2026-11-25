@@ -7,6 +7,7 @@
  */
 import { textOf } from '../../ui/admin-kit/index'
 import { t } from '../../i18n/t.js'
+import siteIconUrl from '../../../favicon.png'
 import { NamedFields } from './NamedFields'
 import type { ReactNode } from 'react'
 import { ICON_MAX, TITLE_MAX } from '@shared/content/identity.js'
@@ -19,7 +20,8 @@ import type { Panel } from './usePanel'
 
 /** The text that is the title of the app's tab. */
 export const TAB_TITLE = 'shell.tab.title'
-const ICON = '/favicon.png'
+/** The site's own icon, as the built site has it (imported: a path written by hand is not in the built site, UAT-337). */
+const ICON: string = siteIconUrl
 /** The one type an icon may be (the rule of the database says the same). */
 export const ICON_TYPES = ['image/png'] as const
 
