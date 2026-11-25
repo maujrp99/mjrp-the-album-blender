@@ -7,6 +7,13 @@
 
 O MJRP, sobre o modelo da rota em que a IA escreve a fonte de ranking (fatia 3 da F99): «1. Opus». O padrão fica `claude-opus-5-5` (mais caro por chamada que o Haiku da tradução, melhor leitura do pedido; só o administrador usa). `RANKING_DRAFT_MODEL` troca sem publicar código.
 
+## [2026-11-25 11:39] review — mjrp-critiquing-architecture: ADR-0025, fontes de ranking próprias como dados numa linguagem fechada · pode ir ao aceite, com quatro P1
+**Branch:** wip/adr-0025-critique
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0025.md` · P0 0 · P1 4 · P2 5 · higiene 6 · quem julgou: agente separado.
+- P1: a regra «chave a chave» não vale para as receitas, lidas inteiras (CM-03); a ADR não diz que `ownRank` é de quem gera (AD-04); a decisão de dinheiro sem número (MA-04); o significado dos sinais fora do que `lang` congela (CM-03).
+- Decisões do humano: o modelo e o teto de gasto do rascunho com IA; o alerta de leituras no Firebase. O aceite da ADR é do MJRP.
+
 ## [2026-11-25 11:38] review — F99 fatia 3: reconferência visual independente, o ramo não muda nenhuma tela (passa, 0 P0)
 
 **Branch:** claude/f99-ai-draft-route
