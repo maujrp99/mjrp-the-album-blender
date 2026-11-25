@@ -2,6 +2,19 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:12] step — F99: a fonte própria dentro das receitas, até a playlist (REQ-04); o orçamento de peso medido de novo
+**Branch:** claude/f99-chat-and-recipes
+
+A fonte própria dentro das receitas, do documento publicado à playlist (REQ-04). O site lê `published/sources` só quando uma receita do catálogo usa uma fonte própria (uma leitura a mais, dentro do mesmo prazo de 3 s: `services/content/recipeCatalog.js`, `ownSources.js`; a regra da cota da ADR-0025); cada fonte lida vira estratégia de ranking pela porta das estratégias e fica à mão da geração (`models/ownSources.js`). A geração ordena pela fonte no motor único: a estratégia diz de cada faixa se ela tem dado da fonte, e a faixa sem dado nunca conta (`selectByBlocks.js`, `DeclarativeRankingStrategy.js`); a carga dos álbuns espera só o que a fonte lê (`recipeSources.js`); a playlist guarda qual fonte e qual versão a ordenou (`rankingId: own:<id>`, `sourceVersion`).
+
+A receita cuja fonte falta, foi recusada por este site (versão mais nova da linguagem, ou fora dela) ou não pôde ser lida fica no catálogo como indisponível, com o motivo; a tela da Mistura avisa ao escolher e não gera; a geração recusa com nome (`OwnSourceUnavailable`) e nunca cai na «equilibrada» calada (o achado 5 da crítica, com teste que vigia a classe da «equilibrada»). `ownRank` é de quem gera: o teste mostra a mesma fonte dando duas ordens a duas pessoas.
+
+Orçamento de peso medido no build de publicação: script principal 207.561 B (+103), depois da primeira tela 274.909 B (+6.312), soma 482.470 B; tetos pela regra (medido + 150): 207.711 e 109.183. Os 6,3 KB são quase todos de arquivos que só descem quando uma receita na tela usa uma fonte própria (o leitor das fontes e o validador da linguagem); a conta do orçamento soma todo arquivo que não é do Painel. **O aumento do teto é decisão a confirmar pelo MJRP.** A tela do chat fica só no arquivo do Painel.
+
+Fica para depois: o painel «gerar de novo» mostra a recusa da geração na mensagem em inglês do erro, sem o aviso próprio que a Mistura tem; a prévia do construtor não usa a ordem da fonte própria.
+
+Conferido: `test/algorithms/ownSourceRecipes.test.js` 16 de 16; vitest inteiro 471 arquivos; typecheck e eslint sem erro; `publication-budget` «inside the budget, with the margin».
+
 ## [2026-11-25 17:10] step — F99: a tela do chat no Painel, a prévia e o documento das fontes (published/sources)
 **Branch:** claude/f99-chat-and-recipes
 

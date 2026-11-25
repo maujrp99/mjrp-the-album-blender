@@ -13,6 +13,7 @@ import { createRecipeAlgorithm } from '../algorithms/recipeCatalog.js'
 import { createRankingStrategy } from '../ranking/index.js'
 import { TrackTransformer } from '../transformers/TrackTransformer.js'
 import { resolveRankingId } from '../models/recipeSources.js'
+import { isOwnSource, ownSourceOf, ownStrategyOf } from '../models/ownSources.js'
 import { track } from './usage/track.js'
 
 /**
@@ -42,6 +43,9 @@ const REMEMBERED_OPTIONS = ['trackCount', 'outputMode', 'groupingStrategy', 'tar
  */
 export function generationMeta(config, rankingId) {
     const meta = { algorithmId: config.algorithmId, rankingId }
+    // F99: a playlist made with an own source keeps which version of that source ordered it
+    const own = ownSourceOf(rankingId)
+    if (own) meta.sourceVersion = own.version
     REMEMBERED_OPTIONS.forEach(option => {
         if (config[option] !== undefined && config[option] !== null) meta[option] = config[option]
     })
@@ -86,7 +90,9 @@ export class PlaylistGenerationService {
         // the album load which sources the recipe reads (models/recipeSources.js).
         const rankingId = resolveRankingId(config)
 
-        const rankingStrategy = createRankingStrategy(rankingId)
+        // F99: a source the owner made has its strategy among the ones read in this visit; not there, the generation is refused
+        // (OwnSourceUnavailable), never run with another ranking
+        const rankingStrategy = isOwnSource(rankingId) ? ownStrategyOf(rankingId) : createRankingStrategy(rankingId)
 
         console.log(`[PlaylistGenerationService] Generating with algorithm: ${config.algorithmId}, ranking: ${rankingId}`)
 

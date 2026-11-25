@@ -5,6 +5,8 @@
  * whoever generates playlists waits for those sources and for no other. Pure.
  */
 
+import { isOwnSource, ownSourceOf } from './ownSources.js'
+
 const BALANCED = 'balanced'
 
 /** The sources each ranking reads (names of ENRICHMENT_SOURCES, models/albumLoadState.js). */
@@ -30,6 +32,8 @@ const RANKING_OF_SOURCE = Object.freeze({ spotify: 'spotify', bea: 'bea', combin
  * @returns {string} 'spotify' | 'bea' | 'user' | 'balanced' | whatever was chosen
  */
 export function resolveRankingId(config) {
+    // F99: a source the owner made is its own ranking, named as the recipe names it (`own:<id>`); never one of the fixed ones
+    if (isOwnSource(config.definition?.source)) return config.definition.source
     // a recipe made of blocks, of the code or the owner's, is generated with the ranking of its own source
     if (config.definition && RANKING_OF_SOURCE[config.definition.source ?? 'spotify']) return RANKING_OF_SOURCE[config.definition.source ?? 'spotify']
     if (LOCKED_BY_ID[config.algorithmId]) return LOCKED_BY_ID[config.algorithmId]
@@ -44,6 +48,8 @@ export function resolveRankingId(config) {
  * @returns {string[]}
  */
 export function sourcesForRecipe(config) {
+    // F99: an own source says itself which enrichments it reads; one that is not available waits for none (the generation refuses it)
+    if (isOwnSource(config.definition?.source)) return [...(ownSourceOf(config.definition.source)?.waitsFor ?? [])]
     return [...(SOURCES_BY_RANKING[resolveRankingId(config)] || SOURCES_BY_RANKING[BALANCED])]
 }
 

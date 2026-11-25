@@ -9,12 +9,16 @@
  * A recipe of the code the document does not know (added to the code after the save) comes at the end, hidden: a new recipe is born hidden.
  *
  * An entry:
- *   { id, fromCode, origin: 'code'|'blocks', visible, isRecommended, badge?, look: { color, icon }, texts, shown, start, definition, skipRange }
+ *   { id, fromCode, origin: 'code'|'blocks', visible, isRecommended, badge?, look: { color, icon }, texts, shown, start, definition, skipRange,
+ *     unavailable? }
+ * `unavailable` (F99): the recipe uses a ranking source the owner made (`own:<id>`) that this visit could not use, and why - `source_missing`
+ * (not published, or the sources were not read), `source_refused` (this site does not read it: a later version of the language, or out of
+ * it), `sources_unread` (the read failed or was late). Such a recipe is shown and says so; it is never generated with another order.
  */
 import { getAllAlgorithms, getAlgorithm, createAlgorithm } from './index.js'
 import { BlockRecipeAlgorithm } from './BlockRecipeAlgorithm.js'
 import { readRecipesDocument } from '@shared/content/recipes.js'
-import { validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
+import { validateRecipeDefinition, ownSourceIdOf } from '@shared/content/recipeDefinition.js'
 import { CODE_LOOKS } from '../models/recipeLooks.js'
 import { ingredientsOf, shownOf, skipRangeOf } from '../models/recipeIngredients.js'
 import { recipeTextOf } from '../models/recipeTexts.js'
@@ -50,14 +54,27 @@ export function codeCatalog(reason = 'not_found') {
     return { source: 'code', reason, recommended, recipes: recipes.map(recipe => ({ ...recipe, isRecommended: recipe.id === recommended })) }
 }
 
+/** Why a recipe that points to an own source cannot be used in this visit, or null (it can, or it uses a fixed source). */
+export function unavailableOf(definition, sources) {
+    const id = ownSourceIdOf(definition?.source)
+    if (id === null || sources === false) return null
+    if (!sources || sources.state === 'failed') return 'sources_unread'
+    if (sources.sources.some(source => source.id === id)) return null
+    return sources.rejected.some(entry => entry.id === id) ? 'source_refused' : 'source_missing'
+}
+
+/** Whether a published document (as stored, not yet checked) has a recipe that points to an own source. */
+export const usesOwnSource = (data) => Object.values(data?.recipes ?? {}).some(recipe => ownSourceIdOf(recipe?.definition?.source) !== null)
+
 /** A recipe of the document over what the code says of it (or over nothing, a recipe the owner made). */
-function publishedEntry(id, published, code) {
+function publishedEntry(id, published, code, sources) {
     const definition = checkedDefinition(published.definition) ?? code?.definition ?? null
     const shown = shownOf(published.shown, Boolean(definition))
     return {
         id, badge: code?.badge, fromCode: Boolean(code), origin: definition ? 'blocks' : 'code', visible: published.visible, isRecommended: false,
         look: { ...published.look }, texts: published.texts, shown, start: { ...published.start }, definition,
-        skipRange: shown.skip ? skipRangeOf(definition) : null
+        skipRange: shown.skip ? skipRangeOf(definition) : null,
+        ...(unavailableOf(definition, sources) ? { unavailable: unavailableOf(definition, sources) } : {})
     }
 }
 
@@ -65,15 +82,19 @@ function publishedEntry(id, published, code) {
  * The catalog from what was read of `published/recipes`.
  * @param {Object|null|undefined} data - the document, null when there is none, undefined when the read did not end
  * @param {string} [why] - why there is no document to read: `not_found` (default), `timeout`, `failed`
- * @param {{ whole?: boolean }} [options] - `whole`: one refused recipe refuses the document (the Painel, which saves what it reads). The
- *   site reads each recipe by itself: one it refuses is left out alone and named in `rejected` (ADR-0025)
+ * @param {{ whole?: boolean, sources?: Object }} [options] - `whole`: one refused recipe refuses the document (the Painel, which saves what
+ *   it reads). The site reads each recipe by itself: one it refuses is left out alone and named in `rejected` (ADR-0025). `sources`: the
+ *   owner's ranking sources as this visit read them (services/content/ownSources.js); a recipe that points to one that is not there is
+ *   `unavailable`. The Painel passes none and marks none: there a recipe is edited, not generated
  */
 export function catalogOf(data, why = 'not_found', options = {}) {
     if (data === null || data === undefined) return codeCatalog(why)
     const document = readRecipesDocument(data, { code: codeRecipesShape(), whole: options.whole === true })
     if (!document.ok) return codeCatalog('bad_document')
     const code = new Map(codeCatalog().recipes.map(recipe => [recipe.id, recipe]))
-    const recipes = document.order.map(id => publishedEntry(id, document.recipes[id], code.get(id)))
+    // the Painel (`whole`) edits a recipe and generates none: it marks none unavailable
+    const sources = options.whole === true ? false : (options.sources ?? null)
+    const recipes = document.order.map(id => publishedEntry(id, document.recipes[id], code.get(id), sources))
     // a recipe of the code the document does not know is born hidden, at the end
     for (const [id, entry] of code) if (!document.recipes[id]) recipes.push({ ...entry, visible: false, isRecommended: false })
     return {
