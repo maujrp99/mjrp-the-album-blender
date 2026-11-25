@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 20:13] step — F99 e F93 publicados em produção (servidor e site)
+**Branch:** main
+
+O MJRP: «3. sim , publica pls». Servidor publicado da `main` (27cce0e; a rota de rascunho com IA, o teto de 50 por dia, a segunda trava do Discogs) e site publicado da `main` (c7285a8; a tela da fonte com IA, a fonte nas receitas, a seção Funções). Falta o MJRP publicar as regras do banco (`published/sources` e as das chaves) para salvar uma fonte e ligar uma chave.
+
 ## [2026-11-25 20:06] decision — F101: a opção A, com o índice interno no formato da B; F99 e F93 vão à produção
 **Branch:** main
 
