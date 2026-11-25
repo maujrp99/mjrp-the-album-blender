@@ -2,6 +2,14 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:12] decision — F100: o que falta do protótipo entra agora; F99: teto de 50 pedidos por dia; a espera das transições vai à produção
+**Branch:** main
+
+O MJRP: «1. Entra agora 2 agree 3.pode».
+1. F100 (UAT-335): o que foi aprovado no protótipo e não entrou — a ordem do menu, as abas da página de entrada e do Painel com o envio do ícone, «Trocar pelo nome» e o envio da marca, o arquivo de texto em um passo — entra nesta entrega, antes do merge.
+2. F99: a rota de rascunho com IA ganha um teto de 50 pedidos por dia (cerca de US$ 4,50 por dia no máximo, a ~US$ 0,09 por pedido no Opus), além do limite por hora.
+3. O conserto da espera das transições (UAT-327) vai à produção.
+
 ## [2026-11-25 12:56] review — F94: o juiz passa o conserto da espera (UAT-327; pass, p0 0)
 **Branch:** claude/f94-skeleton-timing
 
