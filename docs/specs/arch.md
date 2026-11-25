@@ -28,7 +28,7 @@ Os nomes da coluna *Stack layer* são as camadas de `docs/specs/tech-stack.md`.
 | Clientes externos (`js/api/client.js`, `services/SpotifyAuthService.js`, `services/musickit/`) | falam com `/api/*` (por `fetch`), com o Spotify (OAuth PKCE) e com o Apple MusicKit | Integrações externas |
 | Worker de busca (`js/workers/search.worker.js`) | busca de autocompletar fora da thread principal, sobre `albums-autocomplete.json` | Front |
 | Página de entrada (`public/splash.html`, `public/splash/`; F80) | a raiz do site (e o `/home`) para todos, com ou sem conta: HTML estático legível sem script, o caixote em CSS e em 3D (three.js do CDN, só no computador com WebGL), o fio, o fogo; a leitura pura «há conta neste navegador?» (`splash/gate.js`, `hasAccount`, sem redirecionar nada); as capas num arquivo com dois conjuntos (`splash/covers.js`). Não importa nada do app | Front |
-| Medição do uso (`js/services/usage/`: `track.js`, `usageSwitch.js`, `usageWiring.js`, `memoryAdapter.js`, `posthogAdapter.js`) | a porta única de eventos de uso e o adaptador trocável atrás dela; o PostHog é carregado só com a medição ligada (F77). Ver «A medição do uso: a porta e o adaptador» | Integrações externas |
+| Medição do uso (`js/services/usage/`: `track.js`, `usageSwitch.js`, `usageWiring.js`, `memoryAdapter.js`, `posthogAdapter.js`) | a porta única de eventos de uso e o adaptador trocável atrás dela; o PostHog é carregado só com a medição ligada (F77), pelo registro das funções (F93: o dono pode desligá-la no CMS). Ver «A medição do uso: a porta e o adaptador» | Integrações externas |
 
 ### Compartilhado (`shared/`)
 | Component | Responsibility | Stack layer |
@@ -1149,6 +1149,27 @@ O contrato de respostas ganhou um código, `not_configured` (503, não adianta r
 
 **O registro.** Uma linha por pedido (`cms_translate`: a resposta, o tempo, a direção, o tipo e o tamanho do texto) e uma por falha da API (o tipo e o status HTTP). Nunca o texto, o contexto, a tradução, a pessoa, o login ou a chave (`test/server/adminTranslate.test.js`).
 
+## As funções com chave: o registro e a porta (F93; NFR-03)
+
+Uma função que o dono liga e desliga no CMS vive num módulo próprio, atrás de **uma porta**; desligada, não aparece em tela nenhuma e o código dela não é baixado (NFR-03, decidido pelo MJRP em 2026-11-25).
+
+- **O registro** (`public/js/features/registry.js`): só dados. Por função, o identificador (uma chave da lista fechada de `shared/content/switches.js`) e o `import()` do módulo. Não importa nada e não decide nada.
+- **A porta** (`public/js/services/features/featureGate.js`, pura; as peças reais em `featureWiring.js`; a pergunta do Discogs ao servidor, em `discogsServerLock.js`, que se encaixa na porta quando o inventário ou o Painel a trazem, para a primeira tela não a carregar): a única que chama o `import()` do registro, e só para uma função ligada. Quem pede uma função desligada recebe «nada».
+- **O que o CMS diz** vem do leitor do site (`services/content/publishedContentReader.js`, `publishedSwitches()`): a cópia guardada no navegador só **desliga**; «ligada» só vale lida agora; sem leitura e sem cópia que desligue, o estado é «desconhecida» com o motivo (nunca «desligada»).
+- **O que cada chave faz** está declarado em `shared/content/switches.js`: os valores do Discogs perguntam ao servidor, que tem as duas travas (desligada no CMS, o servidor nem é perguntado); a medição de uso segue o build e o CMS só a desliga, sem esperar a leitura; «Português para todos» fica fechada sem leitura (hoje não está ligada a tela nenhuma: o português está aberto a todos desde a F81).
+
+| Função | O módulo atrás do registro | Quem pede à porta |
+|---|---|---|
+| `discogsValues` | `features/discogs/` (`index.js`, `InventoryValueService.js`: o leitor dos valores) | `services/inventory/GatedInventoryValues.js`, quando o inventário abre |
+| `usageMeasurement` | `services/usage/posthogAdapter.js` (e a biblioteca do PostHog) | `app.js`, que entrega a porta ao `usageWiring.js` |
+| `portugueseForAll` | nenhum | ninguém ainda |
+
+**O que ainda não está atrás do registro.** As peças de tela que desenham um valor do Discogs, os modelos que misturam o valor escrito e a leitura, e a frase do rodapé (ainda na página, escondida) são escondidas pela chave mas baixadas com o inventário: 17 arquivos, listados um a um no sensor, numa lista que só encolhe.
+
+**O Painel** (`screens/admin/SwitchesSection.tsx`, `useSwitches.ts`, `switchesStore.ts`) grava `published/site` pelo `shared/data/PublishedSiteRepository.js`: uma transação, `rev` em sequência, o valor anterior em `previous`, quem salvou em `cmsWork/save_site`.
+
+**Sensores.** `test/architecture/featuresBehindTheRegistry.test.js` (o registro é só dados; o módulo de uma função só pelo `import()` do registro; só a porta chama o `import()`; as funções e o Painel fora da pré-carga; a lista de exceções do Discogs só encolhe), `usageBehindThePort.test.js` (o adaptador só pelo registro) e, no navegador real, `test/visual/discogsOffLeavesNoTrace.mjs` (com o Discogs desligado, nenhuma marca na página e nenhum pedido do arquivo da função; evidência em `reports/evidence/F93/browser-proof.txt`).
+
 ## A fonte de valor do Discogs e o seu interruptor (F75) — construída no ramo
 
 > 2026-11-20, ramo `feat/f75-cd-prices-and-where-to-buy`. O porquê, as decisões do agente e o que não foi verificado estão em `docs/specs/features/F75-cd-prices-and-where-to-buy/plan.md`. **A chamada de preço nunca foi feita:** exige o token, que o agente não leu.
@@ -1176,7 +1197,7 @@ Quando o app já sabe a edição (`releaseId`, guardado no item), só o passo 4 
 
 **O câmbio** (`lib/services/exchangeRates.js`). `GET /api/exchange-rates` lê `https://api.frankfurter.app/latest?from=USD&to=BRL,EUR,GBP` (taxas de referência, sem chave), guarda em memória pelo dia (UTC) e responde `found` ou a falha da fonte; uma falha não é guardada. O app guarda a resposta pelo dia.
 
-**No navegador.** Uma regra pura diz o valor de um item (`models/inventoryValue.js`); outra, o que uma rodada faz com cada resposta (`models/inventoryValueRun.js`); o serviço (`InventoryValueService`) recebe a API, o cache e o serviço do inventário como portas; a parte do controlador que cuida dos valores (`controllers/InventoryValues.js`) é hospedada pelo `InventoryController`. Os links de compra saem de um módulo só (`models/buyLinks.js`).
+**No navegador.** Uma regra pura diz o valor de um item (`models/inventoryValue.js`); outra, o que uma rodada faz com cada resposta (`models/inventoryValueRun.js`); o leitor (`features/discogs/InventoryValueService.js`, desde a F93 o módulo da função, alcançado só pelo registro das funções e só com ela ligada) recebe a API, o cache e o serviço do inventário como portas; o inventário fala com `services/inventory/GatedInventoryValues.js`, que pede o leitor à porta das funções e cuida das cotações do dia; a parte do controlador que cuida dos valores (`controllers/InventoryValues.js`) é hospedada pelo `InventoryController`. Os links de compra saem de um módulo só (`models/buyLinks.js`).
 
 **O que este desenho não resolve.** A lista de versões é lida só na primeira página (100 edições em CD, em ordem de lançamento): num master com mais edições, a escolhida é a mais colecionada entre as 100 primeiras. A rodada mora na aba: fechá-la a derruba. Com mais de uma instância do Cloud Run há mais de uma fila. E os termos proíbem usar o conteúdo para levar tráfego a outras lojas: o valor do Discogs aparece acima dos links da Amazon e da iMusic, por escolha do MJRP para um teste em uso pessoal; a saída é o interruptor.
 

@@ -1,0 +1,113 @@
+/**
+ * Fitness functions of F93 (REQ-03, REQ-09; NFR-03; F-3 and F-5 of the architecture proposal of the CMS): a feature with a
+ * switch lives behind ONE gate, so turned off its code is not loaded.
+ *
+ *   1. The registry (features/registry.js) is data only: it imports nothing, and each module it names is named in an
+ *      `import()`. It has exactly the switches of the closed list (shared/content/switches.js).
+ *   2. The module of a feature (everything under features/<id>/, and the adapter of the measurement) is imported only from
+ *      inside itself and by the registry's `import()`: nobody goes around the gate.
+ *   3. Only the gate (services/features/featureGate.js) calls a `load` of the registry, and only its wiring builds it.
+ *   4. The modules of the features and the Painel are not in the list of files the app downloads ahead
+ *      (`prefetchScreensAfterTheFirstScreen` of app.js), and the registry is not imported by a screen.
+ *   5. What is still OUTSIDE the module of the Discogs values and names Discogs in its code is listed below, file by file.
+ *      The list can only shrink: a new file that names Discogs fails, and so does a line that is no longer true.
+ */
+import { describe, it, expect } from 'vitest'
+import { appFiles, importsOf, listJs, offenders, read } from './support/sourceImports.js'
+import { SWITCH_IDS } from '../../shared/content/switches.js'
+
+const REGISTRY = 'features/registry.js'
+const GATE = 'services/features/featureGate.js'
+const WIRING = 'services/features/featureWiring.js'
+const DISCOGS = 'features/discogs/'
+const ADAPTER = 'services/usage/posthogAdapter.js'
+
+/** The code without its comments and without its texts in quotes, so a file may say «Discogs» in a comment. */
+const codeOf = (source) => source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1')
+
+/**
+ * The files outside features/discogs/ whose CODE still names Discogs (F93 TASK-02: the reader of the values moved behind
+ * the registry; the pieces of the screens that draw a Discogs value are hidden by the switch and still downloaded with the
+ * inventory). Each line says what is left there. ONLY SHRINKS.
+ */
+const DISCOGS_STILL_OUTSIDE = [
+    'controllers/InventoryValues.js', // the run of «Update values» and the readings, with the written values and the currency
+    'i18n/inventoryTexts.js', // the texts of the notices of the values
+    'models/buyLinks.js', // the Discogs store among the links of «Where to buy» (a search link: it reads nothing)
+    'models/inventoryCard.js', // the origin line of a card
+    'models/inventoryValue.js', // the value of an item: the written one and the Discogs reading, in one model
+    'models/inventoryValueRun.js', // the rules of a run
+    'screens/inventory/CardValue.tsx', // the origin of a value on the card
+    'screens/inventory/Inventory.tsx', // the sentence about the Discogs API, drawn only with the values on
+    'screens/inventory/Notices.tsx', // the notices of the values, drawn only with the values on
+    'screens/inventory/Totals.tsx', // the credit under the totals, drawn only with a Discogs value on the screen
+    'screens/inventory/phone/PhoneRow.tsx', // the origin of a value on a row of the phone
+    'screens/inventory/phone/Sheets.tsx', // the credit in the sheets of the phone
+    'screens/inventory/types.ts', // the shape of what the screen is given
+    'services/inventory/InventoryService.js', // keeps the reading in the item (the database's field is `discogsReading`)
+    'shell/Footer.tsx', // the sentence about the Discogs API: in the page, HIDDEN until the values are on (the box is still drawn)
+    'stores/discogsNotice.js', // whether that sentence shows
+    'ui/inventoryItem/ValueSection.tsx' // the value of an album in its window
+]
+
+describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
+    it('the registry is data only: no import, every module in an import(), and exactly the switches of the closed list', async () => {
+        const source = read(REGISTRY)
+        expect(source).not.toMatch(/^import\s/m)
+        expect(codeOf(source)).not.toMatch(/\b(if|for|while|switch|function|class|await|return)\b/)
+        const { FEATURES } = await import('../../public/js/features/registry.js')
+        expect(Object.keys(FEATURES).sort()).toEqual([...SWITCH_IDS].sort())
+        for (const [id, feature] of Object.entries(FEATURES)) {
+            expect(Object.keys(feature).sort(), id).toEqual(['id', 'load'])
+            expect(feature.id).toBe(id)
+        }
+        expect(importsOf(REGISTRY).sort()).toEqual(['../services/usage/posthogAdapter.js', './discogs/index.js'])
+        expect(codeOf(source).match(/import\(/g)).toHaveLength(2)
+    })
+
+    it('the module of the Discogs values is reached only through the registry', () => {
+        const inside = (file) => file.startsWith(DISCOGS)
+        const toModule = (specifier, file) => /features\/discogs\//.test(specifier) || (file.startsWith('features/') && /^\.\/discogs\//.test(specifier))
+        const outside = appFiles().filter(file => !inside(file))
+        expect(offenders(outside, (specifier, file) => toModule(specifier, file) && file !== REGISTRY)).toEqual([])
+        expect(read(REGISTRY)).toMatch(/import\(\s*'\.\/discogs\/index\.js'\s*\)/)
+        expect(listJs('features/discogs').sort()).toEqual(['features/discogs/InventoryValueService.js', 'features/discogs/index.js'])
+    })
+
+    it('the adapter of the measurement is reached only through the registry', () => {
+        const toAdapter = (specifier) => /posthogAdapter(\.js)?$/.test(specifier)
+        expect(offenders(appFiles().filter(file => file !== REGISTRY && file !== ADAPTER), toAdapter)).toEqual([])
+    })
+
+    it('only the wiring of the gate imports the registry, and only the gate calls a load', () => {
+        const toRegistry = (specifier) => /features\/registry(\.js)?$/.test(specifier)
+        expect(appFiles().filter(file => importsOf(file).some(toRegistry))).toEqual([WIRING])
+        const callsLoad = appFiles().filter(file => file !== REGISTRY && /\bload\s*\(\s*\)/.test(codeOf(read(file))) && /registry|feature\(id\)/.test(codeOf(read(file))))
+        expect(callsLoad).toEqual([GATE])
+        // and the gate calls it in one place, after it knows the feature is on
+        const gate = codeOf(read(GATE))
+        expect(gate.match(/\bload\(\)/g)).toHaveLength(1)
+        expect(gate).toMatch(/if \(said\.state !== ON \|\| typeof load !== 'function'\) return null\s+try \{\s+return await load\(\)/)
+    })
+
+    it('the modules of the features and the Painel are not downloaded ahead', () => {
+        const app = read('app.js')
+        const ahead = app.match(/prefetchScreensAfterTheFirstScreen\(router, \[([^\]]*)\]\)/)[1].split(',').map(name => name.trim())
+        expect(ahead).toEqual(['loadStart', 'loadAlbums', 'loadInventory', 'loadSavedPlaylists', 'loadPlaylists', 'loadBlend', 'loadComingSoon'])
+        for (const name of ahead) {
+            const loader = app.match(new RegExp(`const ${name} = [^\\n]*`))?.[0] ?? ''
+            expect(loader, name).not.toMatch(/admin|features\//)
+        }
+        expect(importsOf('app.js').filter(specifier => /features\/(registry|discogs)|posthogAdapter|screens\/admin\/(?!adminPanel|gate)/.test(specifier))).toEqual([])
+        // the Painel and its gate come down only by their own import(), at their route
+        expect(app).not.toMatch(/^import[^\n]*screens\/admin\//m)
+    })
+
+    it('what still names Discogs outside its module is the list above, which only shrinks', () => {
+        const naming = appFiles()
+            .filter(file => !file.startsWith(DISCOGS) && !file.startsWith('i18n/en/') && !file.startsWith('i18n/pt/') && !file.startsWith('ui/admin-kit/'))
+            .filter(file => /discogs/i.test(codeOf(read(file))))
+            .filter(file => ![REGISTRY, GATE, WIRING, 'services/features/discogsServerLock.js', 'api/valueApi.js', 'services/inventory/inventoryValueWiring.js', 'services/inventory/GatedInventoryValues.js', 'screens/admin/SwitchesSection.tsx', 'screens/admin/switchesStore.ts', 'screens/admin/useSwitches.ts', 'screens/admin/adminPanel.ts'].includes(file))
+        expect(naming.sort()).toEqual([...DISCOGS_STILL_OUTSIDE].sort())
+    })
+})

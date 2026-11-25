@@ -6,7 +6,7 @@
  * album, and the queue of "Update values". No network: the API, the cache and the inventory are doubles.
  * The calls of the API itself (the login, the deadline, a dropped call) are tested at the end.
  */
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import {
     InventoryValueService, READING_PREFIX, READING_TTL_MS, READING_WRITE_SIZE
 } from '../../../public/js/features/discogs/InventoryValueService.js'
