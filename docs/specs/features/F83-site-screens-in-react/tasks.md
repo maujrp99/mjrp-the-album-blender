@@ -9,7 +9,7 @@
 - [x] a ADR da adoção em «Proposed»: `docs/decisions/0023-site-screens-in-react-screen-by-screen.md`
 - [ ] o MJRP aceita a ADR-0023 e as emendas da constituição · waiting:: human — só ele aceita uma ADR da rota dele e muda a constituição · action:: ler a proposta (ou as decisões D-1 a D-8 no Control Center) e carimbar a ADR-0023 no commit dele
 - [ ] o MJRP responde D-1 (o ritmo), D-7 (a ordem das telas) e D-8 (quando o português abre) · waiting:: human — são escolhas de produto · action:: responder pelo Control Center
-- [ ] a F85 juntada na `main` (as rotas `/start` e a moldura de onde a migração parte)
+- [x] a F85 juntada na `main` (as rotas `/start` e a moldura de onde a migração parte) · evidência: merge `6909689` (2026-11-21)
 - [ ] spec e plano aprovados; o ramo de construção de cada onda aberto da `main`
 
 ## Implementation

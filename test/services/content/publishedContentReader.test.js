@@ -231,7 +231,7 @@ describe('the switches the reader keeps (F93 reads them here)', () => {
         const { reader } = setup({ storage })
         reader.start()
 
-        expect(reader.switches()).toEqual({ values: { portugueseForAll: false }, source: 'copy' })
+        expect(reader.switches()).toEqual({ values: { portugueseForAll: false }, source: 'copy', reason: 'copy', rejected: [] })
     })
 
     it('a copy of 31 days turns nothing off', () => {
@@ -239,7 +239,7 @@ describe('the switches the reader keeps (F93 reads them here)', () => {
         const { reader } = setup({ storage })
         reader.start()
 
-        expect(reader.switches()).toEqual({ values: {}, source: 'none' })
+        expect(reader.switches()).toEqual({ values: {}, source: 'none', reason: 'not_read', rejected: [] })
         expect(storage.items.has(SITE_COPY_KEY)).toBe(false)
     })
 
@@ -250,7 +250,7 @@ describe('the switches the reader keeps (F93 reads them here)', () => {
         repository.site.resolve({ exists: true, data: { rev: 1, switches: { discogsValues: true, portugueseForAll: false, strange: 1 } } })
         await done
 
-        expect(reader.switches()).toEqual({ values: { discogsValues: true, portugueseForAll: false }, source: 'published' })
+        expect(reader.switches()).toEqual({ values: { discogsValues: true, portugueseForAll: false }, source: 'published', reason: 'read', rejected: [{ key: 'strange', reason: 'unknown_key' }] })
         expect(storage.json(SITE_COPY_KEY)).toEqual({ at: NOW, switches: { discogsValues: true, portugueseForAll: false } })
     })
 
@@ -262,7 +262,7 @@ describe('the switches the reader keeps (F93 reads them here)', () => {
         repository.site.resolve({ exists: false })
         await done
 
-        expect(reader.switches()).toEqual({ values: {}, source: 'none' })
+        expect(reader.switches()).toEqual({ values: {}, source: 'none', reason: 'not_found', rejected: [] })
         expect(storage.items.has(SITE_COPY_KEY)).toBe(false)
     })
 
@@ -273,6 +273,36 @@ describe('the switches the reader keeps (F93 reads them here)', () => {
         await vi.advanceTimersByTimeAsync(READ_DEADLINE_MS)
         await done
 
-        expect(reader.switches()).toEqual({ values: { portugueseForAll: false }, source: 'copy' })
+        expect(reader.switches()).toEqual({ values: { portugueseForAll: false }, source: 'copy', reason: 'timeout', rejected: [] })
+    })
+
+    // The critique of ADR-0024, finding 1 (IV-08, no silent failure): «the read failed» is never «there is no document»
+    it('a read that failed says so, apart from «not found»: late, refused by the network, or a document out of shape', async () => {
+        const late = setup()
+        const lateDone = late.reader.start().done
+        await vi.advanceTimersByTimeAsync(READ_DEADLINE_MS)
+        await lateDone
+        expect(late.reader.switches()).toEqual({ values: {}, source: 'none', reason: 'timeout', rejected: [] })
+
+        const broken = setup()
+        const brokenDone = broken.reader.start().done
+        broken.repository.texts.en.resolve({ exists: false })
+        broken.repository.site.reject(new Error('offline'))
+        await brokenDone
+        expect(broken.reader.switches()).toMatchObject({ source: 'none', reason: 'failed' })
+
+        const shapeless = setup()
+        const shapelessDone = shapeless.reader.start().done
+        shapeless.repository.texts.en.resolve({ exists: false })
+        shapeless.repository.site.resolve({ exists: true, data: { rev: 3, switches: 'all on' } })
+        await shapelessDone
+        expect(shapeless.reader.switches()).toMatchObject({ source: 'none', reason: 'bad_document' })
+
+        const absent = setup()
+        const absentDone = absent.reader.start().done
+        absent.repository.texts.en.resolve({ exists: false })
+        absent.repository.site.resolve({ exists: false })
+        await absentDone
+        expect(absent.reader.switches()).toMatchObject({ source: 'none', reason: 'not_found' })
     })
 })

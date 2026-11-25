@@ -3,13 +3,16 @@
  * approved, «2.C»). The router asks it to `begin` when a route changes and tells it when the new screen `arrive`s or the passage `fail`s; app.js
  * gives it to the router (`router.setPassage`), so the router's own default stays a cut, as it always was, and its tests do not change.
  *
- *   begin     the screen being left stays in view as an inert copy (the view itself is destroyed at once, as before: nothing it did goes on);
- *             the stop of the menu lights and the fire runs to it (stores/screenPassage.js, read by the bar of the shell)
- *   150 ms    the screen has not come: its skeleton takes the place of the copy (utils/screenSkeleton.js) and the lit stretch of the bars moves
- *   arrive    with the browser's view transitions, the screen of now fades in 90 ms and the new one comes in 210 ms growing from 98 % (the CSS is
- *             public/css/screen-motion.css); without them, the way A: out in 100 ms, in in 200 ms, only fading. After a skeleton (shown at
- *             least 300 ms) the screen takes its place fading in 150 ms. The focus goes to the title of the new screen and a screen reader hears
- *             its name (not on the first screen of a visit)
+ *   begin     the screen being left goes on the touch: an inert copy of it (the view itself is destroyed at once, as before: nothing it did
+ *             goes on) fades out in 90 ms (100 ms without the browser's view transitions), from where it is (a second touch never flashes it
+ *             back); the stop of the menu lights and the fire runs to it (stores/screenPassage.js, read by the bar of the shell)
+ *   150 ms    the screen has not come: its skeleton comes in where the copy was (utils/screenSkeleton.js), in 210 ms growing from 98 % (200 ms,
+ *             only fading, without the view transitions), and the lit stretch of the bars moves (UAT-327)
+ *   arrive    with the browser's view transitions, what is left of the screen of now fades in 90 ms and the new one comes in 210 ms growing
+ *             from 98 % (the CSS is public/css/screen-motion.css); without them, the way A: out in 100 ms, in in 200 ms, only fading. A screen
+ *             that comes once the copy is gone (and before the skeleton) only comes in. After a skeleton (shown at least 300 ms) the screen
+ *             takes its place fading in 150 ms. The focus goes to the title of the new screen and a screen reader hears its name (not on the
+ *             first screen of a visit)
  *   fail      «No connection» (or «a new version», with the bars still moving) comes in as a screen; the bars go flat
  *
  * REQ-04: no screen is held by an animation. A new begin, or a failure, finishes every animation on its way at once; the passage left behind
@@ -41,6 +44,14 @@ function heldCopy(container, doc) {
     return held
 }
 
+/** How much of the screen being left is still seen: 1, or less when a touch came while a copy was already fading out (0: gone). */
+function seenNow(container, win) {
+    const held = container.firstElementChild
+    if (!held?.classList.contains('screen-held') || container.childElementCount !== 1) return 1
+    const opacity = Number.parseFloat(win.getComputedStyle?.(held).opacity ?? '')
+    return Number.isFinite(opacity) ? Math.min(1, Math.max(0, opacity)) : 1
+}
+
 /** Whether nobody chose where the focus is: nowhere, the page, the screen itself, or the stop of the menu that was touched. */
 const focusIsFree = (active, container, doc) => !active || active === doc.body || active === container || !active.isConnected || Boolean(active.closest?.('nav.ms'))
 
@@ -58,6 +69,8 @@ function focusTitle(container, doc) {
     // a screen whose title is not shown (the phone's Albums: the top bar names it) gives the focus to the screen itself
     const target = titles.find(shown) ?? container
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    // no ring is drawn around a title the passage gave the focus to (public/css/screen-motion.css; UAT-325)
+    if (target !== container) target.setAttribute('data-passage-focus', '')
     if (doc.activeElement !== target) target.focus({ preventScroll: true })
 }
 
@@ -120,21 +133,30 @@ export function createScreenPassage({ doc = document, win = window, store = scre
         setTimeout(() => { announcer.textContent = text }, 30)
     }
 
-    async function viaViewTransition(update, live) {
+    const hasViewTransitions = () => typeof doc.startViewTransition === 'function'
+
+    async function viaViewTransition(update, live, gone) {
         const root = doc.documentElement
         root.classList.add('screen-passage')
+        // nothing is left to fade out: the new screen comes in at once (public/css/screen-motion.css)
+        root.classList.toggle('screen-passage-enter', gone)
         let result = false
         const transition = track(doc.startViewTransition(() => { if (live()) result = update(); return result }))
         lastTransition = transition
         // a skipped transition rejects `ready`: that is the skip asked for (REQ-04), not a failure
         transition.ready?.catch(() => { })
-        transition.finished.finally(() => { if (lastTransition === transition) root.classList.remove('screen-passage') })
+        transition.finished.finally(() => { if (lastTransition === transition) root.classList.remove('screen-passage', 'screen-passage-enter') })
         await transition.updateCallbackDone
         return result
     }
 
-    async function viaFade(container, update, live) {
+    async function viaFade(container, update, live, gone) {
         const plain = timing.plainScreen
+        if (gone) {
+            const result = await update()
+            track(container.animate([{ opacity: 0 }, { opacity: 1 }], { duration: plain.in, easing: plain.inEase }))
+            return result
+        }
         const out = track(container.animate([{ opacity: 1 }, { opacity: 0 }], { duration: plain.out, easing: plain.outEase, fill: 'forwards' }))
         await out.finished.catch(() => { })
         out.cancel()
@@ -145,15 +167,37 @@ export function createScreenPassage({ doc = document, win = window, store = scre
     }
 
     /** The change of what #app shows, with the motion this browser and this person allow. */
-    function swap(container, update, moving, live) {
+    function swap(container, update, moving, live, gone = false) {
         if (!moving || !container.isConnected) return live() ? update() : false
-        if (typeof doc.startViewTransition === 'function') return viaViewTransition(update, live)
-        if (canAnimate(container)) return viaFade(container, update, live)
+        if (hasViewTransitions()) return viaViewTransition(update, live, gone)
+        if (canAnimate(container)) return viaFade(container, update, live, gone)
         return live() ? update() : false
+    }
+
+    /**
+     * The screen being left goes on the touch (UAT-327): its copy fades out from where it is and stays out.
+     * @returns {Animation|null} the fade, or null when nothing moves (less motion, a browser that does not animate, a copy already gone)
+     */
+    function fadeOut(held, from, moving) {
+        if (!moving || !canAnimate(held)) return null
+        if (from <= 0) { held.style.opacity = '0'; return null }
+        const out = hasViewTransitions() ? timing.screen : timing.plainScreen
+        return track(held.animate([{ opacity: from }, { opacity: 0 }], { duration: Math.round(out.out * from), easing: out.outEase, fill: 'forwards' }))
+    }
+
+    /** The skeleton comes in where the screen was: growing from 98 % with the view transitions' browsers, only fading in the others. */
+    function fadeIn(skeleton, moving) {
+        if (!moving || !skeleton || !canAnimate(skeleton)) return
+        const grows = hasViewTransitions()
+        const into = grows ? timing.screen : timing.plainScreen
+        const from = grows ? { opacity: 0, transform: `scale(${into.scaleFrom})` } : { opacity: 0 }
+        const to = grows ? { opacity: 1, transform: 'none' } : { opacity: 1 }
+        track(skeleton.animate([from, to], { duration: into.in, easing: into.inEase }))
     }
 
     function begin(container, path, leave) {
         stopWatchingTitle()
+        const seen = seenNow(container, win)
         finishAll()
         current?.end()
         const moving = !lessMotion(win) && !systemMoved
@@ -161,34 +205,37 @@ export function createScreenPassage({ doc = document, win = window, store = scre
         const held = heldCopy(container, doc)
         leave()
         container.replaceChildren(held)
+        const exit = fadeOut(held, seen, moving)
         store.set('leaving', path)
-        const passage = new Passage({ container, path, moving })
+        const passage = new Passage({ container, path, moving, exit, gone: moving && seen <= 0 })
         current = passage
         return passage
     }
 
     class Passage {
-        constructor({ container, path, moving }) {
-            Object.assign(this, { container, path, moving, alive: true, arriving: false, skeletonAt: null })
+        constructor({ container, path, moving, exit, gone }) {
+            // `gone`: the copy of the screen being left has faded out, so what comes next only comes in
+            Object.assign(this, { container, path, moving, gone, exit, alive: true, arriving: false, skeletonAt: null })
             this.live = () => this.alive
-            // the skeleton is drawn only while nothing has arrived: a screen that came during its fade is never covered by it
-            this.waiting = () => this.alive && !this.arriving
+            exit?.finished?.then(() => { this.gone = true }, () => { })
             this.timer = setTimeout(() => this.showSkeleton(), timing.wait.after)
         }
 
-        async showSkeleton() {
-            if (!this.alive) return
+        showSkeleton() {
+            // the skeleton is drawn only while nothing has arrived
+            if (!this.alive || this.arriving) return
             this.skeletonAt = performance.now()
             store.set('waiting')
-            await swap(this.container, () => { this.container.innerHTML = skeletonHtml(this.path, nameOf) }, this.moving, this.waiting)
-            if (this.waiting() && arrivals > 0) announce(t('notices.router.loadingScreen', { screen: nameOf(this.path) }))
+            this.container.innerHTML = skeletonHtml(this.path, nameOf)
+            fadeIn(this.container.firstElementChild, this.moving)
+            if (arrivals > 0) announce(t('notices.router.loadingScreen', { screen: nameOf(this.path) }))
         }
 
         async arrive(update) {
             clearTimeout(this.timer)
             if (!this.alive) return false
             this.arriving = true
-            const result = this.skeletonAt === null ? await swap(this.container, update, this.moving, this.live) : await this.replaceSkeleton(update)
+            const result = this.skeletonAt === null ? await swap(this.container, update, this.moving, this.live, this.gone) : await this.replaceSkeleton(update)
             if (!this.alive) return result
             this.alive = false
             if (arrivals++ > 0) {
@@ -214,8 +261,9 @@ export function createScreenPassage({ doc = document, win = window, store = scre
             clearTimeout(this.timer)
             if (!this.alive) return
             this.arriving = true
+            // finishing every animation ended the fade of the copy too: before a skeleton, the failure only comes in
             finishAll()
-            await swap(this.container, update, this.moving, this.live)
+            await swap(this.container, update, this.moving, this.live, this.skeletonAt === null && (this.gone || Boolean(this.exit)))
             this.alive = false
             arrivals++
             store.set(renewing ? 'waiting' : 'failed')

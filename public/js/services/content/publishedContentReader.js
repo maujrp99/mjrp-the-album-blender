@@ -11,6 +11,9 @@
  *     kept for the next opening, never drawn in the middle of this one
  *   - who speaks a language asks for the document of that language only
  *   - from the copy a switch can only be OFF; turning one on waits for a new read (F93)
+ *   - the switches say why they are what they are, as the texts do: a read that FAILED (`timeout`, `failed`,
+ *     `bad_document`) is never the same as a document that is not there (`not_found`), and a key the validator refused
+ *     is named (the critique of ADR-0024, finding 1; ADR-0025)
  * Every piece comes from outside (the repository, the storage, the clock, the layer of `t()`), so this file knows no
  * Firebase and no page: contentWiring.js puts the real ones together.
  */
@@ -41,7 +44,7 @@ export function createPublishedContentReader({ repository, storage, english, get
     const states = {}
     const asked = new Map()
     const listeners = new Set()
-    let switches = { values: {}, source: 'none' }
+    let switches = { values: {}, source: 'none', reason: 'not_read', rejected: [] }
     let started = null
 
     const keep = (key, value) => { try { storage.setItem(key, JSON.stringify(value)) } catch { /* no storage: nothing is kept */ } }
@@ -109,27 +112,30 @@ export function createPublishedContentReader({ repository, storage, english, get
         return done
     }
 
-    /** The switches of a site answer: null when not found, false when out of shape. */
+    /** The switches of a site answer: null when not found, false when out of shape, else what the validator says. */
     const siteAnswer = (answer) => {
         if (!answer?.exists) return null
-        return isMap(answer.data) && isMap(answer.data.switches) ? validateSwitches(answer.data.switches).values : false
+        return isMap(answer.data) && isMap(answer.data.switches) ? validateSwitches(answer.data.switches) : false
     }
-    const keepSite = (values) => {
-        if (values === null) forget(SITE_COPY_KEY)
-        else if (values) keep(SITE_COPY_KEY, { at: now(), switches: values })
+    const keepSite = (read) => {
+        if (read === null) forget(SITE_COPY_KEY)
+        else if (read) keep(SITE_COPY_KEY, { at: now(), switches: read.values })
     }
 
     function readSite() {
         const copy = copyOf(SITE_COPY_KEY, 'switches')
         if (copy) {
             const off = Object.entries(validateSwitches(copy.switches).values).filter(([, value]) => value === false)
-            switches = { values: Object.fromEntries(off), source: 'copy' }
+            switches = { values: Object.fromEntries(off), source: 'copy', reason: 'copy', rejected: [] }
         }
         return withDeadline(() => repository.readSite(), answer => keepSite(siteAnswer(answer))).then(({ answer, reason }) => {
-            const values = reason ? false : siteAnswer(answer)
-            if (values === false) return
-            keepSite(values)
-            switches = values ? { values, source: 'published' } : { values: {}, source: 'none' }
+            const read = reason ? false : siteAnswer(answer)
+            // the read failed: what the copy turned off stays, and the state says it was the read, not the document
+            if (read === false) { switches = { ...switches, reason: reason ?? 'bad_document' }; return }
+            keepSite(read)
+            switches = read
+                ? { values: read.values, source: 'published', reason: 'read', rejected: read.rejected }
+                : { values: {}, source: 'none', reason: 'not_found', rejected: [] }
         }).catch(() => { })
     }
 
@@ -156,7 +162,10 @@ export function createPublishedContentReader({ repository, storage, english, get
             listeners.add(listener)
             return () => { listeners.delete(listener) }
         },
-        /** The switches read (on and off), or what the copy turned off. */
-        switches: () => ({ values: { ...switches.values }, source: switches.source })
+        /**
+         * The switches read (on and off), or what the copy turned off, and why.
+         * @returns {{ values: Record<string, boolean>, source: 'published'|'copy'|'none', reason: 'not_read'|'copy'|'read'|'not_found'|'timeout'|'failed'|'bad_document', rejected: Array<{ key: string|null, reason: string }> }}
+         */
+        switches: () => ({ values: { ...switches.values }, source: switches.source, reason: switches.reason, rejected: [...switches.rejected] })
     }
 }

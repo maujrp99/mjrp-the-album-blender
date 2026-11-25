@@ -1,0 +1,46 @@
+PASS  chromium-390-full-novt · way in · /home → /start: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-full-novt · way in · /home → /albums: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-full-novt · way in · /home → /blend: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-full-novt · way in · /home → /saved-playlists: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-full-novt · way in · /home → /inventory: no «Loading...» / «Carregando...» shown while the app loads  []
+PASS  chromium-390-full-novt · the albums world is drawn (covers to touch)  12
+PASS  chromium-390-full-novt · no view transitions · way A: #app fades out in 100 ms, cubic-bezier(.4,0,1,1)  {"first":10,"name":"","pseudo":"","target":"#app","duration":100,"delay":0,"easing":"cubic-bezier(0.4, 0, 1, 1)","finished":110,"state":"running","from":{"opacity":"1","easing":"linear"},"to":{"opacity":"0","easing":"linear"}}
+PASS  chromium-390-full-novt · no view transitions · way A: #app fades in in 200 ms, cubic-bezier(0,0,.2,1), no scale  {"first":121,"name":"","pseudo":"","target":"#app","duration":200,"delay":0,"easing":"cubic-bezier(0, 0, 0.2, 1)","finished":343,"state":"running","from":{"opacity":"0","easing":"linear"},"to":{"opacity":"1","easing":"linear"}}
+PASS  chromium-390-full-novt · no view transitions · the fade ends ~300 ms after the touch (real clock, ≤ 420 ms)  343
+PASS  chromium-390-full-novt · the fire travels: 280 ms, cubic-bezier(.3,0,0,1)  {"d":280,"e":"cubic-bezier(.3,0,0,1)","from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)","fin":"cancelled@121"}
+PASS  chromium-390-full-novt · the fire runs on the real clock until ~280 ms after the touch (±80 ms)  fire seen from 10 to 293 ms (18 frames)
+PASS  chromium-390-full-novt · no orange top line  0
+PASS  chromium-390-full-novt · arrived: «O Menu de Mistura», nothing held, no passage class, #app opacity 1  {"t":910,"held":false,"skeleton":false,"h1":"O Menu de Mistura","wait":"","text":"🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":4,"focus":"H1:O Me
+PASS  chromium-390-full-novt · the focus goes to the new title  H1:O Menu de Mistura
+PASS  chromium-390-full-novt · real touch · the focus is on the new title, with no focus ring drawn  {"el":"H1:O Menu de Mistura","focusVisible":false,"outline":"none 3px rgba(0, 0, 0, 0)"}
+PASS  chromium-390-full-novt · back: the fire runs back (Mistura → Álbuns)  ["inset(0px 40%)","inset(0px 60% 0px 20%)"]
+PASS  chromium-390-full-novt · back: arrived at Álbuns  Todas as séries de álbuns
+PASS  chromium-390-full-novt · slow · no orange top line, ever  0
+PASS  chromium-390-full-novt · slow · the skeleton comes ~150 ms after the touch (real clock, 120–260 ms)  163
+PASS  chromium-390-full-novt · slow · the skeleton shows the real title «Minha coleção» and «Carregando…»  {"h1":"Minha coleção","wait":"Carregando…"}
+PASS  chromium-390-full-novt · slow · the lit bars move while waiting  {"bar":"eqbar waiting","moving":13}
+PASS  chromium-390-full-novt · slow · the screen arrives, the skeleton gone, the bars rest  {"h1":"Minha coleção","bar":"eqbar","skelUntil":2397}
+PASS  chromium-390-full-novt · slow · the screen takes the skeleton's place fading in 150 ms  [[150,2417,2564]]
+PASS  chromium-390-full-novt · fail · «Sem conexão» and «Tentar de novo» are shown  Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo
+PASS  chromium-390-full-novt · fail · the bars of the stretch go flat  eqbar flat
+PASS  chromium-390-full-novt · fail · nothing left mid-animation (no passage class, #app opacity 1)  {"t":1508,"held":false,"skeleton":false,"h1":"","wait":"","text":"Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar flat","barMoving":0,"focus":"DIV#app:Sem conexão\
+PASS  chromium-390-full-novt · fail · «Tentar de novo» brings the screen   Suas séries de playlists
+PASS  chromium-390-full-novt · double 60 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1317,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":4,"focus":"H1:Minha col
+PASS  chromium-390-full-novt · double 60 ms · Playlists never drawn after the second touch
+PASS  chromium-390-full-novt · double 60 ms · no animation left running at the end  0
+PASS  chromium-390-full-novt · double 20 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1314,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":4,"focus":"H1:Minha col
+PASS  chromium-390-full-novt · double 20 ms · Playlists never drawn after the second touch
+PASS  chromium-390-full-novt · double 20 ms · no animation left running at the end  0
+PASS  chromium-390-full-novt · double 160 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1  {"t":1308,"held":false,"skeleton":false,"h1":"Minha coleção","wait":"","text":"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa","vt":false,"appOpacity":"1","fire":null,"bar":"eqbar","barMoving":4,"focus":"H1:Minha col
+PASS  chromium-390-full-novt · double 160 ms · Playlists never drawn after the second touch
+PASS  chromium-390-full-novt · double 160 ms · no animation left running at the end  0
+PASS  chromium-390-full-novt · window · the album window grows: 280 ms, cubic-bezier(.3,0,0,1)  {"d":280,"e":"cubic-bezier(.3,0,0,1)","from":{"clipPath":"inset(229px 201px 442px 16px round 10px)","easing":"linear"},"target":"modal-container glass-panel max-w-5xl w-full mx-4 ","fin":298}
+PASS  chromium-390-full-novt · window · it closes back in 220 ms, cubic-bezier(.3,0,.8,.15)  {"d":220,"e":"cubic-bezier(.3,0,.8,.15)","to":{"clipPath":"inset(249px 201px 422px 16px round 10px)","easing":"linear"},"target":"modal-container glass-panel max-w-5xl w-full mx-4 "}
+PASS  chromium-390-full-novt · window · gone after closing  0
+PASS  chromium-390-full-novt · sheet · the bottom sheet rises in 280 ms, cubic-bezier(.3,0,0,1)  {"d":280,"e":"cubic-bezier(.3,0,0,1)","name":"sheet-slide-in","fin":300}
+PASS  chromium-390-full-novt · sheet · it ends ~280 ms after the touch (real clock, ±100 ms)  300
+PASS  chromium-390-full-novt · sheet · it falls in 200 ms, cubic-bezier(.3,0,1,1)  {"d":200,"e":"cubic-bezier(.3,0,1,1)","name":"sheet-slide-out","fin":"cancelled@204"}
+PASS  chromium-390-full-novt · sheet · gone after closing  0
+PASS  chromium-390-full-novt · no «discos» in what the passage showed
+PASS  chromium-390-full-novt · no error on the page
+chromium-390-full-novt: 45 of 45 pass

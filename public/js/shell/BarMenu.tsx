@@ -16,8 +16,7 @@ import { PHONE_TABS, currentTab, type PhoneTab } from './phoneTabs'
 import { MENU_TEXT } from './menuText'
 import { StopIcon } from './StopIcon'
 import { useFireTravel } from './fireTravel'
-import { useStore } from '../react-bridge/useStore'
-import { screenPassageStore } from '../stores/screenPassage.js'
+import { usePassageDestination } from './passageDestination'
 
 /** How many bars a bar of the computer has before it is measured (about its width over six). */
 export const DEFAULT_BARS = 104
@@ -75,13 +74,13 @@ function Stop({ tab, current, icons, onStop }: { tab: PhoneTab; current: boolean
     )
 }
 
-/** F94: the stop touched lights at once, before its screen is there; the bars say «waiting» and «did not come». */
+/**
+ * F94: the stop touched lights at once, before its screen is there, and stays lit when the passage ends (UAT-326: the fire runs once); the bars
+ * say «waiting» and «did not come».
+ */
 function usePassage(path: string): { shownPath: string; phaseClass: string } {
-    const passage = useStore(screenPassageStore, store => store.getState())
-    return {
-        shownPath: passage.phase !== 'idle' && passage.to ? passage.to : path,
-        phaseClass: PHASE_CLASS[passage.phase] ?? ''
-    }
+    const { shownPath, phase } = usePassageDestination(path)
+    return { shownPath, phaseClass: PHASE_CLASS[phase] ?? '' }
 }
 
 export interface BarMenuProps {

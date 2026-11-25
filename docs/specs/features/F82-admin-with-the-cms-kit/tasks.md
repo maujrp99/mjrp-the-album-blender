@@ -2,13 +2,13 @@
 **Approved**: pendente
 
 ## Pre-Implementation
-- [ ] FEITO: proposta de arquitetura (`mjrp-designing-architecture`): `design/proposals/f82-cms/architecture-proposal.md`, com a crítica separada (`reports/audits/2026-11-22-mjrpalbumblender-v0-cms-published-content-architecture-audit.md`, pode ir) e as quatro decisões do MJRP (2026-11-22)
-- [ ] FEITO: rodada de desenho do admin: o protótipo aprovado como direção (o Painel), `design/proposals/f82-cms/prototype.html`
+- [x] FEITO: proposta de arquitetura (`mjrp-designing-architecture`): `design/proposals/f82-cms/architecture-proposal.md`, com a crítica separada (`reports/audits/2026-11-22-mjrpalbumblender-v0-cms-published-content-architecture-audit.md`, pode ir) e as quatro decisões do MJRP (2026-11-22) · evidência: os dois arquivos na `main`
+- [x] FEITO: rodada de desenho do admin: o protótipo aprovado como direção (o Painel), `design/proposals/f82-cms/prototype.html` · evidência: o arquivo na `main`
 - [ ] o MJRP aceita a ADR-0024 (o conteúdo publicado no Firestore, o emulador das regras, o servidor que lê um documento público) · waiting:: human — só ele aceita uma ADR da rota dele (segurança e produto) · action:: ler a ADR-0024 e carimbá-la no commit dele; depois entram as linhas em `tech-stack.md`
-- [ ] o MJRP publica as regras (TASK-07 e TASK-08) depois de o teste da TASK-05 passar · waiting:: human — `firestore.rules` é dele e nenhum pipeline o publica (constituição V.5) · action:: publicar as regras no console do Firebase (ou pela publicação que ele já usa)
+- [x] o MJRP publica as regras (TASK-07 e TASK-08) depois de o teste da TASK-05 passar · waiting:: human — `firestore.rules` é dele e nenhum pipeline o publica (constituição V.5) · action:: publicar as regras no console do Firebase (ou pela publicação que ele já usa) · evidência: `docs/log.md` de 2026-11-23 13:42 (ele rodou `firebase deploy --only firestore:rules` e colou a saída)
 - [ ] o MJRP cria o registro do administrador: `cmsAdmins/{o identificador da conta dele}` com `role: "super"`, no console do Firebase; nada disso entra no repositório · waiting:: human — só ele cria o registro, e o identificador dele não pode ficar no repositório · action:: criar o documento no console, depois de as regras estarem publicadas
 - [ ] o MJRP revisa e aprova o português no Painel (fatia 1, depois de o Painel de textos existir) · waiting:: human — o português é proposto pelos agentes e só ele o aprova · action:: abrir `/admin` com a conta dele e aprovar as telas
-- [ ] o MJRP põe a F82 na «Priorizada»; só então o ramo
+- [x] o MJRP põe a F82 na «Priorizada»; só então o ramo · evidência: commit carimbado `a2a383e` (2026-11-21)
 - [ ] conversa com o orquestrador do MJRPpersonal e com o agente mestre do harness: o que é o CMS-kit e como um projeto filho o adota (a F332 do harness; só as fatias 1 a 4 esperam)
 
 ## Implementation

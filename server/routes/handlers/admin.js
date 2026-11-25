@@ -10,10 +10,11 @@ const { LOOKS_LIKE_A_LINK } = require('../../lib/services/appleAlbumService')
  * @param {Object} deps
  * @param {Object} deps.translateService - lib/services/translateService.js
  * @param {Object} [deps.appleAlbumService] - lib/services/appleAlbumService.js
+ * @param {Object} [deps.rankingSourceDraftService] - lib/services/rankingSourceDraftService.js
  * @param {Object} [deps.logger] - { info(msg, meta) }
  * @param {Function} [deps.now] - () => ms
  */
-function createAdminHandlers ({ translateService, appleAlbumService, logger = console, now = () => Date.now() }) {
+function createAdminHandlers ({ translateService, appleAlbumService, rankingSourceDraftService, logger = console, now = () => Date.now() }) {
   /**
    * POST /api/admin/translate - one text into the other language. One line of log per request:
    * with what answer, in how long, in which direction and of what size. Nothing of the text, of
@@ -54,7 +55,27 @@ function createAdminHandlers ({ translateService, appleAlbumService, logger = co
     return respond(res, result)
   }
 
-  return { translate, appleAlbums }
+  /**
+   * POST /api/admin/ranking-sources/draft - a ranking source drafted by the AI from what the owner says in the chat
+   * (F99, REQ-03). One line of log per request: with what answer (drafted, why it was refused, or the failure), in how
+   * long, of what size and whether a definition came with it. Nothing of the message, of the definition, of the
+   * explanation or of the person is in it.
+   */
+  async function draftRankingSource (req, res) {
+    const startedAt = now()
+    const body = req.body && typeof req.body === 'object' ? req.body : {}
+    const result = await rankingSourceDraftService.draft(req.body)
+    logger.info('cms_ranking_source_draft', {
+      event: 'cms_ranking_source_draft',
+      answer: result.ok ? (result.data.status === 'drafted' ? 'drafted' : `refused:${result.data.from}:${result.data.why}`) : (result.reason || result.code),
+      ms: now() - startedAt,
+      chars: typeof body.message === 'string' ? body.message.length : null,
+      hadDraft: body.draft !== undefined && body.draft !== null
+    })
+    return respond(res, result)
+  }
+
+  return { translate, appleAlbums, draftRankingSource }
 }
 
 module.exports = { createAdminHandlers }

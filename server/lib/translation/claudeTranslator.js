@@ -1,11 +1,9 @@
 /**
  * The translation of one text of the site by Claude's API (F82, REQ-13; the owner's decision of
  * 2026-11-23: Claude's API, paid per use, with a key only he creates in the server's secret store).
- * The only file of the server that knows Anthropic's SDK.
+ * The call itself, the key and the reading of the provider's errors are of lib/claude/claudeMessages.js.
  *
- *   ANTHROPIC_API_KEY  the key, put in the environment by Cloud Run from the secret store. Read at
- *                      each request and never logged. Absent: `translation-not-configured`, and the
- *                      SDK is not even loaded - the server starts and runs without it
+ *   ANTHROPIC_API_KEY  the key (claudeMessages.js). Absent: `translation-not-configured`
  *   TRANSLATE_MODEL    the model (default claude-haiku-5-5)
  *
  * translate({ target, text, kind, context }) answers { ok: true, translation } or a typed failure
@@ -20,6 +18,7 @@
  * or a message of the provider.
  */
 const { failure } = require('../outcome')
+const { createClaudeMessages, textOf } = require('../claude/claudeMessages')
 
 const DEFAULT_MODEL = 'claude-haiku-5-5'
 const TIMEOUT_MS = 20000
@@ -31,30 +30,7 @@ const LANGUAGES = Object.freeze({
   en: 'English (en)'
 })
 
-const NOT_CONFIGURED = () => failure('not_configured', { reason: 'translation-not-configured' })
 const UNUSABLE = () => failure('upstream_failed', { reason: 'translation-unusable' })
-
-const SERVICE_UNAVAILABLE = 'service-unavailable'
-const NO_ANSWER_IN_TIME = Object.freeze({ kind: 'timeout', code: 'upstream_timeout', reason: SERVICE_UNAVAILABLE })
-const NO_CONNECTION = Object.freeze({ kind: 'no-connection', code: 'upstream_failed', reason: SERVICE_UNAVAILABLE })
-// A request the provider refuses (a model that does not exist, a body it does not accept): asking again changes nothing
-const REQUEST_REFUSED = Object.freeze({ kind: 'request-refused', code: 'upstream_failed', reason: SERVICE_UNAVAILABLE, retryable: false })
-
-/**
- * An answer of the API that is an error, read by its HTTP status and by the `type` the API gives it;
- * the first line that matches says the failure. `kind` is for the log.
- */
-const API_FAILURES = Object.freeze([
-  // The older answer to an account with no credit is a 400 that only its message tells apart
-  { kind: 'billing', code: 'upstream_unauthorized', reason: 'credit-exhausted', when: ({ status, type, message }) => status === 402 || type === 'billing_error' || (status === 400 && /credit balance/i.test(message)) },
-  { kind: 'key-refused', code: 'upstream_unauthorized', reason: 'translation-not-configured', when: ({ status, type }) => [401, 403].includes(status) || ['authentication_error', 'permission_error'].includes(type) },
-  { kind: 'busy', code: 'upstream_busy', reason: SERVICE_UNAVAILABLE, when: ({ status, type }) => [429, 503, 529].includes(status) || ['rate_limit_error', 'overloaded_error'].includes(type) },
-  { ...NO_ANSWER_IN_TIME, when: ({ status }) => [408, 504].includes(status) },
-  { kind: 'provider-error', code: 'upstream_failed', reason: SERVICE_UNAVAILABLE, when: ({ status }) => status >= 500 }
-])
-
-/** What is read of an error of the API: never logged whole (its message is the provider's). */
-const factsOf = (error) => ({ status: Number(error.status) || 0, type: String(error.type || ''), message: String(error.message || '') })
 
 /** The instruction: the same words for every text of a kind and a direction. */
 function systemPrompt (target, kind) {
@@ -103,13 +79,6 @@ const samePlaceholders = (source, translation) => {
   return a.length === b.length && a.every((name, index) => name === b[index])
 }
 
-/** The text of an answer of the Messages API, or '' (thinking blocks are not text). */
-const textOf = (message) => ((message && Array.isArray(message.content)) ? message.content : [])
-  .filter((block) => block && block.type === 'text' && typeof block.text === 'string')
-  .map((block) => block.text)
-  .join('')
-  .trim()
-
 /**
  * @param {Object} [deps]
  * @param {Object} [deps.env] - the environment (ANTHROPIC_API_KEY, TRANSLATE_MODEL), read at each request
@@ -118,51 +87,17 @@ const textOf = (message) => ((message && Array.isArray(message.content)) ? messa
  * @param {number} [deps.timeoutMs]
  */
 function createClaudeTranslator ({ env = process.env, sdk, logger = console, timeoutMs = TIMEOUT_MS } = {}) {
-  let Anthropic = sdk || null
-  let client = null
-  let clientKey = null
-
-  const keyOf = () => String(env.ANTHROPIC_API_KEY || '').trim()
-  const configured = () => keyOf().length > 0
-  const warn = (kind, status) => { if (logger && logger.warn) logger.warn('translation_failed', { kind, status: status || null }) }
-
-  function clientFor (key) {
-    if (!Anthropic) Anthropic = require('@anthropic-ai/sdk')
-    if (!client || clientKey !== key) {
-      client = new Anthropic({ apiKey: key })
-      clientKey = key
-    }
-    return client
-  }
-
-  /** An error of the SDK as a typed failure; anything else (a bug of ours) is thrown on. */
-  function failureOf (error) {
-    const { APIError, APIConnectionError, APIConnectionTimeoutError } = Anthropic
-    if (!(error instanceof APIError)) throw error
-    const say = ({ kind, code, reason, retryable }, status) => { warn(kind, status); return failure(code, { reason, retryable }) }
-
-    if (error instanceof APIConnectionTimeoutError) return say(NO_ANSWER_IN_TIME)
-    if (error instanceof APIConnectionError) return say(NO_CONNECTION)
-    const facts = factsOf(error)
-    return say(API_FAILURES.find((known) => known.when(facts)) || REQUEST_REFUSED, facts.status)
-  }
+  const claude = createClaudeMessages({ env, sdk, logger, timeoutMs, logEvent: 'translation_failed', notConfiguredReason: 'translation-not-configured' })
+  const { configured, warn } = claude
 
   /**
    * @param {{ target: 'pt-BR'|'en', text: string, kind: 'plain'|'rich', context?: string }} ask - already validated (translateService.js)
    * @returns {Promise<{ ok: true, translation: string } | Object>} a typed failure of lib/outcome.js otherwise
    */
   async function translate ({ target, text, kind, context }) {
-    const key = keyOf()
-    if (!key) return NOT_CONFIGURED()
-
-    const body = buildTranslationRequest({ target, text, kind, context, model: env.TRANSLATE_MODEL || DEFAULT_MODEL })
-    let message
-    try {
-      // One try, with a deadline: the Painel is waiting, and asking again is the person's choice
-      message = await clientFor(key).messages.create(body, { timeout: timeoutMs, maxRetries: 0 })
-    } catch (error) {
-      return failureOf(error)
-    }
+    const asked = await claude.ask(() => buildTranslationRequest({ target, text, kind, context, model: env.TRANSLATE_MODEL || DEFAULT_MODEL }))
+    if (!asked.ok) return asked
+    const { message } = asked
 
     const translation = textOf(message)
     if (message.stop_reason !== 'end_turn' || !translation) {

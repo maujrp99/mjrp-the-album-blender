@@ -5,8 +5,8 @@
 - [x] levantar todos os textos do site (`mjrp-generating-copy-deck`): `design/copy/album-blender-copy.md`, `scripts/i18n/scan-copy.cjs`, relatório em `reports/audits/`
 - [ ] o MJRP responde as decisões D-01 a D-10 do relatório e revisa o mapa (coluna PT é proposta do agente, nada aprovado)
 - [ ] conversa com o orquestrador do MJRPpersonal: como os sites dele tratam idiomas, e o que o CMS-kit já traz
-- [ ] proposta de arquitetura da F83 (`mjrp-designing-architecture`), com a crítica separada, e o contrato do dicionário dela
-- [ ] a feature priorizada; só então o ramo
+- [x] proposta de arquitetura da F83 (`mjrp-designing-architecture`), com a crítica separada, e o contrato do dicionário dela · evidência: commit `5a3be3f` (a proposta com os idiomas e a crítica separada)
+- [x] a feature priorizada; só então o ramo · evidência: commit carimbado `5310864` (2026-11-21, «Ordem: F84 > F86 > F82 > F81»)
 
 ## Implementation
 - [ ] TASK-01 carregar o mapa aprovado como dicionário `en` e `pt` no formato do contrato da F83, com o identificador estável de cada linha · implements:: REQ-01, REQ-06 · model:: sonnet · waiting:: human — espera as decisões D-01 a D-13 do MJRP, a proposta da F83 e a priorização da F81 · action:: o MJRP responde D-01 a D-13 do relatório e põe a F81 na «Priorizada» · rounds:: 1

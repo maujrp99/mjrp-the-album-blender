@@ -132,6 +132,8 @@ app.use('/api/value-sources', guards.costly)
 app.use('/api/exchange-rates', guards.costly)
 // The Painel's routes (F82): the administrator only (cmsAdmins/{uid}, role "super"), with a limit of its own
 app.use('/api/admin', guards.admin)
+// The draft of a ranking source by the AI (F99): the same door, and a limit of its own after it
+app.use('/api/admin/ranking-sources', guards.rankingDraft)
 
 // MusicKit routes (Apple Music integration)
 const musickitRoutes = require('./routes/musickit')

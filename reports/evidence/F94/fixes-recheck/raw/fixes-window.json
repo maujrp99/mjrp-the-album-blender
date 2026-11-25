@@ -1,0 +1,1798 @@
+{
+ "chromium-1280": {
+  "window": {
+   "0": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(516px 863px 0px 0px round 10px)",
+    "copy": [
+     90,
+     636,
+     199,
+     199
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "45": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.19)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(401.769px 671.95px 0px 0px round 11.3283px)",
+    "copy": [
+     109,
+     528,
+     183,
+     183
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "90": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.58)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(164.775px 275.583px 0px 0px round 14.084px)",
+    "copy": [
+     149,
+     305,
+     151,
+     151
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "100": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.624)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(137.712px 230.321px 0px 0px round 14.3987px)",
+    "copy": [
+     154,
+     279,
+     147,
+     147
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   "150": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.76)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(55.1907px 92.3054px 0px 0px round 15.3582px)",
+    "copy": [
+     168,
+     201,
+     136,
+     136
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.29,
+     0.29,
+     0.29,
+     0.29
+    ]
+   },
+   "200": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.824)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(17.4087px 29.1157px 0px 0px round 15.7976px)",
+    "copy": [
+     174,
+     165,
+     130,
+     130
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.56,
+     0.56,
+     0.56,
+     0.56
+    ]
+   },
+   "280": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "none",
+    "copy": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "end": {
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "webkit-1280": {
+  "window": {
+   "0": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(496px 863px 0px 0px round 10px)",
+    "copy": [
+     90,
+     616,
+     199,
+     199
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     616,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "45": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.19)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(386.196259px 671.950378px 0px 0px round 11.328271px)",
+    "copy": [
+     109,
+     513,
+     183,
+     183
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     616,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "90": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.58)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(158.388275px 275.582825px 0px 0px round 14.084013px)",
+    "copy": [
+     149,
+     298,
+     151,
+     151
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     616,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "100": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.624)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(132.374649px 230.321213px 0px 0px round 14.398694px)",
+    "copy": [
+     154,
+     274,
+     147,
+     147
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     616,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   "150": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.76)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(53.051548px 92.305412px 0px 0px round 15.358248px)",
+    "copy": [
+     168,
+     199,
+     136,
+     136
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     616,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.29,
+     0.29,
+     0.29,
+     0.29
+    ]
+   },
+   "200": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.824)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(16.733961px 29.115742px 0px 0px round 15.797573px)",
+    "copy": [
+     174,
+     165,
+     130,
+     130
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     616,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.56,
+     0.56,
+     0.56,
+     0.56
+    ]
+   },
+   "280": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "none",
+    "copy": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     616,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "end": {
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "chromium-390": {
+  "window": {
+   "0": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(229px 201px 442px 16px round 10px)",
+    "copy": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "45": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.19)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(178.304px 156.503px 344.151px 12.4579px round 11.3283px)",
+    "copy": [
+     16,
+     208,
+     159,
+     159
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "90": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.58)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(73.1268px 64.1856px 141.144px 5.1093px round 14.084px)",
+    "copy": [
+     16,
+     123,
+     131,
+     131
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "100": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.624)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(61.1165px 53.6438px 117.963px 4.27015px round 14.3987px)",
+    "copy": [
+     16,
+     113,
+     128,
+     128
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   "150": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.76)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(24.4936px 21.4987px 47.2758px 1.71134px round 15.3582px)",
+    "copy": [
+     16,
+     84,
+     119,
+     119
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.29,
+     0.29,
+     0.29,
+     0.29,
+     0.29,
+     0.29
+    ]
+   },
+   "200": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.824)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(7.72596px 6.7813px 14.9121px 0.539805px round 15.7976px)",
+    "copy": [
+     16,
+     70,
+     114,
+     114
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.56
+    ]
+   },
+   "280": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "none",
+    "copy": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "end": {
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "webkit-390": {
+  "window": {
+   "0": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(229px 201px 442px 16px round 10px)",
+    "copy": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "45": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.19)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(178.304321px 156.50293px 344.150696px 12.457944px round 11.32827",
+    "copy": [
+     16,
+     208,
+     159,
+     159
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "90": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.58)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(73.126846px 64.18557px 141.144394px 5.109299px round 14.084013px",
+    "copy": [
+     16,
+     123,
+     131,
+     131
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     1,
+     0,
+     1,
+     0
+    ]
+   },
+   "100": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.624)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(61.11652px 53.643757px 117.962891px 4.27015px round 14.398694px)",
+    "copy": [
+     16,
+     113,
+     128,
+     128
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.01,
+     0.01,
+     1,
+     0.01,
+     1,
+     0.01
+    ]
+   },
+   "150": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.76)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(24.493557px 21.498711px 47.275772px 1.71134px round 15.358248px)",
+    "copy": [
+     16,
+     84,
+     119,
+     119
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.29,
+     0.29,
+     1,
+     0.29,
+     1,
+     0.29
+    ]
+   },
+   "200": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.824)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(7.725962px 6.781302px 14.912118px 0.539805px round 15.797573px)",
+    "copy": [
+     16,
+     70,
+     114,
+     114
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.56,
+     0.56,
+     1,
+     0.56,
+     1,
+     0.56
+    ]
+   },
+   "280": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "none",
+    "copy": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "end": {
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "chromium-1280-novt": {
+  "window": {
+   "0": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(516px 863px 0px 0px round 10px)",
+    "copy": [
+     90,
+     636,
+     199,
+     199
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "45": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.19)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(401.769px 671.95px 0px 0px round 11.3283px)",
+    "copy": [
+     109,
+     528,
+     183,
+     183
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "90": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.58)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(164.775px 275.583px 0px 0px round 14.084px)",
+    "copy": [
+     149,
+     305,
+     151,
+     151
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "100": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.624)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(137.712px 230.321px 0px 0px round 14.3987px)",
+    "copy": [
+     154,
+     279,
+     147,
+     147
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   "150": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.76)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(55.1907px 92.3054px 0px 0px round 15.3582px)",
+    "copy": [
+     168,
+     201,
+     136,
+     136
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.29,
+     0.29,
+     0.29,
+     0.29
+    ]
+   },
+   "200": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.824)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "inset(17.4087px 29.1157px 0px 0px round 15.7976px)",
+    "copy": [
+     174,
+     165,
+     130,
+     130
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.56,
+     0.56,
+     0.56,
+     0.56
+    ]
+   },
+   "280": {
+    "animations": 7,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "none",
+    "copy": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     90,
+     636,
+     199,
+     198
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "end": {
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "chromium-390-novt": {
+  "window": {
+   "0": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(229px 201px 442px 16px round 10px)",
+    "copy": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "45": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.19)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(178.304px 156.503px 344.151px 12.4579px round 11.3283px)",
+    "copy": [
+     16,
+     208,
+     159,
+     159
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "90": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.58)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(73.1268px 64.1856px 141.144px 5.1093px round 14.084px)",
+    "copy": [
+     16,
+     123,
+     131,
+     131
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   },
+   "100": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.624)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(61.1165px 53.6438px 117.963px 4.27015px round 14.3987px)",
+    "copy": [
+     16,
+     113,
+     128,
+     128
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01,
+     0.01
+    ]
+   },
+   "150": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.76)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(24.4936px 21.4987px 47.2758px 1.71134px round 15.3582px)",
+    "copy": [
+     16,
+     84,
+     119,
+     119
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.29,
+     0.29,
+     0.29,
+     0.29,
+     0.29,
+     0.29
+    ]
+   },
+   "200": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.824)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "inset(7.72596px 6.7813px 14.9121px 0.539805px round 15.7976px)",
+    "copy": [
+     16,
+     70,
+     114,
+     114
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.56,
+     0.56
+    ]
+   },
+   "280": {
+    "animations": 9,
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "none",
+    "copy": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "hidden",
+    "touched": [
+     16,
+     249,
+     173,
+     173
+    ],
+    "hiddenInApp": 1,
+    "text": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   },
+   "end": {
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "webkit-1280-reduce": {
+  "window": {
+   "90": {
+    "animations": 2,
+    "window": true,
+    "shadeOpacity": "0.629324",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 0.28,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     177,
+     160,
+     128,
+     128
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     0.28,
+     0.28,
+     0.28,
+     0.28
+    ]
+   },
+   "end": {
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgba(0, 0, 0, 0.4)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     177,
+     149,
+     128,
+     128
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ },
+ "chromium-390-reduce": {
+  "window": {
+   "90": {
+    "animations": 2,
+    "window": true,
+    "shadeOpacity": "0.629324",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 0.28,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     16,
+     75,
+     112,
+     112
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     0.28,
+     0.28,
+     0.28,
+     0.28,
+     0.28,
+     0.28
+    ]
+   },
+   "end": {
+    "window": true,
+    "shadeOpacity": "1",
+    "shade": "rgba(0, 0, 0, 0.85)",
+    "panelOpacity": 1,
+    "panelColour": "rgb(16, 16, 20)",
+    "clip": "none",
+    "copy": null,
+    "place": [
+     16,
+     64,
+     112,
+     112
+    ],
+    "placeHidden": "visible",
+    "touched": null,
+    "hiddenInApp": 0,
+    "text": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ]
+   }
+  }
+ }
+}

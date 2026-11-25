@@ -2,6 +2,29 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 13:12] decision — F100: o que falta do protótipo entra agora; F99: teto de 50 pedidos por dia; a espera das transições vai à produção
+**Branch:** main
+
+O MJRP: «1. Entra agora 2 agree 3.pode».
+1. F100 (UAT-335): o que foi aprovado no protótipo e não entrou — a ordem do menu, as abas da página de entrada e do Painel com o envio do ícone, «Trocar pelo nome» e o envio da marca, o arquivo de texto em um passo — entra nesta entrega, antes do merge.
+2. F99: a rota de rascunho com IA ganha um teto de 50 pedidos por dia (cerca de US$ 4,50 por dia no máximo, a ~US$ 0,09 por pedido no Opus), além do limite por hora.
+3. O conserto da espera das transições (UAT-327) vai à produção.
+
+## [2026-11-25 12:56] review — F94: o juiz passa o conserto da espera (UAT-327; pass, p0 0)
+**Branch:** claude/f94-skeleton-timing
+
+Reconferência independente (Chromium e WebKit, 1280 e 390, com e sem «reduzir movimento»): a tela sai no toque, o esqueleto entra em ~150–160 ms, a tela antiga não volta; troca rápida igual; sem regressão (judge.mjs 10 de 10). O 162 ms do WebKit não se repetiu. P2: com «reduzir movimento» a tela antiga só sai quando o esqueleto entra. O juiz escreveu fora do worktree (uma trava recusou a escrita); o orquestrador trouxe relatório e evidência para cá.
+
+## [2026-11-25 12:27] step — F94: UAT-327 marcado como consertado
+**Branch:** claude/f94-skeleton-timing
+
+A linha UAT-327 de `docs/specs/uat.md` passa a `fixed` (517a01a · `test/utils/screenPassage.test.js`; no navegador: `reports/evidence/F94/skeleton-fix/after.md`). Falta a reconferência independente do juiz; o ramo não foi integrado nem publicado.
+
+## [2026-11-25 12:25] step — F94: a tela de agora sai no toque e o esqueleto entra em 150 ms (UAT-327)
+**Branch:** claude/f94-skeleton-timing
+
+Conserto do UAT-327 (`public/js/utils/screenPassage.js`, `public/css/screen-motion.css`): no toque, a cópia da tela deixada esmaece em 90 ms (100 ms no navegador sem transições de vista), de onde estiver (um segundo toque não a faz piscar de volta); aos 150 ms sem a tela nova, o esqueleto entra direto, em 210 ms crescendo de 98 % (200 ms, só opacidade, sem transições de vista), sem gastar uma transição de vista nem outra saída de 90 ms. Uma tela que chega depois de a cópia sumir e antes do esqueleto só entra. A troca rápida não mudou (a mesma transição de vista: 90 ms + 210 ms). Medido no navegador, do toque (`reports/evidence/F94/skeleton-fix/before.md` e `after.md`; Chromium e WebKit, 1280 e 390, e Chromium sem transições de vista): antes a tela saía em ~190–320 ms e o esqueleto entrava em ~280–520 ms; agora a tela sai em ~5–125 ms e o esqueleto entra em ~155–390 ms; a tela rápida termina em ~320–355 ms, como antes. Testes: `test/utils/screenPassage.test.js` (27; 9 novos fixam os tempos). O roteiro do juiz (`reports/evidence/F94/fixes-recheck/judge.mjs`, copiado para fora do repositório) passa inteiro no site novo: Chromium e WebKit a 1280 e 390, Chromium sem transições de vista e com «reduzir movimento». O `fixes.mjs` do juiz, no site novo e no de antes: as mesmas falhas (o resto P2 do UAT-326 e o fim do roteiro), mais uma só no novo, numa rodada (WebKit 1280 com «reduzir movimento», UAT-329: a linha de Álbuns saiu em 162 ms, o limite é 150 ms); nesse modo o conserto não muda o caminho, e a rodada não foi repetida. Peso: o script principal cresceu 393 B (205.849 B); tetos medidos de novo pela regra (`scripts/bundle-budget.json`, `//f94-skeleton`). Suíte inteira: 6301 passam; lint sem erros.
+
 ## [2026-11-25 12:21] step — F100: os consertos da reconferência visual (UAT-330 a 334 e 336)
 **Branch:** claude/f100-admin-identity-kit
 
@@ -61,6 +84,70 @@ Tela nova no menu do Painel, `/admin/tab` (`public/js/screens/admin/TabSection.t
 [revisável] Diferenças do protótipo aprovado (TAB-01, TAB-02, TAB-03): uma aba só é editável (a do app); a da página de entrada fica no código e a do Painel não tem título próprio («sugerido» não entrou); não há «Enviar outro ícone» (o ícone enviado só valeria depois de uma entrega). O português nasce igual ao inglês e entra na fila «Espera você» até o dono aprovar.
 Conferido junto com TASK-04 e TASK-05 (a árvore final): suíte inteira, typecheck e eslint; os números estão na entrada da TASK-05.
 
+## [2026-11-25 11:39] decision — F99: a rota de rascunho com IA usa o Opus
+**Branch:** main
+
+O MJRP, sobre o modelo da rota em que a IA escreve a fonte de ranking (fatia 3 da F99): «1. Opus». O padrão fica `claude-opus-5-5` (mais caro por chamada que o Haiku da tradução, melhor leitura do pedido; só o administrador usa). `RANKING_DRAFT_MODEL` troca sem publicar código.
+
+## [2026-11-25 11:39] review — mjrp-critiquing-architecture: ADR-0025, fontes de ranking próprias como dados numa linguagem fechada · pode ir ao aceite, com quatro P1
+**Branch:** wip/adr-0025-critique
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0025.md` · P0 0 · P1 4 · P2 5 · higiene 6 · quem julgou: agente separado.
+- P1: a regra «chave a chave» não vale para as receitas, lidas inteiras (CM-03); a ADR não diz que `ownRank` é de quem gera (AD-04); a decisão de dinheiro sem número (MA-04); o significado dos sinais fora do que `lang` congela (CM-03).
+- Decisões do humano: o modelo e o teto de gasto do rascunho com IA; o alerta de leituras no Firebase. O aceite da ADR é do MJRP.
+
+## [2026-11-25 11:38] review — F99 fatia 3: reconferência visual independente, o ramo não muda nenhuma tela (passa, 0 P0)
+
+**Branch:** claude/f99-ai-draft-route
+
+Telas início, Álbuns, mistura, playlists e inventário a 1280 e 390 idênticas à base; o leitor do conteúdo publicado devolve os mesmos valores e a mesma origem em 8 casos (só acrescenta `reason` e `rejected`, que nenhuma tela lê). Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-slice-3.md`; evidência em `reports/evidence/F99/slice-3-recheck/`.
+
+## [2026-11-25 11:32] decision — F93: o NFR-03 vale; a chave do Discogs depois da F93 no ar
+**Branch:** main
+
+O MJRP respondeu no Remote (lote `2026-11-25-1051-v0-f93-feature-switches-questions`, 11:30): D-01 «a» — uma função desligada não deixa rastro na tela e não carrega código próprio, para todas as funções com interruptor (NFR-03 deixa de ser proposta); D-02 «a» — a chave `discogsValues` ele liga depois que a F93 estiver no ar, com o passo a passo do agente.
+
+## [2026-11-25 11:31] decision — F99: a ADR-0025 nasce na main, em Proposed (fontes de ranking próprias são dados)
+**Branch:** main
+
+A ADR-0025 («Own ranking sources are data in a closed language»), redigida pelo construtor da fatia 3 da F99 a partir da proposta (§ 11), das críticas da F99 e da ADR-0024 (achados 2, 3 e 5), entra na main em Proposed; a ADR-0024 ganha o ponteiro para ela. Falta a crítica independente da ADR-0025 antes do aceite.
+
+## [2026-11-25 11:30] answer — lote 2026-11-25-1051-v0-f93-feature-switches-questions
+
+- Lote: `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md`
+- Envio: 2e8366d28bdb69db
+- Recomendações aceitas: D-02
+- Pela tela do Control Center, com a passkey.
+- assinatura: eyJhdXRoZW50aWNhdG9yX2RhdGEiOiJvN1kzNVpGREl1ZFNYaXp1NzNvZ1NQaTJkNnBZd2RJTkxvYTA1NU90QWdnZEFBQUFBQSIsImNsaWVudF9kYXRhX2pzb24iOiJleUowZVhCbElqb2lkMlZpWVhWMGFHNHVaMlYwSWl3aVkyaGhiR3hsYm1kbElqb2lhUzF6YVhNNU5ITjRWbGRDWW1wVGNDMUxTbEkxVHpORmFtaEZSVlJUUm5GYWExcERWMUppWjBod2R5SXNJbTl5YVdkcGJpSTZJbWgwZEhCek9pOHZiV3B5Y0MxdE5YQnlieTUwWVdsc01tRXlOakF6TG5SekxtNWxkQ0lzSW1OeWIzTnpUM0pwWjJsdUlqcG1ZV3h6WlgwIiwiY3JlZGVudGlhbF9pZCI6IkJISnRSNXIxaTdUbjlCX1hjSmpMVUk4eFJlMCIsInBheWxvYWRfYnl0ZXNfYjY0IjoiZXlKbGVIQnBjbVZ6WDJGMElqb3hOemsxTmpFM05qUXhMQ0pwYzNOMVpXUmZZWFFpT2pFM09UVTJNVGN3TkRFc0ltdHBibVFpT2lKd2NtOXdiM05oYkNJc0ltNXZibU5sSWpvaWRFNU5ibTlmZVhGelYyRklkVWhzVWtnNFMwSldlbEpHSWl3aWNISnZhbVZqZENJNklrMUtVbEJmUVd4aWRXMXpRbUZzWVc1alpXUlFiR0Y1YkdsemRITmZkakFpTENKelkyOXdaU0k2SWpJd01qWXRNVEV0TWpVdE1UQTFNUzEyTUMxbU9UTXRabVZoZEhWeVpTMXpkMmwwWTJobGN5MXhkV1Z6ZEdsdmJuTWlMQ0p6ZFdKcVpXTjBJam9pTUROaU5EaGpaV1V4TkdJMVpEWXpNR0ZrWWpnMlpEbGxNR0ZsTW1FME16Z3lPRFJsWkdJNU16QTVaakExT0RrMVl6azRZbVJpTnpaaE5HSXpNell5TlNJc0luWWlPakY5Iiwic2lnbmF0dXJlIjoiTUVZQ0lRQ2thaHRBNDh5Q2tsY09BcllnVHNROTVER3FXcllsWlVfa2Z0Y1JFMXRWYXdJaEFNdkY5ZGw5dzhnXzI3eGNPSUhhV0FPVTdQcnVjQlJYV29TYXprelAtMjl4In0=
+- folhas: D-02:e98e6970b108bd8b
+
+## [2026-11-25 11:30] answer — lote 2026-11-25-1051-v0-f93-feature-switches-questions
+
+- Lote: `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md`
+- Envio: 74c3f5dc5256a6c5
+- Recomendações aceitas: D-01
+- Pela tela do Control Center, com a passkey.
+- assinatura: eyJhdXRoZW50aWNhdG9yX2RhdGEiOiJvN1kzNVpGREl1ZFNYaXp1NzNvZ1NQaTJkNnBZd2RJTkxvYTA1NU90QWdnZEFBQUFBQSIsImNsaWVudF9kYXRhX2pzb24iOiJleUowZVhCbElqb2lkMlZpWVhWMGFHNHVaMlYwSWl3aVkyaGhiR3hsYm1kbElqb2ljbmhFTlVaV1lubGhUMUpwVHpKYVRqbDFNa2RrU0VZMU5ERjVUM2RRUldsblV5MTVlWG80V2tOdVZTSXNJbTl5YVdkcGJpSTZJbWgwZEhCek9pOHZiV3B5Y0MxdE5YQnlieTUwWVdsc01tRXlOakF6TG5SekxtNWxkQ0lzSW1OeWIzTnpUM0pwWjJsdUlqcG1ZV3h6WlgwIiwiY3JlZGVudGlhbF9pZCI6IkJISnRSNXIxaTdUbjlCX1hjSmpMVUk4eFJlMCIsInBheWxvYWRfYnl0ZXNfYjY0IjoiZXlKbGVIQnBjbVZ6WDJGMElqb3hOemsxTmpFM05qSXhMQ0pwYzNOMVpXUmZZWFFpT2pFM09UVTJNVGN3TWpFc0ltdHBibVFpT2lKd2NtOXdiM05oYkNJc0ltNXZibU5sSWpvaVgwNTNYMnhxVTFOQ1ZURlNjRGd4VVRaUk5YZEdVbGRzSWl3aWNISnZhbVZqZENJNklrMUtVbEJmUVd4aWRXMXpRbUZzWVc1alpXUlFiR0Y1YkdsemRITmZkakFpTENKelkyOXdaU0k2SWpJd01qWXRNVEV0TWpVdE1UQTFNUzEyTUMxbU9UTXRabVZoZEhWeVpTMXpkMmwwWTJobGN5MXhkV1Z6ZEdsdmJuTWlMQ0p6ZFdKcVpXTjBJam9pWkdOa05ESXdPR0ZrT1dKak1USXlOMlZpTXpneU1ETmlNR1U1TmpZd01EaGxZV05sTldJeFlUUTBZbUptT1RObE16azFNMkUzT0RnNU16TTJNalJqTkNJc0luWWlPakY5Iiwic2lnbmF0dXJlIjoiTUVRQ0lIdVBjNFpKU1FQVzRZYjdFekJuZHFnSk1oWTZYdFgzdGNEQXJhZXM2RnlkQWlCMHktR0NiSGk0cVZ3TkJEN2ZFQkladGFZWWQ2aHJYWjk0RzQ0RENaSTM4dyJ9
+- folhas: D-01:4584f27929a395f0
+
+## [2026-11-25 11:30] step — F99 fatia 3: as tasks marcadas; a ADR que emenda a ADR-0024 fica redigida, esperando o registro na main
+
+**Branch:** claude/f99-ai-draft-route
+
+TASK-03a a 03d e a prova (TASK-06b) marcadas com os commits `9aa12ad` e `05cc161`. A ADR (fontes próprias são dados numa linguagem fechada; leitor diante de versão mais nova; ordem de publicação; a cota refeita) foi redigida em `Proposed`, com o sensor de cabeçalho verde, mas a trava `adr_on_main` recusou gravá-la neste ramo: a ADR que espera o MJRP nasce na `main`, pelo orquestrador. O rascunho fica no worktree, sem commit; TASK-03e segue aberta.
+
+## [2026-11-25 11:30] step — F99 fatia 3: os interruptores lidos pelo site dizem quando a leitura falhou (crítica da ADR-0024, achado 1; TASK-03d)
+
+**Branch:** claude/f99-ai-draft-route
+
+`publishedContentReader.switches()` passa a dizer o motivo (`timeout`, `failed`, `bad_document`, diferente de `not_found`) e as chaves que o validador recusou; os valores e a origem não mudam. O achado 2 (leitor diante de versão mais nova) está em código na rota de rascunho: uma definição de `lang` maior é recusada inteira, com `unknown_version`, no pedido e na resposta da IA.
+
+## [2026-11-25 11:29] step — F99 fatia 3: a rota de rascunho de fonte de ranking com IA, no servidor (TASK-03a a 03c)
+
+**Branch:** claude/f99-ai-draft-route
+
+`POST /api/admin/ranking-sources/draft`: só o administrador, com limite próprio (40 por hora) e limites de tamanho. A IA (API da Claude, modelo `claude-opus-5-5`, saída estruturada) propõe uma definição em `lang: 1`; o validador único julga o rascunho enviado e a resposta; volta a definição válida com a explicação, ou a recusa com os motivos; nada é gravado. A chamada à Claude passa a morar num arquivo só (`server/lib/claude/claudeMessages.js`), que a tradução da F82 também usa; o segredo é o mesmo (`ANTHROPIC_API_KEY`), nunca lido nem escrito aqui. Testes com a IA simulada: `test/server/adminRankingSourceDraft.test.js`; suíte inteira verde (451 arquivos, 6339 testes). O servidor não foi publicado. Decisão de custo que fica com o MJRP: o modelo padrão é maior que o da tradução (`RANKING_DRAFT_MODEL` troca).
+
 ## [2026-11-25 11:25] step — F100 TASK-02: Identidade e marca no Painel
 **Branch:** claude/f100-admin-identity-kit
 
@@ -68,12 +155,159 @@ Tela nova no menu do Painel, `/admin/identity` (`public/js/screens/admin/Identit
 [revisável] Diferenças do protótipo aprovado (IDN-02, IDN-03): não há «Trocar pelo nome» nos lugares escritos à mão (pede um marcador do nome nos textos, lacuna já anotada no `info-arch.md`), e não há «Enviar outra marca» (o site é estático: a marca enviada só valeria depois de uma entrega; fica para decisão de arquitetura). A contagem de lugares é a que os textos dão, não o «14 lugares · escrito de 3 jeitos» do protótipo.
 Conferido: `test/screens/admin/IdentitySection.test.tsx` (5 testes) e o resto de `test/screens/admin`, `test/architecture` e `test/i18n` passando; typecheck e eslint sem erro. Não conferido no navegador nesta entrada (a prova vem no fim do ramo).
 
+## [2026-11-25 11:16] review — F94: o juiz passa os consertos das transições (pass, p0 0)
+**Branch:** fix/f94-transition-fixes
+
+Reconferência independente dos consertos (UAT-325, 326, 328, 329), Chromium e WebKit, 1280 e 390, toque real e tela lenta: verdict pass, p0 0, p1 0, p2 1 (o resto do UAT-326: a animação do fogo criada duas vezes na troca rápida, sem segunda corrida visível). O roteiro do juiz anterior passa 411 de 413; as 2 falhas são o UAT-327, aberto de propósito. Relatório `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f94-fixes.md`, evidência em `reports/evidence/F94/fixes-recheck/`. O juiz escreveu o relatório final fora do worktree (uma trava recusou a escrita); o orquestrador o trouxe para cá.
+
 ## [2026-11-25 11:15] step — F100 TASK-01: o Painel no casco do kit do admin
 **Branch:** claude/f100-admin-identity-kit
 
 O Painel (`/admin`) passa a ser desenhado pelo casco do kit (`KitApp`, cópia carimbada 1.0.1, intocada): menu lateral (Visão geral, Textos com o contador do que espera o dono, Caixa, Receitas da Mistura, Funções · depois), barra do topo com o título da tela e, no pé do menu, «Você» e «Ver o site ↗». Arquivo novo `public/js/screens/admin/PanelShell.tsx`: o estado das três seções (`usePanel`, `useCrate`, `useRecipes`) fica acima do casco, e cada seção entra como peça própria (`kind: 'custom'`), então nada não salvo se perde ao trocar de seção, e o português e o inglês lado a lado, o «Descartar», o conflito de versões e a aprovação em lote continuam como eram. Endereços: `/admin` é a Visão geral («Espera você», por tela, e «Aprovar em Textos →»), `/admin/texts/<tela>`, `/admin/crate`, `/admin/recipes`, `/admin/switches`; o Painel sempre troca o próprio endereço (voltar sai do Painel).
 [revisável] Três diferenças do protótipo aprovado, por limite do kit, que não é editado aqui: (1) «Tudo salvo · Descartar · Salvar» continuam dentro da seção, e a pele esconde o «Salvar» vazio do topo do kit (ADM-04); (2) o contador aparece como «Textos · 12», texto, não selo (ADM-08); (3) «Funções · depois» fica apagada mas abre um aviso, porque o kit não tem entrada desligada. «Última publicação» (OVW-02) não entrou: não há lugar que a guarde. «Sair» no pé do menu (ADM-02) está desenhado em `PanelShell.tsx` mas não ligado: a saída do app mora em `shell/`, que só o `app.js` importa (regra de arquitetura); falta o `app.js` entregá-la ao Painel.
 Conferido: vitest 445 arquivos, 6.160 testes passando; typecheck e eslint sem erro. Orçamento de peso medido de novo no build de publicação: script principal 205.340 B (+6), depois da primeira tela 268.012 B (+120), porque os arquivos que o Painel divide com o site exportam mais nomes para o casco do kit; tetos pela regra (medido + 150 B): `main` 205.490 B, `background` 100.065 B. O `doctor.py` sai vermelho por 6 erros que já estavam na `main` e não são deste ramo (o sensor do kit não declarado no contrato, dois do `MEMORY.md`, `board_states`, a pasta de evidência da F98). Não conferido no navegador (o passo 4 do `AGENTS.md` fica devendo): a fila de suítes da máquina consumiu o prazo.
+
+## [2026-11-25 11:07] step — os fechos de máquina das issues de agente que travavam três aceites
+**Branch:** wip/uat-machine-closures
+
+O MJRP devolveu pelo iPhone os aceites de F54, F63 e F73, travados por issues de agente. As 13 linhas (UAT-01, 07, 13, 26, 27, 188, 192, 201, 215, 217, 218, 224, 225) já estavam `fixed`; os 22 arquivos de teste delas rodaram verdes às 11:06 (246 testes), e o fecho «testes verdes» foi gravado na coluna de cada uma. F75 e F76: a escrita dos requisitos S-57 e S-58 (pronta, guardada em `_backups/`) conta como o aceite, que é dele. F80 segue travada pela UAT-237 (conserto de tela e juiz).
+
+## [2026-11-25 11:05] review — reconferência visual independente da F99 slice 1: nenhuma tela muda (pass, p0 0)
+
+**Branch:** claude/f99-source-language
+
+O site construído do ramo é idêntico byte a byte ao da main (`diff -rq` vazio); 4 telas × 2 larguras iguais (só o relógio varia); a ordem da «equilibrada» na amostra de ouro (21 álbuns, 156 faixas) é idêntica. Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-slice-1.md`; evidência: `reports/evidence/F99/slice-1-recheck/`.
+
+## [2026-11-25 10:51] step — F93: as perguntas dele vão ao Remote, num lote de propostas
+**Branch:** main
+
+O MJRP: «f93, mande as perguntas no remote pls». Pelo guia do agente do harness, as perguntas vão como lote de propostas: `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md` (D-01 o NFR-03; D-02 quando ligar `discogsValues`). A ADR-0024 aparece sozinha no Remote, como cartão de ADR, depois da crítica (c405c82).
+
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0024, o conteúdo publicado do CMS no Firestore · pode ir ao aceite, com dois P1
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0024.md` · P0 0 · P1 2 · P2 3 · higiene 4 · quem julgou: agente separado.
+- O principal: quem grava, a sequência `rev` e as regras no emulador estão como escrito; no site, a leitura dos interruptores que falha fica igual a «não existe», e a ADR não diz o que um leitor antigo faz com uma forma mais nova, que é o que a emenda da F99 vai estrear (achados 2, 3 e 5 vão para a emenda).
+- Decisões do humano: nenhuma pergunta nova. O aceite é do MJRP (segurança e produto).
+
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0023, as telas do site em React e TypeScript · pode ir ao aceite, com um P1 que é do MJRP
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0023.md` · P0 0 · P1 1 · P2 2 · higiene 4 · quem julgou: agente separado.
+- O principal: a borda está construída e tem sensor; a constituição em vigor ainda proíbe o que está em produção (210 arquivos `.ts` e `.tsx` no site), porque a emenda e o aceite esperam o carimbo dele. O texto da ADR descreve o antes da migração.
+- Decisões do humano: a emenda da constituição e o aceite da ADR-0023, juntos. O aceite é do MJRP.
+
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0022, o app em React Native com Expo sobre um núcleo compartilhado · pode ir ao aceite, com dois P1
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0022.md` · P0 0 · P1 2 · P2 2 · higiene 3 · quem julgou: agente separado.
+- O principal: a trava da própria ADR («o spike S1 antes de qualquer código do app») foi passada pela metade, com `app/` já em 39 arquivos e os spikes do aparelho abertos; a versão mínima do app, que o servidor deveria dizer, não existe no código.
+- Decisões do humano: o código do app pode existir antes de os spikes S1 (no aparelho) e S2 darem «sim», ou roda-se os dois antes do carimbo. O aceite é do MJRP.
+
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0021, Tailwind compilado junto com o site · pode ir ao aceite
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0021.md` · P0 0 · P1 0 · P2 3 · higiene 3 · quem julgou: agente separado.
+- O principal: a decisão está certa e o código a cumpre; sobra texto envelhecido (a `safelist` que o arquivo não tem, o `content` que hoje lê `.tsx`, as quatro páginas que não existem mais).
+- Decisões do humano: nenhuma pergunta nova. O aceite é do MJRP, pela linha da própria ADR.
+- A hora do julgamento no relatório da ADR-0018 foi acertada para a do relógio (10:48) neste mesmo commit.
+
+## [2026-11-25 10:47] review — mjrp-critiquing-architecture: ADR-0018, modularização fina dos serviços · pode ir ao aceite depois de duas correções
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0018.md` · P0 0 · P1 2 · P2 3 · higiene 5 · quem julgou: agente separado.
+- O principal: «orquestrador com menos de 200 linhas» não tem sensor e é falso hoje (`PlaylistsService`, 565 linhas); o «invólucro único do `localStorage`» é um entre vários acessos diretos.
+- Decisões do humano: nenhuma. A ADR é técnica: o aceite é do tech lead (agente), que pede P1 zero.
+
+## [2026-11-25 10:42] decision — F99: «a sua nota» é o ranking de quem gera
+**Branch:** main
+
+O MJRP, sobre o sinal de ranking do usuário numa fonte própria (crítica da F99): «3 manter assim». A fonte lê o ranking de faixas de quem gera a playlist; a mesma fonte dá ordens diferentes por pessoa. Publicar o ranking do dono para todos fica fora (seria dado novo, outra feature).
+
+## [2026-11-25 10:42] decision — a análise de viabilidade é só fonte; a ordem não muda
+**Branch:** main
+
+O MJRP, sobre mudar a ordem por causa de `reports/research/2026-11-24-the-album-blender-analise-do-produto-v0.pdf`: «a análise era apenas um artefato pra salvar em source, nao muda nada do que estamos construindo por ora». A ordem segue a dele: F99 → F100 → F93; o app do celular (F78) segue planejado.
+
+## [2026-11-25 10:42] review — mjrp-critiquing-architecture: ADR-0018, ADR-0021, ADR-0022, ADR-0023 e ADR-0024 · a crítica independente começou
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Cinco relatórios abertos com `verdict: running` em `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-00NN.md` (0018, 0021, 0022, 0023, 0024); quem julga: agente separado, que não escreveu as ADRs. O veredito de cada uma entra no próprio arquivo, com a sua entrada no log.
+- O ramo pedido era `review/adr-critiques-0018-0024`; a trava de nomes de ramo só aceita `claude/fNN-…` ou um prefixo livre, e as cinco ADRs são de features diferentes: ficou `wip/adr-critiques-0018-0024`.
+
+## [2026-11-25 10:28] step — F99, fatia 1: o plano e as tarefas preenchidos
+**Branch:** claude/f99-source-language
+
+O `plan.md` da F99 ganhou o desenho técnico (a linguagem, a tabela de significados S1 a S12, a recusa sem troca calada, o que sobe `lang`), as dependências, os documentos consultados e os riscos; o `tasks.md`, a fatia 1 em quatro tarefas feitas (TASK-01a a 01d, REQ-03), a verificação e a documentação. Decisões do agente, revisáveis: a lista de sinais são os sete que o app já tem; a forma por pesos saiu da fatia 1; a nota do dono fica como está no código (o ranking de quem gera), com a pergunta aberta na spec. As cinco correções da crítica de arquitetura (`claude/f99-architecture-critique`, `f6c970c`) estão aplicadas.
+
+## [2026-11-25 10:27] step — F99, fatia 1: o teste dourado da «equilibrada» e os sensores
+**Branch:** claude/f99-source-language
+
+O teste dourado (TASK-01c · REQ-03): a «equilibrada» escrita na linguagem dá a mesma ordem que `BalancedRankingStrategy` nos 16 álbuns da amostra dourada (`test/fixtures/ranking-source/balancedGoldenSample.js`: os 11 feitos à mão do corpus dourado mais 5 próprios), com asserções de que a amostra cobre as três listas base, empates, faixa sem posição, sem nota, sem nada e títulos iguais. Achado, não consertado: a terceira regra da classe lê `normalizedScore`, que a faixa transformada nunca tem, e nunca decide; a definição da proposta, com a pontuação como terceira chave, não dá a ordem de hoje. Os sensores (TASK-01d): validador, intérprete e leitura dos sinais sem `eval`, `Function`, `import()`, relógio nem sorteio; a página sem `unsafe-eval`; um validador só; o intérprete carregado tarde só pela porta das estratégias.
+
+## [2026-11-25 10:27] review — F94: a reconferência visual dos consertos das transições começou
+
+**Branch:** fix/f94-transition-fixes
+
+O juiz (um agente que não construiu) começou a reconferência visual independente dos consertos de UAT-325, 326, 328 e 329 no ramo. O relatório nasce com `verdict: running` em `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f94-fixes.md`.
+
+## [2026-11-25 10:25] step — F94: UAT-325, 326, 328 e 329 marcadas como consertadas; UAT-327 segue aberta
+
+**Branch:** fix/f94-transition-fixes
+
+As quatro linhas do `docs/specs/uat.md` passam a `fixed (F94)` com o commit e o teste de cada uma; falta o recheck independente do juiz. UAT-327 (a tela deixada sair no toque e o esqueleto em 150 ms) fica `fixing (F94)`: pede mudar a troca rápida de tela, que o juiz já aprovou, e não coube no prazo.
+
+## [2026-11-25 10:25] step — F94: a janela do álbum abre com a capa voando, o texto depois e opaca desde o começo (UAT-328)
+
+**Branch:** fix/f94-transition-fixes
+
+Ao abrir (`public/js/ui/albumWindow/growFromCover.ts`): uma cópia da capa da janela voa da capa tocada até o lugar dela, o texto entra depois do primeiro terço (35 %, o número do protótipo) e o fundo escurece pela cor em vez de esmaecer com a janela dentro (no celular a lista de faixas aparecia por cima da grade). Teste: `test/ui/albumWindow/growFromCover.test.ts`. Prova no navegador (Chromium e WebKit, 1280 e 390, hosts de fora bloqueados): `reports/evidence/F94/fixes/proof.txt`, que também prova UAT-325, 326 e 329. Peso remedido pela regra (`scripts/bundle-budget.json`, `//f94-fixes`). Suíte: 445 arquivos, 6166 testes passam. UAT-327 (o esqueleto em 150 ms) segue aberta.
+
+## [2026-11-25 10:24] step — F99, fatia 1: a linguagem das fontes de ranking, o validador, a leitura dos sinais e o intérprete
+**Branch:** claude/f99-source-language
+
+A fonte de ranking própria como dados, sem tela e sem IA (TASK-01a, TASK-01b · REQ-03): a linguagem `lang: 1` e o validador único em `shared/content/rankingSource.js` (uma forma, `order`: de 1 a 6 chaves, cada uma com cadeia de sinais, sentido e o que fazer com a faixa sem dado; os sete sinais que o app já tem); a leitura dos sinais do álbum em `public/js/ranking/trackSignals.js` (sinal ausente é nulo, nunca 0); o intérprete puro em `public/js/ranking/DeclarativeRankingStrategy.js`, carregado tarde pela porta `createOwnRankingStrategy`. Uma definição inválida ou de versão maior é recusada com motivo, nunca trocada pela «equilibrada». `BalancedRankingStrategy` não foi tocada. A forma por pesos (`score`) saiu desta fatia (decisão do agente, revisável: a prova não a usa).
+
+## [2026-11-25 10:17] step — F94: o fogo da barra corre uma vez só, e a linha sob o menu fala da tela de destino (UAT-326, UAT-329)
+
+**Branch:** fix/f94-transition-fixes
+
+O menu passa a falar da tela para onde se vai até ser desenhado de novo com o endereço dela (`public/js/shell/passageDestination.ts`, usado por `BarMenu.tsx` e `TopNav.tsx`): quando a passagem terminava, a barra voltava por um instante ao endereço da tela deixada, o fogo recomeçava (na chegada da tela, ~50 ms numa tela rápida, ~140 ms sem as transições de vista, e de novo depois do esqueleto) e, no computador, as abas de Álbuns ficavam sob o menu durante a espera. Testes: `test/shell/fireTravel.test.tsx`, `test/shell/Menu.test.tsx`.
+
+## [2026-11-25 10:15] step — arrumação: passos de preparação já cumpridos marcados com evidência no idioma (F81), no CMS (F82), no React (F83) e nas receitas (F92); o que segue aberto nas features mescladas, e por quê
+
+**Branch:** wip/close-merged-features
+
+Marcados, cada um com o commit ou a entrada do log que o prova: **F81** a proposta de arquitetura (`5a3be3f`) e a «Priorizada» (`5310864`); **F82** as duas linhas «FEITO», a «Priorizada» (`a2a383e`) e as regras publicadas pelo MJRP (2026-11-23 13:42); **F83** a F85 na `main` (`6909689`); **F92** as três linhas «FEITO», a «Priorizada» (`51856f8`) e as regras de `spotify_enrichment/` publicadas pelo MJRP (2026-11-24 10:44). As quatro seguem `In Progress`.
+
+O que segue aberto nas outras, conferido e não mexido: F51 (o protótipo `albums-paging-v1.html` não está no git; falta a reconferência visual), F57, F59 e F64 (a reconferência visual e a linha da issue na `uat.md`; na F64, a automação do GitHub depois do push), F52 (a decisão do guardado no servidor e a prova em produção), F69 (a prova só vem quando o Spotify falhar em produção), F71 e F74 (o julgamento do MJRP e o passo retroativo), F77 (a chave do PostHog), F78 (o app do celular: contas, spikes e telas por fazer), F81 (a escolha de idioma na conta espera a regra do banco; TASK-01 e TASK-04 a TASK-09 não foram conferidas uma a uma contra o código), F82 (TASK-13, TASK-15 a TASK-18, TASK-02, TASK-03, TASK-06; o carimbo da ADR-0024), F83 (o carimbo da ADR-0023, que segura a marca das TASK-27 a TASK-29; as provas por onda), F86 (pôr cada peça ao lado do site em produção), F87 (TASK-02: o preço do Discogs passou a ser gravado pela F75, o requisito pede revisão; `arch.md` § Delivery strategy), F90 (a dispensa do protótipo «a confirmar»), F92 (TASK-03, TASK-11, os documentos), F95 a F98 (o julgamento do MJRP na tela, depois o passo retroativo). Não achei no log a criação do registro `cmsAdmins/` pelo MJRP: a linha da F82 ficou aberta. Sensor: `requirements_graph_check.py . --changed` sem contradição.
+
+## [2026-11-25 10:14] step — arrumação: o menu novo do topo (F88) e as transições entre as telas (F94) fechadas; tarefas do sensor visual (F84) e do «Start» no menu (F85) marcadas com evidência
+
+**Branch:** wip/close-merged-features
+
+Conferido no git o que a trava de fim de sessão listava como «mesclada e ainda In Progress». **F88** (`Done`): a «Priorizada» pelo commit carimbado `a2a383e`; a TASK-04 pelo merge `9e26458` e pela publicação de 2026-11-21 19:41; cada REQ com `verified_by::` (testes de `test/shell/`, as reconferências do juiz, as capturas). **F94** (`Done`): a F83 em produção desde 2026-11-23 01:40 (`b36d2f1`); a foto da barra laranja deixou de ser precisa (o MJRP respondeu sem ela em 2026-11-22 13:38); cada REQ com `verified_by::` (`test/utils/screenPassage.test.js`, `reports/evidence/F94/proof.md`). Ficam abertas na `uat.md` as issues do juiz da F94 (UAT-325 a UAT-329). **F84**: TASK-03 marcada (o doctor lê o A2 sem achado; `79f767d`, `833bf91`). **F85**: TASK-04 marcada (`6909689`, `0a4d3a0`, a raiz conferida em produção). As duas são da via rápida e a trava do passo retroativo recusa o `Done` (a story sem `delivered_by`, `points_to` e critérios de aceite; o plano sem a declaração dos documentos; tarefas sem `rounds::`; na F85, os wireframes): ficou uma tarefa aberta em cada uma dizendo o que falta, e seguem `In Progress`. Nenhum aceite escrito; `priority.md` intocado. Sensores: `requirements_graph_check.py . --changed` sem contradição; `retro_step_check.py . --staged` e `sdd_shape_check.py .` passam. O doctor desta cópia está vermelho por causas anteriores a este trabalho (sem `node_modules` na cópia: lint, testes e build; o `## Now` atrasado; o kit do admin; pastas de evidência; a forma da `uat.md`).
+
+## [2026-11-25 10:12] review — mjrp-critiquing-architecture: F99, a fonte de ranking própria como dados (lang 1) · pode seguir, com correções antes da fatia 1
+
+**Branch:** claude/f99-architecture-critique
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md` · P0 0 · P1 8 · P2 4 · higiene 5 · quem julgou: agente separado.
+- O principal: a «equilibrada» escrita na proposta não é a do código (a 3ª regra da classe é morta, o desempate é pela lista base) e o teste dourado não nomeia a amostra; a amostra do Painel só tem popularidade.
+- Decisões do humano: o sinal «a sua nota» numa fonte publicada é de quem gera (como hoje) ou do dono, publicado para todos.
+- O ramo pedido era `review/f99-architecture-critique`; a trava de nomes de ramo só aceita `claude/fNN-…`, então foi renomeado. A reserva da sessão moveu o card da F99 de «Priorizada» para «Em andamento».
+
+## [2026-11-25 10:12] step — F94: sem contorno no título que recebe o foco depois da troca de tela (UAT-325)
+
+**Branch:** fix/f94-transition-fixes
+
+O título da tela nova recebe o foco marcado (`data-passage-focus`, `public/js/utils/screenPassage.js`) e a folha de estilos não desenha contorno nele, nem como foco de teclado (`public/css/screen-motion.css`): o Safari desenhava o contorno azul em toda troca. Testes: `test/utils/screenPassage.test.js`, `test/utils/screenMotionCss.test.js`.
 
 ## [2026-11-25 10:07] decision — F99: as três decisões da fonte de ranking criada com IA
 **Branch:** main

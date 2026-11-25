@@ -1,0 +1,105 @@
+PASS  chromium-1280 · UAT-325 · real touch → /blend: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:O Menu de Mistura","focusVisible":false,"outline":"none 3px","shadow":"none"}
+PASS  chromium-1280 · UAT-325 · real touch → /inventory: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:Minha coleção","focusVisible":false,"outline":"none 3px","shadow":"none"}
+PASS  chromium-1280 · UAT-325 · real touch → /saved-playlists: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:Suas séries de playlists","focusVisible":false,"outline":"none 3px","shadow":"none"}
+INFO  chromium-1280 · keyboard focus on a stop of the menu (the fix must not hide every ring): {"el":"A:Álbuns","focusVisible":true,"outline":"solid 3px","shadow":"none"}
+FAIL  chromium-1280 · UAT-326 · fast Álbuns→Mistura: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":81,"until":81,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)"},{"id":2,"at":107,"until":364,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)"}]
+PASS  chromium-1280 · UAT-326 · fast Álbuns→Mistura: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  81–81 ms
+PASS  chromium-1280 · UAT-326 · fast Álbuns→Mistura: the lit stop goes /albums → /blend once and never back  [[14,"/albums"],[81,"/blend"]]
+FAIL  chromium-1280 · UAT-326 · fast Mistura→Álbuns: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":82,"until":82,"d":280,"back":0,"from":"inset(0px 40%)","to":"inset(0px 60% 0px 20%)"},{"id":2,"at":105,"until":364,"d":280,"back":0,"from":"inset(0px 40%)","to":"inset(0px 60% 0px 20%)"}]
+PASS  chromium-1280 · UAT-326 · fast Mistura→Álbuns: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  82–82 ms
+PASS  chromium-1280 · UAT-326 · fast Mistura→Álbuns: the lit stop goes /blend → /albums once and never back  [[14,"/blend"],[82,"/albums"]]
+PASS  chromium-1280 · UAT-326 · slow 1200 ms Álbuns→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":75,"until":358,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 0% 0px 80%)"}]
+PASS  chromium-1280 · UAT-326 · slow 1200 ms Álbuns→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  75–358 ms
+PASS  chromium-1280 · UAT-326 · slow 1200 ms Álbuns→Acervo: the lit stop goes /albums → /inventory once and never back  [[8,"/albums"],[75,"/inventory"]]
+PASS  chromium-1280 · slow 1200 ms · the skeleton came and the screen «Minha coleção» arrived  skeleton 270–1275 ms; Minha coleção
+PASS  chromium-1280 · UAT-329 · slow 1200 ms: no Albums line under the menu while the skeleton of Acervo is shown  [[8,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[75,""]]
+PASS  chromium-1280 · UAT-329 · slow 1200 ms: the Albums line leaves with the touch (≤ 150 ms) and does not come back  [[8,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[75,""]]
+PASS  chromium-1280 · UAT-326 · slow 2400 ms Álbuns→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":80,"until":363,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 0% 0px 80%)"}]
+PASS  chromium-1280 · UAT-326 · slow 2400 ms Álbuns→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  80–363 ms
+PASS  chromium-1280 · UAT-326 · slow 2400 ms Álbuns→Acervo: the lit stop goes /albums → /inventory once and never back  [[12,"/albums"],[80,"/inventory"]]
+PASS  chromium-1280 · slow 2400 ms · the skeleton came and the screen «Minha coleção» arrived  skeleton 270–2480 ms; Minha coleção
+PASS  chromium-1280 · UAT-329 · slow 2400 ms: no Albums line under the menu while the skeleton of Acervo is shown  [[12,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[80,""]]
+PASS  chromium-1280 · UAT-329 · slow 2400 ms: the Albums line leaves with the touch (≤ 150 ms) and does not come back  [[12,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[80,""]]
+PASS  chromium-1280 · UAT-329 · slow Álbuns→Playlists: the line under the menu is the one of Playlists while waiting and after  [[3,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[70,"SalvasNovasSéries"]]
+PASS  chromium-1280 · UAT-329 · slow Playlists→Acervo: no line of Playlists while waiting  [[14,"SalvasNovasSéries"],[81,""]]
+PASS  chromium-1280 · UAT-326 · slow Playlists→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":81,"until":364,"d":280,"back":0,"from":"inset(0px 20% 0px 60%)","to":"inset(0px 0% 0px 80%)"}]
+PASS  chromium-1280 · UAT-326 · slow Playlists→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  81–364 ms
+PASS  chromium-1280 · UAT-326 · slow Playlists→Acervo: the lit stop goes /saved-playlists → /inventory once and never back  [[14,"/saved-playlists"],[81,"/inventory"]]
+PASS  chromium-1280 · the browser's back (Mistura → Álbuns): the lit stop and the line under the menu are the ones of Álbuns  {"url":"/albums","lit":"/albums","sub":"Por álbumPor artista Em brevePor gênero ","h1":"Todas as séries de álbuns","skeleton":false,"running":0}
+PASS  chromium-1280 · slow Acervo touched, then Álbuns again while waiting: the menu ends on Álbuns, nothing left running  {"url":"/albums","lit":"/albums","sub":"Por álbumPor artista Em brevePor gênero ","h1":"Todas as séries de álbuns","skeleton":false,"running":0}
+FAIL  chromium-1280 · the run went to the end  Error: evaluate: 20 s, no answer: ({ coverSel, at, FACTS }) => new Promise(resolve => {
+                document.q
+PASS  webkit-1280 · UAT-325 · real touch → /blend: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:O Menu de Mistura","focusVisible":true,"outline":"none 3px","shadow":"none"}
+PASS  webkit-1280 · UAT-325 · real touch → /inventory: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:Minha coleção","focusVisible":true,"outline":"none 3px","shadow":"none"}
+PASS  webkit-1280 · UAT-325 · real touch → /saved-playlists: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:Suas séries de playlists","focusVisible":true,"outline":"none 3px","shadow":"none"}
+INFO  webkit-1280 · keyboard focus on a stop of the menu (the fix must not hide every ring): {"el":"BODY:CriarÁlbunsMisturaPl","focusVisible":false,"outline":"none 3px","shadow":"none"}
+FAIL  webkit-1280 · UAT-326 · fast Álbuns→Mistura: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":105,"until":105,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)"},{"id":2,"at":138,"until":404,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)"}]
+FAIL  webkit-1280 · UAT-326 · fast Álbuns→Mistura: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  105–105 ms
+PASS  webkit-1280 · UAT-326 · fast Álbuns→Mistura: the lit stop goes /albums → /blend once and never back  [[1,"/albums"],[105,"/blend"]]
+FAIL  webkit-1280 · UAT-326 · fast Mistura→Álbuns: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":131,"until":131,"d":280,"back":0,"from":"inset(0px 40%)","to":"inset(0px 60% 0px 20%)"},{"id":2,"at":165,"until":399,"d":280,"back":0,"from":"inset(0px 40%)","to":"inset(0px 60% 0px 20%)"}]
+FAIL  webkit-1280 · UAT-326 · fast Mistura→Álbuns: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  131–131 ms
+PASS  webkit-1280 · UAT-326 · fast Mistura→Álbuns: the lit stop goes /blend → /albums once and never back  [[31,"/blend"],[131,"/albums"]]
+PASS  webkit-1280 · UAT-326 · slow 1200 ms Álbuns→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":118,"until":418,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 0% 0px 80%)"}]
+FAIL  webkit-1280 · UAT-326 · slow 1200 ms Álbuns→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  118–418 ms
+PASS  webkit-1280 · UAT-326 · slow 1200 ms Álbuns→Acervo: the lit stop goes /albums → /inventory once and never back  [[1,"/albums"],[118,"/inventory"]]
+PASS  webkit-1280 · slow 1200 ms · the skeleton came and the screen «Minha coleção» arrived  skeleton 297–1319 ms; Minha coleção
+PASS  webkit-1280 · UAT-329 · slow 1200 ms: no Albums line under the menu while the skeleton of Acervo is shown  [[1,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[118,""]]
+PASS  webkit-1280 · UAT-329 · slow 1200 ms: the Albums line leaves with the touch (≤ 150 ms) and does not come back  [[1,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[118,""]]
+PASS  webkit-1280 · UAT-326 · slow 2400 ms Álbuns→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":104,"until":404,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 0% 0px 80%)"}]
+FAIL  webkit-1280 · UAT-326 · slow 2400 ms Álbuns→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  104–404 ms
+PASS  webkit-1280 · UAT-326 · slow 2400 ms Álbuns→Acervo: the lit stop goes /albums → /inventory once and never back  [[0,"/albums"],[104,"/inventory"]]
+PASS  webkit-1280 · slow 2400 ms · the skeleton came and the screen «Minha coleção» arrived  skeleton 270–2506 ms; Minha coleção
+PASS  webkit-1280 · UAT-329 · slow 2400 ms: no Albums line under the menu while the skeleton of Acervo is shown  [[0,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[104,""]]
+PASS  webkit-1280 · UAT-329 · slow 2400 ms: the Albums line leaves with the touch (≤ 150 ms) and does not come back  [[0,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[104,""]]
+PASS  webkit-1280 · UAT-329 · slow Álbuns→Playlists: the line under the menu is the one of Playlists while waiting and after  [[0,"Por álbumPor artista Em brevePor gênero Em brevePor faixa Em"],[133,"SalvasNovasSéries"]]
+PASS  webkit-1280 · UAT-329 · slow Playlists→Acervo: no line of Playlists while waiting  [[20,"SalvasNovasSéries"],[120,""]]
+PASS  webkit-1280 · UAT-326 · slow Playlists→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":120,"until":421,"d":280,"back":0,"from":"inset(0px 20% 0px 60%)","to":"inset(0px 0% 0px 80%)"}]
+FAIL  webkit-1280 · UAT-326 · slow Playlists→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  120–421 ms
+PASS  webkit-1280 · UAT-326 · slow Playlists→Acervo: the lit stop goes /saved-playlists → /inventory once and never back  [[20,"/saved-playlists"],[120,"/inventory"]]
+PASS  webkit-1280 · the browser's back (Mistura → Álbuns): the lit stop and the line under the menu are the ones of Álbuns  {"url":"/albums","lit":"/albums","sub":"Por álbumPor artista Em brevePor gênero ","h1":"Todas as séries de álbuns","skeleton":false,"running":0}
+PASS  webkit-1280 · slow Acervo touched, then Álbuns again while waiting: the menu ends on Álbuns, nothing left running  {"url":"/albums","lit":"/albums","sub":"Por álbumPor artista Em brevePor gênero ","h1":"Todas as séries de álbuns","skeleton":false,"running":0}
+FAIL  webkit-1280 · the run went to the end  Error: evaluate: 20 s, no answer: ({ coverSel, at, FACTS }) => new Promise(resolve => {
+                document.q
+PASS  chromium-390 · UAT-325 · real touch → /blend: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:O Menu de Mistura","focusVisible":false,"outline":"none 3px","shadow":"none"}
+PASS  chromium-390 · UAT-325 · real touch → /inventory: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:Minha coleção","focusVisible":false,"outline":"none 3px","shadow":"none"}
+PASS  chromium-390 · UAT-325 · real touch → /saved-playlists: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:Suas séries de playlists","focusVisible":false,"outline":"none 3px","shadow":"none"}
+FAIL  chromium-390 · UAT-326 · fast Álbuns→Mistura: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":89,"until":89,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)"},{"id":2,"at":107,"until":373,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)"}]
+PASS  chromium-390 · UAT-326 · fast Álbuns→Mistura: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  89–89 ms
+PASS  chromium-390 · UAT-326 · fast Álbuns→Mistura: the lit stop goes /albums → /blend once and never back  [[5,"/albums"],[89,"/blend"]]
+FAIL  chromium-390 · UAT-326 · fast Mistura→Álbuns: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":99,"until":99,"d":280,"back":0,"from":"inset(0px 40%)","to":"inset(0px 60% 0px 20%)"},{"id":2,"at":116,"until":382,"d":280,"back":0,"from":"inset(0px 40%)","to":"inset(0px 60% 0px 20%)"}]
+PASS  chromium-390 · UAT-326 · fast Mistura→Álbuns: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  99–99 ms
+PASS  chromium-390 · UAT-326 · fast Mistura→Álbuns: the lit stop goes /blend → /albums once and never back  [[15,"/blend"],[99,"/albums"]]
+PASS  chromium-390 · UAT-326 · slow 1200 ms Álbuns→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":93,"until":376,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 0% 0px 80%)"}]
+PASS  chromium-390 · UAT-326 · slow 1200 ms Álbuns→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  93–376 ms
+PASS  chromium-390 · UAT-326 · slow 1200 ms Álbuns→Acervo: the lit stop goes /albums → /inventory once and never back  [[10,"/albums"],[93,"/inventory"]]
+PASS  chromium-390 · slow 1200 ms · the skeleton came and the screen «Minha coleção» arrived  skeleton 277–1293 ms; Minha coleção
+PASS  chromium-390 · UAT-326 · slow 2400 ms Álbuns→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":89,"until":372,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 0% 0px 80%)"}]
+PASS  chromium-390 · UAT-326 · slow 2400 ms Álbuns→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  89–372 ms
+PASS  chromium-390 · UAT-326 · slow 2400 ms Álbuns→Acervo: the lit stop goes /albums → /inventory once and never back  [[5,"/albums"],[89,"/inventory"]]
+PASS  chromium-390 · slow 2400 ms · the skeleton came and the screen «Minha coleção» arrived  skeleton 272–2489 ms; Minha coleção
+PASS  chromium-390 · the browser's back (Mistura → Álbuns): the lit stop and the line under the menu are the ones of Álbuns  {"url":"/albums","lit":"/albums","sub":"Por álbumPor artista Em brevePor gênero ","h1":"Todas as séries de álbuns","skeleton":false,"running":0}
+PASS  chromium-390 · slow Acervo touched, then Álbuns again while waiting: the menu ends on Álbuns, nothing left running  {"url":"/albums","lit":"/albums","sub":"Por álbumPor artista Em brevePor gênero ","h1":"Todas as séries de álbuns","skeleton":false,"running":0}
+FAIL  chromium-390 · the run went to the end  Error: evaluate: 20 s, no answer: ({ coverSel, at, FACTS }) => new Promise(resolve => {
+                document.q
+PASS  webkit-390 · UAT-325 · real touch → /blend: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:O Menu de Mistura","focusVisible":true,"outline":"none 3px","shadow":"none"}
+PASS  webkit-390 · UAT-325 · real touch → /inventory: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:Minha coleção","focusVisible":true,"outline":"none 3px","shadow":"none"}
+PASS  webkit-390 · UAT-325 · real touch → /saved-playlists: the focus is on the title or the screen, no ring (outline none, no shadow ring)  {"el":"H1:Suas séries de playlists","focusVisible":true,"outline":"none 3px","shadow":"none"}
+FAIL  webkit-390 · UAT-326 · fast Álbuns→Mistura: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":120,"until":120,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)"},{"id":2,"at":153,"until":420,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 40%)"}]
+FAIL  webkit-390 · UAT-326 · fast Álbuns→Mistura: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  120–120 ms
+PASS  webkit-390 · UAT-326 · fast Álbuns→Mistura: the lit stop goes /albums → /blend once and never back  [[1,"/albums"],[120,"/blend"]]
+FAIL  webkit-390 · UAT-326 · fast Mistura→Álbuns: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":129,"until":129,"d":280,"back":0,"from":"inset(0px 40%)","to":"inset(0px 60% 0px 20%)"},{"id":2,"at":163,"until":430,"d":280,"back":0,"from":"inset(0px 40%)","to":"inset(0px 60% 0px 20%)"}]
+FAIL  webkit-390 · UAT-326 · fast Mistura→Álbuns: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  129–129 ms
+PASS  webkit-390 · UAT-326 · fast Mistura→Álbuns: the lit stop goes /blend → /albums once and never back  [[29,"/blend"],[129,"/albums"]]
+PASS  webkit-390 · UAT-326 · slow 1200 ms Álbuns→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":118,"until":419,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 0% 0px 80%)"}]
+FAIL  webkit-390 · UAT-326 · slow 1200 ms Álbuns→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  118–419 ms
+PASS  webkit-390 · UAT-326 · slow 1200 ms Álbuns→Acervo: the lit stop goes /albums → /inventory once and never back  [[18,"/albums"],[118,"/inventory"]]
+PASS  webkit-390 · slow 1200 ms · the skeleton came and the screen «Minha coleção» arrived  skeleton 285–1318 ms; Minha coleção
+PASS  webkit-390 · UAT-326 · slow 2400 ms Álbuns→Acervo: the fire runs once (one animation, 280 ms, never set back)  [{"id":1,"at":110,"until":410,"d":280,"back":0,"from":"inset(0px 60% 0px 20%)","to":"inset(0px 0% 0px 80%)"}]
+FAIL  webkit-390 · UAT-326 · slow 2400 ms Álbuns→Acervo: it starts with the touch (seen ≤ 100 ms) and is over ≤ 450 ms after it  110–410 ms
+PASS  webkit-390 · UAT-326 · slow 2400 ms Álbuns→Acervo: the lit stop goes /albums → /inventory once and never back  [[0,"/albums"],[110,"/inventory"]]
+PASS  webkit-390 · slow 2400 ms · the skeleton came and the screen «Minha coleção» arrived  skeleton 276–2511 ms; Minha coleção
+PASS  webkit-390 · the browser's back (Mistura → Álbuns): the lit stop and the line under the menu are the ones of Álbuns  {"url":"/albums","lit":"/albums","sub":"Por álbumPor artista Em brevePor gênero ","h1":"Todas as séries de álbuns","skeleton":false,"running":0}
+PASS  webkit-390 · slow Acervo touched, then Álbuns again while waiting: the menu ends on Álbuns, nothing left running  {"url":"/albums","lit":"/albums","sub":"Por álbumPor artista Em brevePor gênero ","h1":"Todas as séries de álbuns","skeleton":false,"running":0}
+FAIL  webkit-390 · the run went to the end  Error: evaluate: 20 s, no answer: ({ coverSel, at, FACTS }) => new Promise(resolve => {
+                document.q
+fixes: 77 of 98 pass

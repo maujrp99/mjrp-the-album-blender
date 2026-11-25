@@ -16,6 +16,7 @@ import { t } from '../i18n/t.js'
 import { AccountDesktop } from './Account'
 import { BarMenu, restBars, wakeBars } from './BarMenu'
 import { SubRow } from './SubRow'
+import { usePassageDestination } from './passageDestination'
 import { WORDMARK_HEIGHT, WORDMARK_URL, WORDMARK_WIDTH } from './wordmark'
 import { useRouteTicks, useShell, type UserState } from './context'
 
@@ -24,6 +25,8 @@ function Menu({ path, state, ticks }: { path: string; state: UserState; ticks: n
         wakeBars()
     }, [ticks])
     useEffect(() => restBars, [])
+    // F94 (UAT-329): while a screen is on its way, the line under the bar is the one of the screen being gone to, as the phone's top bar names it
+    const { shownPath } = usePassageDestination(path)
     return (
         <header className="top-menu">
             <div className="top-menu__row">
@@ -33,7 +36,7 @@ function Menu({ path, state, ticks }: { path: string; state: UserState; ticks: n
                 <div className="top-menu__bar" id="top-menu-bar" key={ticks}><BarMenu path={path} /></div>
                 <div className="top-menu__acct"><AccountDesktop state={state} /></div>
             </div>
-            <div className="top-menu__sub" id="top-menu-sub" key={ticks}><SubRow path={path} /></div>
+            <div className="top-menu__sub" id="top-menu-sub" key={ticks}><SubRow path={shownPath} /></div>
         </header>
     )
 }

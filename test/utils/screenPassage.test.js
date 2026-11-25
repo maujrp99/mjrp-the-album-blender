@@ -38,9 +38,19 @@ describe('the passage between the screens (F94)', () => {
     let app, store, passage, animations, transitions
 
     const screen = (html) => () => { app.innerHTML = html; return true }
+    /** The Web Animations of the page, faked: each one keeps what it moves, its frames, its options and when (ms after the test began) it started. */
+    let began
+    const animateFake = () => {
+        HTMLElement.prototype.animate = function (frames, options) {
+            const target = this.id ? `#${this.id}` : `.${this.classList[0]}`
+            return Object.assign(fakeAnimation(options.duration, animations), { target, frames, options, at: Date.now() - began })
+        }
+    }
+    const on = (target) => animations.filter(a => a.target === target)
 
     beforeEach(() => {
         vi.useFakeTimers()
+        began = Date.now()
         app = document.createElement('div')
         app.id = 'app'
         app.innerHTML = '<h1>Albums</h1><button id="old">a cover</button>'
@@ -127,7 +137,7 @@ describe('the passage between the screens (F94)', () => {
     })
 
     it('without them, the way A: the screen of now fades out in 100 ms, the new one fades in in 200 ms', async () => {
-        HTMLElement.prototype.animate = function (frames, options) { return fakeAnimation(options.duration, animations) }
+        animateFake()
         const one = passage.begin(app, '/blend', () => { })
         const arriving = one.arrive(screen('<h1>The Blending Menu</h1>'))
         await vi.advanceTimersByTimeAsync(99)
@@ -135,7 +145,114 @@ describe('the passage between the screens (F94)', () => {
         await vi.advanceTimersByTimeAsync(1)
         await arriving
         expect(app.textContent).toBe('The Blending Menu')
-        expect(animations.map(a => a.duration)).toEqual([MOTION.plainScreen.out, MOTION.plainScreen.in])
+        expect(on('#app').map(a => a.duration)).toEqual([MOTION.plainScreen.out, MOTION.plainScreen.in])
+    })
+
+    describe('UAT-327: the screen of now leaves on the touch, the skeleton comes in at 150 ms', () => {
+        it('on the touch, the copy of the screen being left fades out in 90 ms, accelerating, and stays out', () => {
+            fakeViewTransitions(transitions)
+            animateFake()
+            passage.begin(app, '/inventory', () => { })
+            expect(on('.screen-held')).toHaveLength(1)
+            const [exit] = on('.screen-held')
+            expect(exit.at).toBe(0)
+            expect(exit.frames).toEqual([{ opacity: 1 }, { opacity: 0 }])
+            expect(exit.options).toEqual({ duration: MOTION.screen.out, easing: MOTION.screen.outEase, fill: 'forwards' })
+            expect(transitions).toHaveLength(0) // no view transition is asked for to leave
+        })
+
+        it('without the view transitions the copy leaves in 100 ms (the way A)', () => {
+            animateFake()
+            passage.begin(app, '/inventory', () => { })
+            expect(on('.screen-held')[0].options.duration).toBe(MOTION.plainScreen.out)
+        })
+
+        it('at 150 ms the skeleton is in #app and comes in for 210 ms growing from 98 %: no view transition, no fade-out before it', async () => {
+            fakeViewTransitions(transitions)
+            animateFake()
+            passage.begin(app, '/inventory', () => { })
+            await vi.advanceTimersByTimeAsync(149)
+            expect(app.querySelector('.screen-skeleton')).toBeNull()
+            expect(on('.screen-skeleton')).toHaveLength(0)
+            await vi.advanceTimersByTimeAsync(1)
+            expect(app.querySelector('.screen-skeleton__title').textContent).toBe('My Collection')
+            expect(app.querySelector('.screen-held')).toBeNull()
+            const [enter] = on('.screen-skeleton')
+            expect(enter.at).toBe(MOTION.wait.after)
+            expect(enter.frames).toEqual([{ opacity: 0, transform: `scale(${MOTION.screen.scaleFrom})` }, { opacity: 1, transform: 'none' }])
+            expect(enter.options).toEqual({ duration: MOTION.screen.in, easing: MOTION.screen.inEase })
+            expect(transitions).toHaveLength(0)
+            expect(on('#app')).toHaveLength(0)
+        })
+
+        it('without the view transitions the skeleton only fades in, in 200 ms, at 150 ms', async () => {
+            animateFake()
+            passage.begin(app, '/inventory', () => { })
+            await vi.advanceTimersByTimeAsync(150)
+            const [enter] = on('.screen-skeleton')
+            expect(enter.at).toBe(MOTION.wait.after)
+            expect(enter.frames).toEqual([{ opacity: 0 }, { opacity: 1 }])
+            expect(enter.options.duration).toBe(MOTION.plainScreen.in)
+            expect(on('#app')).toHaveLength(0)
+        })
+
+        it('a screen that comes at once changes as before: one view transition, the whole passage (out, then in), no skeleton', async () => {
+            fakeViewTransitions(transitions)
+            animateFake()
+            const one = passage.begin(app, '/blend', () => { })
+            await vi.advanceTimersByTimeAsync(20)
+            expect(await one.arrive(screen('<h1>The Blending Menu</h1>'))).toBe(true)
+            expect(transitions).toHaveLength(1)
+            expect(document.documentElement.classList.contains('screen-passage')).toBe(true)
+            expect(document.documentElement.classList.contains('screen-passage-enter')).toBe(false)
+            await vi.advanceTimersByTimeAsync(500)
+            expect(app.querySelector('.screen-skeleton')).toBeNull()
+            expect(on('.screen-skeleton')).toHaveLength(0)
+            expect(on('#app')).toHaveLength(0)
+        })
+
+        it('a screen that comes once the copy is gone, before the skeleton, only comes in (nothing is left to fade out)', async () => {
+            fakeViewTransitions(transitions)
+            animateFake()
+            const one = passage.begin(app, '/blend', () => { })
+            await vi.advanceTimersByTimeAsync(120)
+            await one.arrive(screen('<h1>The Blending Menu</h1>'))
+            expect(transitions).toHaveLength(1)
+            expect(document.documentElement.classList.contains('screen-passage-enter')).toBe(true)
+            await vi.advanceTimersByTimeAsync(300)
+            expect(document.documentElement.classList.contains('screen-passage-enter')).toBe(false)
+            expect(app.querySelector('.screen-skeleton')).toBeNull()
+        })
+
+        it('the same in the way A: the screen fades in in 200 ms, with no 100 ms of nothing before it', async () => {
+            animateFake()
+            const one = passage.begin(app, '/blend', () => { })
+            await vi.advanceTimersByTimeAsync(120)
+            await one.arrive(screen('<h1>The Blending Menu</h1>'))
+            expect(app.textContent).toBe('The Blending Menu')
+            expect(on('#app').map(a => a.duration)).toEqual([MOTION.plainScreen.in])
+        })
+
+        it('a second touch while the copy fades never flashes it back: the new copy goes on from where the first was', () => {
+            animateFake()
+            passage.begin(app, '/blend', () => { })
+            const seen = vi.spyOn(window, 'getComputedStyle').mockReturnValue({ opacity: '0.5' })
+            passage.begin(app, '/inventory', () => { })
+            seen.mockRestore()
+            const second = on('.screen-held')[1]
+            expect(second.frames).toEqual([{ opacity: 0.5 }, { opacity: 0 }])
+            expect(second.options.duration).toBe(MOTION.plainScreen.out / 2)
+        })
+
+        it('REQ-03: with «reduce motion» nothing fades: the screen of now stays until the skeleton cuts in at 150 ms', async () => {
+            reduceMotion(true)
+            animateFake()
+            passage.begin(app, '/inventory', () => { })
+            expect(app.querySelector('.screen-held #old')).not.toBeNull()
+            await vi.advanceTimersByTimeAsync(150)
+            expect(app.querySelector('.screen-skeleton')).not.toBeNull()
+            expect(animations).toHaveLength(0)
+        })
     })
 
     it('REQ-03: with «reduce motion», a cut even with view transitions; the skeleton still shows, and the screen replaces it at once', async () => {
@@ -163,22 +280,24 @@ describe('the passage between the screens (F94)', () => {
     })
 
     it('REQ-04: a touch during the fade of the way A ends the fade and the first screen is never drawn', async () => {
-        HTMLElement.prototype.animate = function (frames, options) { return fakeAnimation(options.duration, animations) }
+        animateFake()
         const first = passage.begin(app, '/blend', () => { })
         const late = first.arrive(screen('<h1>late</h1>'))
         await vi.advanceTimersByTimeAsync(40)
         passage.begin(app, '/inventory', () => { })
-        expect(animations[0].finish).toHaveBeenCalled()
+        expect(on('#app')[0].finish).toHaveBeenCalled()
         expect(await late).toBe(false)
         expect(app.textContent).not.toContain('late')
     })
 
     it('REQ-04: a failure finishes what moves and comes in as a screen; «no connection» lays the bars flat, «a new version» keeps them moving', async () => {
         fakeViewTransitions(transitions)
+        animateFake()
         const one = passage.begin(app, '/blend', () => { })
         await vi.advanceTimersByTimeAsync(150)
         await one.fail(screen('<div role="alert">No connection</div>'))
-        expect(transitions[0].skipTransition).toHaveBeenCalled()
+        expect(on('.screen-skeleton')[0].finish).toHaveBeenCalled() // the skeleton on its way in is not waited for
+        expect(transitions).toHaveLength(1) // the failure comes in as a screen
         expect(app.textContent).toBe('No connection')
         expect(store.getState().phase).toBe('failed')
 
@@ -194,6 +313,8 @@ describe('the passage between the screens (F94)', () => {
 
         await passage.begin(app, '/blend', () => { }).arrive(screen('<h1>The Blending Menu</h1>'))
         expect(document.activeElement).toBe(app.querySelector('h1'))
+        // UAT-325: the title the passage gave the focus to is marked, so the stylesheet draws no ring around it (Safari drew its blue one)
+        expect(app.querySelector('h1').hasAttribute('data-passage-focus')).toBe(true)
         await vi.advanceTimersByTimeAsync(40)
         const announcer = document.getElementById('screen-announcer')
         expect(announcer.getAttribute('aria-live')).toBe('polite')
@@ -204,6 +325,7 @@ describe('the passage between the screens (F94)', () => {
         await passage.begin(app, '/albums', () => { }).arrive(screen('<h1>All Albums Series</h1>'))
         await passage.begin(app, '/blend', () => { }).arrive(() => { app.innerHTML = '<h1 hidden>Blend</h1>'; app.querySelector('h1').checkVisibility = () => false; return true })
         expect(document.activeElement).toBe(app)
+        expect(app.hasAttribute('data-passage-focus')).toBe(false)
     })
 
     it('a title drawn after the screen arrived (the screen read what it shows first) takes the focus from the screen', async () => {
