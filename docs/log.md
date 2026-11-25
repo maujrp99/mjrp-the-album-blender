@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:24] step — F99, fatia 1: a linguagem das fontes de ranking, o validador, a leitura dos sinais e o intérprete
+**Branch:** claude/f99-source-language
+
+A fonte de ranking própria como dados, sem tela e sem IA (TASK-01a, TASK-01b · REQ-03): a linguagem `lang: 1` e o validador único em `shared/content/rankingSource.js` (uma forma, `order`: de 1 a 6 chaves, cada uma com cadeia de sinais, sentido e o que fazer com a faixa sem dado; os sete sinais que o app já tem); a leitura dos sinais do álbum em `public/js/ranking/trackSignals.js` (sinal ausente é nulo, nunca 0); o intérprete puro em `public/js/ranking/DeclarativeRankingStrategy.js`, carregado tarde pela porta `createOwnRankingStrategy`. Uma definição inválida ou de versão maior é recusada com motivo, nunca trocada pela «equilibrada». `BalancedRankingStrategy` não foi tocada. A forma por pesos (`score`) saiu desta fatia (decisão do agente, revisável: a prova não a usa).
+
 ## [2026-11-25 10:07] decision — F99: as três decisões da fonte de ranking criada com IA
 **Branch:** main
 

@@ -34,3 +34,15 @@ export function createRankingStrategy(id) {
     }
 }
 
+/**
+ * A ranking source a person made, written as data (F99): its interpreter is loaded only when one is asked for, so it
+ * stays out of the first load. A definition that is not of the language is refused (RankingSourceRefused, with the
+ * reasons): it never becomes the balanced ranking in silence.
+ * @param {unknown} definition - a definition of the language (shared/content/rankingSource.js)
+ * @returns {Promise<RankingStrategy>}
+ */
+export async function createOwnRankingStrategy(definition) {
+    const { DeclarativeRankingStrategy } = await import('./DeclarativeRankingStrategy.js')
+    return new DeclarativeRankingStrategy(definition)
+}
+
