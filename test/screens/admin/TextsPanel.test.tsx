@@ -96,13 +96,13 @@ describe('the texts by screen, English and Portuguese side by side', () => {
         expect(text('[data-screen="albums"] .cms-n')).toBe('2')
     })
 
-    it('changes screen through the kit navigation, and the menu keeps the switches for later, turned off (the recipes came with F92)', async () => {
+    it('changes screen through the kit navigation, and the menu has the switches last (F93; the recipes came with F92)', async () => {
         const { app, click, props } = await show()
         await click('[data-screen="blend"]')
         expect([...app.querySelectorAll('.cms-row')].map((row) => row.getAttribute('data-key'))).toEqual(['blend.title'])
         expect(props.went).toEqual([{ path: 'texts', itemId: 'blend', replace: true }])
         expect(app.querySelector('[data-key="blend.title"] [data-tag="live"]')?.textContent).toBe('live')
-        expect([...app.querySelectorAll('.ak-nav a[href$="/switches"]')].map((entry) => entry.textContent)).toEqual(['Switches · later'])
+        expect([...app.querySelectorAll('.ak-nav a[href$="/switches"]')].map((entry) => entry.textContent)).toEqual(['Switches'])
     })
 
     it('finds a text by the word, on every screen, and says when nothing has it', async () => {
@@ -340,11 +340,11 @@ describe('the overview of the Painel on the shell of the kit (F100, REQ-01)', ()
         expect(app.querySelector('[data-waiting] .cms-wait-big')?.textContent).toBe('2 Portuguese texts to approve.')
         expect(app.querySelector('[data-act="approve-in-texts"]')?.className).toBe('ak-btn pri')
         const area = (id: string) => [...(app.querySelector(`[data-area="${id}"]`)?.children ?? [])].map((part) => part.textContent)
-        expect([...app.querySelectorAll('[data-area] b')].map((row) => row.textContent)).toEqual(['Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts', 'Crate', 'Blend recipes', 'Switches · later'])
+        expect([...app.querySelectorAll('[data-area] b')].map((row) => row.textContent)).toEqual(['Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts', 'Crate', 'Blend recipes', 'Switches'])
         expect(area('file')).toEqual(['Texts as a file (.md)', '4 texts in one file', 'Open →'])
         expect(area('texts')).toEqual(['Texts', '', '2 wait for you', 'Open →'])
         expect(area('crate')).toEqual(['Crate', 'All saved', 'Open →'])
-        expect(area('switches')).toEqual(['Switches · later', 'Not built yet']) // nothing to open
+        expect(area('switches')).toEqual(['Switches', '1 on', 'Open →']) // F93: the measurement follows the build unless turned off
         await click('[data-act="approve-in-texts"]')
         expect(props.went.at(-1)).toEqual({ path: 'texts', itemId: 'albums', replace: true })
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.firstChild?.textContent).toBe('Texts')

@@ -36,6 +36,9 @@ import { recipesStore, type RecipesRepository } from './recipesStore'
 import { identityStore, type IdentityRepository } from './identityStore'
 import { publishedIdentity } from '../../services/content/publishedIdentity.js'
 import { identityWriter } from '../../services/content/adminIdentity.js'
+import { switchesWriter } from '../../services/content/adminSwitches.js'
+import { discogsLock } from '../../services/features/featureWiring.js'
+import { switchesStore, type ServerLock, type SwitchesRepository } from './switchesStore'
 import type { Dictionary } from './recipesModel'
 import { recipeKeyOf } from '../../ui/recipe/RecipeCards'
 import { fixedCrateOf } from './fixedCrate'
@@ -114,6 +117,7 @@ function panelProps(): PanelProps {
             copyMark: { pt: adminPt['admin.recipes.copyMark'], en: adminEn['admin.recipes.copyMark'] },
         },
         identity: { store: identityStore({ repository: (): Promise<IdentityRepository> => identityWriter() as Promise<IdentityRepository>, uid, published: (value) => publishedIdentity.set(value) }) },
+        switches: { store: switchesStore({ repository: (): Promise<SwitchesRepository> => switchesWriter() as Promise<SwitchesRepository>, uid, serverLock: () => discogsLock() as Promise<ServerLock> }) },
         signOut: () => { void leavePanel() },
         kindOf: (key): TextKind => kindOf(key),
         check: (text, english, of) => {

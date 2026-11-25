@@ -47,6 +47,7 @@ import { clearAppAlbumCaches } from './services/albums/albumLoading.js'
 import { userStore } from './stores/UserStore.js'
 import { startUsageMeasurement } from './services/usage/usageWiring.js'
 import { startPublishedContent } from './services/content/contentWiring.js'
+import { usageFeature } from './services/features/featureWiring.js'
 import { publishedIdentity } from './services/content/publishedIdentity.js'
 import { openSignInWhenAsked } from './utils/signInFromLink.js'
 import { START_PATH, leaveToHome } from './utils/startRoute.js'
@@ -125,7 +126,7 @@ void publishedIdentity.open()
 
 // The measurement of use (F77): off unless the build has a project key and nobody turned it off.
 // Started before the first route, so the first screen is measured; it never holds the app.
-startUsageMeasurement({ router })
+startUsageMeasurement({ router, loadPosthog: usageFeature.load, turnedOffInTheCms: usageFeature.turnedOff })
 
 // Apple Music's state (the owner uses it): asked once, in the background, when the page is idle after the
 // first paint; the account button, the panel and the phone's sheet read that one answer (F88).

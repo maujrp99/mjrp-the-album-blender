@@ -55,6 +55,31 @@ describe('the switch picks the adapter', () => {
         expect(sent.map(event => event.name)).toEqual(['sign_out'])
     })
 
+    it('a key, and the CMS turned the measurement off (read, or the copy kept in the browser): off, nothing is loaded, no hook (F93, REQ-07)', async () => {
+        const router = fakeRouter()
+        const loadPosthog = vi.fn()
+        const mode = await startUsageMeasurement({ env: { VITE_POSTHOG_KEY: 'project-key' }, storage: storageWith(null), win: window, doc: document, router, loadPosthog, turnedOffInTheCms: () => true })
+
+        expect(mode).toBe('off')
+        expect(loadPosthog).not.toHaveBeenCalled()
+        expect(router.hooks).toEqual([])
+    })
+
+    it('the CMS cannot turn it ON: with no key in the build it is off whatever the CMS says', async () => {
+        const loadPosthog = vi.fn()
+        const mode = await startUsageMeasurement({ env: {}, storage: storageWith(null), win: window, doc: document, router: fakeRouter(), loadPosthog, turnedOffInTheCms: () => false })
+
+        expect(mode).toBe('off')
+        expect(loadPosthog).not.toHaveBeenCalled()
+    })
+
+    it('the gate of the features hands no module (the measurement is not on): off, said in the console, never a throw', async () => {
+        const mode = await startUsageMeasurement({ env: { VITE_POSTHOG_KEY: 'project-key' }, storage: storageWith(null), win: window, doc: document, router: fakeRouter(), loadPosthog: async () => null })
+
+        expect(mode).toBe('off')
+        expect(usageState()).toBe('off')
+    })
+
     it('debug: the events are kept in window.__usageEvents and the library is never loaded', async () => {
         const loadPosthog = vi.fn()
         const mode = await startUsageMeasurement({ env: { VITE_POSTHOG_KEY: 'project-key' }, storage: storageWith('debug'), win: window, doc: document, router: fakeRouter(), loadPosthog })

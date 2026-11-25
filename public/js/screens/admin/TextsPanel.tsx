@@ -13,6 +13,7 @@ import { TextRow, type RowDeps } from './TextRow'
 import { pendingOf, screensOf, visibleKeys, type Locale } from './model'
 import type { CrateDeps } from './useCrate'
 import type { IdentityDeps } from './useIdentity'
+import type { SwitchesDeps } from './useSwitches'
 import type { RecipesDeps } from './useRecipes'
 import type { Panel, PanelDeps } from './usePanel'
 
@@ -32,6 +33,8 @@ export interface PanelProps extends PanelDeps, RowDeps {
     recipes: RecipesDeps
     /** The identity of the app: the order of the menu, the titles of the tabs, the icon and the mark (F100; `published/identity`). */
     identity: IdentityDeps
+    /** The switches of the features: their storage and the server's second lock (F93; `published/site`). */
+    switches: SwitchesDeps
     /** Hands the person a file to keep (the download of «Texto em arquivo»); without it, the browser's own download. */
     saveFile?: (name: string, content: string) => void
     /** Leaves the account (the foot of the side menu); without it the entry is not drawn. */

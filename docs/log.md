@@ -2,6 +2,15 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 16:49] step — F93: o registro das funções, a porta que decide e a seção «Funções» do Painel (TASK-01)
+**Branch:** claude/f93-feature-switches
+
+TASK-01 da F93. **O registro das funções** (`public/js/features/registry.js`, só dados: o identificador e o `import()` do módulo) e **a porta** que decide (`public/js/services/features/featureGate.js`, pura; as peças reais em `featureWiring.js`): desligada, a porta devolve «nada» e nunca chama o `import()`. O que o CMS diz vem do leitor do site (`publishedSwitches()`): a cópia do navegador só desliga, «ligada» só vale lida agora, e sem leitura o estado é «desconhecida» com o motivo, nunca «desligada». Por chave: o Discogs pergunta ao servidor (desligada no CMS, o servidor nem é perguntado); a medição de uso segue o build e o CMS só a desliga, sem esperar a leitura; «Português para todos» fica fechada sem leitura.
+**A medição de uso** passa pela porta: o adaptador do PostHog só é alcançado pelo registro (o sensor `usageBehindThePort` mudou de dono: do `usageWiring.js` para o `registry.js`), e a chave desligada no CMS, lida ou na cópia, desliga na hora.
+**A seção «Funções» do Painel** (no casco do kit, peça própria como as outras): um cartão por chave com o que faz, onde aparece e o que a pessoa vê desligada; o estado em produção (ligada, desligada, «não foi possível ler»); ligar e desligar pedem confirmação e valem no salvar; no Discogs, a segunda trava visível (o que o servidor responde agora: ligado, desligado, não conseguiu ler, não respondeu) e «para quem» dito como do servidor. Grava `published/site` pelo `shared/data/PublishedSiteRepository.js` (uma transação, `rev` em sequência, o valor anterior em `previous`, quem salvou em `cmsWork/save_site`). **Nenhuma regra nova do banco:** `validSite` e `cmsWork` já cobrem (rascunho da F82, que o MJRP publica).
+**Decisão do agente, para o MJRP rever:** «Português para todos» aparece no Painel **sem ligar nem desligar nada**. A spec a previa fechada por padrão, mas o MJRP abriu o português a todos em 2026-11-23 (F81); ligá-la às telas como escrito fecharia o português em produção no dia da publicação. A chave do Discogs entra no registro sem módulo nesta tarefa (TASK-02 o traz).
+Conferido: vitest nos testes da porta, do repositório, da seção do Painel, da medição, de `test/architecture`, `test/i18n` e `test/shared` (124 arquivos, 1.755 testes).
+
 ## [2026-11-25 16:20] step — F100: o admin com identidade publicado em produção
 **Branch:** main
 

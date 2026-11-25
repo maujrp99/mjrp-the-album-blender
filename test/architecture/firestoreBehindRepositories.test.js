@@ -44,7 +44,7 @@ describe('one Firebase, and Firestore behind the repositories (UAT-14)', () => {
         const core = fs.readdirSync(DATA).filter(name => name.endsWith('.js')).sort()
 
         expect(core).toEqual(['BaseRepository.js', 'InventoryRepository.js', 'PlaylistRepository.js', 'PublishedContentRepository.js',
-            'PublishedContentSaveRepository.js', 'PublishedCrateRepository.js', 'PublishedIdentityRepository.js', 'PublishedRecipesRepository.js', 'SeriesRepository.js', 'SpotifyEnrichmentRepository.js', 'UserRankingRepository.js', 'batchTransaction.js', 'schemaVersion.js', 'store.js'])
+            'PublishedContentSaveRepository.js', 'PublishedCrateRepository.js', 'PublishedIdentityRepository.js', 'PublishedRecipesRepository.js', 'PublishedSiteRepository.js', 'SeriesRepository.js', 'SpotifyEnrichmentRepository.js', 'UserRankingRepository.js', 'batchTransaction.js', 'schemaVersion.js', 'store.js'])
         // F82: the CMS's published content has its instance (publishedContent.js) and, in a file only the Painel downloads,
         // the repository that saves (publishedContentWriter.js). It saves in one batch locked by the rules (shared/data/batchTransaction.js), so it
         // imports no SDK: firestoreStore.js is again the only file of the repositories that does (the judge of 2026-11-23, P2-1).
@@ -52,7 +52,7 @@ describe('one Firebase, and Firestore behind the repositories (UAT-14)', () => {
         // the Painel's save already has; only the Painel downloads them, and neither imports an SDK. F92: the recipes of the blend too
         // (PublishedRecipesRepository.js, publishedRecipes.js), in the same way.
         expect(listJs('repositories').sort()).toEqual(['repositories/firestoreStore.js', 'repositories/publishedContent.js',
-            'repositories/publishedContentWriter.js', 'repositories/publishedCrate.js', 'repositories/publishedIdentity.js', 'repositories/publishedRecipes.js', 'repositories/userRankings.js'])
+            'repositories/publishedContentWriter.js', 'repositories/publishedCrate.js', 'repositories/publishedIdentity.js', 'repositories/publishedRecipes.js', 'repositories/publishedSite.js', 'repositories/userRankings.js'])
         expect(offenders(listJs('repositories'), specifier => /firebase\/firestore/.test(specifier)).sort()).toEqual([
             'repositories/firestoreStore.js -> firebase/firestore'])
     })

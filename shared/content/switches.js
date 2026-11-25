@@ -71,3 +71,35 @@ export function switchValue(id, values) {
     if (!inList(id)) throw new Error(`switchValue: "${id}" is not a switch of the list`)
     return typeof values?.[id] === 'boolean' ? values[id] : SWITCHES[id].default
 }
+
+/** The version of the shape of `published/site`. */
+export const SITE_SCHEMA_VERSION = 1
+export const SITE_ID = 'site'
+
+/**
+ * What a save of the switches writes over the live document (the Painel, F93 REQ-01): every key of the list the
+ * live document already had (checked again) with the keys asked on top, the next `rev`, and in `previous` the
+ * earlier value of the keys this save changed (null when the key was not set). Keys asked with the value they
+ * already have change nothing.
+ * @param {Object|null} live - the stored document, or null when there is none
+ * @param {Object<string, boolean>} asked - the keys to set
+ * @returns {{ data: Object, changed: string[] }} `changed` is empty when the save would write nothing new
+ */
+export function buildSwitchesSave(live, asked) {
+    const checked = validateSwitches(asked)
+    if (checked.rejected.length > 0) {
+        throw new Error(`buildSwitchesSave: ${checked.rejected.map(({ key, reason }) => `${key} (${reason})`).join(', ')}`)
+    }
+    const before = validateSwitches(isPlainMap(live?.switches) ? live.switches : {}).values
+    const changed = Object.keys(checked.values).filter(key => before[key] !== checked.values[key])
+    const liveVersion = Number.isInteger(live?._schemaVersion) ? live._schemaVersion : 0
+    return {
+        data: {
+            _schemaVersion: Math.max(liveVersion, SITE_SCHEMA_VERSION),
+            rev: (Number.isInteger(live?.rev) ? live.rev : 0) + 1,
+            switches: { ...before, ...checked.values },
+            previous: Object.fromEntries(changed.map(key => [key, typeof before[key] === 'boolean' ? before[key] : null]))
+        },
+        changed
+    }
+}
