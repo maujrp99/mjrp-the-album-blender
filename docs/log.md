@@ -16,6 +16,15 @@ O que segue aberto nas outras, conferido e não mexido: F51 (o protótipo `album
 
 Conferido no git o que a trava de fim de sessão listava como «mesclada e ainda In Progress». **F88** (`Done`): a «Priorizada» pelo commit carimbado `a2a383e`; a TASK-04 pelo merge `9e26458` e pela publicação de 2026-11-21 19:41; cada REQ com `verified_by::` (testes de `test/shell/`, as reconferências do juiz, as capturas). **F94** (`Done`): a F83 em produção desde 2026-11-23 01:40 (`b36d2f1`); a foto da barra laranja deixou de ser precisa (o MJRP respondeu sem ela em 2026-11-22 13:38); cada REQ com `verified_by::` (`test/utils/screenPassage.test.js`, `reports/evidence/F94/proof.md`). Ficam abertas na `uat.md` as issues do juiz da F94 (UAT-325 a UAT-329). **F84**: TASK-03 marcada (o doctor lê o A2 sem achado; `79f767d`, `833bf91`). **F85**: TASK-04 marcada (`6909689`, `0a4d3a0`, a raiz conferida em produção). As duas são da via rápida e a trava do passo retroativo recusa o `Done` (a story sem `delivered_by`, `points_to` e critérios de aceite; o plano sem a declaração dos documentos; tarefas sem `rounds::`; na F85, os wireframes): ficou uma tarefa aberta em cada uma dizendo o que falta, e seguem `In Progress`. Nenhum aceite escrito; `priority.md` intocado. Sensores: `requirements_graph_check.py . --changed` sem contradição; `retro_step_check.py . --staged` e `sdd_shape_check.py .` passam. O doctor desta cópia está vermelho por causas anteriores a este trabalho (sem `node_modules` na cópia: lint, testes e build; o `## Now` atrasado; o kit do admin; pastas de evidência; a forma da `uat.md`).
 
+## [2026-11-25 10:12] review — mjrp-critiquing-architecture: F99, a fonte de ranking própria como dados (lang 1) · pode seguir, com correções antes da fatia 1
+
+**Branch:** claude/f99-architecture-critique
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md` · P0 0 · P1 8 · P2 4 · higiene 5 · quem julgou: agente separado.
+- O principal: a «equilibrada» escrita na proposta não é a do código (a 3ª regra da classe é morta, o desempate é pela lista base) e o teste dourado não nomeia a amostra; a amostra do Painel só tem popularidade.
+- Decisões do humano: o sinal «a sua nota» numa fonte publicada é de quem gera (como hoje) ou do dono, publicado para todos.
+- O ramo pedido era `review/f99-architecture-critique`; a trava de nomes de ramo só aceita `claude/fNN-…`, então foi renomeado. A reserva da sessão moveu o card da F99 de «Priorizada» para «Em andamento».
+
 ## [2026-11-25 10:07] decision — F99: as três decisões da fonte de ranking criada com IA
 **Branch:** main
 
