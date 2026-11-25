@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:07] step — os fechos de máquina das issues de agente que travavam três aceites
+**Branch:** wip/uat-machine-closures
+
+O MJRP devolveu pelo iPhone os aceites de F54, F63 e F73, travados por issues de agente. As 13 linhas (UAT-01, 07, 13, 26, 27, 188, 192, 201, 215, 217, 218, 224, 225) já estavam `fixed`; os 22 arquivos de teste delas rodaram verdes às 11:06 (246 testes), e o fecho «testes verdes» foi gravado na coluna de cada uma. F75 e F76: a escrita dos requisitos S-57 e S-58 (pronta, guardada em `_backups/`) conta como o aceite, que é dele. F80 segue travada pela UAT-237 (conserto de tela e juiz).
+
 ## [2026-11-25 11:05] review — reconferência visual independente da F99 slice 1: nenhuma tela muda (pass, p0 0)
 
 **Branch:** claude/f99-source-language
