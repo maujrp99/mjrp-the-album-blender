@@ -34,3 +34,10 @@ export const onContentState = (listener) => reader.onState(listener)
 
 /** The switches read from the CMS, or what the copy turned off (F93 decides what each one does). */
 export const publishedSwitches = () => reader.switches()
+
+/**
+ * A feature with a switch came down with its own words (F93): its English joins the reserve the published texts are checked
+ * against, and what was read is checked again, so a text the owner published for one of them shows.
+ * @param {Record<string, string>} english - key -> the English of the feature
+ */
+export const extendPublishedReserve = (english) => reader.extendReserve(english)

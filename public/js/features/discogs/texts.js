@@ -4,8 +4,9 @@
  * every visitor downloads; they come down with the module of the feature now, which registers them when it arrives
  * (features/discogs/index.js). With the feature off none of these words is in the browser.
  *
- * Not in the Painel's «Textos» for now: the Painel edits the site's own dictionaries, and the site's reader checks a published
- * text against the English of those; a text of a feature needs its own way there.
+ * The owner edits them in the Painel's «Textos» like any other text: the Painel, which is the administrator's alone, loads
+ * this dictionary always (screens/admin/panelCode.ts); the site loads it only with the feature on, and then puts what was
+ * published over it (services/content/contentWiring.js, `extendPublishedReserve`).
  */
 import { discogsValues } from '../../i18n/pt/discogsValues.js'
 

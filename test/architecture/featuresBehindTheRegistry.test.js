@@ -67,8 +67,9 @@ describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
         // a screen may name the SHAPE of the pieces (`import type`, which leaves no code behind); nothing else of the module
         const codeImports = (file) => [...read(file).replace(/^import type [^\n]*$/gm, '').matchAll(/(?:import\s+(?:[^'"]*?\sfrom\s+)?|import\s*\(\s*)['"]([^'"]+)['"]/g)].map(match => match[1])
         const reaching = outside.filter(file => file !== REGISTRY).flatMap(file => codeImports(file).filter(specifier => toModule(specifier, file)).map(specifier => `${file} -> ${specifier}`))
-        expect(reaching).toEqual([])
-        expect(offenders(outside, (specifier, file) => toModule(specifier, file) && file !== REGISTRY && !/\/pieces$/.test(specifier))).toEqual([])
+        // the Painel, which only the administrator downloads, reads the DICTIONARY of the feature so its texts stay editable (panelCode.ts); nothing else
+        expect(reaching).toEqual(['screens/admin/panelCode.ts -> ../../features/discogs/texts.js'])
+        expect(offenders(outside, (specifier, file) => toModule(specifier, file) && file !== REGISTRY && !/\/pieces$/.test(specifier) && file !== 'screens/admin/panelCode.ts')).toEqual([])
         expect(read(REGISTRY)).toMatch(/import\(\s*'\.\/discogs\/index\.js'\s*\)/)
         expect(listJs('features/discogs').sort()).toEqual(['features/discogs/InventoryValueService.js', 'features/discogs/index.js', 'features/discogs/keptReadings.js', 'features/discogs/parts.js', 'features/discogs/pieces.tsx', 'features/discogs/readValue.js', 'features/discogs/runTexts.js', 'features/discogs/serverLock.js', 'features/discogs/texts.js', 'features/discogs/valueBodies.tsx', 'features/discogs/valueRun.js'])
     })
@@ -106,7 +107,7 @@ describe('a feature with a switch lives behind one gate (F93, NFR-03)', () => {
         const naming = appFiles()
             .filter(file => !file.startsWith(DISCOGS) && !file.startsWith('i18n/en/') && !file.startsWith('i18n/pt/') && !file.startsWith('ui/admin-kit/'))
             .filter(file => /discogs/i.test(codeOf(read(file))))
-            .filter(file => ![REGISTRY, GATE, WIRING, 'api/valueApi.js', 'services/inventory/inventoryValueWiring.js', 'services/inventory/GatedInventoryValues.js', 'screens/admin/SwitchesSection.tsx', 'screens/admin/switchesStore.ts', 'screens/admin/useSwitches.ts', 'screens/admin/adminPanel.ts'].includes(file))
+            .filter(file => ![REGISTRY, GATE, WIRING, 'api/valueApi.js', 'services/inventory/inventoryValueWiring.js', 'services/inventory/GatedInventoryValues.js', 'screens/admin/SwitchesSection.tsx', 'screens/admin/switchesStore.ts', 'screens/admin/useSwitches.ts', 'screens/admin/adminPanel.ts', 'screens/admin/panelCode.ts'].includes(file))
         expect(naming.sort()).toEqual([...DISCOGS_STILL_OUTSIDE].sort())
     })
 })

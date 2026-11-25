@@ -18,6 +18,6 @@ PASS  OFF: the server was not even asked
 PASS  OFF: «Discogs» is in no JavaScript and no HTML the browser downloaded, but for the words listed below
 PASS  the content policy of the page blocked nothing the app asked for
 19 of 19 passed
-the files of the feature in this build: /assets/index-BbNsKCRi.js, /assets/serverLock-BOF3yk_2.js
+the files of the feature in this build: /assets/index-DbQlzmbC.js, /assets/texts-KbX4P1U3.js, /assets/serverLock-DNejcsHm.js
 OFF: the scripts and pages downloaded: 32; the words with «discogs» still in them: discogs (/assets/main.js) · discogsValues (/assets/index.js) · discogsValues (/assets/main.js)
-hosts outside this machine the pages asked for, all refused: fonts.googleapis.com
+hosts outside this machine the pages asked for, all refused: fonts.googleapis.com, www.google.com

@@ -15,10 +15,13 @@ import { InventoryValueService } from './InventoryValueService.js'
 import { readingWrites } from './keptReadings.js'
 import { registerTexts } from '../../i18n/t.js'
 import { en, pt } from './texts.js'
+import { extendPublishedReserve } from '../../services/content/contentWiring.js'
 
 // the words of the feature, in the two languages: here before anything of it is drawn
 registerTexts('en', en)
 registerTexts('pt', pt)
+// and what the owner published for them in the Painel goes over them, as over any text of the site
+extendPublishedReserve(en)
 
 /** What the feature draws on the screens (stores/featureModules.js hands it to them). */
 export { pieces } from './pieces.tsx'

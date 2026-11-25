@@ -31,6 +31,7 @@ import { getContentState, onContentState } from '../../services/content/contentW
 import { PanelShell, type PanelProps } from './PanelShell'
 import { searchAlbums } from './appleAlbums'
 import { contentStore, type ContentRepository } from './contentStore'
+import { panelEnglish, panelPortuguese } from './panelCode'
 import { crateStore, type CrateRepository } from './crateStore'
 import { recipesStore, type RecipesRepository } from './recipesStore'
 import { identityStore, type IdentityRepository } from './identityStore'
@@ -89,8 +90,8 @@ function panelProps(): PanelProps {
     const store = contentStore({
         repository: (): Promise<ContentRepository> => contentWriter(),
         uid: () => AuthService.getCurrentUser()?.uid ?? '',
-        // The site's own dictionaries only: the Painel's words (admin.*) are not edited here in this iteration (the site's reader knows the site's keys alone)
-        code: { en, pt },
+        // The site's dictionaries and the dictionary of each feature with a switch (panelCode.ts); the Painel's own words (admin.*) are not edited here in this iteration
+        code: { en: panelEnglish, pt: panelPortuguese },
         readDocument: readTextsDocument,
     })
     const ports = albumBlenderPorts({
