@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:56] review — F100: reconferência visual independente do Painel no casco do kit: não passa (fail), 0 P0 · 6 P1 · 1 P2
+**Branch:** claude/f100-admin-identity-kit
+
+O juiz (agente que não construiu) comparou o build de 7cc92f0 com o protótipo aprovado `design/proposals/f100-admin/prototype-v1.html`, em português, escuro, a 1280 e 390, Chromium e WebKit, com Apple, Spotify e o Firebase de produção bloqueados ou respondidos por dublê. O que o Painel já fazia continua funcionando nas quatro combinações (Textos lado a lado, busca, aprovar um, os selecionados e todos de uma tela, o conflito, Receitas; a Caixa abre). A aparência das telas novas diverge do aprovado: issues UAT-330 a UAT-336, `fixing (F100)`; a UAT-335 pede decisão do MJRP (o que foi aprovado e não entrou). O sensor medido não rodou: o config visual do projeto não tem cenário do Painel. Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f100.md`; evidência: `reports/evidence/F100/recheck/`.
+
 ## [2026-11-25 11:45] review — F100: a reconferência visual independente começou
 **Branch:** claude/f100-admin-identity-kit
 
