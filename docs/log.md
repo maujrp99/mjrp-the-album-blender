@@ -2,6 +2,14 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0024, o conteúdo publicado do CMS no Firestore · pode ir ao aceite, com dois P1
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0024.md` · P0 0 · P1 2 · P2 3 · higiene 4 · quem julgou: agente separado.
+- O principal: quem grava, a sequência `rev` e as regras no emulador estão como escrito; no site, a leitura dos interruptores que falha fica igual a «não existe», e a ADR não diz o que um leitor antigo faz com uma forma mais nova, que é o que a emenda da F99 vai estrear (achados 2, 3 e 5 vão para a emenda).
+- Decisões do humano: nenhuma pergunta nova. O aceite é do MJRP (segurança e produto).
+
 ## [2026-11-25 10:48] review — mjrp-critiquing-architecture: ADR-0023, as telas do site em React e TypeScript · pode ir ao aceite, com um P1 que é do MJRP
 
 **Branch:** wip/adr-critiques-0018-0024
