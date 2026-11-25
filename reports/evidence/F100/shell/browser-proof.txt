@@ -1,0 +1,123 @@
+PASS chromium 1280 /admin is the overview, on the kit's shell, with the whole menu in the prototype's order — Overview | Texts as a file (.md) | Identity and brand | Icon and tab | Top and menu | Texts | Crate | Blend recipes | Switches · later
+PASS chromium 1280 the overview says what waits for the owner — Waiting for you
+
+1328 Portuguese texts to approve.
+
+Albums
+187
+Blend
+73
+Coming soon
+9
+Export window
+18
+Spotify export window
+54
+Export reports (both services)
+3
+Apple Music export report
+33
+Inventory
+308
+Notices
+54
+Questions and confirmations
+29
+Playlists
+68
+Saved playlists
+86
+Menu and frame
+124
+Create
+138
+Shared pieces
+144
+Approve in Texts →
+PASS chromium 1280 /admin/file opens its section, marked in the menu, with no sideways scroll — Texts as a file (.md)
+PASS chromium 1280 /admin/identity opens its section, marked in the menu, with no sideways scroll — Identity and brand
+PASS chromium 1280 /admin/tab opens its section, marked in the menu, with no sideways scroll — Icon and tab
+PASS chromium 1280 /admin/menu opens its section, marked in the menu, with no sideways scroll — Top and menu
+PASS chromium 1280 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts · 1328
+PASS chromium 1280 /admin/crate opens its section, marked in the menu, with no sideways scroll — Crate
+PASS chromium 1280 /admin/recipes opens its section, marked in the menu, with no sideways scroll — Blend recipes
+PASS chromium 1280 identity: a name typed is «not saved», with «Discard» on
+PASS chromium 1280 identity: the save goes through after the confirmation
+PASS chromium 1280 tab: the sample of the tab follows what is typed
+PASS chromium 1280 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
+PASS chromium 1280 menu: the bar sample reads the name being typed
+PASS chromium 1280 menu: the saved name is on the app's own bar — Create
+Albums
+Blend
+Playlists
+Shelf
+⟲
+PASS chromium 1280 file: the download is the file of texts, with the names just saved — 199317 characters
+PASS chromium 1280 file: a file that is not the file of texts is not sent
+PASS chromium 1280 file: the review shows the text that changes and refuses the key the site does not have — shell.phone.tabInventory · English
+ON THE SITE NOWShelf
+IN THE FILEInventory, from the file
+PASS chromium 1280 file: what is brought in is «not saved» until the owner saves
+PASS chromium 1280 file: the save puts it live
+PASS chromium 1280 no console error; Apple and Spotify never asked
+PASS chromium 390 /admin is the overview, on the kit's shell, with the whole menu in the prototype's order — Overview | Texts as a file (.md) | Identity and brand | Icon and tab | Top and menu | Texts | Crate | Blend recipes | Switches · later
+PASS chromium 390 the overview says what waits for the owner — Waiting for you
+
+1328 Portuguese texts to approve.
+
+Albums
+187
+Blend
+73
+Coming soon
+9
+Export window
+18
+Spotify export window
+54
+Export reports (both services)
+3
+Apple Music export report
+33
+Inventory
+308
+Notices
+54
+Questions and confirmations
+29
+Playlists
+68
+Saved playlists
+86
+Menu and frame
+124
+Create
+138
+Shared pieces
+144
+Approve in Texts →
+PASS chromium 390 on the phone the menu is a drawer the «Menu» button opens
+PASS chromium 390 an entry of the drawer opens its section at its own address
+PASS chromium 390 /admin/file opens its section, marked in the menu, with no sideways scroll — Texts as a file (.md)
+PASS chromium 390 /admin/identity opens its section, marked in the menu, with no sideways scroll — Identity and brand
+PASS chromium 390 /admin/tab opens its section, marked in the menu, with no sideways scroll — Icon and tab
+PASS chromium 390 /admin/menu opens its section, marked in the menu, with no sideways scroll — Top and menu
+PASS chromium 390 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts · 1328
+PASS chromium 390 /admin/crate opens its section, marked in the menu, with no sideways scroll — Crate
+PASS chromium 390 /admin/recipes opens its section, marked in the menu, with no sideways scroll — Blend recipes
+PASS chromium 390 identity: a name typed is «not saved», with «Discard» on
+PASS chromium 390 identity: the save goes through after the confirmation
+PASS chromium 390 tab: the sample of the tab follows what is typed
+PASS chromium 390 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
+PASS chromium 390 menu: the bar sample reads the name being typed
+PASS chromium 390 menu: the saved name is on the app's own bar — CreateAlbumsBlendPlaylistsShelf⟲
+PASS chromium 390 file: the download is the file of texts, with the names just saved — 199317 characters
+PASS chromium 390 file: a file that is not the file of texts is not sent
+PASS chromium 390 file: the review shows the text that changes and refuses the key the site does not have — shell.phone.tabInventory · English
+ON THE SITE NOWShelf
+IN THE FILEInventory, from the file
+PASS chromium 390 file: what is brought in is «not saved» until the owner saves
+PASS chromium 390 file: the save puts it live
+PASS chromium 390 no console error; Apple and Spotify never asked
+
+44 of 44 passed
