@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 14:00] review — F100: a segunda reconferência visual não passa (0 P0 · 1 P1 · 2 P2)
+**Branch:** claude/f100-admin-identity-kit
+
+O juiz (um agente que não construiu) reconferiu o Painel no casco do kit sobre 485861a, no site construído, Chromium e WebKit a 1280 e 390, com o dublê do banco e Apple e Spotify bloqueados. Os seis P1 da primeira passada estão consertados e tudo da UAT-335 entrou e funciona; o que o Painel já fazia continua (Textos lado a lado, busca, aprovar um, selecionados e todos, conflito, Caixa, Receitas). UAT-330, 331, 332, 333, 334 e 336 fechadas por recheck independente; a UAT-335 fica com o MJRP. **Novo:** UAT-337 (P1): o ícone da aba some em todas as telas do app e na página de entrada, porque o código aponta `/favicon.png`, que o site construído não tem; UAT-338 (P2): diferenças pequenas de forma; UAT-339 (P2): as lacunas declaradas, para o MJRP decidir. Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f100-2.md`; evidência: `reports/evidence/F100/recheck-2/`.
+
 ## [2026-11-25 13:51] review — F100: a segunda reconferência visual independente começou
 **Branch:** claude/f100-admin-identity-kit
 
