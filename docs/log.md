@@ -2,6 +2,14 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 20:06] decision — F101: a opção A, com o índice interno no formato da B; F99 e F93 vão à produção
+**Branch:** main
+
+O MJRP, sobre o comparador de Textos (F101) e a publicação: «1. Podemos ir com A, mas com o menu interno no formato do print (B)? 2. pode 3. sim , publica pls». O print mostrava o índice «Nesta área» da opção B: uma lista vertical com um ponto laranja por tela, ligados por uma linha, e a contagem de textos à direita (Criar 138, Álbuns 187, Mistura 73, Playlists 68, Playlists salvas 86, Acervo 308, Em breve 9).
+1. F101: vai a opção A (a lista ao lado, por área), com a lista desenhada no formato do índice da B. Uma nova versão do protótipo mostra isso antes da aprovação final.
+2. «Só os que aguardam você» passa a contar todas as telas.
+3. O servidor (rota da IA da F99, segunda trava do Discogs da F93) e o site vão à produção a partir da `main` (43799c0); depois o MJRP publica as regras do banco (`published/sources` e as das chaves).
+
 ## [2026-11-25 18:37] review — F93: a reconferência visual independente passa (0 P0, 0 P1, 2 P2: UAT-345 e UAT-346)
 **Branch:** claude/f93-feature-switches
 
