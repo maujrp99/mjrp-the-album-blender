@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:25] step — F94: a janela do álbum abre com a capa voando, o texto depois e opaca desde o começo (UAT-328)
+
+**Branch:** fix/f94-transition-fixes
+
+Ao abrir (`public/js/ui/albumWindow/growFromCover.ts`): uma cópia da capa da janela voa da capa tocada até o lugar dela, o texto entra depois do primeiro terço (35 %, o número do protótipo) e o fundo escurece pela cor em vez de esmaecer com a janela dentro (no celular a lista de faixas aparecia por cima da grade). Teste: `test/ui/albumWindow/growFromCover.test.ts`. Prova no navegador (Chromium e WebKit, 1280 e 390, hosts de fora bloqueados): `reports/evidence/F94/fixes/proof.txt`, que também prova UAT-325, 326 e 329. Peso remedido pela regra (`scripts/bundle-budget.json`, `//f94-fixes`). Suíte: 445 arquivos, 6166 testes passam. UAT-327 (o esqueleto em 150 ms) segue aberta.
+
 ## [2026-11-25 10:17] step — F94: o fogo da barra corre uma vez só, e a linha sob o menu fala da tela de destino (UAT-326, UAT-329)
 
 **Branch:** fix/f94-transition-fixes

@@ -3,7 +3,7 @@
  * the cover is the last touch, remembered at the start of the app (utils/tapOrigin.js). With «reduce motion», nothing moves.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { growOut, shrinkBack } from '../../../public/js/ui/albumWindow/growFromCover'
+import { growOut, shrinkBack, TEXT_AFTER } from '../../../public/js/ui/albumWindow/growFromCover'
 import { rememberTaps, tappedImage, forgetTaps } from '../../../public/js/utils/tapOrigin.js'
 import { MOTION } from '../../../public/js/utils/motion.js'
 
@@ -69,3 +69,86 @@ describe('the album window grows out of the cover (F94)', () => {
         expect(tappedImage(now + 100)).toBeNull()
     })
 })
+
+describe('as the window opens, the cover flies, the text comes later and the window is opaque (F94, UAT-328)', () => {
+    interface Play { on: Element; frames: Keyframe[]; options: KeyframeAnimationOptions; end: () => void }
+    let played: Play[]
+    let panel: HTMLElement
+    let touched: HTMLElement
+    let place: HTMLElement
+    const by = (pick: (play: Play) => boolean) => played.filter(pick)
+
+    beforeEach(() => {
+        played = []
+        window.matchMedia = vi.fn(() => ({ matches: false })) as unknown as typeof window.matchMedia
+        HTMLElement.prototype.animate = function (this: Element, frames: Keyframe[], options: KeyframeAnimationOptions) {
+            let end = () => { }
+            const finished = new Promise<void>(resolve => { end = resolve })
+            played.push({ on: this, frames, options, end })
+            return { finished } as unknown as Animation
+        } as unknown as typeof HTMLElement.prototype.animate
+        HTMLElement.prototype.getAnimations = () => []
+        document.body.innerHTML = `<button id="card"><img id="touched" alt=""></button>
+            <div class="modal-overlay" id="shade"><div id="panel">
+                <div id="bar">Album</div>
+                <div id="head" class="modal-header"><div id="place"><img alt=""></div><div id="details">Title</div><button id="x">x</button></div>
+                <div id="tracks">tracks</div>
+            </div></div>`
+        panel = document.getElementById('panel')!
+        touched = document.getElementById('touched')!
+        place = document.getElementById('place')!
+        document.getElementById('shade')!.getBoundingClientRect = () => rect(0, 0, 1000, 700)
+        panel.getBoundingClientRect = () => rect(100, 50, 800, 600)
+        touched.getBoundingClientRect = () => rect(140, 300, 160, 160)
+        place.getBoundingClientRect = () => rect(124, 74, 128, 128)
+    })
+    afterEach(() => {
+        delete (HTMLElement.prototype as { animate?: unknown }).animate
+        delete (HTMLElement.prototype as { getAnimations?: unknown }).getAnimations
+        delete (window as { matchMedia?: unknown }).matchMedia
+        document.body.innerHTML = ''
+    })
+
+    it('a copy of the window\'s cover flies from the cover touched to its place, over the window, in the 280 ms of the growth; the two real covers are out of sight', async () => {
+        growOut(panel, touched)
+        const copy = document.querySelector<HTMLElement>('#shade > [aria-hidden="true"]')!
+        expect(copy.style.left).toBe('124px')
+        expect(copy.style.top).toBe('74px')
+        expect(copy.style.width).toBe('128px')
+        expect(copy.style.pointerEvents).toBe('none')
+        const [flight] = by(play => play.on === copy)
+        expect(flight.frames).toEqual([{ transform: 'translate(16px, 226px) scale(1.25)' }, { transform: 'none' }])
+        expect(flight.options).toMatchObject({ duration: MOTION.window.in, easing: MOTION.window.inEase })
+        expect(place.style.visibility).toBe('hidden')
+        expect(touched.style.visibility).toBe('hidden')
+
+        flight.end()
+        await Promise.resolve()
+        expect(document.querySelector('#shade > [aria-hidden="true"]')).toBeNull()
+        expect(place.style.visibility).toBe('')
+        expect(touched.style.visibility).toBe('')
+    })
+
+    it('the text of the window (all of it but the cover) comes in after the first third', () => {
+        growOut(panel, touched)
+        const text = by(play => 'opacity' in play.frames[0])
+        expect(text.map(play => play.on.id).sort()).toEqual(['bar', 'details', 'tracks', 'x'])
+        expect(text[0].frames).toEqual([{ opacity: 0 }, { opacity: 0, offset: TEXT_AFTER }, { opacity: 1 }])
+        expect(TEXT_AFTER).toBeGreaterThanOrEqual(1 / 3)
+        expect(text[0].options).toMatchObject({ duration: MOTION.window.in })
+    })
+
+    it('the shade darkens the page by its colour and never fades the window with it: the window is opaque from the first frame', () => {
+        const shade = document.getElementById('shade')!
+        const fadeIn = { cancel: vi.fn() }
+        vi.stubGlobal('CSSTransition', class { })
+        shade.getAnimations = () => [fadeIn as unknown as Animation]
+        growOut(panel, touched)
+        expect(fadeIn.cancel).toHaveBeenCalled()
+        const [darkening] = by(play => play.on === shade)
+        expect(darkening.frames[0]).toMatchObject({ backgroundColor: 'rgba(0, 0, 0, 0)' })
+        expect(played.some(play => (play.on === shade || play.on === panel) && 'opacity' in play.frames[0])).toBe(false)
+        vi.unstubAllGlobals()
+    })
+})
+
