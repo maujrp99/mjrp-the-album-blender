@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:52] review — F99: conserto do juiz no `uat.md` (caminhos de evidência de outras issues voltam ao que eram)
+**Branch:** claude/f99-chat-and-recipes
+
+Ao renomear as capturas da reconferência da F99, a troca de nomes do juiz alcançou, por engano, os caminhos de evidência de 11 linhas antigas do `docs/specs/uat.md` (issues da F100). Este commit devolve essas linhas ao texto de antes; ficam só as quatro linhas novas (UAT-340 a UAT-343).
+
 ## [2026-11-25 17:49] review — F99: a reconferência visual da tela do chat e das receitas com fonte própria passa (0 P0 · 0 P1 · 4 P2)
 **Branch:** claude/f99-chat-and-recipes
 
