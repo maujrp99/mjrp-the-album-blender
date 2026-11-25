@@ -8,6 +8,7 @@ import { admin as adminPt } from '../../../public/js/i18n/pt/admin.js'
 import { registerTexts, t, tPlural } from '../../../public/js/i18n/t.js'
 import { richTexts } from '../../../public/js/screens/admin/richTexts'
 import type { PanelProps, SiteState } from '../../../public/js/screens/admin/TextsPanel'
+import { TEXTS_PATH } from '../../../public/js/screens/admin/TextsPanel'
 import type { SearchAnswer } from '../../../public/js/screens/admin/appleAlbums'
 import type { Album, Sides } from '../../../public/js/screens/admin/crateModel'
 import { fixedCrateOf } from '../../../public/js/screens/admin/fixedCrate'
@@ -84,8 +85,8 @@ export function fakeStore(options: FakeOptions = {}): FakeStore {
     return store
 }
 
-export function memoryNavigation(start = ''): KitNavigation & { went: Array<KitLocation & { replace?: boolean }> } {
-    let where: KitLocation = { path: start }
+export function memoryNavigation(start: KitLocation = { path: '' }): KitNavigation & { went: Array<KitLocation & { replace?: boolean }> } {
+    let where: KitLocation = start
     const listeners = new Set<() => void>()
     const went: Array<KitLocation & { replace?: boolean }> = []
     return {
@@ -191,7 +192,8 @@ export function fakeRecipes(options: RecipesOptions = {}): { store: FakeRecipes;
 export interface PropsOptions extends FakeOptions {
     crate?: CrateOptions
     recipes?: RecipesOptions
-    section?: PanelProps['section']
+    /** The section the Painel opens on (the address's); without it, the texts of `screen`. */
+    section?: 'crate' | 'recipes' | 'switches' | ''
     site?: SiteState
     translate?: (ask: TranslateAsk) => Promise<KitResult<string>>
     reason?: () => TranslateReason
@@ -204,7 +206,7 @@ export interface PropsOptions extends FakeOptions {
 export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes } } {
     const store = fakeStore(options)
     const translate = options.translate ?? (async (ask) => ({ ok: true as const, value: `[${ask.target}] ${ask.text}` }))
-    const navigation = memoryNavigation(options.screen ?? 'albums')
+    const navigation = memoryNavigation(options.section === undefined ? { path: TEXTS_PATH, itemId: options.screen ?? 'albums' } : { path: options.section })
     const ports = albumBlenderPorts({
         store, navigation, pages: [{ label: '/start', href: '/start' }],
         translate: (text, target) => translate({ text, target, kind: 'plain' }),
@@ -212,7 +214,7 @@ export function panelProps(options: PropsOptions = {}): PanelProps & { store: Fa
     })
     return {
         store, ports, translate, check, went: navigation.went, guardLeave: options.guardLeave,
-        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), section: options.section,
+        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes),
         kindOf: (key) => (key === 'start.lead' ? 'rich' : 'plain'),
         siteState: options.siteState ?? (() => options.site ?? { source: 'published', reason: 'read', rejected: [] }),
         onSiteState: options.onSiteState,

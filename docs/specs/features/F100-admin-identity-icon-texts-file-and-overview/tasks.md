@@ -7,7 +7,7 @@
 - [x] o protótipo do Painel no casco do kit, com as telas novas, num comparador, aprovado pelo MJRP · evidência: design/proposals/f100-admin/prototype-v1.html; info-arch.md § Protótipos aprovados; «2. aprovado» (2026-11-24 21:40)
 
 ## Implementation
-- [ ] TASK-01 o Painel no casco do kit, com as seções de hoje, sem perder o que já faz · implements:: REQ-01
+- [x] TASK-01 o Painel no casco do kit, com as seções de hoje, sem perder o que já faz · implements:: REQ-01 · commit: «feat(F100): o Painel no casco do kit do admin» (ramo claude/f100-admin-identity-kit) · evidência: test/screens/admin/{TextsPanel,CratePanel,RecipesPanel}.test.tsx, adapter.test.ts · falta: a conferência no navegador, «Sair» no pé do menu (ADM-02, desenhado e não ligado: a saída mora em `shell/`, que só o `app.js` importa), «Última publicação» (OVW-02, sem lugar que a guarde) e «Descartar · Salvar» na barra do topo (ADM-04: o kit não dá esse lugar; ficam na seção)
 - [ ] TASK-02 Identidade e marca · implements:: REQ-02
 - [ ] TASK-03 Ícone e aba · implements:: REQ-03
 - [ ] TASK-04 Texto em arquivo (.md) · implements:: REQ-04

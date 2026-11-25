@@ -293,3 +293,17 @@
     .rcp-pvr { grid-template-columns: 22px minmax(0, 1fr) max-content; }
     .rcp-pvr .b { display: none; }
 }
+
+/* The Painel on the kit's shell (F100): the kit draws the side menu and the top bar; the root no longer lays out a rail. */
+.cms { display: block; }
+/* Each section of the Painel says its own «Tudo salvo · Descartar · Salvar» (the kit's content is empty here), and the app has one theme. */
+.cms .ak-top > .ak-savest, .cms .ak-top > .ak-btn:not(.ak-menu-btn) { display: none; }
+/* «Funções · depois»: in the menu and in the overview, dimmed. */
+.cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
+.cms .ak-side-end .cms-who { padding: 0 8px 6px; }
+.cms-foot-lnk { display: flex; align-items: center; min-height: 36px; padding: 6px 10px; border: 0; border-radius: var(--ak-radius); background: none; color: inherit; font-weight: 600; font-size: 13.5px; text-align: left; text-decoration: none; cursor: pointer; }
+.cms-foot-lnk:hover { background: var(--ak-panel-2); }
+.cms-wait { display: grid; gap: 8px; margin-bottom: 14px; padding: 14px; background: var(--ak-panel); border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-wait > b { font: 600 16px var(--ak-display); }
+.cms-wait > p { color: var(--ak-soft); }
+.cms-wait .cms-lnk { justify-self: start; }

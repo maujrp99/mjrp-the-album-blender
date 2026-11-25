@@ -5,7 +5,7 @@
  * saving, saved, failed with the reason, and the conflict with another device; the changes kept between the sections.
  */
 import { describe, it, expect, afterEach } from 'vitest'
-import { TextsPanel, type PanelProps, type Section } from '../../../public/js/screens/admin/TextsPanel'
+import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
 import type { CrateRead, CrateSaveAnswer } from '../../../public/js/screens/admin/crateStore'
 import { PREVIEW_KEY, setLocale } from '../../../public/js/i18n/t.js'
 import { renderScreen, type RenderedScreen } from '../../support/renderScreen'
@@ -15,10 +15,8 @@ let open: RenderedScreen | null = null
 afterEach(async () => { await open?.leave(); open = null; window.localStorage.removeItem(PREVIEW_KEY); await setLocale('en') })
 
 async function show(options: PropsOptions = {}) {
-    let where: Section = 'crate'
-    const section = options.section ?? { where: () => where, go: (next: Section) => { where = next }, listen: () => () => {} }
-    const props = panelProps({ ...options, section })
-    open = await renderScreen<PanelProps>(TextsPanel, props, { screen: 'admin' })
+    const props = panelProps({ section: 'crate', ...options })
+    open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
     const app = open.app
     const act = open.act
     const click = (selector: string) => act(() => { (app.querySelector(selector) as HTMLElement).click() })
@@ -33,11 +31,12 @@ async function show(options: PropsOptions = {}) {
 }
 
 describe('the menu of the Painel', () => {
-    it('has «Crate» beside «Texts», «Switches · later» turned off and «Blend recipes» last, as the prototype (F92, UAT-322)', async () => {
+    it('is the side menu of the kit: the overview, «Texts», «Crate», «Blend recipes» and «Switches · later» last, as the prototype (F100, REQ-01)', async () => {
         const { app } = await show()
-        const entries = [...app.querySelectorAll('.cms-rail .cms-navb')].map((button) => `${button.textContent}${(button as HTMLButtonElement).disabled ? ' (off)' : ''}`)
-        expect(entries).toEqual(['Texts', 'Crate', 'Switches · later (off)', 'Blend recipes'])
-        expect(app.querySelector('.cms-navb[aria-current="page"]')?.textContent).toBe('Crate')
+        const entries = [...app.querySelectorAll('.ak-nav a')].map((entry) => entry.textContent)
+        // «Texts» carries how many Portuguese texts wait for the owner (ADM-08)
+        expect(entries).toEqual(['Overview', 'Texts · 2', 'Crate', 'Blend recipes', 'Switches · later'])
+        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Crate')
         expect(app.querySelector('h1')?.textContent).toBe("The Album Blender's crate")
     })
 
@@ -45,7 +44,7 @@ describe('the menu of the Painel', () => {
         window.localStorage.setItem(PREVIEW_KEY, 'pt') // Portuguese is open to who asked to preview it
         expect(await setLocale('pt')).toBe(true)
         const { app, text } = await show()
-        expect(app.querySelector('.cms-navb[aria-current="page"]')?.textContent).toBe('Caixa')
+        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Caixa')
         expect(app.querySelector('h1')?.textContent).toBe('Caixa do The Album Blender')
         expect(text('[data-side="a"] [data-count-tag]')).toBe('6 álbuns · de 6 a 10')
         expect(app.textContent).not.toMatch(/disco/i)
@@ -57,9 +56,9 @@ describe('the menu of the Painel', () => {
         expect(unsaved!()).toBe(false)
         await click(`${row(2)} [data-act="up"]`)
         expect(unsaved!()).toBe(true)
-        await click('[data-section="texts"]')
+        await click('.ak-nav a[href="/admin/texts"]')
         expect(app.querySelector('h1')?.textContent).toBe('Texts')
-        await click('[data-section="crate"]')
+        await click('.ak-nav a[href="/admin/crate"]')
         expect(ids('a')).toBe('2 1 3 4 5 6')
     })
 })

@@ -6,7 +6,7 @@
  * on a sample album, and the new recipe born hidden at the end.
  */
 import { describe, it, expect, afterEach } from 'vitest'
-import { TextsPanel, type PanelProps, type Section } from '../../../public/js/screens/admin/TextsPanel'
+import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
 import { PREVIEW_KEY, setLocale } from '../../../public/js/i18n/t.js'
 import { readRecipesDocument } from '../../../shared/content/recipes.js'
 import { codeRecipesShape } from '../../../public/js/algorithms/recipeCatalog.js'
@@ -17,10 +17,8 @@ let open: RenderedScreen | null = null
 afterEach(async () => { await open?.leave(); open = null; window.localStorage.removeItem(PREVIEW_KEY); await setLocale('en') })
 
 async function show(options: PropsOptions = {}) {
-    let where: Section = 'recipes'
-    const section = { where: () => where, go: (next: Section) => { where = next }, listen: () => () => {} }
-    const props = panelProps({ ...options, section })
-    open = await renderScreen<PanelProps>(TextsPanel, props, { screen: 'admin' })
+    const props = panelProps({ section: 'recipes', ...options })
+    open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
     const app = open.app
     const act = open.act
     const click = (selector: string) => act(() => { (app.querySelector(selector) as HTMLElement).click() })
@@ -60,7 +58,7 @@ describe('the list that is read', () => {
         window.localStorage.setItem(PREVIEW_KEY, 'pt')
         expect(await setLocale('pt')).toBe(true)
         const { app } = await show()
-        expect(app.querySelector('.cms-navb[aria-current="page"]')?.textContent).toBe('Receitas da Mistura')
+        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Receitas da Mistura')
         expect(app.textContent).not.toMatch(/disco/i)
     })
 })

@@ -25,7 +25,7 @@ import { contentWriter } from '../../services/content/adminContent.js'
 import { crateWriter, entryPageHtml } from '../../services/content/adminCrate.js'
 import { recipesWriter } from '../../services/content/adminRecipes.js'
 import { getContentState, onContentState } from '../../services/content/contentWiring.js'
-import { TextsPanel, type PanelProps, type Section } from './TextsPanel'
+import { PanelShell, type PanelProps } from './PanelShell'
 import { searchAlbums } from './appleAlbums'
 import { contentStore, type ContentRepository } from './contentStore'
 import { crateStore, type CrateRepository } from './crateStore'
@@ -33,7 +33,7 @@ import { recipesStore, type RecipesRepository } from './recipesStore'
 import type { Dictionary } from './recipesModel'
 import { recipeKeyOf } from '../../ui/recipe/RecipeCards'
 import { fixedCrateOf } from './fixedCrate'
-import { ADMIN_PATH, albumBlenderPorts, hrefOf, kitTexts, routerNavigation } from './kitPorts'
+import { albumBlenderPorts, kitTexts, routerNavigation } from './kitPorts'
 import { installLeaveGuard } from './leaveGuard'
 import { richTexts } from './richTexts'
 import type { TextKind } from './model'
@@ -54,12 +54,6 @@ function readRich(text: string): { ok: boolean; links: string[] } {
     if (parseRich(text).some((block) => MEDIA.has(block.t))) return { ok: false, links: [] }
     return basicParseRich(text)
 }
-
-/** The addresses of the «Caixa» and «Receitas da Mistura» sections. */
-const CRATE_PATH = `${ADMIN_PATH}/crate`
-const RECIPES_PATH = `${ADMIN_PATH}/recipes`
-const PATHS: Partial<Record<Section, string>> = { crate: CRATE_PATH, recipes: RECIPES_PATH }
-const sectionOf = (pathname: string): Section => (pathname === CRATE_PATH ? 'crate' : pathname === RECIPES_PATH ? 'recipes' : 'texts')
 
 /** The site's own words of a recipe of the code (blend.recipes.<id>.<field>), in each language, as the Painel starts its texts from them. */
 const DICTIONARIES = { en: en as Record<string, string>, pt: pt as Record<string, string> }
@@ -103,12 +97,6 @@ function panelProps(): PanelProps {
             dictionary: recipeDictionary,
             copyMark: { pt: adminPt['admin.recipes.copyMark'], en: adminEn['admin.recipes.copyMark'] },
         },
-        // The Painel replaces its own address between its sections too: «back» always leaves the Painel.
-        section: {
-            where: () => sectionOf(window.location.pathname),
-            go: (section) => router.setAddress(PATHS[section] ?? hrefOf(''), { replace: true }),
-            listen: (changed) => router.afterNavigate(changed) as () => void,
-        },
         kindOf: (key): TextKind => kindOf(key),
         check: (text, english, of) => {
             const verdict = validateText(text, english, { kind: of, parseRich: readRich })
@@ -122,5 +110,5 @@ function panelProps(): PanelProps {
 }
 
 export function adminView() {
-    return new ReactView(TextsPanel, panelProps(), { screen: 'admin' })
+    return new ReactView(PanelShell, panelProps(), { screen: 'admin' })
 }

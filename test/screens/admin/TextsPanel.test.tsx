@@ -5,7 +5,8 @@
  * saved, refused by the check, failed with the reason, and the conflict between two devices.
  */
 import { describe, it, expect, afterEach } from 'vitest'
-import { TextsPanel, type PanelProps, type SiteState } from '../../../public/js/screens/admin/TextsPanel'
+import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
+import type { SiteState } from '../../../public/js/screens/admin/TextsPanel'
 import type { SaveAnswer, Stored } from '../../../public/js/screens/admin/kitPorts'
 import { renderScreen, itLeavesNoListeners, type RenderedScreen } from '../../support/renderScreen'
 import { CODE, panelProps, stored, type, type PropsOptions } from './support'
@@ -15,7 +16,7 @@ afterEach(async () => { await open?.leave(); open = null })
 
 async function show(options: PropsOptions = {}) {
     const props = panelProps(options)
-    open = await renderScreen<PanelProps>(TextsPanel, props, { screen: 'admin' })
+    open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
     const app = open.app
     const act = open.act
     const click = (selector: string) => act(() => { (app.querySelector(selector) as HTMLElement).click() })
@@ -99,9 +100,9 @@ describe('the texts by screen, English and Portuguese side by side', () => {
         const { app, click, props } = await show()
         await click('[data-screen="blend"]')
         expect([...app.querySelectorAll('.cms-row')].map((row) => row.getAttribute('data-key'))).toEqual(['blend.title'])
-        expect(props.went).toEqual([{ path: 'blend', replace: true }])
+        expect(props.went).toEqual([{ path: 'texts', itemId: 'blend', replace: true }])
         expect(app.querySelector('[data-key="blend.title"] [data-tag="live"]')?.textContent).toBe('live')
-        expect([...app.querySelectorAll<HTMLButtonElement>('[data-later]')].map((button) => button.disabled)).toEqual([true])
+        expect([...app.querySelectorAll('.ak-nav a[href$="/switches"]')].map((entry) => entry.textContent)).toEqual(['Switches · later'])
     })
 
     it('finds a text by the word, on every screen, and says when nothing has it', async () => {
@@ -328,4 +329,28 @@ describe('approving the Portuguese saves', () => {
     })
 })
 
-itLeavesNoListeners<PanelProps>('TextsPanel', TextsPanel, panelProps(), { screen: 'admin' })
+describe('the overview of the Painel on the shell of the kit (F100, REQ-01)', () => {
+    it('opens on «Overview», says how many Portuguese texts wait by screen, and «Approve in Texts» opens that screen', async () => {
+        const { app, click, text, props } = await show({ section: '' })
+        expect(app.querySelector('h1')?.firstChild?.textContent).toBe('Overview')
+        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Overview')
+        expect(text('[data-waiting] p')).toBe('2 Portuguese texts to approve.')
+        expect(text('[data-waiting-screen="albums"] .cms-n')).toBe('2')
+        expect([...app.querySelectorAll('.ak-map-row b')].map((row) => row.textContent)).toEqual(['Texts', "The Album Blender's crate", 'Blend recipes', 'Switches · later'])
+        await click('[data-act="approve-in-texts"]')
+        expect(props.went.at(-1)).toEqual({ path: 'texts', itemId: 'albums', replace: true })
+        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Texts · 2')
+        expect(app.querySelectorAll('.cms-row').length).toBeGreaterThan(0)
+    })
+
+    it('a text changed and not saved is kept while the owner goes to the overview and back', async () => {
+        const { app, click, edit } = await show()
+        await edit('albums.title', 'en', 'Records')
+        await click('.ak-nav a[href="/admin"]')
+        expect(app.querySelector('[data-waiting]')).not.toBeNull()
+        await click('.ak-nav a[href="/admin/texts"]')
+        expect(app.querySelector('[data-key="albums.title"]')?.textContent).toContain('Records')
+    })
+})
+
+itLeavesNoListeners<PanelProps>('PanelShell', PanelShell, panelProps(), { screen: 'admin' })

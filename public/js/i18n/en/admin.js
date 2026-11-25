@@ -509,5 +509,18 @@ export const admin = {
     'admin.rich.link.apply': "Apply",
     'admin.rich.link.invalid': "That address does not work: use https://…, an e-mail (mailto:) or a page of the site.",
     'admin.rich.plainHint': "Plain text: a blank line becomes a paragraph on the site.",
+    'admin.shell.brand': "The Album Blender",
+    'admin.shell.small': "Panel",
+    'admin.shell.group': "The app",
+    'admin.overview.title': "Overview",
+    'admin.overview.subtitle': "What waits for you and each area of the Panel.",
+    'admin.overview.waiting.title': "Waiting for you",
+    'admin.overview.waiting.none': "Nothing waits for you: every Portuguese text is approved.",
+    'admin.overview.waiting.texts.one': "{count} Portuguese text to approve.",
+    'admin.overview.waiting.texts.other': "{count} Portuguese texts to approve.",
+    'admin.overview.waiting.open': "Approve in Texts →",
+    'admin.foot.site': "See the site ↗",
+    'admin.foot.signOut': "Sign out",
+    'admin.switches.later': "The switches that turn parts of the app on and off come later. Nothing to change here for now.",
     'admin.leave': "There are changes not saved. Leave the admin and lose them?"
 }
