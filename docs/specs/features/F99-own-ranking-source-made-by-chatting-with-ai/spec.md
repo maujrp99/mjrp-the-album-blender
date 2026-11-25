@@ -31,4 +31,4 @@ A desenhar no protótipo.
 Sinais que o app ainda não tem (por exemplo, as reproduções da biblioteca do Apple Music): cada um é uma feature à parte.
 
 ## Open Questions
-- As três decisões da proposta de arquitetura (§ 9): fonte como dados (A) ou código (B); que sinal novo ele quer; a primeira fatia sem tela.
+- ~~As três decisões da proposta de arquitetura (§ 9)~~ — decididas pelo MJRP em 2026-11-25 10:07 («Sim, sim, sim para a fonte com IA»): (1) a fonte é dados numa linguagem fechada, não código, com o caminho de hoje para o que não couber; (2) só os sinais que o app já tem (posição no álbum, duração, a nota dele); sinais novos viram features à parte; (3) a primeira fatia é sem tela: a linguagem, o validador, o intérprete e o teste dourado da «equilibrada».

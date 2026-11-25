@@ -2,6 +2,15 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:07] decision — F99: as três decisões da fonte de ranking criada com IA
+**Branch:** main
+
+O MJRP: «Sim, sim, sim para a fonte com IA», às três recomendações da proposta de arquitetura (`wip/f92-own-algorithms-proposal`, § 9):
+1. A IA cria a fonte como dados numa linguagem fechada (`lang: 1`), lidos por um intérprete só; nunca código. O caminho de hoje (mudança no repositório) fica para o que a linguagem não disser.
+2. Só os sinais que o app já tem: posição no álbum, duração, a nota dele. Sinais novos (por exemplo, as reproduções do Apple Music) viram features à parte.
+3. A primeira fatia é sem tela: linguagem, validador, intérprete e o teste dourado da «equilibrada».
+Próximo: a crítica independente da proposta, a ADR que emenda a ADR-0024, e a fatia 1.
+
 ## [2026-11-24 22:55] step — F94: as transições entre as telas publicadas em produção
 
 **Branch:** main
