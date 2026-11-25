@@ -1,5 +1,81 @@
 # Plan — Feature F99: Fonte de ranking própria, criada conversando com a IA · Spec: [[spec]]
-**Approved**: pendente (em esboço)
+**Approved**: pendente (em esboço; a fatia 1 foi construída com as três decisões do MJRP de 2026-11-25 10:07)
 
 ## Architecture Approach
-Em esboço. Parte da proposta `design/proposals/f92-own-algorithms/architecture-proposal.md` (opção A recomendada: a fonte como dados numa linguagem fechada, lida por um intérprete só; a IA sugere a definição no servidor, com saída estruturada). Falta a crítica separada e a aprovação do MJRP.
+Parte da proposta `design/proposals/f92-own-algorithms/architecture-proposal.md` (ramo `wip/f92-own-algorithms-proposal`), opção A, decidida pelo MJRP em 2026-11-25 10:07 («Sim, sim, sim para a fonte com IA»): a fonte é **dados numa linguagem fechada** (`lang: 1`), lida por **um intérprete só** e conferida por **um validador só**; a IA sugere a definição no servidor, nunca código. O que a linguagem não disser segue pelo caminho de hoje (mudança no repositório). A crítica separada (`reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md`, ramo `claude/f99-architecture-critique`) não achou bloqueio e pediu correções na fatia 1; estão aplicadas aqui (ver «Technical Design»).
+
+## Delivery slices
+| Fatia | O que traz | Estado |
+|---|---|---|
+| **1 · A linguagem, sem tela e sem IA** | a linguagem `lang: 1`, o validador, a leitura dos sinais, o intérprete, o teste dourado da «equilibrada», o teste de determinismo | construída no ramo `claude/f99-source-language` |
+| 2 · A tela do Painel | o chat e a prévia numa série de exemplo, com a definição feita à mão; a linguagem congela na primeira fonte salva | a fazer |
+| 3 · O rascunho com IA | a rota no servidor, com saída estruturada e validada | a fazer |
+| 4 · A fonte nas receitas | a fonte salva como fonte do ranking no construtor; o registro de fontes | a fazer |
+
+## Technical Design
+| Módulo | O que é | REQ |
+|---|---|---|
+| `shared/content/rankingSource.js` (novo) | a linguagem `lang: 1` (só dados), o validador único `validateRankingSource`, a «equilibrada» escrita na linguagem (`BALANCED_AS_SOURCE`) e o que uma definição diz a quem gera: `signalsReadBy`, `enrichmentSourcesOf`, `trackHasData` | 03 |
+| `public/js/ranking/trackSignals.js` (novo) | a leitura dos sinais do álbum: `signalRowsOfAlbum(album)` devolve uma linha por faixa, na ordem da lista base, cada sinal um número ou `null` | 03 |
+| `public/js/ranking/DeclarativeRankingStrategy.js` (novo) | o intérprete único: `orderBySource(definição, linhas)`, puro; e a classe que faz de uma fonte uma estratégia de ranking como as outras | 03 |
+| `public/js/ranking/index.js` | a porta `createOwnRankingStrategy(definição)`, que carrega o intérprete tarde (fora do primeiro carregamento) e recusa a definição inválida | 03 |
+| `test/fixtures/ranking-source/balancedGoldenSample.js` (novo) | a amostra dourada, com nome: os 11 álbuns feitos à mão de `test/fixtures/golden-core/` mais 5 álbuns próprios, um por caso | 03 |
+| `test/ranking/`, `test/shared/content/`, `test/architecture/rankingSourceIsData.test.js` | o teste dourado, o de determinismo, a tabela de significados, o validador e os sensores | 03 |
+
+### A linguagem `lang: 1`
+`{ lang: 1, kind: 'order', keys: [ { signals, direction, missing? } ] }` — de 1 a 6 chaves; em cada chave, de 1 a 3 sinais em cadeia de reserva, o sentido (`asc`, `desc`) e o que fazer com a faixa sem nenhum dos sinais (`missing`: `last`, o padrão; `first`; ou um número que ela vale, entre −1.000.000 e 1.000.000). O tamanho de uma definição se mede só por esses limites: não há outra medida de complexidade.
+
+**Sinais (lista fechada, os sete que o app já tem):** `albumPosition` (posição no álbum), `duration` (duração, em segundos), `ownRank` (posição no ranking próprio de quem gera), `spotifyPopularity` (popularidade no Spotify), `acclaimRank`, `acclaimRating` e `acclaimScore` (posição, nota e pontuação no ranking de aclamados). Cada sinal diz de qual enriquecimento vem (`needs`).
+
+**A «equilibrada» na linguagem, escrita a partir do código, regra por regra:** `[ acclaimRank asc, faltante = last ; acclaimRating depois spotifyPopularity, desc, faltante = −1 ]`; o empate que sobra é a ordem da lista base. São as duas regras vivas de `BalancedRankingStrategy.rank`.
+
+### Tabela de significados (um teste por linha, em `test/ranking/DeclarativeRankingStrategy.test.js`)
+| # | Regra |
+|---|---|
+| S1 | o valor de uma chave é o primeiro sinal da cadeia que a faixa tem |
+| S2 | faltante `last` (padrão): a faixa sem dado vem depois de todas, nos dois sentidos |
+| S3 | faltante `first`: a faixa sem dado vem antes de todas, nos dois sentidos |
+| S4 | faltante como número: a faixa sem dado vale esse número |
+| S5 | empate numa chave: decide a próxima chave |
+| S6 | empate em todas: fica a ordem da lista base, que o sentido nunca inverte |
+| S7 | duração 0 e pontuação de aclamados 0 são «sem dado» (`null`), não um valor |
+| S8 | álbum de uma faixa: a própria faixa; álbum vazio ou ausente: nada |
+| S9 | sinal ausente é `null`, nunca 0; todo sinal é um número finito ou `null` |
+| S10 | as linhas vêm na ordem da lista base do álbum (por aclamados, senão a consolidada, senão as faixas) |
+| S11 | `ownRank` é do ranking de quem gera: outro ranking, outra ordem; sem ranking, sem dado |
+| S12 | o que entrou não muda: nem as linhas, nem a definição |
+
+### Recusa, nunca troca calada
+O validador recusa a definição **inteira**, com uma mensagem por falha (`field`, `reason`, `message`); o intérprete devolve a mesma recusa e nenhuma ordem; a classe e a porta `createOwnRankingStrategy` lançam `RankingSourceRefused` com os motivos. Uma fonte própria recusada nunca vira a «equilibrada» (o que `createRankingStrategy` faria com um nome desconhecido). A receita que usa uma fonte recusada fica indisponível com aviso: isso é do registro de fontes, na fatia 4.
+
+### O que sobe `lang`
+Toda mudança no que uma definição pode dizer ou na ordem que ela dá: sinal, forma, campo ou valor novo. Um leitor lê a sua `lang` e as anteriores; uma definição de `lang` maior é recusada inteira com o motivo `unknown_version` («este site lê até a versão 1: recarregue»), com teste de uma definição «do futuro». A `lang: 1` só congela quando a primeira fonte for salva (fatia 2); até lá pode mudar sem número novo.
+
+### Decisões do agente nesta fatia (revisáveis pelo MJRP)
+- **A lista de sinais são os sete que o app já tem**, e não só os três citados na decisão 2 (posição no álbum, duração, a nota dele): sem a posição e a nota de aclamados e sem a popularidade do Spotify a «equilibrada» não cabe na linguagem, e a prova da fatia 1 é essa. A decisão 2 foi lida como «nenhum sinal novo».
+- **A forma por pesos (`score`) saiu da fatia 1.** A prova da «equilibrada» não a usa, e a crítica pediu casos próprios ou a retirada. Entra quando tiver uso, com a sua tabela (empate, álbum de uma faixa, pesos inteiros ou decimais).
+- **`ownRank` fica como está no código:** é a posição no ranking próprio de **quem gera a playlist**, não uma nota e não de quem criou a fonte. Uma fonte publicada que o leia dá ordens diferentes a pessoas diferentes; «mesma fonte, mesmos álbuns, mesma ordem» vale por pessoa. A pergunta está com o MJRP.
+- **A leitura dos sinais parte do que `BalancedRankingStrategy` devolve**, e essa classe não foi tocada: a escolha da lista base, a cadeia da nota e os dados do Spotify continuam dela. Tirar isso para um passo próprio fica para depois que o teste dourado estiver na `main` segurando as duas.
+
+### Defeito achado, não consertado aqui
+A terceira regra de `BalancedRankingStrategy.rank` compara `normalizedScore`, campo que a faixa transformada nunca tem (`TrackTransformer.toCanonical` só guarda `acclaimScore`): vale sempre 0 e nunca decide. A definição da proposta (§ 4), com `acclaimScore desc` como terceira chave, **não** dá a ordem de hoje (há um teste que mostra a diferença). Consertar a regra muda a «equilibrada» em produção: é outra decisão.
+
+### O que a linguagem não exprime
+- valores que não são número: uma posição ou uma nota escrita como texto não numérico é «sem dado» na linguagem; na classe de hoje vira comparação sem resultado definido (a nota escrita como número em texto, como `'79'`, dá a mesma ordem nos dois);
+- soma de sinais com pesos (a forma `score`, fora desta fatia);
+- a distribuição entre playlists (serpentina, cascata): segue código, por decisão da proposta.
+
+## Dependencies
+F92 (o construtor de receitas e o motor de seleção `selectByBlocks`, onde a fonte entra na fatia 4), F82 (o Painel e a leitura de `published/*`), ADR-0024 (o CMS nunca liga código; uma ADR que a emende está por escrever, com a decisão do MJRP de 2026-11-25). A fatia 1 não depende de nenhuma delas: não tem tela, não lê nem grava no banco.
+
+## Documents Consulted
+`design/proposals/f92-own-algorithms/architecture-proposal.md` (ramo `wip/f92-own-algorithms-proposal`); `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md` (ramo `claude/f99-architecture-critique`); `docs/log.md` (2026-11-25 10:07); `public/js/ranking/BalancedRankingStrategy.js`, `UserRankingStrategy.js`, `index.js`; `public/js/transformers/TrackTransformer.js`; `public/js/models/recipeSources.js`, `sameTrack.js`; `public/js/algorithms/selectByBlocks.js`; `shared/content/recipeDefinition.js`; `test/fixtures/golden-core/inputs/handmade.js`; `test/architecture/noDeadModules.test.js`, `coreStaysPortable.test.js`, `lazyOnlyAtTheRoute.test.js`.
+Declarações: `docs/specs/arch.md` (o intérprete e a leitura dos sinais) e `data-model.md` (a linguagem; o documento das fontes, na fatia 2): atualizados no fecho.
+
+## Risks & Considerations
+- **A prova divide a leitura dos sinais com a classe de hoje.** O teste dourado compara duas ordenações independentes sobre os mesmos sinais; um erro no enriquecimento (lista base, cadeia da nota) passaria nas duas. Aceito nesta fatia para não tocar na classe; a amostra tem asserções de que cobre cada caso, para a prova não passar vazia.
+- **A linguagem publicada vira contrato.** Só congela na primeira fonte salva (fatia 2); depois, toda mudança sobe `lang`.
+- **Pontuação de aclamados 0 é lida como «sem dado»**, porque o enriquecimento de hoje escreve 0 onde não há pontuação e os dois casos não se distinguem. Uma pontuação real igual a 0 fica sem dado.
+- **`ownRank` muda por pessoa** (acima): a prévia do dono pode diferir do que o visitante recebe.
+- **O intérprete carrega tarde** (`import()` na porta das estratégias). Quando a fatia 4 o ligar à geração, o carregamento tardio precisa de tratamento da falha de rede e do site antigo (a regra do F64 para arquivos que sumiram).
+- **Regra «a faixa tem dado»:** hoje é «tem ao menos um dos sinais que a definição lê». O motor de blocos (`selectByBlocks`) tem a sua tabela por nome de fonte; juntar as duas é da fatia 4.

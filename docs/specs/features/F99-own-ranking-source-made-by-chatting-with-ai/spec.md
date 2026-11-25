@@ -32,3 +32,5 @@ Sinais que o app ainda não tem (por exemplo, as reproduções da biblioteca do 
 
 ## Open Questions
 - ~~As três decisões da proposta de arquitetura (§ 9)~~ — decididas pelo MJRP em 2026-11-25 10:07 («Sim, sim, sim para a fonte com IA»): (1) a fonte é dados numa linguagem fechada, não código, com o caminho de hoje para o que não couber; (2) só os sinais que o app já tem (posição no álbum, duração, a nota dele); sinais novos viram features à parte; (3) a primeira fatia é sem tela: a linguagem, o validador, o intérprete e o teste dourado da «equilibrada».
+- A nota do dono como sinal (`ownRank`): no código é a posição no ranking próprio de quem gera a playlist, então a mesma fonte dá ordens diferentes por pessoa. Fica assim (plan.md § Decisões do agente) ou passa a ser o ranking de quem criou a fonte? Com o MJRP.
+- A lista de sinais da linguagem são os sete que o app já tem (a decisão 2 lida como «nenhum sinal novo»), porque a «equilibrada» precisa dos de aclamados e do Spotify: decisão do agente, revisável.

@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:05] review — reconferência visual independente da F99 slice 1: nenhuma tela muda (pass, p0 0)
+
+**Branch:** claude/f99-source-language
+
+O site construído do ramo é idêntico byte a byte ao da main (`diff -rq` vazio); 4 telas × 2 larguras iguais (só o relógio varia); a ordem da «equilibrada» na amostra de ouro (21 álbuns, 156 faixas) é idêntica. Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-slice-1.md`; evidência: `reports/evidence/F99/slice-1-recheck/`.
+
 ## [2026-11-25 10:51] step — F93: as perguntas dele vão ao Remote, num lote de propostas
 **Branch:** main
 
@@ -64,6 +70,21 @@ O MJRP, sobre mudar a ordem por causa de `reports/research/2026-11-24-the-album-
 
 - Cinco relatórios abertos com `verdict: running` em `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-00NN.md` (0018, 0021, 0022, 0023, 0024); quem julga: agente separado, que não escreveu as ADRs. O veredito de cada uma entra no próprio arquivo, com a sua entrada no log.
 - O ramo pedido era `review/adr-critiques-0018-0024`; a trava de nomes de ramo só aceita `claude/fNN-…` ou um prefixo livre, e as cinco ADRs são de features diferentes: ficou `wip/adr-critiques-0018-0024`.
+
+## [2026-11-25 10:28] step — F99, fatia 1: o plano e as tarefas preenchidos
+**Branch:** claude/f99-source-language
+
+O `plan.md` da F99 ganhou o desenho técnico (a linguagem, a tabela de significados S1 a S12, a recusa sem troca calada, o que sobe `lang`), as dependências, os documentos consultados e os riscos; o `tasks.md`, a fatia 1 em quatro tarefas feitas (TASK-01a a 01d, REQ-03), a verificação e a documentação. Decisões do agente, revisáveis: a lista de sinais são os sete que o app já tem; a forma por pesos saiu da fatia 1; a nota do dono fica como está no código (o ranking de quem gera), com a pergunta aberta na spec. As cinco correções da crítica de arquitetura (`claude/f99-architecture-critique`, `f6c970c`) estão aplicadas.
+
+## [2026-11-25 10:27] step — F99, fatia 1: o teste dourado da «equilibrada» e os sensores
+**Branch:** claude/f99-source-language
+
+O teste dourado (TASK-01c · REQ-03): a «equilibrada» escrita na linguagem dá a mesma ordem que `BalancedRankingStrategy` nos 16 álbuns da amostra dourada (`test/fixtures/ranking-source/balancedGoldenSample.js`: os 11 feitos à mão do corpus dourado mais 5 próprios), com asserções de que a amostra cobre as três listas base, empates, faixa sem posição, sem nota, sem nada e títulos iguais. Achado, não consertado: a terceira regra da classe lê `normalizedScore`, que a faixa transformada nunca tem, e nunca decide; a definição da proposta, com a pontuação como terceira chave, não dá a ordem de hoje. Os sensores (TASK-01d): validador, intérprete e leitura dos sinais sem `eval`, `Function`, `import()`, relógio nem sorteio; a página sem `unsafe-eval`; um validador só; o intérprete carregado tarde só pela porta das estratégias.
+
+## [2026-11-25 10:24] step — F99, fatia 1: a linguagem das fontes de ranking, o validador, a leitura dos sinais e o intérprete
+**Branch:** claude/f99-source-language
+
+A fonte de ranking própria como dados, sem tela e sem IA (TASK-01a, TASK-01b · REQ-03): a linguagem `lang: 1` e o validador único em `shared/content/rankingSource.js` (uma forma, `order`: de 1 a 6 chaves, cada uma com cadeia de sinais, sentido e o que fazer com a faixa sem dado; os sete sinais que o app já tem); a leitura dos sinais do álbum em `public/js/ranking/trackSignals.js` (sinal ausente é nulo, nunca 0); o intérprete puro em `public/js/ranking/DeclarativeRankingStrategy.js`, carregado tarde pela porta `createOwnRankingStrategy`. Uma definição inválida ou de versão maior é recusada com motivo, nunca trocada pela «equilibrada». `BalancedRankingStrategy` não foi tocada. A forma por pesos (`score`) saiu desta fatia (decisão do agente, revisável: a prova não a usa).
 
 ## [2026-11-25 10:15] step — arrumação: passos de preparação já cumpridos marcados com evidência no idioma (F81), no CMS (F82), no React (F83) e nas receitas (F92); o que segue aberto nas features mescladas, e por quê
 
