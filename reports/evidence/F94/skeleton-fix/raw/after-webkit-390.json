@@ -1,0 +1,1594 @@
+{
+ "tag": "webkit-390",
+ "label": "after",
+ "fast": [
+  {
+   "anims": [
+    {
+     "first": 10,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 10,
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 10,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 10,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 10,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 119,
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 10,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@28",
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 10,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@28",
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 30,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 287,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 30,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 287,
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 30,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 287,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 30,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 152,
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 30,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": 353,
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 30,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 287,
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 30,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 287,
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    }
+   ],
+   "frames": [
+    {
+     "t": 10,
+     "held": true,
+     "heldSeen": 0.985296,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 30,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 52,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 86,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 119,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 152,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 186,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 219,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 252,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 287,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 319,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 353,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 386,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 419,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 452,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 486,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    }
+   ]
+  },
+  {
+   "anims": [
+    {
+     "first": 8,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 8,
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 8,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 8,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 8,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 124,
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 8,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@19",
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 8,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@19",
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 56,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 324,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 56,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 324,
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 56,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 324,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 56,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 157,
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 56,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": 356,
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 56,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 324,
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 56,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 324,
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    }
+   ],
+   "frames": [
+    {
+     "t": 8,
+     "held": true,
+     "heldSeen": 0.988594,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 56,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 89,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 124,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 157,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 190,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 223,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 257,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 291,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 324,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 356,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 391,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 424,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 457,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 490,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    }
+   ]
+  },
+  {
+   "anims": [
+    {
+     "first": 8,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 8,
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 8,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 8,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 8,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 124,
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 8,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@18",
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 8,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@18",
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 24,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 290,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 24,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 290,
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 24,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 290,
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 24,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 124,
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 24,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": 324,
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 24,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 290,
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 24,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 290,
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    }
+   ],
+   "frames": [
+    {
+     "t": 8,
+     "held": true,
+     "heldSeen": 0.988594,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 24,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 57,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 90,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 124,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 157,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 190,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 224,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 257,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 290,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 324,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving screen-passage"
+    },
+    {
+     "t": 357,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 390,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 424,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 457,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    },
+    {
+     "t": 491,
+     "held": false,
+     "heldSeen": null,
+     "skeleton": false,
+     "skeletonSeen": null,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "vt": "moving"
+    }
+   ]
+  }
+ ],
+ "slow": {
+  "anims": [
+   {
+    "first": 7,
+    "name": "-ua-view-transition-fade-out",
+    "pseudo": "::view-transition-old(root)",
+    "target": "moving",
+    "duration": 250,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 7,
+    "from": {
+     "opacity": "1",
+     "easing": "ease"
+    },
+    "to": {
+     "opacity": "0",
+     "easing": "ease"
+    }
+   },
+   {
+    "first": 7,
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "pseudo": "::view-transition-old(root)",
+    "target": "moving",
+    "duration": 250,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 7,
+    "from": {
+     "easing": "ease"
+    },
+    "to": {
+     "easing": "ease"
+    }
+   },
+   {
+    "first": 7,
+    "name": "",
+    "pseudo": "",
+    "target": "screen-held",
+    "duration": 90,
+    "delay": 0,
+    "easing": "cubic-bezier(0.4, 0, 1, 1)",
+    "finished": 123,
+    "from": {
+     "opacity": "1",
+     "easing": "linear"
+    },
+    "to": {
+     "opacity": "0",
+     "easing": "linear"
+    }
+   },
+   {
+    "first": 7,
+    "name": "",
+    "pseudo": "",
+    "target": "eqbar eqtravel",
+    "duration": 280,
+    "delay": 0,
+    "easing": "cubic-bezier(0.3, 0, 0, 1)",
+    "finished": 290,
+    "from": {
+     "easing": "linear"
+    },
+    "to": {
+     "easing": "linear"
+    }
+   },
+   {
+    "first": 7,
+    "name": "",
+    "pseudo": "",
+    "target": "eqbar eqtravel",
+    "duration": 280,
+    "delay": 0,
+    "easing": "cubic-bezier(0.3, 0, 0, 1)",
+    "finished": 290,
+    "from": {
+     "easing": "linear"
+    },
+    "to": {
+     "easing": "linear"
+    }
+   },
+   {
+    "first": 156,
+    "name": "",
+    "pseudo": "",
+    "target": "screen-skeleton screen-skeleton--collection",
+    "duration": 210,
+    "delay": 0,
+    "easing": "cubic-bezier(0, 0, 0.2, 1)",
+    "finished": 390,
+    "from": {
+     "opacity": "0",
+     "transform": "scale(0.98)",
+     "easing": "linear"
+    },
+    "to": {
+     "opacity": "1",
+     "transform": "none",
+     "easing": "linear"
+    }
+   },
+   {
+    "first": 2425,
+    "name": "",
+    "pseudo": "",
+    "target": "#app",
+    "duration": 150,
+    "delay": 0,
+    "easing": "cubic-bezier(0, 0, 0.2, 1)",
+    "finished": 2591,
+    "from": {
+     "opacity": "0",
+     "easing": "linear"
+    },
+    "to": {
+     "opacity": "1",
+     "easing": "linear"
+    }
+   }
+  ],
+  "frames": [
+   {
+    "t": 7,
+    "held": true,
+    "heldSeen": 0.991508,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Todas as séries de álbuns",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 23,
+    "held": true,
+    "heldSeen": 0.905231,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Todas as séries de álbuns",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 56,
+    "held": true,
+    "heldSeen": 0.534317,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Todas as séries de álbuns",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 90,
+    "held": true,
+    "heldSeen": 0.018177,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Todas as séries de álbuns",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 123,
+    "held": true,
+    "heldSeen": 0,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Todas as séries de álbuns",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 156,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 0,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 189,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 0.423717,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 223,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 0.668347,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 256,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 0.825006,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 290,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 0.921274,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 323,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 0.976433,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 356,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 0.999029,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 390,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 423,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 457,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 490,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 523,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 557,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 590,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 623,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 657,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 690,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 790,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 990,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 1190,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 1391,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 1591,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 1791,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 1991,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 2191,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 2391,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": true,
+    "skeletonSeen": 1,
+    "h1": "Minha coleção",
+    "wait": "Carregando…",
+    "vt": "moving"
+   },
+   {
+    "t": 2591,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Minha coleção",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 2792,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Minha coleção",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 2992,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Minha coleção",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 3192,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Minha coleção",
+    "wait": "",
+    "vt": "moving"
+   },
+   {
+    "t": 3392,
+    "held": false,
+    "heldSeen": null,
+    "skeleton": false,
+    "skeletonSeen": null,
+    "h1": "Minha coleção",
+    "wait": "",
+    "vt": "moving"
+   }
+  ]
+ }
+}
