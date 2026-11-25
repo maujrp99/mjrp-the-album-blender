@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 14:09] step — F100: UAT-337 marcada como consertada
+**Branch:** claude/f100-admin-identity-kit
+
+A linha UAT-337 de `docs/specs/uat.md` passa a `fixed` (4e1ceb7 · `test/architecture/siteImagesAreInTheBuild.test.js`, `test/shell/pageIdentity.test.tsx`; a prova no site construído em `reports/evidence/F100/shell/browser-proof.txt`). Falta a reconferência independente do juiz; o ramo não foi integrado nem publicado. A página de entrada nunca trocou o ícone sem um enviado (ela só o põe quando o dono enviou um); o «/home» que o juiz mediu era servido pela página do app.
+
 ## [2026-11-25 14:08] step — F100: o ícone da aba volta a ser o do site quando nada foi enviado (UAT-337)
 **Branch:** claude/f100-admin-identity-kit
 
