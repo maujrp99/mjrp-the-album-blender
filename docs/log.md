@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 12:27] step — F94: UAT-327 marcado como consertado
+**Branch:** claude/f94-skeleton-timing
+
+A linha UAT-327 de `docs/specs/uat.md` passa a `fixed` (517a01a · `test/utils/screenPassage.test.js`; no navegador: `reports/evidence/F94/skeleton-fix/after.md`). Falta a reconferência independente do juiz; o ramo não foi integrado nem publicado.
+
 ## [2026-11-25 12:25] step — F94: a tela de agora sai no toque e o esqueleto entra em 150 ms (UAT-327)
 **Branch:** claude/f94-skeleton-timing
 
