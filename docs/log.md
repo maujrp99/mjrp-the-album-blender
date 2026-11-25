@@ -2,6 +2,19 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 12:21] step — F100: os consertos da reconferência visual (UAT-330 a 334 e 336)
+**Branch:** claude/f100-admin-identity-kit
+
+Consertos do que o juiz achou na reconferência visual (`reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f100.md`), no commit 3fb4b9e:
+- **UAT-330** (consertada): no Painel o casco do kit ocupa a tela, como no protótipo: as barras do app (topo, topo e pé do celular) e o rodapé do site não são desenhados ali (uma regra da pele, `body:has(.cms[data-admin-skin])`), então a gaveta do celular não fica sob nada. A volta é «Ver o site ↗» e «Sair», no pé do menu.
+- **UAT-331** (consertada): o estado, «Descartar» e «Salvar», nessa ordem, ficam na barra do topo do kit, no mesmo lugar em toda tela (Visão geral, as quatro telas novas, Textos, Caixa, Receitas); a confirmação, o «Salvando», o «Não salvou» e o conflito abrem no alto do conteúdo; a linha embaixo do título é a do kit (`subtitle`). [revisável] O kit 1.0.1 não tem lugar para teclas do projeto na barra do topo: elas entram por um portal do React (`public/js/screens/admin/TopKeys.tsx`), sem editar a cópia do kit; quando a cópia trouxer o `discard` do KitApp, esse arquivo sai.
+- **UAT-332** (consertada): Identidade e marca, Ícone e aba e Topo e menu têm campos com nome (`NamedFields.tsx`), inglês e português lado a lado, sem chave técnica, sem caixa de seleção e sem «Aprovar o português» (aprovar continua em Textos); em «Onde o nome aparece» cada lugar leva o nome da tela e o texto no idioma do Painel. `KeyRows.tsx` saiu.
+- **UAT-333** (consertada): os cartões das telas novas têm o respiro do kit (`.ak-fields`), a peça que enche a seção deixa de ser um cartão em volta dos cartões, e «Baixar» e «Enviar» são o botão laranja.
+- **UAT-334** (em parte): a Visão geral tem a frase grande com o botão laranja «Aprovar em Textos →» e uma linha por área com o estado, o selo do que pede atenção e «Abrir →» («Funções · depois» apagada, sem abrir). **«Última publicação» não entrou**: não há lugar barato; o Painel não guarda quem publicou e quando, e guardar pede um campo novo nos documentos publicados e a regra do banco.
+- **UAT-336** (em parte, só o barato): «Sair» ligado (sai do app e do Spotify e recarrega, como o menu da conta); a marca do menu diz «Painel · endereço»; «A marca» mostra o nome em fogo; «Funções · depois» não abre pelo ponteiro. Ficam: o selo com o número no menu e «Nesta tela».
+- **UAT-335** não foi tocada: espera a decisão do MJRP.
+Conferido: vitest 450 arquivos, 6.190 testes passando (1 pulado); typecheck e eslint sem erro; prova no navegador `reports/evidence/F100/shell/browser-proof.txt`, Chromium a 1280 e 390, 53 de 53 (Apple, Spotify e o Firebase de produção bloqueados ou respondidos por dublê; WebKit não rodou); orçamento de peso medido de novo: script principal 205.438 B (+24), depois da primeira tela 268.023 B (+8), tetos pela regra (medido + 150 B). O `doctor.py` não foi rodado nesta rodada.
+
 ## [2026-11-25 12:20] step — F100: o código dos consertos da reconferência visual
 **Branch:** claude/f100-admin-identity-kit
 
