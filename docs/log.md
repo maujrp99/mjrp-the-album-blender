@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:28] step — F99, fatia 1: o plano e as tarefas preenchidos
+**Branch:** claude/f99-source-language
+
+O `plan.md` da F99 ganhou o desenho técnico (a linguagem, a tabela de significados S1 a S12, a recusa sem troca calada, o que sobe `lang`), as dependências, os documentos consultados e os riscos; o `tasks.md`, a fatia 1 em quatro tarefas feitas (TASK-01a a 01d, REQ-03), a verificação e a documentação. Decisões do agente, revisáveis: a lista de sinais são os sete que o app já tem; a forma por pesos saiu da fatia 1; a nota do dono fica como está no código (o ranking de quem gera), com a pergunta aberta na spec. As cinco correções da crítica de arquitetura (`claude/f99-architecture-critique`, `f6c970c`) estão aplicadas.
+
 ## [2026-11-25 10:27] step — F99, fatia 1: o teste dourado da «equilibrada» e os sensores
 **Branch:** claude/f99-source-language
 
