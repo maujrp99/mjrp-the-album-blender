@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 18:24] review — F93: a reconferência visual independente começa
+**Branch:** claude/f93-feature-switches
+
+O juiz (agente separado, não construiu) abriu o relatório em `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f93.md` com `verdict: running`; a feature aparece em «Em avaliação» até o veredito.
+
 ## [2026-11-25 18:22] step — F93: a `main` (com a F99) entra no ramo, e o orçamento de peso é medido de novo
 **Branch:** claude/f93-feature-switches
 
