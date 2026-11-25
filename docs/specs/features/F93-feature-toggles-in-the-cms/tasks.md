@@ -20,7 +20,7 @@
 - [x] TASK-02 o Discogs atrás do registro, separado do resto do inventário (os cerca de oito arquivos da pergunta em aberto); até lá a chave esconde e o Discogs fica na lista de exceções do sensor, que só encolhe · implements:: REQ-03, REQ-09 · model:: sonnet · commit:: 3086247 · o leitor dos valores está atrás do registro; as peças de tela e os modelos seguem na lista de exceções do sensor (17 arquivos, só encolhe)
 
 ## Verification
-- [x] TASK-03 a prova: o sensor que garante o módulo da função só pelo registro; no navegador real, com o Discogs desligado, nenhuma marca da função na página e nenhum pedido do arquivo dela, também para quem já visitou (cópia); cada combinação das duas travas e o «desconhecido» do servidor; a medição seguindo o build sem leitura · implements:: REQ-02, REQ-03, REQ-06, REQ-07, REQ-08, REQ-09 · model:: sonnet · prova no navegador: 43 de 43 (`reports/evidence/F93/browser-proof.txt`)
+- [x] TASK-03 a prova: o sensor que garante o módulo da função só pelo registro; no navegador real, com o Discogs desligado, nenhuma marca da função na página e nenhum pedido do arquivo dela, também para quem já visitou (cópia); cada combinação das duas travas e o «desconhecido» do servidor; a medição seguindo o build sem leitura · implements:: REQ-02, REQ-03, REQ-06, REQ-07, REQ-08, REQ-09 · model:: sonnet · prova no navegador: 43 de 43 (`reports/evidence/F93/browser-proof.txt`) · commit:: f33a6e2
 
 ## Documentation
 - [ ] `docs/specs/arch.md` (o registro das features e o NFR-03, se aceito), `behavior.md`, `data-model.md` (`published/site`), `tech-stack.md` (a linha do servidor, depois da aceitação da ADR-0024) · feito: `arch.md`, `behavior.md`, `data-model.md`; `tech-stack.md` espera a aceitação da ADR-0024

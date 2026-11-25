@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:09] step — F93: as três tarefas da fatia 2 feitas no ramo; o passo a passo do Discogs para o MJRP
+**Branch:** claude/f93-feature-switches
+
+As três tarefas da fatia 2 da F93 estão feitas no ramo (TASK-01 456fc00, TASK-02 3086247, TASK-03 f33a6e2); `tasks.md` leva os commits. Nada foi integrado, publicado nem enviado ao remoto.
+**O passo a passo do MJRP para ligar o Discogs, depois da F93 no ar** (resposta «a» dele de 2026-11-25 11:30): 1) publicar as regras do banco que já estão no `firestore.rules` (o bloco `published/*` e `cmsWork/*`; sem elas o Painel não consegue salvar a chave); 2) publicar o site e o servidor com a F93; 3) abrir o Painel, «Funções», ligar «Valores do Discogs» e confirmar em «Ligar agora»; 4) esperar até 1 minuto e olhar a linha «Segunda trava, o servidor» no mesmo cartão: «responde ligado» é o fim; «responde desligado» pede conferir, no serviço do Cloud Run, a variável `DISCOGS_VALUES` (não pode estar `off`), o `DISCOGS_TOKEN` e, se houver `DISCOGS_VALUES_FOR`, se a conta dele está na lista; 5) abrir o inventário e conferir o botão «Update values».
+**Fica com o MJRP:** dizer se «Português para todos» deve fechar alguma coisa; dizer se o link da loja Discogs em «Onde comprar» some com a chave desligada; saber do +1,4 KB na primeira tela. **Fica para depois, no agente:** tirar do inventário as peças de tela do Discogs (os 17 arquivos da lista do sensor) e a caixa escondida do rodapé; conferir a seção «Funções» num navegador real com conta de administrador.
+
 ## [2026-11-25 17:09] step — F93: o sensor do registro, a prova no navegador real e a documentação (TASK-03)
 **Branch:** claude/f93-feature-switches
 
