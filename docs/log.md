@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:05] review — reconferência visual independente da F99 slice 1: nenhuma tela muda (pass, p0 0)
+
+**Branch:** claude/f99-source-language
+
+O site construído do ramo é idêntico byte a byte ao da main (`diff -rq` vazio); 4 telas × 2 larguras iguais (só o relógio varia); a ordem da «equilibrada» na amostra de ouro (21 álbuns, 156 faixas) é idêntica. Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-slice-1.md`; evidência: `reports/evidence/F99/slice-1-recheck/`.
+
 ## [2026-11-25 10:28] step — F99, fatia 1: o plano e as tarefas preenchidos
 **Branch:** claude/f99-source-language
 
