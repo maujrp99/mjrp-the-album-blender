@@ -2,12 +2,12 @@
 **Approved**: pendente
 
 ## Pre-Implementation
-- [ ] FEITO: conversa com o MJRP: o que são «deep cuts» e «menos ouvidas» (decidido em 2026-11-22: «Sigamos sua recomendação»; as regras estão no REQ-04)
-- [ ] FEITO: proposta de arquitetura (`mjrp-designing-architecture`): `design/proposals/f82-cms/architecture-proposal.md` (criar por blocos, um motor, o catálogo), com a crítica separada
-- [ ] FEITO: rodada de desenho: a seção de receitas do Painel e o construtor, no protótipo aprovado como direção (`design/proposals/f82-cms/prototype.html`)
+- [x] FEITO: conversa com o MJRP: o que são «deep cuts» e «menos ouvidas» (decidido em 2026-11-22: «Sigamos sua recomendação»; as regras estão no REQ-04)
+- [x] FEITO: proposta de arquitetura (`mjrp-designing-architecture`): `design/proposals/f82-cms/architecture-proposal.md` (criar por blocos, um motor, o catálogo), com a crítica separada · evidência: o arquivo na `main`
+- [x] FEITO: rodada de desenho: a seção de receitas do Painel e o construtor, no protótipo aprovado como direção (`design/proposals/f82-cms/prototype.html`) · evidência: o arquivo na `main`
 - [ ] o MJRP aceita a ADR-0024 · waiting:: human — só ele aceita uma ADR da rota dele · action:: ler a ADR-0024 e carimbá-la no commit dele
-- [ ] o MJRP publica as regras que fecham a escrita de convidados em `spotify_enrichment/` · waiting:: human — `firestore.rules` é dele e nenhum pipeline o publica (constituição V.5) · action:: publicar as regras no console do Firebase, depois de a TASK-09 passar
-- [ ] o MJRP põe a F92 na «Priorizada» (depois do CMS, F82)
+- [x] o MJRP publica as regras que fecham a escrita de convidados em `spotify_enrichment/` · waiting:: human — `firestore.rules` é dele e nenhum pipeline o publica (constituição V.5) · action:: publicar as regras no console do Firebase, depois de a TASK-09 passar · evidência: `docs/log.md` de 2026-11-24 10:44 (o MJRP publicou as regras: só o administrador grava a popularidade do Spotify)
+- [x] o MJRP põe a F92 na «Priorizada» (depois do CMS, F82) · evidência: commit carimbado `51856f8` (2026-11-23, «Ordem: F87 > F90 > F91 > F92 > F93 > F94»)
 
 ## Implementation
 
