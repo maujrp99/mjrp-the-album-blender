@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 22:55] step — F94: as transições entre as telas publicadas em produção
+
+**Branch:** main
+
+O MJRP: «perfeito, podemos ir pra prod». Juiz visual independente: fail sem P0 (1ca5d5c; UAT-325 a UAT-329 em `fixing (F94)`). `deploy-site.sh`: «Site published from main (ff0638f).»
+
 ## [2026-11-24 22:52] ingest — a análise do produto v0 (PDF do MJRP) guardada no repositório
 
 **Branch:** main
