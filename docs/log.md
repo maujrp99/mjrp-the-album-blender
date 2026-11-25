@@ -2,6 +2,29 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:31] decision — F99: a ADR-0025 nasce na main, em Proposed (fontes de ranking próprias são dados)
+**Branch:** main
+
+A ADR-0025 («Own ranking sources are data in a closed language»), redigida pelo construtor da fatia 3 da F99 a partir da proposta (§ 11), das críticas da F99 e da ADR-0024 (achados 2, 3 e 5), entra na main em Proposed; a ADR-0024 ganha o ponteiro para ela. Falta a crítica independente da ADR-0025 antes do aceite.
+
+## [2026-11-25 11:30] answer — lote 2026-11-25-1051-v0-f93-feature-switches-questions
+
+- Lote: `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md`
+- Envio: 2e8366d28bdb69db
+- Recomendações aceitas: D-02
+- Pela tela do Control Center, com a passkey.
+- assinatura: eyJhdXRoZW50aWNhdG9yX2RhdGEiOiJvN1kzNVpGREl1ZFNYaXp1NzNvZ1NQaTJkNnBZd2RJTkxvYTA1NU90QWdnZEFBQUFBQSIsImNsaWVudF9kYXRhX2pzb24iOiJleUowZVhCbElqb2lkMlZpWVhWMGFHNHVaMlYwSWl3aVkyaGhiR3hsYm1kbElqb2lhUzF6YVhNNU5ITjRWbGRDWW1wVGNDMUxTbEkxVHpORmFtaEZSVlJUUm5GYWExcERWMUppWjBod2R5SXNJbTl5YVdkcGJpSTZJbWgwZEhCek9pOHZiV3B5Y0MxdE5YQnlieTUwWVdsc01tRXlOakF6TG5SekxtNWxkQ0lzSW1OeWIzTnpUM0pwWjJsdUlqcG1ZV3h6WlgwIiwiY3JlZGVudGlhbF9pZCI6IkJISnRSNXIxaTdUbjlCX1hjSmpMVUk4eFJlMCIsInBheWxvYWRfYnl0ZXNfYjY0IjoiZXlKbGVIQnBjbVZ6WDJGMElqb3hOemsxTmpFM05qUXhMQ0pwYzNOMVpXUmZZWFFpT2pFM09UVTJNVGN3TkRFc0ltdHBibVFpT2lKd2NtOXdiM05oYkNJc0ltNXZibU5sSWpvaWRFNU5ibTlmZVhGelYyRklkVWhzVWtnNFMwSldlbEpHSWl3aWNISnZhbVZqZENJNklrMUtVbEJmUVd4aWRXMXpRbUZzWVc1alpXUlFiR0Y1YkdsemRITmZkakFpTENKelkyOXdaU0k2SWpJd01qWXRNVEV0TWpVdE1UQTFNUzEyTUMxbU9UTXRabVZoZEhWeVpTMXpkMmwwWTJobGN5MXhkV1Z6ZEdsdmJuTWlMQ0p6ZFdKcVpXTjBJam9pTUROaU5EaGpaV1V4TkdJMVpEWXpNR0ZrWWpnMlpEbGxNR0ZsTW1FME16Z3lPRFJsWkdJNU16QTVaakExT0RrMVl6azRZbVJpTnpaaE5HSXpNell5TlNJc0luWWlPakY5Iiwic2lnbmF0dXJlIjoiTUVZQ0lRQ2thaHRBNDh5Q2tsY09BcllnVHNROTVER3FXcllsWlVfa2Z0Y1JFMXRWYXdJaEFNdkY5ZGw5dzhnXzI3eGNPSUhhV0FPVTdQcnVjQlJYV29TYXprelAtMjl4In0=
+- folhas: D-02:e98e6970b108bd8b
+
+## [2026-11-25 11:30] answer — lote 2026-11-25-1051-v0-f93-feature-switches-questions
+
+- Lote: `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md`
+- Envio: 74c3f5dc5256a6c5
+- Recomendações aceitas: D-01
+- Pela tela do Control Center, com a passkey.
+- assinatura: eyJhdXRoZW50aWNhdG9yX2RhdGEiOiJvN1kzNVpGREl1ZFNYaXp1NzNvZ1NQaTJkNnBZd2RJTkxvYTA1NU90QWdnZEFBQUFBQSIsImNsaWVudF9kYXRhX2pzb24iOiJleUowZVhCbElqb2lkMlZpWVhWMGFHNHVaMlYwSWl3aVkyaGhiR3hsYm1kbElqb2ljbmhFTlVaV1lubGhUMUpwVHpKYVRqbDFNa2RrU0VZMU5ERjVUM2RRUldsblV5MTVlWG80V2tOdVZTSXNJbTl5YVdkcGJpSTZJbWgwZEhCek9pOHZiV3B5Y0MxdE5YQnlieTUwWVdsc01tRXlOakF6TG5SekxtNWxkQ0lzSW1OeWIzTnpUM0pwWjJsdUlqcG1ZV3h6WlgwIiwiY3JlZGVudGlhbF9pZCI6IkJISnRSNXIxaTdUbjlCX1hjSmpMVUk4eFJlMCIsInBheWxvYWRfYnl0ZXNfYjY0IjoiZXlKbGVIQnBjbVZ6WDJGMElqb3hOemsxTmpFM05qSXhMQ0pwYzNOMVpXUmZZWFFpT2pFM09UVTJNVGN3TWpFc0ltdHBibVFpT2lKd2NtOXdiM05oYkNJc0ltNXZibU5sSWpvaVgwNTNYMnhxVTFOQ1ZURlNjRGd4VVRaUk5YZEdVbGRzSWl3aWNISnZhbVZqZENJNklrMUtVbEJmUVd4aWRXMXpRbUZzWVc1alpXUlFiR0Y1YkdsemRITmZkakFpTENKelkyOXdaU0k2SWpJd01qWXRNVEV0TWpVdE1UQTFNUzEyTUMxbU9UTXRabVZoZEhWeVpTMXpkMmwwWTJobGN5MXhkV1Z6ZEdsdmJuTWlMQ0p6ZFdKcVpXTjBJam9pWkdOa05ESXdPR0ZrT1dKak1USXlOMlZpTXpneU1ETmlNR1U1TmpZd01EaGxZV05sTldJeFlUUTBZbUptT1RObE16azFNMkUzT0RnNU16TTJNalJqTkNJc0luWWlPakY5Iiwic2lnbmF0dXJlIjoiTUVRQ0lIdVBjNFpKU1FQVzRZYjdFekJuZHFnSk1oWTZYdFgzdGNEQXJhZXM2RnlkQWlCMHktR0NiSGk0cVZ3TkJEN2ZFQkladGFZWWQ2aHJYWjk0RzQ0RENaSTM4dyJ9
+- folhas: D-01:4584f27929a395f0
+
 ## [2026-11-25 11:16] review — F94: o juiz passa os consertos das transições (pass, p0 0)
 **Branch:** fix/f94-transition-fixes
 
