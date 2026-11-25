@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:25] step — F100 TASK-02: Identidade e marca no Painel
+**Branch:** claude/f100-admin-identity-kit
+
+Tela nova no menu do Painel, `/admin/identity` (`public/js/screens/admin/IdentitySection.tsx`, `KeyRows.tsx`): (1) «O nome do app» em inglês e português lado a lado, nas duas chaves que já são textos publicados (`shell.logo.title`, a barra do computador; `shell.phone.appName`, a barra do celular), com as mesmas linhas, a mesma barra de salvar, o «Descartar», a confirmação e o conflito de «Textos»: nenhum dado novo, nenhuma regra nova; (2) «Onde o nome aparece», lido dos próprios textos: os dois que seguem o nome, os textos que trazem o nome escrito à mão (com «Abrir em Textos →») e os três lugares do código, que só mudam numa entrega; (3) «A marca», mostrada, com o aviso de que trocar pede uma entrega.
+[revisável] Diferenças do protótipo aprovado (IDN-02, IDN-03): não há «Trocar pelo nome» nos lugares escritos à mão (pede um marcador do nome nos textos, lacuna já anotada no `info-arch.md`), e não há «Enviar outra marca» (o site é estático: a marca enviada só valeria depois de uma entrega; fica para decisão de arquitetura). A contagem de lugares é a que os textos dão, não o «14 lugares · escrito de 3 jeitos» do protótipo.
+Conferido: `test/screens/admin/IdentitySection.test.tsx` (5 testes) e o resto de `test/screens/admin`, `test/architecture` e `test/i18n` passando; typecheck e eslint sem erro. Não conferido no navegador nesta entrada (a prova vem no fim do ramo).
+
 ## [2026-11-25 11:15] step — F100 TASK-01: o Painel no casco do kit do admin
 **Branch:** claude/f100-admin-identity-kit
 

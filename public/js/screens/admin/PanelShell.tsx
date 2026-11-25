@@ -14,6 +14,7 @@ import { KitApp, type KitExtension } from '../../ui/admin-kit/react'
 import { t, tPlural } from '../../i18n/t.js'
 import { useLocale } from '../../react-bridge/useLocale'
 import { CrateSection, CrateSource } from './CratePanel'
+import { IdentitySection } from './IdentitySection'
 import { RecipesSection, RecipesSource } from './RecipesPanel'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
 import { screensOf } from './model'
@@ -25,9 +26,9 @@ export type { PanelProps } from './TextsPanel'
 
 /** A section of the Painel that is built; `switches` is in the menu, still to come. */
 export type Section = 'texts' | 'crate' | 'recipes'
-const SECTIONS: readonly Section[] = ['texts', 'crate', 'recipes']
 /** The menu in the prototype's order: the switches, still to come, stand last and dimmed. */
-const MENU = ['texts', 'crate', 'recipes', 'switches'] as const
+const MENU = ['identity', 'texts', 'crate', 'recipes', 'switches'] as const
+type Place = typeof MENU[number] | 'overview'
 
 /** One piece of the project fills a whole section: a block with no title, the piece inside. */
 const pieceOf = (id: string, title: string, menuTitle: string): KitSection => ({
@@ -70,10 +71,7 @@ function useShellPorts(ports: KitPorts): { ports: KitPorts; where: KitLocation }
     return { ports: shell, where }
 }
 
-const sectionOf = (where: KitLocation): Section | 'overview' | 'switches' => {
-    if (where.path === 'switches') return 'switches'
-    return (SECTIONS as readonly string[]).includes(where.path) ? where.path as Section : 'overview'
-}
+const sectionOf = (where: KitLocation): Place => ((MENU as readonly string[]).includes(where.path) ? where.path as Place : 'overview')
 
 /** The line under the title and what the site shows now, at the top of a section. */
 function Lead({ text, children }: { text: string; children?: ReactNode }) {
@@ -133,7 +131,12 @@ export function PanelShell(props: PanelProps) {
     const screens = useMemo(() => (panel.phase === 'ready' ? screensOf(panel.values) : []), [panel.phase, panel.values])
     const waiting = screens.reduce((sum, entry) => sum + entry.waiting, 0)
     const schema = panelSchema(waiting)
+    // every section but the crate and the recipes works on the texts that were read
+    const phase = section === 'crate' ? crate.phase : section === 'recipes' ? recipes.phase : section === 'switches' ? 'ready' : panel.phase
+    const openTexts = (screen: string) => ports.navigation.go({ path: TEXTS_PATH, itemId: screen }, { replace: true })
+    const rows = { ...props, ports }
     const extensions: Record<string, KitExtension> = {
+        identity: () => (panel.phase === 'ready' ? <IdentitySection panel={panel} deps={rows} onOpenTexts={openTexts} /> : <Gate panel={panel} />),
         texts: () => (
             <>
                 <Lead text={t('admin.texts.lead')}>{panel.phase === 'ready' && <SiteLine state={props.siteState(locale === 'pt' ? 'pt' : 'en')} />}</Lead>
@@ -155,12 +158,11 @@ export function PanelShell(props: PanelProps) {
         ),
         switches: () => <div className="ak-notice" data-later="switches">{t('admin.switches.later')}</div>,
     }
-    const phases = { texts: panel.phase, crate: crate.phase, recipes: recipes.phase, overview: panel.phase, switches: 'ready' }
     const lead = () => (panel.phase === 'ready'
-        ? <Waiting screens={screens} onOpen={(screen) => ports.navigation.go({ path: TEXTS_PATH, itemId: screen }, { replace: true })} />
+        ? <Waiting screens={screens} onOpen={openTexts} />
         : <Gate panel={panel} />)
     return (
-        <div className="cms" data-admin-skin="albumblender" data-phase={phases[section]} data-section={section}>
+        <div className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}>
             <KitApp schema={schema} ports={ports} brand={{ name: t('admin.shell.brand'), small: t('admin.shell.small') }} group={t('admin.shell.group')}
                 foot={<Foot signOut={props.signOut} />} overview={{ title: t('admin.overview.title'), subtitle: t('admin.overview.subtitle'), lead }}
                 extensions={extensions} tone="night" onTone={() => {}} />

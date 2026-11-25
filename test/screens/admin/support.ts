@@ -193,7 +193,7 @@ export interface PropsOptions extends FakeOptions {
     crate?: CrateOptions
     recipes?: RecipesOptions
     /** The section the Painel opens on (the address's); without it, the texts of `screen`. */
-    section?: 'crate' | 'recipes' | 'switches' | ''
+    section?: 'crate' | 'recipes' | 'switches' | 'identity' | 'tab' | 'menu' | 'file' | ''
     site?: SiteState
     translate?: (ask: TranslateAsk) => Promise<KitResult<string>>
     reason?: () => TranslateReason

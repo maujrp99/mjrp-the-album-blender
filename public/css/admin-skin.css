@@ -298,6 +298,13 @@
 .cms { display: block; }
 /* Each section of the Painel says its own «Tudo salvo · Descartar · Salvar» (the kit's content is empty here), and the app has one theme. */
 .cms .ak-top > .ak-savest, .cms .ak-top > .ak-btn:not(.ak-menu-btn) { display: none; }
+/* The places a name shows (F100, «Identidade e marca»): one line per place, how it follows the name at the end. */
+.cms-places { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cms-places li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-places li > span { color: var(--ak-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cms-mark { display: flex; align-items: center; gap: 14px; }
+.cms-mark img { border-radius: var(--ak-radius); background: var(--ak-panel-2); }
+@media (max-width: 720px) { .cms-places li { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }
