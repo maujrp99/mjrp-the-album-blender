@@ -1,0 +1,5182 @@
+{
+ "tag": "webkit-390-full",
+ "checks": [
+  {
+   "what": "way in · /home → /start: no «Loading...» / «Carregando...» shown while the app loads",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "what": "way in · /home → /albums: no «Loading...» / «Carregando...» shown while the app loads",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "what": "way in · /home → /blend: no «Loading...» / «Carregando...» shown while the app loads",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "what": "way in · /home → /saved-playlists: no «Loading...» / «Carregando...» shown while the app loads",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "what": "way in · /home → /inventory: no «Loading...» / «Carregando...» shown while the app loads",
+   "ok": true,
+   "detail": "[]"
+  },
+  {
+   "what": "the albums world is drawn (covers to touch)",
+   "ok": true,
+   "detail": "12"
+  },
+  {
+   "what": "screen out: 90 ms, cubic-bezier(.4,0,1,1)",
+   "ok": true,
+   "detail": "{\"first\":39,\"name\":\"screen-out\",\"pseudo\":\"::view-transition-old(app-screen)\",\"target\":\"moving screen-passage\",\"duration\":90,\"delay\":0,\"easing\":\"linear\",\"finished\":139,\"state\":\"finished\",\"from\":{\"opacity\":\"1\",\"easing\":\"cubic-bezier(0.4, 0, 1, 1)\"},\"to\":{\"opacity\":\"0\",\"easing\":\"cubic-bezier(0.4, 0, 1, 1)\"}}"
+  },
+  {
+   "what": "screen in: 210 ms after 90 ms, cubic-bezier(0,0,.2,1)",
+   "ok": true,
+   "detail": "{\"first\":39,\"name\":\"screen-in\",\"pseudo\":\"::view-transition-new(app-screen)\",\"target\":\"moving screen-passage\",\"duration\":210,\"delay\":90,\"easing\":\"linear\",\"finished\":340,\"state\":\"finished\",\"from\":{\"opacity\":\"0\",\"transform\":\"scale(0.98)\",\"easing\":\"cubic-bezier(0, 0, 0.2, 1)\"},\"to\":{\"opacity\":\"1\",\"transform\":\"none\",\"easing\":\"cubic-bezier(0, 0, 0.2, 1)\"}}"
+  },
+  {
+   "what": "screen in grows 98 % → 100 %",
+   "ok": true,
+   "detail": "{\"opacity\":\"0\",\"transform\":\"scale(0.98)\",\"easing\":\"cubic-bezier(0, 0, 0.2, 1)\"}"
+  },
+  {
+   "what": "the passage ends ~300 ms after the touch (real clock, 250–420 ms)",
+   "ok": true,
+   "detail": "finished at 340 ms; first seen at 39 ms"
+  },
+  {
+   "what": "the fire travels: 280 ms, cubic-bezier(.3,0,0,1)",
+   "ok": true,
+   "detail": "{\"d\":280,\"e\":\"cubic-bezier(.3,0,0,1)\",\"from\":\"inset(0px 60% 0px 20%)\",\"to\":\"inset(0px 40%)\",\"fin\":\"cancelled@28\"}"
+  },
+  {
+   "what": "the fire runs on the real clock until ~280 ms after the touch (±80 ms)",
+   "ok": true,
+   "detail": "fire seen from 14 to 307 ms (10 frames)"
+  },
+  {
+   "what": "no orange top line",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "arrived: «O Menu de Mistura», nothing held, no passage class, #app opacity 1",
+   "ok": true,
+   "detail": "{\"t\":908,\"held\":false,\"skeleton\":false,\"h1\":\"O Menu de Mistura\",\"wait\":\"\",\"text\":\"🍹O Menu de Mistura\\\"Sua Música, Sua Receita\\\"MisturaReceitaIngredientesMisture! Pronto!Esco\",\"vt\":false,\"appOpacity\":\"1\",\"fire\":null,\"bar\":\"eqbar\",\"barMoving\":4,\"focus\":\"H1:O Menu de Mistura\"}"
+  },
+  {
+   "what": "the focus goes to the new title",
+   "ok": true,
+   "detail": "H1:O Menu de Mistura"
+  },
+  {
+   "what": "real touch · the focus is on the new title, with no focus ring drawn",
+   "ok": true,
+   "detail": "{\"el\":\"H1:O Menu de Mistura\",\"focusVisible\":true,\"outline\":\"none 3px rgba(0, 0, 0, 0)\"}"
+  },
+  {
+   "what": "back: the same passage (90 / 210 ms)",
+   "ok": true,
+   "detail": "{\"first\":24,\"name\":\"screen-in\",\"pseudo\":\"::view-transition-new(app-screen)\",\"target\":\"moving screen-passage\",\"duration\":210,\"delay\":90,\"easing\":\"linear\",\"finished\":356,\"state\":\"finished\",\"from\":{\"opacity\":\"0\",\"transform\":\"scale(0.98)\",\"easing\":\"cubic-bezier(0, 0, 0.2, 1)\"},\"to\":{\"opacity\":\"1\",\"transform\":\"none\",\"easing\":\"cubic-bezier(0, 0, 0.2, 1)\"}}"
+  },
+  {
+   "what": "back: the fire runs back (Mistura → Álbuns)",
+   "ok": true,
+   "detail": "[\"inset(0px 40%)\",\"inset(0px 60% 0px 20%)\"]"
+  },
+  {
+   "what": "back: arrived at Álbuns",
+   "ok": true,
+   "detail": "Todas as séries de álbuns"
+  },
+  {
+   "what": "slow · no orange top line, ever",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "slow · the skeleton comes ~150 ms after the touch (real clock, 120–260 ms)",
+   "ok": true,
+   "detail": "162"
+  },
+  {
+   "what": "slow · the skeleton shows the real title «Minha coleção» and «Carregando…»",
+   "ok": true,
+   "detail": "{\"h1\":\"Minha coleção\",\"wait\":\"Carregando…\"}"
+  },
+  {
+   "what": "slow · the lit bars move while waiting",
+   "ok": true,
+   "detail": "{\"bar\":\"eqbar waiting\",\"moving\":13}"
+  },
+  {
+   "what": "slow · the screen arrives, the skeleton gone, the bars rest",
+   "ok": true,
+   "detail": "{\"h1\":\"Minha coleção\",\"bar\":\"eqbar\",\"skelUntil\":2397}"
+  },
+  {
+   "what": "slow · the screen takes the skeleton's place fading in 150 ms",
+   "ok": true,
+   "detail": "[[150,2430,2598]]"
+  },
+  {
+   "what": "fail · «Sem conexão» and «Tentar de novo» are shown",
+   "ok": true,
+   "detail": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que você tem aberto aqui fica guardado. Tentar de novo"
+  },
+  {
+   "what": "fail · the bars of the stretch go flat",
+   "ok": true,
+   "detail": "eqbar flat"
+  },
+  {
+   "what": "fail · nothing left mid-animation (no passage class, #app opacity 1)",
+   "ok": true,
+   "detail": "{\"t\":1510,\"held\":false,\"skeleton\":false,\"h1\":\"\",\"wait\":\"\",\"text\":\"Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que \",\"vt\":false,\"appOpacity\":\"1\",\"fire\":null,\"bar\":\"eqbar flat\",\"barMoving\":0,\"focus\":\"DIV#app:Sem conexão\\n                Nã\"}"
+  },
+  {
+   "what": "fail · «Tentar de novo» brings the screen",
+   "ok": true,
+   "detail": " Suas séries de playlists"
+  },
+  {
+   "what": "double 60 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1",
+   "ok": true,
+   "detail": "{\"t\":1308,\"held\":false,\"skeleton\":false,\"h1\":\"Minha coleção\",\"wait\":\"\",\"text\":\"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa\",\"vt\":false,\"appOpacity\":\"1\",\"fire\":null,\"bar\":\"eqbar\",\"barMoving\":4,\"focus\":\"H1:Minha coleção\"}"
+  },
+  {
+   "what": "double 60 ms · Playlists never drawn after the second touch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "double 60 ms · no animation left running at the end",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "double 20 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1",
+   "ok": true,
+   "detail": "{\"t\":1310,\"held\":false,\"skeleton\":false,\"h1\":\"Minha coleção\",\"wait\":\"\",\"text\":\"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa\",\"vt\":false,\"appOpacity\":\"1\",\"fire\":null,\"bar\":\"eqbar\",\"barMoving\":4,\"focus\":\"H1:Minha coleção\"}"
+  },
+  {
+   "what": "double 20 ms · Playlists never drawn after the second touch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "double 20 ms · no animation left running at the end",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "double 160 ms · only the last touch arrives, nothing held, no passage class, #app opacity 1",
+   "ok": true,
+   "detail": "{\"t\":1309,\"held\":false,\"skeleton\":false,\"h1\":\"Minha coleção\",\"wait\":\"\",\"text\":\"Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa\",\"vt\":false,\"appOpacity\":\"1\",\"fire\":null,\"bar\":\"eqbar\",\"barMoving\":4,\"focus\":\"H1:Minha coleção\"}"
+  },
+  {
+   "what": "double 160 ms · Playlists never drawn after the second touch",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "double 160 ms · no animation left running at the end",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "window · the album window grows: 280 ms, cubic-bezier(.3,0,0,1)",
+   "ok": true,
+   "detail": "{\"d\":280,\"e\":\"cubic-bezier(.3,0,0,1)\",\"from\":{\"clipPath\":\"inset(229px 201px 442px 16px round 10px)\",\"easing\":\"linear\"},\"target\":\"modal-container glass-panel max-w-5xl w-full mx-4 \",\"fin\":308}"
+  },
+  {
+   "what": "window · it closes back in 220 ms, cubic-bezier(.3,0,.8,.15)",
+   "ok": true,
+   "detail": "{\"d\":220,\"e\":\"cubic-bezier(.3,0,.8,.15)\",\"to\":{\"clipPath\":\"inset(249px 201px 422px 16px round 10px)\",\"easing\":\"linear\"},\"target\":\"modal-container glass-panel max-w-5xl w-full mx-4 \"}"
+  },
+  {
+   "what": "window · gone after closing",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "sheet · the bottom sheet rises in 280 ms, cubic-bezier(.3,0,0,1)",
+   "ok": true,
+   "detail": "{\"d\":280,\"e\":\"cubic-bezier(.3,0,0,1)\",\"name\":\"sheet-slide-in\",\"fin\":306}"
+  },
+  {
+   "what": "sheet · it ends ~280 ms after the touch (real clock, ±100 ms)",
+   "ok": true,
+   "detail": "306"
+  },
+  {
+   "what": "sheet · it falls in 200 ms, cubic-bezier(.3,0,1,1)",
+   "ok": true,
+   "detail": "{\"d\":200,\"e\":\"cubic-bezier(.3,0,1,1)\",\"name\":\"sheet-slide-out\",\"fin\":\"cancelled@205\"}"
+  },
+  {
+   "what": "sheet · gone after closing",
+   "ok": true,
+   "detail": "0"
+  },
+  {
+   "what": "no «discos» in what the passage showed",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "no error on the page",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "data": {
+  "wayIn": [
+   {
+    "href": "/start",
+    "onHome": [],
+    "inApp": []
+   },
+   {
+    "href": "/albums",
+    "onHome": [],
+    "inApp": []
+   },
+   {
+    "href": "/blend",
+    "onHome": [],
+    "inApp": []
+   },
+   {
+    "href": "/saved-playlists",
+    "onHome": [],
+    "inApp": []
+   },
+   {
+    "href": "/inventory",
+    "onHome": [],
+    "inApp": []
+   }
+  ],
+  "change": {
+   "frames": [
+    {
+     "t": 14,
+     "held": true,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.999043% 0px 20.000957%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "BODY:CriarÁlbunsMisturaPlaylistsAce"
+    },
+    {
+     "t": 39,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.351086% 0px 20.648914%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 73,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 52.742519% 0px 27.257481%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 107,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 46.386623% 0px 33.613377%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 139,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 43.608376% 0px 36.391624%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 173,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 41.936893% 0px 38.063107%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 205,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 40.951626% 0px 39.048374%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 240,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 40.331894% 0px 39.668106%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 275,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 40.047531% 0px 39.952469%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 307,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 40%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 342,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 373,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 407,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 440,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 475,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 505,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 540,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 574,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 608,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 640,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 673,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 705,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 741,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 773,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 804,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 840,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 873,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    },
+    {
+     "t": 908,
+     "held": false,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:O Menu de Mistura"
+    }
+   ],
+   "anims": [
+    {
+     "first": 14,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 14,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 14,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 14,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 14,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 107,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 14,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@28",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 40%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 14,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@28",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 40%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 39,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 305,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 39,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 306,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 39,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 306,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 39,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 139,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 39,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": 340,
+     "state": "finished",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 39,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 306,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 40%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 39,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 306,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 40%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 908,
+     "name": "",
+     "pseudo": "",
+     "target": "toast pointer-events-auto flex items-center gap-3 ",
+     "duration": 300,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+     "finished": null,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 908,
+     "name": "",
+     "pseudo": "",
+     "target": "toast pointer-events-auto flex items-center gap-3 ",
+     "duration": 300,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+     "finished": null,
+     "state": "running",
+     "from": {
+      "transform": "translate(0px) rotate(0deg) skew(0deg) skewY(0deg) scaleX(1) scaleY(1)",
+      "easing": "linear"
+     },
+     "to": {
+      "transform": "translate(100%) rotate(0deg) skew(0deg) skewY(0deg) scaleX(1) scaleY(1)",
+      "easing": "linear"
+     }
+    }
+   ]
+  },
+  "fireClip": [
+   [
+    14,
+    "inset(0px 59.999043% 0px 20.000957%)"
+   ],
+   [
+    39,
+    "inset(0px 59.351086% 0px 20.648914%)"
+   ],
+   [
+    73,
+    "inset(0px 52.742519% 0px 27.257481%)"
+   ],
+   [
+    107,
+    "inset(0px 46.386623% 0px 33.613377%)"
+   ],
+   [
+    139,
+    "inset(0px 43.608376% 0px 36.391624%)"
+   ],
+   [
+    173,
+    "inset(0px 41.936893% 0px 38.063107%)"
+   ],
+   [
+    205,
+    "inset(0px 40.951626% 0px 39.048374%)"
+   ],
+   [
+    240,
+    "inset(0px 40.331894% 0px 39.668106%)"
+   ],
+   [
+    275,
+    "inset(0px 40.047531% 0px 39.952469%)"
+   ],
+   [
+    307,
+    "inset(0px 40%)"
+   ]
+  ],
+  "realTouchFocus": {
+   "el": "H1:O Menu de Mistura",
+   "focusVisible": true,
+   "outline": "none 3px rgba(0, 0, 0, 0)"
+  },
+  "back": {
+   "frames": [
+    {
+     "t": 11,
+     "held": true,
+     "skeleton": false,
+     "h1": "O Menu de Mistura",
+     "wait": "",
+     "text": "🍹O Menu de Mistura\"Sua Música, Sua Receita\"MisturaReceitaIngredientesMisture! Pronto!Esco",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 40.109016% 0px 39.890984%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "BODY:CriarÁlbunsMisturaPlaylistsAce"
+    },
+    {
+     "t": 24,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 40.457661% 0px 39.542339%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 55,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 45.845612% 0px 34.154388%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 90,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 53.002441% 0px 26.997557%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 124,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 56.192215% 0px 23.807785%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 156,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 57.902515% 0px 22.097486%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 189,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 58.975525% 0px 21.024475%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 223,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.616333% 0px 20.383665%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 255,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.911888% 0px 20.088114%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 288,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 60% 0px 20%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 323,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 356,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 388,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 423,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 456,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 489,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 524,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 556,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 588,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 623,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 656,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 690,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 723,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 756,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 791,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 823,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 856,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 888,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 924,
+     "held": false,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    }
+   ],
+   "anims": [
+    {
+     "first": 11,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 12,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 11,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 12,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 11,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 124,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 11,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@23",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 40%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 11,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@23",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 40%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 24,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 288,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 24,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 288,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 24,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 288,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 24,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 124,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 24,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": 356,
+     "state": "finished",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 24,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 288,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 40%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 24,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 288,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 40%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     }
+    }
+   ]
+  },
+  "frozen": [
+   {
+    "at": 0,
+    "paused": 11
+   },
+   {
+    "at": 45,
+    "paused": 11
+   },
+   {
+    "at": 90,
+    "paused": 11
+   },
+   {
+    "at": 150,
+    "paused": 11
+   },
+   {
+    "at": 200,
+    "paused": 11
+   },
+   {
+    "at": 300,
+    "paused": 11
+   }
+  ],
+  "slow": {
+   "frames": [
+    {
+     "t": 10,
+     "held": true,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.739132% 0px 20.260866%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 96,
+     "held": true,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": "inset(0px 17.825756% 0px 62.174244%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 162,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": "inset(0px 5.140496% 0px 74.859505%)",
+     "bar": "eqbar waiting",
+     "barMoving": 0,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 194,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": "inset(0px 2.448798% 0px 77.551201%)",
+     "bar": "eqbar waiting",
+     "barMoving": 0,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 296,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": "inset(0px 0% 0px 80%)",
+     "bar": "eqbar waiting",
+     "barMoving": 0,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 397,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 497,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 596,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 694,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 796,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 896,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 995,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1095,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1196,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1296,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1397,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1497,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1595,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1697,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1797,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1896,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 1997,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 2097,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 2197,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 2298,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 2397,
+     "held": false,
+     "skeleton": true,
+     "h1": "Minha coleção",
+     "wait": "Carregando…",
+     "text": "Minha coleçãoCarregando…",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar waiting",
+     "barMoving": 13,
+     "focus": "DIV#app:Minha coleçãoCarregando…"
+    },
+    {
+     "t": 2430,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "0",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 2497,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "0.797361",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 2598,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 2698,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 2797,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 2897,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 2998,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 3098,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 3198,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 3299,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 3399,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    }
+   ],
+   "anims": [
+    {
+     "first": 10,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 10,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 10,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 10,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 10,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 96,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 10,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 296,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 10,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 296,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 162,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-skeleton screen-skeleton--collection",
+     "duration": 210,
+     "delay": 0,
+     "easing": "cubic-bezier(0, 0, 0.2, 1)",
+     "finished": 397,
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 2430,
+     "name": "",
+     "pseudo": "",
+     "target": "#app",
+     "duration": 150,
+     "delay": 0,
+     "easing": "cubic-bezier(0, 0, 0.2, 1)",
+     "finished": 2598,
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "1",
+      "easing": "linear"
+     }
+    }
+   ]
+  },
+  "fail": {
+   "frames": [
+    {
+     "t": 14,
+     "held": true,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.613533% 0px 20.386469%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 175,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 26.836889% 0px 53.163113%)",
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 307,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 20.095062% 0px 59.904938%)",
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 442,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 574,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 709,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 842,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 978,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 1109,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 1241,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 1376,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    },
+    {
+     "t": 1510,
+     "held": false,
+     "skeleton": false,
+     "h1": "",
+     "wait": "",
+     "text": "Sem conexão Não foi possível baixar esta tela. Confira sua conexão e tente de novo; o que ",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar flat",
+     "barMoving": 0,
+     "focus": "DIV#app:Sem conexão\n                Nã"
+    }
+   ],
+   "anims": [
+    {
+     "first": 14,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage screen-passage-enter",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 14,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 14,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage screen-passage-enter",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 14,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 14,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 14,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 14,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@29",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 14,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@29",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 75,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage screen-passage-enter",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 342,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 75,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage screen-passage-enter",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 342,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 75,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage screen-passage-enter",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 342,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 75,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage screen-passage-enter",
+     "duration": 210,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 307,
+     "state": "finished",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 75,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 342,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 75,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 342,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    }
+   ]
+  },
+  "double60": {
+   "frames": [
+    {
+     "t": 9,
+     "held": true,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.864651% 0px 20.135349%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 72,
+     "held": true,
+     "skeleton": false,
+     "h1": "Suas séries de playlists",
+     "wait": "",
+     "text": "Suas séries de playlistsTodas as séries de álbunsTodas as séries de playlistsAtualizadas r",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 20% 0px 60%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "BODY:CriarÁlbunsMisturaPlaylistsAce"
+    },
+    {
+     "t": 141,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 14.44266% 0px 65.557343%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 208,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 3.946293% 0px 76.053703%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 274,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 1.049553% 0px 78.950447%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 342,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 0.076717% 0px 79.923286%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 408,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 473,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 541,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 608,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 673,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 742,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 806,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 874,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 940,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1007,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1075,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1141,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1208,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1273,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    }
+   ],
+   "anims": [
+    {
+     "first": 9,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 10,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 9,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 10,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 9,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 66,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 9,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@20",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 9,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@20",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 39,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@68",
+     "state": "running",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 39,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@78",
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 39,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@78",
+     "state": "running",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 39,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@68",
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 39,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": "cancelled@68",
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 39,
+     "name": "spin",
+     "pseudo": "",
+     "target": "loading-spinner w-4 h-4 border-2 border-accent-pri",
+     "duration": 1000,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@68",
+     "state": "running",
+     "from": {
+      "transform": "none",
+      "easing": "linear"
+     },
+     "to": {
+      "transform": "rotate(360deg)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 39,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@68",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 39,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@68",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 72,
+     "name": "spin",
+     "pseudo": "",
+     "target": "loading-spinner w-4 h-4 border-2 border-accent-pri",
+     "duration": 1000,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@77",
+     "state": "running",
+     "from": {
+      "transform": "none",
+      "easing": "linear"
+     },
+     "to": {
+      "transform": "rotate(360deg)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 72,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 173,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 72,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@83",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 72,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@83",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 107,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 374,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 107,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 374,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 107,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 374,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 107,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 208,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 107,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": 408,
+     "state": "finished",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 107,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 374,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 107,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 374,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    }
+   ]
+  },
+  "double20": {
+   "frames": [
+    {
+     "t": 11,
+     "held": true,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.781971% 0px 20.218029%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 75,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 19.596567% 0px 60.403431%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 142,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 6.997557% 0px 73.002441%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 208,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 2.097486% 0px 77.902512%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 276,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 0.370309% 0px 79.629692%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 343,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 0% 0px 80%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 408,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 475,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 542,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 610,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 676,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 743,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 809,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 876,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 943,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1009,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1076,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1143,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1210,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1277,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    }
+   ],
+   "anims": [
+    {
+     "first": 11,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 12,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 11,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 12,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 11,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 33,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 11,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@24",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 11,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@24",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 42,
+     "name": "spin",
+     "pseudo": "",
+     "target": "loading-spinner w-4 h-4 border-2 border-accent-pri",
+     "duration": 1000,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@46",
+     "state": "running",
+     "from": {
+      "transform": "none",
+      "easing": "linear"
+     },
+     "to": {
+      "transform": "rotate(360deg)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 42,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 142,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 42,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@53",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 42,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@53",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 75,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 343,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 75,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 343,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 75,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 343,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 75,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 173,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 75,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": 408,
+     "state": "finished",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 75,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 343,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 75,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 343,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    }
+   ]
+  },
+  "double160": {
+   "frames": [
+    {
+     "t": 16,
+     "held": true,
+     "skeleton": false,
+     "h1": "Todas as séries de álbuns",
+     "wait": "",
+     "text": "Criar › ÁlbunsTodas as séries de álbunsMisture seus álbunsTodas as séries Floyd Todos os a",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 59.992237% 0px 20.007765%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "DIV#app:Criar  › ÁlbunsTodas as séries"
+    },
+    {
+     "t": 75,
+     "held": false,
+     "skeleton": false,
+     "h1": "Suas séries de playlists",
+     "wait": "",
+     "text": "Suas séries de playlistsTodas as séries de álbunsTodas as séries de playlistsAtualizadas r",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 43.394051% 0px 36.605949%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Suas séries de playlists"
+    },
+    {
+     "t": 143,
+     "held": false,
+     "skeleton": false,
+     "h1": "Suas séries de playlists",
+     "wait": "",
+     "text": "Suas séries de playlistsTodas as séries de álbunsTodas as séries de playlistsAtualizadas r",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 26.593611% 0px 53.406391%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Suas séries de playlists"
+    },
+    {
+     "t": 209,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 19.542337% 0px 60.457661%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 275,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 6.997557% 0px 73.002441%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 343,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 2.056422% 0px 77.943581%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 409,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 0.370309% 0px 79.629692%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 474,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": true,
+     "appOpacity": "1",
+     "fire": "inset(0px 0% 0px 80%)",
+     "bar": "eqbar",
+     "barMoving": 0,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 541,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 609,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 675,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 741,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 809,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 876,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 941,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1010,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1076,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1143,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1209,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    },
+    {
+     "t": 1276,
+     "held": false,
+     "skeleton": false,
+     "h1": "Minha coleção",
+     "wait": "",
+     "text": "Minha coleção0 álbum✓ 0 Tenho0 Não tenho♡ 0 DesejosTenho —Comprar —USDEURGBPBRLNão há taxa",
+     "vt": false,
+     "appOpacity": "1",
+     "fire": null,
+     "bar": "eqbar",
+     "barMoving": 4,
+     "focus": "H1:Minha coleção"
+    }
+   ],
+   "anims": [
+    {
+     "first": 16,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 17,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 16,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 17,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 16,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 108,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 16,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@31",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 16,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@31",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 42,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@172",
+     "state": "running",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 42,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@182",
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 42,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@182",
+     "state": "running",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 42,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 143,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 42,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": "cancelled@172",
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 42,
+     "name": "spin",
+     "pseudo": "",
+     "target": "loading-spinner w-4 h-4 border-2 border-accent-pri",
+     "duration": 1000,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@172",
+     "state": "running",
+     "from": {
+      "transform": "none",
+      "easing": "linear"
+     },
+     "to": {
+      "transform": "rotate(360deg)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 42,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@172",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 42,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@172",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 60% 0px 20%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 175,
+     "name": "spin",
+     "pseudo": "",
+     "target": "loading-spinner w-4 h-4 border-2 border-accent-pri",
+     "duration": 1000,
+     "delay": 0,
+     "easing": "linear",
+     "finished": "cancelled@182",
+     "state": "running",
+     "from": {
+      "transform": "none",
+      "easing": "linear"
+     },
+     "to": {
+      "transform": "rotate(360deg)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 175,
+     "name": "",
+     "pseudo": "",
+     "target": "screen-held",
+     "duration": 90,
+     "delay": 0,
+     "easing": "cubic-bezier(0.4, 0, 1, 1)",
+     "finished": 275,
+     "state": "running",
+     "from": {
+      "opacity": "1",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 175,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@189",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 175,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": "cancelled@189",
+     "state": "running",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 209,
+     "name": "-ua-view-transition-group-anim-root",
+     "pseudo": "::view-transition-group(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 474,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 209,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 474,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 209,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving screen-passage",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 474,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 209,
+     "name": "screen-out",
+     "pseudo": "::view-transition-old(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 90,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 308,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "cubic-bezier(0.4, 0, 1, 1)"
+     }
+    },
+    {
+     "first": 209,
+     "name": "screen-in",
+     "pseudo": "::view-transition-new(app-screen)",
+     "target": "moving screen-passage",
+     "duration": 210,
+     "delay": 90,
+     "easing": "linear",
+     "finished": 509,
+     "state": "finished",
+     "from": {
+      "opacity": "0",
+      "transform": "scale(0.98)",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     },
+     "to": {
+      "opacity": "1",
+      "transform": "none",
+      "easing": "cubic-bezier(0, 0, 0.2, 1)"
+     }
+    },
+    {
+     "first": 209,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 474,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 209,
+     "name": "",
+     "pseudo": "",
+     "target": "eqbar eqtravel",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 474,
+     "state": "finished",
+     "from": {
+      "clipPath": "inset(0px 20% 0px 60%)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px 0% 0px 80%)",
+      "easing": "linear"
+     }
+    }
+   ]
+  },
+  "windowOpen": {
+   "anims": [
+    {
+     "first": 3,
+     "name": "-ua-view-transition-fade-out",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 3,
+     "state": "finished",
+     "from": {
+      "opacity": "1",
+      "easing": "ease"
+     },
+     "to": {
+      "opacity": "0",
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 3,
+     "name": "-ua-mix-blend-mode-plus-lighter",
+     "pseudo": "::view-transition-old(root)",
+     "target": "moving",
+     "duration": 250,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 3,
+     "state": "finished",
+     "from": {
+      "easing": "ease"
+     },
+     "to": {
+      "easing": "ease"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "modal-container glass-panel max-w-5xl w-full mx-4 ",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "clipPath": "inset(229px 201px 442px 16px round 10px)",
+      "easing": "linear"
+     },
+     "to": {
+      "clipPath": "inset(0px round 16px)",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "modal-overlay album-window",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "easing": "linear"
+     },
+     "to": {
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "w-24 h-24 md:w-32 md:h-32 bg-surface-dark rounded-",
+     "duration": 280,
+     "delay": 0,
+     "easing": "cubic-bezier(0.3, 0, 0, 1)",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "transform": "translate(0px, 185px) scale(1.544643)",
+      "easing": "linear"
+     },
+     "to": {
+      "transform": "none",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "album-window__bar md:hidden",
+     "duration": 280,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "1",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "modal-content flex-1 overflow-hidden bg-surface-da",
+     "duration": 280,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "1",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "modal-footer p-4 border-t border-surface-light bg-",
+     "duration": 280,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "1",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "flex-1 min-w-0 pt-1",
+     "duration": 280,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "1",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "btn btn-ghost btn-circle hover:bg-white/10 text-gr",
+     "duration": 280,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "1",
+      "easing": "linear"
+     }
+    },
+    {
+     "first": 26,
+     "name": "",
+     "pseudo": "",
+     "target": "album-window__glow md:hidden",
+     "duration": 280,
+     "delay": 0,
+     "easing": "linear",
+     "finished": 308,
+     "state": "running",
+     "from": {
+      "opacity": "0",
+      "easing": "linear"
+     },
+     "to": {
+      "opacity": "1",
+      "easing": "linear"
+     }
+    }
+   ],
+   "cover": {
+    "x": 16,
+    "y": 249,
+    "width": 173,
+    "height": 173
+   }
+  },
+  "windowClose": [
+   {
+    "first": 19,
+    "name": "",
+    "pseudo": "",
+    "target": "modal-overlay album-window",
+    "duration": 200,
+    "delay": 0,
+    "easing": "ease",
+    "finished": 220,
+    "state": "running",
+    "from": {
+     "opacity": "1",
+     "easing": "linear"
+    },
+    "to": {
+     "opacity": "0",
+     "easing": "linear"
+    }
+   },
+   {
+    "first": 19,
+    "name": "-ua-view-transition-fade-out",
+    "pseudo": "::view-transition-old(root)",
+    "target": "moving",
+    "duration": 250,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 19,
+    "state": "finished",
+    "from": {
+     "opacity": "1",
+     "easing": "ease"
+    },
+    "to": {
+     "opacity": "0",
+     "easing": "ease"
+    }
+   },
+   {
+    "first": 19,
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "pseudo": "::view-transition-old(root)",
+    "target": "moving",
+    "duration": 250,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 19,
+    "state": "finished",
+    "from": {
+     "easing": "ease"
+    },
+    "to": {
+     "easing": "ease"
+    }
+   },
+   {
+    "first": 19,
+    "name": "",
+    "pseudo": "",
+    "target": "modal-container glass-panel max-w-5xl w-full mx-4 ",
+    "duration": 220,
+    "delay": 0,
+    "easing": "cubic-bezier(0.3, 0, 0.8, 0.15)",
+    "finished": 252,
+    "state": "running",
+    "from": {
+     "clipPath": "inset(0px round 16px)",
+     "easing": "linear"
+    },
+    "to": {
+     "clipPath": "inset(249px 201px 422px 16px round 10px)",
+     "easing": "linear"
+    }
+   }
+  ],
+  "sheetOpen": [
+   {
+    "first": 9,
+    "name": "-ua-view-transition-fade-out",
+    "pseudo": "::view-transition-old(root)",
+    "target": "moving",
+    "duration": 250,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 10,
+    "state": "finished",
+    "from": {
+     "opacity": "1",
+     "easing": "ease"
+    },
+    "to": {
+     "opacity": "0",
+     "easing": "ease"
+    }
+   },
+   {
+    "first": 9,
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "pseudo": "::view-transition-old(root)",
+    "target": "moving",
+    "duration": 250,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 10,
+    "state": "finished",
+    "from": {
+     "easing": "ease"
+    },
+    "to": {
+     "easing": "ease"
+    }
+   },
+   {
+    "first": 9,
+    "name": "sheet-fade-in",
+    "pseudo": "",
+    "target": "sheet__backdrop",
+    "duration": 280,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 306,
+    "state": "finished",
+    "from": {
+     "opacity": "0",
+     "easing": "cubic-bezier(0.3, 0, 0, 1)"
+    },
+    "to": {
+     "opacity": "1",
+     "easing": "cubic-bezier(0.3, 0, 0, 1)"
+    }
+   },
+   {
+    "first": 9,
+    "name": "sheet-slide-in",
+    "pseudo": "",
+    "target": "sheet__panel",
+    "duration": 280,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 306,
+    "state": "finished",
+    "from": {
+     "transform": "translateY(100%)",
+     "easing": "cubic-bezier(0.3, 0, 0, 1)"
+    },
+    "to": {
+     "transform": "translateY(0px)",
+     "easing": "cubic-bezier(0.3, 0, 0, 1)"
+    }
+   }
+  ],
+  "sheetClose": [
+   {
+    "first": 33,
+    "name": "-ua-view-transition-fade-out",
+    "pseudo": "::view-transition-old(root)",
+    "target": "moving",
+    "duration": 250,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 34,
+    "state": "finished",
+    "from": {
+     "opacity": "1",
+     "easing": "ease"
+    },
+    "to": {
+     "opacity": "0",
+     "easing": "ease"
+    }
+   },
+   {
+    "first": 33,
+    "name": "-ua-mix-blend-mode-plus-lighter",
+    "pseudo": "::view-transition-old(root)",
+    "target": "moving",
+    "duration": 250,
+    "delay": 0,
+    "easing": "linear",
+    "finished": 34,
+    "state": "finished",
+    "from": {
+     "easing": "ease"
+    },
+    "to": {
+     "easing": "ease"
+    }
+   },
+   {
+    "first": 33,
+    "name": "sheet-fade-out",
+    "pseudo": "",
+    "target": "sheet__backdrop",
+    "duration": 200,
+    "delay": 0,
+    "easing": "linear",
+    "finished": "cancelled@205",
+    "state": "running",
+    "from": {
+     "opacity": "1",
+     "easing": "cubic-bezier(0.3, 0, 1, 1)"
+    },
+    "to": {
+     "opacity": "0",
+     "easing": "cubic-bezier(0.3, 0, 1, 1)"
+    }
+   },
+   {
+    "first": 33,
+    "name": "sheet-slide-out",
+    "pseudo": "",
+    "target": "sheet__panel",
+    "duration": 200,
+    "delay": 0,
+    "easing": "linear",
+    "finished": "cancelled@205",
+    "state": "running",
+    "from": {
+     "transform": "translateY(0px)",
+     "easing": "cubic-bezier(0.3, 0, 1, 1)"
+    },
+    "to": {
+     "transform": "translateY(100%)",
+     "easing": "cubic-bezier(0.3, 0, 1, 1)"
+    }
+   }
+  ],
+  "aborted": [
+   "fonts.googleapis.com",
+   "apis.google.com",
+   "identitytoolkit.googleapis.com",
+   "firestore.googleapis.com",
+   "www.google.com"
+  ]
+ }
+}
