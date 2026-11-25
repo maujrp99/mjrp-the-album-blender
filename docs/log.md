@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:39] review — mjrp-critiquing-architecture: ADR-0025, fontes de ranking próprias como dados numa linguagem fechada · pode ir ao aceite, com quatro P1
+**Branch:** wip/adr-0025-critique
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0025.md` · P0 0 · P1 4 · P2 5 · higiene 6 · quem julgou: agente separado.
+- P1: a regra «chave a chave» não vale para as receitas, lidas inteiras (CM-03); a ADR não diz que `ownRank` é de quem gera (AD-04); a decisão de dinheiro sem número (MA-04); o significado dos sinais fora do que `lang` congela (CM-03).
+- Decisões do humano: o modelo e o teto de gasto do rascunho com IA; o alerta de leituras no Firebase. O aceite da ADR é do MJRP.
+
 ## [2026-11-25 11:31] decision — F99: a ADR-0025 nasce na main, em Proposed (fontes de ranking próprias são dados)
 **Branch:** main
 
