@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:45] review — F100: a reconferência visual independente começou
+**Branch:** claude/f100-admin-identity-kit
+
+O juiz (agente que não construiu) abriu o relatório `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f100.md` com `verdict: running`; o veredito sobrescreve o mesmo arquivo.
+
 ## [2026-11-25 11:43] step — F100: a prova no navegador do Painel no casco do kit, e a árvore final conferida
 **Branch:** claude/f100-admin-identity-kit
 
