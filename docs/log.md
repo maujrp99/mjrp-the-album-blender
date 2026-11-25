@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 21:50] review — F94: reconferência visual independente começada
+
+**Branch:** wip/f94-judge
+
+O juiz que não construiu abre a reconferência das transições (F94) contra o protótipo aprovado (via C); relatório em `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f94.md`, ainda `running`.
+
 ## [2026-11-24 21:47] step — F94: a main (com as F99 e F100 aprovadas) trazida para o ramo das transições
 
 **Branch:** claude/f94-smooth-transitions
