@@ -2,6 +2,14 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:47] review — mjrp-critiquing-architecture: ADR-0018, modularização fina dos serviços · pode ir ao aceite depois de duas correções
+
+**Branch:** wip/adr-critiques-0018-0024
+
+- Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0018.md` · P0 0 · P1 2 · P2 3 · higiene 5 · quem julgou: agente separado.
+- O principal: «orquestrador com menos de 200 linhas» não tem sensor e é falso hoje (`PlaylistsService`, 565 linhas); o «invólucro único do `localStorage`» é um entre vários acessos diretos.
+- Decisões do humano: nenhuma. A ADR é técnica: o aceite é do tech lead (agente), que pede P1 zero.
+
 ## [2026-11-25 10:42] review — mjrp-critiquing-architecture: ADR-0018, ADR-0021, ADR-0022, ADR-0023 e ADR-0024 · a crítica independente começou
 
 **Branch:** wip/adr-critiques-0018-0024
