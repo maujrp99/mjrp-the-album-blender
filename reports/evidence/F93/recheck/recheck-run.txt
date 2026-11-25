@@ -1,0 +1,152 @@
+i  emulators: Starting emulators: auth, firestore
+i  emulators: Detected demo project ID "demo-f93-proof", emulated services will use a demo configuration and attempts to access non-emulated services for this project will fail.
+i  firestore: Firestore Emulator logging to firestore-debug.log
+✔  firestore: Firestore Emulator was started in standard edition.
+✔  firestore: Firestore Emulator UI websocket is running on 9150.
+i  Running script: node "/Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/agent-aa8dd423527f0dfd9/reports/evidence/F93/recheck/judge.mjs"
+[chromium-1280] texts: tag «desligada em produção» · lock «Segunda trava, o servidor: não conseguiu ler esta chave. Não é o mesmo que desligada: nada» · ask «Ligar «Valores do Discogs» em produção? Aparece na próxima abertura do site (o servidor, em até 1 minuto). / Ligar agora / Cancelar» · saved «Ligada em produção. Aparece na próxima abertura do site.» · headings «Funções (liga e desliga)
+Cada chave liga ou desliga uma função do site em produção, na hora. Desligada, a função some da tela sem deixar buraco e o código dela não é baixado.»
+[chromium-1280] ON pixels branch × main · page: 0.004 %
+[chromium-1280] ON pixels branch × main · window: 0 %
+[chromium-1280] ON pixels branch × main · edit: 0 %
+[chromium-1280] ON pixels branch × main · otherView: 0.005 %
+[chromium-1280] ON pixels branch × main · window-otherView: 0 %
+[chromium-1280] ON marks: {"page":["discogs","discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"],"window":["discogs","discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"],"edit":["discogs","discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"],"otherView":["discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"],"window-otherView":["discogs","discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"]} · round: «Não há taxas de câmbio: os valores aparecem em USD. | 2 álbuns estão esperando um valor. Ler todos leva cerca de um minuto.
+Ler todos agora | Cache limpo! | Valores lidos para 0 de 3 álbuns. 3 álbuns não puderam ser lidos: O Discogs não respondeu (3).»
+[chromium-1280] texts: ask «Desligar «Valores do Discogs» em produção? Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui. / Desligar agora / Cancelar» · saved «Desligada em produção. Some na próxima abertura do site.» · lock after «on»
+[chromium-1280] OFF pixels branch × main(server off) · page: 0.193 %
+[chromium-1280] OFF pixels branch × main(server off) · window: 0.594 %
+[chromium-1280] OFF pixels branch × main(server off) · edit: 0 %
+[chromium-1280] OFF pixels branch × main(server off) · otherView: 0.007 %
+[chromium-1280] OFF pixels branch × main(server off) · window-otherView: 0.592 %
+[chromium-1280] sample pixels branch × main · /home: 0.102 % · «Discogs» on screen: false
+[chromium-1280] sample pixels branch × main · /albums: 0.001 % · «Discogs» on screen: false
+[chromium-1280] sample pixels branch × main · /playlists: 0.012 % · «Discogs» on screen: false
+[chromium-1280] sample pixels branch × main · /admin/texts: 0.07 % · «Discogs» on screen: false
+[chromium-1280] sample pixels branch × main · /admin/recipes: 0.07 % · «Discogs» on screen: false
+[chromium-390] texts: tag «desligada em produção» · lock «Segunda trava, o servidor: não conseguiu ler esta chave. Não é o mesmo que desligada: nada» · ask «Ligar «Valores do Discogs» em produção? Aparece na próxima abertura do site (o servidor, em até 1 minuto). / Ligar agora / Cancelar» · saved «Ligada em produção. Aparece na próxima abertura do site.» · headings «Funções (liga e desliga)
+Cada chave liga ou desliga uma função do site em produção, na hora. Desligada, a função some da tela sem deixar buraco e o código dela não é baixado.»
+[chromium-390] ON pixels branch × main · page: 0 %
+[chromium-390] ON pixels branch × main · window: 0 %
+[chromium-390] ON pixels branch × main · sheet-more: 0 %
+[chromium-390] ON pixels branch × main · sheet-status: 0 %
+[chromium-390] ON pixels branch × main · sheet-actions: 0 %
+[chromium-390] ON marks: {"page":["discogs-credit","discogsApiNotice","inv-discogs-notice","valuesWaitingNotice"],"window":["discogs","discogs-credit","discogsApiNotice","inv-discogs-notice","valuesWaitingNotice"],"sheet-more":["discogs","discogs-credit","discogsApiNotice","inv-discogs-notice","valuesWaitingNotice"],"sheet-status":["discogs-credit","discogsApiNotice","inv-discogs-notice","valuesWaitingNotice"],"sheet-actions":["discogs-credit","discogsApiNotice","inv-discogs-notice","updateValuesBtn","valuesWaitingNotice"]} · round: «no button visible»
+[chromium-390] texts: ask «Desligar «Valores do Discogs» em produção? Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui. / Desligar agora / Cancelar» · saved «Desligada em produção. Some na próxima abertura do site.» · lock after «on»
+[chromium-390] OFF pixels branch × main(server off) · page: 0 %
+[chromium-390] OFF pixels branch × main(server off) · window: 1.639 %
+[chromium-390] OFF pixels branch × main(server off) · sheet-more: 9.692 %
+[chromium-390] OFF pixels branch × main(server off) · sheet-status: 0 %
+[chromium-390] OFF pixels branch × main(server off) · sheet-actions: 0 %
+[chromium-390] sample pixels branch × main · /home: 0.125 % · «Discogs» on screen: false
+[chromium-390] sample pixels branch × main · /albums: 0 % · «Discogs» on screen: false
+[chromium-390] sample pixels branch × main · /playlists: 0.005 % · «Discogs» on screen: false
+[chromium-390] sample pixels branch × main · /admin/texts: 0 % · «Discogs» on screen: false
+[chromium-390] sample pixels branch × main · /admin/recipes: 0 % · «Discogs» on screen: false
+Textos: 38 rows for «Discogs»
+Textos: footer with the switch on: «TEXTO DO JUIZ: este app usa a API do Discogs.»
+[webkit-1280] texts: tag «desligada em produção» · lock «Segunda trava, o servidor: não conseguiu ler esta chave. Não é o mesmo que desligada: nada» · ask «Ligar «Valores do Discogs» em produção? Aparece na próxima abertura do site (o servidor, em até 1 minuto). / Ligar agora / Cancelar» · saved «Ligada em produção. Aparece na próxima abertura do site.» · headings «Funções (liga e desliga)
+Cada chave liga ou desliga uma função do site em produção, na hora. Desligada, a função some da tela sem deixar buraco e o código dela não é baixado.»
+[webkit-1280] ON pixels branch × main · page: 0.005 %
+[webkit-1280] ON pixels branch × main · window: 0 %
+[webkit-1280] ON pixels branch × main · edit: 0.003 %
+[webkit-1280] ON pixels branch × main · otherView: 0.004 %
+[webkit-1280] ON pixels branch × main · window-otherView: 0 %
+[webkit-1280] ON marks: {"page":["discogs","discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"],"window":["discogs","discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"],"edit":["discogs","discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"],"otherView":["discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"],"window-otherView":["discogs","discogs-credit","discogsApiNotice","https://www.discogs.com/","https://www.discogs.com/release/5012948","updateValuesBtn","valuesWaitingNotice"]} · round: «Não há taxas de câmbio: os valores aparecem em USD. | 2 álbuns estão esperando um valor. Ler todos leva cerca de um minuto.
+Ler todos agora | Cache limpo! | Valores lidos para 0 de 3 álbuns. 3 álbuns não puderam ser lidos: O Discogs não respondeu (3).»
+[webkit-1280] texts: ask «Desligar «Valores do Discogs» em produção? Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui. / Desligar agora / Cancelar» · saved «Desligada em produção. Some na próxima abertura do site.» · lock after «on»
+[webkit-1280] OFF pixels branch × main(server off) · page: 0.188 %
+[webkit-1280] OFF pixels branch × main(server off) · window: 0.6 %
+[webkit-1280] OFF pixels branch × main(server off) · edit: 0 %
+[webkit-1280] OFF pixels branch × main(server off) · otherView: 0.005 %
+[webkit-1280] OFF pixels branch × main(server off) · window-otherView: 0.595 %
+[webkit-390] texts: tag «desligada em produção» · lock «Segunda trava, o servidor: não conseguiu ler esta chave. Não é o mesmo que desligada: nada» · ask «Ligar «Valores do Discogs» em produção? Aparece na próxima abertura do site (o servidor, em até 1 minuto). / Ligar agora / Cancelar» · saved «Ligada em produção. Aparece na próxima abertura do site.» · headings «Funções (liga e desliga)
+Cada chave liga ou desliga uma função do site em produção, na hora. Desligada, a função some da tela sem deixar buraco e o código dela não é baixado.»
+[webkit-390] ON pixels branch × main · page: 0.003 %
+[webkit-390] ON pixels branch × main · window: 0 %
+[webkit-390] ON pixels branch × main · sheet-more: 0 %
+[webkit-390] ON pixels branch × main · sheet-status: 0 %
+[webkit-390] ON pixels branch × main · sheet-actions: 0 %
+[webkit-390] ON marks: {"page":["discogs-credit","discogsApiNotice","inv-discogs-notice","valuesWaitingNotice"],"window":["discogs","discogs-credit","discogsApiNotice","inv-discogs-notice","valuesWaitingNotice"],"sheet-more":["discogs","discogs-credit","discogsApiNotice","inv-discogs-notice","valuesWaitingNotice"],"sheet-status":["discogs-credit","discogsApiNotice","inv-discogs-notice","valuesWaitingNotice"],"sheet-actions":["discogs-credit","discogsApiNotice","inv-discogs-notice","updateValuesBtn","valuesWaitingNotice"]} · round: «no button visible»
+[webkit-390] texts: ask «Desligar «Valores do Discogs» em produção? Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui. / Desligar agora / Cancelar» · saved «Desligada em produção. Some na próxima abertura do site.» · lock after «on»
+[webkit-390] OFF pixels branch × main(server off) · page: 0.002 %
+[webkit-390] OFF pixels branch × main(server off) · window: 1.653 %
+[webkit-390] OFF pixels branch × main(server off) · sheet-more: 9.77 %
+[webkit-390] OFF pixels branch × main(server off) · sheet-status: 0 %
+[webkit-390] OFF pixels branch × main(server off) · sheet-actions: 0 %
+PASS  the build keeps the feature in files of its own (nothing of another screen is in them)
+PASS  the build made files for the feature
+PASS  the built page carries its content policy, and the proof leaves it on
+PASS  [chromium-1280] Painel: three cards, Discogs off in production, the server lock says «unknown» as a warning, «Português para todos» locked
+PASS  [chromium-1280] Painel: the switch asks first (state unchanged while asking), cancel changes nothing
+PASS  [chromium-1280] Painel: confirmed, it is on and stays on after a reload, the lock says on
+PASS  [chromium-1280] Painel: no horizontal scroll, no page error
+PASS  [chromium-1280] ON: the albums show, the feature files came down, no page error
+PASS  [chromium-1280] ON: the same Discogs elements as main, surface by surface
+PASS  [chromium-1280] ON: the round answers as on main
+PASS  [chromium-1280] Painel: on → asks to turn off → off, and the lock keeps saying what the server says
+PASS  [chromium-1280] OFF, returning visitor: no Discogs element or word in the DOM on any surface (page, window:absent, edit, otherView, window-otherView)
+PASS  [chromium-1280] OFF, returning visitor: albums show, no feature file asked, no page error
+PASS  [chromium-1280] OFF, new visitor: no Discogs element or word in the DOM on any surface (page, window, edit, otherView, window-otherView)
+PASS  [chromium-1280] OFF, new visitor: albums show, no feature file asked, no page error
+PASS  [chromium-1280] OFF: the server was not asked
+PASS  [chromium-390] Painel: three cards, Discogs off in production, the server lock says «unknown» as a warning, «Português para todos» locked
+PASS  [chromium-390] Painel: the switch asks first (state unchanged while asking), cancel changes nothing
+PASS  [chromium-390] Painel: confirmed, it is on and stays on after a reload, the lock says on
+PASS  [chromium-390] Painel: no horizontal scroll, no page error
+PASS  [chromium-390] ON: the albums show, the feature files came down, no page error
+PASS  [chromium-390] ON: the same Discogs elements as main, surface by surface
+PASS  [chromium-390] ON: the round answers as on main
+PASS  [chromium-390] Painel: on → asks to turn off → off, and the lock keeps saying what the server says
+PASS  [chromium-390] OFF, returning visitor: no Discogs element or word in the DOM on any surface (page, window, sheet-more, sheet-status, sheet-actions)
+PASS  [chromium-390] OFF, returning visitor: albums show, no feature file asked, no page error
+PASS  [chromium-390] OFF, new visitor: no Discogs element or word in the DOM on any surface (page, window, sheet-more, sheet-status, sheet-actions)
+PASS  [chromium-390] OFF, new visitor: albums show, no feature file asked, no page error
+PASS  [chromium-390] OFF: the server was not asked
+PASS  Textos: the Discogs phrases are listed for editing (search «Discogs»)
+PASS  Textos: with the switch OFF the published Discogs text is not on the page
+PASS  Textos: with the switch ON the published text shows in the footer
+PASS  [webkit-1280] Painel: three cards, Discogs off in production, the server lock says «unknown» as a warning, «Português para todos» locked
+PASS  [webkit-1280] Painel: the switch asks first (state unchanged while asking), cancel changes nothing
+PASS  [webkit-1280] Painel: confirmed, it is on and stays on after a reload, the lock says on
+FAIL  [webkit-1280] Painel: no horizontal scroll, no page error
+      got [false,["Fetch API cannot load http: /127.0.0.1:5294/google.firestore.v1.Firestore/Write/channel?VER=8&database=projects%2Fdemo-f93-proof%2Fdatabases%2F(default)&RID=rpc&SID=4WhuG9EaAwv1J-TiQr-wFg%3D%3D&AID=3&","Fetch API cannot load http: /127.0.0.1:5294/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fdemo-f93-proof%2Fdatabases%2F(default)&RID=rpc&SID=daipSobuRmeZ4L3FQeiQ7Q%3D%3D&AID=1"]], expected [false,[]]
+FAIL  [webkit-1280] ON: the albums show, the feature files came down, no page error
+      got [3,3,["Fetch API cannot load http: /127.0.0.1:5294/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fdemo-f93-proof%2Fdatabases%2F(default)&RID=rpc&SID=Hxr_VgDKxXZiCylRHuD4ZQ%3D%3D&AID=2"]], expected [3,3,[]]
+PASS  [webkit-1280] ON: the same Discogs elements as main, surface by surface
+PASS  [webkit-1280] ON: the round answers as on main
+PASS  [webkit-1280] Painel: on → asks to turn off → off, and the lock keeps saying what the server says
+PASS  [webkit-1280] OFF, returning visitor: no Discogs element or word in the DOM on any surface (page, window:absent, edit, otherView, window-otherView)
+FAIL  [webkit-1280] OFF, returning visitor: albums show, no feature file asked, no page error
+      got [3,[],["Fetch API cannot load http: /127.0.0.1:5294/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fdemo-f93-proof%2Fdatabases%2F(default)&RID=rpc&SID=ZMeg-HuADuEwA204h84_kw%3D%3D&AID=2"]], expected [3,[],[]]
+PASS  [webkit-1280] OFF, new visitor: no Discogs element or word in the DOM on any surface (page, window, edit, otherView, window-otherView)
+FAIL  [webkit-1280] OFF, new visitor: albums show, no feature file asked, no page error
+      got [3,[],["Fetch API cannot load http: /127.0.0.1:5294/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fdemo-f93-proof%2Fdatabases%2F(default)&RID=rpc&SID=U5_x4XL91R-ihwKleO9ogw%3D%3D&AID=2"]], expected [3,[],[]]
+PASS  [webkit-1280] OFF: the server was not asked
+PASS  [webkit-390] Painel: three cards, Discogs off in production, the server lock says «unknown» as a warning, «Português para todos» locked
+PASS  [webkit-390] Painel: the switch asks first (state unchanged while asking), cancel changes nothing
+PASS  [webkit-390] Painel: confirmed, it is on and stays on after a reload, the lock says on
+FAIL  [webkit-390] Painel: no horizontal scroll, no page error
+      got [false,["Fetch API cannot load http: /127.0.0.1:5294/google.firestore.v1.Firestore/Write/channel?VER=8&database=projects%2Fdemo-f93-proof%2Fdatabases%2F(default)&RID=rpc&SID=oqZvxZ3pLyfOQlOl1xk98Q%3D%3D&AID=3&","Fetch API cannot load http: /127.0.0.1:5294/google.firestore.v1.Firestore/Listen/channel?VER=8&database=projects%2Fdemo-f93-proof%2Fdatabases%2F(default)&RID=rpc&SID=DHJXOJRbwzaq0VYlNyfnbQ%3D%3D&AID=1"]], expected [false,[]]
+PASS  [webkit-390] ON: the albums show, the feature files came down, no page error
+PASS  [webkit-390] ON: the same Discogs elements as main, surface by surface
+PASS  [webkit-390] ON: the round answers as on main
+PASS  [webkit-390] Painel: on → asks to turn off → off, and the lock keeps saying what the server says
+PASS  [webkit-390] OFF, returning visitor: no Discogs element or word in the DOM on any surface (page, window, sheet-more, sheet-status, sheet-actions)
+PASS  [webkit-390] OFF, returning visitor: albums show, no feature file asked, no page error
+PASS  [webkit-390] OFF, new visitor: no Discogs element or word in the DOM on any surface (page, window, sheet-more, sheet-status, sheet-actions)
+PASS  [webkit-390] OFF, new visitor: albums show, no feature file asked, no page error
+PASS  [webkit-390] OFF: the server was not asked
+
+53 of 58 passed
+feature files: /assets/index-D07bSI9J.js, /assets/texts-KbX4P1U3.js, /assets/serverLock-CQEnL5__.js
+hosts outside this machine asked for, all refused: apis.google.com, cdn.jsdelivr.net, fonts.googleapis.com
+⚠  Script exited unsuccessfully (code 1)
+i  emulators: Shutting down emulators.
+i  firestore: Stopping Firestore Emulator
+i  auth: Stopping Authentication Emulator
+i  hub: Stopping emulator hub
+i  logging: Stopping Logging Emulator
+
+Error: Script "node "/Users/maujrp/mjrp/projects/MJRP_AlbumsBalancedPlaylists_v0/.claude/worktrees/agent-aa8dd423527f0dfd9/reports/evidence/F93/recheck/judge.mjs"" exited with code 1
+exit 1

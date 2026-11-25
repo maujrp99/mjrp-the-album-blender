@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 18:37] review — F93: a reconferência visual independente passa (0 P0, 0 P1, 2 P2: UAT-345 e UAT-346)
+**Branch:** claude/f93-feature-switches
+
+O juiz (agente separado) rodou `reports/evidence/F93/recheck/judge.mjs` no site construído, com os emuladores, em Chromium e WebKit, a 1280 e 390: a seção «Funções» bate com o protótipo (pergunta antes, estado, segunda trava, «unknown» do servidor); com o Discogs desligado nada dele fica no inventário nem é baixado, também para quem já visitou; ligado, igual à `main` (0 % a 0,005 % de diferença); as frases do Discogs editáveis em «Textos». Duas divergências P2 abertas em `docs/specs/uat.md` (a cor da etiqueta «ligada», a caixa das candidatas). Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f93.md`.
+
 ## [2026-11-25 18:24] review — F93: a reconferência visual independente começa
 **Branch:** claude/f93-feature-switches
 
