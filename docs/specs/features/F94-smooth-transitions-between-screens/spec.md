@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: standard
 solution_type: improvement
 imports: ["[[S-76-move-between-screens-smoothly]]"]
@@ -28,9 +28,13 @@ Decidido pelo MJRP em 2026-11-22: a barra laranja do topo sai. À pergunta «A b
 
 ## Requirements
 - [REQ-01] A passagem entre as telas do app (itens do menu, abrir e voltar) é suave, por um mecanismo único no roteador, sem cada tela refazer o seu · fixes S-76
+  verified_by:: `test/utils/screenPassage.test.js`; `reports/evidence/F94/proof.md` (268 de 268, Chromium e WebKit, a 1280 e a 390 px)
 - [REQ-02] A abertura e o fechamento de janelas e de folhas do celular seguem o mesmo jeito de se mover das telas · fixes S-76
+  verified_by:: `test/ui/albumWindow/growFromCover.test.ts`; `reports/evidence/F94/proof.md` (a folha do celular, ^f94-sheet-open-close)
 - [REQ-03] Com «reduzir movimento» ligado no aparelho, a troca é imediata, sem animação · fixes S-76
+  verified_by:: `test/utils/screenPassage.test.js`; `reports/evidence/F94/proof.md` (as rodadas com «reduzir movimento»)
 - [REQ-04] A transição não atrasa a troca nem esconde a falha: se o arquivo da tela demora ou falha, o aviso de «sem conexão» e o de versão nova aparecem como hoje, sem a tela ficar presa no meio da animação · fixes S-76
+  verified_by:: `test/utils/screenPassage.test.js`; `reports/evidence/F94/proof.md` (a tela lenta e a tela que falha, ^f94-screen-waiting e ^f94-screen-failed)
 
 ## Observable States
 A escrever depois da rodada de desenho.

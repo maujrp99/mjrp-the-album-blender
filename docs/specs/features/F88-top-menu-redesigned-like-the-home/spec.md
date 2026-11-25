@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: standard
 solution_type: feature
 imports: ["[[S-70-move-from-the-home-to-the-app-without-a-jolt]]"]
@@ -25,11 +25,17 @@ Decidido pelo MJRP em 2026-11-22: o menu no computador usa a fonte Syne. Ele not
 
 ## Requirements
 - [REQ-01] O menu do topo do app compartilha a aparência e o comportamento do menu da home onde faz sentido: a barra, os nomes Inicie/Start · Álbuns · Blend · Playlists · Inventário (português e inglês), o logotipo que leva à home, o item atual marcado · fixes S-70
+  verified_by:: `test/shell/Menu.test.tsx`, `test/shell/Shell.sameAsBefore.test.tsx`; a reconferência do juiz independente (`reports/audits/2026-11-21-mjrpalbumblender-v0-home-and-top-menu-visual-parity-recheck-3.md`, passou sem P0 nem P1)
 - [REQ-02] O menu mantém tudo o que o menu do app faz hoje: a conta (entrar, sair), a conexão com Spotify e Apple Music e o menu do celular · fixes S-70
+  verified_by:: `test/shell/Connections.test.tsx`, `test/shell/appleState.test.js`, `test/shell/Menu.test.tsx`; as capturas do painel com e sem conta em `reports/evidence/F88/`
 - [REQ-03] É construído primeiro no código de hoje (sem React), reaproveitando a barra da home; é refeito em React na onda da moldura da F83 (decisão do MJRP, 2026-11-21: «A)») · fixes S-70
+  verified_by:: o merge `9e26458` (o menu no código de então, sobre a barra da home) e o merge `c0fde75` (o menu refeito em React na linha da F83); `test/shell/Shell.sameAsBefore.test.tsx`
 - [REQ-04] Funciona no celular e no computador · fixes S-70
+  verified_by:: `reports/evidence/F88/` (capturas a 1280 e a 393 px); `reports/audits/2026-11-21-mjrpalbumblender-v0-phone-menu-equal-visual-parity-recheck.md` (o juiz independente, passou)
 - [REQ-05] O protótipo passa pelo comparador e pela aprovação do MJRP antes da construção · fixes S-70
+  verified_by:: `design/proposals/f88-top-menu/comparator.html`; a escolha do MJRP em 2026-11-21 («Elevar no cel e transformar na web»), no `docs/log.md`
 - [REQ-06] Vai a produção junto com a home nova (F80), depois da aprovação do protótipo e do «publica» do MJRP, sem esperar o fim da migração (decisão do MJRP, 2026-11-21: «A)») · fixes S-70
+  verified_by:: o merge `9e26458` (F80 e F88 juntas) e o `docs/log.md` de 2026-11-21 19:41 (publicado em produção com a palavra do MJRP)
 
 ## Observable States
 A escrever.

@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:14] step — arrumação: o menu novo do topo (F88) e as transições entre as telas (F94) fechadas; tarefas do sensor visual (F84) e do «Start» no menu (F85) marcadas com evidência
+
+**Branch:** wip/close-merged-features
+
+Conferido no git o que a trava de fim de sessão listava como «mesclada e ainda In Progress». **F88** (`Done`): a «Priorizada» pelo commit carimbado `a2a383e`; a TASK-04 pelo merge `9e26458` e pela publicação de 2026-11-21 19:41; cada REQ com `verified_by::` (testes de `test/shell/`, as reconferências do juiz, as capturas). **F94** (`Done`): a F83 em produção desde 2026-11-23 01:40 (`b36d2f1`); a foto da barra laranja deixou de ser precisa (o MJRP respondeu sem ela em 2026-11-22 13:38); cada REQ com `verified_by::` (`test/utils/screenPassage.test.js`, `reports/evidence/F94/proof.md`). Ficam abertas na `uat.md` as issues do juiz da F94 (UAT-325 a UAT-329). **F84**: TASK-03 marcada (o doctor lê o A2 sem achado; `79f767d`, `833bf91`). **F85**: TASK-04 marcada (`6909689`, `0a4d3a0`, a raiz conferida em produção). As duas são da via rápida e a trava do passo retroativo recusa o `Done` (a story sem `delivered_by`, `points_to` e critérios de aceite; o plano sem a declaração dos documentos; tarefas sem `rounds::`; na F85, os wireframes): ficou uma tarefa aberta em cada uma dizendo o que falta, e seguem `In Progress`. Nenhum aceite escrito; `priority.md` intocado. Sensores: `requirements_graph_check.py . --changed` sem contradição; `retro_step_check.py . --staged` e `sdd_shape_check.py .` passam. O doctor desta cópia está vermelho por causas anteriores a este trabalho (sem `node_modules` na cópia: lint, testes e build; o `## Now` atrasado; o kit do admin; pastas de evidência; a forma da `uat.md`).
+
 ## [2026-11-24 22:55] step — F94: as transições entre as telas publicadas em produção
 
 **Branch:** main
