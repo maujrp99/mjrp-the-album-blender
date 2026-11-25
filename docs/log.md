@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 21:40] decision — F100: o protótipo do Painel no casco do kit aprovado; Topo e menu fica; a ordem F94, F99, F100, F93
+
+**Branch:** wip/f100-admin-prototype
+
+O MJRP: «1. depois da f99 2. aprovado 3. fica». Registro em info-arch.md § Protótipos aprovados; REQ-05 confirmado.
+
 ## [2026-11-24 21:23] step — F100: o protótipo v1 do Painel no casco do kit, com o comparador (hoje, v1 e o modelo)
 
 **Branch:** wip/f100-admin-prototype

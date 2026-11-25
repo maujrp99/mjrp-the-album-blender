@@ -443,6 +443,17 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - shows:: [[#^f94-screen-change]], [[#^f94-screen-back]], [[#^f94-window-open-close]], [[#^f94-sheet-open-close]], [[#^f94-screen-waiting]], [[#^f94-screen-failed]], [[#^f94-interrupted]], [[#^f94-screen-new-version]], [[#^f94-reduced-motion]]
 - Mudou em relação à versão anterior: primeira versão aprovada.
 
+### O Painel no casco do kit (F100) · v1
+- Ferramenta: HTML gerado (`design/proposals/f100-admin/build/build.py` → `prototype-v1.html`) · Referência: comparador https://claude.ai/artifact/DjeBMzRE9GUxvt4YrPekRD · Cópia: design/proposals/f100-admin/compare.html
+- reference_kind:: prototype
+- reference_path:: design/proposals/f100-admin/prototype-v1.html
+- Aprovado por: MJRP em 2026-11-24, 21:40
+- Palavras do humano: «1. depois da f99 2. aprovado 3. fica»
+- Como foi entendido: aprova a v1 (o Painel no casco do kit com o menu lateral: Visão geral, Texto em arquivo (.md), Identidade e marca, Ícone e aba, Topo e menu, Textos, Caixa, Receitas da Mistura, Funções · depois), nas duas larguras, com os estados em `shows::`; Topo e menu **fica** (sai o selo «talvez»); a F100 entra na ordem depois da F99.
+- Ressalvas: nenhuma dita por ele. Decidido pelo agente, revisável: o arquivo .md vai ao ar direto da tela de revisão, sem a confirmação extra do «Salvar»; os 3 P2 da crítica (a barra de cima no celular sem nada para salvar, botões de tela em Textos abaixo de 44 px no celular, sem estado sem internet) ficam para a construção.
+- shows:: [[#^f100-conflict]], [[#^f100-crate]], [[#^f100-file]], [[#^f100-file-done]], [[#^f100-file-refused]], [[#^f100-file-review]], [[#^f100-file-save-first]], [[#^f100-identity]], [[#^f100-identity-confirm]], [[#^f100-identity-unsaved]], [[#^f100-load-failed]], [[#^f100-menu]], [[#^f100-menu-moved]], [[#^f100-overview]], [[#^f100-phone-menu]], [[#^f100-recipes]], [[#^f100-saved]], [[#^f100-saving]], [[#^f100-tab]], [[#^f100-tab-unsaved]], [[#^f100-texts]]
+- Mudou em relação à versão anterior: primeira versão aprovada.
+
 ## Inventário do protótipo
 
 Fonte: `design/inception/inventory-value-v5.1.html`, escolhida pelo MJRP em 2026-11-20 01:20 entre ela e a v5 (a v5, com borda no lugar do fundo, fica como registro) (a tela real do inventário, capturada como o app a desenha, com o que a F75 propõe; as versões anteriores ficam para comparar) · wireframes: `design/wireframes/inventory-value-v5.1-inventory.png`, `design/wireframes/inventory-value-v5.1-album-window.png` · prévia de como o cartão se segura: `design/proposals/inventory-card-border-proposal.html` · prévia do cartão em três níveis: `design/proposals/inventory-card-proposal.html` · comparador: https://claude.ai/artifact/R6r5dLJ48JXJZDSRy6T5Ck (Artifact do Claude, privado; a cópia local é `design/proposals/inventory/comparator.html`).
