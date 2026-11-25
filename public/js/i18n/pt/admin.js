@@ -820,6 +820,8 @@ export const admin = {
     'admin.source.save.hint': "Dê um nome à fonte, em pelo menos um idioma. Salva a versão {v}, a da prévia; nenhuma receita muda até você escolher a fonte no construtor.",
     'admin.source.save.do': "Salvar fonte",
     'admin.source.save.doing': "Salvando…",
+    'admin.source.save.open': "Salvar fonte…",
+    'admin.source.save.phoneHint': "Versão {v}, a da prévia. Salvar não muda nenhuma receita.",
     'admin.source.save.cancel': "Cancelar",
     'admin.source.save.failed': "Não deu para salvar. A fonte continua só nesta conversa; tente de novo.",
     'admin.source.save.refused': "O banco recusou o salvamento: a regra do banco que lista as fontes precisa estar publicada, e a sua sessão, ativa. Nada foi salvo.",

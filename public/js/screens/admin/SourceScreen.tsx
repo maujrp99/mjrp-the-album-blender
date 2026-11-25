@@ -319,10 +319,16 @@ function SavedFoot({ source, onBack, onKeep }: { source: { id: string; name: { p
 /** The names of the source, in the two languages, and «Salvar fonte»: on only with a name; a save that fails says why. */
 function SaveForm({ own, version, onBack }: { own: OwnSources; version: number; onBack: () => void }) {
     const { chat } = own
+    // on the phone the names are closed until «Salvar fonte…» is asked (the stylesheet decides which of the two is drawn)
+    const [naming, setNaming] = useState(false)
     const named = Boolean(chat.name.pt.trim() || chat.name.en.trim())
     const saving = chat.save === 'saving'
     return (
-        <form className="pane-f" data-save-form onSubmit={(event) => { event.preventDefault(); own.saveSource() }}>
+        <form className="pane-f" data-save-form data-naming={naming} onSubmit={(event) => { event.preventDefault(); own.saveSource() }}>
+            <div className="save-open">
+                <span className="ak-hint">{t('admin.source.save.phoneHint', { v: version })}</span>
+                <button type="button" className="ak-btn pri" data-act="name-source" disabled={chat.busy} onClick={() => setNaming(true)}>{t('admin.source.save.open')}</button>
+            </div>
             <div className="savef">
                 <div className="names">
                     <div className="fld"><label className="ak-lb" htmlFor="src-name-pt">{t('admin.source.save.namePt')}</label><input className="ak-input" id="src-name-pt" maxLength={80} value={chat.name.pt} onChange={(event) => own.setName({ ...chat.name, pt: event.target.value })} /></div>

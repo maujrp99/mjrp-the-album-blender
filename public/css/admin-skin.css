@@ -401,7 +401,7 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 
 /* ===== The «own source» screen (F99; the approved prototype, design/proposals/f99-ai-source/prototype-v1.html): the chat on the whole
    left, the preview on the whole right; on the phone, two tabs. The rules are the prototype's, under the screen's own class. ===== */
-[data-admin-skin="albumblender"] .srcs { display: flex; flex-direction: column; gap: 10px; height: calc(100vh - 96px); min-height: 560px; }
+[data-admin-skin="albumblender"] .srcs { display: flex; flex-direction: column; gap: 10px; height: calc(100vh - 124px); min-height: 520px; }
 [data-admin-skin="albumblender"] .srcs .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ak-line); border-radius: 999px; background: none; font-weight: 600; font-size: 13.5px; text-align: left; }
 [data-admin-skin="albumblender"] .srcs .akseg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); overflow: hidden; }
 [data-admin-skin="albumblender"] .srcs .akseg button { min-height: 44px; padding: 4px 14px; background: transparent; border: 0; font-size: 13.5px; font-weight: 700; }
@@ -521,14 +521,19 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 [data-admin-skin="albumblender"] .srcs .ptabs .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ak-new); margin-left: 6px; vertical-align: 1px; }
 [data-admin-skin="albumblender"] .srcs .back { display: none!important; }
 [data-admin-skin="albumblender"] .srcs .src-to-preview { display: none; }
+[data-admin-skin="albumblender"] .srcs .save-open { display: none; }
+[data-admin-skin="albumblender"] .srcs .ak-badge { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 [data-admin-skin="albumblender"] .srcs > .cms-msg, [data-admin-skin="albumblender"] .srcs .pane > .cms-msg { margin: 8px; }
 @media (max-width: 860px) {
-    [data-admin-skin="albumblender"] .srcs { height: calc(100vh - 72px); }
+    [data-admin-skin="albumblender"] .srcs { height: calc(100vh - 208px); min-height: 440px; }
     [data-admin-skin="albumblender"] .srcs .ai-top .crumb, [data-admin-skin="albumblender"] .srcs .ai-top p { display: none; }
     [data-admin-skin="albumblender"] .srcs .ai-top { flex-wrap: nowrap; gap: 8px; }
     [data-admin-skin="albumblender"] .srcs .ai-top h1 { font-size: 19px; }
     [data-admin-skin="albumblender"] .srcs .back { display: inline-grid!important; }
     [data-admin-skin="albumblender"] .srcs .src-to-preview { display: inline-flex; }
+    [data-admin-skin="albumblender"] .srcs [data-naming="false"] .save-open { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+    [data-admin-skin="albumblender"] .srcs [data-naming="false"] .save-open .ak-hint { flex: 1 1 160px; }
+    [data-admin-skin="albumblender"] .srcs [data-naming="false"] .savef { display: none; }
     [data-admin-skin="albumblender"] .srcs .ptabs { display: flex; width: 100%; }
     [data-admin-skin="albumblender"] .srcs .ptabs button { flex: 1; }
     [data-admin-skin="albumblender"] .srcs .aiw { grid-template-columns: minmax(0,1fr); }

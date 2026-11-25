@@ -2,6 +2,17 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:22] step — F99: a prova no navegador da tela «fonte própria» (49 de 49, 1440 e 393) e os dois consertos que ela pediu
+**Branch:** claude/f99-chat-and-recipes
+
+A prova no navegador da tela «fonte própria» no site construído, Chromium a 1440 e 393 px: 49 de 49 (`reports/evidence/F99/source-screen/browser-proof.txt`, com as capturas e o roteiro `proof.mjs`). O que ela mostra: a entrada pelo construtor, a primeira visita, a conversa à esquerda e a prévia à direita (abas no celular, com o ponto na «Prévia»), a regra em palavras e a prévia mudando a cada proposta, a recusa «fora da linguagem», a falha com nome e «Tentar de novo», a recusa da conferência, salvar (o documento `published/sources` como o banco de mentira recebeu), a fonte de volta no construtor, escolhida, a lista salva com a receita apontando `own:source-1`, e a tela da Mistura lendo as fontes porque uma receita usa uma; com a fonte numa versão mais nova da linguagem, a receita continua listada e diz que não pode ser gerada. A API da Claude nunca foi chamada (a rota de rascunho é respondida pelo próprio roteiro); Apple, Spotify e o Firebase de produção ficaram bloqueados ou respondidos por dublê; nenhum app do Mac foi aberto.
+
+A prova pediu dois consertos, feitos: no celular os nomes ficam fechados até «Salvar fonte…» (como no protótipo), para a prévia não perder espaço; e a tela cabe na janela, sem a barra de salvar abaixo da dobra. Orçamento de peso medido de novo: depois da primeira tela 274.973 B (+64), tetos pela regra.
+
+Não provado no navegador: gerar a playlist com a fonte na Mistura até o fim (a série do roteiro não tem álbuns); a geração com a fonte está provada nos testes (`test/algorithms/ownSourceRecipes.test.js`). WebKit não rodou. Falta a reconferência visual independente contra o protótipo.
+
+Conferido: vitest 471 arquivos, 6.542 testes passando (1 pulado); typecheck e eslint sem erro; `publication-budget` «inside the budget, with the margin».
+
 ## [2026-11-25 17:12] step — F99: a fonte própria dentro das receitas, até a playlist (REQ-04); o orçamento de peso medido de novo
 **Branch:** claude/f99-chat-and-recipes
 

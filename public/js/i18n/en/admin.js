@@ -821,6 +821,8 @@ export const admin = {
     'admin.source.save.hint': "Give the source a name, in at least one language. It saves version {v}, the one in the preview; no recipe changes until you choose the source in the builder.",
     'admin.source.save.do': "Save source",
     'admin.source.save.doing': "Saving…",
+    'admin.source.save.open': "Save source…",
+    'admin.source.save.phoneHint': "Version {v}, the one in the preview. Saving changes no recipe.",
     'admin.source.save.cancel': "Cancel",
     'admin.source.save.failed': "It could not be saved. The source is still only in this chat; try again.",
     'admin.source.save.refused': "The database refused the save: the database rule that lists the sources must be published, and your session active. Nothing was saved.",
