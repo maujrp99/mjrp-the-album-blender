@@ -29,6 +29,8 @@ export interface PanelProps extends PanelDeps, RowDeps {
     crate: CrateDeps
     /** The recipes of the Blend screen: their storage, the site's dictionary of a recipe of the code, the mark of a copy (F92). */
     recipes: RecipesDeps
+    /** Hands the person a file to keep (the download of «Texto em arquivo»); without it, the browser's own download. */
+    saveFile?: (name: string, content: string) => void
     /** Leaves the account (the foot of the side menu); without it the entry is not drawn. */
     signOut?: () => void
     siteState: (locale: Locale) => SiteState

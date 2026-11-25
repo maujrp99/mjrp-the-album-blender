@@ -308,6 +308,16 @@
 /* «Ícone e aba» (F100): the sample of the tab in each language, and when each thing counts. */
 .cms-tabsample { display: grid; gap: 4px; margin-top: 10px; }
 .cms-when { display: grid; gap: 4px; margin: 0; padding-left: 18px; color: var(--ak-soft); }
+/* «Texto em arquivo» (F100): one change per card, the site's text struck and the file's below; the refused ones and why. */
+.cms-filechange { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-filechange del { color: var(--ak-soft); }
+.cms-filechange ins { text-decoration: none; font-weight: 600; }
+.cms-filechange[data-both] { border-color: var(--ak-warn, var(--ak-accent)); }
+.cms-pick { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0; padding: 0; border: 0; }
+.cms-pick label { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; }
+.cms-refused { display: grid; gap: 6px; margin-top: 12px; }
+.cms-refused ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cms-refused li { display: grid; gap: 2px; }
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }

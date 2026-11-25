@@ -13,6 +13,7 @@ import { playlistsStore } from '../stores/playlists.js'
 import { AppleMusicExportService } from '../services/AppleMusicExportService.js'
 import { appleProgressText, appleSummaryNotice } from '../i18n/exportTexts.js'
 import { track } from '../services/usage/track.js'
+import { downloadFile } from '../utils/downloadFile.js'
 
 /**
  * Helper: Resolve effective batch name with fallback
@@ -50,17 +51,9 @@ export function handleExportJson(playlists, { batchName: givenBatchName } = {}) 
     }))
 
     const json = JSON.stringify(exportData, null, 2)
-    const blob = new Blob([json], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-
-    const a = document.createElement('a')
-    a.href = url
     // Sanitize batch name for filename
     const safeName = batchName.replace(/[^a-z0-9 -]/gi, '_')
-    a.download = `playlists_${safeName}_${new Date().toISOString().split('T')[0]}.json`
-    a.click()
-
-    URL.revokeObjectURL(url)
+    downloadFile(`playlists_${safeName}_${new Date().toISOString().split('T')[0]}.json`, json, 'application/json')
     // F77: the file was handed to the browser; how many playlists, never their names
     track('playlists_exported', { target: 'json', outcome: 'complete', playlist_count: exportData.length })
 }

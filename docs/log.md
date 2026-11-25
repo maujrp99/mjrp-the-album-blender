@@ -2,6 +2,14 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:42] step — F100 TASK-04: Texto em arquivo (.md) no Painel
+**Branch:** claude/f100-admin-identity-kit
+
+Tela nova, a primeira do menu do Painel, `/admin/file` (`public/js/screens/admin/FileSection.tsx`, regras em `textsFile.ts`): «Baixar» entrega todos os textos salvos num arquivo `.md` (uma seção por tela, um título por chave, uma linha por idioma com o texto entre aspas); «Enviar» lê o arquivo de volta e confere antes de valer. O que não é o arquivo de textos é recusado inteiro («Não enviado»); cada texto passa pela mesma regra de «Textos» (marcadores, vazio, tamanho); chave que o site não tem e linha que não dá para ler ficam de fora, com o porquê; texto que mudou no arquivo e no site depois do download pede «Qual texto fica». Com mudança não salva no Painel, «Enviar» fica apagado até salvar ou descartar.
+O arquivo leva, na última linha, uma marca curta de cada texto como estava no download: é o que impede um arquivo antigo de pôr um texto velho por cima de um mais novo do site (texto que o arquivo não mexeu não muda nada).
+[revisável] Diferença do protótipo aprovado (MDF-03, MDF-08): o botão do protótipo é «Pôr no ar N mudanças»; aqui é «Trazer N mudanças para o Painel», e elas viram mudanças não salvas, postas no ar pela barra de salvar de sempre (confirmação, «Descartar», conflito de versões). São dois passos em vez de um, para não haver um segundo caminho de gravação sem a confirmação e o conflito. Nenhum dado novo, nenhuma regra nova no banco.
+Conferido junto com TASK-05 (a árvore final): `test/screens/admin/FileSection.test.tsx` (12 testes); os números da suíte estão na entrada da TASK-05.
+
 ## [2026-11-25 11:42] step — F100 TASK-03: Ícone e aba no Painel; o título da aba vira texto publicado
 **Branch:** claude/f100-admin-identity-kit
 
