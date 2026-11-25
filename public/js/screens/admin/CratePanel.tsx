@@ -11,6 +11,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { coverUrl } from '@shared/content/crate.js'
 import { t, tPlural } from '../../i18n/t.js'
 import { FailedMessage, SavingMessage } from './SaveBar'
+import { TopKeys } from './TopKeys'
 import { canTake, changesOf, holds, limitsOf, otherSide, SIDES, type Album, type Side } from './crateModel'
 import type { Crate } from './useCrate'
 
@@ -203,14 +204,18 @@ function CrateBar({ crate }: { crate: Crate }) {
     const held = busy || crate.save.step === 'confirm' || crate.save.step === 'conflict'
     const canSave = crate.unsaved && crate.valid && !held
     return (
-        <div className={crate.unsaved ? 'cms-bar has' : 'cms-bar'} data-unsaved={crate.unsaved ? 1 : 0}>
-            <BarInfo crate={crate} />
-            <div className="cms-acts">
-                <button type="button" className="ak-btn pri" data-act="save" disabled={!canSave} onClick={crate.askSave}>{t('admin.bar.save')}</button>
-                <button type="button" className="ak-btn" data-act="discard" disabled={!crate.unsaved || busy} onClick={crate.discard}>{t('admin.bar.discard')}</button>
-            </div>
+        <>
+            <TopKeys>
+                <div className={crate.unsaved ? 'cms-bar has' : 'cms-bar'} data-unsaved={crate.unsaved ? 1 : 0}>
+                    <BarInfo crate={crate} />
+                    <div className="cms-acts">
+                        <button type="button" className="ak-btn" data-act="discard" disabled={!crate.unsaved || busy} onClick={crate.discard}>{t('admin.bar.discard')}</button>
+                        <button type="button" className="ak-btn pri" data-act="save" disabled={!canSave} onClick={crate.askSave}>{t('admin.bar.save')}</button>
+                    </div>
+                </div>
+            </TopKeys>
             <Message crate={crate} />
-        </div>
+        </>
     )
 }
 

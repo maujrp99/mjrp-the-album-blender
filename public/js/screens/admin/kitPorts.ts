@@ -45,14 +45,18 @@ export function kitTexts(t: Translator, reason: () => TranslateReason = () => 's
     return { ...plain, problems: { summary: t('admin.kit.problems.summary') }, translate: kitTranslateTexts(t, reason) }
 }
 
-/** The address of the Painel and of a screen's texts inside it. */
+/**
+ * The addresses of the Painel (F100): `/admin` is the overview, `/admin/<section>` a section of the side menu, and
+ * `/admin/texts/<screen>` the texts of one screen of the site (the screen travels as the place's item).
+ */
 export const ADMIN_PATH = '/admin'
-export const hrefOf = (path: string): string => (path ? `${ADMIN_PATH}/texts/${path}` : ADMIN_PATH)
+export const hrefOf = (path: string, itemId?: string): string => (path ? `${ADMIN_PATH}/${path}${itemId ? `/${encodeURIComponent(itemId)}` : ''}` : ADMIN_PATH)
 
-/** The screen an address of the Painel names: `/admin/texts/blend` is `blend`. */
+/** The place an address of the Painel names: `/admin/texts/blend` is the section `texts`, on the screen `blend`. */
 export function locationOf(pathname: string): KitLocation {
-    const [, , section, screen] = pathname.split('/')
-    return { path: section === 'texts' && screen ? decodeURIComponent(screen) : '' }
+    const [, , section, item] = pathname.split('/')
+    if (!section) return { path: '' }
+    return item ? { path: section, itemId: decodeURIComponent(item) } : { path: section }
 }
 
 export interface RouterPort {
@@ -64,11 +68,14 @@ export interface RouterPort {
     afterNavigate: (hook: () => void) => () => void
 }
 
-/** The kit's navigation on the app's router: the Painel asks, the router writes the history. */
+/**
+ * The kit's navigation on the app's router: the Painel asks, the router writes the history. The Painel always replaces its
+ * own address, so «back» leaves the Painel, which is where the unsaved changes are asked about (leaveGuard.ts).
+ */
 export function routerNavigation(router: RouterPort): KitNavigation {
     return {
         where: () => locationOf(router.pathname()),
-        go: (target, options) => router.setAddress(hrefOf(target.path), options),
+        go: (target) => router.setAddress(hrefOf(target.path, target.itemId), { replace: true }),
         listen: (changed) => router.afterNavigate(changed),
     }
 }
@@ -91,7 +98,12 @@ export interface ContentStore {
     saveTexts: (locale: Locale, ask: { loadedRev: number; loadedTexts: Dict; edits: Dict }) => Promise<SaveAnswer>
     /** Keeps the keys whose Portuguese the owner approved (the whole list). */
     saveApproved: (keys: string[]) => Promise<void>
+    /** The last save of each published document, as the Painel's work area keeps it (who, when, how many keys). */
+    lastSaves?: () => Promise<LastSave[]>
 }
+
+/** One save the Painel made: the document, when (milliseconds; null while the server has not said), whether this account made it, and how many keys it changed. */
+export interface LastSave { doc: string; at: number | null; mine: boolean; keys: number }
 
 const versionOf = (revs: Record<Locale, number>): string => `${revs.en}.${revs.pt}`
 
@@ -145,7 +157,7 @@ export function albumBlenderPorts(deps: KitPortsDeps): KitPorts {
         uploadImage: async () => ({ ok: false, failure: 'refused' }),
         translate: deps.translate,
         signInHref: '/start?signin',
-        hrefOf: (path) => hrefOf(path),
+        hrefOf: (path, itemId) => hrefOf(path, itemId),
         navigation: deps.navigation,
         texts: deps.texts,
         richText: { pages: deps.pages },

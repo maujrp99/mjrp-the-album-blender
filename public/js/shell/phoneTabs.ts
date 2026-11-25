@@ -25,6 +25,12 @@ export const PHONE_TABS: readonly PhoneTab[] = Object.freeze([
     { id: 'inventory', labelKey: 'shell.phone.tabInventory', route: 'inventory', under: ['/inventory'] }
 ])
 
+/** The stops in the order the owner published (services/content/publishedIdentity.js); the order of the code when that order is not every stop, once. */
+export function tabsIn(order: readonly string[]): readonly PhoneTab[] {
+    const sorted = order.map(id => PHONE_TABS.find(tab => tab.id === id)).filter((tab): tab is PhoneTab => Boolean(tab))
+    return sorted.length === PHONE_TABS.length && new Set(sorted).size === PHONE_TABS.length ? sorted : PHONE_TABS
+}
+
 /** What the top bar says on each address (the key of its name); the longest beginning that matches wins. */
 const SCREEN_NAMES: ReadonlyArray<readonly [string, string]> = Object.freeze([
     ['/start', 'shell.phone.screenStart'],

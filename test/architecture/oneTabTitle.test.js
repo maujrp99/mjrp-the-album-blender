@@ -21,13 +21,17 @@ const WRITES_TITLE = /document\.title\s*=[^=]/
 describe('one title for the tab (UAT-192)', () => {
     const pageTitle = fs.readFileSync(path.join(REPO, 'public/index.html'), 'utf8').match(/<title>([^<]*)<\/title>/)[1]
 
-    it('every title a screen sets is the title of the page', () => {
+    it('the title is one published text, the same as the page until the owner changes it; no screen sets a title of its own (F100, REQ-03)', async () => {
+        const { shell: en } = await import('../../public/js/i18n/en/shell.js')
+        const { shell: pt } = await import('../../public/js/i18n/pt/shell.js')
+        expect(en['shell.tab.title']).toBe(pageTitle)
+        expect(pt['shell.tab.title']).toBe(pageTitle)
+        // the shell's top bar, on every screen of the app, hands the text to the one place that writes the tab
+        expect(fs.readFileSync(path.join(JS_ROOT, 'shell/TopNav.tsx'), 'utf8')).toMatch(/useScreenTitle\(\{ tab: panelTitle \|\| t\('shell\.tab\.title'\) \}\)/)
         const titles = jsFiles(JS_ROOT).flatMap(file =>
             [...fs.readFileSync(file, 'utf8').matchAll(TITLES)].map(found => found[2])
         )
-
-        expect(titles.length).toBeGreaterThan(0)
-        expect([...new Set(titles)]).toEqual([pageTitle])
+        expect([...new Set(titles)].filter(title => title !== pageTitle)).toEqual([])
     })
 
     const writersIn = (root) => jsFiles(root)

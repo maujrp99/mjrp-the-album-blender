@@ -27,6 +27,7 @@ import { startAmbient } from './ambient.js'
 import { startShelf } from './shelf.js'
 import { applyDoor } from './visitorDoor.js'
 import { startPublishedCrate, shelfItemOf, readsPublishedCrate } from './publishedCrate.js'
+import { applyIdentity, startPublishedIdentity } from './publishedIdentity.js'
 
 export { threadBarStyle }
 
@@ -364,7 +365,8 @@ export function startSplash(win) {
 
     let lang = 'pt'
     const view = crateView(win, crate, () => lang)
-    const language = languageControl(win, (next) => { lang = next; view.caption(phone ? 'a1' : page.state.track) })
+    // the page writes its own title at each change of language; the title the owner published (F100) comes back over it
+    const language = languageControl(win, (next) => { lang = next; view.caption(phone ? 'a1' : page.state.track); applyIdentity(D, page.identity, lang) })
     lang = language.current()
     const onScroll = watchTracks(win, page, scene, view)
     win.addEventListener('scroll', () => { onScroll(); wake() }, { passive: true })
@@ -388,6 +390,9 @@ export function startSplash(win) {
     if (phone) embers(win, D.getElementById('embers-b2'), () => FIRE.peak, page)
     // the owner's crate, after the load: it never delays the page, and the fixed set stays when it does not come
     const waits = readsPublishedCrate(win, crate.imgs)
+    // the title of the tab, the icon and the mark the owner published (F100), after the load too; a page that does not ask the database
+    // for the crate (the fictional albums, a browser with no fetch) does not ask for this either
+    if (waits) startPublishedIdentity(win, () => lang).then((identity) => { page.identity = identity }, () => {})
     page.published = startPublishedCrate(win, crate, (next) => swapCrate(win, page, crate, view, () => lang, next)).catch(() => 'failed')
     // the 3D crate stands the sleeves it finds on the page, once: on a page that reads the owner's crate it comes after that read
     // (3 s at most, then the covers), so it is never built for the fixed set and built again

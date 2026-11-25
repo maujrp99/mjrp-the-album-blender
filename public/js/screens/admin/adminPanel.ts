@@ -21,19 +21,25 @@ import { kindOf } from '../../i18n/textKinds.js'
 import { ReactView } from '../../react-bridge/ReactView'
 import { router } from '../../router.js'
 import { AuthService } from '../../services/AuthService.js'
+import { authService } from '../../services/auth/signIn.js'
+import { SpotifyAuthService } from '../../services/SpotifyAuthService.js'
+import { reloadApp } from '../../utils/reloadApp.js'
 import { contentWriter } from '../../services/content/adminContent.js'
 import { crateWriter, entryPageHtml } from '../../services/content/adminCrate.js'
 import { recipesWriter } from '../../services/content/adminRecipes.js'
 import { getContentState, onContentState } from '../../services/content/contentWiring.js'
-import { TextsPanel, type PanelProps, type Section } from './TextsPanel'
+import { PanelShell, type PanelProps } from './PanelShell'
 import { searchAlbums } from './appleAlbums'
 import { contentStore, type ContentRepository } from './contentStore'
 import { crateStore, type CrateRepository } from './crateStore'
 import { recipesStore, type RecipesRepository } from './recipesStore'
+import { identityStore, type IdentityRepository } from './identityStore'
+import { publishedIdentity } from '../../services/content/publishedIdentity.js'
+import { identityWriter } from '../../services/content/adminIdentity.js'
 import type { Dictionary } from './recipesModel'
 import { recipeKeyOf } from '../../ui/recipe/RecipeCards'
 import { fixedCrateOf } from './fixedCrate'
-import { ADMIN_PATH, albumBlenderPorts, hrefOf, kitTexts, routerNavigation } from './kitPorts'
+import { albumBlenderPorts, kitTexts, routerNavigation } from './kitPorts'
 import { installLeaveGuard } from './leaveGuard'
 import { richTexts } from './richTexts'
 import type { TextKind } from './model'
@@ -55,12 +61,6 @@ function readRich(text: string): { ok: boolean; links: string[] } {
     return basicParseRich(text)
 }
 
-/** The addresses of the «Caixa» and «Receitas da Mistura» sections. */
-const CRATE_PATH = `${ADMIN_PATH}/crate`
-const RECIPES_PATH = `${ADMIN_PATH}/recipes`
-const PATHS: Partial<Record<Section, string>> = { crate: CRATE_PATH, recipes: RECIPES_PATH }
-const sectionOf = (pathname: string): Section => (pathname === CRATE_PATH ? 'crate' : pathname === RECIPES_PATH ? 'recipes' : 'texts')
-
 /** The site's own words of a recipe of the code (blend.recipes.<id>.<field>), in each language, as the Painel starts its texts from them. */
 const DICTIONARIES = { en: en as Record<string, string>, pt: pt as Record<string, string> }
 const recipeDictionary: Dictionary = (id, field, locale) => DICTIONARIES[locale][`blend.recipes.${recipeKeyOf(id)}.${field}`] ?? ''
@@ -68,6 +68,16 @@ const recipeDictionary: Dictionary = (id, field, locale) => DICTIONARIES[locale]
 async function post(path: string, body: TranslateBody | { query: string }): Promise<{ status: number; body: unknown }> {
     const response = await serverFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     return { status: response.status, body: await response.json().catch(() => null) }
+}
+
+/**
+ * «Sair», at the foot of the side menu (the bars of the app are not on the Painel): out of the app and of Spotify, then a
+ * fresh page, as the account menu does. The shell's own helper is app.js's alone (test/architecture/reactStaysAtTheEdge).
+ */
+export async function leavePanel(): Promise<void> {
+    await authService.logout()
+    SpotifyAuthService.logout()
+    reloadApp()
 }
 
 function panelProps(): PanelProps {
@@ -103,12 +113,8 @@ function panelProps(): PanelProps {
             dictionary: recipeDictionary,
             copyMark: { pt: adminPt['admin.recipes.copyMark'], en: adminEn['admin.recipes.copyMark'] },
         },
-        // The Painel replaces its own address between its sections too: «back» always leaves the Painel.
-        section: {
-            where: () => sectionOf(window.location.pathname),
-            go: (section) => router.setAddress(PATHS[section] ?? hrefOf(''), { replace: true }),
-            listen: (changed) => router.afterNavigate(changed) as () => void,
-        },
+        identity: { store: identityStore({ repository: (): Promise<IdentityRepository> => identityWriter() as Promise<IdentityRepository>, uid, published: (value) => publishedIdentity.set(value) }) },
+        signOut: () => { void leavePanel() },
         kindOf: (key): TextKind => kindOf(key),
         check: (text, english, of) => {
             const verdict = validateText(text, english, { kind: of, parseRich: readRich })
@@ -122,5 +128,5 @@ function panelProps(): PanelProps {
 }
 
 export function adminView() {
-    return new ReactView(TextsPanel, panelProps(), { screen: 'admin' })
+    return new ReactView(PanelShell, panelProps(), { screen: 'admin' })
 }

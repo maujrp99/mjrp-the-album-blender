@@ -47,7 +47,7 @@ function Tags({ id, panel, orphan, rich, rejected }: { id: string; panel: Panel;
     )
 }
 
-function Field({ id, locale, panel, deps, english }: { id: string; locale: Locale; panel: Panel; deps: RowDeps; english: string }) {
+export function Field({ id, locale, panel, deps, english }: { id: string; locale: Locale; panel: Panel; deps: RowDeps; english: string }) {
     const kind = deps.kindOf(id)
     const text = textOf(panel.values, id, locale)
     const verdict = changed(panel, id, locale) ? deps.check(text, english, kind) : null

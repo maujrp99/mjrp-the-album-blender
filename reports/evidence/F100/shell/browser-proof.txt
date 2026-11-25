@@ -1,0 +1,306 @@
+PASS chromium 1280 /admin is the overview, on the kit's shell, with the whole menu in the prototype's order — Overview | Texts as a file (.md) | Identity and brand | Icon and tab | Top and menu | Texts | Crate | Blend recipes | Switches · later
+PASS chromium 1280 UAT-330: the bars of the app and the site's footer are not drawn on the Painel
+PASS chromium 1280 UAT-331: «Discard» and «Save» are in the top bar, in that order — discard save
+PASS chromium 1280 UAT-334: one line per area with its state, and the sentence in large with the orange key
+PASS chromium 1280 UAT-336: «Texts» in the menu carries its count in a badge
+PASS chromium 1280 UAT-334: «Last publication» says nothing was published yet (a new database) — Last publication: nothing was published from the Panel yet.
+PASS chromium 1280 the overview says what waits for the owner — Waiting for you
+
+1328 Portuguese texts to approve.
+
+Albums
+187
+Blend
+73
+Coming soon
+9
+Export window
+18
+Spotify export window
+54
+Export reports (both services)
+3
+Apple Music export report
+33
+Inventory
+308
+Notices
+54
+Questions and confirmations
+29
+Playlists
+68
+Saved playlists
+86
+Menu and frame
+124
+Create
+138
+Shared pieces
+144
+Approve in Texts →
+PASS chromium 1280 /admin/file opens its section, marked in the menu, with no sideways scroll — Texts as a file (.md)
+PASS chromium 1280 /admin/identity opens its section, marked in the menu, with no sideways scroll — Identity and brand
+PASS chromium 1280 /admin/tab opens its section, marked in the menu, with no sideways scroll — Icon and tab
+PASS chromium 1280 /admin/menu opens its section, marked in the menu, with no sideways scroll — Top and menu
+PASS chromium 1280 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts
+1328
+PASS chromium 1280 /admin/crate opens its section, marked in the menu, with no sideways scroll — Crate
+PASS chromium 1280 /admin/recipes opens its section, marked in the menu, with no sideways scroll — Blend recipes
+PASS chromium 1280 UAT-336: «On this screen» lists the three numbered cards of the screen — The app's name | Where the name shows | The mark
+PASS chromium 1280 UAT-332: the name is a field with a name, with no key of a text on the screen
+PASS chromium 1280 identity: a name typed is «not saved», with «Discard» on
+PASS chromium 1280 identity: with the name changed, «Replace with the name» is offered where the name is written by hand — 3 places
+PASS chromium 1280 identity: the mark sent is on screen at once, not saved yet
+PASS chromium 1280 identity: the save goes through after the confirmation, and the mark is live
+PASS chromium 1280 UAT-337: the tab's icon is the site's own image, and «The icon» and the twelve samples draw it — /assets/favicon-DVBstM4o.png · image/png · 64 64 64 64 64 64 64 64 64 64 64 64 64
+PASS chromium 1280 tab: one band per tab (the app, the entry page, this Panel)
+PASS chromium 1280 tab: the title of the Painel's tab and the icon sent are on the browser's tab at the save — Panel · proof
+PASS chromium 1280 tab: the sample of the tab follows what is typed
+PASS chromium 1280 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
+PASS chromium 1280 menu: a stop moved is marked out of its saved place, and the bar sample follows
+PASS chromium 1280 menu: the order is saved from the top bar and nothing stays out of place
+PASS chromium 1280 menu: the bar sample reads the name being typed
+PASS chromium 1280 file: the download is the file of texts, with the names just saved — 199317 characters
+PASS chromium 1280 file: a file that is not the file of texts is not sent
+PASS chromium 1280 file: the review shows the text that changes and refuses the key the site does not have — shell.phone.tabInventory · English
+ON THE SITE NOWShelf
+IN THE FILEInventory, from the file
+PASS chromium 1280 file: «Put N changes live» saves in one step, with no second confirmation — 1 text live. The file you downloaded before is old now: download it again before you change anything else.
+PASS chromium 1280 UAT-334: «Last publication» says when, what and who, after the saves — Last publication: now · 1 text of Texts (English), by you
+FAIL chromium 1280 the app, outside the Painel, read what was published at its first opening — 2 opening(s)
+PASS chromium 1280 the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists») — Create | Albums | Blend | Inventory, from the file | Playlists
+PASS chromium 1280 the app, outside the Painel, draws the mark and the icon the owner sent
+PASS chromium 1280 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ Create Albums Blend Inventory, from the file Playlists ⟲
+PASS chromium 1280 no console error; Apple and Spotify never asked
+PASS chromium 390 /admin is the overview, on the kit's shell, with the whole menu in the prototype's order — Overview | Texts as a file (.md) | Identity and brand | Icon and tab | Top and menu | Texts | Crate | Blend recipes | Switches · later
+PASS chromium 390 UAT-330: the bars of the app and the site's footer are not drawn on the Painel
+PASS chromium 390 UAT-331: «Discard» and «Save» are in the top bar, in that order — discard save
+PASS chromium 390 UAT-334: one line per area with its state, and the sentence in large with the orange key
+PASS chromium 390 UAT-336: «Texts» in the menu carries its count in a badge
+PASS chromium 390 UAT-334: «Last publication» says nothing was published yet (a new database) — Last publication: nothing was published from the Panel yet.
+PASS chromium 390 the overview says what waits for the owner — Waiting for you
+
+1328 Portuguese texts to approve.
+
+Albums
+187
+Blend
+73
+Coming soon
+9
+Export window
+18
+Spotify export window
+54
+Export reports (both services)
+3
+Apple Music export report
+33
+Inventory
+308
+Notices
+54
+Questions and confirmations
+29
+Playlists
+68
+Saved playlists
+86
+Menu and frame
+124
+Create
+138
+Shared pieces
+144
+Approve in Texts →
+PASS chromium 390 on the phone the menu is a drawer the «Menu» button opens
+PASS chromium 390 UAT-330: the drawer is whole, with the brand at the top and «See the site» at the foot, under no bar of the app
+PASS chromium 390 an entry of the drawer opens its section at its own address
+PASS chromium 390 /admin/file opens its section, marked in the menu, with no sideways scroll — Texts as a file (.md)
+PASS chromium 390 /admin/identity opens its section, marked in the menu, with no sideways scroll — Identity and brand
+PASS chromium 390 /admin/tab opens its section, marked in the menu, with no sideways scroll — Icon and tab
+PASS chromium 390 /admin/menu opens its section, marked in the menu, with no sideways scroll — Top and menu
+PASS chromium 390 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts
+1328
+PASS chromium 390 /admin/crate opens its section, marked in the menu, with no sideways scroll — Crate
+PASS chromium 390 /admin/recipes opens its section, marked in the menu, with no sideways scroll — Blend recipes
+PASS chromium 390 UAT-332: the name is a field with a name, with no key of a text on the screen
+PASS chromium 390 identity: a name typed is «not saved», with «Discard» on
+PASS chromium 390 identity: with the name changed, «Replace with the name» is offered where the name is written by hand — 3 places
+PASS chromium 390 identity: the mark sent is on screen at once, not saved yet
+PASS chromium 390 identity: the save goes through after the confirmation, and the mark is live
+PASS chromium 390 UAT-337: the tab's icon is the site's own image, and «The icon» and the twelve samples draw it — /assets/favicon-DVBstM4o.png · image/png · 64 64 64 64 64 64 64 64 64 64 64 64 64
+PASS chromium 390 tab: one band per tab (the app, the entry page, this Panel)
+PASS chromium 390 tab: the title of the Painel's tab and the icon sent are on the browser's tab at the save — Panel · proof
+PASS chromium 390 tab: the sample of the tab follows what is typed
+PASS chromium 390 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
+PASS chromium 390 menu: a stop moved is marked out of its saved place, and the bar sample follows
+PASS chromium 390 menu: the order is saved from the top bar and nothing stays out of place
+PASS chromium 390 menu: the bar sample reads the name being typed
+PASS chromium 390 file: the download is the file of texts, with the names just saved — 199317 characters
+PASS chromium 390 file: a file that is not the file of texts is not sent
+PASS chromium 390 file: the review shows the text that changes and refuses the key the site does not have — shell.phone.tabInventory · English
+ON THE SITE NOWShelf
+IN THE FILEInventory, from the file
+PASS chromium 390 file: «Put N changes live» saves in one step, with no second confirmation — 1 text live. The file you downloaded before is old now: download it again before you change anything else.
+PASS chromium 390 UAT-334: «Last publication» says when, what and who, after the saves — Last publication: now · 1 text of Texts (English), by you
+PASS chromium 390 the app, outside the Painel, read what was published at its first opening — 1 opening(s)
+PASS chromium 390 the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists») — Create | Albums | Blend | Inventory, from the file | Playlists
+PASS chromium 390 the app, outside the Painel, draws the mark and the icon the owner sent
+PASS chromium 390 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ CreateAlbumsBlendInventory, from the filePlaylists⟲ Create Albums Blend Inventory, from the file Playlists
+PASS chromium 390 no console error; Apple and Spotify never asked
+PASS webkit 1280 /admin is the overview, on the kit's shell, with the whole menu in the prototype's order — Overview | Texts as a file (.md) | Identity and brand | Icon and tab | Top and menu | Texts | Crate | Blend recipes | Switches · later
+PASS webkit 1280 UAT-330: the bars of the app and the site's footer are not drawn on the Painel
+PASS webkit 1280 UAT-331: «Discard» and «Save» are in the top bar, in that order — discard save
+PASS webkit 1280 UAT-334: one line per area with its state, and the sentence in large with the orange key
+PASS webkit 1280 UAT-336: «Texts» in the menu carries its count in a badge
+PASS webkit 1280 UAT-334: «Last publication» says nothing was published yet (a new database) — Last publication: nothing was published from the Panel yet.
+PASS webkit 1280 the overview says what waits for the owner — Waiting for you
+
+1328 Portuguese texts to approve.
+
+Albums
+187
+Blend
+73
+Coming soon
+9
+Export window
+18
+Spotify export window
+54
+Export reports (both services)
+3
+Apple Music export report
+33
+Inventory
+308
+Notices
+54
+Questions and confirmations
+29
+Playlists
+68
+Saved playlists
+86
+Menu and frame
+124
+Create
+138
+Shared pieces
+144
+Approve in Texts →
+PASS webkit 1280 /admin/file opens its section, marked in the menu, with no sideways scroll — Texts as a file (.md)
+PASS webkit 1280 /admin/identity opens its section, marked in the menu, with no sideways scroll — Identity and brand
+PASS webkit 1280 /admin/tab opens its section, marked in the menu, with no sideways scroll — Icon and tab
+PASS webkit 1280 /admin/menu opens its section, marked in the menu, with no sideways scroll — Top and menu
+PASS webkit 1280 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts
+1328
+PASS webkit 1280 /admin/crate opens its section, marked in the menu, with no sideways scroll — Crate
+PASS webkit 1280 /admin/recipes opens its section, marked in the menu, with no sideways scroll — Blend recipes
+PASS webkit 1280 UAT-336: «On this screen» lists the three numbered cards of the screen — The app's name | Where the name shows | The mark
+PASS webkit 1280 UAT-332: the name is a field with a name, with no key of a text on the screen
+PASS webkit 1280 identity: a name typed is «not saved», with «Discard» on
+PASS webkit 1280 identity: with the name changed, «Replace with the name» is offered where the name is written by hand — 3 places
+PASS webkit 1280 identity: the mark sent is on screen at once, not saved yet
+PASS webkit 1280 identity: the save goes through after the confirmation, and the mark is live
+PASS webkit 1280 UAT-337: the tab's icon is the site's own image, and «The icon» and the twelve samples draw it — /assets/favicon-DVBstM4o.png · image/png · 64 64 64 64 64 64 64 64 64 64 64 64 64
+PASS webkit 1280 tab: one band per tab (the app, the entry page, this Panel)
+PASS webkit 1280 tab: the title of the Painel's tab and the icon sent are on the browser's tab at the save — Panel · proof
+PASS webkit 1280 tab: the sample of the tab follows what is typed
+PASS webkit 1280 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
+PASS webkit 1280 menu: a stop moved is marked out of its saved place, and the bar sample follows
+PASS webkit 1280 menu: the order is saved from the top bar and nothing stays out of place
+PASS webkit 1280 menu: the bar sample reads the name being typed
+PASS webkit 1280 file: the download is the file of texts, with the names just saved — 199317 characters
+PASS webkit 1280 file: a file that is not the file of texts is not sent
+PASS webkit 1280 file: the review shows the text that changes and refuses the key the site does not have — shell.phone.tabInventory · English
+ON THE SITE NOWShelf
+IN THE FILEInventory, from the file
+PASS webkit 1280 file: «Put N changes live» saves in one step, with no second confirmation — 1 text live. The file you downloaded before is old now: download it again before you change anything else.
+PASS webkit 1280 UAT-334: «Last publication» says when, what and who, after the saves — Last publication: now · 1 text of Texts (English), by you
+PASS webkit 1280 the app, outside the Painel, read what was published at its first opening — 1 opening(s)
+PASS webkit 1280 the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists») — Create | Albums | Blend | Inventory, from the file | Playlists
+PASS webkit 1280 the app, outside the Painel, draws the mark and the icon the owner sent
+PASS webkit 1280 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ Create Albums Blend Inventory, from the file Playlists ⟲
+PASS webkit 1280 no console error; Apple and Spotify never asked
+PASS webkit 390 /admin is the overview, on the kit's shell, with the whole menu in the prototype's order — Overview | Texts as a file (.md) | Identity and brand | Icon and tab | Top and menu | Texts | Crate | Blend recipes | Switches · later
+PASS webkit 390 UAT-330: the bars of the app and the site's footer are not drawn on the Painel
+PASS webkit 390 UAT-331: «Discard» and «Save» are in the top bar, in that order — discard save
+PASS webkit 390 UAT-334: one line per area with its state, and the sentence in large with the orange key
+PASS webkit 390 UAT-336: «Texts» in the menu carries its count in a badge
+PASS webkit 390 UAT-334: «Last publication» says nothing was published yet (a new database) — Last publication: nothing was published from the Panel yet.
+PASS webkit 390 the overview says what waits for the owner — Waiting for you
+
+1328 Portuguese texts to approve.
+
+Albums
+187
+Blend
+73
+Coming soon
+9
+Export window
+18
+Spotify export window
+54
+Export reports (both services)
+3
+Apple Music export report
+33
+Inventory
+308
+Notices
+54
+Questions and confirmations
+29
+Playlists
+68
+Saved playlists
+86
+Menu and frame
+124
+Create
+138
+Shared pieces
+144
+Approve in Texts →
+PASS webkit 390 on the phone the menu is a drawer the «Menu» button opens
+PASS webkit 390 UAT-330: the drawer is whole, with the brand at the top and «See the site» at the foot, under no bar of the app
+PASS webkit 390 an entry of the drawer opens its section at its own address
+PASS webkit 390 /admin/file opens its section, marked in the menu, with no sideways scroll — Texts as a file (.md)
+PASS webkit 390 /admin/identity opens its section, marked in the menu, with no sideways scroll — Identity and brand
+PASS webkit 390 /admin/tab opens its section, marked in the menu, with no sideways scroll — Icon and tab
+PASS webkit 390 /admin/menu opens its section, marked in the menu, with no sideways scroll — Top and menu
+PASS webkit 390 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts
+1328
+PASS webkit 390 /admin/crate opens its section, marked in the menu, with no sideways scroll — Crate
+PASS webkit 390 /admin/recipes opens its section, marked in the menu, with no sideways scroll — Blend recipes
+PASS webkit 390 UAT-332: the name is a field with a name, with no key of a text on the screen
+PASS webkit 390 identity: a name typed is «not saved», with «Discard» on
+PASS webkit 390 identity: with the name changed, «Replace with the name» is offered where the name is written by hand — 3 places
+PASS webkit 390 identity: the mark sent is on screen at once, not saved yet
+PASS webkit 390 identity: the save goes through after the confirmation, and the mark is live
+PASS webkit 390 UAT-337: the tab's icon is the site's own image, and «The icon» and the twelve samples draw it — /assets/favicon-DVBstM4o.png · image/png · 64 64 64 64 64 64 64 64 64 64 64 64 64
+PASS webkit 390 tab: one band per tab (the app, the entry page, this Panel)
+PASS webkit 390 tab: the title of the Painel's tab and the icon sent are on the browser's tab at the save — Panel · proof
+PASS webkit 390 tab: the sample of the tab follows what is typed
+PASS webkit 390 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
+PASS webkit 390 menu: a stop moved is marked out of its saved place, and the bar sample follows
+PASS webkit 390 menu: the order is saved from the top bar and nothing stays out of place
+PASS webkit 390 menu: the bar sample reads the name being typed
+PASS webkit 390 file: the download is the file of texts, with the names just saved — 199317 characters
+PASS webkit 390 file: a file that is not the file of texts is not sent
+PASS webkit 390 file: the review shows the text that changes and refuses the key the site does not have — shell.phone.tabInventory · English
+ON THE SITE NOWShelf
+IN THE FILEInventory, from the file
+PASS webkit 390 file: «Put N changes live» saves in one step, with no second confirmation — 1 text live. The file you downloaded before is old now: download it again before you change anything else.
+PASS webkit 390 UAT-334: «Last publication» says when, what and who, after the saves — Last publication: now · 1 text of Texts (English), by you
+PASS webkit 390 the app, outside the Painel, read what was published at its first opening — 1 opening(s)
+PASS webkit 390 the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists») — Create | Albums | Blend | Inventory, from the file | Playlists
+PASS webkit 390 the app, outside the Painel, draws the mark and the icon the owner sent
+PASS webkit 390 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ CreateAlbumsBlendInventory, from the filePlaylists⟲ Create Albums Blend Inventory, from the file Playlists
+PASS webkit 390 no console error; Apple and Spotify never asked
+
+155 of 156 passed

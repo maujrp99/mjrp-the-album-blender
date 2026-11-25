@@ -157,11 +157,16 @@ describe('the ports the kit is given', () => {
     it('moves through the router: it writes the address by setAddress and never touches the history', () => {
         const router = { pathname: () => '/admin/texts/blend', setAddress: vi.fn(), afterNavigate: vi.fn(() => () => {}) }
         const navigation = routerNavigation(router)
-        expect(navigation.where()).toEqual({ path: 'blend' })
-        navigation.go({ path: 'albums' }, { replace: true })
+        // F100: the address names the section of the side menu, and the screen of the texts travels as its item
+        expect(navigation.where()).toEqual({ path: 'texts', itemId: 'blend' })
+        navigation.go({ path: 'texts', itemId: 'albums' })
         expect(router.setAddress).toHaveBeenCalledWith('/admin/texts/albums', { replace: true })
+        navigation.go({ path: 'crate' })
+        expect(router.setAddress).toHaveBeenLastCalledWith('/admin/crate', { replace: true })
         expect(locationOf('/admin')).toEqual({ path: '' })
+        expect(locationOf('/admin/recipes')).toEqual({ path: 'recipes' })
         expect(hrefOf('')).toBe('/admin')
+        expect(hrefOf('texts', 'blend')).toBe('/admin/texts/blend')
         const source = fs.readFileSync('public/js/screens/admin/kitPorts.ts', 'utf8')
         expect(source).not.toMatch(/history\.\w+\(|popstate|hashchange/)
     })

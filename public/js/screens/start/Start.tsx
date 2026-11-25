@@ -17,7 +17,6 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { useLocale } from '../../react-bridge/useLocale'
 import { usePhone } from '../../react-bridge/usePhone'
-import { useScreenTitle } from '../../react-bridge/useScreenTitle'
 import { countListener } from '../../react-bridge/listeners'
 import { onPhoneChange } from '../../utils/isPhone.js'
 import { Dock } from './Dock'
@@ -34,7 +33,6 @@ export function Start({ controller }: Props) {
     useLocale()
     const phone = usePhone()
     useSyncExternalStore(controller.subscribe, controller.getVersion)
-    useScreenTitle({ tab: 'MJRP The Album Blender - Playlist Generator' }) // one title for the whole app (UAT-192): the same text as in index.html
 
     // The screen became a phone or stopped being one: the dock takes the other form.
     useEffect(() => {

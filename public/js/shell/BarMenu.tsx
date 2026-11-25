@@ -9,10 +9,11 @@
  * hand-made `fitBars`), at the first draw and at each resize of the window. `wakeBars` lets the last bars of the lit stretch move for a short
  * while, never when the person asked the system for less motion.
  */
-import { useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type MouseEvent } from 'react'
 import { threadBarStyle } from '../../splash/menu.js'
 import { t } from '../i18n/t.js'
-import { PHONE_TABS, currentTab, type PhoneTab } from './phoneTabs'
+import { currentTab, tabsIn, type PhoneTab } from './phoneTabs'
+import { publishedIdentity } from '../services/content/publishedIdentity.js'
 import { MENU_TEXT } from './menuText'
 import { StopIcon } from './StopIcon'
 import { useFireTravel } from './fireTravel'
@@ -44,9 +45,15 @@ function styleOf(text: string): CSSProperties {
 }
 
 /** The index of the stop the path stands for, -1 on a screen no stop stands for. */
-const stopIndexOf = (path: string): number => {
+const stopIndexOf = (path: string, tabs: readonly PhoneTab[]): number => {
     const tab = currentTab(path)
-    return tab ? PHONE_TABS.indexOf(tab) : -1
+    return tab ? tabs.indexOf(tab) : -1
+}
+
+/** The stops in the order the owner published (F100): the bar follows it when it arrives, and when the Painel saves another. */
+function useStops(): readonly PhoneTab[] {
+    const identity = useSyncExternalStore(publishedIdentity.subscribe, publishedIdentity.get)
+    return useMemo(() => tabsIn(identity.order), [identity])
 }
 
 /** The row of bars: the stretch of the current stop is lit in fire and its last bars move; `allLit`, the row in fire the stretch travels in (F94). */
@@ -106,14 +113,15 @@ export function BarMenu({ path, bars = DEFAULT_BARS, icons = false, flip = true,
     }, [])
     const { shownPath, phaseClass } = usePassage(path)
     const current = currentTab(shownPath)
-    const index = stopIndexOf(shownPath)
-    const { travel, fire } = useFireTravel(icons ? 'phone' : 'top', index, PHONE_TABS.length)
+    const tabs = useStops()
+    const index = stopIndexOf(shownPath, tabs)
+    const { travel, fire } = useFireTravel(icons ? 'phone' : 'top', index, tabs.length)
     return (
         <nav className="ms" aria-label={t('shell.phone.tabsLabel')}>
-            {PHONE_TABS.map(tab => <Stop key={tab.id} tab={tab} current={tab === current} icons={icons} onStop={onStop} />)}
+            {tabs.map(tab => <Stop key={tab.id} tab={tab} current={tab === current} icons={icons} onStop={onStop} />)}
             {flip ? <span className={`flipmark${index >= SIDE_B_FROM ? ' on' : ''}`} aria-hidden="true" title={MENU_TEXT.flipMark}>⟲</span> : null}
-            <div className={`eqbar${phaseClass}`} aria-hidden="true" ref={row}><Bars count={count} index={travel ? -1 : index} stops={PHONE_TABS.length} /></div>
-            {travel ? <div className="eqbar eqtravel" aria-hidden="true" ref={fire}><Bars count={count} index={index} stops={PHONE_TABS.length} allLit /></div> : null}
+            <div className={`eqbar${phaseClass}`} aria-hidden="true" ref={row}><Bars count={count} index={travel ? -1 : index} stops={tabs.length} /></div>
+            {travel ? <div className="eqbar eqtravel" aria-hidden="true" ref={fire}><Bars count={count} index={index} stops={tabs.length} allLit /></div> : null}
         </nav>
     )
 }

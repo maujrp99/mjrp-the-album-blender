@@ -47,6 +47,7 @@ import { clearAppAlbumCaches } from './services/albums/albumLoading.js'
 import { userStore } from './stores/UserStore.js'
 import { startUsageMeasurement } from './services/usage/usageWiring.js'
 import { startPublishedContent } from './services/content/contentWiring.js'
+import { publishedIdentity } from './services/content/publishedIdentity.js'
 import { openSignInWhenAsked } from './utils/signInFromLink.js'
 import { START_PATH, leaveToHome } from './utils/startRoute.js'
 import { isSignedIn } from './utils/isSignedIn.js'
@@ -119,6 +120,8 @@ document.addEventListener('DOMContentLoaded', bootstrap)
 // What the owner published in the CMS (F82): the copy kept in the browser is applied now, the database is asked in the
 // background and the first screen never waits for it; the texts that arrive make the screens draw again.
 startPublishedContent()
+// the order of the menu, the titles of the tabs, the icon and the mark the owner published (F100): the bars follow them when they arrive
+void publishedIdentity.open()
 
 // The measurement of use (F77): off unless the build has a project key and nobody turned it off.
 // Started before the first route, so the first screen is measured; it never holds the app.
@@ -187,8 +190,8 @@ const loadAdminGate = loadScreen(() => import('./screens/admin/gate.ts'))
 const loadAdmin = loadScreen(() => import('./screens/admin/adminPanel.ts'))
 const adminRoute = async () => (await loadAdminGate()).adminRoute(loadAdmin)
 // one address pattern for the Painel and its sections (the router reads it as a regular expression): /admin, /admin/texts/<screen>, /admin/crate,
-// /admin/recipes (F92)
-router.register('/admin(/texts/:screen|/crate|/recipes)?', adminRoute)
+// /admin/recipes (F92), and any section of the kit's shell (F100): /admin is the overview; a section the Painel does not know opens the overview
+router.register('/admin(/texts/:screen|/[a-z]+)?', adminRoute)
 
 // Sprint 11 Phase 1: Spotify Auth Callback
 router.register('/callback', async () => {

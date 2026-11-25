@@ -10,13 +10,15 @@
  */
 import { useEffect } from 'react'
 import { useLocale } from '../react-bridge/useLocale'
+import { useScreenTitle } from '../react-bridge/useScreenTitle'
+import { usePanelTitle, usePublishedIcon } from './pageIdentity'
 import { useNotices, useStore } from '../react-bridge/useStore'
 import { t } from '../i18n/t.js'
 import { AccountDesktop } from './Account'
 import { BarMenu, restBars, wakeBars } from './BarMenu'
 import { SubRow } from './SubRow'
 import { usePassageDestination } from './passageDestination'
-import { WORDMARK_HEIGHT, WORDMARK_URL, WORDMARK_WIDTH } from './wordmark'
+import { WORDMARK_HEIGHT, WORDMARK_WIDTH, useWordmark } from './wordmark'
 import { useRouteTicks, useShell, type UserState } from './context'
 
 function Menu({ path, state, ticks }: { path: string; state: UserState; ticks: number }) {
@@ -26,11 +28,12 @@ function Menu({ path, state, ticks }: { path: string; state: UserState; ticks: n
     useEffect(() => restBars, [])
     // F94 (UAT-329): while a screen is on its way, the line under the bar is the one of the screen being gone to, as the phone's top bar names it
     const { shownPath } = usePassageDestination(path)
+    const wordmark = useWordmark() // the mark the owner sent from the Painel, or the site's own (F100)
     return (
         <header className="top-menu">
             <div className="top-menu__row">
                 <a className="top-menu__home" href="/home" data-full-page="" aria-label={t('shell.logo.entryPage')}>
-                    <img className="top-menu__logo" src={WORDMARK_URL} alt={t('shell.logo.title')} width={WORDMARK_WIDTH} height={WORDMARK_HEIGHT} />
+                    <img className="top-menu__logo" src={wordmark} alt={t('shell.logo.title')} width={WORDMARK_WIDTH} height={WORDMARK_HEIGHT} />
                 </a>
                 <div className="top-menu__bar" id="top-menu-bar" key={ticks}><BarMenu path={path} /></div>
                 <div className="top-menu__acct"><AccountDesktop state={state} /></div>
@@ -42,7 +45,11 @@ function Menu({ path, state, ticks }: { path: string; state: UserState; ticks: n
 
 export function TopNav() {
     const { userStore } = useShell()
-    useLocale()
+    const locale = useLocale()
+    // one title for the whole app (UAT-192), a published text since F100; on the Painel, the title the owner gave its tab, when he gave one
+    const panelTitle = usePanelTitle(locale, window.location.pathname)
+    useScreenTitle({ tab: panelTitle || t('shell.tab.title') })
+    usePublishedIcon()
     const ticks = useRouteTicks() // the bar and the line under it follow the address
     const state = useStore(userStore, store => store.getState())
     const drawnAnew = useNotices(userStore) // the hand-made menu was drawn again at each notice of the user store

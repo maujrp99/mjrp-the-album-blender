@@ -5,7 +5,8 @@
  * saved, refused by the check, failed with the reason, and the conflict between two devices.
  */
 import { describe, it, expect, afterEach } from 'vitest'
-import { TextsPanel, type PanelProps, type SiteState } from '../../../public/js/screens/admin/TextsPanel'
+import { PanelShell, momentOf, newestOf, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
+import type { SiteState } from '../../../public/js/screens/admin/TextsPanel'
 import type { SaveAnswer, Stored } from '../../../public/js/screens/admin/kitPorts'
 import { renderScreen, itLeavesNoListeners, type RenderedScreen } from '../../support/renderScreen'
 import { CODE, panelProps, stored, type, type PropsOptions } from './support'
@@ -15,7 +16,7 @@ afterEach(async () => { await open?.leave(); open = null })
 
 async function show(options: PropsOptions = {}) {
     const props = panelProps(options)
-    open = await renderScreen<PanelProps>(TextsPanel, props, { screen: 'admin' })
+    open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
     const app = open.app
     const act = open.act
     const click = (selector: string) => act(() => { (app.querySelector(selector) as HTMLElement).click() })
@@ -99,9 +100,9 @@ describe('the texts by screen, English and Portuguese side by side', () => {
         const { app, click, props } = await show()
         await click('[data-screen="blend"]')
         expect([...app.querySelectorAll('.cms-row')].map((row) => row.getAttribute('data-key'))).toEqual(['blend.title'])
-        expect(props.went).toEqual([{ path: 'blend', replace: true }])
+        expect(props.went).toEqual([{ path: 'texts', itemId: 'blend', replace: true }])
         expect(app.querySelector('[data-key="blend.title"] [data-tag="live"]')?.textContent).toBe('live')
-        expect([...app.querySelectorAll<HTMLButtonElement>('[data-later]')].map((button) => button.disabled)).toEqual([true])
+        expect([...app.querySelectorAll('.ak-nav a[href$="/switches"]')].map((entry) => entry.textContent)).toEqual(['Switches · later'])
     })
 
     it('finds a text by the word, on every screen, and says when nothing has it', async () => {
@@ -328,4 +329,139 @@ describe('approving the Portuguese saves', () => {
     })
 })
 
-itLeavesNoListeners<PanelProps>('TextsPanel', TextsPanel, panelProps(), { screen: 'admin' })
+describe('the overview of the Painel on the shell of the kit (F100, REQ-01)', () => {
+    it('opens on «Overview», says how many Portuguese texts wait by screen, and «Approve in Texts» opens that screen', async () => {
+        const { app, click, text, props } = await show({ section: '' })
+        expect(app.querySelector('h1')?.firstChild?.textContent).toBe('Overview')
+        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Overview')
+        expect(text('[data-waiting] p')).toBe('2 Portuguese texts to approve.')
+        expect(text('[data-waiting-screen="albums"] .cms-n')).toBe('2')
+        // UAT-334: the sentence in large with the orange key, and one line per area with its state and what asks for attention
+        expect(app.querySelector('[data-waiting] .cms-wait-big')?.textContent).toBe('2 Portuguese texts to approve.')
+        expect(app.querySelector('[data-act="approve-in-texts"]')?.className).toBe('ak-btn pri')
+        const area = (id: string) => [...(app.querySelector(`[data-area="${id}"]`)?.children ?? [])].map((part) => part.textContent)
+        expect([...app.querySelectorAll('[data-area] b')].map((row) => row.textContent)).toEqual(['Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts', 'Crate', 'Blend recipes', 'Switches · later'])
+        expect(area('file')).toEqual(['Texts as a file (.md)', '4 texts in one file', 'Open →'])
+        expect(area('texts')).toEqual(['Texts', '', '2 wait for you', 'Open →'])
+        expect(area('crate')).toEqual(['Crate', 'All saved', 'Open →'])
+        expect(area('switches')).toEqual(['Switches · later', 'Not built yet']) // nothing to open
+        await click('[data-act="approve-in-texts"]')
+        expect(props.went.at(-1)).toEqual({ path: 'texts', itemId: 'albums', replace: true })
+        expect(app.querySelector('.ak-nav a[aria-current="page"]')?.firstChild?.textContent).toBe('Texts')
+        expect(app.querySelectorAll('.cms-row').length).toBeGreaterThan(0)
+    })
+
+    it('a text changed and not saved is kept while the owner goes to the overview and back', async () => {
+        const { app, click, edit } = await show()
+        await edit('albums.title', 'en', 'Records')
+        await click('.ak-nav a[href="/admin"]')
+        expect(app.querySelector('[data-waiting]')).not.toBeNull()
+        await click('.ak-nav a[href="/admin/texts"]')
+        expect(app.querySelector('[data-key="albums.title"]')?.textContent).toContain('Records')
+    })
+})
+
+describe('«Última publicação» on the overview (F100, UAT-334; OVW-02)', () => {
+    const at = new Date(2026, 10, 25, 14, 32).getTime()
+
+    it('says when, what and who, from the newest of the saves the Painel recorded', async () => {
+        const lastSaves = async () => [{ doc: 'crate', at: at - 86_400_000, mine: false, keys: 1 }, { doc: 'texts_pt', at, mine: true, keys: 3 }]
+        const { app } = await show({ section: '', lastSaves })
+        expect(app.querySelector('[data-last-publication]')?.getAttribute('data-last-publication')).toBe('texts_pt')
+        expect(app.querySelector('[data-last-publication]')?.textContent).toMatch(/^Last publication: .*2:32.* · 3 texts of Texts \(Portuguese\), by you$/)
+    })
+
+    it('another account, another document; and nothing published yet says so', async () => {
+        const other = await show({ section: '', lastSaves: async () => [{ doc: 'identity', at, mine: false, keys: 1 }] })
+        expect(other.app.querySelector('[data-last-publication]')?.textContent).toContain("the app's identity (menu, tabs, images), by another account")
+        await open?.leave(); open = null
+        const none = await show({ section: '' })
+        expect(none.app.querySelector('[data-last-publication="none"]')?.textContent).toBe('Last publication: nothing was published from the Panel yet.')
+    })
+
+    it('a moment of today is «today, HH:MM»; another day carries its date; a save the server has not dated yet is «now» and the newest', () => {
+        const now = new Date(2026, 10, 25, 18, 0).getTime()
+        expect(momentOf(at, 'pt', now)).toBe('today, 14:32') // the words follow the language of the Painel (English here), the clock the locale asked for
+        expect(momentOf(at - 86_400_000, 'pt', now)).toMatch(/^24\/11\/2026, 14:32$/)
+        expect(momentOf(null, 'en', now)).toBe('now')
+        expect(newestOf([{ doc: 'crate', at, mine: true, keys: 1 }, { doc: 'recipes', at: null, mine: true, keys: 1 }])?.doc).toBe('recipes')
+        expect(newestOf([])).toBeNull()
+    })
+
+    it('is read again after a save', async () => {
+        let reads = 0
+        const { edit, click } = await show({ lastSaves: async () => { reads++; return [] } })
+        const before = reads
+        await edit('albums.title', 'en', 'Records')
+        await click('[data-act="save"]')
+        await click('[data-act="save-confirm"]')
+        expect(reads).toBeGreaterThan(before)
+    })
+})
+
+describe('«Descartar · Salvar» in the top bar, at the same place on every screen (F100, UAT-331)', () => {
+    const keys = (app: HTMLElement) => [...app.querySelectorAll('.ak-top > .cms-bar [data-act]')].map((key) => key.getAttribute('data-act'))
+
+    it('the state of the save and the two keys are in the top bar of the kit, «Discard» before «Save», and the line under the title too', async () => {
+        const { app, edit, text } = await show()
+        expect(keys(app)).toEqual(['discard', 'save'])
+        expect(text('.ak-top > .cms-bar .cms-bar-info b')).toBe('All saved')
+        expect(app.querySelector('.ak-top h1 small')?.textContent).toContain('side by side')
+        expect(app.querySelectorAll('.cms-bar')).toHaveLength(1) // nowhere else on the screen
+        await edit('albums.title', 'en', 'Records')
+        expect(text('.ak-top > .cms-bar .cms-bar-info b')).toBe('1 change not saved')
+    })
+
+    it('the same place on the overview, on a new screen, on the crate and on the recipes; the confirmation opens in the content', async () => {
+        for (const section of ['', 'identity', 'tab', 'menu', 'file', 'crate', 'recipes'] as const) {
+            const { app } = await show({ section })
+            expect(keys(app), section).toEqual(['discard', 'save'])
+            expect(app.querySelectorAll('.cms-bar'), section).toHaveLength(1)
+            await open?.leave(); open = null
+        }
+        const { app, click, edit } = await show()
+        await edit('albums.title', 'en', 'Records')
+        await click('.ak-top [data-act="save"]')
+        expect(app.querySelector('.ak-pad [data-state="confirm"]')).not.toBeNull()
+        expect(app.querySelector('.ak-top [data-state="confirm"]')).toBeNull()
+    })
+})
+
+describe('«Nesta tela»: the kit draws the numbered cards of the new screens and their index (F100, UAT-336; ADM-05)', () => {
+    const cards = (app: HTMLElement) => [...app.querySelectorAll('.ak-blk > .ak-blk-h')].map((head) => `${head.querySelector('.ak-num')?.textContent} ${head.querySelector('b')?.textContent}`)
+
+    it('each new screen is numbered cards of the kit, and the index «On this screen» lists them', async () => {
+        const expected = {
+            file: ['1 Download', '2 Send'],
+            identity: ["1 The app's name", '2 Where the name shows', '3 The mark'],
+            tab: ['1 Title of the tab', '2 The icon', '3 When it counts'],
+            menu: ['1 The order of the menu', '2 The names', '3 How it reads'],
+        }
+        for (const [section, titles] of Object.entries(expected)) {
+            const { app } = await show({ section: section as 'file' })
+            expect(cards(app), section).toEqual(titles)
+            expect([...app.querySelectorAll('.ak-ix a')].map((entry) => entry.textContent), section).toEqual(titles.map((title) => title.slice(2)))
+            await open?.leave(); open = null
+        }
+    })
+
+    it('«Texts», the crate and the recipes keep their own layout: one piece, no card of the kit around it', async () => {
+        const { app } = await show()
+        expect(cards(app)).toEqual([])
+    })
+})
+
+describe('the foot of the side menu (F100, UAT-336)', () => {
+    it('«Sign out» is there and leaves; the brand says the address of the site', async () => {
+        let left = 0
+        const props = { ...panelProps(), signOut: () => { left++ } }
+        open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
+        const out = open.app.querySelector('.ak-side-end [data-act="sign-out"]') as HTMLButtonElement
+        expect(out.textContent).toBe('Sign out')
+        await open.act(() => out.click())
+        expect(left).toBe(1)
+        expect(open.app.querySelector('.ak-logo small')?.textContent).toBe(`Panel · ${window.location.host}`)
+    })
+})
+
+itLeavesNoListeners<PanelProps>('PanelShell', PanelShell, panelProps(), { screen: 'admin' })
