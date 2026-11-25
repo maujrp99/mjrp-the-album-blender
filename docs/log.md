@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:39] decision — F99: a rota de rascunho com IA usa o Opus
+**Branch:** main
+
+O MJRP, sobre o modelo da rota em que a IA escreve a fonte de ranking (fatia 3 da F99): «1. Opus». O padrão fica `claude-opus-5-5` (mais caro por chamada que o Haiku da tradução, melhor leitura do pedido; só o administrador usa). `RANKING_DRAFT_MODEL` troca sem publicar código.
+
 ## [2026-11-25 11:38] review — F99 fatia 3: reconferência visual independente, o ramo não muda nenhuma tela (passa, 0 P0)
 
 **Branch:** claude/f99-ai-draft-route
