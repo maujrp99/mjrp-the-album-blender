@@ -9,7 +9,7 @@
  */
 export const FEATURES = Object.freeze({
     /** The Discogs values of the inventory (F75): the reading of what an album is worth, and all it shows. */
-    discogsValues: Object.freeze({ id: 'discogsValues', load: null }),
+    discogsValues: Object.freeze({ id: 'discogsValues', load: () => import('./discogs/index.js') }),
     /** The measurement of use (F77): the adapter of the measurement service and its library. */
     usageMeasurement: Object.freeze({ id: 'usageMeasurement', load: () => import('../services/usage/posthogAdapter.js') }),
     /** Portuguese for everybody: no module of its own (the dictionary is loaded by i18n/t.js for who speaks it). */

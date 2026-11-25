@@ -17,7 +17,7 @@
 
 ### Fatia 2 · Chaves (esperam a F82 fatia 1, a linha do React em produção e o kit; e a resposta ao NFR-03)
 - [x] TASK-01 o registro das features (`public/js/features/registry.js`, só dados) ligado às telas: a tela pergunta ao registro, desligada ele devolve «nada» e nunca chama o `import()`, o encaixe não desenha nem a caixa; os módulos com chave e o do Painel fora da pré-carga de `app.js`; a cópia que só desliga, «desconhecida» com o motivo, a medição como exceção (segue o build, o CMS só desliga), «Português para todos» fechada sem leitura; a seção de chaves do Painel (confirmar, o estado, a segunda trava visível) · implements:: REQ-01, REQ-03, REQ-04, REQ-06, REQ-07, REQ-09 · model:: opus
-- [ ] TASK-02 o Discogs atrás do registro, separado do resto do inventário (os cerca de oito arquivos da pergunta em aberto); até lá a chave esconde e o Discogs fica na lista de exceções do sensor, que só encolhe · implements:: REQ-03, REQ-09 · model:: sonnet
+- [x] TASK-02 o Discogs atrás do registro, separado do resto do inventário (os cerca de oito arquivos da pergunta em aberto); até lá a chave esconde e o Discogs fica na lista de exceções do sensor, que só encolhe · implements:: REQ-03, REQ-09 · model:: sonnet
 
 ## Verification
 - [ ] TASK-03 a prova: o sensor que garante o módulo da função só pelo registro; no navegador real, com o Discogs desligado, nenhuma marca da função na página e nenhum pedido do arquivo dela, também para quem já visitou (cópia); cada combinação das duas travas e o «desconhecido» do servidor; a medição seguindo o build sem leitura · implements:: REQ-02, REQ-03, REQ-06, REQ-07, REQ-08, REQ-09 · model:: sonnet

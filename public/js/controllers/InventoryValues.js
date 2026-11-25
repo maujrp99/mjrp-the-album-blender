@@ -35,7 +35,7 @@ const VALUES_IDLE = Object.freeze({ busy: false, text: null, count: null })
 export class InventoryValues {
     /**
      * @param {Object} deps
-     * @param {Object} deps.service - services/inventory/InventoryValueService.js
+     * @param {Object} deps.service - services/inventory/GatedInventoryValues.js (the Discogs reader behind the gate of the features)
      * @param {Object} deps.inventory - the InventoryService: { updateAlbum }
      * @param {Object} deps.toast - { success, error, info }
      * @param {Object} deps.host - { items(): Array, changed(), drawRun(), drawItem(id) }

@@ -2,6 +2,13 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 16:55] step — F93: o leitor dos valores do Discogs atrás do registro das funções (TASK-02)
+**Branch:** claude/f93-feature-switches
+
+TASK-02 da F93. **O leitor dos valores do Discogs virou o módulo da função**, em `public/js/features/discogs/` (`index.js` e `InventoryValueService.js`, movido de `services/inventory/`), alcançado só pelo `import()` do registro e só com a função ligada: com a chave desligada no CMS (lida ou na cópia), com a trava do servidor desligada, com o servidor em «desconhecido» ou sem resposta, o arquivo nem é pedido. O inventário fala com `services/inventory/GatedInventoryValues.js`, que pede o módulo à porta e, sem ele, responde o que «desligado» significa; as cotações do dia saíram do leitor (não são do Discogs: o valor que a pessoa escreveu também as usa) e seguem funcionando com a função desligada. A pergunta ao servidor (`GET /api/value-sources`) passou do leitor para a porta.
+**O que ainda fica fora do módulo**, escondido pela chave mas baixado junto com o inventário: as peças de tela que desenham um valor do Discogs (cartão, janela do álbum, avisos, totais, folhas do telefone), os modelos que misturam o valor escrito e a leitura, e a frase do rodapé, que continua na página **escondida** (a caixa ainda é desenhada). São 17 arquivos, listados um a um em `test/architecture/featuresBehindTheRegistry.test.js` (TASK-03), numa lista que só encolhe. O link de busca na loja Discogs em «Onde comprar» continua aparecendo com a chave desligada (é link de loja, não lê valor): fica para o MJRP dizer se some também.
+Conferido: vitest em `test/architecture`, `test/features`, `test/services`, `test/controllers`, `test/screens/inventory`, `test/shell` e `test/ui` (184 arquivos, 2.216 testes passando, 1 pulado); typecheck sem erro.
+
 ## [2026-11-25 16:49] step — F93: o registro das funções, a porta que decide e a seção «Funções» do Painel (TASK-01)
 **Branch:** claude/f93-feature-switches
 

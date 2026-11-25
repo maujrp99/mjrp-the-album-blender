@@ -1,9 +1,12 @@
 /**
- * InventoryValueService - reads what the albums of the inventory are worth (F75, S-57).
+ * InventoryValueService - reads what the albums of the inventory are worth (F75, S-57). Since F93 it is part of the module
+ * of the feature «Discogs values» (features/discogs/index.js puts it together): reached only through the registry of the
+ * features, and only when the feature is on. Whether it is on is the gate's business (services/features/featureGate.js);
+ * the rates of the day are not of Discogs and live with the inventory (services/inventory/GatedInventoryValues.js).
  *
  * It asks the app's own server (api/valueApi.js), never Discogs: the token of the account lives
  * on the server. What it is given (`api`, `cache`, `inventory`) is a port; this file imports no
- * Firestore, no cache and no screen. services/inventory/inventoryValueWiring.js puts it together.
+ * Firestore, no cache and no screen.
  *
  * Where a Discogs reading lives (decision of the MJRP, 2026-11-21; constitution VI.1; REQ-14): in
  * the item of the person, in the database (`discogsReading`, with the moment it was read), so it
@@ -16,7 +19,7 @@
  * would repeat stops it. The caller's signal drops the run where it is.
  */
 
-import { SIX_HOURS_MS, SourceState, isFresh } from '../../models/inventoryValue.js'
+import { SIX_HOURS_MS, isFresh } from '../../models/inventoryValue.js'
 import {
     WAITS_PER_ALBUM, askOfItem, countAfter, editionOf, editionToKeep, emptyCount, readOutcomeOf
 } from '../../models/inventoryValueRun.js'
@@ -27,16 +30,10 @@ import {
  */
 export const READING_PREFIX = 'inventoryvalue:v2:'
 export const READING_TTL_MS = SIX_HOURS_MS
-export const RATES_KEY = 'exchangerates:v1'
-const DAY_MS = 24 * 60 * 60 * 1000
 /** The readings found during a run are written to the items in parts of this size. */
 export const READING_WRITE_SIZE = 25
 
 const DROPPED = 'dropped'
-/** What the server answers when it could not read the key of the CMS (F93, REQ-08): not "off". */
-const UNKNOWN_BY_THE_SERVER = 'unknown'
-const FOUND = 'found'
-const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10)
 const isAborted = (signal) => Boolean(signal && signal.aborted)
 
 /** Wait `ms`, or less when the signal is aborted. @returns {Promise<boolean>} false when it was dropped */
@@ -47,14 +44,6 @@ const realSleep = (ms, signal) => new Promise(resolve => {
     signal?.addEventListener('abort', done, { once: true })
 })
 
-/** The rates of an answer of the server, or null (and a line in the console) when they did not come. */
-function ratesOf(result) {
-    const given = result.kind === FOUND && result.data ? result.data.rates : null
-    if (given) return { rates: given, date: result.data.date || null }
-    console.warn('[InventoryValueService] the exchange rates did not come:', result.code || result.kind)
-    return null
-}
-
 const nothing = () => { }
 
 /** The count of a run, with the readings that could not be kept added (only when there are some). */
@@ -63,18 +52,16 @@ const withUnkept = (count, unkept) => (unkept > 0 ? { ...count, unkept: (count.u
 export class InventoryValueService {
     /**
      * @param {Object} deps
-     * @param {Object} deps.api - api/valueApi.js: { albumValue, valueSources, exchangeRates }
+     * @param {Object} deps.api - api/valueApi.js: { albumValue }
      * @param {Object} deps.cache - the browser cache: { get, set, invalidate }
      * @param {{ userId: string, setReadings: Function }} deps.inventory - the InventoryService
-     * @param {Function} [deps.mayAsk] - () => boolean: a guest is never asked for (the route refuses guests)
      * @param {Function} [deps.now] - () => ms
      * @param {Function} [deps.sleep] - (ms, signal) => Promise<boolean>
      */
-    constructor({ api, cache, inventory, mayAsk = () => true, now = () => Date.now(), sleep = realSleep }) {
+    constructor({ api, cache, inventory, now = () => Date.now(), sleep = realSleep }) {
         this.api = api
         this.cache = cache
         this.inventory = inventory
-        this.mayAsk = mayAsk
         this.now = now
         this.sleep = sleep
         // Until when the suggestions are known to be refused for the seller settings (ms). In the
@@ -85,35 +72,6 @@ export class InventoryValueService {
     /** Discogs refused the price suggestions to the account (no seller settings), as far as this page knows. */
     sellerSettingsMissing() {
         return this.now() < this._lowestOnlyUntil
-    }
-
-    /**
-     * The switch of the Discogs values, asked to the server now. Anything but a clear "on" is off:
-     * a guest, a server that does not know the route, a call with no answer, and the server's own
-     * "unknown" (it could not read the key of the CMS; F93, REQ-08): not shown, and said apart from "off".
-     * @returns {Promise<'on'|'off'>}
-     */
-    async sourceState({ signal = null } = {}) {
-        if (!this.mayAsk()) return SourceState.OFF
-        const result = await this.api.valueSources({ signal })
-        const said = result.kind === FOUND ? result.data?.discogs : null
-        if (result.kind !== FOUND) console.warn('[InventoryValueService] the switch of the values could not be read:', result.code || result.kind)
-        if (said === UNKNOWN_BY_THE_SERVER) console.warn('[InventoryValueService] the server could not read the Discogs key of the CMS (unknown, not off): no Discogs value is shown')
-        return said === SourceState.ON ? SourceState.ON : SourceState.OFF
-    }
-
-    /**
-     * The rates of the day from USD, kept in the browser for the day.
-     * @returns {Promise<{ rates: Object, date: string|null }|null>} null when they did not come
-     */
-    async rates({ signal = null } = {}) {
-        const today = dayOf(this.now())
-        const kept = await this.cache.get(RATES_KEY)
-        if (kept && kept.day === today) return kept.data
-
-        const data = ratesOf(await this.api.exchangeRates({ signal }))
-        if (data) await this.cache.set(RATES_KEY, { day: today, data }, DAY_MS)
-        return data
     }
 
     /** The person whose inventory this is, as the InventoryService knows it now. */

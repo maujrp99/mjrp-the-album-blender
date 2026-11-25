@@ -45,7 +45,7 @@ const pageA = await contextA.newPage()
 await bind(pageA)
 const read = await pageA.evaluate(async ({ sharedRepository, answer }) => {
     const { CacheManager } = await import('/js/cache/CacheManager.js')
-    const { InventoryValueService } = await import('/js/services/inventory/InventoryValueService.js')
+    const { InventoryValueService } = await import('/js/features/discogs/InventoryValueService.js')
     const { InventoryRepository } = await import(sharedRepository)
     const store = {
         db: {}, collection: (db, path) => ({ path }), doc: (db, path, id) => ({ id, path: `${path}/${id}` }), serverTimestamp: () => 'now',
@@ -75,7 +75,7 @@ const pageB = await contextB.newPage()
 await bind(pageB)
 const shown = await pageB.evaluate(async ({ path, short }) => {
     const { CacheManager } = await import('/js/cache/CacheManager.js')
-    const { InventoryValueService } = await import('/js/services/inventory/InventoryValueService.js')
+    const { InventoryValueService } = await import('/js/features/discogs/InventoryValueService.js')
     const { valueOfItem, momentText, SourceState } = await import('/js/models/inventoryValue.js')
     const { itemsNeverRead, itemsToRead } = await import('/js/models/inventoryValueRun.js')
     const { waitingNotice } = await import('/js/models/inventoryValueRun.js')

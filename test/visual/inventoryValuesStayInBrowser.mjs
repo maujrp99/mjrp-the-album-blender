@@ -27,7 +27,7 @@ const open = async (context) => {
 /** Builds the real service on the page; `at` moves its clock, `user` is who is signed in. */
 const probe = (page, { at = 0, user = 'user-1', action }) => page.evaluate(async ({ at, user, action }) => {
     const { CacheManager } = await import('/js/cache/CacheManager.js')
-    const { InventoryValueService } = await import('/js/services/inventory/InventoryValueService.js')
+    const { InventoryValueService } = await import('/js/features/discogs/InventoryValueService.js')
     const { clearAlbumCaches } = await import('/js/services/albums/clearAlbumCaches.js')
     let calls = 0
     const api = { albumValue: async () => { calls++; return { kind: 'found', data: { release: { id: 1, title: 'R', url: 'u' }, conditions: { mint: 15, nearMint: 12, veryGoodPlus: 9 }, currency: 'USD' } } } }

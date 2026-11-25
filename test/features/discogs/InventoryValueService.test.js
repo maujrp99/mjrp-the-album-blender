@@ -1,14 +1,15 @@
 /**
- * F75 (S-57) - the service that reads what the albums of the inventory are worth: the switch, the
- * rates of the day, the readings (kept in the item, in the database, since the decision of the MJRP
+ * F75 (S-57) - the service that reads what the albums of the inventory are worth (since F93 the module of the feature
+ * «Discogs values»; the switch is the gate's, test/services/features/, and the rates of the day are the inventory's,
+ * test/services/inventory/GatedInventoryValues.test.js): the readings (kept in the item, in the database, since the decision of the MJRP
  * of 2026-11-21, REQ-14; the browser holds them six hours as the guard against asking twice), one
  * album, and the queue of "Update values". No network: the API, the cache and the inventory are doubles.
  * The calls of the API itself (the login, the deadline, a dropped call) are tested at the end.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import {
-    InventoryValueService, READING_PREFIX, READING_TTL_MS, RATES_KEY, READING_WRITE_SIZE
-} from '../../../public/js/services/inventory/InventoryValueService.js'
+    InventoryValueService, READING_PREFIX, READING_TTL_MS, READING_WRITE_SIZE
+} from '../../../public/js/features/discogs/InventoryValueService.js'
 import { createValueApi, VALUE_TIMEOUT_MS } from '../../../public/js/api/valueApi.js'
 import { InventoryService } from '../../../public/js/services/inventory/InventoryService.js'
 
@@ -29,77 +30,18 @@ function memoryCache() {
     }
 }
 
-function build({ answers = [], source = { kind: 'found', data: { discogs: 'on' } }, rates = null, mayAsk = () => true } = {}) {
+function build({ answers = [] } = {}) {
     const queue = [...answers]
     const api = {
-        albumValue: vi.fn(async () => queue.shift() ?? found()),
-        valueSources: vi.fn(async () => source),
-        exchangeRates: vi.fn(async () => rates ?? failed('upstream_failed'))
+        albumValue: vi.fn(async () => queue.shift() ?? found())
     }
     const cache = memoryCache()
     const inventory = { userId: 'user-1', setReadings: vi.fn(async (entries) => entries.map(entry => entry.id)) }
     const sleep = vi.fn(async () => true)
     let clock = NOW
-    const service = new InventoryValueService({ api, cache, inventory, mayAsk, now: () => clock, sleep })
+    const service = new InventoryValueService({ api, cache, inventory, now: () => clock, sleep })
     return { service, api, cache, inventory, sleep, tick: (ms) => { clock += ms } }
 }
-
-describe('the switch (REQ-10)', () => {
-    beforeEach(() => vi.spyOn(console, 'warn').mockImplementation(() => { }))
-
-    it('is on only when the server says so', async () => {
-        expect(await build().service.sourceState()).toBe('on')
-        expect(await build({ source: { kind: 'found', data: { discogs: 'off' } } }).service.sourceState()).toBe('off')
-    })
-
-    it('anything else is off: a failure, a server that does not know the route, an answer with no field', async () => {
-        expect(await build({ source: failed('no_answer') }).service.sourceState()).toBe('off')
-        expect(await build({ source: { kind: 'legacy', body: '<html>' } }).service.sourceState()).toBe('off')
-        expect(await build({ source: { kind: 'found', data: null } }).service.sourceState()).toBe('off')
-    })
-
-    it('"unknown" (the server could not read the key of the CMS, F93 REQ-08) is not shown as on, and is said in the console, apart from off', async () => {
-        const { service } = build({ source: { kind: 'found', data: { discogs: 'unknown' } } })
-        expect(await service.sourceState()).toBe('off')
-        expect(console.warn).toHaveBeenCalledWith(expect.stringContaining('unknown'))
-        console.warn.mockClear()
-        expect(await build({ source: { kind: 'found', data: { discogs: 'off' } } }).service.sourceState()).toBe('off')
-        expect(console.warn).not.toHaveBeenCalled()
-    })
-
-    it('a visitor is not asked for: the route answers only to a person with an account', async () => {
-        const { service, api } = build({ mayAsk: () => false })
-        expect(await service.sourceState()).toBe('off')
-        expect(api.valueSources).not.toHaveBeenCalled()
-    })
-})
-
-describe('the rates of the day (REQ-08)', () => {
-    const RATES = { kind: 'found', data: { base: 'USD', date: '2026-11-19', rates: { USD: 1, BRL: 5.89, EUR: 0.91, GBP: 0.76 } } }
-
-    it('asked once a day: kept in the browser for the day, asked again the next day', async () => {
-        const { service, api, cache, tick } = build({ rates: RATES })
-
-        expect(await service.rates()).toEqual({ rates: RATES.data.rates, date: '2026-11-19' })
-        await service.rates()
-        expect(api.exchangeRates).toHaveBeenCalledTimes(1)
-        expect(cache.kept.get(RATES_KEY).value.day).toBe('2026-11-20')
-
-        tick(24 * 60 * 60 * 1000)
-        await service.rates()
-        expect(api.exchangeRates).toHaveBeenCalledTimes(2)
-    })
-
-    it('rates that did not come are null, and nothing is kept: the next opening asks again', async () => {
-        vi.spyOn(console, 'warn').mockImplementation(() => { })
-        const { service, api, cache } = build()
-
-        expect(await service.rates()).toBe(null)
-        expect(cache.set).not.toHaveBeenCalled()
-        await service.rates()
-        expect(api.exchangeRates).toHaveBeenCalledTimes(2)
-    })
-})
 
 describe('one album', () => {
     it('the reading is held in the browser under the person and the item, for six hours: the guard against asking twice (REQ-15)', async () => {
