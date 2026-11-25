@@ -4,7 +4,7 @@
 ## Pre-Implementation
 - [x] o protótipo da tela (chat à esquerda, prévia na série à direita), num comparador publicado, aprovado pelo MJRP · evidência: design/proposals/f99-ai-source/prototype-v1.html; info-arch.md § Protótipos aprovados; o MJRP, 2026-11-24 17:50: «1. Aprovado 2. Abas»
 - [x] a crítica da proposta de arquitetura e as três decisões do MJRP (§ 9) · evidência: `docs/log.md` 2026-11-25 10:07 («Sim, sim, sim para a fonte com IA»); a crítica em `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md` (ramo `claude/f99-architecture-critique`, `f6c970c`): nenhum bloqueio, correções aplicadas na fatia 1 (plan.md § Technical Design)
-- [ ] a ADR que emenda a ADR-0024 (fontes próprias são dados numa linguagem fechada; o CMS segue sem ligar código), com o aceite do MJRP
+- [ ] a ADR que emenda a ADR-0024 (fontes próprias são dados numa linguagem fechada; o CMS segue sem ligar código), com o aceite do MJRP — redigida (TASK-03e), ainda por registrar na `main` pelo orquestrador; depois, a crítica dela e o aceite dele
 
 ## Implementation
 Fatia 1 (sem tela, sem IA), ramo `claude/f99-source-language`:
@@ -15,12 +15,18 @@ Fatia 1 (sem tela, sem IA), ramo `claude/f99-source-language`:
 
 Fatias seguintes:
 - [ ] TASK-02 a tela do Painel: o chat e a prévia numa série de exemplo · implements:: REQ-01, REQ-02
-- [ ] TASK-03 a rota de rascunho com IA no servidor (saída estruturada, validada) · implements:: REQ-03
+Fatia 3 (a rota de rascunho com IA, sem tela), ramo `claude/f99-ai-draft-route`:
+- [x] TASK-03a a chamada à API da Claude num arquivo só, que a tradução e o rascunho usam (a chave, o prazo, uma tentativa, as falhas com nome) · implements:: REQ-03 — feito: `server/lib/claude/claudeMessages.js`, `server/lib/translation/claudeTranslator.js` (passa a pedir por ele), `test/server/adminTranslate.test.js` · commit `9aa12ad`
+- [x] TASK-03b o pedido ao modelo: a instrução e a forma da resposta (saída estruturada) montadas a partir da própria linguagem `lang: 1`; a resposta lida e nunca confiada · implements:: REQ-03 — feito: `server/lib/rankingSourceDraft/claudeSourceDrafter.js` · commit `9aa12ad`
+- [x] TASK-03c o serviço e a rota `POST /api/admin/ranking-sources/draft`: só o administrador, limite por hora próprio, limites de tamanho, o validador único julgando o rascunho enviado e a resposta da IA; devolve a definição válida com a explicação, ou a recusa com os motivos; não grava nada · implements:: REQ-03 — feito: `server/lib/services/rankingSourceDraftService.js`, `server/routes/admin.js`, `routes/handlers/admin.js`, `lib/auth/guards.js`, `lib/contentCore.js`, `server/index.js`, `test/server/adminRankingSourceDraft.test.js` (79 testes, a IA sempre simulada) · commit `9aa12ad`
+- [x] TASK-03d os dois P1 da crítica da ADR-0024 em código: os interruptores lidos pelo site dizem quando a leitura falhou, diferente de «não existe», e nomeiam as chaves recusadas (achado 1); o servidor recusa inteira e à parte uma definição de versão mais nova, no pedido e na resposta da IA (achado 2) · implements:: REQ-03 — feito: `public/js/services/content/publishedContentReader.js`, `test/services/content/publishedContentReader.test.js`; o achado 2 em `rankingSourceDraftService.js` e no seu teste · commit `05cc161`
+- [ ] TASK-03e a ADR que emenda a ADR-0024, em `Proposed`: o § 11 da proposta mais os achados 2, 3 e 5 da crítica (leitor diante de versão mais nova, ordem de publicação de um documento novo, a conta da cota refeita) · implements:: REQ-03 — redigida e com o sensor de cabeçalho verde, mas não gravada neste ramo: a trava `adr_on_main` pede que a ADR que espera o MJRP nasça na `main`, registrada pelo orquestrador com o número reservado; o rascunho está no worktree do ramo (`docs/decisions/0025-own-ranking-sources-are-data-in-a-closed-language.md`, sem commit), junto do ponteiro na ADR-0024
 - [ ] TASK-04 a ligação com o construtor de receitas e a fonte salva como fonte do ranking (o registro de fontes; a receita com fonte recusada fica indisponível com aviso) · implements:: REQ-04
 - [ ] TASK-05 a forma por pesos (`score`), se tiver uso: a tabela de significados dela (empate, álbum de uma faixa, pesos) e os testes, antes do validador · implements:: REQ-03
 
 ## Verification
 - [x] TASK-06 a prova da fatia 1: o teste dourado passa nos 16 álbuns da amostra (mesmos lugares, mesmos títulos e, nos 5 álbuns próprios, mesmos ids); o teste de determinismo passa (duas execuções iguais byte a byte); um teste por linha da tabela de significados; a suíte inteira verde (450 arquivos, 6284 testes) · implements:: REQ-03
+- [x] TASK-06b a prova da fatia 3: `test/server/adminRankingSourceDraft.test.js` passa (definição válida; inválida recusada com motivo; sinal fora da linguagem; `lang` desconhecida no pedido e na resposta; quem não é administrador recusado; limite por hora; tamanho; nada no registro; nada gravado), a suíte inteira verde (451 arquivos, 6339 testes) · implements:: REQ-03
 - [ ] TASK-07 a prova das fatias 2 a 4: no navegador, a tela a 1440 e 393 px (o chat, a prévia que muda a cada proposta, salvar, gerar uma playlist com a fonte na Mistura); a recusa visível de uma definição inválida; uma playlist guardada que não muda ao redefinir a fonte · implements:: REQ-01, REQ-02, REQ-03, REQ-04
 
 ## Documentation

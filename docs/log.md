@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:30] step — F99 fatia 3: as tasks marcadas; a ADR que emenda a ADR-0024 fica redigida, esperando o registro na main
+
+**Branch:** claude/f99-ai-draft-route
+
+TASK-03a a 03d e a prova (TASK-06b) marcadas com os commits `9aa12ad` e `05cc161`. A ADR (fontes próprias são dados numa linguagem fechada; leitor diante de versão mais nova; ordem de publicação; a cota refeita) foi redigida em `Proposed`, com o sensor de cabeçalho verde, mas a trava `adr_on_main` recusou gravá-la neste ramo: a ADR que espera o MJRP nasce na `main`, pelo orquestrador. O rascunho fica no worktree, sem commit; TASK-03e segue aberta.
+
 ## [2026-11-25 11:30] step — F99 fatia 3: os interruptores lidos pelo site dizem quando a leitura falhou (crítica da ADR-0024, achado 1; TASK-03d)
 
 **Branch:** claude/f99-ai-draft-route
