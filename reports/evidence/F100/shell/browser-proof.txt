@@ -2,6 +2,8 @@ PASS chromium 1280 /admin is the overview, on the kit's shell, with the whole me
 PASS chromium 1280 UAT-330: the bars of the app and the site's footer are not drawn on the Painel
 PASS chromium 1280 UAT-331: «Discard» and «Save» are in the top bar, in that order — discard save
 PASS chromium 1280 UAT-334: one line per area with its state, and the sentence in large with the orange key
+PASS chromium 1280 UAT-336: «Texts» in the menu carries its count in a badge
+PASS chromium 1280 UAT-334: «Last publication» says nothing was published yet (a new database) — Last publication: nothing was published from the Panel yet.
 PASS chromium 1280 the overview says what waits for the owner — Waiting for you
 
 1328 Portuguese texts to approve.
@@ -41,12 +43,18 @@ PASS chromium 1280 /admin/file opens its section, marked in the menu, with no si
 PASS chromium 1280 /admin/identity opens its section, marked in the menu, with no sideways scroll — Identity and brand
 PASS chromium 1280 /admin/tab opens its section, marked in the menu, with no sideways scroll — Icon and tab
 PASS chromium 1280 /admin/menu opens its section, marked in the menu, with no sideways scroll — Top and menu
-PASS chromium 1280 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts · 1328
+PASS chromium 1280 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts
+1328
 PASS chromium 1280 /admin/crate opens its section, marked in the menu, with no sideways scroll — Crate
 PASS chromium 1280 /admin/recipes opens its section, marked in the menu, with no sideways scroll — Blend recipes
+PASS chromium 1280 UAT-336: «On this screen» lists the three numbered cards of the screen — The app's name | Where the name shows | The mark
 PASS chromium 1280 UAT-332: the name is a field with a name, with no key of a text on the screen
 PASS chromium 1280 identity: a name typed is «not saved», with «Discard» on
-PASS chromium 1280 identity: the save goes through after the confirmation
+PASS chromium 1280 identity: with the name changed, «Replace with the name» is offered where the name is written by hand — 3 places
+PASS chromium 1280 identity: the mark sent is on screen at once, not saved yet
+PASS chromium 1280 identity: the save goes through after the confirmation, and the mark is live
+PASS chromium 1280 tab: one band per tab (the app, the entry page, this Panel)
+PASS chromium 1280 tab: the title of the Painel's tab and the icon sent are on the browser's tab at the save — Panel · proof
 PASS chromium 1280 tab: the sample of the tab follows what is typed
 PASS chromium 1280 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
 PASS chromium 1280 menu: a stop moved is marked out of its saved place, and the bar sample follows
@@ -57,15 +65,18 @@ PASS chromium 1280 file: a file that is not the file of texts is not sent
 PASS chromium 1280 file: the review shows the text that changes and refuses the key the site does not have — shell.phone.tabInventory · English
 ON THE SITE NOWShelf
 IN THE FILEInventory, from the file
-PASS chromium 1280 file: what is brought in is «not saved» until the owner saves
-PASS chromium 1280 file: the save puts it live
+PASS chromium 1280 file: «Put N changes live» saves in one step, with no second confirmation — 1 text live. The file you downloaded before is old now: download it again before you change anything else.
+PASS chromium 1280 UAT-334: «Last publication» says when, what and who, after the saves — Last publication: now · 1 text of Texts (English), by you
 PASS chromium 1280 the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists») — Create | Albums | Blend | Inventory, from the file | Playlists
+PASS chromium 1280 the app, outside the Painel, draws the mark and the icon the owner sent
 PASS chromium 1280 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ Create Albums Blend Inventory, from the file Playlists ⟲
 PASS chromium 1280 no console error; Apple and Spotify never asked
 PASS chromium 390 /admin is the overview, on the kit's shell, with the whole menu in the prototype's order — Overview | Texts as a file (.md) | Identity and brand | Icon and tab | Top and menu | Texts | Crate | Blend recipes | Switches · later
 PASS chromium 390 UAT-330: the bars of the app and the site's footer are not drawn on the Painel
 PASS chromium 390 UAT-331: «Discard» and «Save» are in the top bar, in that order — discard save
 PASS chromium 390 UAT-334: one line per area with its state, and the sentence in large with the orange key
+PASS chromium 390 UAT-336: «Texts» in the menu carries its count in a badge
+PASS chromium 390 UAT-334: «Last publication» says nothing was published yet (a new database) — Last publication: nothing was published from the Panel yet.
 PASS chromium 390 the overview says what waits for the owner — Waiting for you
 
 1328 Portuguese texts to approve.
@@ -108,12 +119,17 @@ PASS chromium 390 /admin/file opens its section, marked in the menu, with no sid
 PASS chromium 390 /admin/identity opens its section, marked in the menu, with no sideways scroll — Identity and brand
 PASS chromium 390 /admin/tab opens its section, marked in the menu, with no sideways scroll — Icon and tab
 PASS chromium 390 /admin/menu opens its section, marked in the menu, with no sideways scroll — Top and menu
-PASS chromium 390 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts · 1328
+PASS chromium 390 /admin/texts opens its section, marked in the menu, with no sideways scroll — Texts
+1328
 PASS chromium 390 /admin/crate opens its section, marked in the menu, with no sideways scroll — Crate
 PASS chromium 390 /admin/recipes opens its section, marked in the menu, with no sideways scroll — Blend recipes
 PASS chromium 390 UAT-332: the name is a field with a name, with no key of a text on the screen
 PASS chromium 390 identity: a name typed is «not saved», with «Discard» on
-PASS chromium 390 identity: the save goes through after the confirmation
+PASS chromium 390 identity: with the name changed, «Replace with the name» is offered where the name is written by hand — 3 places
+PASS chromium 390 identity: the mark sent is on screen at once, not saved yet
+PASS chromium 390 identity: the save goes through after the confirmation, and the mark is live
+PASS chromium 390 tab: one band per tab (the app, the entry page, this Panel)
+PASS chromium 390 tab: the title of the Painel's tab and the icon sent are on the browser's tab at the save — Panel · proof
 PASS chromium 390 tab: the sample of the tab follows what is typed
 PASS chromium 390 tab: saving the title changes the browser's tab at once, with no code published — MJRP The Album Blender - Playlist Generator -> The Album Blender · proof
 PASS chromium 390 menu: a stop moved is marked out of its saved place, and the bar sample follows
@@ -124,10 +140,11 @@ PASS chromium 390 file: a file that is not the file of texts is not sent
 PASS chromium 390 file: the review shows the text that changes and refuses the key the site does not have — shell.phone.tabInventory · English
 ON THE SITE NOWShelf
 IN THE FILEInventory, from the file
-PASS chromium 390 file: what is brought in is «not saved» until the owner saves
-PASS chromium 390 file: the save puts it live
+PASS chromium 390 file: «Put N changes live» saves in one step, with no second confirmation — 1 text live. The file you downloaded before is old now: download it again before you change anything else.
+PASS chromium 390 UAT-334: «Last publication» says when, what and who, after the saves — Last publication: now · 1 text of Texts (English), by you
 PASS chromium 390 the app, outside the Painel, shows the stops in the saved order («Inventory» before «Playlists») — Create | Albums | Blend | Inventory, from the file | Playlists
+PASS chromium 390 the app, outside the Painel, draws the mark and the icon the owner sent
 PASS chromium 390 the app, outside the Painel, shows the saved name of the stop on its bar and the saved title on the tab — The Album Blender · proof ¦ CreateAlbumsBlendInventory, from the filePlaylists⟲ Create Albums Blend Inventory, from the file Playlists
 PASS chromium 390 no console error; Apple and Spotify never asked
 
-59 of 59 passed
+74 of 74 passed
