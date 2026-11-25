@@ -2,6 +2,11 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 17:18] decision — F101 e S-83 criadas: os Textos do Painel organizados, com os textos do admin e do menu
+**Branch:** main
+
+O MJRP, olhando Textos em produção: «e se eu quiser ajustar os textos do proprio admin, do menu, como faço? Gostaria de incluir isso em Textos, e tb melhorar a UI e UX de Textos, muitas pilulas, está clutter, nao tem uma boa organizacao, o UI e UX expert poderia propor ume melhoria aqui hein». Criadas na hora, na `main`: a story S-83 (EP-10, embutida no PRD depois da S-82) e a feature F101 (via standard, solution_type feature; spec, plan e tasks em esboço). Próximo: a rodada de protótipo com opções num comparador e a crítica de UX.
+
 ## [2026-11-25 17:11] step — F100: o MJRP publicou as regras do banco com a identidade
 **Branch:** main
 
