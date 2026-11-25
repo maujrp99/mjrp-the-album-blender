@@ -30,6 +30,8 @@ import { batchTransaction } from '../../shared/data/batchTransaction.js'
 import { PublishedCrateRepository } from '../../shared/data/PublishedCrateRepository.js'
 import { CRATE, crateAlbums, crateLine, crateSide, longestLine } from './support/crateFixtures.js'
 import { PublishedRecipesRepository } from '../../shared/data/PublishedRecipesRepository.js'
+import { PublishedIdentityRepository } from '../../shared/data/PublishedIdentityRepository.js'
+import { ICON_MAX, MARK_MAX, codeIdentity } from '../../shared/content/identity.js'
 
 const RULES = readFileSync(resolve(__dirname, '../../firestore.rules'), 'utf8')
 const HOST = process.env.FIRESTORE_EMULATOR_HOST
@@ -724,5 +726,99 @@ suite('published/crate: the crate of albums of the entry page (F82 REQ-03, F95)'
         const real = COVER_SETS.real.map((r) => ({ id: r.k, title: r.t, artist: r.a, year: r.y, art: r.art, href: r.href }))
         expect(real.every((album) => validateAlbum(album).ok)).toBe(true)
         await assertSucceeds(setDoc(crate(), { ...CRATE, sideA: real.slice(0, 8).map(encodeAlbum), sideB: real.slice(8).reverse().map(encodeAlbum) }))
+    })
+})
+
+// ---------------------------------------------------------------------------------------------
+// The identity of the app (F100; UAT-335): `published/identity`
+// ---------------------------------------------------------------------------------------------
+suite('published/identity: the order of the menu, the titles of the tabs, the icon and the mark (F100)', () => {
+    const store = (db) => ({ db, doc, getDoc, setDoc, writeBatch, serverTimestamp })
+    const repository = (db) => { const given = store(db); return new PublishedIdentityRepository({ ...given, runTransaction: batchTransaction(given) }) }
+    const identity = () => doc(as.admin(), 'published', 'identity')
+    const IDENTITY = { _schemaVersion: 1, rev: 1, ...codeIdentity() }
+    const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=='
+    /** A data: address of exactly `size` characters. */
+    const imageOf = (type, size) => { const head = `data:image/${type};base64,`; return head + 'A'.repeat(size - head.length) }
+    const refusedEach = async (documents) => { for (const data of documents) await assertFails(setDoc(identity(), data)) }
+
+    beforeEach(async () => { await seedAdmin() })
+
+    it('everybody reads it, with no login (the app and the entry page read it for every visitor)', async () => {
+        await seed((db) => setDoc(doc(db, 'published', 'identity'), IDENTITY))
+        for (const who of ['nobody', 'guest', 'other', 'admin']) await assertSucceeds(getDoc(doc(as[who](), 'published', 'identity')))
+    })
+
+    it('the administrator saves it twice by the Painel\'s own save: rev 1 then 2; who saved, when and which fields are in cmsWork, read by him alone', async () => {
+        const repo = repository(as.admin())
+        const moved = { ...codeIdentity(), order: ['albums', 'home', 'blend', 'playlists', 'inventory'] }
+        expect(await repo.saveIdentity({ loadedRev: 0, value: moved, updatedBy: ADMIN })).toMatchObject({ status: 'saved', rev: 1 })
+        const titled = { ...moved, entryTitle: { en: 'The Album Blender', pt: 'The Album Blender' }, icon: PNG }
+        expect(await repo.saveIdentity({ loadedRev: 1, value: titled, updatedBy: ADMIN })).toMatchObject({ status: 'saved', rev: 2 })
+        const stored = (await getDoc(doc(as.nobody(), 'published', 'identity'))).data()
+        expect(stored).toEqual({ _schemaVersion: 1, rev: 2, ...titled })
+        expect(JSON.stringify(stored)).not.toContain(ADMIN)
+        expect((await getDoc(doc(as.admin(), 'cmsWork', 'save_identity'))).data()).toMatchObject({ doc: 'identity', rev: 2, keys: ['entryTitle', 'icon'], updatedBy: ADMIN })
+        await assertFails(getDoc(doc(as.nobody(), 'cmsWork', 'save_identity')))
+        expect(await repo.saveIdentity({ loadedRev: 2, value: titled, updatedBy: ADMIN })).toMatchObject({ status: 'unchanged', rev: 2 })
+    })
+
+    it('an identity saved on another device in between comes back as a conflict, and nothing is written', async () => {
+        const here = repository(as.admin())
+        const there = repository(as.admin())
+        await here.saveIdentity({ loadedRev: 0, value: { ...codeIdentity(), order: ['albums', 'home', 'blend', 'playlists', 'inventory'] }, updatedBy: ADMIN })
+        await there.saveIdentity({ loadedRev: 1, value: { ...codeIdentity(), order: ['blend', 'home', 'albums', 'playlists', 'inventory'] }, updatedBy: ADMIN })
+        const result = await here.saveIdentity({ loadedRev: 1, value: { ...codeIdentity(), order: ['inventory', 'home', 'albums', 'blend', 'playlists'] }, updatedBy: ADMIN })
+        expect(result).toMatchObject({ status: 'conflict', rev: 2 })
+        expect((await getDoc(doc(as.nobody(), 'published', 'identity'))).data().order[0]).toBe('blend')
+    })
+
+    it('another account, a guest, a person with no login and the administrator signed in anonymously are refused, create and update', async () => {
+        for (const who of ['other', 'guest', 'nobody', 'adminAnonymous']) await assertFails(setDoc(doc(as[who](), 'published', 'identity'), IDENTITY))
+        await seed((db) => setDoc(doc(db, 'published', 'identity'), IDENTITY))
+        for (const who of ['other', 'guest', 'nobody', 'adminAnonymous']) await assertFails(setDoc(doc(as[who](), 'published', 'identity'), { ...IDENTITY, rev: 2 }))
+        await assertFails(deleteDoc(identity()))
+    })
+
+    it('the order is the five stops, every one once: a stop missing, twice, one more or an unknown one is refused', async () => {
+        await refusedEach([
+            { ...IDENTITY, order: ['home', 'albums', 'blend', 'playlists'] },
+            { ...IDENTITY, order: ['home', 'home', 'blend', 'playlists', 'inventory'] },
+            { ...IDENTITY, order: ['home', 'albums', 'blend', 'playlists', 'inventory', 'home'] },
+            { ...IDENTITY, order: ['home', 'albums', 'blend', 'playlists', 'admin'] },
+            { ...IDENTITY, order: 'home' }, { ...IDENTITY, order: { 0: 'home' } }
+        ])
+        await assertSucceeds(setDoc(identity(), { ...IDENTITY, order: ['inventory', 'playlists', 'blend', 'albums', 'home'] }))
+    })
+
+    it('a title is text of at most 120 characters, in the two languages and no other', async () => {
+        await refusedEach([
+            { ...IDENTITY, entryTitle: { en: 'x'.repeat(121), pt: '' } }, { ...IDENTITY, panelTitle: { en: '', pt: 'x'.repeat(121) } },
+            { ...IDENTITY, entryTitle: { en: 'only' } }, { ...IDENTITY, entryTitle: { en: '', pt: '', es: '' } },
+            { ...IDENTITY, panelTitle: { en: 1, pt: '' } }, { ...IDENTITY, panelTitle: 'Painel' }
+        ])
+        await assertSucceeds(setDoc(identity(), { ...IDENTITY, entryTitle: { en: 'x'.repeat(120), pt: 'y'.repeat(120) }, panelTitle: { en: 'Panel', pt: 'Painel' } }))
+    })
+
+    it('an image is nothing or a data: address of the closed list of types, inside its size: an address of the web, another type and one character too many are refused', async () => {
+        await refusedEach([
+            { ...IDENTITY, icon: 'https://evil.example/icon.png' }, { ...IDENTITY, mark: '//evil.example/mark.png' },
+            { ...IDENTITY, icon: 'data:image/svg+xml;base64,PHN2Zz48L3N2Zz4=' }, { ...IDENTITY, icon: 'data:image/jpeg;base64,AAAA' },
+            { ...IDENTITY, mark: 'data:text/html;base64,AAAA' }, { ...IDENTITY, mark: 'data:image/png;base64,AA AA' },
+            { ...IDENTITY, icon: imageOf('png', ICON_MAX + 1) }, { ...IDENTITY, mark: imageOf('webp', MARK_MAX + 1) },
+            { ...IDENTITY, icon: 7 }, { ...IDENTITY, mark: null }
+        ])
+        await assertSucceeds(setDoc(identity(), { ...IDENTITY, icon: imageOf('png', ICON_MAX), mark: imageOf('jpeg', MARK_MAX) }))
+        await assertSucceeds(setDoc(identity(), { ...IDENTITY, rev: 2, icon: PNG, mark: imageOf('webp', 400) }))
+    })
+
+    it('nothing else is in the document, every field is there, and the rev follows', async () => {
+        await refusedEach([
+            { ...IDENTITY, extra: 1 }, { ...IDENTITY, updatedBy: ADMIN },
+            { _schemaVersion: 1, rev: 1, order: IDENTITY.order }, { ...IDENTITY, rev: 2 }, { ...IDENTITY, _schemaVersion: 0 }
+        ])
+        await assertSucceeds(setDoc(identity(), IDENTITY))
+        await assertFails(setDoc(identity(), { ...IDENTITY, rev: 3 }))
+        await assertSucceeds(setDoc(identity(), { ...IDENTITY, rev: 2 }))
     })
 })

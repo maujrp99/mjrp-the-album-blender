@@ -23,10 +23,11 @@ import { TabSection } from './TabSection'
 import { SaveBar } from './SaveBar'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
 import { TopBarContext } from './TopKeys'
-import { STOP_KEYS } from './MenuSection'
+import { STOP_KEY } from './MenuSection'
 import { TAB_TITLE } from './TabSection'
 import { screensOf, type Locale } from './model'
 import { useCrate, type Crate } from './useCrate'
+import { useIdentity, type Identity } from './useIdentity'
 import { usePanel, type Panel } from './usePanel'
 import { useRecipes, type Recipes } from './useRecipes'
 
@@ -109,7 +110,7 @@ function Waiting({ screens, onOpen }: { screens: Array<{ id: string; waiting: nu
 
 interface AreaState { state: string; badge?: string }
 
-interface AreaAt { panel: Panel; crate: Crate; recipes: Recipes; waiting: number; locale: Locale }
+interface AreaAt { panel: Panel; crate: Crate; recipes: Recipes; identity: Identity; waiting: number; locale: Locale }
 const savedOr = (changed: boolean): AreaState => (changed ? { state: '', badge: t('admin.overview.area.unsaved') } : { state: t('admin.bar.saved') })
 /** The texts as an area: what waits for the owner is the badge; what is not saved, or «all approved», the state. */
 function textsArea({ panel, waiting }: AreaAt): AreaState {
@@ -123,7 +124,7 @@ const AREAS: Record<typeof MENU[number], (at: AreaAt) => AreaState> = {
     file: ({ panel }) => ({ state: t('admin.overview.area.file', { count: Object.keys(panel.values).length }) }),
     identity: ({ panel, locale }) => ({ state: textOf(panel.values, 'shell.logo.title', locale) }),
     tab: ({ panel, locale }) => ({ state: textOf(panel.values, TAB_TITLE, locale) }),
-    menu: ({ panel, locale }) => ({ state: STOP_KEYS.map((key) => textOf(panel.values, key, locale)).filter(Boolean).join(' · ') }),
+    menu: ({ panel, identity, locale }) => ({ state: identity.value.order.map((stop) => textOf(panel.values, STOP_KEY[stop], locale)).filter(Boolean).join(' · '), ...(identity.changed.length ? { badge: t('admin.overview.area.unsaved') } : {}) }),
     texts: textsArea,
     crate: ({ crate }) => savedOr(crate.unsaved),
     recipes: ({ recipes }) => savedOr(recipes.unsaved > 0),
@@ -167,11 +168,12 @@ export function PanelShell(props: PanelProps) {
     // The crate and the recipes are read with the Painel and kept while the owner moves between the sections: a change not saved is not lost.
     const crate = useCrate(props.crate)
     const recipes = useRecipes(props.recipes)
+    const identity = useIdentity(props.identity)
     const { ports, where } = useShellPorts(props.ports)
     const section = sectionOf(where)
     // What is not saved now, in any section, for the question at the moment of leaving.
     const [draft] = useState(() => ({ unsaved: 0 }))
-    const unsaved = panel.unsaved.length + (crate.unsaved ? 1 : 0) + recipes.unsaved
+    const unsaved = panel.unsaved.length + (crate.unsaved ? 1 : 0) + recipes.unsaved + identity.changed.length
     useEffect(() => { draft.unsaved = unsaved }, [draft, unsaved])
     // The site's reader ends its read, or refuses a text, while the Painel is open: the line about the site follows it.
     const [, setSiteTurn] = useState(0)
@@ -189,7 +191,7 @@ export function PanelShell(props: PanelProps) {
     const rows = { ...props, ports }
     const extensions: Record<string, KitExtension> = {
         file: () => (panel.phase === 'ready' ? <FileSection panel={panel} deps={{ ...rows, saveFile: props.saveFile ?? ((name, content) => downloadFile(name, content, 'text/markdown;charset=utf-8')) }} /> : <Gate panel={panel} />),
-        menu: () => (panel.phase === 'ready' ? <MenuSection panel={panel} deps={rows} /> : <Gate panel={panel} />),
+        menu: () => (panel.phase === 'ready' ? <MenuSection panel={panel} identity={identity} deps={rows} /> : <Gate panel={panel} />),
         tab: () => (panel.phase === 'ready' ? <TabSection panel={panel} deps={rows} /> : <Gate panel={panel} />),
         identity: () => (panel.phase === 'ready' ? <IdentitySection panel={panel} deps={rows} locale={language} onOpenTexts={openTexts} /> : <Gate panel={panel} />),
         texts: () => (
@@ -218,7 +220,7 @@ export function PanelShell(props: PanelProps) {
             <>
                 <SaveBar panel={panel} />
                 <Waiting screens={screens} onOpen={openTexts} />
-                <Areas at={{ panel, crate, recipes, waiting, locale: language }} onOpen={(id) => ports.navigation.go({ path: id }, { replace: true })} />
+                <Areas at={{ panel, crate, recipes, identity, waiting, locale: language }} onOpen={(id) => ports.navigation.go({ path: id }, { replace: true })} />
             </>
         )
         : <Gate panel={panel} />)

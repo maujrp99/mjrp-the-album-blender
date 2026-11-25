@@ -20,6 +20,8 @@ import type { Dictionary } from '../../../public/js/screens/admin/recipesModel'
 import { catalogOf, codeCatalog } from '../../../public/js/algorithms/recipeCatalog.js'
 import { albumBlenderPorts, kitTexts, type ContentStore, type SaveAnswer, type Stored } from '../../../public/js/screens/admin/kitPorts'
 import type { Dict, Locale } from '../../../public/js/screens/admin/model'
+import type { IdentityRead, IdentitySaveAnswer, IdentityStore, IdentityValue } from '../../../public/js/screens/admin/identityStore'
+import { codeIdentity } from '../../../shared/content/identity.js'
 import type { TranslateAsk, TranslateReason } from '../../../public/js/screens/admin/translate'
 import type { Check } from '../../../public/js/screens/admin/usePanel'
 import type { KitLocation, KitNavigation, KitResult } from '../../../public/js/ui/admin-kit/index'
@@ -189,7 +191,33 @@ export function fakeRecipes(options: RecipesOptions = {}): { store: FakeRecipes;
     return { store, dictionary: recipeWords, copyMark: { pt: ' (cópia)', en: ' (copy)' } }
 }
 
+export interface FakeIdentity extends IdentityStore { saves: Array<{ loadedRev: number; value: IdentityValue }> }
+export interface IdentityOptions {
+    start?: IdentityRead
+    /** What a save answers instead of «saved» (once). */
+    answer?: (ask: { loadedRev: number; value: IdentityValue }) => Promise<IdentitySaveAnswer>
+}
+export const identityRead = (over: Partial<IdentityValue> = {}, rev = 0): IdentityRead => ({ value: { ...(codeIdentity() as IdentityValue), ...over }, rev, source: rev ? 'published' : 'code' })
+
+/** The storage of the identity, in memory: it keeps what was saved and counts the revs. */
+export function fakeIdentity(options: IdentityOptions = {}): { store: FakeIdentity } {
+    let now = options.start ?? identityRead()
+    let answer = options.answer
+    const store: FakeIdentity = {
+        saves: [],
+        read: async () => now,
+        async save(ask) {
+            store.saves.push(ask)
+            if (answer) { const once = answer; answer = undefined; return once(ask) }
+            now = { value: ask.value, rev: ask.loadedRev + 1, source: 'published' }
+            return { status: 'saved', rev: now.rev, value: now.value }
+        },
+    }
+    return { store }
+}
+
 export interface PropsOptions extends FakeOptions {
+    identity?: IdentityOptions
     crate?: CrateOptions
     recipes?: RecipesOptions
     /** The section the Painel opens on (the address's); without it, the texts of `screen`. */
@@ -203,7 +231,7 @@ export interface PropsOptions extends FakeOptions {
     onSiteState?: PanelProps['onSiteState']
 }
 
-export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes } } {
+export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes }; identity: { store: FakeIdentity } } {
     const store = fakeStore(options)
     const translate = options.translate ?? (async (ask) => ({ ok: true as const, value: `[${ask.target}] ${ask.text}` }))
     const navigation = memoryNavigation(options.section === undefined ? { path: TEXTS_PATH, itemId: options.screen ?? 'albums' } : { path: options.section })
@@ -214,7 +242,7 @@ export function panelProps(options: PropsOptions = {}): PanelProps & { store: Fa
     })
     return {
         store, ports, translate, check, went: navigation.went, guardLeave: options.guardLeave,
-        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes),
+        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), identity: fakeIdentity(options.identity),
         kindOf: (key) => (key === 'start.lead' ? 'rich' : 'plain'),
         siteState: options.siteState ?? (() => options.site ?? { source: 'published', reason: 'read', rejected: [] }),
         onSiteState: options.onSiteState,

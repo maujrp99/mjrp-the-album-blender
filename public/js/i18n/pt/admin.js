@@ -598,7 +598,6 @@ export const admin = {
     'admin.menu.names.hint': "Um nome por parada, para as duas barras. Nomes curtos cabem melhor no celular.",
     'admin.menu.preview.title': "Como fica",
     'admin.menu.preview.hint': "A barra com os nomes que estão na tela agora, salvos ou não.",
-    'admin.menu.order.later': "A ordem dos itens ainda é a do código: mudar a ordem por aqui chega numa próxima entrega.",
     'admin.file.lead': "Baixe todos os textos num arquivo, mude onde quiser e envie de volta; o arquivo é conferido antes de valer.",
     'admin.overview.areas': "As áreas do Painel",
     'admin.overview.area.open': "Abrir →",
@@ -608,6 +607,14 @@ export const admin = {
     'admin.overview.area.waiting.other': "{count} esperam você",
     'admin.overview.area.unsaved': "mudança não salva",
     'admin.overview.area.later': "Ainda não existe",
-    'admin.menu.stop': "Parada {n} · {name}",
+    'admin.identity.saved': "No ar.",
+    'admin.identity.conflict': "Outra mudança foi ao ar enquanto você mexia. O que está na tela agora é o que está no ar; refaça a sua e salve.",
+    'admin.menu.order.title': "A ordem do menu",
+    'admin.menu.order.hint': "A ordem das cinco paradas, na barra do computador e na barra do celular.",
+    'admin.menu.order.up': "Subir {name}",
+    'admin.menu.order.down': "Descer {name}",
+    'admin.menu.order.changed': "Fora do lugar salvo: {names}. Salvar põe a ordem nova no ar.",
+    'admin.menu.order.same': "A ordem na tela é a que está no ar.",
+    'admin.menu.stop': "Parada «{name}»",
     'admin.leave': "Há mudanças não salvas. Sair do admin e perdê-las?"
 }

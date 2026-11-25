@@ -33,6 +33,9 @@ import { searchAlbums } from './appleAlbums'
 import { contentStore, type ContentRepository } from './contentStore'
 import { crateStore, type CrateRepository } from './crateStore'
 import { recipesStore, type RecipesRepository } from './recipesStore'
+import { identityStore, type IdentityRepository } from './identityStore'
+import { publishedIdentity } from '../../services/content/publishedIdentity.js'
+import { identityWriter } from '../../services/content/adminIdentity.js'
 import type { Dictionary } from './recipesModel'
 import { recipeKeyOf } from '../../ui/recipe/RecipeCards'
 import { fixedCrateOf } from './fixedCrate'
@@ -110,6 +113,7 @@ function panelProps(): PanelProps {
             dictionary: recipeDictionary,
             copyMark: { pt: adminPt['admin.recipes.copyMark'], en: adminEn['admin.recipes.copyMark'] },
         },
+        identity: { store: identityStore({ repository: (): Promise<IdentityRepository> => identityWriter() as Promise<IdentityRepository>, uid, published: (value) => publishedIdentity.set(value) }) },
         signOut: () => { void leavePanel() },
         kindOf: (key): TextKind => kindOf(key),
         check: (text, english, of) => {

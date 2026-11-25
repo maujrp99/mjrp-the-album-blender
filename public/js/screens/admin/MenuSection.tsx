@@ -1,41 +1,82 @@
 /**
- * «Topo e menu» (F100, REQ-05; the prototype's TOP-03 and TOP-04): the names of the five stops of the app's menu, in English
- * and Portuguese, and how the bar reads with the names being typed. The bar of the computer and the bar at the foot of the
- * phone are one list (shell/phoneTabs.ts) and read the same published texts (`shell.phone.tab*`): one name per stop, for
- * both. No new storage, no new rule.
+ * «Topo e menu» (F100, REQ-05; the prototype's TOP-02 to TOP-04): the ORDER of the five stops of the app's menu, their names
+ * in English and Portuguese, and how the bar reads with what is on screen now. The bar of the computer and the bar at the
+ * foot of the phone are one list (shell/phoneTabs.ts): one order and one name per stop, for both.
  *
- * The ORDER of the stops (TOP-02) is not here yet: it needs a published place of its own, the rule that guards it and the
- * shell reading it; until then the bars keep the order of the code, and this screen says so.
+ * The names are published texts (`shell.phone.tab*`); the order is the `order` of the published identity
+ * (shared/content/identity.js; `published/identity`), which the bars read. One «Descartar · Salvar», in the top bar, for both.
  */
 import { textOf } from '../../ui/admin-kit/index'
 import { t } from '../../i18n/t.js'
-import { Card, NamedFields, knownKeys } from './NamedFields'
-import { SaveBar } from './SaveBar'
+import { Card, NamedFields } from './NamedFields'
+import { IdentityMessage, SaveBar, extraOf } from './SaveBar'
 import type { RowDeps } from './TextRow'
 import { LOCALES } from './model'
+import type { Identity } from './useIdentity'
 import type { Panel } from './usePanel'
 
-/** The names of the stops, in the order of the code (shell/phoneTabs.ts). */
-export const STOP_KEYS = ['shell.phone.tabStart', 'shell.phone.tabAlbums', 'shell.phone.tabBlend', 'shell.phone.tabPlaylists', 'shell.phone.tabInventory'] as const
+/** The text that names each stop (shell/phoneTabs.ts), by the stop's id. */
+export const STOP_KEY: Record<string, string> = {
+    home: 'shell.phone.tabStart', albums: 'shell.phone.tabAlbums', blend: 'shell.phone.tabBlend', playlists: 'shell.phone.tabPlaylists', inventory: 'shell.phone.tabInventory',
+}
+/** The names of the stops, in the order of the code. */
+export const STOP_KEYS = Object.values(STOP_KEY)
 
-export function MenuSection({ panel, deps }: { panel: Panel; deps: RowDeps }) {
-    // a stop is named by its place on the bar and the name the code gave it: «Parada 5 · Inventory»
-    const stops = STOP_KEYS.map((key, index) => ({ key, label: t('admin.menu.stop', { n: index + 1, name: panel.stored?.sources.code.en[key] ?? '' }) }))
+/** The order with one stop moved one place up or down; the same order when it is at the end. */
+export function moved(order: readonly string[], stop: string, by: -1 | 1): string[] {
+    const from = order.indexOf(stop)
+    const to = from + by
+    if (from < 0 || to < 0 || to >= order.length) return [...order]
+    const next = [...order]
+    next[from] = order[to]
+    next[to] = stop
+    return next
+}
+
+function Order({ panel, identity }: { panel: Panel; identity: Identity }) {
+    const { order } = identity.value
+    const name = (stop: string, locale: 'en' | 'pt') => textOf(panel.values, STOP_KEY[stop], locale)
+    const out = order.filter((stop, place) => identity.saved.order[place] !== stop)
     return (
         <>
-            <SaveBar panel={panel} />
-            <Card id="menu-names" n={1} title={t('admin.menu.names.title')} hint={t('admin.menu.names.hint')}>
+            <ol className="cms-order" data-order={order.join(' ')}>
+                {order.map((stop, place) => (
+                    <li key={stop} className={identity.saved.order[place] === stop ? 'cms-order-row' : 'cms-order-row moved'} data-stop={stop} data-moved={identity.saved.order[place] === stop ? undefined : ''}>
+                        <span className="cms-order-n">{place + 1}</span>
+                        <span className="cms-order-name"><b>{name(stop, 'pt')}</b><small>{name(stop, 'en')}</small></span>
+                        <span className="cms-acts">
+                            <button type="button" className="ak-btn sm" data-act="stop-up" disabled={place === 0} aria-label={t('admin.menu.order.up', { name: name(stop, 'pt') })} onClick={() => identity.edit({ order: moved(order, stop, -1) })}>↑</button>
+                            <button type="button" className="ak-btn sm" data-act="stop-down" disabled={place === order.length - 1} aria-label={t('admin.menu.order.down', { name: name(stop, 'pt') })} onClick={() => identity.edit({ order: moved(order, stop, 1) })}>↓</button>
+                        </span>
+                    </li>
+                ))}
+            </ol>
+            <p className="ak-hint" aria-live="polite" data-order-said={out.length}>{out.length ? t('admin.menu.order.changed', { names: out.map((stop) => name(stop, 'pt')).join(', ') }) : t('admin.menu.order.same')}</p>
+        </>
+    )
+}
+
+export function MenuSection({ panel, identity, deps }: { panel: Panel; identity: Identity; deps: RowDeps }) {
+    // a stop is named by the name the code gave it: «Create», «Albums»…
+    const stops = identity.value.order.map((stop) => ({ key: STOP_KEY[stop], label: t('admin.menu.stop', { name: panel.stored?.sources.code.en[STOP_KEY[stop]] ?? stop }) }))
+    return (
+        <>
+            <SaveBar panel={panel} extra={extraOf(identity)} />
+            <IdentityMessage identity={identity} />
+            <Card id="menu-order" n={1} title={t('admin.menu.order.title')} hint={t('admin.menu.order.hint')}>
+                <Order panel={panel} identity={identity} />
+            </Card>
+            <Card id="menu-names" n={2} title={t('admin.menu.names.title')} hint={t('admin.menu.names.hint')}>
                 <NamedFields texts={stops} panel={panel} deps={deps} />
             </Card>
-            <Card id="menu-preview" n={2} title={t('admin.menu.preview.title')} hint={t('admin.menu.preview.hint')}>
+            <Card id="menu-preview" n={3} title={t('admin.menu.preview.title')} hint={t('admin.menu.preview.hint')}>
                 <div className="cms-barsample">
                     {LOCALES.map((locale) => (
                         <ol key={locale} data-bar-lang={locale} aria-label={t(`admin.lang.${locale}`)}>
-                            {knownKeys(panel, STOP_KEYS).map((key) => <li key={key}>{textOf(panel.values, key, locale)}</li>)}
+                            {identity.value.order.map((stop) => <li key={stop}>{textOf(panel.values, STOP_KEY[stop], locale)}</li>)}
                         </ol>
                     ))}
                 </div>
-                <p className="ak-hint" data-order="code">{t('admin.menu.order.later')}</p>
             </Card>
         </>
     )

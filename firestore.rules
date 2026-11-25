@@ -183,11 +183,40 @@ service cloud.firestore {
         && validCrateSide(request.resource.data.sideA, 6, 10)
         && validCrateSide(request.resource.data.sideB, 4, 10);
     }
+    // The identity of the app (F100; UAT-335): `published/identity`. The five stops of the menu, every one once, in the owner's
+    // order; the titles of the tabs of the entry page and of the Painel, by language, each at most 120 characters ('' = the
+    // code's); the icon and the mark he sent, each '' or a data: address of a closed list of image types, the icon at most
+    // 100000 characters and the mark at most 200000 (so the whole document stays far under the 1 MiB of a document, and no
+    // address somebody else controls is ever published here). The same check is shared/content/identity.js, which the Painel
+    // runs before saving and the app and the entry page again on reading. Who saved and when is in cmsWork/save_identity.
+    function validTitles(titles) {
+      return titles is map
+        && titles.keys().hasOnly(['en', 'pt']) && titles.keys().hasAll(['en', 'pt'])
+        && titles.en is string && titles.en.size() <= 120
+        && titles.pt is string && titles.pt.size() <= 120;
+    }
+    function validImage(image, max, types) {
+      return image is string
+        && (image == '' || (image.size() <= max && image.matches('data:image/(' + types + ');base64,[A-Za-z0-9+/]+={0,2}')));
+    }
+    function validIdentity() {
+      return request.resource.data.keys().hasOnly(['_schemaVersion', 'rev', 'order', 'entryTitle', 'panelTitle', 'icon', 'mark'])
+        && request.resource.data.keys().hasAll(['_schemaVersion', 'rev', 'order', 'entryTitle', 'panelTitle', 'icon', 'mark'])
+        && hasVersionAndRev()
+        && request.resource.data.order is list
+        && request.resource.data.order.size() == 5
+        && request.resource.data.order.hasAll(['home', 'albums', 'blend', 'playlists', 'inventory'])
+        && validTitles(request.resource.data.entryTitle)
+        && validTitles(request.resource.data.panelTitle)
+        && validImage(request.resource.data.icon, 100000, 'png')
+        && validImage(request.resource.data.mark, 200000, 'png|jpeg|webp');
+    }
     function validPublished(docId) {
       return (docId == 'site' && validSite())
         || ((docId == 'texts_en' || docId == 'texts_pt') && validTexts())
         || (docId == 'recipes' && validRecipes())
-        || (docId == 'crate' && validCrate());
+        || (docId == 'crate' && validCrate())
+        || (docId == 'identity' && validIdentity());
     }
 
     // The published content: everybody reads it, with no login (the site reads it on opening, the

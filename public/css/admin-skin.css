@@ -364,6 +364,13 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
     .cms .ak-top > .cms-bar .cms-bar-info { text-align: left; }
     .cms-wait-big { font-size: 19px; }
 }
+/* «Topo e menu» (F100, TOP-02): the order of the stops: the place, the name in the two languages, ↑ ↓; a stop out of its saved place is marked. */
+.cms-order { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.cms-order-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-order-row.moved { border-color: var(--ak-accent); background: var(--ak-accent-soft); }
+.cms-order-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ak-panel-2); font: 600 12px var(--ak-mono); }
+.cms-order-name small { display: block; color: var(--ak-soft); font-size: 12.5px; }
+.cms-order-row .ak-btn { min-width: 44px; min-height: 44px; }
 /* «Funções · depois»: in the menu and in the overview, dimmed. */
 .cms .ak-nav a[href$="/switches"], .cms .ak-map-row[href$="/switches"] { color: var(--ak-soft); opacity: .7; }
 .cms .ak-side-end .cms-who { padding: 0 8px 6px; }

@@ -6,6 +6,7 @@
 import { t, tPlural } from '../../i18n/t.js'
 import type { Locale } from './model'
 import { TopKeys } from './TopKeys'
+import type { Identity } from './useIdentity'
 import type { Panel, SaveState } from './usePanel'
 
 type Conflict = Extract<SaveState, { step: 'conflict' }>
@@ -78,10 +79,43 @@ function Message({ panel }: { panel: Panel }) {
     }
 }
 
-export function SaveBar({ panel }: { panel: Panel }) {
-    const count = panel.unsaved.length
-    const busy = panel.save.step === 'saving'
-    const held = busy || panel.save.step === 'confirm' || panel.save.step === 'conflict'
+/** What a screen saves besides its texts (the identity: the order of the menu, a title of a tab, an image), behind the same two keys. */
+export interface ExtraSave { count: number; busy: boolean; discard: () => void; save: () => void }
+
+/** The identity as the extra of a save bar: one change per field changed; «Salvar» puts it live at once (what is on screen is what goes). */
+export const extraOf = (identity: Identity): ExtraSave => ({
+    count: identity.changed.length, busy: identity.save.step === 'saving', discard: identity.discard, save: () => { void identity.publish() },
+})
+
+/** What the save of the identity is doing or how it ended, at the top of the content. */
+export function IdentityMessage({ identity }: { identity: Identity }) {
+    const state = identity.save
+    switch (state.step) {
+        case 'saving': return <SavingMessage />
+        case 'saved': return <div className="cms-msg ok" role="status" data-identity-state="saved">✓ {t('admin.identity.saved')}</div>
+        case 'conflict': return <div className="cms-msg conf" role="alert" data-identity-state="conflict">{t('admin.identity.conflict')}</div>
+        case 'failed': return <FailedMessage reason={state.reason} detail={state.detail} onRetry={() => { void identity.publish() }} />
+        default: return null
+    }
+}
+
+/** What the two keys count and do: the texts not saved plus the screen's extra, behind one «Descartar» and one «Salvar». */
+function keysOf(panel: Panel, extra: ExtraSave | undefined) {
+    const texts = panel.unsaved.length
+    const more = extra?.count ?? 0
+    const busy = panel.save.step === 'saving' || Boolean(extra?.busy)
+    return {
+        count: texts + more,
+        busy,
+        held: busy || panel.save.step === 'confirm' || panel.save.step === 'conflict',
+        discard: () => { if (texts) panel.discard(); if (more) extra?.discard() },
+        // the identity goes live at once; the texts ask their confirmation, as in «Textos»
+        save: () => { if (more) extra?.save(); if (texts) panel.askSave() },
+    }
+}
+
+export function SaveBar({ panel, extra }: { panel: Panel; extra?: ExtraSave }) {
+    const { count, busy, held, discard, save } = keysOf(panel, extra)
     return (
         <>
             <TopKeys>
@@ -91,8 +125,8 @@ export function SaveBar({ panel }: { panel: Panel }) {
                         <span>{count ? t('admin.bar.unsavedHint') : t('admin.bar.savedHint')}</span>
                     </div>
                     <div className="cms-acts">
-                        <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy} onClick={panel.discard}>{t('admin.bar.discard')}</button>
-                        <button type="button" className="ak-btn pri" data-act="save" disabled={!count || held} onClick={panel.askSave}>{t('admin.bar.save')}</button>
+                        <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy} onClick={discard}>{t('admin.bar.discard')}</button>
+                        <button type="button" className="ak-btn pri" data-act="save" disabled={!count || held} onClick={save}>{t('admin.bar.save')}</button>
                     </div>
                 </div>
             </TopKeys>

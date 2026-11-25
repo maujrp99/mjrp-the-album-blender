@@ -599,7 +599,6 @@ export const admin = {
     'admin.menu.names.hint': "One name per stop, for both bars. Short names fit the phone better.",
     'admin.menu.preview.title': "How it reads",
     'admin.menu.preview.hint': "The bar with the names on screen now, saved or not.",
-    'admin.menu.order.later': "The order of the items is still the code's: changing the order from here comes in a later delivery.",
     'admin.file.lead': "Download every text as one file, change it and send it back; the file is checked before it counts.",
     'admin.overview.areas': "The areas of the Panel",
     'admin.overview.area.open': "Open →",
@@ -609,6 +608,14 @@ export const admin = {
     'admin.overview.area.waiting.other': "{count} wait for you",
     'admin.overview.area.unsaved': "change not saved",
     'admin.overview.area.later': "Not built yet",
-    'admin.menu.stop': "Stop {n} · {name}",
+    'admin.identity.saved': "Live.",
+    'admin.identity.conflict': "Another change went live while you worked. What is on screen now is what is live; make yours again and save.",
+    'admin.menu.order.title': "The order of the menu",
+    'admin.menu.order.hint': "The order of the five stops, on the computer's bar and on the phone's bar.",
+    'admin.menu.order.up': "Move {name} up",
+    'admin.menu.order.down': "Move {name} down",
+    'admin.menu.order.changed': "Out of the saved place: {names}. Saving puts the new order live.",
+    'admin.menu.order.same': "The order on screen is the one that is live.",
+    'admin.menu.stop': "Stop «{name}»",
     'admin.leave': "There are changes not saved. Leave the admin and lose them?"
 }
