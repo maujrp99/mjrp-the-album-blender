@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:25] step — F94: UAT-325, 326, 328 e 329 marcadas como consertadas; UAT-327 segue aberta
+
+**Branch:** fix/f94-transition-fixes
+
+As quatro linhas do `docs/specs/uat.md` passam a `fixed (F94)` com o commit e o teste de cada uma; falta o recheck independente do juiz. UAT-327 (a tela deixada sair no toque e o esqueleto em 150 ms) fica `fixing (F94)`: pede mudar a troca rápida de tela, que o juiz já aprovou, e não coube no prazo.
+
 ## [2026-11-25 10:25] step — F94: a janela do álbum abre com a capa voando, o texto depois e opaca desde o começo (UAT-328)
 
 **Branch:** fix/f94-transition-fixes
