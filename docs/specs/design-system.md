@@ -319,7 +319,7 @@ Uma janela no celular é uma folha (`ui/SheetWindow.tsx`):
 | `full` | algo para ler ou editar (álbum, ranking, edição) | a tela inteira; cabeçalho com título que quebra a linha e botão de fechar de 44 px sempre à vista; só o corpo rola; rodapé opcional fixo para a ação principal |
 | `bottom` | uma escolha curta (confirmação, menu, filtros, ordenação) | sobe de baixo até, no máximo, a tela menos 24 px; alça de arrastar; fecha por toque fora, por Escape, pelo botão e arrastando para baixo |
 
-As duas prendem a página de trás, prendem o foco, são `role="dialog"` com `aria-modal`, respeitam as áreas seguras e deslizam em 200 ms (sem deslize para quem pediu menos movimento ao sistema). Fonte: Apple HIG, Sheets (folha para uma tarefa curta e focada, alça quando se arrasta, botão de fechar visível; tela cheia quando a tarefa pede o espaço todo).
+As duas prendem a página de trás, prendem o foco, são `role="dialog"` com `aria-modal`, respeitam as áreas seguras, sobem em 280 ms e descem em 200 ms, com as curvas das telas (F94, § Movimento entre as telas; até a F94 era 200 ms nos dois sentidos) (sem deslize para quem pediu menos movimento ao sistema). Fonte: Apple HIG, Sheets (folha para uma tarefa curta e focada, alça quando se arrasta, botão de fechar visível; tela cheia quando a tarefa pede o espaço todo).
 
 As janelas que já existiam viram folha só pela casca (`mobile.css` § 8): tela cheia para a janela do álbum, a de ranking e as de edição; de baixo para confirmações, entrar e exportar para o Spotify. Um campo de texto pede a folha `full` (o teclado cobre uma folha de baixo).
 
@@ -505,14 +505,14 @@ Do protótipo `design/proposals/f99-ai-source/prototype-v1.html` (2026-11-24). R
 - **A IA escrevendo:** três pontos laranja de 7 px piscando em sequência (parados com movimento reduzido) e os passos em lista; a prévia esmaece a 55 %.
 - **A prévia por álbum:** um bloco por álbum com a capa como quadrado de 40 px no degradê das cores do álbum e as iniciais (capa real é de terceiros); cada faixa em duas linhas — o título em negrito e a duração, e embaixo o porquê em 12 px cinza —, a posição, ▲▼ com o número (verde quando sobe) e o selo; as primeiras N e «Ver as outras N faixas». Em cima, a faixa laranja «A playlist que sairia: N faixas · M min» com «Top 2 · Top 3 · Top 4».
 
-## Movimento entre as telas (F94) · propostos, pendentes de aprovação do MJRP
+## Movimento entre as telas (F94) · a maneira C, aprovada
 
-Do protótipo `design/proposals/f94-transitions/prototype-v1.html` (2026-11-24). *(proposto pelo agente — pendente de aprovação do MJRP; só as linhas da maneira que ele escolher entram em uso)* Reusados sem mudança: a barra do menu e o trecho de fogo (F88), o equalizador (parado, em movimento, baixo), o aviso «Sem conexão» e o botão de fogo, a folha (§ Folha), a janela do álbum.
+Do protótipo `design/proposals/f94-transitions/prototype-v1.html` (2026-11-24). O MJRP escolheu a maneira C em 2026-11-24 20:29 («2.C»): as linhas da C e as que valem para todas (o esqueleto, «reduzir movimento») estão em uso desde a construção da F94; as da A ficam só como a reserva do navegador sem transições de vista; as da B não entram. Os números moram em `public/js/utils/motion.js` (`MOTION`) e, onde o navegador os lê em CSS, em `public/css/screen-motion.css` e `public/css/mobile.css` (`--phone-rise`, `--phone-slide`, `--phone-ease-rise`, `--phone-ease-fall`); `test/utils/screenMotionCss.test.js` mantém os dois iguais. Reusados sem mudança: a barra do menu e o trecho de fogo (F88), o equalizador (parado, em movimento, baixo), o aviso «Sem conexão» e o botão de fogo, a folha (§ Folha), a janela do álbum.
 
 - **Uma família de movimento só para telas, janelas e folhas** (hoje são três: telas secas, janelas de 200 e 300 ms com ease-out, folhas de 200 ms). Curvas: acelera `cubic-bezier(.4,0,1,1)` para o que sai, desacelera `cubic-bezier(0,0,.2,1)` ou `cubic-bezier(.2,0,0,1)` para o que entra, ênfase `cubic-bezier(.3,0,0,1)` para o que viaja.
-- **A · Consolidar:** telas 100 ms saindo + 200 ms entrando, só opacidade; janelas e folhas 200 / 150 ms, só opacidade.
-- **B · Elevar:** telas 120 + 240 ms com 16 px de deslize no sentido do menu; janelas sobem 16 px (240 / 160 ms); folhas sobem de baixo (240 / 200 ms).
-- **C · Transformar (recomendada):** o trecho de fogo corre até a parada nova em 280 ms; telas 90 + 210 ms, a nova crescendo de 98 % a 100 %; a janela nasce da capa tocada (280 / 220 ms); folhas de baixo 280 / 200 ms.
+- **A · Consolidar (em uso só como reserva, no navegador sem transições de vista):** telas 100 ms saindo + 200 ms entrando, só opacidade; janelas e folhas 200 / 150 ms, só opacidade.
+- **B · Elevar (não escolhida):** telas 120 + 240 ms com 16 px de deslize no sentido do menu; janelas sobem 16 px (240 / 160 ms); folhas sobem de baixo (240 / 200 ms).
+- **C · Transformar (aprovada, em uso):** o trecho de fogo corre até a parada nova em 280 ms; telas 90 + 210 ms, a nova crescendo de 98 % a 100 %; a janela nasce da capa tocada (280 / 220 ms); folhas de baixo 280 / 200 ms.
 - **O esqueleto de uma tela:** o título de verdade, «Carregando…» em `#a0a0a8`, blocos `#1c1c22` (capas) ou linhas no painel `#101014` com a borda de 12 %, parados; aparece depois de 150 ms de espera e substitui a linha laranja (`GlobalProgress`), que sai. As barras do trecho aceso se mexem enquanto espera e baixam na falha.
 - **Reduzir movimento:** nada se move; as trocas são imediatas e o esqueleto continua.
 

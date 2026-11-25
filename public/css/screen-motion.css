@@ -1,0 +1,56 @@
+/*
+ * screen-motion.css - the passage between the screens (F94, the way «C · Transformar» the owner approved, «2.C»; docs/specs/design-system.md
+ * § Movimento entre as telas). The numbers are public/js/utils/motion.js's (MOTION), written once more here because the browser's view
+ * transitions are styled in CSS; test/utils/screenMotionCss.test.js keeps the two equal.
+ *
+ * 1. The change of screen, with the browser's view transitions: only #app moves (the bars and the top stay, the fire runs on them); the screen
+ *    of now fades in 90 ms, accelerating; the new one comes in 210 ms after it, decelerating, growing from 98 % to 100 %. A touch goes through the
+ *    transition to the page (REQ-04: a new touch is never held by an animation). Without the view transitions, utils/screenPassage.js fades #app.
+ * 2. The skeleton of a screen on its way: its title, «Loading…», grey blocks that do not move.
+ * 3. The bars of the menu: moving while a screen is on its way, flat when it did not come; the row in fire that travels to the new stop.
+ * 4. «Reduce motion»: nothing here moves (the passage makes every change a cut; the bars stay still).
+ */
+
+/* 1 · the change of screen */
+html.screen-passage #app { view-transition-name: app-screen; }
+::view-transition { pointer-events: none; }
+::view-transition-old(root) { display: none; }
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(app-screen) { animation: none; }
+::view-transition-old(app-screen) { animation: screen-out 90ms cubic-bezier(.4,0,1,1) both; mix-blend-mode: normal; }
+::view-transition-new(app-screen) { animation: screen-in 210ms cubic-bezier(0,0,.2,1) 90ms both; mix-blend-mode: normal; transform-origin: 50% 0; }
+@keyframes screen-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes screen-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
+
+/* the screen being left, held in view while the next one comes: nobody can touch it */
+.screen-held { pointer-events: none; }
+
+/* 2 · the skeleton */
+.screen-skeleton { max-width: 1184px; margin: 0 auto; padding: 32px 48px 48px; color: #fff; }
+.screen-skeleton__title { font: 800 32px/1.15 'Syne', sans-serif; margin: 0 0 6px; outline: none; }
+.screen-skeleton__wait { color: #a0a0a8; font: 400 15px/20px -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif; margin: 0 0 20px; }
+.screen-skeleton__line { display: block; width: 180px; height: 14px; border-radius: 7px; background: #1c1c22; }
+.screen-skeleton__covers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; margin-top: 20px; }
+.screen-skeleton__cover { display: block; aspect-ratio: 1; border-radius: 10px; background: #1c1c22; }
+.screen-skeleton__strip { display: block; height: 72px; border-radius: 16px; background: #101014; border: 1px solid rgba(255, 255, 255, .12); margin-bottom: 20px; }
+.screen-skeleton__pairs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.screen-skeleton__rows { display: grid; gap: 10px; }
+.screen-skeleton__row { display: block; height: 76px; border-radius: 16px; background: #101014; border: 1px solid rgba(255, 255, 255, .12); }
+@media (max-width: 767px) {
+  .screen-skeleton { padding: 16px 16px 32px; }
+  .screen-skeleton__title { font: 700 20px/24px 'Syne', sans-serif; }
+  .screen-skeleton__covers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .screen-skeleton__cover:nth-child(n+5), .screen-skeleton__row:nth-child(n+5) { display: none; }
+  .screen-skeleton__pairs { grid-template-columns: 1fr; }
+}
+
+/* 3 · the bars of the menu */
+.eqbar.waiting i.on { animation: eqb calc(var(--d) * .7) ease-in-out var(--o) infinite alternate; }
+.eqbar.flat i.on { height: 10%; opacity: .35; animation: none !important; }
+.eqbar.eqtravel { z-index: 0; }
+
+/* 4 · reduce motion */
+@media (prefers-reduced-motion: reduce) {
+  .eqbar.waiting i.on { animation: none; }
+  ::view-transition-old(app-screen), ::view-transition-new(app-screen) { animation: none; }
+}

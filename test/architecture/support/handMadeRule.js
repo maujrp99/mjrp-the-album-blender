@@ -16,5 +16,6 @@ export const EXCEPTIONS = {
     'utils/pageScrollLock.js': 'a page utility, not drawing: it holds the page behind a sheet by writing the style of the body (a count of locks); React has no equivalent, and the sheet and the shell share it',
     'services/musickit/MusicKitAuth.js': 'adds the script tag of the MusicKit SDK to the head: loading code, not drawing',
     'services/AuthService.js': 'puts the class «authenticated» on the body: a state mark for the CSS, not drawing',
+    'utils/screenPassage.js': 'the passage between the screens (F94): it keeps an inert copy of the screen being left in #app, puts the skeleton of the next one there as escaped text, and adds the live region that says the name of the new screen; the router owns #app and hands it this, as it writes its own panels',
     'controllers/playlistExports.js': 'makes the link that hands the JSON file to the browser to download: a file, not a screen'
 }

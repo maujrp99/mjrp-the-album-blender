@@ -9,16 +9,16 @@
 - [x] a aprovação do MJRP de uma das maneiras, no comparador · evidência: a maneira C, «2.C» (2026-11-24 20:29); info-arch.md § Protótipos aprovados
 
 ## Implementation
-- [ ] TASK-01 a maneira C de verdade, por um mecanismo só no roteador · implements:: REQ-01, REQ-02, REQ-03, REQ-04 · model:: opus
-  - [ ] 1a. a família de movimento num lugar só (`public/js/utils/motion.js`): as durações e as curvas da C (`M.c` e `SPEC.c` do protótipo) e da reserva A, a espera de 150 ms, o esqueleto por pelo menos 300 ms e a troca dele em 150 ms; «reduzir movimento» lido a cada passagem
-  - [ ] 1b. a passagem entre as telas (`public/js/utils/screenPassage.js`), dada ao roteador por `app.js`: a tela de agora fica (uma cópia inerte) até a nova chegar; com as transições de vista do navegador, a de agora sai em 90 ms e a nova entra em 210 ms crescendo de 98 % a 100 %; sem elas, a A (sai em 100 ms, entra em 200 ms, só esmaecendo); com «reduzir movimento», na hora; testes primeiro (`test/utils/screenPassage.test.js`)
-  - [ ] 1c. a espera: a linha laranja sai (`shell/GlobalProgress.tsx`, `stores/progress.js` e o `start` do roteador); depois de 150 ms, o esqueleto da tela (o título de verdade, «Carregando…», blocos cinza parados), e as barras do trecho aceso se mexem; quando a tela chega, toma o lugar dele em 150 ms, só esmaecendo
-  - [ ] 1d. a falha: o painel «Sem conexão» de hoje entra como uma tela e as barras baixam; a versão nova, o aviso de hoje, com as barras se mexendo; um toque novo ou uma falha encerram na hora a animação em curso (REQ-04); o roteador, os guardas de saída e a medição de uso sem mudança (os testes do roteador de hoje passam sem mudar)
-  - [ ] 1e. o fogo da barra do menu corre da parada de agora até a nova em 280 ms (`cubic-bezier(.3,0,0,1)`), no computador e no celular, e a parada tocada acende na hora (`stores/screenPassage.js`, `shell/BarMenu.tsx`)
-  - [ ] 1f. o foco vai para o título da tela nova e o leitor de tela ouve o nome dela («Carregando <tela>» no esqueleto)
-  - [ ] 1g. a janela do álbum nasce da capa tocada (280 ms) e volta para ela ao fechar (220 ms); as folhas do celular sobem em 280 ms e descem em 200 ms, com a mesma curva (REQ-02)
-  - [ ] 1h. «reduzir movimento»: tudo troca na hora, o esqueleto e «Carregando…» continuam, as barras paradas (REQ-03)
-  - [ ] 1i. o orçamento de peso, os testes de arquitetura (o que escreve o DOM fora do React, nada morto) e o typecheck, o eslint e a suíte inteira verdes
+- [x] TASK-01 a maneira C de verdade, por um mecanismo só no roteador · implements:: REQ-01, REQ-02, REQ-03, REQ-04 · model:: opus · rounds:: 2
+  - [x] 1a. a família de movimento num lugar só (`public/js/utils/motion.js`): as durações e as curvas da C (`M.c` e `SPEC.c` do protótipo) e da reserva A, a espera de 150 ms, o esqueleto por pelo menos 300 ms e a troca dele em 150 ms; «reduzir movimento» lido a cada passagem
+  - [x] 1b. a passagem entre as telas (`public/js/utils/screenPassage.js`), dada ao roteador por `app.js`: a tela de agora fica (uma cópia inerte) até a nova chegar; com as transições de vista do navegador, a de agora sai em 90 ms e a nova entra em 210 ms crescendo de 98 % a 100 %; sem elas, a A (sai em 100 ms, entra em 200 ms, só esmaecendo); com «reduzir movimento», na hora; testes primeiro (`test/utils/screenPassage.test.js`)
+  - [x] 1c. a espera: a linha laranja sai (`shell/GlobalProgress.tsx`, `stores/progress.js` e o `start` do roteador); depois de 150 ms, o esqueleto da tela (o título de verdade, «Carregando…», blocos cinza parados), e as barras do trecho aceso se mexem; quando a tela chega, toma o lugar dele em 150 ms, só esmaecendo
+  - [x] 1d. a falha: o painel «Sem conexão» de hoje entra como uma tela e as barras baixam; a versão nova, o aviso de hoje, com as barras se mexendo; um toque novo ou uma falha encerram na hora a animação em curso (REQ-04); o roteador, os guardas de saída e a medição de uso sem mudança (os testes do roteador de hoje passam sem mudar)
+  - [x] 1e. o fogo da barra do menu corre da parada de agora até a nova em 280 ms (`cubic-bezier(.3,0,0,1)`), no computador e no celular, e a parada tocada acende na hora (`stores/screenPassage.js`, `shell/BarMenu.tsx`)
+  - [x] 1f. o foco vai para o título da tela nova e o leitor de tela ouve o nome dela («Carregando <tela>» no esqueleto)
+  - [x] 1g. a janela do álbum nasce da capa tocada (280 ms) e volta para ela ao fechar (220 ms); as folhas do celular sobem em 280 ms e descem em 200 ms, com a mesma curva (REQ-02)
+  - [x] 1h. «reduzir movimento»: tudo troca na hora, o esqueleto e «Carregando…» continuam, as barras paradas (REQ-03)
+  - [x] 1i. o orçamento de peso, os testes de arquitetura (o que escreve o DOM fora do React, nada morto) e o typecheck, o eslint e a suíte inteira verdes
 
 ## Verification
 - [ ] TASK-02 a prova no navegador (iPhone e 1280 px; com e sem «reduzir movimento»; sem erro no console) · implements:: REQ-01, REQ-02, REQ-03, REQ-04 · model:: sonnet

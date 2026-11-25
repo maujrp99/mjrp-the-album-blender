@@ -15,6 +15,9 @@ import { t } from '../i18n/t.js'
 import { PHONE_TABS, currentTab, type PhoneTab } from './phoneTabs'
 import { MENU_TEXT } from './menuText'
 import { StopIcon } from './StopIcon'
+import { useFireTravel } from './fireTravel'
+import { useStore } from '../react-bridge/useStore'
+import { screenPassageStore } from '../stores/screenPassage.js'
 
 /** How many bars a bar of the computer has before it is measured (about its width over six). */
 export const DEFAULT_BARS = 104
@@ -24,6 +27,8 @@ const MIN_BARS = 30
 const PIXELS_PER_BAR = 6
 /** The bars move for this long after the screen changes (the home's rest time), then rest. */
 export const BAR_REST_MS = 10000
+/** What the row of bars says of the passage between the screens (F94): moving while a screen is on its way, flat when it did not come. */
+const PHASE_CLASS: Record<string, string> = { waiting: ' waiting', failed: ' flat' }
 /** Side B starts at this stop: Playlists. */
 const SIDE_B_FROM = 3
 /** How many bars at the end of the lit stretch move. */
@@ -45,16 +50,16 @@ const stopIndexOf = (path: string): number => {
     return tab ? PHONE_TABS.indexOf(tab) : -1
 }
 
-/** The row of bars: the stretch of the current stop is lit in fire and its last bars move. */
-function Bars({ count, index, stops }: { count: number; index: number; stops: number }) {
+/** The row of bars: the stretch of the current stop is lit in fire and its last bars move; `allLit`, the row in fire the stretch travels in (F94). */
+function Bars({ count, index, stops, allLit = false }: { count: number; index: number; stops: number; allLit?: boolean }) {
     const from = index / stops
     const to = (index + 1) / stops
     const end = Math.round(to * count)
     return (
         <>
             {Array.from({ length: count }, (_, k) => {
-                const lit = index >= 0 && k / count >= from && k / count < to
-                const moving = lit && k >= end - MOVING_BARS && k < end
+                const lit = allLit || (index >= 0 && k / count >= from && k / count < to)
+                const moving = !allLit && lit && k >= end - MOVING_BARS && k < end
                 return <i key={k} className={`${lit ? 'on' : ''}${moving ? ' cur' : ''}`} style={styleOf(threadBarStyle(k))} />
             })}
         </>
@@ -68,6 +73,15 @@ function Stop({ tab, current, icons, onStop }: { tab: PhoneTab; current: boolean
             <span className="lb">{t(tab.labelKey)}</span>
         </a>
     )
+}
+
+/** F94: the stop touched lights at once, before its screen is there; the bars say «waiting» and «did not come». */
+function usePassage(path: string): { shownPath: string; phaseClass: string } {
+    const passage = useStore(screenPassageStore, store => store.getState())
+    return {
+        shownPath: passage.phase !== 'idle' && passage.to ? passage.to : path,
+        phaseClass: PHASE_CLASS[passage.phase] ?? ''
+    }
 }
 
 export interface BarMenuProps {
@@ -91,13 +105,16 @@ export function BarMenu({ path, bars = DEFAULT_BARS, icons = false, flip = true,
         window.addEventListener('resize', fit)
         return () => window.removeEventListener('resize', fit)
     }, [])
-    const current = currentTab(path)
-    const index = stopIndexOf(path)
+    const { shownPath, phaseClass } = usePassage(path)
+    const current = currentTab(shownPath)
+    const index = stopIndexOf(shownPath)
+    const { travel, fire } = useFireTravel(icons ? 'phone' : 'top', index, PHONE_TABS.length)
     return (
         <nav className="ms" aria-label={t('shell.phone.tabsLabel')}>
             {PHONE_TABS.map(tab => <Stop key={tab.id} tab={tab} current={tab === current} icons={icons} onStop={onStop} />)}
             {flip ? <span className={`flipmark${index >= SIDE_B_FROM ? ' on' : ''}`} aria-hidden="true" title={MENU_TEXT.flipMark}>⟲</span> : null}
-            <div className="eqbar" aria-hidden="true" ref={row}><Bars count={count} index={index} stops={PHONE_TABS.length} /></div>
+            <div className={`eqbar${phaseClass}`} aria-hidden="true" ref={row}><Bars count={count} index={travel ? -1 : index} stops={PHONE_TABS.length} /></div>
+            {travel ? <div className="eqbar eqtravel" aria-hidden="true" ref={fire}><Bars count={count} index={index} stops={PHONE_TABS.length} allLit /></div> : null}
         </nav>
     )
 }

@@ -1,4 +1,5 @@
 @import './animations.css';
+@import './screen-motion.css'; /* the passage between the screens (F94): the view transitions, the skeleton, the bars that wait */
 @import './neon.css';
 @import './tech-theme.css';
 @import './views/home.css';

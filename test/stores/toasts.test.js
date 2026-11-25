@@ -1,11 +1,10 @@
 /**
- * The notices and the loading bar of the site (F83 wave 8b; stores/toasts.js and stores/progress.js, drawn by shell/Toasts.tsx and shell/GlobalProgress.tsx).
+ * The notices of the site (F83 wave 8b; stores/toasts.js, drawn by shell/Toasts.tsx). The loading bar (stores/progress.js) left with F94.
  * What they draw, to the millisecond, is kept against the hand-made engines in test/ui/engines.sameAsBefore.test.tsx; here is what the doors for code that is
  * not a component promise: the API the controllers and services call, and the clocks.
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
 import siteToast, { toast as namedToast, showToast as siteShowToast, toasts as siteToasts, createToasts } from '../../public/js/stores/toasts.js'
-import { globalProgress, createProgress } from '../../public/js/stores/progress.js'
 
 beforeEach(() => { vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'requestAnimationFrame', 'cancelAnimationFrame'] }) })
 afterEach(() => { vi.clearAllTimers(); vi.useRealTimers() })
@@ -69,46 +68,5 @@ describe('toasts: the door for controllers and services', () => {
         stop()
         store.toast.info('y')
         expect(heard.mock.calls.length).toBe(afterOne)
-    })
-})
-
-describe('progress: the bar of the site', () => {
-    it('shows with the first loader and hides 200 ms after the last one, whatever the extra calls to finish', () => {
-        const bar = createProgress()
-        expect(bar.getState().visible).toBe(false)
-        bar.start()
-        bar.start()
-        expect(bar.getState().visible).toBe(true)
-        expect(bar.isActive()).toBe(true)
-
-        bar.finish()
-        vi.advanceTimersByTime(500)
-        expect(bar.getState().visible).toBe(true)
-        bar.finish()
-        bar.finish()
-        expect(bar.isActive()).toBe(false)
-        vi.advanceTimersByTime(199)
-        expect(bar.getState().visible).toBe(true)
-        vi.advanceTimersByTime(1)
-        expect(bar.getState().visible).toBe(false)
-    })
-
-    it('a loader that starts inside the 200 ms keeps the bar, and forceHide hides it at once', () => {
-        const bar = createProgress()
-        bar.start()
-        bar.finish()
-        vi.advanceTimersByTime(100)
-        bar.start()
-        vi.advanceTimersByTime(300)
-        expect(bar.getState().visible).toBe(true)
-
-        bar.forceHide()
-        expect(bar.getState().visible).toBe(false)
-        expect(bar.isActive()).toBe(false)
-    })
-
-    it('the site has one bar', () => {
-        expect(typeof globalProgress.start).toBe('function')
-        expect(globalProgress.isActive()).toBe(false)
     })
 })

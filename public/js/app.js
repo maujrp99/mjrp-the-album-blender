@@ -30,6 +30,8 @@ import './services/inventory/inventoryWiring.js' // the inventory is read when t
 import { AuthService } from './services/AuthService.js'
 
 import { router } from './router.js'
+import { createScreenPassage } from './utils/screenPassage.js'
+import { rememberTaps } from './utils/tapOrigin.js'
 
 import toast from './stores/toasts.js'
 import { t } from './i18n/t.js'
@@ -51,6 +53,12 @@ import { isSignedIn } from './utils/isSignedIn.js'
 import { openLoginWindow } from './stores/loginWindow.js'
 import { prefetchScreensAfterTheFirstScreen } from './utils/prefetchScreens.js'
 import { checkAppleWhenIdle } from './shell/appleState.ts'
+import { screenName } from './shell/phoneTabs.ts'
+
+// The passage between the screens (F94, the way «C»): one mechanism for every screen, given to the router here, where the names of the
+// screens (the shell's) can be read. The album window grows out of the cover that was touched: the last touch is remembered.
+router.setPassage(createScreenPassage({ nameOf: screenName }))
+rememberTaps(document)
 
 const initUI = () => {
     // The top bar, the footer and the shell of the phone, in React, in their own places outside #app

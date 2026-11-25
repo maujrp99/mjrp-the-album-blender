@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 21:05] step — F94: a passagem entre as telas, a maneira C, construída (TASK-01)
+
+**Branch:** claude/f94-smooth-transitions
+
+Um mecanismo só no roteador (`utils/screenPassage.js`, dado pelo `app.js` com `router.setPassage`; o padrão do roteador continua o corte de sempre, e os testes dele não mudaram de sentido): a parada tocada acende na hora e o fogo da barra corre até ela em 280 ms (`shell/fireTravel.ts`); a tela de agora fica à vista como uma cópia inerte; com as transições de vista do navegador ela sai em 90 ms e a nova entra em 210 ms crescendo de 98 %; sem elas, a A (100 e 200 ms, só esmaecendo); com «reduzir movimento», na hora. A linha laranja saiu (`shell/GlobalProgress.tsx`, `stores/progress.js`, o `start` do roteador e o CSS morto dela): depois de 150 ms, o esqueleto da tela (`utils/screenSkeleton.js`: o título de verdade, «Carregando…», blocos parados), as barras do trecho se mexendo; a tela toma o lugar dele em 150 ms depois de pelo menos 300 ms. Falha: o «Sem conexão» de hoje entra como tela, as barras baixam; versão nova, as barras seguem se mexendo; um toque novo ou uma falha encerram na hora o que se move (a promessa `ready` de uma transição pulada é tratada: a primeira prova no navegador mostrou o erro no console). Foco no título da tela nova e o nome dela num anúncio educado. A janela do álbum nasce da capa tocada (280/220 ms, `ui/albumWindow/growFromCover.ts`, `utils/tapOrigin.js`); as folhas do celular sobem em 280 ms e descem em 200 ms com as curvas da família (`utils/motion.js`, `css/mobile.css`). Orçamento de peso: o script principal subiu 2.272 B (o mecanismo e dois textos em inglês); tetos pela regra, medido + 150 B. `behavior.md`, `info-arch.md` e `design-system.md` atualizados.
+
 ## [2026-11-24 20:36] step — F94: o TASK-01 escrito em subtarefas
 
 **Branch:** claude/f94-smooth-transitions

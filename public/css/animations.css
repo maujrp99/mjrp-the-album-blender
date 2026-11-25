@@ -102,37 +102,6 @@
 }
 
 /* ================================
-   GLOBAL PROGRESS BAR (Top)
-   ================================ */
-@keyframes progress-indeterminate {
-  0% {
-    transform: translateX(-100%);
-  }
-
-  100% {
-    transform: translateX(300%);
-  }
-}
-
-.progress-bar-container {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: rgba(255, 255, 255, 0.1);
-  z-index: 9999;
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 30%;
-  background: linear-gradient(90deg, #ff8800, #ff5500, #ff8800);
-  animation: progress-indeterminate 1.2s infinite ease-in-out;
-}
-
-/* ================================
    REFRESH INDICATOR BADGE
    ================================ */
 @keyframes pulse-soft {
