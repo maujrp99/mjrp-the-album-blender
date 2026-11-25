@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:38] review — F99 fatia 3: reconferência visual independente, o ramo não muda nenhuma tela (passa, 0 P0)
+
+**Branch:** claude/f99-ai-draft-route
+
+Telas início, Álbuns, mistura, playlists e inventário a 1280 e 390 idênticas à base; o leitor do conteúdo publicado devolve os mesmos valores e a mesma origem em 8 casos (só acrescenta `reason` e `rejected`, que nenhuma tela lê). Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-slice-3.md`; evidência em `reports/evidence/F99/slice-3-recheck/`.
+
 ## [2026-11-25 11:30] step — F99 fatia 3: as tasks marcadas; a ADR que emenda a ADR-0024 fica redigida, esperando o registro na main
 
 **Branch:** claude/f99-ai-draft-route
