@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 10:12] step — F94: sem contorno no título que recebe o foco depois da troca de tela (UAT-325)
+
+**Branch:** fix/f94-transition-fixes
+
+O título da tela nova recebe o foco marcado (`data-passage-focus`, `public/js/utils/screenPassage.js`) e a folha de estilos não desenha contorno nele, nem como foco de teclado (`public/css/screen-motion.css`): o Safari desenhava o contorno azul em toda troca. Testes: `test/utils/screenPassage.test.js`, `test/utils/screenMotionCss.test.js`.
+
 ## [2026-11-24 22:55] step — F94: as transições entre as telas publicadas em produção
 
 **Branch:** main

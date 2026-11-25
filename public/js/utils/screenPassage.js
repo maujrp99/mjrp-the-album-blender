@@ -58,6 +58,8 @@ function focusTitle(container, doc) {
     // a screen whose title is not shown (the phone's Albums: the top bar names it) gives the focus to the screen itself
     const target = titles.find(shown) ?? container
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1')
+    // no ring is drawn around a title the passage gave the focus to (public/css/screen-motion.css; UAT-325)
+    if (target !== container) target.setAttribute('data-passage-focus', '')
     if (doc.activeElement !== target) target.focus({ preventScroll: true })
 }
 
