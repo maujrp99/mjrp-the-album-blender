@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-24 22:52] ingest — a análise do produto v0 (PDF do MJRP) guardada no repositório
+
+**Branch:** main
+
+O MJRP mandou «The Album Blender - Análise de Viabilidade v0.pdf» (os 4 riscos de Marty Cagan, o mercado, a narrativa e a jornada da Ana e do Bruno). Guardado em `reports/research/2026-11-24-the-album-blender-analise-do-produto-v0.pdf` (a regra das pastas: resultado de olhar o produto vai a reports/) como a referência v0 de análise do produto. A premissa mais arriscada que ele aponta: ouvintes de fora do círculo voltarem ao app; os testes mais baratos: medir a volta em 14 dias e misturar a caixa sem login. A mudança de ordem que ela sugere espera a palavra dele.
+
 ## [2026-11-24 22:40] review — F94: reconferência visual independente, não passa com 0 P0 (2 P1, 3 P2)
 
 **Branch:** wip/f94-judge
