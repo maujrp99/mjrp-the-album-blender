@@ -9,7 +9,7 @@ Parte da proposta `design/proposals/f92-own-algorithms/architecture-proposal.md`
 |---|---|---|
 | **1 · A linguagem, sem tela e sem IA** | a linguagem `lang: 1`, o validador, a leitura dos sinais, o intérprete, o teste dourado da «equilibrada», o teste de determinismo | construída no ramo `claude/f99-source-language` |
 | 2 · A tela do Painel | o chat e a prévia numa série de exemplo, com a definição feita à mão; a linguagem congela na primeira fonte salva | a fazer |
-| 3 · O rascunho com IA | a rota no servidor, com saída estruturada e validada | a fazer |
+| **3 · O rascunho com IA, sem tela** | a rota no servidor, com saída estruturada e validada | construída no ramo `claude/f99-ai-draft-route` (antes da fatia 2: a tela vai encontrá-la pronta) |
 | 4 · A fonte nas receitas | a fonte salva como fonte do ranking no construtor; o registro de fontes | a fazer |
 
 ## Technical Design
@@ -51,6 +51,27 @@ O validador recusa a definição **inteira**, com uma mensagem por falha (`field
 ### O que sobe `lang`
 Toda mudança no que uma definição pode dizer ou na ordem que ela dá: sinal, forma, campo ou valor novo. Um leitor lê a sua `lang` e as anteriores; uma definição de `lang` maior é recusada inteira com o motivo `unknown_version` («este site lê até a versão 1: recarregue»), com teste de uma definição «do futuro». A `lang: 1` só congela quando a primeira fonte for salva (fatia 2); até lá pode mudar sem número novo.
 
+### A rota de rascunho (fatia 3)
+`POST /api/admin/ranking-sources/draft`, atrás da porta do administrador (`guards.admin`) e de um limite próprio (`RANKING_DRAFT_CALLS_PER_HOUR`, 40 por hora). Não grava nada: salvar é do Painel, depois da prévia.
+
+| Módulo | O que é |
+|---|---|
+| `server/lib/claude/claudeMessages.js` (novo) | o único arquivo do servidor que conhece o SDK da Anthropic e lê `ANTHROPIC_API_KEY` (o segredo da tradução da F82, o mesmo nome); uma tentativa, com prazo; as falhas do provedor viram falhas com nome. A tradução passa a pedir por ele |
+| `server/lib/rankingSourceDraft/claudeSourceDrafter.js` (novo) | o pedido ao modelo: a instrução e a forma da resposta (`output_config.format`, JSON Schema) montadas das constantes da linguagem; modelo `claude-opus-5-5` (`RANKING_DRAFT_MODEL` troca), esforço baixo, prazo de 30 s |
+| `server/lib/services/rankingSourceDraftService.js` (novo) | o que pode ser pedido e a resposta; julga com `validateRankingSource` o rascunho enviado (antes de pedir) e a resposta da IA (depois) |
+
+**O pedido:** `{ message, draft? }` — `message` até 2.000 caracteres (acima: 413 `message-too-long`); `draft` opcional, a definição de agora, até 4.000 caracteres como texto.
+**A resposta (200):** `{ status: 'drafted', definition, explanation, reads, waitsFor }` ou `{ status: 'refused', from, why, errors, unmet, explanation }`, com `why` numa lista fechada: `out_of_language` (a IA diz que o pedido não cabe; `unmet` diz cada coisa), `not_in_language` (o validador recusou a definição, do rascunho ou da resposta; `errors` diz por quê), `unknown_version` (a definição é de uma `lang` mais nova que a deste servidor: recusada inteira, dita à parte).
+**As falhas (nunca uma recusa, nunca uma definição):** `draft-not-configured` (sem chave no servidor), `credit-exhausted`, `service-unavailable` (inclui o prazo), `draft-unusable` (a resposta veio recusada, cortada ou fora da forma), `too-many-requests`, `session-expired`, `not-an-administrator`, `invalid-request`.
+**O que a IA vê:** as palavras dele e a definição de agora já validada; nenhum álbum, nenhuma faixa, nenhuma pessoa. **O registro:** uma linha por pedido (a resposta, o tempo, o tamanho), nada do texto.
+**A forma pedida ao modelo não diz os limites** (quantas chaves, quantos sinais, a faixa do número): a API não aceita esses limites num esquema, e eles são do validador de qualquer jeito.
+
+Decisões do agente na fatia 3 (revisáveis):
+- **O modelo padrão é o `claude-opus-5-5`**, maior e mais caro por chamada que o da tradução (`claude-haiku-5-5`); `RANKING_DRAFT_MODEL` troca sem publicar código. A escolha de custo é do MJRP.
+- **Sem a troca automática de modelo quando o modelo se recusa a responder** (um recurso em beta da API): a recusa vira `draft-unusable` e ele pede de novo.
+- **Uma mensagem por pedido**, mais a definição de agora: a conversa inteira não viaja. Se a tela precisar do histórico, é mudança do contrato.
+- **A recusa é uma resposta 200** (`outcome: not_found`), porque o chat a mostra; só «não deu para perguntar à IA» é erro.
+
 ### Decisões do agente nesta fatia (revisáveis pelo MJRP)
 - **A lista de sinais são os sete que o app já tem**, e não só os três citados na decisão 2 (posição no álbum, duração, a nota dele): sem a posição e a nota de aclamados e sem a popularidade do Spotify a «equilibrada» não cabe na linguagem, e a prova da fatia 1 é essa. A decisão 2 foi lida como «nenhum sinal novo».
 - **A forma por pesos (`score`) saiu da fatia 1.** A prova da «equilibrada» não a usa, e a crítica pediu casos próprios ou a retirada. Entra quando tiver uso, com a sua tabela (empate, álbum de uma faixa, pesos inteiros ou decimais).
@@ -66,7 +87,7 @@ A terceira regra de `BalancedRankingStrategy.rank` compara `normalizedScore`, ca
 - a distribuição entre playlists (serpentina, cascata): segue código, por decisão da proposta.
 
 ## Dependencies
-F92 (o construtor de receitas e o motor de seleção `selectByBlocks`, onde a fonte entra na fatia 4), F82 (o Painel e a leitura de `published/*`), ADR-0024 (o CMS nunca liga código; uma ADR que a emende está por escrever, com a decisão do MJRP de 2026-11-25). A fatia 1 não depende de nenhuma delas: não tem tela, não lê nem grava no banco.
+F92 (o construtor de receitas e o motor de seleção `selectByBlocks`, onde a fonte entra na fatia 4), F82 (o Painel e a leitura de `published/*`), ADR-0024 (o CMS nunca liga código), emendada pela ADR-0025 (em `Proposed`, esperando a crítica e o aceite do MJRP). A fatia 1 não depende de nenhuma delas: não tem tela, não lê nem grava no banco.
 
 ## Documents Consulted
 `design/proposals/f92-own-algorithms/architecture-proposal.md` (ramo `wip/f92-own-algorithms-proposal`); `reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md` (ramo `claude/f99-architecture-critique`); `docs/log.md` (2026-11-25 10:07); `public/js/ranking/BalancedRankingStrategy.js`, `UserRankingStrategy.js`, `index.js`; `public/js/transformers/TrackTransformer.js`; `public/js/models/recipeSources.js`, `sameTrack.js`; `public/js/algorithms/selectByBlocks.js`; `shared/content/recipeDefinition.js`; `test/fixtures/golden-core/inputs/handmade.js`; `test/architecture/noDeadModules.test.js`, `coreStaysPortable.test.js`, `lazyOnlyAtTheRoute.test.js`.

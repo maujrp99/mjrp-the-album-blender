@@ -2,6 +2,12 @@
 
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
+## [2026-11-25 11:38] review — F99 fatia 3: reconferência visual independente, o ramo não muda nenhuma tela (passa, 0 P0)
+
+**Branch:** claude/f99-ai-draft-route
+
+Telas início, Álbuns, mistura, playlists e inventário a 1280 e 390 idênticas à base; o leitor do conteúdo publicado devolve os mesmos valores e a mesma origem em 8 casos (só acrescenta `reason` e `rejected`, que nenhuma tela lê). Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f99-slice-3.md`; evidência em `reports/evidence/F99/slice-3-recheck/`.
+
 ## [2026-11-25 11:32] decision — F93: o NFR-03 vale; a chave do Discogs depois da F93 no ar
 **Branch:** main
 
@@ -29,6 +35,24 @@ A ADR-0025 («Own ranking sources are data in a closed language»), redigida pel
 - Pela tela do Control Center, com a passkey.
 - assinatura: eyJhdXRoZW50aWNhdG9yX2RhdGEiOiJvN1kzNVpGREl1ZFNYaXp1NzNvZ1NQaTJkNnBZd2RJTkxvYTA1NU90QWdnZEFBQUFBQSIsImNsaWVudF9kYXRhX2pzb24iOiJleUowZVhCbElqb2lkMlZpWVhWMGFHNHVaMlYwSWl3aVkyaGhiR3hsYm1kbElqb2ljbmhFTlVaV1lubGhUMUpwVHpKYVRqbDFNa2RrU0VZMU5ERjVUM2RRUldsblV5MTVlWG80V2tOdVZTSXNJbTl5YVdkcGJpSTZJbWgwZEhCek9pOHZiV3B5Y0MxdE5YQnlieTUwWVdsc01tRXlOakF6TG5SekxtNWxkQ0lzSW1OeWIzTnpUM0pwWjJsdUlqcG1ZV3h6WlgwIiwiY3JlZGVudGlhbF9pZCI6IkJISnRSNXIxaTdUbjlCX1hjSmpMVUk4eFJlMCIsInBheWxvYWRfYnl0ZXNfYjY0IjoiZXlKbGVIQnBjbVZ6WDJGMElqb3hOemsxTmpFM05qSXhMQ0pwYzNOMVpXUmZZWFFpT2pFM09UVTJNVGN3TWpFc0ltdHBibVFpT2lKd2NtOXdiM05oYkNJc0ltNXZibU5sSWpvaVgwNTNYMnhxVTFOQ1ZURlNjRGd4VVRaUk5YZEdVbGRzSWl3aWNISnZhbVZqZENJNklrMUtVbEJmUVd4aWRXMXpRbUZzWVc1alpXUlFiR0Y1YkdsemRITmZkakFpTENKelkyOXdaU0k2SWpJd01qWXRNVEV0TWpVdE1UQTFNUzEyTUMxbU9UTXRabVZoZEhWeVpTMXpkMmwwWTJobGN5MXhkV1Z6ZEdsdmJuTWlMQ0p6ZFdKcVpXTjBJam9pWkdOa05ESXdPR0ZrT1dKak1USXlOMlZpTXpneU1ETmlNR1U1TmpZd01EaGxZV05sTldJeFlUUTBZbUptT1RObE16azFNMkUzT0RnNU16TTJNalJqTkNJc0luWWlPakY5Iiwic2lnbmF0dXJlIjoiTUVRQ0lIdVBjNFpKU1FQVzRZYjdFekJuZHFnSk1oWTZYdFgzdGNEQXJhZXM2RnlkQWlCMHktR0NiSGk0cVZ3TkJEN2ZFQkladGFZWWQ2aHJYWjk0RzQ0RENaSTM4dyJ9
 - folhas: D-01:4584f27929a395f0
+
+## [2026-11-25 11:30] step — F99 fatia 3: as tasks marcadas; a ADR que emenda a ADR-0024 fica redigida, esperando o registro na main
+
+**Branch:** claude/f99-ai-draft-route
+
+TASK-03a a 03d e a prova (TASK-06b) marcadas com os commits `9aa12ad` e `05cc161`. A ADR (fontes próprias são dados numa linguagem fechada; leitor diante de versão mais nova; ordem de publicação; a cota refeita) foi redigida em `Proposed`, com o sensor de cabeçalho verde, mas a trava `adr_on_main` recusou gravá-la neste ramo: a ADR que espera o MJRP nasce na `main`, pelo orquestrador. O rascunho fica no worktree, sem commit; TASK-03e segue aberta.
+
+## [2026-11-25 11:30] step — F99 fatia 3: os interruptores lidos pelo site dizem quando a leitura falhou (crítica da ADR-0024, achado 1; TASK-03d)
+
+**Branch:** claude/f99-ai-draft-route
+
+`publishedContentReader.switches()` passa a dizer o motivo (`timeout`, `failed`, `bad_document`, diferente de `not_found`) e as chaves que o validador recusou; os valores e a origem não mudam. O achado 2 (leitor diante de versão mais nova) está em código na rota de rascunho: uma definição de `lang` maior é recusada inteira, com `unknown_version`, no pedido e na resposta da IA.
+
+## [2026-11-25 11:29] step — F99 fatia 3: a rota de rascunho de fonte de ranking com IA, no servidor (TASK-03a a 03c)
+
+**Branch:** claude/f99-ai-draft-route
+
+`POST /api/admin/ranking-sources/draft`: só o administrador, com limite próprio (40 por hora) e limites de tamanho. A IA (API da Claude, modelo `claude-opus-5-5`, saída estruturada) propõe uma definição em `lang: 1`; o validador único julga o rascunho enviado e a resposta; volta a definição válida com a explicação, ou a recusa com os motivos; nada é gravado. A chamada à Claude passa a morar num arquivo só (`server/lib/claude/claudeMessages.js`), que a tradução da F82 também usa; o segredo é o mesmo (`ANTHROPIC_API_KEY`), nunca lido nem escrito aqui. Testes com a IA simulada: `test/server/adminRankingSourceDraft.test.js`; suíte inteira verde (451 arquivos, 6339 testes). O servidor não foi publicado. Decisão de custo que fica com o MJRP: o modelo padrão é maior que o da tradução (`RANKING_DRAFT_MODEL` troca).
 
 ## [2026-11-25 11:16] review — F94: o juiz passa os consertos das transições (pass, p0 0)
 **Branch:** fix/f94-transition-fixes
