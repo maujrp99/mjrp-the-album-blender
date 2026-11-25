@@ -516,6 +516,17 @@ Do protótipo `design/proposals/f94-transitions/prototype-v1.html` (2026-11-24).
 - **O esqueleto de uma tela:** o título de verdade, «Carregando…» em `#a0a0a8`, blocos `#1c1c22` (capas) ou linhas no painel `#101014` com a borda de 12 %, parados; aparece depois de 150 ms de espera e substitui a linha laranja (`GlobalProgress`), que sai. As barras do trecho aceso se mexem enquanto espera e baixam na falha.
 - **Reduzir movimento:** nada se move; as trocas são imediatas e o esqueleto continua.
 
+## O Painel no casco do kit (F100) · padrões propostos, pendentes de aprovação do MJRP
+
+Do protótipo `design/proposals/f100-admin/prototype-v1.html` (2026-11-24). *(proposto pelo agente — pendente de aprovação do MJRP)* Reusados sem mudança, do kit do admin (`kit.css`) na pele do Painel (`admin-skin.css`): o menu lateral `.ak-side` (marca, grupo, entradas, pé), a barra do topo `.ak-top`, os cartões numerados `.ak-blk` com `.ak-num`, o índice «Nesta tela» `.ak-ix`, as linhas da visão geral `.ak-map-row`, a prévia da aba `.ak-tabs.wide`, o espaço de imagem `.ak-img`, a lista de ordem fixa `.ak-row` (alça, ↑ ↓, posição), `.ak-notice`, `.ak-badge`, `.ak-input`. Reusados do Painel de hoje: «Descartar», a confirmação `.cms-msg.conf`, o conflito de três versões, as pílulas das telas, a aprovação em lote `.cms-bulk`, as linhas de Textos.
+
+- **O estado de salvar na barra do topo:** «Tudo salvo» em `#a0a0a8`; «N mudanças não salvas» em laranja, negrito; «Não salvou» / «Não carregou» em `#f87171`; depois, «Descartar» (contorno) e «Salvar» (laranja). No celular, o estado e os dois botões descem para uma linha própria, de 44 px.
+- **O número ao lado de uma entrada do menu:** um `.ak-badge.accent` à direita da entrada, com quantos esperam o dono; «talvez» com borda tracejada para uma tela em dúvida.
+- **O veredito da Visão geral:** um cartão com borda laranja de 1 px, o rótulo em mono 10,5 px caixa alta, a frase em Syne 26 px (22 no celular), o detalhe por tela embaixo e o botão principal à direita (embaixo, no celular). É o maior elemento da tela (HI-01).
+- **Onde o nome aparece:** uma caixa com cabeçalho (`#1c1c22`, o título em Syne 15 px e os selos de contagem) e uma linha por lugar, em três colunas — o lugar, como está escrito hoje entre «», e o que trocar o nome faz com ele (selo verde «segue o nome»; neutro «escrito à mão» com «Trocar pelo nome», «imagem», «no código»; rosa «escrito diferente»); os 6 primeiros e «Ver os outros N». No celular, as três colunas empilham.
+- **A revisão de um arquivo enviado:** a frase do total em Syne 18 px; uma linha por texto em quatro colunas — a tela, o idioma e a chave em mono; «No site agora» riscado; «No arquivo»; «Gravar» marcado; a linha que mudou nos dois lados com borda rosa e as duas escolhas; as recusadas com borda tracejada e o porquê em `#f87171`.
+- **A prévia da barra do menu:** sobre o preto, a barra do computador (a marca em fogo e os itens, o atual em `#fb923c`) e, embaixo, a barra de baixo do celular em cinco colunas.
+
 ## Arquivo
 
 Texto substituído na F86 (2026-11-21), guardado palavra por palavra para as referências antigas (UAT, log). O que vale está nas seções acima.

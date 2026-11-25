@@ -11,6 +11,7 @@
 > As receitas da mistura (F92), rodada 1 de desenho, 2026-11-24: design/proposals/f92-recipes/prototype-v1.html (a tela de Blend no computador e no celular, a seção «Receitas da Mistura» do Painel e o construtor de receita, cada uma com hoje ao lado); nenhuma aprovada; § As receitas da mistura (F92)
 > A fonte do ranking própria, com IA (F99), rodada 1 de desenho, 2026-11-24: design/proposals/f99-ai-source/prototype-v1.html (a tela nova do Painel, a conversa à esquerda e a prévia à direita, mais o construtor com a entrada e a saída); comparador design/proposals/f99-ai-source/compare.html, com o construtor de hoje como «Referência»; v1 aprovada pelo MJRP em 2026-11-24 17:50 (§ Protótipos aprovados); § A fonte do ranking própria, com IA (F99)
 > As transições entre as telas (F94), rodada 1 de desenho, 2026-11-24: design/proposals/f94-transitions/prototype-v1.html (a troca de tela de hoje e três maneiras num eixo só, «quanto movimento»: A · Consolidar, B · Elevar, C · Transformar, esta recomendada); comparador design/proposals/f94-transitions/compare.html, com a troca de hoje como «Referência»; nenhuma aprovada; § As transições entre as telas (F94)
+> O Painel no casco do kit (F100), rodada 1 de desenho, 2026-11-24: design/proposals/f100-admin/prototype-v1.html (o Painel com o menu lateral do kit do admin, como o admin do site profissional: Visão geral, Texto em arquivo (.md), Identidade e marca, Ícone e aba, Topo e menu «talvez» e as seções de hoje); comparador design/proposals/f100-admin/compare.html, com o Painel de hoje como «Referência» e o admin do site profissional como «Modelo»; nenhuma aprovada; § O Painel no casco do kit (F100)
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -929,3 +930,106 @@ Referências (2026-11-24, pesquisa na web): Material Design, o padrão *fade thr
 - A e B fazem o trecho de fogo saltar como hoje; só a C o faz correr. É o que separa os níveis no eixo.
 - Na construção, a C usa as transições de vista do navegador; sem elas, cai na A. O protótipo as imita com as animações do próprio navegador.
 - O comparador monta as quatro colunas de uma vez (o contrato pede no máximo uma ou duas): o que se compara é o movimento, e ele só se vê com as quatro tocando juntas.
+
+## O Painel no casco do kit (F100) · rodada 1 de desenho
+
+Fonte: `design/proposals/f100-admin/prototype-v1.html` (2026-11-24; nenhuma aprovada), com o seletor de estados e as larguras 1280 e 390; gerado por `design/proposals/f100-admin/build/build.py` (põe dentro do arquivo as três imagens reais: o ícone da aba, o ícone de 180 px e a marca em fogo). Comparador `design/proposals/f100-admin/compare.html`: «Referência» é o Painel de hoje (Textos), ao lado a v1, e uma terceira coluna, «Modelo», com o admin do site profissional recriado do código do kit, para julgar o padrão. Capturas com os itens do inventário marcados em `design/wireframes/f100-admin-v1-<tela>-<desk|phone>.png`. Parte do pedido do MJRP de 2026-11-24 («Traga para o admin do blender : identidade e marca, ícone e aba, o texto em arquivo (.md), a visão geral e talvez topo e menu.»), da F100 (S-82) e da pele do Painel aprovada na F92. Requisitos: F100 REQ-01 a REQ-05. Auditoria: `reports/audits/2026-11-24-f100-admin-ux-audit.md` (passa: P0 0, P1 0, P2 3; duas decisões do MJRP).
+
+**Sem três níveis:** a estrutura veio do MJRP («o mesmo padrão» do admin do site profissional) e a pele é a do Painel aprovada na F92; o «Modelo» no comparador é a referência do padrão. Referências (2026-11-24, lidas no disco, sem escrever): o casco do kit, `mjrp-harness/kits/admin-kit/ui/components/KitApp.tsx`, `SiteMap.tsx`, `SectionView.tsx`, `SectionIndex.tsx`, `BrowserIdentity.tsx`, `OrderList.tsx` e `kit.css` — código do sistema de admin; o admin do site profissional, `MJRPpersonal/src/lib/admin/pro-schema.ts`, `browser-identity.ts`, `copy-file.ts`, `messages/pt.json` (ProAdmin) e `pro-skin.css` — produto em uso. Não usado do modelo: a chave PT · EN do topo (aqui os dois idiomas ficam lado a lado, como hoje), o Dia / Noite (o The Album Blender tem um tema só, escuro) e o cartão de publicação que acompanha o build (aqui salvar põe no ar na hora). Os lugares onde o nome aparece e os títulos das abas são os de hoje, lidos de `public/index.html`, `public/splash.html`, `public/splash/copy.js`, `public/js/i18n/*/shell.js`, `exportWindow.js` e dos serviços de exportação.
+
+**Sitemap:** `/admin` passa a ter **Visão geral** como primeira tela, e o menu lateral, na ordem: Visão geral · Texto em arquivo (.md) · Identidade e marca · Ícone e aba · Topo e menu («talvez») · Textos · Caixa · Receitas da Mistura · Funções · depois (apagado). Organização: o menu é **ordenado pelo dono** (as telas novas da F100 primeiro, as de hoje depois); a Visão geral é **por área**, na ordem do menu. Navegação: global, o menu lateral (no celular, a gaveta do «☰ Menu»); local, «Nesta tela», o índice das seções à esquerda dos cartões numerados (some no celular e em telas com menos de duas seções); contextual, «Abrir →» em cada linha da Visão geral e «Aprovar em Textos →». Rótulos novos: «Visão geral», «Texto em arquivo (.md)», «Identidade e marca», «Ícone e aba», «Topo e menu», «Nesta tela», «Espera você», «Última publicação», «Onde o nome aparece», «segue o nome», «escrito à mão», «no código», «Trocar pelo nome», «Aba do navegador · …», «O que muda», «Mudam», «Recusados: ficam de fora», «mudou nos dois lados», «Pôr no ar N mudanças»; «Painel» continua o nome da área (nunca «admin» na tela); «álbuns», nunca «discos» (IA-02).
+
+### Inventário do protótipo · o Painel no casco do kit (F100)
+
+| ID | Hoje | Proposta | Função do produto | Destino |
+|---|---|---|---|---|
+| ADM-01 | A barra «Você · superadministrador», Textos, Caixa, Funções · depois, Receitas da Mistura | O menu lateral do kit: «The Album Blender» e «Painel · mjrp-playlist-generator.web.app», o grupo «O app», uma entrada por seção; no celular, uma gaveta | agir (navegar) | F100 REQ-01 |
+| ADM-02 | «Você · superadministrador» no alto da barra | No pé do menu: «Você · superadministrador», «Ver o site ↗», «Sair» | agir | F100 REQ-01 |
+| ADM-03 | O título e a frase dentro do conteúdo | A barra do topo do kit: o título da tela e a linha embaixo; no celular, «☰ Menu» | informar | F100 REQ-01 |
+| ADM-04 | A barra presa no conteúdo: «Tudo salvo» / «N mudanças não salvas», «Descartar», «Salvar» e a confirmação | O mesmo, na barra do topo: o estado, «Descartar» e «Salvar»; «Salvar» abre a confirmação de hoje; «Salvando…», «Não salvou» | agir | F100 REQ-01 (o «Descartar» que o kit não tem) |
+| ADM-05 | — | «Nesta tela»: o índice das seções à esquerda dos cartões, a seção lida marcada | agir (navegar) | F100 REQ-01 |
+| ADM-07 | O conflito de três versões, em Textos e na Caixa | O mesmo («Como estava», «A outra mudança (já no ar)», «A sua», «Salvar a minha», «Ficar com a outra»), no alto do conteúdo de qualquer tela | informar, agir | F100 REQ-01 (o conflito que o kit não tem) |
+| ADM-08 | — | No menu, «12» ao lado de Textos (o que espera você) e «talvez» ao lado de Topo e menu | informar | F100 REQ-01 |
+| ADM-09 | «Não foi possível ler o que está publicado…», «Ler de novo» | O mesmo, no casco novo | informar | F100 REQ-01 |
+| OVW-01 | — | «Espera você»: «12 textos em português para aprovar», por tela, e «Aprovar em Textos →» | ajudar a decidir | F100 REQ-01 |
+| OVW-02 | — | «Última publicação: hoje, 14:32 · 3 textos de Textos, por você» | informar | F100 REQ-01 |
+| OVW-03 | — | Uma linha por área: o nome, o estado, um selo do que pede atenção e «Abrir →»; «Funções · depois» apagada | informar, agir | F100 REQ-01 |
+| MDF-01 | — | «Baixar»: «1.325 textos», uma seção por tela, como o arquivo é por dentro, «Baixar os textos (.md)» | agir | F100 REQ-04 |
+| MDF-02 | — | «Enviar»: o que o arquivo pode mudar, «Enviar o arquivo (.md)» | agir | F100 REQ-04 |
+| MDF-03 | — | «O que muda»: «5 textos mudam», por idioma; uma linha por texto, «No site agora» riscado e «No arquivo», «Gravar» marcado | ajudar a decidir | F100 REQ-04 |
+| MDF-04 | — | «Recusados: ficam de fora»: a linha e o porquê, com as regras de hoje do Painel ({marcadores}, chave que não existe) | informar | F100 REQ-04 |
+| MDF-05 | — | «mudou nos dois lados»: «Qual texto fica: Manter o do site · Usar o do arquivo»; sem a escolha, «Pôr no ar» apagado | agir | F100 REQ-04 |
+| MDF-06 | — | «Não enviado»: o arquivo não é o de textos, e o que fazer | informar | F100 REQ-04 |
+| MDF-07 | — | «Há 2 mudanças não salvas no Painel…», «Salvar agora»; «Enviar» apagado | informar, agir | F100 REQ-04 |
+| MDF-08 | — | «N textos no ar», e o arquivo antigo ficou velho | informar | F100 REQ-04 |
+| IDN-01 | — | «O nome do app» em português e inglês lado a lado (hoje fica em inglês nos dois) | agir | F100 REQ-02 |
+| IDN-02 | — | «Onde o nome aparece · 14 lugares · escrito de 3 jeitos»: cada lugar, como está escrito, e o que trocar o nome faz com ele; os 6 primeiros e «Ver os outros 8» | informar, agir | F100 REQ-02 |
+| IDN-03 | — | «A marca»: a imagem em fogo de hoje, onde está em uso, «Enviar outra marca» e a regra | agir | F100 REQ-02 |
+| TAB-01 | — | Uma faixa por aba: o app, a página de entrada, este Painel | informar | F100 REQ-03 |
+| TAB-02 | — | O ícone de hoje (o logo da MJRP em fogo; na aba, 64 × 58 px, não quadrado), «Enviar outro ícone», a regra (PNG 512 × 512) | agir | F100 REQ-03 |
+| TAB-03 | — | «Título da aba em português» e «em inglês», lado a lado; para o Painel, «sugerido» | agir | F100 REQ-03 |
+| TAB-04 | — | A prévia da aba, escura e clara, com o ícone e o título | informar | F100 REQ-03 |
+| TAB-05 | — | «Quando vale»: o título ao salvar; o ícone na próxima entrega | informar | F100 REQ-03 |
+| TOP-01 | — | «talvez · Esta tela é uma pergunta para você»: o que só ela traz (a ordem) e o que acontece se ela sair | ajudar a decidir | F100 REQ-05 |
+| TOP-02 | — | «A ordem do menu»: alça, ↑ ↓, a posição, o nome PT e EN e o endereço; a frase do que mudou; as linhas fora do lugar salvo marcadas | agir | F100 REQ-05 |
+| TOP-03 | Os nomes em Textos › Menu e moldura | «Os nomes»: português no computador e no celular, inglês no computador e no celular | agir | F100 REQ-05 |
+| TOP-04 | — | «Como fica»: a barra do computador e a barra de baixo do celular, na ordem nova | informar | F100 REQ-05 |
+| TXT-01 | As telas em pílulas, a busca, «Só os que aguardam você» | O mesmo, no casco novo; a pílula traz quantos aguardam | agir | F100 REQ-01 |
+| TXT-02 | A aprovação em lote: «Aprovar os selecionados (N)», «Aprovar todos desta tela», «Aprovar o português» | O mesmo, no casco novo, acima das linhas | agir | F100 REQ-01 (a aprovação em lote que o kit não tem) |
+| CRT-01 | A Caixa: lado A, lado B, adicionar | O mesmo, em três cartões numerados com «Nesta tela» | agir | F100 REQ-01 |
+| RCP-01 | Receitas da Mistura (F92) | O mesmo, em cartões numerados com «Nesta tela» | agir | F100 REQ-01 |
+
+#### Lacunas
+- A Visão geral precisa de um lugar que guarde a última publicação (quem, quando, o quê): hoje o Painel não guarda; vai para a arquitetura no plano.
+- «Trocar pelo nome» nos lugares escritos à mão pede um marcador do nome nos textos (como o `{empresa}` do admin profissional); os 3 lugares no código (as descrições das playlists exportadas e o pedido de acesso ao Apple Music) mudam numa entrega, nunca pelo Painel.
+- O ícone e a marca enviados só valem depois de uma entrega (o site é estático); se o MJRP quiser sem entrega, é uma decisão de arquitetura.
+- O estado sem internet não está desenhado à parte: vale o «Não salvou» / «Não carregou» de hoje (achado da auditoria).
+
+### Estados · o Painel no casco do kit (F100)
+
+- **Visão geral.** «Espera você: 12 textos em português para aprovar», por tela, com «Aprovar em Textos →»; «Última publicação: hoje, 14:32»; uma linha por área com o estado e «Abrir →». ^f100-overview
+- **Não carregou.** «Não foi possível ler o que está publicado. Nada pode ser editado até a leitura funcionar.» e «Ler de novo»; a barra do topo diz «Não carregou». ^f100-load-failed
+- **Celular · o menu aberto.** A gaveta do kit sobre a tela escurecida, com a marca, o grupo «O app», as seções, «Ver o site ↗» e «Sair». ^f100-phone-menu
+- **Texto em arquivo · baixar e enviar.** Os dois cartões, «Baixar» (1.325 textos, o formato por dentro) e «Enviar». ^f100-file
+- **Texto em arquivo · o que muda.** «5 textos mudam»; as linhas com «No site agora» e «No arquivo»; uma linha «mudou nos dois lados» pede «Qual texto fica»; «Recusados: ficam de fora» com o porquê; «Pôr no ar N mudanças» só depois da escolha. ^f100-file-review
+- **Texto em arquivo · arquivo recusado.** «Não enviado. «notas-da-reuniao.md» não é o arquivo de textos do The Album Blender…»; nada mudou. ^f100-file-refused
+- **Texto em arquivo · salve antes.** «Há 2 mudanças não salvas no Painel…», «Salvar agora»; «Enviar» apagado. ^f100-file-save-first
+- **Texto em arquivo · no ar.** «5 textos no ar» (4 se ficou o do site), e o arquivo baixado antes ficou velho. ^f100-file-done
+- **Identidade e marca.** O nome em português e inglês; «Onde o nome aparece · 14 lugares · escrito de 3 jeitos» com os 6 primeiros e «Ver os outros 8»; a marca em fogo. ^f100-identity
+- **Identidade · mudança não salva.** O nome mudado, com «não salvo» e a borda laranja; os lugares que seguem o nome mostram o nome novo; a barra diz «1 mudança não salva», «Descartar» e «Salvar» ligados. ^f100-identity-unsaved
+- **Identidade · confirmar.** «1 texto vai ao ar agora: o nome do app…», o que muda na hora e o que fica, «Salvar e pôr no ar» e «Voltar». ^f100-identity-confirm
+- **Salvando.** «Salvando… o site continua no ar com a versão de agora.»; os botões apagados. ^f100-saving
+- **Salvo.** «Salvo e no ar: o nome do app.»; a barra volta a «Tudo salvo». ^f100-saved
+- **Conflito.** «O nome do app mudou noutro aparelho seu depois que você abriu esta página.» com as três versões e «Salvar a minha» / «Ficar com a outra»; a barra diz «Não salvou». O mesmo em Textos. ^f100-conflict
+- **Ícone e aba.** Três faixas (o app, a página de entrada, este Painel), cada uma com a prévia escura e clara e os títulos em português e inglês; o ícone de hoje; «Quando vale». ^f100-tab
+- **Ícone e aba · ícone novo.** O ícone novo com «novo» e «Ainda não está no site: falta salvar. O ícone de hoje continua.»; as prévias já com ele. ^f100-tab-unsaved
+- **Topo e menu.** «talvez · Esta tela é uma pergunta para você»; a ordem dos cinco itens com alça e setas; «Como fica»; os nomes. ^f100-menu
+- **Topo e menu · ordem mudada.** As linhas fora do lugar salvo marcadas, «Playlists agora é a 2ª, depois de Criar.», «Como fica» na ordem nova, «1 mudança não salva». ^f100-menu-moved
+- **Textos no casco novo.** As telas em pílulas com quantos aguardam, a busca, a aprovação em lote acima das linhas, inglês e português lado a lado. ^f100-texts
+- **Caixa no casco novo.** Lado A, lado B e «Adicionar um álbum» em cartões numerados, com «Nesta tela». ^f100-crate
+- **Receitas no casco novo.** A lista da F92 e «Nova receita» em cartões numerados. ^f100-recipes
+
+### Content Map · o Painel no casco do kit (F100)
+
+Os textos de hoje (a barra, a confirmação, o conflito, Textos, Caixa) vêm de `public/js/i18n/pt/admin.js`. O resto é **texto proposto pelo agente** (sublinhado tracejado no protótipo), à espera do MJRP.
+
+| Elemento | Português | Nota |
+|---|---|---|
+| Menu | «The Album Blender» · «Painel · mjrp-playlist-generator.web.app» · «O app» · as seções · «Ver o site ↗» · «Sair» | o domínio é o de `public/splash.html` |
+| Visão geral | «O que espera você em cada área, e a última publicação» · «Espera você» · «12 textos em português para aprovar» · «Nas outras áreas, nada espera você.» · «Aprovar em Textos →» · «Última publicação:» · «Tudo o que está salvo aqui já está no ar.» · «As áreas do Painel» · «Abrir →» | números de exemplo |
+| Texto em arquivo | «Baixe todos os textos, edite fora daqui e envie de volta» · «Os textos de agora, em português e inglês, num arquivo .md» · «uma seção por tela, na ordem de Textos. Edite só as colunas PT e EN; a chave e a marca ficam como vieram.» · «Baixar os textos (.md)» · «O arquivo editado: nada vale antes de você ver o que muda» · «O arquivo muda só textos: não cria nem apaga chave, e não leva imagens. Cada texto passa pela mesma conferência do Painel.» · «Enviar o arquivo (.md)» | do admin profissional, adaptado |
+| O que muda | «N textos mudam» · «No site agora» · «No arquivo» · «Gravar» · «mudou nos dois lados» · «Qual texto fica:» · «Manter o do site» · «Usar o do arquivo» · «Recusados: ficam de fora» · «Esta chave não existe no código. Uma chave nova nasce no código, não pelo arquivo.» · «Escolha qual texto fica na linha que mudou nos dois lados.» · «Pôr no ar N mudanças» · «Cancelar» | o porquê de uma recusa usa as frases de hoje (`admin.invalid.*`) |
+| Recusa e avisos | «Não enviado. «…» não é o arquivo de textos do The Album Blender: falta a tabela com chave, PT, EN e marca. Baixe o arquivo aqui, edite esse e envie de novo. Nada mudou.» · «Há N mudanças não salvas no Painel. O arquivo é comparado com o que está no ar: salve ou descarte antes de enviar.» · «Salvar agora» · «N textos no ar. … O arquivo baixado antes deste envio ficou velho: baixe de novo para continuar editando.» | |
+| Identidade e marca | «Vale para o app, a página de entrada e as exportações» · «O nome do app» · «Hoje fica em inglês nos dois idiomas, de propósito: mude só se a marca mudar.» · «Onde o nome aparece» · «N lugares» · «escrito de 3 jeitos» · «segue o nome» · «escrito à mão» · «Trocar pelo nome» · «imagem: bloco 2» · «em Ícone e aba» · «escrito diferente: sem «The»» · «no código: muda numa entrega» · «Ver os outros N» · «A marca» · «A marca de hoje» · «Enviar outra marca» · «PNG ou JPG sobre fundo escuro, com pelo menos 900 px de largura. Uma marca nova entra na próxima entrega do app.» | os 14 lugares são os de hoje |
+| Ícone e aba | «O ícone e o título de cada aba do navegador» · «Aba do navegador · O app / A página de entrada / Este Painel» · «O ícone de hoje» · «Enviar outro ícone» · «PNG quadrado de 512 × 512 px. O Painel faz os tamanhos da aba (32 px) e da tela de início do celular (180 px).» · «Título da aba em português / em inglês» · «sugerido» · «Hoje o app tem um título só, em inglês, nos dois idiomas.» · «Hoje o Painel usa a aba do app: com os dois abertos, as abas ficam iguais» · «Quando vale» | «Painel · The Album Blender» e «Panel · The Album Blender» são sugestões |
+| Topo e menu | «A ordem e os nomes do menu do app» · «talvez» · «Esta tela é uma pergunta para você.» · «A ordem do menu» · «Arraste pela alça ou use as setas. Vale para o topo do computador, a barra de baixo do celular e o rodapé.» · «<nome> agora é a Nª, depois de <nome>.» · «Como fica» · «Os nomes» · «Os mesmos textos de Textos › Menu e moldura: mudar aqui muda lá» | os nomes são os de `shell.js` |
+
+### Decisões do agente nesta rodada (revisáveis)
+
+- **O estado e os botões de salvar ficam na barra do topo**, como no kit, e ganham o «Descartar» de hoje; a confirmação, o «Salvando…», o «Salvo e no ar» e o conflito de três versões aparecem no alto do conteúdo, com os textos de hoje.
+- **Português e inglês lado a lado** em toda tela nova (o nome, os títulos das abas, os nomes do menu), sem a chave PT · EN do kit.
+- **A Visão geral abre no que espera você** (o maior elemento da tela), e só depois nas áreas; as áreas que pedem atenção têm um selo.
+- **O arquivo .md põe no ar direto da tela «O que muda»**, sem a confirmação a mais de «Salvar»: a revisão já é a confirmação. Uma linha que mudou nos dois lados trava «Pôr no ar» até a escolha. **Decisão para o MJRP.**
+- **Onde o nome aparece** mostra a verdade de hoje: o nome está escrito de três jeitos («The Album Blender», «Album Blender» no ícone do celular e «MJRP Album Blender» na exportação para o Spotify), e só 3 dos 14 lugares seguiriam o nome sem mais trabalho.
+- **Topo e menu** fica no menu com «talvez» e abre dizendo o que só ela traz (a ordem); se ela sair, os nomes continuam em Textos. **Decisão para o MJRP.**
+- **A aba do Painel** ganha um título próprio sugerido, «Painel · The Album Blender», para não se confundir com a aba do app.
