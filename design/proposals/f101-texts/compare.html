@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparador de Textos</title>
-<meta name="description" content="F101: a seção Textos de hoje («Referência») ao lado de três maneiras de organizar as telas, para escolher uma.">
+<meta name="description" content="F101: a direção escolhida para os Textos do Painel (a lista ao lado, no formato do índice), ao lado das opções de onde ela veio e dos Textos de hoje.">
 <style>
   /* the comparator's contract: mjrp-designing-ui, reference/versions-and-previews.md (CURRENT, VERSIONS newest first, the filter, the widths);
-     here the three entries are the OPTIONS of one round on one axis (how one finds the screen of a text), not versions in time (F101). */
+     round 1 put three OPTIONS on one axis (how one finds the screen of a text); round 2 adds A2, the MJRP's choice (A with the side list
+     in the format of B's index), newest first and marked as the chosen direction; A and B stay beside it, C and today's go to «Todas» (F101). */
   :root { --bg:#0b0b0d; --panel:#16161a; --line:#2a2a30; --text:#f2f2f3; --muted:#a0a0a8; --amber:#fbbf24; --orange:#f97316; --on:#0b0b0b; --link:#93c5fd; }
   * { box-sizing:border-box; }
   html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
@@ -38,23 +39,24 @@
 <body>
 <header>
   <h1>Comparador · Textos do Painel, organizados (F101)</h1>
-  <p><b>A decisão:</b> como achar a tela de um texto. À esquerda, <b>hoje</b>, com as pílulas. Ao lado, <b>três maneiras</b>, com os mesmos textos e as mesmas ações; nas três, os textos do próprio Painel entram numa área nova, «O Painel», e os nomes do menu aparecem em «Menu e moldura», mudando só em Topo e menu. <b>Recomendo a A</b>: o mapa das telas fica sempre à vista, com a contagem, e trocar de tela custa um toque.</p>
+  <p><b>A decisão:</b> a A2 é o que você pediu? Você escolheu «A, mas com o menu interno no formato do print (B)». A <b>A2</b>, à esquerda, é a A com a lista ao lado desenhada como o índice da B: um bloco por área, cada tela um ponto na linha, o nome à esquerda e a contagem à direita. Ao lado ficam a <b>A</b> e a <b>B</b> que você viu, intactas. «Só os que aguardam você» conta todas as telas, como você aceitou.</p>
 </header>
 <div class="bar">
   <div class="grp" id="width" role="group" aria-label="Largura"></div>
-  <div class="grp" id="show" role="group" aria-label="Opções à vista"></div>
+  <div class="grp" id="show" role="group" aria-label="Versões à vista"></div>
   <label>Cenário <select id="scenario"></select></label>
 </div>
 <div class="cols" id="cols"></div>
-<p class="hint">Os textos são os de verdade, lidos dos dicionários do app e do Painel (1.328 do app, 639 do Painel). O que aguarda você, o que está por salvar e o conflito são de exemplo, do cenário. Sublinhado tracejado: texto proposto, à espera da sua palavra. Cada coluna se usa como a tela de verdade; «abrir sozinha» abre no tamanho real. Uma versão nova entra aqui com um nome que diz o que mudou; a que você viu nunca é sobrescrita.</p>
+<p class="hint">Os textos são os de verdade, lidos dos dicionários do app e do Painel (1.328 do app, 639 do Painel). O que aguarda você, o que está por salvar e o conflito são de exemplo, do cenário. Sublinhado tracejado: texto proposto, à espera da sua palavra. Cada coluna se usa como a tela de verdade; «abrir sozinha» abre no tamanho real. «Todas» traz também os Textos de hoje e a opção C. Uma versão nova entra aqui com um nome que diz o que mudou; a que você viu nunca é sobrescrita.</p>
 <script>
 // The screen of today.
 const CURRENT = { name: 'Referência · Textos de hoje', say: 'Uma pílula por tela, 15, na ordem do dicionário. A busca acha em todas as telas; «só os que aguardam você» conta só a tela aberta. Os textos do próprio Painel não estão aqui.', file: 'reference-today.html' };
-// The options of this round, on ONE axis: how one finds the screen of a text. None is `old`: the three are on view.
+// Newest first. A2 is round 2, the direction the MJRP chose (2026-11-25); A and B are where it came from; C shows only under «Todas».
 const VERSIONS = [
-  { id: 'a', name: 'A · Recomendada', title: 'Lista ao lado, por área', say: 'As telas numa lista fixa ao lado dos textos, em quatro áreas, com quantos textos cada uma tem e quantos aguardam você. Um toque troca de tela. No celular, a lista abre numa folha.', file: 'option-a-side-list.html' },
-  { id: 'b', name: 'B · Nova', title: 'Áreas no menu, telas dobradas', say: 'As quatro áreas entram no menu do Painel, embaixo de Textos. A página de uma área mostra as telas dela como seções dobradas, com o índice «Nesta área». Menos peças novas; a página fica longa.', file: 'option-b-areas-in-menu.html' },
-  { id: 'c', name: 'C · Nova', title: 'Busca primeiro', say: 'Textos abre na busca e no que espera você; as telas ficam num mapa por área, logo abaixo. Abrir uma tela troca a página, e voltar ao mapa é um passo a mais.', file: 'option-c-search-first.html' },
+  { id: 'a2', name: 'A2 · Direção escolhida', title: 'Lista ao lado, no formato do índice', say: 'A opção A com a lista ao lado desenhada como o índice «Nesta área» da B: um bloco por área, cada tela um ponto numa linha, o nome à esquerda, o que aguarda você e a contagem à direita. O resto é a A: um toque troca de tela; no celular, a lista abre numa folha.', file: 'option-a2-side-list-b-index.html' },
+  { id: 'a', name: 'A · Vista na rodada 1', title: 'Lista ao lado, por área', say: 'As telas numa lista fixa ao lado dos textos, em quatro áreas, com quantos textos cada uma tem e quantos aguardam você. Um toque troca de tela. No celular, a lista abre numa folha.', file: 'option-a-side-list.html' },
+  { id: 'b', name: 'B · Vista na rodada 1', title: 'Áreas no menu, telas dobradas', say: 'As quatro áreas entram no menu do Painel, embaixo de Textos. A página de uma área mostra as telas dela como seções dobradas, com o índice «Nesta área». Menos peças novas; a página fica longa.', file: 'option-b-areas-in-menu.html' },
+  { id: 'c', old: true, name: 'C · Vista na rodada 1', title: 'Busca primeiro', say: 'Textos abre na busca e no que espera você; as telas ficam num mapa por área, logo abaixo. Abrir uma tela troca a página, e voltar ao mapa é um passo a mais.', file: 'option-c-search-first.html' },
 ];
 const SCENARIOS = [
   ['today', 'Hoje · 2 aguardam você, em Avisos'], ['waiting', 'Muitos aguardam você · 5 telas'], ['only', 'Só os que aguardam você'], ['only-none', 'Só os que aguardam você · nada aguarda'],
@@ -63,16 +65,18 @@ const SCENARIOS = [
 ];
 const WIDTHS = [1280, 390];
 const q = new URLSearchParams(location.hash.slice(1));
-let width = q.get('w') === '390' ? 390 : 1280, show = ['a', 'b', 'c'].includes(q.get('o')) ? q.get('o') : 'all';
+let width = q.get('w') === '390' ? 390 : 1280, show = ['a2', 'all'].includes(q.get('o')) ? q.get('o') : 'pick';
 let scenario = SCENARIOS.some((s) => s[0] === q.get('s')) ? q.get('s') : 'today';
 
 const group = (id, items, current) => { document.getElementById(id).innerHTML = items.map(([value, label]) => `<button type="button" data-v="${value}" aria-pressed="${String(value) === String(current)}">${label}</button>`).join(''); };
 function draw() {
   group('width', WIDTHS.map((w) => [w, w === 390 ? 'Celular · 390' : 'Computador · 1280']), width);
-  group('show', [['all', 'As três'], ['a', 'Só a A'], ['b', 'Só a B'], ['c', 'Só a C']], show);
+  group('show', [['pick', 'A2, A e B'], ['a2', 'Só a A2'], ['all', 'Todas']], show);
   document.getElementById('scenario').innerHTML = SCENARIOS.map(([id, label]) => `<option value="${id}" ${id === scenario ? 'selected' : ''}>${label}</option>`).join('');
-  const versions = VERSIONS.filter((version) => show === 'all' || version.id === show);
-  const columns = 1 + versions.length;
+  const versions = VERSIONS.filter((version) => show === 'all' || (show === 'pick' ? !version.old : version.id === show));
+  // the screen of today is the reference of round 1: with the choice made, it shows only under «Todas»
+  const items = show === 'all' ? [...versions, CURRENT] : versions;
+  const columns = items.length;
   const vw = document.documentElement.clientWidth;
   const room = vw <= 700 ? vw - 32 : (vw - 32 - 18 * (columns - 1)) / columns;
   // never smaller than a readable half: with the three on view the row scrolls sideways
@@ -85,8 +89,8 @@ function draw() {
       <div class="frame" style="width:${Math.round(width * fitScale)}px;height:${Math.round(height * fitScale)}px"><iframe title="${item.name}" loading="lazy" src="${src}" style="width:${width}px;height:${height}px;transform:scale(${fitScale})"></iframe></div>
       <a href="${src.replace('&bare=1', '')}" target="_blank" rel="noopener">abrir sozinha ↗</a></section>`;
   };
-  document.getElementById('cols').innerHTML = column(CURRENT) + versions.map(column).join('');
-  history.replaceState(null, '', `#s=${scenario}&w=${width}${show === 'all' ? '' : `&o=${show}`}`);
+  document.getElementById('cols').innerHTML = items.map(column).join('');
+  history.replaceState(null, '', `#s=${scenario}&w=${width}${show === 'pick' ? '' : `&o=${show}`}`);
 }
 document.getElementById('width').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { width = Number(b.dataset.v); draw(); } });
 document.getElementById('show').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { show = b.dataset.v; draw(); } });

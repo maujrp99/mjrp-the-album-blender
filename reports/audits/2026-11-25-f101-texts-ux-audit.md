@@ -40,9 +40,9 @@ Passa (P0: 0, P1: 0): pode ir ao MJRP para a escolha, que é dele. Dois achados 
 Não há achado de cor nem de tipo: as três opções usam só os tokens do Painel (`--ak-*`) e a Syne; o item apagado da lista, na busca, passou de 45% para 60% de opacidade nesta passada (AH-01).
 
 ## Decisões do MJRP
-1. **Qual opção:** A, B ou C. A recomendação de quem desenhou é a A.
+1. **Qual opção:** A, B ou C. A recomendação de quem desenhou é a A. **Respondida em 2026-11-25:** «Podemos ir com A, mas com o menu interno no formato do print (B)?» — virou a A2, julgada em `reports/audits/2026-11-25-f101-texts-a2-ux-audit.md`.
 2. **Os nomes novos:** as quatro áreas («Telas do app», «Exportar», «Em todas as telas», «O Painel») e três telas do Painel («Menu e moldura do Painel», «Salvar, confirmar e conflito», «Editor e peças do Painel»).
-3. **«Só os que aguardam você» passa a valer para todas as telas** (hoje conta só a tela aberta: em produção mostra «(0)» com 2 aguardando em Avisos).
+3. **«Só os que aguardam você» passa a valer para todas as telas** (hoje conta só a tela aberta: em produção mostra «(0)» com 2 aguardando em Avisos). **Respondida em 2026-11-25:** «pode».
 
 ## O que está bom, manter
 - MP-01: três opções num eixo só, com nome (como se acha a tela de um texto), e a tela de hoje ao lado, com os mesmos textos e os mesmos cenários.

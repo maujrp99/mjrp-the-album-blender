@@ -1,6 +1,6 @@
 /*
- * F101 · the Painel's «Textos», reorganized (mjrp-designing-ui, one design round). One stylesheet for the four files the build writes
- * (reference-today, option-a, option-b, option-c): the kit's shell and today's .cms-* rules as in design/proposals/f100-admin (the approved
+ * F101 · the Painel's «Textos», reorganized (mjrp-designing-ui, one design round). One stylesheet for the five files the build writes
+ * (reference-today, option-a, option-a2 of round 2, option-b, option-c): the kit's shell and today's .cms-* rules as in design/proposals/f100-admin (the approved
  * look; public/css/admin-skin.css), plus the patterns this round ADDS, marked NEW (F101) and listed in docs/specs/design-system.md,
  * pending the MJRP's approval.
  */
@@ -186,6 +186,23 @@ u.pp{text-decoration:underline dashed;text-decoration-color:var(--ak-soft);text-
 .tx-sheet-h{position:sticky;top:-8px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 6px;background:var(--ak-panel);font:600 17px var(--ak-display)}
 .tx-sheet .tx-list{position:static;max-height:none;border:0;padding:0}
 .tx-sheet .tx-list button{min-height:48px;font-size:15px}
+/* NEW (F101, round 2 · A2): the side list drawn as the index «Nesta área» of B: one block per area under its small-caps heading,
+   each screen a dot on a thin line, the name left, what waits and the count right; the screen on view has the ring and the tint */
+.tx-list.ix{gap:0;padding:10px 10px 12px}
+.tx-list.ix button.tx-fold{margin-top:12px;padding-left:4px;font:700 11px var(--ak-mono);letter-spacing:.06em}
+.tx-list.ix .tx-legend+button.tx-fold{margin-top:2px}
+.tx-ix{display:grid;margin:0;padding:0;list-style:none}
+.tx-ix li{position:relative}
+.tx-ix li::before,.tx-ix li::after{content:'';position:absolute;left:10px;width:1px;background:var(--ak-line)}
+.tx-ix li::before{top:0;height:50%}
+.tx-ix li::after{top:50%;bottom:0}
+.tx-ix li:first-child::before,.tx-ix li:last-child::after{display:none}
+.tx-list .tx-ix button{position:relative;padding:5px 6px 5px 26px;font-weight:700}
+.tx-ix button::before{content:'';position:absolute;z-index:1;left:6px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--ak-accent)}
+.tx-list .tx-ix button[aria-current="true"]{background:var(--ak-accent-soft);box-shadow:none;font-weight:800}
+.tx-ix button[aria-current="true"]::before{box-shadow:0 0 0 2px var(--ak-panel),0 0 0 4px var(--ak-accent)}
+.tx-ix button.dim::before{background:var(--ak-panel);border:1.5px solid var(--ak-soft)}
+.tx-sheet .tx-list.ix button.tx-fold{font-size:12px;min-height:44px}
 /* the results of the search and of «só os que aguardam você», grouped by screen */
 .tx-sum{font-size:13.5px;color:var(--ak-soft)}
 .tx-sum b{color:var(--ak-fg)}

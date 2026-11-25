@@ -1,5 +1,6 @@
 /*
- * F101 · the Painel's «Textos», reorganized. One script for the four files (MODE: ref = today, a = the side list by area,
+ * F101 · the Painel's «Textos», reorganized. One script for the five files (MODE: ref = today, a = the side list by area,
+ * a2 = round 2, the MJRP's choice: A with its side list drawn as B's «Nesta área» index (dots, a joining line, name left, count right),
  * b = the areas in the Painel's menu with folded screens, c = the search first). The texts are the real dictionaries
  * (window.DATA.rows, written by build.mjs from public/js/i18n/{en,pt}/*.js); which texts wait, what is unsaved and the conflict are
  * the SCENARIO's, illustrative. Every option shows the same rows from the same model: the only axis is how one finds the screen.
@@ -206,19 +207,22 @@
   }
   /** The screens grouped by area, with the count of each (option A; the sheet of the phone). */
   function list(whole) {
+    var IX = MODE === 'a2' // round 2: the same list, drawn as the index of B (one block per area, its screens as dots on a line)
     var hits = {}; if (across()) found().forEach(function (g) { hits[g.screen] = g.keys.length })
-    return '<nav class="tx-list" aria-label="' + esc(T('admin.texts.screens')) + '"><p class="tx-legend">' + (across() ? P('à direita, quantos textos a lista de agora achou em cada tela') : P('à direita, quantos textos a tela tem · <span class="cms-n">2</span> quantos aguardam você')) + '</p>' +
+    return '<nav class="tx-list' + (IX ? ' ix' : '') + '" aria-label="' + esc(T('admin.texts.screens')) + '"><p class="tx-legend">' + (across() ? P('à direita, quantos textos a lista de agora achou em cada tela') : P('à direita, quantos textos a tela tem · <span class="cms-n">2</span> quantos aguardam você')) + '</p>' +
       AREAS.map(function (a) {
         // an area is open when it holds the screen on view, something that waits, or a hit; the others fold to one line (the whole list fits the window)
         var w = areaWaiting(a), any = a.screens.some(function (s) { return hits[s] })
         var open = whole || (S.fold[a.id] !== undefined ? !S.fold[a.id] : across() ? any : a.id === AREA_OF[S.screen].id || w > 0)
         var head = '<button type="button" class="tx-fold" data-do="fold" data-area="' + a.id + '" data-open="' + (open ? 1 : 0) + '" aria-expanded="' + open + '"><span>' + P(esc(a.name)) + newTag(a) + '</span>' +
           (open || across() ? '' : (w ? '<span class="cms-n">' + w + '</span>' : '') + '<span class="tx-c">' + areaCount(a) + '</span>') + '<i aria-hidden="true">' + (open ? '▾' : '▸') + '</i></button>'
-        return head + (open ? a.screens.map(function (s) {
+        var items = a.screens.map(function (s) {
           var cur = !across() && s === S.screen
           var side = across() ? '<span class="tx-c">' + (hits[s] || 0) + '</span>' : count(s)
           return '<button type="button" data-do="' + (across() ? 'jump' : 'go') + '" data-screen="' + s + '"' + (cur ? ' aria-current="true"' : '') + (across() && !hits[s] ? ' class="dim"' : '') + '><span>' + nameHtml(s) + '</span>' + side + '</button>'
-        }).join('') : '')
+        })
+        if (IX) return head + (open ? '<ol class="tx-ix">' + items.map(function (b) { return '<li>' + b + '</li>' }).join('') + '</ol>' : '')
+        return head + (open ? items.join('') : '')
       }).join('') + '</nav>'
   }
 
@@ -294,14 +298,28 @@
     if (S.gate === 'reading') return '<div class="ak-notice" role="status">' + esc(T('admin.read.reading')) + '</div>'
     return '<div class="ak-notice err" role="alert">' + esc(T('admin.read.failed')) + '<button type="button" class="ak-btn" data-do="reread">' + esc(T('admin.read.retry')) + '</button></div>'
   }
-  var BODY = { ref: bodyRef, a: bodyA, b: bodyB, c: bodyC }
-  var NAME = { ref: 'Referência · Textos de hoje', a: 'Opção A · lista ao lado, por área', b: 'Opção B · áreas no menu, telas dobradas', c: 'Opção C · busca primeiro' }
+  var BODY = { ref: bodyRef, a: bodyA, a2: bodyA, b: bodyB, c: bodyC }
+  var NAME = { ref: 'Referência · Textos de hoje', a: 'Opção A · lista ao lado, por área', a2: 'Opção A2 · a lista ao lado no formato do índice da B', b: 'Opção B · áreas no menu, telas dobradas', c: 'Opção C · busca primeiro' }
+  var shownScreen = null
+  /** A2: the side list never passes the bottom of the window, wherever the page is scrolled (it sticks at 92 px). */
+  function fit() { var l = document.querySelector('.tx-split>.tx-list.ix'); if (l) l.style.maxHeight = Math.max(200, window.innerHeight - Math.max(92, l.getBoundingClientRect().top) - 16) + 'px' }
+  window.addEventListener('scroll', fit, { passive: true }); window.addEventListener('resize', fit)
   function render() {
     var active = document.activeElement, keep = active && active.id ? { id: active.id, at: active.selectionStart } : null
+    var was = document.querySelector('.tx-split>.tx-list.ix'), at = was ? was.scrollTop : null
     var strip = '<div class="proto"><b>' + NAME[MODE] + '</b><label>Cenário <select id="scn">' + SCENARIOS.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === S.id ? ' selected' : '') + '>' + s[1] + '</option>' }).join('') + '</select></label>' +
       '<span>Textos reais dos dicionários; o que aguarda e o que mudou é do cenário. <u>Sublinhado tracejado</u>: texto proposto pelo agente.</span></div>'
     document.getElementById('app').innerHTML = strip + '<div class="ak' + (S.drawer ? ' drawer' : '') + '" data-admin-skin="albumblender"' + (NEW ? ' data-new' : '') + '>' + side() +
       '<div class="ak-main">' + top() + '<main class="ak-pad">' + (S.gate ? gate() : BODY[MODE]()) + '</main></div>' + (S.toast ? '<div class="tx-toast" role="status">' + esc(S.toast) + '</div>' : '') + '</div>'
+    // A2: the side list keeps its place between renders, and brings the screen on view into sight when the screen changes
+    var now = document.querySelector('.tx-split>.tx-list.ix')
+    if (now) {
+      fit()
+      var cur = now.querySelector('[aria-current="true"]')
+      if (at !== null && shownScreen === S.screen) now.scrollTop = at
+      else if (cur && now.scrollHeight > now.clientHeight) now.scrollTop = Math.max(0, cur.getBoundingClientRect().top - now.getBoundingClientRect().top + now.scrollTop - now.clientHeight / 3)
+      shownScreen = S.screen
+    }
     if (keep) { var el = document.getElementById(keep.id); if (el) { el.focus(); try { el.setSelectionRange(keep.at, keep.at) } catch (e) { /* not a text field */ } } }
   }
   var toastTimer

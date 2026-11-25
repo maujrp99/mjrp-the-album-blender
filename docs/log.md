@@ -3,6 +3,16 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 20:11] step — F101: rodada 2 de desenho dos Textos do Painel, a A2 (a lista da A no formato do índice da B)
+**Branch:** wip/f101-texts-prototype
+
+Rodada de desenho (`mjrp-designing-ui`, convergir) sobre a escolha do MJRP de 2026-11-25: «1. Podemos ir com A, mas com o menu interno no formato do print (B)? 2. pode». Versão nova, sem tocar no que ele viu: `design/proposals/f101-texts/option-a2-side-list-b-index.html` — a opção A com a lista ao lado desenhada como o índice «Nesta área» da B (um bloco por área, cada tela um ponto numa linha, o nome à esquerda, o que aguarda e o total à direita, a tela aberta marcada); «só os que aguardam você» conta todas as telas. No comparador (`compare.html`) a A2 é a mais nova, marcada «Direção escolhida», com a A e a B ao lado; a C e os Textos de hoje ficam em «Todas». O gerador só reescreve os arquivos da rodada 1 com `--all`. `info-arch.md` (§ Rodada 2) e `design-system.md` descrevem a A2, em esboço, à espera da confirmação dele. Não feito: as capturas com os IDs do inventário; nada foi publicado.
+
+## [2026-11-25 20:11] review — mjrp-critiquing-ux-ui: F101, Textos organizados (rodada 2, A2) · passa
+**Branch:** wip/f101-texts-prototype
+
+`reports/audits/2026-11-25-f101-texts-a2-ux-audit.md` · P0 0 · P1 0 (um achado consertado na passada: a lista voltava ao topo a cada toque, passava do fim da janela e podia esconder a tela aberta) · P2 4 (dois herdados da A) · uma decisão do MJRP (a A2 é o que ele pediu?). Quem julgou: mesmo agente, troca de chapéu declarada, passada curta sobre o que mudou.
+
 ## [2026-11-25 17:35] step — F101: rodada 1 de desenho dos Textos do Painel, três opções num comparador
 **Branch:** wip/f101-texts-prototype
 
