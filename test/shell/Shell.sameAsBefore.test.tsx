@@ -67,7 +67,9 @@ const expectedPage = (key: string, label: string): string | null => {
  * that everything around it is still compared to the letter.
  */
 const LANGUAGE_SELECTOR = /<div class="(?:top-panel|phone-menu)__section" id="[^"]*">Language<\/div><div [^>]*data-language-picker=""[^>]*>.*?<\/div>(?:<div class="top-panel__rule"><\/div>)?/g
-const withoutLanguageSelector = (page: string | null): string | null => (typeof page === 'string' ? page.replace(LANGUAGE_SELECTOR, '') : page)
+/** The footer's link to the Painel (MJRP, 2026-11-25), which the hand-made shell never had: taken out of the new page, the rest compared to the letter. */
+const ADMIN_LINK = /<a [^>]*href="\/admin"[^>]*>[^<]*<\/a>/g
+const withoutLanguageSelector = (page: string | null): string | null => (typeof page === 'string' ? page.replace(LANGUAGE_SELECTOR, '').replace(ADMIN_LINK, '') : page)
 const shownPage = (key: string, label: string, page: string | null): string | null => {
     const change = KNOWN_DIFFERENCES[`${key} · ${label}`]
     const tidied = tidy(withoutLanguageSelector(page))
