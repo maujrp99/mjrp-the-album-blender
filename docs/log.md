@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 21:41] step — F101: a nova seção Textos publicada em produção
+**Branch:** main
+
+O MJRP: «Dê 5 min para o juíz terminar, os tokens estão acabando e quero publicar em prod antes de acabar». O juiz passou (p0 0, P2 UAT-347 e UAT-348); merge b9c924b; site publicado da `main` em produção, sem pré-visualização, a pedido dele. Sem regra nova do banco.
+
 ## [2026-11-25 21:37] review — F101: reconferência visual independente de Textos, reprova por dois P2 (0 P0)
 **Branch:** claude/f101-texts-organized
 
