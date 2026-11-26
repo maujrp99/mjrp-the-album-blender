@@ -56,6 +56,7 @@ export function Footer() {
                     <a href="/start" className="hover:text-white transition-colors" data-link="">{t('shell.footer.start')}</a>
                     <a href="/albums" className="hover:text-white transition-colors" data-link="">{t('shell.footer.albums')}</a>
                     <a href="/playlists" className="hover:text-white transition-colors" data-link="">{t('shell.footer.playlists')}</a>
+                    <a href="/admin" className="hover:text-white transition-colors" data-link="">{t('shell.footer.admin')}</a>
                     <div className="flex items-center gap-3">
                         <button id="footerClearCache" className="hover:text-red-400 transition-colors text-left" disabled={busy} onClick={clear}>{t('shell.footer.clearCache')}</button>
                         <span id="cacheClearedMsg" className={`text-red-500 font-bold animate-pulse${message ? '' : ' hidden'}`} role="status">

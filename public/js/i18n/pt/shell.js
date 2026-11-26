@@ -52,6 +52,7 @@ export const shell = {
     'shell.footer.start': 'Criar',
     'shell.footer.albums': 'Álbuns',
     'shell.footer.playlists': 'Playlists',
+    'shell.footer.admin': 'Admin',
     'shell.footer.clearCache': 'Limpar o cache',
     'shell.footer.cacheCleared': 'Cache limpo!',
     'shell.footer.cacheFailed': 'Não foi possível limpar o cache',
