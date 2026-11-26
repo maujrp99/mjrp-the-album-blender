@@ -56,6 +56,8 @@ export function createAdminAccess({ currentUser, readAdmin, deadlineMs = ADMIN_C
  * @param {() => Promise<string>} deps.isAdministrator
  * @param {() => Object} deps.notFound - the view of an address with nothing to show
  * @param {() => Object} deps.couldNotCheck - the view that says the check could not be made
+ * @param {() => Object} [deps.signInNeeded] - the view for somebody not signed in (default: notFound)
+ * @param {() => Object} [deps.noAccess] - the view for a signed-in account that is not the administrator (default: notFound)
  * @returns {(loadPanel: () => Promise<{ adminView: () => Object }>) => Promise<Object>} the view the router draws
  */
 export function createAdminGate({ isAdministrator, notFound, couldNotCheck, signInNeeded = notFound, noAccess = notFound }) {
