@@ -13,7 +13,7 @@
 > As transições entre as telas (F94), rodada 1 de desenho, 2026-11-24: design/proposals/f94-transitions/prototype-v1.html (a troca de tela de hoje e três maneiras num eixo só, «quanto movimento»: A · Consolidar, B · Elevar, C · Transformar, esta recomendada); comparador design/proposals/f94-transitions/compare.html, com a troca de hoje como «Referência»; a C aprovada pelo MJRP em 2026-11-24 («2.C») e construída na F94 (`claude/f94-smooth-transitions`); § As transições entre as telas (F94)
 > O Painel no casco do kit (F100), rodada 1 de desenho, 2026-11-24: design/proposals/f100-admin/prototype-v1.html (o Painel com o menu lateral do kit do admin, como o admin do site profissional: Visão geral, Texto em arquivo (.md), Identidade e marca, Ícone e aba, Topo e menu «talvez» e as seções de hoje); comparador design/proposals/f100-admin/compare.html, com o Painel de hoje como «Referência» e o admin do site profissional como «Modelo»; nenhuma aprovada; § O Painel no casco do kit (F100)
 > Os Textos do Painel organizados (F101), rodada 1 de desenho, 2026-11-25: três opções num eixo, «como se acha a tela de um texto» — design/proposals/f101-texts/option-a-side-list.html, option-b-areas-in-menu.html e option-c-search-first.html, com os Textos de hoje como «Referência» (reference-today.html); comparador design/proposals/f101-texts/compare.html; nenhuma aprovada (esboço, à espera do MJRP); § Os Textos do Painel organizados (F101)
-> Os Textos do Painel organizados (F101), rodada 2 de desenho, 2026-11-25: a direção escolhida pelo MJRP, A2 — design/proposals/f101-texts/option-a2-side-list-b-index.html (a opção A com a lista ao lado no formato do índice «Nesta área» da B); a mais nova no comparador design/proposals/f101-texts/compare.html, ao lado da A e da B que ele viu; aprovada pelo MJRP em 2026-11-25 20:41 («1. sim»; § Protótipos aprovados); § Os Textos do Painel organizados (F101) › Rodada 2
+> Os Textos do Painel organizados (F101), rodada 2 de desenho, 2026-11-25: a direção escolhida pelo MJRP, A2 — design/proposals/f101-texts/option-a2-side-list-b-index.html (a opção A com a lista ao lado no formato do índice «Nesta área» da B); a mais nova no comparador design/proposals/f101-texts/compare.html, ao lado da A e da B que ele viu; aprovada pelo MJRP em 2026-11-25 20:41 («1. sim»; § Protótipos aprovados); § Os Textos do Painel organizados (F101) › Rodada 2; **construída em 2026-11-25** (ramo `claude/f101-texts-organized`, ainda fora da `main`): § Os Textos do Painel organizados (F101) › Construído
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -1051,7 +1051,7 @@ Fonte: `design/proposals/f100-admin/prototype-v1.html` (2026-11-24; nenhuma apro
 - **Ícone e aba · ícone novo.** O ícone novo com «novo» e «Ainda não está no site: falta salvar. O ícone de hoje continua.»; as prévias já com ele. ^f100-tab-unsaved
 - **Topo e menu.** «talvez · Esta tela é uma pergunta para você»; a ordem dos cinco itens com alça e setas; «Como fica»; os nomes. ^f100-menu
 - **Topo e menu · ordem mudada.** As linhas fora do lugar salvo marcadas, «Playlists agora é a 2ª, depois de Criar.», «Como fica» na ordem nova, «1 mudança não salva». ^f100-menu-moved
-- **Textos no casco novo.** As telas em pílulas com quantos aguardam, a busca, a aprovação em lote acima das linhas, inglês e português lado a lado. ^f100-texts
+- **Textos no casco novo.** As telas em pílulas com quantos aguardam, a busca, a aprovação em lote acima das linhas, inglês e português lado a lado. (A F101 trocou as pílulas pela lista por área: ver ^f101-texts-screen.) ^f100-texts
 - **Caixa no casco novo.** Lado A, lado B e «Adicionar um álbum» em cartões numerados, com «Nesta tela». ^f100-crate
 - **Receitas no casco novo.** A lista da F92 e «Nova receita» em cartões numerados. ^f100-recipes
 
@@ -1183,3 +1183,40 @@ Os textos de hoje vêm de `public/js/i18n/pt/admin.js`. O resto é **texto propo
 - **Decisão do agente — revisável:** todos os pontos são laranja, como no print; a tela aberta se distingue pelo anel e pelo fundo, não pela cor do ponto (na B, só o ponto da seção aberta era laranja). As áreas continuam dobráveis, como na A, para a lista caber na janela.
 - **Segue em aberto com o MJRP:** os nomes das quatro áreas e das três telas novas do Painel (propostos na rodada 1).
 - **Não visto:** as capturas com os IDs do inventário (`design/wireframes/f101-texts-*`) não foram gravadas; Safari, um celular de verdade e o toque.
+
+### Construído · o que foi ao código (F101)
+
+**Construído em 2026-11-25** no ramo `claude/f101-texts-organized` (TASK-01 a TASK-03), fiel à A2. Código: `public/js/screens/admin/textsMap.ts` (o mapa das áreas, das telas e dos donos), `model.ts` (`arrange`, `foundIn`, `bornApproved`), `TextsNav.tsx` (a lista, o botão do celular, a folha), `TextsPanel.tsx`, `TextRow.tsx`; o visual em `public/css/admin-skin.css`, bloco «Textos organized». Prova no navegador: `reports/evidence/F101/texts/browser-proof.txt` (148 de 148, Chromium e WebKit, 1280 e 390, no site construído). A reconferência visual independente (TASK-04) ainda não foi feita.
+
+**Sitemap, como ficou:** `/admin/texts` abre em «Criar», a primeira tela da lista; `/admin/texts/<tela>` abre a tela (`start`, `albums`, …, `shell`, e as do Painel: `panelFrame`, `panelOverview`, `panelFile`, `panelIdentity`, `panelTab`, `panelMenu`, `panelTexts`, `panelSave`, `panelCrate`, `panelRecipes`, `panelSource`, `panelSwitches`, `panelKit`). Trocar de tela substitui o endereço, sem empilhar no histórico.
+
+**As áreas e as telas, como ficaram** (contagens de 2026-11-25; elas seguem os dicionários):
+
+| Área | Telas (textos) |
+|---|---|
+| Telas do app | Criar (138) · Álbuns (187) · Mistura (74) · Playlists (68) · Playlists salvas (86) · Acervo (308) · Em breve (9) |
+| Exportar | Janela de exportar (18) · Janela de exportar para o Spotify (54) · Relatórios de exportação (3) · Relatório da exportação para o Apple Music (33) |
+| Em todas as telas | Menu e moldura (124) · Avisos (54) · Perguntas e confirmações (29) · Peças comuns (144) |
+| O Painel | Menu e moldura do Painel · Visão geral · Texto em arquivo (.md) · Identidade e marca · Ícone e aba · Topo e menu · Textos · Salvar, confirmar e conflito · Caixa · Receitas da Mistura · Fonte do ranking, com IA · Funções · Editor e peças do Painel — 915 textos em 13 telas |
+
+Uma tela que o mapa não conhece (uma área nova do dicionário, a área de um texto órfão) entra no fim de «Em todas as telas»: nenhum texto fica fora da lista.
+
+**O que difere do protótipo aprovado:**
+- **13 telas na área «O Painel», não 11; 915 textos, não 639.** A tela da fonte do ranking com IA (F99) e a de Funções (F93) nasceram depois do protótipo e ganharam cada uma a sua tela, na ordem do menu do Painel; a F101 somou 32 textos (os da própria navegação).
+- **«Ver mais N · faltam M» traz N linhas** (no protótipo dizia 30 e trazia 60).
+- **No celular, a linha sob o título «Textos» some** só nesta seção, como o protótipo desenha; nas outras seções do Painel ela continua.
+- **Os textos novos entraram nos dicionários** (`admin.texts.area.*`, `admin.texts.legend.*`, `admin.texts.head.*`, `admin.texts.sum.*`, `admin.texts.group.*`, `admin.texts.more`, `admin.texts.pick`, `admin.texts.sheet`, `admin.texts.owned.*`, `admin.texts.note.*`, `admin.screens.panelFrame`, `panelSave`, `panelSource`, `panelKit`), em português e em inglês, e por isso o próprio dono os muda em Textos › O Painel › Textos. As notas nomeiam as telas por marcas (`{identity}`, `{tab}`, `{menu}`, `{frame}`), desenhadas em negrito com o nome do menu.
+
+**Os estados, e onde cada um está provado** (os IDs são os da rodada 1; nenhum mudou):
+- ^f101-texts-screen, ^f101-texts-waiting, ^f101-texts-only-pending, ^f101-texts-only-pending-empty, ^f101-texts-search, ^f101-texts-search-empty, ^f101-texts-owned-elsewhere, ^f101-texts-panel-own, ^f101-texts-editing, ^f101-texts-confirm, ^f101-texts-conflict e ^f101-texts-a-phone-sheet: no navegador (`reports/evidence/F101/texts/`, uma captura por estado) e em `test/screens/admin/TextsOrganized.test.tsx`.
+- ^f101-texts-reading e ^f101-texts-read-failed: são o portão do Painel, que a F101 não mudou; provados em `test/screens/admin/TextsPanel.test.tsx`, sem captura nesta rodada.
+- ^f101-texts-b-area e ^f101-texts-c-home: das opções B e C, não construídas.
+
+**Decisões da construção** (do agente, revisáveis; a do estado «aguardando você» está inteira no plano da F101):
+- **Os textos do próprio Painel nascem aprovados.** Nenhum entra em «aguardando você»; a contagem «Espera você» segue dizendo só o que é do site.
+- **O arquivo de textos (.md) continua na ordem do dicionário.** A ordem nova de Textos não muda o arquivo.
+- **O selo «novo» da área «O Painel» foi mantido**, como no protótipo. É um texto do dicionário (`admin.texts.area.new`); quando deixar de ser novidade, sai.
+
+**Segue em aberto com o MJRP:** os nomes das quatro áreas e das quatro telas do Painel sem nome no menu («Menu e moldura do Painel», «Salvar, confirmar e conflito», «Fonte do ranking, com IA», «Editor e peças do Painel»), propostos pelo agente.
+
+**Não visto:** um celular de verdade e o toque; o Safari de verdade (a prova usa o WebKit do Playwright); os estados «lendo» e «a leitura falhou» no navegador.

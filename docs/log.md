@@ -3,6 +3,43 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 21:37] review — F101: reconferência visual independente de Textos, reprova por dois P2 (0 P0)
+**Branch:** claude/f101-texts-organized
+
+O juiz da F101 (um agente que não construiu) comparou «Textos» do Painel com o protótipo aprovado A2, em Chromium e WebKit, a 1280 e 390: 92 de 92 verificações passam e 808 leituras de forma batem. Veredito `fail`, `p0: 0`: duas issues P2 abertas no ramo, UAT-347 (caixas de marcar pequenas e azuis) e UAT-348 (10 px de respiro na folha do celular). Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f101.md`; evidência: `reports/evidence/F101/recheck/`.
+
+Fora do escopo, achado na passagem e não consertado: o «Voltar» do navegador, em qualquer seção do Painel, sai do Painel (vai para `/start`), porque a navegação do Painel troca a entrada do histórico (`replace: true` em `PanelShell.tsx` e `TextsPanel.tsx`, já na `main` desde a F100). Como ver: Painel › Textos › Menu e moldura › «Abrir Identidade e marca →» › Voltar do navegador. Abrir issue é decisão do MJRP.
+
+## [2026-11-25 21:16] review — F101: a reconferência visual independente de Textos começou
+**Branch:** claude/f101-texts-organized
+
+O juiz da F101 (um agente que não construiu) começou a comparar «Textos» do Painel com o protótipo aprovado A2. O relatório está em `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f101.md`, ainda `verdict: running`.
+
+## [2026-11-25 21:14] step — F101 TASK-05: os documentos com a organização de Textos que foi ao código
+**Branch:** claude/f101-texts-organized
+
+TASK-05 (REQ-01). Os documentos dizem o que foi ao código. `docs/specs/info-arch.md` § «Construído · o que foi ao código (F101)»: o endereço de cada tela, as áreas e as telas com as contagens de hoje (13 telas e 915 textos na área «O Painel»), o que difere do protótipo, onde cada estado está provado, as decisões da construção e o que segue em aberto com o MJRP (os nomes das quatro áreas e de quatro telas do Painel). `docs/specs/behavior.md` ganhou a seção «Os Textos do Painel (F101)», com seis estados: cada texto tem uma tela, as listas entre telas, os textos do Painel nascem aprovados, o Painel fala o que foi publicado para ele, um dono por texto, o arquivo de textos não mudou de ordem. `docs/specs/design-system.md` diz quais padrões da F101 estão em uso e quais não foram construídos. O spec da F101 ganhou os estados observáveis e os critérios de sucesso; o plano, o peso da publicação. Fica para depois: a reconferência visual independente (TASK-04), que é de outro agente, e o aceite do MJRP.
+
+## [2026-11-25 21:13] step — F101: a prova no navegador (148 de 148), dois consertos que ela achou e o peso da publicação
+**Branch:** claude/f101-texts-organized
+
+A prova no navegador das três tasks (REQ-01 a REQ-03), no site construído, em Chromium e WebKit, a 1280 e a 390: 148 de 148 (`reports/evidence/F101/texts/browser-proof.txt`, uma captura por estado, roteiro em `proof.mjs`). O administrador e o banco são substitutos locais, como nas provas do Painel de antes (o substituto de memória da F92, não o emulador nem a produção); os endereços e esquemas do Apple Music e do Spotify são abortados, nenhum aplicativo do Mac é aberto. Ela achou duas coisas, corrigidas aqui: no celular a linha sob o título «Textos» empurrava os textos para baixo (some nesta seção, como no protótipo), e a lista ao lado passava do fim da janela quando a confirmação ou o conflito abria acima dela (agora ela se ajusta a cada desenho). Não mostrados no navegador: «lendo» e «a leitura falhou» (o portão do Painel, que a F101 não mudou, coberto por teste). Peso da publicação: o script principal ficou 12 B maior e o que vem depois da primeira tela 25 B (a rota do Painel chama a porta do leitor que soma um dicionário à reserva); os tetos foram refeitos pela regra do arquivo, o medido mais 150 B (`scripts/bundle-budget.json`, nota `//f101`), e o orçamento está verde. A suíte inteira passou: 6.635, um pulado de antes.
+
+## [2026-11-25 21:06] step — F101 TASK-03: os textos do menu e da moldura em Textos, com um dono só
+**Branch:** claude/f101-texts-organized
+
+TASK-03 (REQ-03). Um dono por texto: os oito textos do menu e da moldura que têm tela própria no Painel (os cinco nomes do menu em Topo e menu, o título da aba em Ícone e aba, o nome do app em Identidade e marca) aparecem em Textos, a busca os acha e a aprovação do português continua ali, mas a linha deixa de oferecer «Editar»: traz o selo «muda em <tela>» e o botão «Abrir <tela> →», que abre a tela dona. «Menu e moldura» abre com a nota de quem é o quê; as telas «Topo e menu» e «Textos» da área «O Painel» também têm a sua. A lista dos oito (`OWNED`, em `textsMap.ts`) é presa por teste às chaves que as três telas editam. Testes: `test/screens/admin/TextsOrganized.test.tsx`; os testes do Painel passaram (281).
+
+## [2026-11-25 21:05] step — F101 TASK-02: os textos do próprio Painel em Textos, nascendo aprovados
+**Branch:** claude/f101-texts-organized
+
+TASK-02 (REQ-02). Os textos do próprio Painel (`admin.*`, 883) entram em Textos, na área «O Painel», em 13 telas na ordem do menu do Painel (as 11 do protótipo mais a da fonte do ranking com IA e a de Funções, que nasceram depois dele), e se editam, salvam e conflitam como os outros. O dicionário do Painel passou a fazer parte do código que a seção lista (`panelCode.ts`), e a rota do Painel soma o inglês dele à reserva do leitor do site (`extendPublishedReserve(adminEn)`): o Painel fala o que foi publicado para um texto dele; para quem visita o site a chave segue desconhecida e é ignorada. **Decisão sobre «aguardando você»** (no plano): os textos do Painel nascem aprovados, por uma regra do modelo (`bornApproved`), sem gravar nada no banco; o custo é que um texto novo do Painel escrito por um agente também não passa pela fila. Nenhuma regra nova do banco. Testes: `test/screens/admin/TextsOrganized.test.tsx` (a área, os nomes, o nascer aprovado, editar e salvar), `test/services/content/panelTextsPublished.test.js`, `test/screens/admin/panelCode.test.ts`; as pastas tocadas passaram (780 testes).
+
+## [2026-11-25 20:55] step — F101 TASK-01: a navegação de Textos por área, no lugar das pílulas
+**Branch:** claude/f101-texts-organized
+
+TASK-01 (REQ-01). A seção Textos do Painel deixa a fileira de pílulas e passa a ter a lista das telas por área ao lado dos textos, no formato do índice (o protótipo A2 aprovado): quatro áreas, cada tela com um ponto, o nome, o que aguarda e o total; a área sem a tela aberta e sem nada aguardando fica dobrada. A tela aberta ganha o cabeçalho (nome, área, quantos textos, quantos aguardam) e mostra as primeiras 30 linhas com «Ver mais». A busca e «só os que aguardam você» passam a olhar todas as telas e respondem agrupadas por tela, com «N de M», a aprovação por tela e «Abrir a tela». No celular a lista abre na folha «Escolha a tela». O mapa das áreas e das telas é `public/js/screens/admin/textsMap.ts`; o modelo (`arrange`, `foundIn`) está em `model.ts`; a navegação em `TextsNav.tsx`. O plano da F101 foi escrito, com a decisão sobre o estado «aguardando você». Testes: `test/screens/admin/TextsOrganized.test.tsx` e os de Textos ajustados. A suíte inteira rodou com uma falha (um id montado na hora, que o teste do Tailwind recusa; corrigido) e as pastas tocadas passaram de novo (730 testes). A prova no navegador vem depois das três tasks.
+
 ## [2026-11-25 20:41] decision — F101: o protótipo A2 de Textos aprovado; as regras do banco da F99 e da F93 publicadas
 **Branch:** main
 

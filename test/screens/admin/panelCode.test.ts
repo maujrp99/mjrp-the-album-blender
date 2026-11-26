@@ -10,6 +10,8 @@ import { en } from '../../../public/js/i18n/en/index.js'
 import { pt } from '../../../public/js/i18n/pt/index.js'
 import { en as featureEn, pt as featurePt } from '../../../public/js/features/discogs/texts.js'
 import { validateText } from '../../../shared/content/texts.js'
+import { admin as adminEn } from '../../../public/js/i18n/en/admin.js'
+import { admin as adminPt } from '../../../public/js/i18n/pt/admin.js'
 
 const FEATURE_EN = featureEn as Record<string, string>
 const KEYS = Object.keys(FEATURE_EN)
@@ -24,6 +26,10 @@ describe('the texts the Painel works on', () => {
 
     it('the Painel has every word of the site and every word of the feature, in the two languages', () => {
         expect(Object.keys(en).filter(key => !(key in panelEnglish))).toEqual([])
+        // and, since F101, every word of the Painel itself
+        expect(Object.keys(adminEn).filter(key => panelEnglish[key] !== (adminEn as Record<string, string>)[key])).toEqual([])
+        expect(Object.keys(adminPt).filter(key => panelPortuguese[key] !== (adminPt as Record<string, string>)[key])).toEqual([])
+        expect(Object.keys(adminEn).filter(key => key in en || key in pt)).toEqual([]) // none of them is in the dictionaries every visitor downloads
         expect(KEYS.filter(key => panelEnglish[key] !== FEATURE_EN[key])).toEqual([])
         expect(KEYS.filter(key => panelPortuguese[key] !== (featurePt as Record<string, string>)[key])).toEqual([])
         expect(Object.keys(panelPortuguese).sort()).toEqual(Object.keys(panelEnglish).sort())

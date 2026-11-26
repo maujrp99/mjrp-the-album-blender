@@ -23,6 +23,7 @@ import { SwitchesSection, switchesOn } from './SwitchesSection'
 import { TabIcon, TabTitle, TabWhen } from './TabSection'
 import { SaveBar } from './SaveBar'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
+import { screenName } from './TextsNav'
 import { TopBarContext } from './TopKeys'
 import type { LastSave } from './kitPorts'
 import { STOP_KEY } from './MenuSection'
@@ -123,7 +124,7 @@ function Waiting({ screens, onOpen }: { screens: Array<{ id: string; waiting: nu
             <div className="cms-screens">
                 {waiting.map((entry) => (
                     <button key={entry.id} type="button" className="cms-chip" data-waiting-screen={entry.id} onClick={() => onOpen(entry.id)}>
-                        {t(`admin.screens.${entry.id}`)}<span className="cms-n">{entry.waiting}</span>
+                        {screenName(entry.id)}<span className="cms-n">{entry.waiting}</span>
                     </button>
                 ))}
             </div>

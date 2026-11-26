@@ -1,0 +1,198 @@
+PASS chromium 1280 the row of pills is gone: no pill of a screen in «Texts»
+PASS chromium 1280 the head of the screen says its name, its area and how many texts it has — Blend
+
+Screens of the app · 74 texts
+PASS chromium 1280 «Texts» in the Painel's menu counts what waits on every screen (18); the filter says the same number — 18 · Only the ones waiting for you (18)
+PASS chromium 1280 a long screen shows 30 rows and «See more» — See 30 more · 157 left
+PASS chromium 1280 the list beside the texts has the four areas, in order — SCREENS OF THE APP | EXPORT | ON EVERY SCREEN | THE PAINEL new
+PASS chromium 1280 «Screens of the app» lists its screens in the order of the app's menu — Create | Albums | Blend | Playlists | Saved playlists | Inventory | Coming soon
+PASS chromium 1280 A2: each screen is an orange dot of 9 px on a thin line, the name on the left, what waits and the total on the right; the screen on view has the ring and the tint — {"screen":"albums","dot":"rgb(249, 115, 22)","dotSize":"9px","ring":true,"tint":"rgba(249, 115, 22, 0.18)","line":"1px","nameLeft":true,"totalRight":17,"width":236,"beside":true,"bottom":true,"sticky":"sticky","weight":"800","waiting":"6"}
+PASS chromium 1280 the list is 236 px wide, beside the texts, sticky, and ends inside the window — {"screen":"albums","dot":"rgb(249, 115, 22)","dotSize":"9px","ring":true,"tint":"rgba(249, 115, 22, 0.18)","line":"1px","nameLeft":true,"totalRight":17,"width":236,"beside":true,"bottom":true,"sticky":"sticky","weight":"800","waiting":"6"}
+PASS chromium 1280 an area with neither the screen on view nor something waiting is folded to one line, with its total — EXPORT
+108
+▸
+PASS chromium 1280 a row: the key and the actions on the first line, English and Portuguese side by side on the second — {"sameLine":true,"enFirst":true,"keyAbove":true,"actsOnKeyLine":true}
+PASS chromium 1280 ^f101-texts-screen and ^f101-texts-waiting: the strip of what waits on this screen, with the two approvals — 6 Portuguese texts of this screen wait for you.
+Approve the selected (0)
+Approve all of this screen
+PASS chromium 1280 no sideways scroll on a screen
+PASS chromium 1280 ^f101-texts-only-pending: what waits on every screen, grouped by screen in the order of the areas — 18 texts wait for you, on 4 screens · albums inventory shell notices
+PASS chromium 1280 each group says «N of M» and approves its own; a group shows six rows before «See more» — Inventory
+Screens of the app · 9 of 308
+Approve the selected (0)
+Approve all of this screen
+Open the screen
+PASS chromium 1280 the list says how many the filter found on each screen; a screen with none is dimmed, its dot hollow, in its place — {"albums":["6","","1"],"blend":["0","dim","0.6"]}
+PASS chromium 1280 no sideways scroll on the filter
+PASS chromium 1280 «Approve all of this screen», in a group, approves that screen only and the count follows — Only the ones waiting for you (16)
+PASS chromium 1280 ^f101-texts-search: «N texts with «playlist», on M screens», one group per screen, the Painel's own screens among them — 245 texts with «playlist», on 16 screens
+PASS chromium 1280 ^f101-texts-search-empty: «No text with «xilofone».» and the way to clear
+PASS chromium 1280 ^f101-texts-owned-elsewhere: the eight texts with a screen of their own say «changes in <screen>», offer «Open <screen> →» and no «Edit», in a dashed row — [["shell.logo.title","changes in Identity and brand"],["shell.tab.title","changes in Icon and tab"],["shell.phone.tabStart","changes in Top and menu"],["shell.phone.tabAlbums","changes in Top and menu"],["shell.phone.tabBlend","changes in Top and menu"],["shell.phone.tabPlaylists","changes in Top and menu"],["shell.phone.tabInventory","changes in Top and menu"],["shell.phone.appName","changes in Identity and brand"]] (2 in the first 30)
+PASS chromium 1280 the note at the top of «Menu and frame» says who owns what, with the three screens named — Eight texts here have a screen of their own in the Painel: the name of the app (Identity and brand), the title of the tab (Icon and tab) and the five names of the menu (Top and menu). They show here so the search finds them; they change there.
+PASS chromium 1280 the approval of the Portuguese of one of them stays in «Texts»
+PASS chromium 1280 «Open Top and menu →» opens that screen of the Painel, where the name of the stop is a field — /admin/menu
+PASS chromium 1280 ^f101-texts-panel-own: a screen of the Painel itself, in the area «The Painel», its rows like the others, none waiting — Save, confirm and conflict
+
+The Painel · 34 texts
+PASS chromium 1280 ^f101-texts-editing: the row open with the two fields and «translate»; «2 changes not saved» in the top bar, Save on — 2 changes not saved
+PASS chromium 1280 ^f101-texts-confirm: «2 texts go live now.», the keys, «Save and put live» and «Back» — 2 texts go live now. admin.bar.save · admin.bar.discard Everybody sees it within a minute. To go back, you edit again and save. Save and put live Back
+PASS chromium 1280 REQ-02: the text of the Painel is saved in the published document, like any other — {"admin.bar.save":"Save now"}
+PASS chromium 1280 REQ-02: the Painel speaks what was published at once: its own «Save» key now says «Save now» — Save now
+PASS chromium 1280 REQ-02: opened again, the Painel reads its own published text, and the site refuses none of them — Save now · What the site shows:
+published (from the database)
+PASS chromium 1280 ^f101-texts-conflict: as it was, the other and yours, with «Save mine» and «Keep the other» — AS IT WAS Save now | THE OTHER CHANGE (ALREADY LIVE) Save (other device) | YOURS Save it
+PASS chromium 1280 no sideways scroll with the conflict open
+PASS chromium 1280 with the conflict open above it, the list still ends inside the window
+PASS chromium 1280 «Keep the other» gives up the change: the row shows what the other device left — Save (other device)
+PASS chromium 1280 no console error; Apple and Spotify never asked; production Firebase answered here
+PASS chromium 1280 with no screen in the address, «Texts» opens on «Create», the first of the list
+PASS chromium 1280 the decision: the 915 texts of the Painel itself are born approved — nothing waits, no badge on «Texts» in the menu — Only the ones waiting for you (0)
+PASS chromium 1280 ^f101-texts-only-pending-empty: «Nothing waiting for you.» and «Show all the texts» — Nothing waiting for you. Every Portuguese text is already approved. Show all the texts
+PASS chromium 1280 the overview says nothing waits — Waiting for you
+
+Nothing waits for you: every Portuguese text is approved.
+PASS chromium 1280 no console error (nothing waits)
+PASS chromium 390 the row of pills is gone: no pill of a screen in «Texts»
+PASS chromium 390 the head of the screen says its name, its area and how many texts it has — Screens of the app · 74 texts
+PASS chromium 390 «Texts» in the Painel's menu counts what waits on every screen (18); the filter says the same number — 18 · Only the ones waiting for you (18)
+PASS chromium 390 a long screen shows 30 rows and «See more» — See 30 more · 157 left
+PASS chromium 390 on the phone the list is not beside the texts; the button says the area and the screen — SCREEN · SCREENS OF THE APP Albums 6 187 ▾
+PASS chromium 390 the button is at least 52 px tall; on a screen with nothing waiting the first text starts in the upper half of the window — 52 px · first row at 411 px of 844
+PASS chromium 390 ^f101-texts-screen and ^f101-texts-waiting: the strip of what waits on this screen, with the two approvals — 6 Portuguese texts of this screen wait for you.
+Approve the selected (0)
+Approve all of this screen
+PASS chromium 390 no sideways scroll on a screen
+PASS chromium 390 ^f101-texts-a-phone-sheet: «Pick the screen», the four areas open, lines of 48 px, over everything, the focus on «Close» — {"label":"Pick the screen","open":true,"areas":4,"min":48,"screens":28,"onTop":true,"focus":"sheet-close"}
+PASS chromium 390 Escape closes the sheet
+PASS chromium 390 ^f101-texts-only-pending: what waits on every screen, grouped by screen in the order of the areas — 18 texts wait for you, on 4 screens · albums inventory shell notices
+PASS chromium 390 each group says «N of M» and approves its own; a group shows six rows before «See more» — Inventory
+Screens of the app · 9 of 308
+Approve the selected (0)
+Approve all of this screen
+Open the screen
+PASS chromium 390 no sideways scroll on the filter
+PASS chromium 390 «Approve all of this screen», in a group, approves that screen only and the count follows — Only the ones waiting for you (16)
+PASS chromium 390 ^f101-texts-search: «N texts with «playlist», on M screens», one group per screen, the Painel's own screens among them — 245 texts with «playlist», on 16 screens
+PASS chromium 390 ^f101-texts-search-empty: «No text with «xilofone».» and the way to clear
+PASS chromium 390 ^f101-texts-owned-elsewhere: the eight texts with a screen of their own say «changes in <screen>», offer «Open <screen> →» and no «Edit», in a dashed row — [["shell.logo.title","changes in Identity and brand"],["shell.tab.title","changes in Icon and tab"],["shell.phone.tabStart","changes in Top and menu"],["shell.phone.tabAlbums","changes in Top and menu"],["shell.phone.tabBlend","changes in Top and menu"],["shell.phone.tabPlaylists","changes in Top and menu"],["shell.phone.tabInventory","changes in Top and menu"],["shell.phone.appName","changes in Identity and brand"]] (2 in the first 30)
+PASS chromium 390 the note at the top of «Menu and frame» says who owns what, with the three screens named — Eight texts here have a screen of their own in the Painel: the name of the app (Identity and brand), the title of the tab (Icon and tab) and the five names of the menu (Top and menu). They show here so the search finds them; they change there.
+PASS chromium 390 the approval of the Portuguese of one of them stays in «Texts»
+PASS chromium 390 «Open Top and menu →» opens that screen of the Painel, where the name of the stop is a field — /admin/menu
+PASS chromium 390 ^f101-texts-panel-own: a screen of the Painel itself, in the area «The Painel», its rows like the others, none waiting — The Painel · 34 texts
+PASS chromium 390 ^f101-texts-editing: the row open with the two fields and «translate»; «2 changes not saved» in the top bar, Save on — 2 changes not saved
+PASS chromium 390 ^f101-texts-confirm: «2 texts go live now.», the keys, «Save and put live» and «Back» — 2 texts go live now. admin.bar.save · admin.bar.discard Everybody sees it within a minute. To go back, you edit again and save. Save and put live Back
+PASS chromium 390 REQ-02: the text of the Painel is saved in the published document, like any other — {"admin.bar.save":"Save now"}
+PASS chromium 390 REQ-02: the Painel speaks what was published at once: its own «Save» key now says «Save now» — Save now
+PASS chromium 390 REQ-02: opened again, the Painel reads its own published text, and the site refuses none of them — Save now · What the site shows:
+published (from the database)
+PASS chromium 390 ^f101-texts-conflict: as it was, the other and yours, with «Save mine» and «Keep the other» — AS IT WAS Save now | THE OTHER CHANGE (ALREADY LIVE) Save (other device) | YOURS Save it
+PASS chromium 390 no sideways scroll with the conflict open
+PASS chromium 390 «Keep the other» gives up the change: the row shows what the other device left — Save (other device)
+PASS chromium 390 no console error; Apple and Spotify never asked; production Firebase answered here
+PASS chromium 390 with no screen in the address, «Texts» opens on «Create», the first of the list
+PASS chromium 390 the decision: the 915 texts of the Painel itself are born approved — nothing waits, no badge on «Texts» in the menu — Only the ones waiting for you (0)
+PASS chromium 390 ^f101-texts-only-pending-empty: «Nothing waiting for you.» and «Show all the texts» — Nothing waiting for you. Every Portuguese text is already approved. Show all the texts
+PASS chromium 390 the overview says nothing waits — Waiting for you
+
+Nothing waits for you: every Portuguese text is approved.
+PASS chromium 390 no console error (nothing waits)
+PASS webkit 1280 the row of pills is gone: no pill of a screen in «Texts»
+PASS webkit 1280 the head of the screen says its name, its area and how many texts it has — Blend
+
+Screens of the app · 74 texts
+PASS webkit 1280 «Texts» in the Painel's menu counts what waits on every screen (18); the filter says the same number — 18 · Only the ones waiting for you (18)
+PASS webkit 1280 a long screen shows 30 rows and «See more» — See 30 more · 157 left
+PASS webkit 1280 the list beside the texts has the four areas, in order — SCREENS OF THE APP | EXPORT | ON EVERY SCREEN | THE PAINEL new
+PASS webkit 1280 «Screens of the app» lists its screens in the order of the app's menu — Create | Albums | Blend | Playlists | Saved playlists | Inventory | Coming soon
+PASS webkit 1280 A2: each screen is an orange dot of 9 px on a thin line, the name on the left, what waits and the total on the right; the screen on view has the ring and the tint — {"screen":"albums","dot":"rgb(249, 115, 22)","dotSize":"9px","ring":true,"tint":"rgba(249, 115, 22, 0.18)","line":"1px","nameLeft":true,"totalRight":17,"width":236,"beside":true,"bottom":true,"sticky":"sticky","weight":"800","waiting":"6"}
+PASS webkit 1280 the list is 236 px wide, beside the texts, sticky, and ends inside the window — {"screen":"albums","dot":"rgb(249, 115, 22)","dotSize":"9px","ring":true,"tint":"rgba(249, 115, 22, 0.18)","line":"1px","nameLeft":true,"totalRight":17,"width":236,"beside":true,"bottom":true,"sticky":"sticky","weight":"800","waiting":"6"}
+PASS webkit 1280 an area with neither the screen on view nor something waiting is folded to one line, with its total — EXPORT
+108
+▸
+PASS webkit 1280 a row: the key and the actions on the first line, English and Portuguese side by side on the second — {"sameLine":true,"enFirst":true,"keyAbove":true,"actsOnKeyLine":true}
+PASS webkit 1280 ^f101-texts-screen and ^f101-texts-waiting: the strip of what waits on this screen, with the two approvals — 6 Portuguese texts of this screen wait for you.
+Approve the selected (0)
+Approve all of this screen
+PASS webkit 1280 no sideways scroll on a screen
+PASS webkit 1280 ^f101-texts-only-pending: what waits on every screen, grouped by screen in the order of the areas — 18 texts wait for you, on 4 screens · albums inventory shell notices
+PASS webkit 1280 each group says «N of M» and approves its own; a group shows six rows before «See more» — Inventory
+Screens of the app · 9 of 308
+Approve the selected (0)
+Approve all of this screen
+Open the screen
+PASS webkit 1280 the list says how many the filter found on each screen; a screen with none is dimmed, its dot hollow, in its place — {"albums":["6","","1"],"blend":["0","dim","0.6"]}
+PASS webkit 1280 no sideways scroll on the filter
+PASS webkit 1280 «Approve all of this screen», in a group, approves that screen only and the count follows — Only the ones waiting for you (16)
+PASS webkit 1280 ^f101-texts-search: «N texts with «playlist», on M screens», one group per screen, the Painel's own screens among them — 245 texts with «playlist», on 16 screens
+PASS webkit 1280 ^f101-texts-search-empty: «No text with «xilofone».» and the way to clear
+PASS webkit 1280 ^f101-texts-owned-elsewhere: the eight texts with a screen of their own say «changes in <screen>», offer «Open <screen> →» and no «Edit», in a dashed row — [["shell.logo.title","changes in Identity and brand"],["shell.tab.title","changes in Icon and tab"],["shell.phone.tabStart","changes in Top and menu"],["shell.phone.tabAlbums","changes in Top and menu"],["shell.phone.tabBlend","changes in Top and menu"],["shell.phone.tabPlaylists","changes in Top and menu"],["shell.phone.tabInventory","changes in Top and menu"],["shell.phone.appName","changes in Identity and brand"]] (2 in the first 30)
+PASS webkit 1280 the note at the top of «Menu and frame» says who owns what, with the three screens named — Eight texts here have a screen of their own in the Painel: the name of the app (Identity and brand), the title of the tab (Icon and tab) and the five names of the menu (Top and menu). They show here so the search finds them; they change there.
+PASS webkit 1280 the approval of the Portuguese of one of them stays in «Texts»
+PASS webkit 1280 «Open Top and menu →» opens that screen of the Painel, where the name of the stop is a field — /admin/menu
+PASS webkit 1280 ^f101-texts-panel-own: a screen of the Painel itself, in the area «The Painel», its rows like the others, none waiting — Save, confirm and conflict
+
+The Painel · 34 texts
+PASS webkit 1280 ^f101-texts-editing: the row open with the two fields and «translate»; «2 changes not saved» in the top bar, Save on — 2 changes not saved
+PASS webkit 1280 ^f101-texts-confirm: «2 texts go live now.», the keys, «Save and put live» and «Back» — 2 texts go live now. admin.bar.save · admin.bar.discard Everybody sees it within a minute. To go back, you edit again and save. Save and put live Back
+PASS webkit 1280 REQ-02: the text of the Painel is saved in the published document, like any other — {"admin.bar.save":"Save now"}
+PASS webkit 1280 REQ-02: the Painel speaks what was published at once: its own «Save» key now says «Save now» — Save now
+PASS webkit 1280 REQ-02: opened again, the Painel reads its own published text, and the site refuses none of them — Save now · What the site shows:
+published (from the database)
+PASS webkit 1280 ^f101-texts-conflict: as it was, the other and yours, with «Save mine» and «Keep the other» — AS IT WAS Save now | THE OTHER CHANGE (ALREADY LIVE) Save (other device) | YOURS Save it
+PASS webkit 1280 no sideways scroll with the conflict open
+PASS webkit 1280 with the conflict open above it, the list still ends inside the window
+PASS webkit 1280 «Keep the other» gives up the change: the row shows what the other device left — Save (other device)
+PASS webkit 1280 no console error; Apple and Spotify never asked; production Firebase answered here
+PASS webkit 1280 with no screen in the address, «Texts» opens on «Create», the first of the list
+PASS webkit 1280 the decision: the 915 texts of the Painel itself are born approved — nothing waits, no badge on «Texts» in the menu — Only the ones waiting for you (0)
+PASS webkit 1280 ^f101-texts-only-pending-empty: «Nothing waiting for you.» and «Show all the texts» — Nothing waiting for you. Every Portuguese text is already approved. Show all the texts
+PASS webkit 1280 the overview says nothing waits — Waiting for you
+
+Nothing waits for you: every Portuguese text is approved.
+PASS webkit 1280 no console error (nothing waits)
+PASS webkit 390 the row of pills is gone: no pill of a screen in «Texts»
+PASS webkit 390 the head of the screen says its name, its area and how many texts it has — Screens of the app · 74 texts
+PASS webkit 390 «Texts» in the Painel's menu counts what waits on every screen (18); the filter says the same number — 18 · Only the ones waiting for you (18)
+PASS webkit 390 a long screen shows 30 rows and «See more» — See 30 more · 157 left
+PASS webkit 390 on the phone the list is not beside the texts; the button says the area and the screen — SCREEN · SCREENS OF THE APP Albums 6 187 ▾
+PASS webkit 390 the button is at least 52 px tall; on a screen with nothing waiting the first text starts in the upper half of the window — 52 px · first row at 411 px of 844
+PASS webkit 390 ^f101-texts-screen and ^f101-texts-waiting: the strip of what waits on this screen, with the two approvals — 6 Portuguese texts of this screen wait for you.
+Approve the selected (0)
+Approve all of this screen
+PASS webkit 390 no sideways scroll on a screen
+PASS webkit 390 ^f101-texts-a-phone-sheet: «Pick the screen», the four areas open, lines of 48 px, over everything, the focus on «Close» — {"label":"Pick the screen","open":true,"areas":4,"min":48,"screens":28,"onTop":true,"focus":"sheet-close"}
+PASS webkit 390 Escape closes the sheet
+PASS webkit 390 ^f101-texts-only-pending: what waits on every screen, grouped by screen in the order of the areas — 18 texts wait for you, on 4 screens · albums inventory shell notices
+PASS webkit 390 each group says «N of M» and approves its own; a group shows six rows before «See more» — Inventory
+Screens of the app · 9 of 308
+Approve the selected (0)
+Approve all of this screen
+Open the screen
+PASS webkit 390 no sideways scroll on the filter
+PASS webkit 390 «Approve all of this screen», in a group, approves that screen only and the count follows — Only the ones waiting for you (16)
+PASS webkit 390 ^f101-texts-search: «N texts with «playlist», on M screens», one group per screen, the Painel's own screens among them — 245 texts with «playlist», on 16 screens
+PASS webkit 390 ^f101-texts-search-empty: «No text with «xilofone».» and the way to clear
+PASS webkit 390 ^f101-texts-owned-elsewhere: the eight texts with a screen of their own say «changes in <screen>», offer «Open <screen> →» and no «Edit», in a dashed row — [["shell.logo.title","changes in Identity and brand"],["shell.tab.title","changes in Icon and tab"],["shell.phone.tabStart","changes in Top and menu"],["shell.phone.tabAlbums","changes in Top and menu"],["shell.phone.tabBlend","changes in Top and menu"],["shell.phone.tabPlaylists","changes in Top and menu"],["shell.phone.tabInventory","changes in Top and menu"],["shell.phone.appName","changes in Identity and brand"]] (2 in the first 30)
+PASS webkit 390 the note at the top of «Menu and frame» says who owns what, with the three screens named — Eight texts here have a screen of their own in the Painel: the name of the app (Identity and brand), the title of the tab (Icon and tab) and the five names of the menu (Top and menu). They show here so the search finds them; they change there.
+PASS webkit 390 the approval of the Portuguese of one of them stays in «Texts»
+PASS webkit 390 «Open Top and menu →» opens that screen of the Painel, where the name of the stop is a field — /admin/menu
+PASS webkit 390 ^f101-texts-panel-own: a screen of the Painel itself, in the area «The Painel», its rows like the others, none waiting — The Painel · 34 texts
+PASS webkit 390 ^f101-texts-editing: the row open with the two fields and «translate»; «2 changes not saved» in the top bar, Save on — 2 changes not saved
+PASS webkit 390 ^f101-texts-confirm: «2 texts go live now.», the keys, «Save and put live» and «Back» — 2 texts go live now. admin.bar.save · admin.bar.discard Everybody sees it within a minute. To go back, you edit again and save. Save and put live Back
+PASS webkit 390 REQ-02: the text of the Painel is saved in the published document, like any other — {"admin.bar.save":"Save now"}
+PASS webkit 390 REQ-02: the Painel speaks what was published at once: its own «Save» key now says «Save now» — Save now
+PASS webkit 390 REQ-02: opened again, the Painel reads its own published text, and the site refuses none of them — Save now · What the site shows:
+published (from the database)
+PASS webkit 390 ^f101-texts-conflict: as it was, the other and yours, with «Save mine» and «Keep the other» — AS IT WAS Save now | THE OTHER CHANGE (ALREADY LIVE) Save (other device) | YOURS Save it
+PASS webkit 390 no sideways scroll with the conflict open
+PASS webkit 390 «Keep the other» gives up the change: the row shows what the other device left — Save (other device)
+PASS webkit 390 no console error; Apple and Spotify never asked; production Firebase answered here
+PASS webkit 390 with no screen in the address, «Texts» opens on «Create», the first of the list
+PASS webkit 390 the decision: the 915 texts of the Painel itself are born approved — nothing waits, no badge on «Texts» in the menu — Only the ones waiting for you (0)
+PASS webkit 390 ^f101-texts-only-pending-empty: «Nothing waiting for you.» and «Show all the texts» — Nothing waiting for you. Every Portuguese text is already approved. Show all the texts
+PASS webkit 390 the overview says nothing waits — Waiting for you
+
+Nothing waits for you: every Portuguese text is approved.
+PASS webkit 390 no console error (nothing waits)
+
+148 of 148 passed

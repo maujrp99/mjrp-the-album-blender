@@ -28,7 +28,7 @@ import { contentWriter } from '../../services/content/adminContent.js'
 import { crateWriter, entryPageHtml } from '../../services/content/adminCrate.js'
 import { recipesWriter } from '../../services/content/adminRecipes.js'
 import { sourcesWriter, strategyOfSource } from '../../services/content/adminSources.js'
-import { getContentState, onContentState } from '../../services/content/contentWiring.js'
+import { extendPublishedReserve, getContentState, onContentState } from '../../services/content/contentWiring.js'
 import { PanelShell, type PanelProps } from './PanelShell'
 import { searchAlbums } from './appleAlbums'
 import { contentStore, type ContentRepository } from './contentStore'
@@ -62,6 +62,10 @@ const PAGES = [
 
 registerTexts('en', adminEn)
 registerTexts('pt', adminPt)
+// The Painel's own words are edited in «Textos» (F101, REQ-02): their English joins the reserve the site's reader checks the
+// published texts against, and what was read is checked again, so the Painel speaks what the owner published for them.
+// For a visitor (who never downloads this file) they stay unknown keys and are left out, as they always were.
+extendPublishedReserve(adminEn)
 
 /** A running text is read by the site's parser, and carries no image, video or book (the owner hid them here: D-06). */
 function readRich(text: string): { ok: boolean; links: string[] } {
@@ -94,7 +98,7 @@ function panelProps(): PanelProps {
     const store = contentStore({
         repository: (): Promise<ContentRepository> => contentWriter(),
         uid: () => AuthService.getCurrentUser()?.uid ?? '',
-        // The site's dictionaries and the dictionary of each feature with a switch (panelCode.ts); the Painel's own words (admin.*) are not edited here in this iteration
+        // The site's dictionaries, the dictionary of each feature with a switch and the Painel's own words (panelCode.ts; F101)
         code: { en: panelEnglish, pt: panelPortuguese },
         readDocument: readTextsDocument,
     })

@@ -1,21 +1,25 @@
 /**
  * The Texts section of the Painel (F82, REQ-01, REQ-09): the texts of the site by screen, English and Portuguese side by
  * side; the search by word; the Portuguese texts that wait for the owner, approved one by one, the selected ones or all of
- * a screen; the save bar. Since F100 it is a piece of the kit's shell (PanelShell.tsx), which holds the side menu, the
+ * a screen; the save bar. Since F101 (REQ-01; the approved prototype A2) the screens are found by area, in a list beside the
+ * texts (TextsNav.tsx) in place of the row of pills; the search and «só os que aguardam você» look at every screen and
+ * answer grouped by screen; a screen shows its first 30 texts and «Ver mais». Since F100 it is a piece of the kit's shell (PanelShell.tsx), which holds the side menu, the
  * overview and the state of every section; this file keeps the section itself and what the Painel is given (`PanelProps`),
  * so a test hands it a storage of its own.
  */
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from 'react'
 import type { KitLocation, KitPorts } from '../../ui/admin-kit/index'
 import { t, tPlural } from '../../i18n/t.js'
 import { SaveBar } from './SaveBar'
 import { TextRow, type RowDeps } from './TextRow'
-import { pendingOf, screensOf, visibleKeys, type Locale } from './model'
+import { ScreenList, ScreenPick, ScreenSheet, areaName, screenName, type ListProps } from './TextsNav'
+import { arrange, foundIn, isPending, type AreaEntry, type Found, type Locale, type ScreenEntry } from './model'
 import type { CrateDeps } from './useCrate'
 import type { IdentityDeps } from './useIdentity'
 import type { SwitchesDeps } from './useSwitches'
 import type { RecipesDeps } from './useRecipes'
 import type { SourcesDeps } from './useSources'
+import { NOTES, OWNED } from './textsMap'
 import type { Panel, PanelDeps } from './usePanel'
 
 /** What the site shows of a language now, as its reader says (services/content). */
@@ -110,47 +114,205 @@ export function Gate({ panel }: { panel: Pick<Panel, 'phase' | 'read'> }) {
 
 /** The section of the texts in the kit's shell, and the screen of the site its address names: `/admin/texts/blend` is `blend` (F100). */
 export const TEXTS_PATH = 'texts'
-const screenOf = (where: KitLocation): string => (where.path === TEXTS_PATH ? where.itemId ?? '' : '')
+const screenAt = (where: KitLocation): string => (where.path === TEXTS_PATH ? where.itemId ?? '' : '')
+
+/** How many rows a screen shows before «Ver mais», and how many a group of a list across the screens does. */
+const SCREEN_STEP = 30
+const GROUP_STEP = 6
+/** Where the list beside the texts sticks, under the top bar (admin-skin.css, `.tx-list`). */
+const LIST_TOP = 92
+
+interface RowsProps { keys: readonly string[]; id: string; step: number; limits: Record<string, number>; onMore: (id: string, limit: number) => void; row: (key: string) => ReactNode }
+
+/** The rows of a list, the first ones; «Ver mais N · faltam M» brings the next ones (a screen has up to 300 texts). */
+function Rows({ keys, id, step, limits, onMore, row }: RowsProps) {
+    const limit = limits[id] ?? step
+    const rest = keys.length - limit
+    return (
+        <div className="cms-rows">
+            {keys.slice(0, limit).map(row)}
+            {rest > 0 && <button type="button" className="ak-btn tx-more" data-act="more" onClick={() => onMore(id, limit + step)}>{t('admin.texts.more', { count: Math.min(rest, step), rest })}</button>}
+        </div>
+    )
+}
+
+/** The head of the screen on view: its name, the area it belongs to, how many texts it has and how many wait. */
+function ScreenHead({ screen }: { screen: ScreenEntry }) {
+    return (
+        <div className="tx-head" data-screen-head={screen.id}>
+            <h2>{screenName(screen.id)}</h2>
+            <p>
+                {areaName(screen.area)} · {tPlural('admin.texts.head.texts', screen.keys.length, { count: screen.keys.length })}
+                {screen.waiting > 0 && <> · <b>{tPlural('admin.texts.head.waiting', screen.waiting, { count: screen.waiting })}</b></>}
+            </p>
+        </div>
+    )
+}
+
+/** What a list across the screens found, in one line: how many texts, on how many screens. */
+function Summary({ groups, query }: { groups: readonly Found[]; query: string }) {
+    const total = groups.reduce((sum, group) => sum + group.keys.length, 0)
+    const what = query ? tPlural('admin.texts.sum.search', total, { count: total, query }) : tPlural('admin.texts.sum.waiting', total, { count: total })
+    return <p className="tx-sum" data-found={total}><b>{what}, {tPlural('admin.texts.sum.screens', groups.length, { count: groups.length })}</b></p>
+}
+
+/** The address of a screen's group inside a list across the screens (the list beside the texts jumps to it). */
+const groupId = (screen: string): string => ['cms-g', screen].join('-')
+
+/** The pieces a list of rows shares: the panel, what is picked, how to draw a row and how to bring more of them. */
+interface ListOf { panel: Panel; picked: readonly string[]; limits: Record<string, number>; onMore: (id: string, limit: number) => void; row: (key: string) => ReactNode }
+
+/** One screen of a list across the screens: its name, «N de M», the approval of what waits on it, the way to open it, its rows. */
+function Group({ group, of, onOpen }: { group: Found; of: ListOf; onOpen: (screen: string) => void }) {
+    const { screen, keys } = group
+    const waiting = keys.filter((key) => isPending(of.panel.values, key))
+    const selected = of.picked.filter((key) => waiting.includes(key))
+    return (
+        <section className="tx-g" id={groupId(screen.id)} data-group={screen.id}>
+            <div className="tx-gh">
+                <h3>{screenName(screen.id)}</h3>
+                <span className="tx-c">{areaName(screen.area)} · {t('admin.texts.group.of', { shown: keys.length, total: screen.keys.length })}</span>
+                {waiting.length > 0 && (
+                    <>
+                        <button type="button" className="ak-btn sm" data-act="approve-selected" disabled={!selected.length} onClick={() => of.panel.approve(selected)}>{t('admin.texts.approveSelected', { count: selected.length })}</button>
+                        <button type="button" className="ak-btn sm" data-act="approve-screen" onClick={() => of.panel.approve(waiting)}>{t('admin.texts.approveScreen')}</button>
+                    </>
+                )}
+                <button type="button" className="ak-btn sm" data-act="open-screen" onClick={() => onOpen(screen.id)}>{t('admin.texts.group.open')}</button>
+            </div>
+            <Rows keys={keys} id={`g:${screen.id}`} step={GROUP_STEP} limits={of.limits} onMore={of.onMore} row={of.row} />
+        </section>
+    )
+}
+
+/** The list beside the texts never passes the bottom of the window, wherever the page is scrolled, and brings the screen on view into sight. */
+function useListFit(list: RefObject<HTMLElement | null>, current: string) {
+    const fit = useCallback(() => {
+        const el = list.current
+        if (el) el.style.maxHeight = `${Math.max(200, window.innerHeight - Math.max(LIST_TOP, el.getBoundingClientRect().top) - 16)}px`
+    }, [list])
+    // after every draw too: a message that opens above the list (the confirmation, the conflict) pushes it down
+    useEffect(fit)
+    useEffect(() => {
+        window.addEventListener('scroll', fit, { passive: true, capture: true })
+        window.addEventListener('resize', fit)
+        return () => { window.removeEventListener('scroll', fit, { capture: true }); window.removeEventListener('resize', fit) }
+    }, [fit])
+    useEffect(() => {
+        const el = list.current
+        const on = el?.querySelector('[aria-current="true"]')
+        if (!el || !on || el.scrollHeight <= el.clientHeight) return
+        const top = on.getBoundingClientRect().top - el.getBoundingClientRect().top + el.scrollTop
+        if (top < el.scrollTop || top > el.scrollTop + el.clientHeight - 40) el.scrollTop = Math.max(0, top - el.clientHeight / 3)
+    }, [list, current])
+}
+
+/** The top of the page, when a screen is opened: its head and its first texts are what the owner asked for. */
+const toTop = () => { const page = document.scrollingElement; if (page) page.scrollTop = 0 }
+
+/**
+ * The note at the top of a screen that says who owns what (F101, REQ-02, REQ-03; TXT-10). Its text names screens of the
+ * Painel by {placeholders}; each is drawn in bold, with the name the menu gives it.
+ */
+function Note({ screen }: { screen: string }) {
+    const key = NOTES[screen]
+    if (!key) return null
+    const names: Record<string, string> = { identity: t('admin.nav.identity'), tab: t('admin.nav.tab'), menu: t('admin.nav.menu'), frame: t('admin.screens.shell') }
+    return <p className="tx-note" data-note={screen}>{t(key).split(/\{(\w+)\}/).map((part, index) => (index % 2 ? <b key={part}>{names[part] ?? part}</b> : part))}</p>
+}
+
+/** A list across the screens: nothing found, or how many on how many screens and one group per screen. */
+function Across({ groups, query, of, onOpen, onClear, onShowAll }: { groups: readonly Found[]; query: string; of: ListOf; onOpen: (screen: string) => void; onClear: () => void; onShowAll: () => void }) {
+    if (!groups.length) return <Empty query={query} onClear={onClear} onShowAll={onShowAll} />
+    return (
+        <>
+            <Summary groups={groups} query={query} />
+            {groups.map((group) => <Group key={group.screen.id} group={group} of={of} onOpen={onOpen} />)}
+        </>
+    )
+}
+
+/** One screen on view: the button of the phone, its head, the approval of what waits on it, its rows. */
+function OnScreen({ screen, of, onPick, pickRef }: { screen: ScreenEntry; of: ListOf; onPick: () => void; pickRef: RefObject<HTMLButtonElement | null> }) {
+    const waiting = screen.keys.filter((key) => isPending(of.panel.values, key))
+    return (
+        <>
+            <ScreenPick screen={screen} onOpen={onPick} pickRef={pickRef} />
+            <ScreenHead screen={screen} />
+            <Note screen={screen.id} />
+            <Bulk panel={of.panel} waiting={waiting} selected={of.picked.filter((key) => waiting.includes(key))} />
+            <Rows keys={screen.keys} id={`s:${screen.id}`} step={SCREEN_STEP} limits={of.limits} onMore={of.onMore} row={of.row} />
+        </>
+    )
+}
+
+/** The screen on view: the one the address names, or the first of the list; it follows the address when the shell moves it. */
+function useScreen(navigation: KitPorts['navigation'], screens: readonly ScreenEntry[]) {
+    const [screen, setScreen] = useState(() => screenAt(navigation.where()))
+    useEffect(() => navigation.listen(() => setScreen((now) => screenAt(navigation.where()) || now)), [navigation])
+    return { current: screens.find((entry) => entry.id === screen) ?? screens[0], setScreen }
+}
+
+/** What the owner asked the list for: a word, or only what waits; either one makes it a list across the screens. */
+function useFilter(areas: readonly AreaEntry[], values: Panel['values']) {
+    const [query, setQuery] = useState('')
+    const [onlyPending, setOnlyPending] = useState(false)
+    const across = Boolean(query.trim()) || onlyPending
+    const groups = useMemo(() => (across ? foundIn(areas, values, { query, onlyPending }) : []), [across, areas, values, query, onlyPending])
+    const hits = across ? Object.fromEntries(groups.map((group) => [group.screen.id, group.keys.length])) : null
+    return { query, setQuery, onlyPending, setOnlyPending, across, groups, hits, clear: () => { setQuery(''); setOnlyPending(false) } }
+}
 
 export function Texts({ props, panel }: { props: PanelProps; panel: Panel }) {
     const navigation = props.ports.navigation
-    const screens = useMemo(() => screensOf(panel.values), [panel.values])
-    const [screen, setScreen] = useState(() => screenOf(navigation.where()))
-    const [query, setQuery] = useState('')
-    const [onlyPending, setOnlyPending] = useState(false)
+    const areas = useMemo(() => arrange(panel.values), [panel.values])
+    const screens = useMemo(() => areas.flatMap((area) => area.screens), [areas])
+    const { current, setScreen } = useScreen(navigation, screens)
+    const filter = useFilter(areas, panel.values)
     const [open, setOpen] = useState<string | null>(null)
     const [picked, setPicked] = useState<readonly string[]>([])
-    useEffect(() => navigation.listen(() => setScreen((now) => screenOf(navigation.where()) || now)), [navigation])
-    const current = screens.some((entry) => entry.id === screen) ? screen : screens[0]?.id ?? ''
-    const keys = useMemo(() => visibleKeys(panel.values, { screen: current, query, onlyPending }), [panel.values, current, query, onlyPending])
-    const waiting = pendingOf(panel.values, current)
-    const selected = picked.filter((key) => waiting.includes(key))
+    const [folded, setFolded] = useState<Record<string, boolean>>({})
+    const [limits, setLimits] = useState<Record<string, number>>({})
+    const [sheet, setSheet] = useState(false)
+    const list = useRef<HTMLElement | null>(null)
+    const pick = useRef<HTMLButtonElement | null>(null)
+    const on = current?.id ?? ''
+    useListFit(list, on)
+    const total = areas.reduce((sum, area) => sum + area.waiting, 0)
     const rejected = (key: string) => Object.fromEntries((['en', 'pt'] as const).map((locale) => [locale, props.siteState(locale).rejected.find((entry) => entry.key === key)?.reason]))
     // The Painel replaces its own address: «back» leaves the Painel (and asks first), it never redraws it over what was typed.
-    const go = (id: string) => { setQuery(''); setScreen(id); navigation.go({ path: TEXTS_PATH, itemId: id }, { replace: true }) }
+    const go = (id: string) => {
+        filter.clear(); setFolded({}); setOpen(null); setSheet(false); setScreen(id)
+        navigation.go({ path: TEXTS_PATH, itemId: id }, { replace: true })
+        toTop()
+    }
+    const closeSheet = useCallback(() => { setSheet(false); pick.current?.focus() }, [])
+    const jump = (id: string) => document.getElementById(groupId(id))?.scrollIntoView?.({ block: 'start' })
+    // one owner per text (REQ-03): a text with a screen of its own in the Painel is opened there
+    const ownerOf = (key: string) => (OWNED[key] ? { name: t(`admin.nav.${OWNED[key]}`), open: () => navigation.go({ path: OWNED[key] }, { replace: true }) } : undefined)
+    const row = (key: string) => (
+        <TextRow key={key} id={key} panel={panel} deps={props} open={open === key} onOpen={setOpen} rejected={rejected(key)} owner={ownerOf(key)}
+            selected={picked.includes(key)} onSelect={(id, chosen) => setPicked((now) => (chosen ? [...now, id] : now.filter((other) => other !== id)))} />
+    )
+    const of: ListOf = { panel, picked, limits, row, onMore: (id, limit) => setLimits((now) => ({ ...now, [id]: limit })) }
+    const listOf: ListProps = { areas, current: on, hits: filter.hits, folded, onFold: (area, isFolded) => setFolded((now) => ({ ...now, [area]: isFolded })), onGo: go, onJump: jump }
     return (
         <>
             <SaveBar panel={panel} />
-            <div className="cms-screens" role="group" aria-label={t('admin.texts.screens')}>
-                {screens.map((entry) => (
-                    <button key={entry.id} type="button" className="cms-chip" data-screen={entry.id} aria-pressed={!query && entry.id === current} onClick={() => go(entry.id)}>
-                        {t(`admin.screens.${entry.id}`)}{entry.waiting > 0 && <span className="cms-n" title={t('admin.tag.pending')}>{entry.waiting}</span>}
-                    </button>
-                ))}
-            </div>
             <div className="cms-tools">
                 <label className="ak-vh" htmlFor="cms-q">{t('admin.texts.search')}</label>
-                <input id="cms-q" type="search" className="ak-input" placeholder={t('admin.texts.search')} value={query} autoComplete="off" onChange={(event) => setQuery(event.target.value)} />
-                <label className="cms-only"><input type="checkbox" checked={onlyPending} onChange={(event) => setOnlyPending(event.target.checked)} /> {t('admin.texts.onlyPending', { count: waiting.length })}</label>
+                <input id="cms-q" type="search" className="ak-input" placeholder={t('admin.texts.search')} value={filter.query} autoComplete="off" onChange={(event) => filter.setQuery(event.target.value)} />
+                <label className="cms-only"><input type="checkbox" checked={filter.onlyPending} onChange={(event) => filter.setOnlyPending(event.target.checked)} /> {t('admin.texts.onlyPending', { count: total })}</label>
             </div>
-            {!query && <Bulk panel={panel} waiting={waiting} selected={selected} />}
-            <div className="cms-rows">
-                {keys.map((key) => (
-                    <TextRow key={key} id={key} panel={panel} deps={props} open={open === key} onOpen={setOpen} rejected={rejected(key)}
-                        selected={picked.includes(key)} onSelect={(id, on) => setPicked((now) => (on ? [...now, id] : now.filter((other) => other !== id)))} />
-                ))}
-                {!keys.length && <Empty query={query.trim()} onClear={() => setQuery('')} onShowAll={() => setOnlyPending(false)} />}
+            <div className="tx-split">
+                <ScreenList {...listOf} listRef={list} />
+                <div className="tx-body">
+                    {filter.across
+                        ? <Across groups={filter.groups} query={filter.query.trim()} of={of} onOpen={go} onClear={() => filter.setQuery('')} onShowAll={() => filter.setOnlyPending(false)} />
+                        : current && <OnScreen screen={current} of={of} onPick={() => setSheet(true)} pickRef={pick} />}
+                </div>
             </div>
+            {sheet && <ScreenSheet list={listOf} onClose={closeSheet} />}
         </>
     )
 }

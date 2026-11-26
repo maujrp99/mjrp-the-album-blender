@@ -562,3 +562,94 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
     [data-admin-skin="albumblender"] .srcs .msg { max-width: 92%; }
     [data-admin-skin="albumblender"] .srcs .pvout .takew { margin-left: 0; justify-items: start; }
 }
+
+/* ===== «Textos» organized (F101; the approved prototype A2, design/proposals/f101-texts/option-a2-side-list-b-index.html) =====
+   The screens by area in a list beside the texts, drawn as the kit's index «Nesta tela» (a dot per screen on a thin line, the name
+   on the left, what waits and the count on the right); the head of the screen on view; the lists across the screens, by screen.
+   The buttons carry the skin's own selector, which outranks the kit's reset of every button (see «the bold of the Painel» above). */
+.tx-c { font: 500 11.5px var(--ak-mono); color: var(--ak-soft); white-space: nowrap; }
+.tx-split { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 20px; align-items: start; }
+.tx-body { display: grid; gap: 12px; min-width: 0; }
+.tx-list { position: sticky; top: 92px; max-height: calc(100vh - 108px); overflow: auto; display: grid; gap: 0; padding: 10px 10px 12px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
+.tx-legend { margin: 0 0 4px; padding: 2px 8px 6px; border-bottom: 1px solid var(--ak-line); font-size: 11.5px; color: var(--ak-soft); }
+.tx-legend .cms-n { min-width: 16px; height: 16px; font-size: 10px; }
+.tx-blk { display: grid; }
+[data-admin-skin="albumblender"] .tx-list button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 5px 8px; border: 0; border-radius: 10px; background: none; text-align: left; font-weight: 700; font-size: 13px; line-height: 1.25; }
+[data-admin-skin="albumblender"] .tx-list button:hover { background: var(--ak-panel-2); }
+.tx-list button span:first-child { flex: 1; min-width: 0; }
+[data-admin-skin="albumblender"] .tx-list button.tx-fold { margin-top: 12px; padding-left: 4px; font: 700 11px var(--ak-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ak-soft); }
+.tx-list .tx-blk:first-of-type button.tx-fold { margin-top: 2px; }
+.tx-list button.tx-fold .ak-badge, .tx-list button.tx-fold .tx-c, .tx-list button.tx-fold .cms-n { letter-spacing: 0; text-transform: none; }
+.tx-list button.tx-fold i { width: 12px; font-style: normal; text-align: center; }
+.tx-ix { display: grid; margin: 0; padding: 0; list-style: none; }
+.tx-ix li { position: relative; }
+.tx-ix li::before, .tx-ix li::after { content: ''; position: absolute; left: 10px; width: 1px; background: var(--ak-line); }
+.tx-ix li::before { top: 0; height: 50%; }
+.tx-ix li::after { top: 50%; bottom: 0; }
+.tx-ix li:first-child::before, .tx-ix li:last-child::after { display: none; }
+[data-admin-skin="albumblender"] .tx-ix button { position: relative; padding: 5px 6px 5px 26px; }
+.tx-ix button::before { content: ''; position: absolute; z-index: 1; left: 6px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; border-radius: 50%; background: var(--ak-accent); }
+[data-admin-skin="albumblender"] .tx-ix button[aria-current="true"] { background: var(--ak-accent-soft); font-weight: 800; }
+.tx-ix button[aria-current="true"]::before { box-shadow: 0 0 0 2px var(--ak-panel), 0 0 0 4px var(--ak-accent); }
+.tx-ix button.dim { opacity: .6; }
+.tx-ix button.dim::before { background: var(--ak-panel); border: 1.5px solid var(--ak-soft); }
+/* the head of the screen on view: its name, where it belongs, how many texts and how many wait */
+.tx-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.tx-head h2 { margin: 0; font: 600 20px/1.2 var(--ak-display); }
+.tx-head p { margin: 0; font-size: 12.5px; color: var(--ak-soft); }
+.tx-head p b { color: var(--ak-new); }
+/* a row whose text has its own screen in the Painel: shown, found by the search, changed there (REQ-03) */
+.cms-row.owned { background: transparent; border-style: dashed; }
+.ak-badge.maybe { border-style: dashed; background: transparent; color: var(--ak-soft); }
+/* the note of who owns what, at the top of a screen */
+.tx-note { margin: 0; padding: 8px 12px; border-left: 3px solid var(--ak-line); font-size: 12.5px; color: var(--ak-soft); }
+.tx-note b { color: var(--ak-fg); }
+[data-admin-skin="albumblender"] .tx-more { justify-self: start; min-height: 44px; }
+/* the search and «só os que aguardam você», grouped by screen */
+.tx-sum { margin: 0; font-size: 13.5px; color: var(--ak-soft); }
+.tx-sum b { color: var(--ak-fg); }
+.tx-g { display: grid; gap: 8px; scroll-margin-top: 96px; }
+.tx-gh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding-top: 6px; }
+.tx-gh h3 { margin: 0; font: 600 16px var(--ak-display); }
+.tx-gh .tx-c { margin-right: auto; }
+/* the phone: the screen on view in a button, the list in a sheet */
+.tx-pick { display: none; }
+.tx-sheet { position: fixed; inset: 0; z-index: 40; display: grid; align-items: end; background: rgba(0, 0, 0, .6); }
+.tx-sheet-in { max-height: 86vh; overflow: auto; overscroll-behavior: contain; padding: 8px 10px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ak-line); border-radius: 18px 18px 0 0; background: var(--ak-panel); }
+.tx-sheet-h { position: sticky; top: -8px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 6px; background: var(--ak-panel); font: 600 17px var(--ak-display); }
+[data-admin-skin="albumblender"] .tx-sheet-h .ak-btn { min-height: 44px; }
+.tx-sheet .tx-list { position: static; max-height: none; padding: 0; border: 0; }
+[data-admin-skin="albumblender"] .tx-sheet .tx-list button { min-height: 48px; font-size: 15px; }
+[data-admin-skin="albumblender"] .tx-sheet .tx-list button.tx-fold { min-height: 44px; font-size: 12px; }
+/* the row follows the width of the list, not of the window: with the list beside it the row is narrower than the window says */
+.tx-body .cms-rows { container-type: inline-size; }
+.tx-body .cms-cell { align-content: start; }
+@container (max-width: 860px) {
+    .tx-body .cms-row { grid-template-columns: 28px minmax(0, 1fr); }
+    .tx-body .cms-key, .tx-body .cms-cell, .tx-body .cms-row-acts { grid-column: 2; }
+    .tx-body .cms-row-acts { justify-content: flex-start; }
+    .tx-body .cms-editor { grid-template-columns: minmax(0, 1fr); }
+    [data-admin-skin="albumblender"] .tx-body .cms-row .ak-btn.sm { min-height: 44px; }
+}
+/* between 560 and 860 px the key and the actions take the first line, and the two languages stay side by side on the second */
+@container (min-width: 560px) and (max-width: 860px) {
+    .tx-body .cms-row { grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1fr); }
+    .tx-body .cms-key { grid-column: 2; grid-row: 1; align-self: center; }
+    .tx-body .cms-row-acts { grid-column: 3; grid-row: 1; justify-content: flex-end; }
+    .tx-body .cms-row > :nth-child(3) { grid-column: 2; grid-row: 2; }
+    .tx-body .cms-row > :nth-child(4) { grid-column: 3; grid-row: 2; }
+    .tx-body .cms-editor { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    [data-admin-skin="albumblender"] .tx-body .cms-row .ak-btn.sm { min-height: 36px; }
+}
+@media (max-width: 960px) {
+    .tx-split { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .tx-split > .tx-list { display: none; }
+    [data-admin-skin="albumblender"] .tx-pick { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 52px; padding: 8px 12px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); text-align: left; }
+    .tx-pick small { display: block; font: 700 10.5px var(--ak-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ak-soft); }
+    .tx-pick b { display: block; font: 600 16px var(--ak-display); }
+    .tx-pick > span:first-child { flex: 1; min-width: 0; }
+    .tx-split .tx-head h2 { display: none; }
+    /* as the approved prototype draws the phone: the line under the title gives its place to the texts */
+    .cms[data-section="texts"] .ak-top h1 small { display: none; }
+    [data-admin-skin="albumblender"] .tx-gh .ak-btn.sm, [data-admin-skin="albumblender"] .cms-bulk .ak-btn { min-height: 44px; }
+}
