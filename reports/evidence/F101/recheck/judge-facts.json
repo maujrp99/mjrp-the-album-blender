@@ -1,0 +1,6160 @@
+{
+ "proto chromium 1280 waiting": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 6 187",
+   "Mistura 73",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 24",
+   "Visão geral 26",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 74",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 12 180",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Criar Telas do app · 138 textos · 12 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 1280 today": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Criar 138",
+   "Álbuns 187",
+   "Mistura 73",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 308",
+   "Em breve 9",
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Álbuns Telas do app · 187 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 1280 only": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12",
+   "Álbuns 6",
+   "Mistura 0",
+   "Playlists 0",
+   "Playlists salvas 0",
+   "Acervo 9",
+   "Em breve 0",
+   "Menu e moldura 0",
+   "Avisos 2",
+   "Perguntas e confirmações 0",
+   "Peças comuns 0",
+   "Menu e moldura do Painel 0",
+   "Visão geral 0",
+   "Texto em arquivo (.md) 0",
+   "Identidade e marca 0",
+   "Ícone e aba 0",
+   "Topo e menu 0",
+   "Textos 0",
+   "Salvar, confirmar e conflito 0",
+   "Caixa 0",
+   "Receitas da Mistura 12",
+   "Editor e peças do Painel 0"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 1280 only-none": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▸ [false]",
+   "EXPORTAR ▸ [false]",
+   "EM TODAS AS TELAS ▸ [false]",
+   "O PAINEL novo ▸ [false]"
+  ],
+  "screens": [],
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 1280 search": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 4",
+   "Álbuns 4",
+   "Mistura 9",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 0",
+   "Em breve 0",
+   "Janela de exportar 1",
+   "Janela de exportar para o Spotify 10",
+   "Relatórios de exportação (os dois serviços) 1",
+   "Relatório da exportação para o Apple Music 1",
+   "Menu e moldura 18",
+   "Avisos 22",
+   "Perguntas e confirmações 0",
+   "Peças comuns 7",
+   "Menu e moldura do Painel 0",
+   "Visão geral 0",
+   "Texto em arquivo (.md) 0",
+   "Identidade e marca 1",
+   "Ícone e aba 0",
+   "Topo e menu 0",
+   "Textos 2",
+   "Salvar, confirmar e conflito 0",
+   "Caixa 0",
+   "Receitas da Mistura 6",
+   "Editor e peças do Painel 0"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 1280 search-none": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▸ [false]",
+   "EXPORTAR ▸ [false]",
+   "EM TODAS AS TELAS ▸ [false]",
+   "O PAINEL novo ▸ [false]"
+  ],
+  "screens": [],
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 1280 menu": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Menu e moldura Em todas as telas · 124 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 1280 panel": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 43,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 24",
+   "Visão geral 26",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 74",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 180",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Salvar, confirmar e conflito O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 1280 edit": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Avisos Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto chromium 1280 confirm": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Avisos Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar (off)"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto chromium 1280 conflict": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Avisos Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar (off)"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "prod chromium 1280 waiting": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 915 ▸ [false]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 6 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Criar Telas do app · 138 textos · 12 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 1280 all-open": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 6 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Janela de exportar 18",
+   "Janela de exportar para o Spotify 54",
+   "Relatórios de exportação (os dois serviços) 3",
+   "Relatório da exportação para o Apple Music 33",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 23",
+   "Visão geral 28",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 106",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 187",
+   "Fonte do ranking, com IA 191",
+   "Funções 45",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Álbuns Telas do app · 187 textos · 6 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 1280 only": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▸ [false]"
+  ],
+  "screens": [
+   "Criar 12",
+   "Álbuns 0",
+   "Mistura 0",
+   "Playlists 0",
+   "Playlists salvas 0",
+   "Acervo 9",
+   "Em breve 0",
+   "Menu e moldura 1",
+   "Avisos 2",
+   "Perguntas e confirmações 0",
+   "Peças comuns 0"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 1280 search": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 4",
+   "Álbuns 4",
+   "Mistura 9",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 0",
+   "Em breve 0",
+   "Janela de exportar 1",
+   "Janela de exportar para o Spotify 10",
+   "Relatórios de exportação (os dois serviços) 1",
+   "Relatório da exportação para o Apple Music 1",
+   "Menu e moldura 18",
+   "Avisos 22",
+   "Perguntas e confirmações 0",
+   "Peças comuns 7",
+   "Menu e moldura do Painel 0",
+   "Visão geral 0",
+   "Texto em arquivo (.md) 0",
+   "Identidade e marca 1",
+   "Ícone e aba 0",
+   "Topo e menu 0",
+   "Textos 2",
+   "Salvar, confirmar e conflito 0",
+   "Caixa 0",
+   "Receitas da Mistura 6",
+   "Fonte do ranking, com IA 5",
+   "Funções 0",
+   "Editor e peças do Painel 0"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 1280 menu": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 915 ▸ [false]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Menu e moldura Em todas as telas · 124 textos · 1 aguarda você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 1280 panel": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 43,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 23",
+   "Visão geral 28",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 106",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 187",
+   "Fonte do ranking, com IA 191",
+   "Funções 45",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Salvar, confirmar e conflito O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 1280 edit": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 43,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, \"system-ui\", \"SF Pro Text\", \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem · 2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 23",
+   "Visão geral 28",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 106",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 187",
+   "Fonte do ranking, com IA 191",
+   "Funções 45",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Salvar, confirmar e conflito O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar",
+    "Salvar"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto chromium 390 waiting": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · TELAS DO APP Criar 12 138 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Telas do app · 138 textos · 12 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 390 sheet": {
+  "title": "Escolha a tela Fechar",
+  "lines": 26,
+  "minH": 48,
+  "fontSize": "15px",
+  "dot": "9px",
+  "radius": "18px",
+  "maxH": 726,
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ]
+ },
+ "proto chromium 390 today": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · TELAS DO APP Álbuns 187 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Telas do app · 187 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 390 only": {
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 390 only-none": {
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 390 search": {
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 390 search-none": {
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 390 menu": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · EM TODAS AS TELAS Menu e moldura 124 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 124 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 390 panel": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · O PAINEL Salvar, confirmar e conflito 34 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto chromium 390 edit": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · EM TODAS AS TELAS Avisos 2 54 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto chromium 390 confirm": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · EM TODAS AS TELAS Avisos 2 54 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar (off)"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto chromium 390 conflict": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · EM TODAS AS TELAS Avisos 2 54 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar (off)"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "prod chromium 390 waiting": {
+  "pick": {
+   "h": 52,
+   "w": 326,
+   "text": "TELA · TELAS DO APP Criar 12 138 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Telas do app · 138 textos · 12 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 390 sheet": {
+  "title": "Escolha a tela Fechar",
+  "lines": 28,
+  "minH": 48,
+  "fontSize": "15px",
+  "dot": "9px",
+  "radius": "18px",
+  "maxH": 726,
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "current": "start"
+ },
+ "prod chromium 390 only": {
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 390 search": {
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 390 menu": {
+  "pick": {
+   "h": 52,
+   "w": 326,
+   "text": "TELA · EM TODAS AS TELAS Menu e moldura 1 124 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 124 textos · 1 aguarda você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 390 panel": {
+  "pick": {
+   "h": 52,
+   "w": 326,
+   "text": "TELA · O PAINEL Salvar, confirmar e conflito 34 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod chromium 390 edit": {
+  "pick": {
+   "h": 52,
+   "w": 326,
+   "text": "TELA · O PAINEL Salvar, confirmar e conflito 34 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar",
+    "Salvar"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto webkit 1280 waiting": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 6 187",
+   "Mistura 73",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 24",
+   "Visão geral 26",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 74",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 12 180",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Criar Telas do app · 138 textos · 12 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 1280 today": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Criar 138",
+   "Álbuns 187",
+   "Mistura 73",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 308",
+   "Em breve 9",
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Álbuns Telas do app · 187 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 1280 only": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12",
+   "Álbuns 6",
+   "Mistura 0",
+   "Playlists 0",
+   "Playlists salvas 0",
+   "Acervo 9",
+   "Em breve 0",
+   "Menu e moldura 0",
+   "Avisos 2",
+   "Perguntas e confirmações 0",
+   "Peças comuns 0",
+   "Menu e moldura do Painel 0",
+   "Visão geral 0",
+   "Texto em arquivo (.md) 0",
+   "Identidade e marca 0",
+   "Ícone e aba 0",
+   "Topo e menu 0",
+   "Textos 0",
+   "Salvar, confirmar e conflito 0",
+   "Caixa 0",
+   "Receitas da Mistura 12",
+   "Editor e peças do Painel 0"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 1280 only-none": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▸ [false]",
+   "EXPORTAR ▸ [false]",
+   "EM TODAS AS TELAS ▸ [false]",
+   "O PAINEL novo ▸ [false]"
+  ],
+  "screens": [],
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 1280 search": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 4",
+   "Álbuns 4",
+   "Mistura 9",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 0",
+   "Em breve 0",
+   "Janela de exportar 1",
+   "Janela de exportar para o Spotify 10",
+   "Relatórios de exportação (os dois serviços) 1",
+   "Relatório da exportação para o Apple Music 1",
+   "Menu e moldura 18",
+   "Avisos 22",
+   "Perguntas e confirmações 0",
+   "Peças comuns 7",
+   "Menu e moldura do Painel 0",
+   "Visão geral 0",
+   "Texto em arquivo (.md) 0",
+   "Identidade e marca 1",
+   "Ícone e aba 0",
+   "Topo e menu 0",
+   "Textos 2",
+   "Salvar, confirmar e conflito 0",
+   "Caixa 0",
+   "Receitas da Mistura 6",
+   "Editor e peças do Painel 0"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 1280 search-none": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▸ [false]",
+   "EXPORTAR ▸ [false]",
+   "EM TODAS AS TELAS ▸ [false]",
+   "O PAINEL novo ▸ [false]"
+  ],
+  "screens": [],
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 1280 menu": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Menu e moldura Em todas as telas · 124 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 1280 panel": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 43,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 24",
+   "Visão geral 26",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 74",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 180",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Salvar, confirmar e conflito O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 1280 edit": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Avisos Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto webkit 1280 confirm": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Avisos Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar (off)"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto webkit 1280 conflict": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(255, 255, 255)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP 869 ▸ [false]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 639 ▸ [false]"
+  ],
+  "screens": [
+   "Menu e moldura 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Avisos Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar (off)"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "prod webkit 1280 waiting": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 915 ▸ [false]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 6 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Criar Telas do app · 138 textos · 12 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 1280 all-open": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 6 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Janela de exportar 18",
+   "Janela de exportar para o Spotify 54",
+   "Relatórios de exportação (os dois serviços) 3",
+   "Relatório da exportação para o Apple Music 33",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 23",
+   "Visão geral 28",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 106",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 187",
+   "Fonte do ranking, com IA 191",
+   "Funções 45",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Álbuns Telas do app · 187 textos · 6 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 1280 only": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▸ [false]"
+  ],
+  "screens": [
+   "Criar 12",
+   "Álbuns 0",
+   "Mistura 0",
+   "Playlists 0",
+   "Playlists salvas 0",
+   "Acervo 9",
+   "Em breve 0",
+   "Menu e moldura 1",
+   "Avisos 2",
+   "Perguntas e confirmações 0",
+   "Peças comuns 0"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 1280 search": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a lista de agora achou em cada tela",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 4",
+   "Álbuns 4",
+   "Mistura 9",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 0",
+   "Em breve 0",
+   "Janela de exportar 1",
+   "Janela de exportar para o Spotify 10",
+   "Relatórios de exportação (os dois serviços) 1",
+   "Relatório da exportação para o Apple Music 1",
+   "Menu e moldura 18",
+   "Avisos 22",
+   "Perguntas e confirmações 0",
+   "Peças comuns 7",
+   "Menu e moldura do Painel 0",
+   "Visão geral 0",
+   "Texto em arquivo (.md) 0",
+   "Identidade e marca 1",
+   "Ícone e aba 0",
+   "Topo e menu 0",
+   "Textos 2",
+   "Salvar, confirmar e conflito 0",
+   "Caixa 0",
+   "Receitas da Mistura 6",
+   "Fonte do ranking, com IA 5",
+   "Funções 0",
+   "Editor e peças do Painel 0"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 1280 menu": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 36,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo 915 ▸ [false]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Menu e moldura Em todas as telas · 124 textos · 1 aguarda você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 1280 panel": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 43,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 23",
+   "Visão geral 28",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 106",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 187",
+   "Fonte do ranking, com IA 191",
+   "Funções 45",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Salvar, confirmar e conflito O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 1280 edit": {
+  "list": {
+   "w": 236,
+   "position": "sticky",
+   "top": "92px",
+   "paddingTop": "10px",
+   "paddingLeft": "10px",
+   "borderTopWidth": "1px",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopColor": "rgba(255, 255, 255, 0.18)"
+  },
+  "on": {
+   "fontSize": "13px",
+   "fontWeight": "800",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(249, 115, 22, 0.18)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "onDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "rgb(16, 16, 20) 0px 0px 0px 2px, rgb(249, 115, 22) 0px 0px 0px 4px",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "onH": 43,
+  "off": {
+   "fontSize": "13px",
+   "fontWeight": "700",
+   "fontFamily": "-apple-system, BlinkMacSystemFont, SF Pro Text, Segoe UI, Roboto, Helvetica, Arial, sans-serif",
+   "color": "rgb(255, 255, 255)",
+   "backgroundColor": "rgba(0, 0, 0, 0)",
+   "paddingLeft": "26px",
+   "paddingRight": "6px",
+   "minHeight": "36px",
+   "borderTopLeftRadius": "10px",
+   "boxShadow": "none",
+   "lineHeight": "16.25px"
+  },
+  "offDot": {
+   "width": "9px",
+   "height": "9px",
+   "backgroundColor": "rgb(249, 115, 22)",
+   "boxShadow": "none",
+   "borderTopLeftRadius": "50%",
+   "left": "6px",
+   "borderTopWidth": "0px",
+   "borderTopColor": "rgb(229, 231, 235)"
+  },
+  "line": {
+   "width": "1px",
+   "backgroundColor": "rgba(255, 255, 255, 0.18)",
+   "left": "10px"
+  },
+  "offH": 36,
+  "total": {
+   "fontSize": "11.5px",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "color": "rgb(160, 160, 168)",
+   "fontWeight": "500"
+  },
+  "totalRight": 17,
+  "badge": {
+   "fontSize": "11px",
+   "backgroundColor": "rgb(28, 28, 34)",
+   "color": "rgb(251, 146, 60)",
+   "borderTopLeftRadius": "999px",
+   "height": "20px",
+   "minWidth": "20px",
+   "beforeTotal": true
+  },
+  "fold": {
+   "fontSize": "11px",
+   "fontWeight": "700",
+   "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+   "letterSpacing": "0.66px",
+   "textTransform": "uppercase",
+   "color": "rgb(160, 160, 168)",
+   "marginTop": "2px",
+   "minHeight": "36px"
+  },
+  "legend": {
+   "text": "à direita, quantos textos a tela tem ·2 quantos aguardam você",
+   "fontSize": "11.5px",
+   "color": "rgb(160, 160, 168)"
+  },
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR 108 ▸ [false]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "screens": [
+   "Criar 12 138",
+   "Álbuns 187",
+   "Mistura 74",
+   "Playlists 68",
+   "Playlists salvas 86",
+   "Acervo 9 308",
+   "Em breve 9",
+   "Menu e moldura 1 124",
+   "Avisos 2 54",
+   "Perguntas e confirmações 29",
+   "Peças comuns 144",
+   "Menu e moldura do Painel 23",
+   "Visão geral 28",
+   "Texto em arquivo (.md) 34",
+   "Identidade e marca 35",
+   "Ícone e aba 15",
+   "Topo e menu 13",
+   "Textos 106",
+   "Salvar, confirmar e conflito 34",
+   "Caixa 52",
+   "Receitas da Mistura 187",
+   "Fonte do ranking, com IA 191",
+   "Funções 45",
+   "Editor e peças do Painel 152"
+  ],
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": true,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Salvar, confirmar e conflito O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar",
+    "Salvar"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto webkit 390 waiting": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · TELAS DO APP Criar 12 138 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Telas do app · 138 textos · 12 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 390 sheet": {
+  "title": "Escolha a tela Fechar",
+  "lines": 26,
+  "minH": 48,
+  "fontSize": "15px",
+  "dot": "9px",
+  "radius": "18px",
+  "maxH": 726,
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ]
+ },
+ "proto webkit 390 today": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · TELAS DO APP Álbuns 187 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Telas do app · 187 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 390 only": {
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 390 only-none": {
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 390 search": {
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 390 search-none": {
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 390 menu": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · EM TODAS AS TELAS Menu e moldura 124 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 124 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 390 panel": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · O PAINEL Salvar, confirmar e conflito 34 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "proto webkit 390 edit": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · EM TODAS AS TELAS Avisos 2 54 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto webkit 390 confirm": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · EM TODAS AS TELAS Avisos 2 54 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar (off)"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "proto webkit 390 conflict": {
+  "pick": {
+   "h": 52,
+   "w": 366,
+   "text": "TELA · EM TODAS AS TELAS Avisos 2 54 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 54 textos · 2 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Descartar",
+    "Salvar (off)"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ },
+ "prod webkit 390 waiting": {
+  "pick": {
+   "h": 52,
+   "w": 326,
+   "text": "TELA · TELAS DO APP Criar 12 138 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Telas do app · 138 textos · 12 aguardam você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 390 sheet": {
+  "title": "Escolha a tela Fechar",
+  "lines": 28,
+  "minH": 48,
+  "fontSize": "15px",
+  "dot": "9px",
+  "radius": "18px",
+  "maxH": 726,
+  "areas": [
+   "TELAS DO APP ▾ [true]",
+   "EXPORTAR ▾ [true]",
+   "EM TODAS AS TELAS ▾ [true]",
+   "O PAINEL novo ▾ [true]"
+  ],
+  "current": "start"
+ },
+ "prod webkit 390 only": {
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 390 search": {
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 390 menu": {
+  "pick": {
+   "h": 52,
+   "w": 326,
+   "text": "TELA · EM TODAS AS TELAS Menu e moldura 1 124 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "Em todas as telas · 124 textos · 1 aguarda você",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 390 panel": {
+  "pick": {
+   "h": 52,
+   "w": 326,
+   "text": "TELA · O PAINEL Salvar, confirmar e conflito 34 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar (off)",
+    "Salvar (off)"
+   ],
+   "info": "Tudo salvo"
+  }
+ },
+ "prod webkit 390 edit": {
+  "pick": {
+   "h": 52,
+   "w": 326,
+   "text": "TELA · O PAINEL Salvar, confirmar e conflito 34 ▾",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "borderTopWidth": "1px",
+   "fontSize": "14px"
+  },
+  "row": {
+   "paddingTop": "12px",
+   "paddingLeft": "12px",
+   "borderTopStyle": "solid",
+   "borderTopLeftRadius": "12px",
+   "backgroundColor": "rgb(16, 16, 20)",
+   "gap": "8px 12px",
+   "sideBySide": false,
+   "key": {
+    "fontSize": "12px",
+    "fontFamily": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "color": "rgb(160, 160, 168)"
+   },
+   "text": {
+    "fontSize": "14px",
+    "color": "rgb(255, 255, 255)"
+   }
+  },
+  "head": {
+   "text": "O Painel · 34 textos",
+   "h": {
+    "fontSize": "20px",
+    "fontWeight": "600",
+    "fontFamily": "Syne, system-ui, sans-serif"
+   }
+  },
+  "top": {
+   "acts": [
+    "☰ Menu",
+    "Salvar (off)",
+    "Dia",
+    "Descartar",
+    "Salvar"
+   ],
+   "info": "2 mudanças não salvas"
+  }
+ }
+}

@@ -1,0 +1,100 @@
+PASS chromium 1280 the Painel speaks Portuguese here (pt-BR browser) — Textos
+Ache a tela pela área, veja o inglês e o português lado a lado e mude o que quiser. Salvar põe no ar na hora, depois de você confirmar o que vai.
+PASS chromium 1280 the menu badge and the filter count every screen (30) — 30 · Só os que aguardam você (30)
+PASS chromium 1280 the screen's strip says 12 wait here — 12 textos em português desta tela aguardam você. Aprovar os selecionados (0) Aprovar todos desta tela
+PASS chromium 1280 one screen is marked as on view, and it is the one clicked — albums /admin/texts/albums
+PASS chromium 1280 an area folds and unfolds on its heading (Export: false → true, 4 screens → false)
+PASS chromium 1280 with every area open the list still ends inside the window (it scrolls inside)
+PASS chromium 1280 «Ver mais 30 · faltam 157» brings as many rows as it says (30 → 60) — Ver mais 30 · faltam 157
+PASS chromium 1280 OLD: approve one text — it leaves the waiting, the counts follow (29) — albums.empty.about · Só os que aguardam você (29)
+PASS chromium 1280 OLD: approve the selected (2) — only those two — Aprovar os selecionados (2) · Só os que aguardam você (27)
+PASS chromium 1280 OLD: approve all of this screen — the strip goes, the others still wait (24) — Só os que aguardam você (24)
+PASS chromium 1280 «Só os que aguardam você» shows every screen that has some, grouped, in the order of the areas — 24 textos aguardam você, em 4 telas · start:6 inventory:6 shell:1 notices:2
+PASS chromium 1280 no sideways scroll on the filter
+PASS chromium 1280 «Abrir a tela» of a group opens that screen (the filter stays or goes: false)
+PASS chromium 1280 the search groups by screen, the Painel's among them — 245 textos com «playlist», em 16 telas · start albums blend playlists savedPlaylists exportWindow spotifyWindow exportReport appleReport shell notices ui panelIdentity panelTexts panelRecipes panelSource
+PASS chromium 1280 the empty search says so and offers to clear — Nenhum texto com «xilofone». A busca olha o inglês, o português e a chave, em todas as telas. Limpar a busca
+PASS chromium 1280 eight texts are owned elsewhere: dashed, no «Editar», «Abrir <tela> →» — [["shell.logo.title","Abrir Identidade e marca →"],["shell.tab.title","Abrir Ícone e aba →"],["shell.phone.tabStart","Abrir Topo e menu →"],["shell.phone.tabAlbums","Abrir Topo e menu →"],["shell.phone.tabBlend","Abrir Topo e menu →"],["shell.phone.tabPlaylists","Abrir Topo e menu →"],["shell.phone.tabInventory","Abrir Topo e menu →"],["shell.phone.appName","Abrir Identidade e marca →"]]
+PASS chromium 1280 Discard and Save are in the top bar; Discard throws the change away — 1 mudança não salva → Tudo salvo
+PASS chromium 1280 the confirmation names the two keys and has its two buttons — 2 textos vão ao ar agora. admin.bar.discard · admin.bar.save Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva. Salvar e pôr no ar Voltar
+PASS chromium 1280 a Painel text is published like any other, and the Painel speaks it at once — {"admin.bar.save":"Salvar agora"} · top bar «Salvar agora»
+PASS chromium 1280 opened again, the Painel reads its own published text; nothing waits because of it — Salvar agora · Só os que aguardam você (24)
+PASS chromium 1280 OLD: the conflict shows the three versions — COMO ESTAVA (o texto do código) | A OUTRA MUDANÇA (JÁ NO AR) Do outro aparelho. | A SUA Meu texto.
+PASS chromium 1280 no sideways scroll with the conflict open
+PASS chromium 1280 OLD: «Salvar o meu» puts mine live over the other — Meu texto.
+PASS chromium 1280 no console error; Apple and Spotify never asked
+PASS chromium 390 the Painel speaks Portuguese here (pt-BR browser) — Textos
+PASS chromium 390 the menu badge and the filter count every screen (30) — 30 · Só os que aguardam você (30)
+PASS chromium 390 the screen's strip says 12 wait here — 12 textos em português desta tela aguardam você. Aprovar os selecionados (0) Aprovar todos desta tela
+PASS chromium 390 the sheet: picking «Álbuns» closes it and opens that screen
+PASS chromium 390 «Ver mais 30 · faltam 157» brings as many rows as it says (30 → 60) — Ver mais 30 · faltam 157
+PASS chromium 390 OLD: approve one text — it leaves the waiting, the counts follow (29) — albums.empty.about · Só os que aguardam você (29)
+PASS chromium 390 OLD: approve the selected (2) — only those two — Aprovar os selecionados (2) · Só os que aguardam você (27)
+PASS chromium 390 OLD: approve all of this screen — the strip goes, the others still wait (24) — Só os que aguardam você (24)
+PASS chromium 390 «Só os que aguardam você» shows every screen that has some, grouped, in the order of the areas — 24 textos aguardam você, em 4 telas · start:6 inventory:6 shell:1 notices:2
+PASS chromium 390 no sideways scroll on the filter
+PASS chromium 390 «Abrir a tela» of a group opens that screen (the filter stays or goes: false)
+PASS chromium 390 the search groups by screen, the Painel's among them — 245 textos com «playlist», em 16 telas · start albums blend playlists savedPlaylists exportWindow spotifyWindow exportReport appleReport shell notices ui panelIdentity panelTexts panelRecipes panelSource
+PASS chromium 390 the empty search says so and offers to clear — Nenhum texto com «xilofone». A busca olha o inglês, o português e a chave, em todas as telas. Limpar a busca
+PASS chromium 390 eight texts are owned elsewhere: dashed, no «Editar», «Abrir <tela> →» — [["shell.logo.title","Abrir Identidade e marca →"],["shell.tab.title","Abrir Ícone e aba →"],["shell.phone.tabStart","Abrir Topo e menu →"],["shell.phone.tabAlbums","Abrir Topo e menu →"],["shell.phone.tabBlend","Abrir Topo e menu →"],["shell.phone.tabPlaylists","Abrir Topo e menu →"],["shell.phone.tabInventory","Abrir Topo e menu →"],["shell.phone.appName","Abrir Identidade e marca →"]]
+PASS chromium 390 Discard and Save are in the top bar; Discard throws the change away — 1 mudança não salva → Tudo salvo
+PASS chromium 390 the confirmation names the two keys and has its two buttons — 2 textos vão ao ar agora. admin.bar.discard · admin.bar.save Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva. Salvar e pôr no ar Voltar
+PASS chromium 390 a Painel text is published like any other, and the Painel speaks it at once — {"admin.bar.save":"Salvar agora"} · top bar «Salvar agora»
+PASS chromium 390 opened again, the Painel reads its own published text; nothing waits because of it — Salvar agora · Só os que aguardam você (24)
+PASS chromium 390 OLD: the conflict shows the three versions — COMO ESTAVA (o texto do código) | A OUTRA MUDANÇA (JÁ NO AR) Do outro aparelho. | A SUA Meu texto.
+PASS chromium 390 no sideways scroll with the conflict open
+PASS chromium 390 OLD: «Salvar o meu» puts mine live over the other — Meu texto.
+PASS chromium 390 no console error; Apple and Spotify never asked
+PASS webkit 1280 the Painel speaks Portuguese here (pt-BR browser) — Textos
+Ache a tela pela área, veja o inglês e o português lado a lado e mude o que quiser. Salvar põe no ar na hora, depois de você confirmar o que vai.
+PASS webkit 1280 the menu badge and the filter count every screen (30) — 30 · Só os que aguardam você (30)
+PASS webkit 1280 the screen's strip says 12 wait here — 12 textos em português desta tela aguardam você. Aprovar os selecionados (0) Aprovar todos desta tela
+PASS webkit 1280 one screen is marked as on view, and it is the one clicked — albums /admin/texts/albums
+PASS webkit 1280 an area folds and unfolds on its heading (Export: false → true, 4 screens → false)
+PASS webkit 1280 with every area open the list still ends inside the window (it scrolls inside)
+PASS webkit 1280 «Ver mais 30 · faltam 157» brings as many rows as it says (30 → 60) — Ver mais 30 · faltam 157
+PASS webkit 1280 OLD: approve one text — it leaves the waiting, the counts follow (29) — albums.empty.about · Só os que aguardam você (29)
+PASS webkit 1280 OLD: approve the selected (2) — only those two — Aprovar os selecionados (2) · Só os que aguardam você (27)
+PASS webkit 1280 OLD: approve all of this screen — the strip goes, the others still wait (24) — Só os que aguardam você (24)
+PASS webkit 1280 «Só os que aguardam você» shows every screen that has some, grouped, in the order of the areas — 24 textos aguardam você, em 4 telas · start:6 inventory:6 shell:1 notices:2
+PASS webkit 1280 no sideways scroll on the filter
+PASS webkit 1280 «Abrir a tela» of a group opens that screen (the filter stays or goes: false)
+PASS webkit 1280 the search groups by screen, the Painel's among them — 245 textos com «playlist», em 16 telas · start albums blend playlists savedPlaylists exportWindow spotifyWindow exportReport appleReport shell notices ui panelIdentity panelTexts panelRecipes panelSource
+PASS webkit 1280 the empty search says so and offers to clear — Nenhum texto com «xilofone». A busca olha o inglês, o português e a chave, em todas as telas. Limpar a busca
+PASS webkit 1280 eight texts are owned elsewhere: dashed, no «Editar», «Abrir <tela> →» — [["shell.logo.title","Abrir Identidade e marca →"],["shell.tab.title","Abrir Ícone e aba →"],["shell.phone.tabStart","Abrir Topo e menu →"],["shell.phone.tabAlbums","Abrir Topo e menu →"],["shell.phone.tabBlend","Abrir Topo e menu →"],["shell.phone.tabPlaylists","Abrir Topo e menu →"],["shell.phone.tabInventory","Abrir Topo e menu →"],["shell.phone.appName","Abrir Identidade e marca →"]]
+PASS webkit 1280 Discard and Save are in the top bar; Discard throws the change away — 1 mudança não salva → Tudo salvo
+PASS webkit 1280 the confirmation names the two keys and has its two buttons — 2 textos vão ao ar agora. admin.bar.discard · admin.bar.save Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva. Salvar e pôr no ar Voltar
+PASS webkit 1280 a Painel text is published like any other, and the Painel speaks it at once — {"admin.bar.save":"Salvar agora"} · top bar «Salvar agora»
+PASS webkit 1280 opened again, the Painel reads its own published text; nothing waits because of it — Salvar agora · Só os que aguardam você (24)
+PASS webkit 1280 OLD: the conflict shows the three versions — COMO ESTAVA (o texto do código) | A OUTRA MUDANÇA (JÁ NO AR) Do outro aparelho. | A SUA Meu texto.
+PASS webkit 1280 no sideways scroll with the conflict open
+PASS webkit 1280 OLD: «Salvar o meu» puts mine live over the other — Meu texto.
+PASS webkit 1280 no console error; Apple and Spotify never asked
+PASS webkit 390 the Painel speaks Portuguese here (pt-BR browser) — Textos
+PASS webkit 390 the menu badge and the filter count every screen (30) — 30 · Só os que aguardam você (30)
+PASS webkit 390 the screen's strip says 12 wait here — 12 textos em português desta tela aguardam você. Aprovar os selecionados (0) Aprovar todos desta tela
+PASS webkit 390 the sheet: picking «Álbuns» closes it and opens that screen
+PASS webkit 390 «Ver mais 30 · faltam 157» brings as many rows as it says (30 → 60) — Ver mais 30 · faltam 157
+PASS webkit 390 OLD: approve one text — it leaves the waiting, the counts follow (29) — albums.empty.about · Só os que aguardam você (29)
+PASS webkit 390 OLD: approve the selected (2) — only those two — Aprovar os selecionados (2) · Só os que aguardam você (27)
+PASS webkit 390 OLD: approve all of this screen — the strip goes, the others still wait (24) — Só os que aguardam você (24)
+PASS webkit 390 «Só os que aguardam você» shows every screen that has some, grouped, in the order of the areas — 24 textos aguardam você, em 4 telas · start:6 inventory:6 shell:1 notices:2
+PASS webkit 390 no sideways scroll on the filter
+PASS webkit 390 «Abrir a tela» of a group opens that screen (the filter stays or goes: false)
+PASS webkit 390 the search groups by screen, the Painel's among them — 245 textos com «playlist», em 16 telas · start albums blend playlists savedPlaylists exportWindow spotifyWindow exportReport appleReport shell notices ui panelIdentity panelTexts panelRecipes panelSource
+PASS webkit 390 the empty search says so and offers to clear — Nenhum texto com «xilofone». A busca olha o inglês, o português e a chave, em todas as telas. Limpar a busca
+PASS webkit 390 eight texts are owned elsewhere: dashed, no «Editar», «Abrir <tela> →» — [["shell.logo.title","Abrir Identidade e marca →"],["shell.tab.title","Abrir Ícone e aba →"],["shell.phone.tabStart","Abrir Topo e menu →"],["shell.phone.tabAlbums","Abrir Topo e menu →"],["shell.phone.tabBlend","Abrir Topo e menu →"],["shell.phone.tabPlaylists","Abrir Topo e menu →"],["shell.phone.tabInventory","Abrir Topo e menu →"],["shell.phone.appName","Abrir Identidade e marca →"]]
+PASS webkit 390 Discard and Save are in the top bar; Discard throws the change away — 1 mudança não salva → Tudo salvo
+PASS webkit 390 the confirmation names the two keys and has its two buttons — 2 textos vão ao ar agora. admin.bar.discard · admin.bar.save Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva. Salvar e pôr no ar Voltar
+PASS webkit 390 a Painel text is published like any other, and the Painel speaks it at once — {"admin.bar.save":"Salvar agora"} · top bar «Salvar agora»
+PASS webkit 390 opened again, the Painel reads its own published text; nothing waits because of it — Salvar agora · Só os que aguardam você (24)
+PASS webkit 390 OLD: the conflict shows the three versions — COMO ESTAVA (o texto do código) | A OUTRA MUDANÇA (JÁ NO AR) Do outro aparelho. | A SUA Meu texto.
+PASS webkit 390 no sideways scroll with the conflict open
+PASS webkit 390 OLD: «Salvar o meu» puts mine live over the other — Meu texto.
+PASS webkit 390 no console error; Apple and Spotify never asked
+NOTE chromium 1280 the browser's Back after «Abrir … →»: Back from /admin/identity «Identidade e marca» → /start (the Painel replaces the history entry on every navigation, as on main: not a check of F101)
+NOTE chromium 390 the browser's Back after «Abrir … →»: Back from /admin/identity «Identidade e marca» → /start (the Painel replaces the history entry on every navigation, as on main: not a check of F101)
+NOTE webkit 1280 the browser's Back after «Abrir … →»: Back from /admin/identity «Identidade e marca» → /start (the Painel replaces the history entry on every navigation, as on main: not a check of F101)
+NOTE webkit 390 the browser's Back after «Abrir … →»: Back from /admin/identity «Identidade e marca» → /start (the Painel replaces the history entry on every navigation, as on main: not a check of F101)
+
+92 of 92 passed

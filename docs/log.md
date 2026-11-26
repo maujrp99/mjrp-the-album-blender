@@ -3,6 +3,13 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 21:37] review — F101: reconferência visual independente de Textos, reprova por dois P2 (0 P0)
+**Branch:** claude/f101-texts-organized
+
+O juiz da F101 (um agente que não construiu) comparou «Textos» do Painel com o protótipo aprovado A2, em Chromium e WebKit, a 1280 e 390: 92 de 92 verificações passam e 808 leituras de forma batem. Veredito `fail`, `p0: 0`: duas issues P2 abertas no ramo, UAT-347 (caixas de marcar pequenas e azuis) e UAT-348 (10 px de respiro na folha do celular). Relatório: `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f101.md`; evidência: `reports/evidence/F101/recheck/`.
+
+Fora do escopo, achado na passagem e não consertado: o «Voltar» do navegador, em qualquer seção do Painel, sai do Painel (vai para `/start`), porque a navegação do Painel troca a entrada do histórico (`replace: true` em `PanelShell.tsx` e `TextsPanel.tsx`, já na `main` desde a F100). Como ver: Painel › Textos › Menu e moldura › «Abrir Identidade e marca →» › Voltar do navegador. Abrir issue é decisão do MJRP.
+
 ## [2026-11-25 21:16] review — F101: a reconferência visual independente de Textos começou
 **Branch:** claude/f101-texts-organized
 
