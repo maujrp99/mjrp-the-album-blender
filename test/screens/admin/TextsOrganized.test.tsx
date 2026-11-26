@@ -6,8 +6,10 @@
  */
 import { describe, it, expect, afterEach } from 'vitest'
 import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
-import { arrange, toKitValues, type Dict } from '../../../public/js/screens/admin/model'
-import { AREAS, screenOf } from '../../../public/js/screens/admin/textsMap'
+import { admin as adminEn } from '../../../public/js/i18n/en/admin.js'
+import { admin as adminPt } from '../../../public/js/i18n/pt/admin.js'
+import { arrange, bornApproved, isPending, toKitValues, type Dict } from '../../../public/js/screens/admin/model'
+import { AREAS, PANEL_SCREENS, knownPanelParts, screenNameKey, screenOf } from '../../../public/js/screens/admin/textsMap'
 import { renderScreen, type RenderedScreen } from '../../support/renderScreen'
 import { panelProps, stored, type, type PropsOptions } from './support'
 
@@ -228,5 +230,75 @@ describe('on the phone, the list opens in a sheet (the button is drawn always an
         await click('.tx-pick')
         await click('[data-sheet]')
         expect(app.querySelector('[data-sheet]')).toBeNull()
+    })
+})
+
+describe('the texts of the Painel itself, in «Texts» (REQ-02; TXT-08)', () => {
+    const OWN_EN = adminEn as Record<string, string>
+    const OWN_PT = adminPt as Record<string, string>
+    const own = () => stored({ sources: { code: { en: { ...EN, ...OWN_EN }, pt: { ...PT, ...OWN_PT } }, published: { en: {}, pt: {} }, approved: Object.keys(PT).filter((key) => !WAITING.includes(key)) } })
+
+    it('every word of the Painel has a screen of the area «The Painel»: no part of an admin.* key falls into the frame for want of a home', () => {
+        const parts = [...new Set(Object.keys(OWN_EN).map((key) => key.split('.')[1]))]
+        expect(parts.filter((part) => !knownPanelParts().includes(part))).toEqual([])
+        expect(screenOf('admin.bar.save')).toBe('panelSave')
+        expect(screenOf('admin.source.title')).toBe('panelSource')
+        const panel = arrange(toKitValues(own().sources))[3]
+        expect(panel.screens.map((screen) => screen.id)).toEqual(Object.keys(PANEL_SCREENS))
+        expect(panel.count).toBe(Object.keys(OWN_EN).length)
+    })
+
+    it('every screen of the Painel has a name, in English and in Portuguese', () => {
+        const keys = Object.keys(PANEL_SCREENS).map(screenNameKey)
+        expect(keys.filter((key) => !OWN_EN[key] || !OWN_PT[key])).toEqual([])
+        expect(OWN_PT[screenNameKey('panelMenu')]).toBe('Topo e menu')
+        expect(OWN_PT[screenNameKey('panelSave')]).toBe('Salvar, confirmar e conflito')
+    })
+
+    it('they are born approved: none waits for the owner, whatever the list of approvals holds (the decision of the plan)', () => {
+        const values = toKitValues({ code: { en: OWN_EN, pt: OWN_PT }, published: { en: {}, pt: {} }, approved: [] })
+        expect(Object.keys(values).length).toBeGreaterThan(800)
+        expect(Object.keys(values).filter((key) => isPending(values, key))).toEqual([])
+        expect(bornApproved('admin.bar.save')).toBe(true)
+        expect(bornApproved('albums.title')).toBe(false)
+        // a text of the site still waits by the old rule, beside them
+        expect(arrange(toKitValues(own().sources)).map((area) => area.waiting)).toEqual([2, 0, 1, 0])
+    })
+
+    it('the area «The Painel» is in the list, folded, marked «new», and counts no text as waiting', async () => {
+        const { app, text, click, all } = await show({ start: own() })
+        expect(text('[data-fold="panel"] > span:first-child')).toBe('The Painel new')
+        expect(app.querySelector('[data-fold="panel"]')?.getAttribute('aria-expanded')).toBe('false')
+        expect(text('[data-fold="panel"] .tx-c')).toBe(String(Object.keys(OWN_EN).length))
+        expect(app.querySelector('[data-fold="panel"] .cms-n')).toBeNull()
+        expect(text('.cms-only')).toBe(' Only the ones waiting for you (3)')
+        await click('[data-fold="panel"]')
+        expect(all('.tx-list [data-area="panel"] [data-screen] > span:first-child')).toEqual([
+            'Menu and frame of the Painel', 'Overview', 'Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts',
+            'Save, confirm and conflict', 'Crate', 'Blend recipes', 'Ranking source, with AI', 'Switches', 'Editor and pieces of the Painel',
+        ])
+    })
+
+    it('a text of the Painel is a row like the others: «live», «Edit», no approval; changed and saved, it goes to the published texts', async () => {
+        const { app, click, text, act, props } = await show({ start: own(), screen: 'panelSave' })
+        expect(text('[data-screen-head="panelSave"] h2')).toBe('Save, confirm and conflict')
+        expect(text('[data-screen-head="panelSave"] p')).toMatch(/^The Painel · \d+ texts$/)
+        expect(text('[data-key="admin.bar.save"] [data-cell="pt"] .cms-text')).toBe(OWN_PT['admin.bar.save'])
+        expect(text('[data-key="admin.bar.save"] [data-tag="live"]')).toBe('live')
+        expect(app.querySelector('[data-key="admin.bar.save"] [data-act="approve"]')).toBeNull()
+        expect(app.querySelector('.cms-bulk')).toBeNull()
+        await click('[data-key="admin.bar.save"] [data-act="edit"]')
+        await act(() => type(app.querySelector('[data-key="admin.bar.save"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'Salvar agora'))
+        expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('1')
+        await click('[data-act="save"]')
+        await click('[data-act="save-confirm"]')
+        expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'admin.bar.save': 'Salvar agora' } }])
+        expect(text('[data-state="saved"]')).toContain('Saved and live')
+    })
+
+    it('the search finds a word of the Painel beside the words of the site, each on its own screen', async () => {
+        const { all, search } = await show({ start: own() })
+        await search('Discard')
+        expect(all('.tx-gh h3')).toContain('Save, confirm and conflict')
     })
 })

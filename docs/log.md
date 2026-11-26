@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 21:05] step — F101 TASK-02: os textos do próprio Painel em Textos, nascendo aprovados
+**Branch:** claude/f101-texts-organized
+
+TASK-02 (REQ-02). Os textos do próprio Painel (`admin.*`, 883) entram em Textos, na área «O Painel», em 13 telas na ordem do menu do Painel (as 11 do protótipo mais a da fonte do ranking com IA e a de Funções, que nasceram depois dele), e se editam, salvam e conflitam como os outros. O dicionário do Painel passou a fazer parte do código que a seção lista (`panelCode.ts`), e a rota do Painel soma o inglês dele à reserva do leitor do site (`extendPublishedReserve(adminEn)`): o Painel fala o que foi publicado para um texto dele; para quem visita o site a chave segue desconhecida e é ignorada. **Decisão sobre «aguardando você»** (no plano): os textos do Painel nascem aprovados, por uma regra do modelo (`bornApproved`), sem gravar nada no banco; o custo é que um texto novo do Painel escrito por um agente também não passa pela fila. Nenhuma regra nova do banco. Testes: `test/screens/admin/TextsOrganized.test.tsx` (a área, os nomes, o nascer aprovado, editar e salvar), `test/services/content/panelTextsPublished.test.js`, `test/screens/admin/panelCode.test.ts`; as pastas tocadas passaram (780 testes).
+
 ## [2026-11-25 20:55] step — F101 TASK-01: a navegação de Textos por área, no lugar das pílulas
 **Branch:** claude/f101-texts-organized
 

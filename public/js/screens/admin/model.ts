@@ -6,7 +6,7 @@
  * Pure: no React, no Firebase, no `t()`. The published layer wins over the code's, as on the site.
  */
 import { changedKeys, stateOf, textOf, withText, type KitText, type KitValues } from '../../ui/admin-kit/index'
-import { AREAS, REST_AREA, screenOf } from './textsMap'
+import { AREAS, OWN_PREFIX, REST_AREA, screenOf } from './textsMap'
 
 export { screenOf } from './textsMap'
 
@@ -35,13 +35,21 @@ export function allKeys(sources: Sources): string[] {
     return [...new Set([...Object.keys(sources.code.en), ...orphans])]
 }
 
+/**
+ * A text that is born approved (F101, REQ-02): the Painel's own words. «Aguardando você» is for the Portuguese of the SITE an
+ * agent proposed and the owner has not approved; the Painel is the owner's own tool, read by him alone, and its texts would
+ * otherwise all enter the queue at once and bury the two or three that do wait. He changes any of them in «Textos» like the
+ * others; none asks for an approval. Nothing is written to the database for it (the decision and its cost: the plan of F101).
+ */
+export const bornApproved = (key: string): boolean => key.startsWith(OWN_PREFIX)
+
 /** The dictionaries as the kit's pairs: `{ key: { en, pt, state? } }`. */
 export function toKitValues(sources: Sources): KitValues {
     const approved = new Set(sources.approved)
     const values: KitValues = {}
     for (const key of allKeys(sources)) {
         const pair: KitText = { en: layered(sources, 'en', key), pt: layered(sources, 'pt', key) }
-        if (pair.pt && !approved.has(key)) pair.state = PENDING
+        if (pair.pt && !approved.has(key) && !bornApproved(key)) pair.state = PENDING
         values[key] = pair
     }
     return values

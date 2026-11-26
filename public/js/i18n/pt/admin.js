@@ -379,6 +379,11 @@ export const admin = {
     'admin.screens.exportReport': "Relatórios de exportação (os dois serviços)",
     'admin.screens.ask': "Perguntas e confirmações",
     'admin.screens.ui': "Peças comuns",
+    // F101: the screens of the Painel itself that its menu does not name (the others take the name of the menu)
+    'admin.screens.panelFrame': "Menu e moldura do Painel",
+    'admin.screens.panelSave': "Salvar, confirmar e conflito",
+    'admin.screens.panelSource': "Fonte do ranking, com IA",
+    'admin.screens.panelKit': "Editor e peças do Painel",
     'admin.kit.saved': "Tudo salvo",
     'admin.kit.unsaved': "{count} mudanças não salvas",
     'admin.kit.unsavedOne': "1 mudança não salva",

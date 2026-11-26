@@ -380,6 +380,11 @@ export const admin = {
     'admin.screens.exportReport': "Export reports (both services)",
     'admin.screens.ask': "Questions and confirmations",
     'admin.screens.ui': "Shared pieces",
+    // F101: the screens of the Painel itself that its menu does not name (the others take the name of the menu)
+    'admin.screens.panelFrame': "Menu and frame of the Painel",
+    'admin.screens.panelSave': "Save, confirm and conflict",
+    'admin.screens.panelSource': "Ranking source, with AI",
+    'admin.screens.panelKit': "Editor and pieces of the Painel",
     'admin.kit.saved': "All saved",
     'admin.kit.unsaved': "{count} changes not saved",
     'admin.kit.unsavedOne': "1 change not saved",
