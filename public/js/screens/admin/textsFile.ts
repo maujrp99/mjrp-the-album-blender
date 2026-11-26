@@ -18,7 +18,7 @@
  * asking («changed on both sides»).
  */
 import { textOf, type KitValues } from '../../ui/admin-kit/index'
-import { LOCALES, screenOf, type Locale } from './model'
+import { LOCALES, dictionaryAreaOf, type Locale } from './model'
 
 export const FILE_MARK = '<!-- album-blender-texts v1 -->'
 export const FILE_NAME = 'album-blender-texts.md'
@@ -37,8 +37,8 @@ export function writeTextsFile(values: KitValues): string {
     const base: Record<string, [string, string]> = {}
     let screen = ''
     for (const key of Object.keys(values)) {
-        if (screenOf(key) !== screen) {
-            screen = screenOf(key)
+        if (dictionaryAreaOf(key) !== screen) {
+            screen = dictionaryAreaOf(key)
             lines.push(`## ${screen}`, '')
         }
         lines.push(`### ${key}`, ...LOCALES.map((locale) => `- ${locale}: ${JSON.stringify(textOf(values, key, locale))}`), '')

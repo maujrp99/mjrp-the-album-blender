@@ -13,7 +13,8 @@ import { APPROVED_ID, contentStore, type ContentRepository } from '../../../publ
 import { albumBlenderPorts, failureOf, hrefOf, kitTexts, locationOf, routerNavigation } from '../../../public/js/screens/admin/kitPorts'
 import { installLeaveGuard } from '../../../public/js/screens/admin/leaveGuard'
 import { richTexts } from '../../../public/js/screens/admin/richTexts'
-import { editsOf, pendingOf, screensOf, toKitValues, unsavedKeys, visibleKeys, withEdit, type Sources } from '../../../public/js/screens/admin/model'
+import { arrange, editsOf, foundIn, screensOf, toKitValues, unsavedKeys, withEdit, type Sources } from '../../../public/js/screens/admin/model'
+import { screenNameKey } from '../../../public/js/screens/admin/textsMap'
 import { bodyOf, reasonOf, translateText } from '../../../public/js/screens/admin/translate'
 import { forSave, invalidEdits, saveAll } from '../../../public/js/screens/admin/usePanel'
 import { SKIN_TOKENS } from '../../../public/js/ui/admin-kit/index'
@@ -45,12 +46,15 @@ describe('the dictionaries as the pairs of the kit', () => {
         expect(unsavedKeys(saved, withEdit(values, 'albums.title', 'pt', 'Álbuns'))).toEqual(['blend.title'])
     })
 
-    it('counts what waits by screen, and a search looks at every screen', () => {
+    it('counts what waits by screen, in the order of the areas, and a search looks at every screen (F101)', () => {
         const values = toKitValues(sources({ approved: ['albums.title'] }))
-        expect(screensOf(values)).toEqual([{ id: 'albums', waiting: 1 }, { id: 'blend', waiting: 1 }, { id: 'start', waiting: 1 }])
-        expect(pendingOf(values, 'albums')).toEqual(['albums.count'])
-        expect(visibleKeys(values, { screen: 'albums', query: '', onlyPending: true })).toEqual(['albums.count'])
-        expect(visibleKeys(values, { screen: 'albums', query: 'MISTURA', onlyPending: false })).toEqual(['blend.title'])
+        // «Criar» comes before «Álbuns» and «Mistura»: the order of the app's menu, not the dictionary's
+        expect(screensOf(values)).toEqual([{ id: 'start', waiting: 1 }, { id: 'albums', waiting: 1 }, { id: 'blend', waiting: 1 }])
+        const areas = arrange(values)
+        const found = (query: string, onlyPending: boolean) => foundIn(areas, values, { query, onlyPending }).map((group) => [group.screen.id, group.keys])
+        expect(found('', true)).toEqual([['start', ['start.lead']], ['albums', ['albums.count']], ['blend', ['blend.title']]])
+        expect(found('MISTURA', false)).toEqual([['blend', ['blend.title']]])
+        expect(found('', false)).toEqual([])
     })
 })
 
@@ -205,8 +209,8 @@ describe('every screen the Painel can show has a name (the second judge of 2026-
     it('in English and in Portuguese: the ids come from the dictionaries the Painel lists, never from a hand list', () => {
         const ids = screensOf(toKitValues({ code: { en: siteEn, pt: sitePt }, published: { en: {}, pt: {} }, approved: [] })).map((screen) => screen.id)
         expect(ids.length).toBeGreaterThan(10)
-        expect(ids.filter((id) => !adminEn[`admin.screens.${id}` as keyof typeof adminEn])).toEqual([])
-        expect(ids.filter((id) => !adminPt[`admin.screens.${id}` as keyof typeof adminPt])).toEqual([])
+        expect(ids.filter((id) => !adminEn[screenNameKey(id) as keyof typeof adminEn])).toEqual([])
+        expect(ids.filter((id) => !adminPt[screenNameKey(id) as keyof typeof adminPt])).toEqual([])
     })
 })
 

@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 20:55] step — F101 TASK-01: a navegação de Textos por área, no lugar das pílulas
+**Branch:** claude/f101-texts-organized
+
+TASK-01 (REQ-01). A seção Textos do Painel deixa a fileira de pílulas e passa a ter a lista das telas por área ao lado dos textos, no formato do índice (o protótipo A2 aprovado): quatro áreas, cada tela com um ponto, o nome, o que aguarda e o total; a área sem a tela aberta e sem nada aguardando fica dobrada. A tela aberta ganha o cabeçalho (nome, área, quantos textos, quantos aguardam) e mostra as primeiras 30 linhas com «Ver mais». A busca e «só os que aguardam você» passam a olhar todas as telas e respondem agrupadas por tela, com «N de M», a aprovação por tela e «Abrir a tela». No celular a lista abre na folha «Escolha a tela». O mapa das áreas e das telas é `public/js/screens/admin/textsMap.ts`; o modelo (`arrange`, `foundIn`) está em `model.ts`; a navegação em `TextsNav.tsx`. O plano da F101 foi escrito, com a decisão sobre o estado «aguardando você». Testes: `test/screens/admin/TextsOrganized.test.tsx` e os de Textos ajustados. A suíte inteira rodou com uma falha (um id montado na hora, que o teste do Tailwind recusa; corrigido) e as pastas tocadas passaram de novo (730 testes). A prova no navegador vem depois das três tasks.
+
 ## [2026-11-25 20:41] decision — F101: o protótipo A2 de Textos aprovado; as regras do banco da F99 e da F93 publicadas
 **Branch:** main
 

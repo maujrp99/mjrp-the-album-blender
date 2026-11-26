@@ -1,0 +1,232 @@
+/**
+ * F101 (REQ-01 to REQ-03; the approved prototype A2, design/proposals/f101-texts/option-a2-side-list-b-index.html): «Textos»
+ * organized. The screens are found by area, in a list beside the texts drawn as the kit's index, in place of the row of
+ * pills; the search and «só os que aguardam você» look at every screen and answer grouped by screen; a screen shows its
+ * first 30 texts; on the phone the list opens in a sheet.
+ */
+import { describe, it, expect, afterEach } from 'vitest'
+import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
+import { arrange, toKitValues, type Dict } from '../../../public/js/screens/admin/model'
+import { AREAS, screenOf } from '../../../public/js/screens/admin/textsMap'
+import { renderScreen, type RenderedScreen } from '../../support/renderScreen'
+import { panelProps, stored, type, type PropsOptions } from './support'
+
+let open: RenderedScreen | null = null
+afterEach(async () => { await open?.leave(); open = null })
+
+/** A site with texts on screens of three areas, and 35 on one screen. */
+const many = Object.fromEntries(Array.from({ length: 35 }, (_, index) => [`inventory.row${index + 1}`, `Row ${index + 1}`]))
+const EN: Dict = {
+    'albums.title': 'Albums', 'albums.count': '{count} albums', 'blend.title': 'Blend', 'start.lead': 'Create a playlist',
+    'exportWindow.title': 'Export the playlist', 'shell.menu.open': 'Open the menu', 'notices.saved': 'Playlist saved', ...many,
+}
+const PT: Dict = {
+    'albums.title': 'Álbuns', 'albums.count': '{count} álbuns', 'blend.title': 'Mistura', 'start.lead': 'Crie uma playlist',
+    'exportWindow.title': 'Exportar a playlist', 'shell.menu.open': 'Abrir o menu', 'notices.saved': 'Playlist salva',
+    ...Object.fromEntries(Object.keys(many).map((key, index) => [key, `Linha ${index + 1}`])),
+}
+/** Everything approved but the two of «Álbuns» and one of «Avisos». */
+const WAITING = ['albums.title', 'albums.count', 'notices.saved']
+const site = (approved = Object.keys(PT).filter((key) => !WAITING.includes(key))) => stored({ sources: { code: { en: EN, pt: PT }, published: { en: {}, pt: {} }, approved } })
+
+async function show(options: PropsOptions = {}) {
+    const props = panelProps({ start: site(), ...options })
+    open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
+    const app = open.app
+    const act = open.act
+    const click = (selector: string) => act(() => { (app.querySelector(selector) as HTMLElement).click() })
+    const text = (selector: string) => app.querySelector(selector)?.textContent ?? ''
+    const all = (selector: string) => [...app.querySelectorAll(selector)].map((el) => el.textContent ?? '')
+    const keys = () => [...app.querySelectorAll('.cms-row')].map((row) => row.getAttribute('data-key'))
+    const search = (query: string) => act(() => type(app.querySelector('#cms-q') as HTMLInputElement, query))
+    return { props, app, act, click, text, all, keys, search }
+}
+
+describe('the texts by area and screen, in the order the owner reads them (the model)', () => {
+    it('the areas come in their order, each with its screens in the order of the app, the keys in the order of the dictionary', () => {
+        const areas = arrange(toKitValues(site().sources))
+        expect(areas.map((area) => [area.id, area.screens.map((screen) => screen.id)])).toEqual([
+            ['app', ['start', 'albums', 'blend', 'inventory']], ['export', ['exportWindow']], ['common', ['shell', 'notices']], ['panel', []],
+        ])
+        expect(areas[0].screens[1]).toEqual({ id: 'albums', area: 'app', keys: ['albums.title', 'albums.count'], waiting: 2 })
+        expect(areas.map((area) => [area.count, area.waiting])).toEqual([[39, 2], [1, 0], [2, 1], [0, 0]])
+    })
+
+    it('a screen the map does not place is never lost: it goes to the end of «On every screen»', () => {
+        const values = toKitValues({ code: { en: { ...EN, 'brandNew.title': 'New' }, pt: PT }, published: { en: {}, pt: { 'gone.text': 'Sumiu' } }, approved: [] })
+        expect(arrange(values)[2].screens.map((screen) => screen.id)).toEqual(['shell', 'notices', 'brandNew', 'gone'])
+        expect(arrange(values).reduce((sum, area) => sum + area.count, 0)).toBe(Object.keys(values).length)
+    })
+
+    it('no screen is in two areas, and a key of the site is of the screen its first part names', () => {
+        const placed = AREAS.flatMap((area) => area.screens)
+        expect(new Set(placed).size).toBe(placed.length)
+        expect(screenOf('albums.card.title')).toBe('albums')
+    })
+})
+
+describe('the list of the screens beside the texts, in place of the pills (TXT-01)', () => {
+    it('one block per area, each screen with how many texts it has and how many wait; the pills are gone', async () => {
+        const { app, text, all } = await show()
+        expect(app.querySelector('.cms-screens, .cms-chip')).toBeNull()
+        expect(app.querySelector('nav.tx-list.ix')?.getAttribute('aria-label')).toBe('Screen')
+        expect(all('.tx-list .tx-fold > span:first-child')).toEqual(['Screens of the app', 'Export', 'On every screen'])
+        expect(all('.tx-list [data-area="app"] [data-screen] > span:first-child')).toEqual(['Create', 'Albums', 'Blend', 'Inventory'])
+        expect(text('.tx-list [data-screen="albums"] .cms-n')).toBe('2')
+        expect(text('.tx-list [data-screen="albums"] .tx-c')).toBe('2')
+        expect(text('.tx-list [data-screen="inventory"] .tx-c')).toBe('35')
+        expect(app.querySelector('.tx-list [data-screen="inventory"] .cms-n')).toBeNull()
+        expect(text('.tx-legend')).toBe('on the right, how many texts the screen has · 2 how many wait for you')
+    })
+
+    it('the screen on view is marked; an area with neither it nor something waiting folds to one line with its total, and opens by a touch', async () => {
+        const { app, click, text } = await show()
+        expect(app.querySelector('.tx-list [aria-current="true"]')?.getAttribute('data-screen')).toBe('albums')
+        expect(app.querySelector('[data-fold="export"]')?.getAttribute('aria-expanded')).toBe('false')
+        expect(text('[data-fold="export"] .tx-c')).toBe('1')
+        expect(app.querySelector('.tx-list [data-screen="exportWindow"]')).toBeNull()
+        // «On every screen» is open: one of its texts waits
+        expect(app.querySelector('[data-fold="common"]')?.getAttribute('aria-expanded')).toBe('true')
+        await click('[data-fold="export"]')
+        expect(app.querySelector('.tx-list [data-screen="exportWindow"]')).not.toBeNull()
+        await click('[data-fold="app"]')
+        expect(app.querySelector('.tx-list [data-screen="albums"]')).toBeNull()
+        expect(text('[data-fold="app"] .cms-n')).toBe('2')
+    })
+
+    it('a touch on a screen opens its texts, with its name, its area and its counts, and writes the address', async () => {
+        const { click, text, keys, props } = await show()
+        expect(text('[data-screen-head="albums"] h2')).toBe('Albums')
+        expect(text('[data-screen-head="albums"] p')).toBe('Screens of the app · 2 texts · 2 wait for you')
+        await click('.tx-list [data-screen="notices"]')
+        expect(keys()).toEqual(['notices.saved'])
+        expect(text('[data-screen-head="notices"] p')).toBe('On every screen · 1 text · 1 waits for you')
+        expect(props.went).toEqual([{ path: 'texts', itemId: 'notices', replace: true }])
+        await click('.tx-list [data-screen="blend"]')
+        expect(text('[data-screen-head="blend"] p')).toBe('Screens of the app · 1 text')
+    })
+
+    it('with no screen in the address, the first of the list opens: «Create»', async () => {
+        const { text } = await show({ screen: '' })
+        expect(text('[data-screen-head] h2')).toBe('Create')
+    })
+})
+
+describe('a long screen shows its first 30 texts (TXT-11)', () => {
+    it('«See more» says how many come and how many are left, and brings them', async () => {
+        const { click, keys, text, app } = await show({ screen: 'inventory' })
+        expect(keys().length).toBe(30)
+        expect(text('[data-act="more"]')).toBe('See 5 more · 5 left')
+        await click('[data-act="more"]')
+        expect(keys().length).toBe(35)
+        expect(app.querySelector('[data-act="more"]')).toBeNull()
+    })
+})
+
+describe('«only the ones waiting for you» looks at every screen (TXT-03)', () => {
+    it('counts what waits on all the screens, and shows it grouped by screen, in the order of the areas', async () => {
+        const { app, click, text, all, keys } = await show({ screen: 'blend' })
+        expect(text('.cms-only')).toBe(' Only the ones waiting for you (3)')
+        await click('.cms-only input')
+        expect(text('.tx-sum')).toBe('3 texts wait for you, on 2 screens')
+        expect([...app.querySelectorAll('[data-group]')].map((group) => group.getAttribute('data-group'))).toEqual(['albums', 'notices'])
+        expect(all('.tx-gh h3')).toEqual(['Albums', 'Notices'])
+        expect(text('[data-group="notices"] .tx-gh .tx-c')).toBe('On every screen · 1 of 1')
+        expect(keys()).toEqual(['albums.title', 'albums.count', 'notices.saved'])
+        expect(app.querySelector('[data-screen-head]')).toBeNull()
+    })
+
+    it('the list says how many the filter found on each screen, and dims the ones with none without moving them', async () => {
+        const { app, click, text, all } = await show({ screen: 'blend' })
+        await click('.cms-only input')
+        expect(text('.tx-legend')).toBe('on the right, how many texts this list found on each screen')
+        expect(all('.tx-list [data-area="app"] [data-screen]')).toEqual(['Create0', 'Albums2', 'Blend0', 'Inventory0'])
+        expect(app.querySelector('.tx-list [data-screen="blend"]')?.className).toBe('dim')
+        expect(app.querySelector('.tx-list [data-screen="albums"]')?.className).toBe('')
+        expect(app.querySelector('.tx-list [aria-current]')).toBeNull()
+    })
+
+    it('each group approves its own: the selected ones, or all of that screen', async () => {
+        const { app, click, props, text } = await show({ screen: 'blend' })
+        await click('.cms-only input')
+        expect(app.querySelector('[data-group="albums"] [data-act="approve-selected"]')?.hasAttribute('disabled')).toBe(true)
+        await click('[data-group="notices"] [data-act="approve-screen"]')
+        expect(props.store.approved.at(-1)).toContain('notices.saved')
+        expect(props.store.approved.at(-1)).not.toContain('albums.title')
+        expect(app.querySelector('[data-group="notices"]')).toBeNull()
+        expect(text('.cms-only')).toBe(' Only the ones waiting for you (2)')
+        await click('[data-key="albums.count"] .cms-chk input')
+        await click('[data-group="albums"] [data-act="approve-selected"]')
+        expect(props.store.approved.at(-1)).toContain('albums.count')
+        expect(text('.tx-sum')).toBe('1 text waits for you, on 1 screen')
+    })
+
+    it('a touch on a screen of the list opens it and leaves the filter', async () => {
+        const { app, click, keys } = await show({ screen: 'blend' })
+        await click('.cms-only input')
+        await click('[data-group="albums"] [data-act="open-screen"]')
+        expect((app.querySelector('.cms-only input') as HTMLInputElement).checked).toBe(false)
+        expect(keys()).toEqual(['albums.title', 'albums.count'])
+    })
+})
+
+describe('the search answers grouped by screen (TXT-02)', () => {
+    it('says how many texts on how many screens, «N of M» by screen, and six rows of each before «See more»', async () => {
+        const { text, all, keys, search, click } = await show()
+        await search('playlist')
+        expect(text('.tx-sum')).toBe('3 texts with «playlist», on 3 screens')
+        expect(all('.tx-gh h3')).toEqual(['Create', 'Export window', 'Notices'])
+        expect(text('[data-group="start"] .tx-gh .tx-c')).toBe('Screens of the app · 1 of 1')
+        await search('linha')
+        expect(text('.tx-sum')).toBe('35 texts with «linha», on 1 screen')
+        expect(text('[data-group="inventory"] .tx-gh .tx-c')).toBe('Screens of the app · 35 of 35')
+        expect(keys().length).toBe(6)
+        expect(text('[data-group="inventory"] [data-act="more"]')).toBe('See 6 more · 29 left')
+        await click('[data-group="inventory"] [data-act="more"]')
+        expect(keys().length).toBe(12)
+    })
+
+    it('«Open the screen» leaves the search for the whole screen; a search with nothing says so and clears', async () => {
+        const { app, click, text, keys, search } = await show()
+        await search('salva')
+        await click('[data-group="notices"] [data-act="open-screen"]')
+        expect((app.querySelector('#cms-q') as HTMLInputElement).value).toBe('')
+        expect(keys()).toEqual(['notices.saved'])
+        await search('xilofone')
+        expect(text('[data-empty="search"] b')).toBe('No text with «xilofone».')
+        await click('[data-empty="search"] button')
+        expect(keys()).toEqual(['notices.saved'])
+    })
+})
+
+describe('on the phone, the list opens in a sheet (the button is drawn always and shown by the skin under 960 px)', () => {
+    it('the button says the area and the screen; the sheet has every area open, and a touch on a screen opens it and closes the sheet', async () => {
+        const { app, click, text, all, keys } = await show()
+        expect(text('.tx-pick small')).toBe('Screen · Screens of the app')
+        expect(text('.tx-pick b')).toBe('Albums')
+        expect(app.querySelector('[data-sheet]')).toBeNull()
+        await click('.tx-pick')
+        const sheet = app.querySelector('[data-sheet] [role="dialog"]')
+        expect(sheet?.getAttribute('aria-label')).toBe('Pick the screen')
+        expect(sheet?.getAttribute('aria-modal')).toBe('true')
+        expect(all('[data-sheet] .tx-fold[aria-expanded="true"] > span:first-child')).toEqual(['Screens of the app', 'Export', 'On every screen'])
+        expect(document.activeElement?.getAttribute('data-act')).toBe('sheet-close')
+        await click('[data-sheet] [data-screen="exportWindow"]')
+        expect(app.querySelector('[data-sheet]')).toBeNull()
+        expect(keys()).toEqual(['exportWindow.title'])
+    })
+
+    it('«Close», Escape and a touch outside close it, and the focus goes back to the button', async () => {
+        const { app, click, act } = await show()
+        await click('.tx-pick')
+        await click('[data-act="sheet-close"]')
+        expect(app.querySelector('[data-sheet]')).toBeNull()
+        expect(document.activeElement?.className).toBe('tx-pick')
+        await click('.tx-pick')
+        await act(() => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })) })
+        expect(app.querySelector('[data-sheet]')).toBeNull()
+        await click('.tx-pick')
+        await click('[data-sheet]')
+        expect(app.querySelector('[data-sheet]')).toBeNull()
+    })
+})

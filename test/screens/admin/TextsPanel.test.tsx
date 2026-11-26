@@ -114,11 +114,13 @@ describe('the texts by screen, English and Portuguese side by side', () => {
         expect(text('[data-empty="search"] b')).toBe('No text with «zzz».')
     })
 
-    it('says «nothing waiting» when every Portuguese text of the screen is approved', async () => {
-        const { app, click, text } = await show({ screen: 'blend' })
+    it('says «nothing waiting» when every Portuguese text is approved, on any screen (F101: the filter looks at all of them)', async () => {
+        const { app, click, text } = await show({ start: stored({ sources: { code: CODE, published: { en: {}, pt: {} }, approved: Object.keys(CODE.pt) } }) })
         await click('.cms-only input')
-        expect(text('[data-empty="pending"] b')).toBe('Nothing waiting for you on this screen.')
+        expect(text('[data-empty="pending"] b')).toBe('Nothing waiting for you.')
         expect(app.querySelector('.cms-bulk')).toBeNull()
+        await click('[data-empty="pending"] button')
+        expect(app.querySelectorAll('.cms-row').length).toBe(2)
     })
 
     it('marks «orphan» a published text whose key left the code, and offers no field for it', async () => {
@@ -357,6 +359,7 @@ describe('the overview of the Painel on the shell of the kit (F100, REQ-01)', ()
         await click('.ak-nav a[href="/admin"]')
         expect(app.querySelector('[data-waiting]')).not.toBeNull()
         await click('.ak-nav a[href="/admin/texts"]')
+        await click('.tx-list [data-screen="albums"]') // «Textos» opens on the first screen of the list, «Create» (F101)
         expect(app.querySelector('[data-key="albums.title"]')?.textContent).toContain('Records')
     })
 })

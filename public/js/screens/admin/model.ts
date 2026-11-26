@@ -6,6 +6,9 @@
  * Pure: no React, no Firebase, no `t()`. The published layer wins over the code's, as on the site.
  */
 import { changedKeys, stateOf, textOf, withText, type KitText, type KitValues } from '../../ui/admin-kit/index'
+import { AREAS, REST_AREA, screenOf } from './textsMap'
+
+export { screenOf } from './textsMap'
 
 export type Locale = 'en' | 'pt'
 export type Dict = Record<string, string>
@@ -66,37 +69,64 @@ export function withEdit(values: KitValues, key: string, locale: Locale, text: s
     return withText(values, key, locale, text)
 }
 
-/** The screen (the dictionary's area) a key belongs to: `albums.card.title` is of `albums`. */
-export const screenOf = (key: string): string => key.split('.')[0] ?? ''
+/** The area of the dictionary a key is written in (its first part): the sections of the file of texts follow it. */
+export const dictionaryAreaOf = (key: string): string => key.split('.')[0] ?? ''
 
-/** The screens, in the dictionary's order, with how many Portuguese texts of each wait for the owner. */
-export function screensOf(values: KitValues): Array<{ id: string; waiting: number }> {
-    const screens = new Map<string, number>()
+/** A screen of «Textos» with what it holds: its keys in the dictionary's order and how many Portuguese texts wait. */
+export interface ScreenEntry { id: string; area: string; keys: string[]; waiting: number }
+/** An area with its screens (only the ones that hold a text), and the sums of the area. */
+export interface AreaEntry { id: string; screens: ScreenEntry[]; count: number; waiting: number }
+
+/**
+ * The texts by area and screen, in the order the owner reads them (textsMap.ts). A screen the map does not place (a new
+ * area of the dictionary, the area of an orphan) goes to the end of «Em todas as telas»: no text is ever left out.
+ */
+export function arrange(values: KitValues): AreaEntry[] {
+    const byScreen = new Map<string, string[]>()
     for (const key of Object.keys(values)) {
         const id = screenOf(key)
-        screens.set(id, (screens.get(id) ?? 0) + (isPending(values, key) ? 1 : 0))
+        const keys = byScreen.get(id)
+        if (keys) keys.push(key)
+        else byScreen.set(id, [key])
     }
-    return [...screens].map(([id, waiting]) => ({ id, waiting }))
+    const placed = new Set(AREAS.flatMap((area) => area.screens))
+    const rest = [...byScreen.keys()].filter((id) => !placed.has(id))
+    return AREAS.map((area) => {
+        const ids = area.id === REST_AREA ? [...area.screens, ...rest] : area.screens
+        const screens = ids.flatMap((id): ScreenEntry[] => {
+            const keys = byScreen.get(id)
+            return keys ? [{ id, area: area.id, keys, waiting: keys.filter((key) => isPending(values, key)).length }] : []
+        })
+        return { id: area.id, screens, count: screens.reduce((sum, screen) => sum + screen.keys.length, 0), waiting: screens.reduce((sum, screen) => sum + screen.waiting, 0) }
+    })
+}
+
+/** The screens, in the order of the areas, with how many Portuguese texts of each wait for the owner. */
+export function screensOf(values: KitValues): Array<{ id: string; waiting: number }> {
+    return arrange(values).flatMap((area) => area.screens).map(({ id, waiting }) => ({ id, waiting }))
 }
 
 const has = (text: string, query: string): boolean => text.toLowerCase().includes(query)
 
 export interface Filter {
-    screen: string
     query: string
     onlyPending: boolean
 }
 
-/** The keys of the list: with a search, of every screen (the English, the Portuguese and the key); without, of the screen. */
-export function visibleKeys(values: KitValues, filter: Filter): string[] {
-    const query = filter.query.trim().toLowerCase()
-    return Object.keys(values).filter((key) => {
-        if (query) return has(key, query) || has(textOf(values, key, 'en'), query) || has(textOf(values, key, 'pt'), query)
-        return screenOf(key) === filter.screen && (!filter.onlyPending || isPending(values, key))
-    })
-}
+/** What a list across the screens shows of one screen: the keys the search found, or the ones that wait. */
+export interface Found { screen: ScreenEntry; keys: string[] }
 
-/** The keys of a screen whose Portuguese waits. */
-export function pendingOf(values: KitValues, screen: string): string[] {
-    return Object.keys(values).filter((key) => screenOf(key) === screen && isPending(values, key))
+/**
+ * The search, or «só os que aguardam você», across every screen (F101, REQ-01): one group per screen that has something,
+ * in the order of the areas. The search wins over the filter, as it always did.
+ */
+export function foundIn(areas: readonly AreaEntry[], values: KitValues, filter: Filter): Found[] {
+    const query = filter.query.trim().toLowerCase()
+    const hit = (key: string): boolean => (query
+        ? has(key, query) || has(textOf(values, key, 'en'), query) || has(textOf(values, key, 'pt'), query)
+        : filter.onlyPending && isPending(values, key))
+    return areas.flatMap((area) => area.screens).flatMap((screen): Found[] => {
+        const keys = screen.keys.filter(hit)
+        return keys.length ? [{ screen, keys }] : []
+    })
 }

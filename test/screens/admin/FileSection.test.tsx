@@ -151,6 +151,7 @@ describe('«Texto em arquivo (.md)» in the Painel (F100, REQ-04)', () => {
     it('with a change not saved in the Painel the file cannot be sent: save or discard first', async () => {
         const { app, act, click } = await show()
         await click('.ak-nav a[href="/admin/texts"]')
+        await click('.tx-list [data-screen="albums"]') // «Textos» opens on the first screen of the list, «Create» (F101)
         await click('[data-key="albums.title"] [data-act="edit"]')
         await act(() => type(app.querySelector('[data-key="albums.title"] [data-lang="en"] input.ak-input') as HTMLInputElement, 'Records'))
         await click('.ak-nav a[href="/admin/file"]')

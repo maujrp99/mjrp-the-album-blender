@@ -1,5 +1,5 @@
 # Tasks — Feature F101: Os Textos do Painel organizados, com os textos do próprio admin e do menu · Plan: [[plan]]
-**Approved**: pendente (em esboço)
+**Approved**: o protótipo A2, pelo MJRP em 2026-11-25 20:41
 
 ## Pre-Implementation
 - [x] a rodada de protótipo da seção Textos, com opções num comparador (`mjrp-designing-ui`), e a crítica de UX antes de ir ao MJRP · evidência: design/proposals/f101-texts/compare.html; reports/audits/2026-11-25-f101-texts-ux-audit.md, reports/audits/2026-11-25-f101-texts-a2-ux-audit.md
@@ -7,7 +7,7 @@
 - [x] o MJRP põe a F101 na ordem · evidência: commit c7285a8 (priority.md, Human-prioritized)
 
 ## Implementation
-- [ ] TASK-01 a navegação de Textos com hierarquia, no lugar das pílulas · implements:: REQ-01
+- [x] TASK-01 a navegação de Textos com hierarquia, no lugar das pílulas · implements:: REQ-01 · evidência: test/screens/admin/TextsOrganized.test.tsx
 - [ ] TASK-02 os textos do próprio Painel em Textos · implements:: REQ-02
 - [ ] TASK-03 os textos do menu e da moldura em Textos, com um dono só para cada texto · implements:: REQ-03
 
