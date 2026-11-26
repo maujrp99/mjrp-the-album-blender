@@ -9,7 +9,11 @@ import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/Pa
 import { admin as adminEn } from '../../../public/js/i18n/en/admin.js'
 import { admin as adminPt } from '../../../public/js/i18n/pt/admin.js'
 import { arrange, bornApproved, isPending, toKitValues, type Dict } from '../../../public/js/screens/admin/model'
-import { AREAS, PANEL_SCREENS, knownPanelParts, screenNameKey, screenOf } from '../../../public/js/screens/admin/textsMap'
+import { AREAS, OWNED, PANEL_SCREENS, knownPanelParts, screenNameKey, screenOf } from '../../../public/js/screens/admin/textsMap'
+import { NAME_KEYS } from '../../../public/js/screens/admin/IdentitySection'
+import { STOP_KEYS } from '../../../public/js/screens/admin/MenuSection'
+import { TAB_TITLE } from '../../../public/js/screens/admin/TabSection'
+import { en as siteEn } from '../../../public/js/i18n/en/index.js'
 import { renderScreen, type RenderedScreen } from '../../support/renderScreen'
 import { panelProps, stored, type, type PropsOptions } from './support'
 
@@ -300,5 +304,66 @@ describe('the texts of the Painel itself, in «Texts» (REQ-02; TXT-08)', () => 
         const { all, search } = await show({ start: own() })
         await search('Discard')
         expect(all('.tx-gh h3')).toContain('Save, confirm and conflict')
+    })
+})
+
+describe('one owner per text: the texts of the menu and of the frame with a screen of their own (REQ-03; TXT-09, TXT-10)', () => {
+    const MENU_EN: Dict = { ...EN, 'shell.phone.tabBlend': 'Blend', 'shell.tab.title': 'The Album Blender', 'shell.logo.title': 'The Album Blender', 'shell.phone.appName': 'The Album Blender', 'admin.menu.order.title': 'The order of the menu' }
+    const MENU_PT: Dict = { ...PT, 'shell.phone.tabBlend': 'Mistura', 'shell.tab.title': 'The Album Blender', 'shell.logo.title': 'The Album Blender', 'shell.phone.appName': 'The Album Blender', 'admin.menu.order.title': 'A ordem do menu' }
+    const menu = (approved = Object.keys(MENU_PT).filter((key) => key !== 'shell.phone.tabBlend')) => stored({ sources: { code: { en: MENU_EN, pt: MENU_PT }, published: { en: {}, pt: {} }, approved } })
+
+    it('the list of the owned texts is exactly what «Top and menu», «Icon and tab» and «Identity and brand» edit, and every one is a text of the site', () => {
+        const edited = { ...Object.fromEntries(STOP_KEYS.map((key) => [key, 'menu'])), [TAB_TITLE]: 'tab', ...Object.fromEntries(NAME_KEYS.map((key) => [key, 'identity'])) }
+        expect(OWNED).toEqual(edited)
+        expect(Object.keys(OWNED).length).toBe(8)
+        expect(Object.keys(OWNED).filter((key) => !(key in siteEn))).toEqual([])
+        expect(Object.keys(OWNED).filter((key) => screenOf(key) !== 'shell')).toEqual([])
+    })
+
+    it('its row says where it changes and sends there, with no «Edit» and no field; a text of the same screen with no owner is edited as before', async () => {
+        const { app, text, click, props } = await show({ start: menu(), screen: 'shell' })
+        const row = '[data-key="shell.phone.tabBlend"]'
+        expect(app.querySelector(row)?.className).toBe('cms-row owned')
+        expect(text(`${row} [data-tag="owned"]`)).toBe('changes in Top and menu')
+        expect(text(`${row} [data-act="open-owner"]`)).toBe('Open Top and menu →')
+        expect(app.querySelector(`${row} [data-act="edit"]`)).toBeNull()
+        expect(text('[data-key="shell.tab.title"] [data-tag="owned"]')).toBe('changes in Icon and tab')
+        expect(text('[data-key="shell.logo.title"] [data-act="open-owner"]')).toBe('Open Identity and brand →')
+        expect(text('[data-key="shell.phone.appName"] [data-tag="owned"]')).toBe('changes in Identity and brand')
+        expect(app.querySelector('[data-key="shell.menu.open"]')?.className).toBe('cms-row')
+        expect(app.querySelector('[data-key="shell.menu.open"] [data-act="edit"]')).not.toBeNull()
+        await click(`${row} [data-act="open-owner"]`)
+        expect(props.went.at(-1)).toEqual({ path: 'menu', replace: true })
+        expect(app.querySelector('.cms')?.getAttribute('data-section')).toBe('menu')
+        // there, and only there, it is a field
+        expect(app.querySelector('[data-field="shell.phone.tabBlend"] [data-lang="pt"] input.ak-input')).not.toBeNull()
+    })
+
+    it('the approval of its Portuguese stays in «Texts»', async () => {
+        const { app, click, text, props } = await show({ start: menu(), screen: 'shell' })
+        expect(text('[data-key="shell.phone.tabBlend"] [data-tag="pending"]')).toBe('waiting for you')
+        await click('[data-key="shell.phone.tabBlend"] [data-act="approve"]')
+        expect(props.store.approved.at(-1)).toContain('shell.phone.tabBlend')
+        expect(app.querySelector('[data-key="shell.phone.tabBlend"] [data-tag="pending"]')).toBeNull()
+        expect(app.querySelector('[data-key="shell.phone.tabBlend"]')?.className).toBe('cms-row owned')
+    })
+
+    it('the search finds it, on its screen, and the row sends to the owner there too', async () => {
+        const { text, search, keys } = await show({ start: menu() })
+        await search('mistura')
+        expect(keys()).toEqual(['blend.title', 'shell.phone.tabBlend'])
+        expect(text('[data-group="shell"] [data-key="shell.phone.tabBlend"] [data-act="open-owner"]')).toBe('Open Top and menu →')
+    })
+
+    it('«Menu and frame» opens with the note of who owns what, the three screens named in bold; a screen with no note has none', async () => {
+        const { app, text, all, click } = await show({ start: menu(), screen: 'shell' })
+        expect(text('[data-note="shell"]')).toBe('Eight texts here have a screen of their own in the Painel: the name of the app (Identity and brand), the title of the tab (Icon and tab) and the five names of the menu (Top and menu). They show here so the search finds them; they change there.')
+        expect(all('[data-note="shell"] b')).toEqual(['Identity and brand', 'Icon and tab', 'Top and menu'])
+        await click('[data-fold="panel"]')
+        await click('.tx-list [data-screen="panelMenu"]')
+        expect(text('[data-note="panelMenu"]')).toBe('The labels and the hints of the screen Top and menu of the Painel. The names of the menu of the app are in Menu and frame.')
+        await click('[data-fold="app"]') // folded: it holds neither the screen on view nor something waiting
+        await click('.tx-list [data-screen="albums"]')
+        expect(app.querySelector('.tx-note')).toBeNull()
     })
 })

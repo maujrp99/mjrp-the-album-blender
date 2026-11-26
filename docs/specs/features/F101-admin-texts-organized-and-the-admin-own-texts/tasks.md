@@ -8,8 +8,8 @@
 
 ## Implementation
 - [x] TASK-01 a navegação de Textos com hierarquia, no lugar das pílulas · implements:: REQ-01 · evidência: test/screens/admin/TextsOrganized.test.tsx · commit bfb1d58
-- [x] TASK-02 os textos do próprio Painel em Textos · implements:: REQ-02 · evidência: test/screens/admin/TextsOrganized.test.tsx, test/services/content/panelTextsPublished.test.js
-- [ ] TASK-03 os textos do menu e da moldura em Textos, com um dono só para cada texto · implements:: REQ-03
+- [x] TASK-02 os textos do próprio Painel em Textos · implements:: REQ-02 · evidência: test/screens/admin/TextsOrganized.test.tsx, test/services/content/panelTextsPublished.test.js · commit 7529d69
+- [x] TASK-03 os textos do menu e da moldura em Textos, com um dono só para cada texto · implements:: REQ-03 · evidência: test/screens/admin/TextsOrganized.test.tsx
 
 ## Verification
 - [ ] TASK-04 a reconferência visual independente contra o protótipo aprovado · implements:: REQ-01, REQ-02, REQ-03

@@ -280,6 +280,12 @@ export const admin = {
     'admin.texts.more': "See {count} more · {rest} left",
     'admin.texts.pick': "Screen · {area}",
     'admin.texts.sheet': "Pick the screen",
+    // F101: a text with a screen of its own in the Painel, and the notes of who owns what
+    'admin.texts.owned.tag': "changes in {screen}",
+    'admin.texts.owned.open': "Open {screen} →",
+    'admin.texts.note.shell': "Eight texts here have a screen of their own in the Painel: the name of the app ({identity}), the title of the tab ({tab}) and the five names of the menu ({menu}). They show here so the search finds them; they change there.",
+    'admin.texts.note.panelMenu': "The labels and the hints of the screen {menu} of the Painel. The names of the menu of the app are in {frame}.",
+    'admin.texts.note.panelTexts': "The texts of this screen you are using: the names of the screens, the search, the tags and the notices.",
     'admin.lang.en': "English",
     'admin.lang.pt': "Portuguese",
     'admin.tag.pending': "waiting for you",

@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 21:06] step — F101 TASK-03: os textos do menu e da moldura em Textos, com um dono só
+**Branch:** claude/f101-texts-organized
+
+TASK-03 (REQ-03). Um dono por texto: os oito textos do menu e da moldura que têm tela própria no Painel (os cinco nomes do menu em Topo e menu, o título da aba em Ícone e aba, o nome do app em Identidade e marca) aparecem em Textos, a busca os acha e a aprovação do português continua ali, mas a linha deixa de oferecer «Editar»: traz o selo «muda em <tela>» e o botão «Abrir <tela> →», que abre a tela dona. «Menu e moldura» abre com a nota de quem é o quê; as telas «Topo e menu» e «Textos» da área «O Painel» também têm a sua. A lista dos oito (`OWNED`, em `textsMap.ts`) é presa por teste às chaves que as três telas editam. Testes: `test/screens/admin/TextsOrganized.test.tsx`; os testes do Painel passaram (281).
+
 ## [2026-11-25 21:05] step — F101 TASK-02: os textos do próprio Painel em Textos, nascendo aprovados
 **Branch:** claude/f101-texts-organized
 

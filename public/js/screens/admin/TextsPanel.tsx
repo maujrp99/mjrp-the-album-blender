@@ -19,6 +19,7 @@ import type { IdentityDeps } from './useIdentity'
 import type { SwitchesDeps } from './useSwitches'
 import type { RecipesDeps } from './useRecipes'
 import type { SourcesDeps } from './useSources'
+import { NOTES, OWNED } from './textsMap'
 import type { Panel, PanelDeps } from './usePanel'
 
 /** What the site shows of a language now, as its reader says (services/content). */
@@ -208,6 +209,17 @@ function useListFit(list: RefObject<HTMLElement | null>, current: string) {
 /** The top of the page, when a screen is opened: its head and its first texts are what the owner asked for. */
 const toTop = () => { const page = document.scrollingElement; if (page) page.scrollTop = 0 }
 
+/**
+ * The note at the top of a screen that says who owns what (F101, REQ-02, REQ-03; TXT-10). Its text names screens of the
+ * Painel by {placeholders}; each is drawn in bold, with the name the menu gives it.
+ */
+function Note({ screen }: { screen: string }) {
+    const key = NOTES[screen]
+    if (!key) return null
+    const names: Record<string, string> = { identity: t('admin.nav.identity'), tab: t('admin.nav.tab'), menu: t('admin.nav.menu'), frame: t('admin.screens.shell') }
+    return <p className="tx-note" data-note={screen}>{t(key).split(/\{(\w+)\}/).map((part, index) => (index % 2 ? <b key={part}>{names[part] ?? part}</b> : part))}</p>
+}
+
 /** A list across the screens: nothing found, or how many on how many screens and one group per screen. */
 function Across({ groups, query, of, onOpen, onClear, onShowAll }: { groups: readonly Found[]; query: string; of: ListOf; onOpen: (screen: string) => void; onClear: () => void; onShowAll: () => void }) {
     if (!groups.length) return <Empty query={query} onClear={onClear} onShowAll={onShowAll} />
@@ -226,6 +238,7 @@ function OnScreen({ screen, of, onPick, pickRef }: { screen: ScreenEntry; of: Li
         <>
             <ScreenPick screen={screen} onOpen={onPick} pickRef={pickRef} />
             <ScreenHead screen={screen} />
+            <Note screen={screen.id} />
             <Bulk panel={of.panel} waiting={waiting} selected={of.picked.filter((key) => waiting.includes(key))} />
             <Rows keys={screen.keys} id={`s:${screen.id}`} step={SCREEN_STEP} limits={of.limits} onMore={of.onMore} row={of.row} />
         </>
@@ -274,8 +287,10 @@ export function Texts({ props, panel }: { props: PanelProps; panel: Panel }) {
     }
     const closeSheet = useCallback(() => { setSheet(false); pick.current?.focus() }, [])
     const jump = (id: string) => document.getElementById(groupId(id))?.scrollIntoView?.({ block: 'start' })
+    // one owner per text (REQ-03): a text with a screen of its own in the Painel is opened there
+    const ownerOf = (key: string) => (OWNED[key] ? { name: t(`admin.nav.${OWNED[key]}`), open: () => navigation.go({ path: OWNED[key] }, { replace: true }) } : undefined)
     const row = (key: string) => (
-        <TextRow key={key} id={key} panel={panel} deps={props} open={open === key} onOpen={setOpen} rejected={rejected(key)}
+        <TextRow key={key} id={key} panel={panel} deps={props} open={open === key} onOpen={setOpen} rejected={rejected(key)} owner={ownerOf(key)}
             selected={picked.includes(key)} onSelect={(id, chosen) => setPicked((now) => (chosen ? [...now, id] : now.filter((other) => other !== id)))} />
     )
     const of: ListOf = { panel, picked, limits, row, onMore: (id, limit) => setLimits((now) => ({ ...now, [id]: limit })) }
