@@ -187,16 +187,17 @@ function Group({ group, of, onOpen }: { group: Found; of: ListOf; onOpen: (scree
 
 /** The list beside the texts never passes the bottom of the window, wherever the page is scrolled, and brings the screen on view into sight. */
 function useListFit(list: RefObject<HTMLElement | null>, current: string) {
+    const fit = useCallback(() => {
+        const el = list.current
+        if (el) el.style.maxHeight = `${Math.max(200, window.innerHeight - Math.max(LIST_TOP, el.getBoundingClientRect().top) - 16)}px`
+    }, [list])
+    // after every draw too: a message that opens above the list (the confirmation, the conflict) pushes it down
+    useEffect(fit)
     useEffect(() => {
-        const fit = () => {
-            const el = list.current
-            if (el) el.style.maxHeight = `${Math.max(200, window.innerHeight - Math.max(LIST_TOP, el.getBoundingClientRect().top) - 16)}px`
-        }
-        fit()
         window.addEventListener('scroll', fit, { passive: true, capture: true })
         window.addEventListener('resize', fit)
         return () => { window.removeEventListener('scroll', fit, { capture: true }); window.removeEventListener('resize', fit) }
-    }, [list])
+    }, [fit])
     useEffect(() => {
         const el = list.current
         const on = el?.querySelector('[aria-current="true"]')

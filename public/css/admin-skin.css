@@ -649,5 +649,7 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
     .tx-pick b { display: block; font: 600 16px var(--ak-display); }
     .tx-pick > span:first-child { flex: 1; min-width: 0; }
     .tx-split .tx-head h2 { display: none; }
+    /* as the approved prototype draws the phone: the line under the title gives its place to the texts */
+    .cms[data-section="texts"] .ak-top h1 small { display: none; }
     [data-admin-skin="albumblender"] .tx-gh .ak-btn.sm, [data-admin-skin="albumblender"] .cms-bulk .ak-btn { min-height: 44px; }
 }

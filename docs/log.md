@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 21:13] step — F101: a prova no navegador (148 de 148), dois consertos que ela achou e o peso da publicação
+**Branch:** claude/f101-texts-organized
+
+A prova no navegador das três tasks (REQ-01 a REQ-03), no site construído, em Chromium e WebKit, a 1280 e a 390: 148 de 148 (`reports/evidence/F101/texts/browser-proof.txt`, uma captura por estado, roteiro em `proof.mjs`). O administrador e o banco são substitutos locais, como nas provas do Painel de antes (o substituto de memória da F92, não o emulador nem a produção); os endereços e esquemas do Apple Music e do Spotify são abortados, nenhum aplicativo do Mac é aberto. Ela achou duas coisas, corrigidas aqui: no celular a linha sob o título «Textos» empurrava os textos para baixo (some nesta seção, como no protótipo), e a lista ao lado passava do fim da janela quando a confirmação ou o conflito abria acima dela (agora ela se ajusta a cada desenho). Não mostrados no navegador: «lendo» e «a leitura falhou» (o portão do Painel, que a F101 não mudou, coberto por teste). Peso da publicação: o script principal ficou 12 B maior e o que vem depois da primeira tela 25 B (a rota do Painel chama a porta do leitor que soma um dicionário à reserva); os tetos foram refeitos pela regra do arquivo, o medido mais 150 B (`scripts/bundle-budget.json`, nota `//f101`), e o orçamento está verde. A suíte inteira passou: 6.635, um pulado de antes.
+
 ## [2026-11-25 21:06] step — F101 TASK-03: os textos do menu e da moldura em Textos, com um dono só
 **Branch:** claude/f101-texts-organized
 
