@@ -13,6 +13,7 @@ import { isSignedIn } from '../../utils/isSignedIn.js'
 export const ADMINISTRATOR = 'administrator'
 export const NOT_ADMINISTRATOR = 'not-administrator'
 export const COULD_NOT_CHECK = 'could-not-check'
+export const SIGNED_OUT = 'signed-out'
 
 /** How long the read of the record may take: the deadline of the site's own reader (publishedContentReader.js, REQ-10). */
 export const ADMIN_CHECK_DEADLINE_MS = 3000
@@ -31,12 +32,12 @@ function withDeadline(promise, ms) {
  * @param {() => (Object | null)} deps.currentUser - who is signed in now (the Firebase user, a guest included)
  * @param {(uid: string) => Promise<{ role?: string } | null>} deps.readAdmin - the person's own record, or null
  * @param {number} [deps.deadlineMs]
- * @returns {() => Promise<string>} ADMINISTRATOR, NOT_ADMINISTRATOR or COULD_NOT_CHECK
+ * @returns {() => Promise<string>} ADMINISTRATOR, NOT_ADMINISTRATOR, SIGNED_OUT or COULD_NOT_CHECK
  */
 export function createAdminAccess({ currentUser, readAdmin, deadlineMs = ADMIN_CHECK_DEADLINE_MS }) {
     return async function isAdministrator() {
         const user = currentUser()
-        if (!isSignedIn(user)) return NOT_ADMINISTRATOR
+        if (!isSignedIn(user)) return SIGNED_OUT
         try {
             const record = await withDeadline(Promise.resolve().then(() => readAdmin(user.uid)), deadlineMs)
             return record?.role === 'super' ? ADMINISTRATOR : NOT_ADMINISTRATOR
@@ -57,11 +58,12 @@ export function createAdminAccess({ currentUser, readAdmin, deadlineMs = ADMIN_C
  * @param {() => Object} deps.couldNotCheck - the view that says the check could not be made
  * @returns {(loadPanel: () => Promise<{ adminView: () => Object }>) => Promise<Object>} the view the router draws
  */
-export function createAdminGate({ isAdministrator, notFound, couldNotCheck }) {
+export function createAdminGate({ isAdministrator, notFound, couldNotCheck, signInNeeded = notFound, noAccess = notFound }) {
     return async function adminRoute(loadPanel) {
         const answer = await isAdministrator()
         if (answer === COULD_NOT_CHECK) return couldNotCheck()
-        if (answer !== ADMINISTRATOR) return notFound()
+        if (answer === SIGNED_OUT) return signInNeeded()
+        if (answer !== ADMINISTRATOR) return noAccess()
         const { adminView } = await loadPanel()
         return adminView()
     }

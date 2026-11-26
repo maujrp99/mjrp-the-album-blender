@@ -33,3 +33,27 @@ export function CouldNotCheck() {
         </div>
     )
 }
+
+/** The Painel's address for somebody not signed in (MJRP, 2026-11-25): sign in first, with the «Entrar» of the top bar. */
+export function SignInNeeded() {
+    useLocale()
+    return (
+        <div className="p-8 text-center" role="alert" data-screen="sign-in-needed">
+            <div className="text-white text-xl font-bold mb-2">{t('notices.router.signInTitle')}</div>
+            <p className="text-white/60 mb-4">{t('notices.router.signInBody')}</p>
+            <a className="btn btn-primary" href="/start" data-link="">{t('notices.router.notFoundBack')}</a>
+        </div>
+    )
+}
+
+/** The Painel's address for a signed-in account that is not the administrator (MJRP, 2026-11-25): no access. */
+export function NoAccess() {
+    useLocale()
+    return (
+        <div className="p-8 text-center" role="alert" data-screen="no-access">
+            <div className="text-white text-xl font-bold mb-2">{t('notices.router.noAccessTitle')}</div>
+            <p className="text-white/60 mb-4">{t('notices.router.noAccessBody')}</p>
+            <a className="btn btn-primary" href="/start" data-link="">{t('notices.router.notFoundBack')}</a>
+        </div>
+    )
+}

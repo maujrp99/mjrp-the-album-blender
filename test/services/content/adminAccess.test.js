@@ -5,7 +5,7 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 import fs from 'node:fs'
-import { createAdminAccess, createAdminGate, ADMINISTRATOR, NOT_ADMINISTRATOR, COULD_NOT_CHECK, ADMIN_CHECK_DEADLINE_MS } from '../../../public/js/services/content/adminAccess.js'
+import { createAdminAccess, createAdminGate, ADMINISTRATOR, NOT_ADMINISTRATOR, COULD_NOT_CHECK, SIGNED_OUT, ADMIN_CHECK_DEADLINE_MS } from '../../../public/js/services/content/adminAccess.js'
 
 afterEach(() => { vi.restoreAllMocks() })
 
@@ -20,8 +20,8 @@ describe('who is the administrator', () => {
 
     it('never a guest (the anonymous login), and the record is not even asked for', async () => {
         const readAdmin = vi.fn(async () => ({ role: 'super' }))
-        expect(await createAdminAccess({ currentUser: () => ({ uid: 'guest', isAnonymous: true }), readAdmin })()).toBe(NOT_ADMINISTRATOR)
-        expect(await createAdminAccess({ currentUser: () => null, readAdmin })()).toBe(NOT_ADMINISTRATOR)
+        expect(await createAdminAccess({ currentUser: () => ({ uid: 'guest', isAnonymous: true }), readAdmin })()).toBe(SIGNED_OUT)
+        expect(await createAdminAccess({ currentUser: () => null, readAdmin })()).toBe(SIGNED_OUT)
         expect(readAdmin).not.toHaveBeenCalled()
     })
 

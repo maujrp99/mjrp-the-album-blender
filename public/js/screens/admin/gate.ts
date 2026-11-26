@@ -7,11 +7,13 @@ import { ReactView } from '../../react-bridge/ReactView'
 import { AuthService } from '../../services/AuthService.js'
 import { createAdminAccess, createAdminGate } from '../../services/content/adminAccess.js'
 import { readAdminRecord } from '../../services/content/adminContent.js'
-import { CouldNotCheck, NotFound } from '../../ui/NotFound'
+import { CouldNotCheck, NoAccess, NotFound, SignInNeeded } from '../../ui/NotFound'
 
 /** What the route of /admin answers: the Painel for the administrator (its file is asked for only then), «not found» otherwise. */
 export const adminRoute = createAdminGate({
     isAdministrator: createAdminAccess({ currentUser: () => AuthService.getCurrentUser(), readAdmin: readAdminRecord }),
     notFound: () => new ReactView(NotFound, {}, { screen: 'admin' }),
     couldNotCheck: () => new ReactView(CouldNotCheck, {}, { screen: 'admin' }),
+    signInNeeded: () => new ReactView(SignInNeeded, {}, { screen: 'admin' }),
+    noAccess: () => new ReactView(NoAccess, {}, { screen: 'admin' }),
 })
