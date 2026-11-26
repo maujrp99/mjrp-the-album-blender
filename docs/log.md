@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 22:09] step — Textos: todo texto aceita até 30 caracteres, mesmo com o inglês curto
+**Branch:** main
+
+O MJRP queria «Caixa de destaques» (18) no lugar de «Caixa», mas o limite era 3 vezes o inglês («Crate», 5 → 15). Ele: «1 folga de 30 e sem juíz, direto na main, economia total de tokens». `shared/content/texts.js`: o limite passa a ser o maior entre 30 e 3 vezes o inglês.
+
 ## [2026-11-25 21:41] step — F101: a nova seção Textos publicada em produção
 **Branch:** main
 

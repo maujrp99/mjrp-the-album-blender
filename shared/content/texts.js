@@ -23,6 +23,8 @@ export const KIND_RICH = 'rich'
 
 export const MAX_TIMES_ENGLISH = 3
 export const WARN_TIMES_ENGLISH = 1.5
+/** A short text may always reach this many characters, whatever its English (MJRP, 2026-11-25: «folga de 30»). */
+export const MIN_MAX_CHARS = 30
 
 export const REASON_NOT_TEXT = 'not_text'
 export const REASON_EMPTY = 'empty'
@@ -105,7 +107,7 @@ function brokenRule(text, english, kind) {
     if (kind === KIND_SHORT && /[\r\n]/.test(text)) return REASON_LINE_BREAK
     if (!isRich(kind) && /[<>]/.test(text)) return REASON_MARKUP
     if (placeholdersOf(text).join() !== placeholdersOf(english).join()) return REASON_PLACEHOLDERS
-    return text.length > MAX_TIMES_ENGLISH * String(english).length ? REASON_TOO_LONG : null
+    return text.length > Math.max(MIN_MAX_CHARS, MAX_TIMES_ENGLISH * String(english).length) ? REASON_TOO_LONG : null
 }
 
 /** The links of a rich text, or the reason it is refused. */
