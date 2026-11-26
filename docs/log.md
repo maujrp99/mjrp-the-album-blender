@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 21:14] step — F101 TASK-05: os documentos com a organização de Textos que foi ao código
+**Branch:** claude/f101-texts-organized
+
+TASK-05 (REQ-01). Os documentos dizem o que foi ao código. `docs/specs/info-arch.md` § «Construído · o que foi ao código (F101)»: o endereço de cada tela, as áreas e as telas com as contagens de hoje (13 telas e 915 textos na área «O Painel»), o que difere do protótipo, onde cada estado está provado, as decisões da construção e o que segue em aberto com o MJRP (os nomes das quatro áreas e de quatro telas do Painel). `docs/specs/behavior.md` ganhou a seção «Os Textos do Painel (F101)», com seis estados: cada texto tem uma tela, as listas entre telas, os textos do Painel nascem aprovados, o Painel fala o que foi publicado para ele, um dono por texto, o arquivo de textos não mudou de ordem. `docs/specs/design-system.md` diz quais padrões da F101 estão em uso e quais não foram construídos. O spec da F101 ganhou os estados observáveis e os critérios de sucesso; o plano, o peso da publicação. Fica para depois: a reconferência visual independente (TASK-04), que é de outro agente, e o aceite do MJRP.
+
 ## [2026-11-25 21:13] step — F101: a prova no navegador (148 de 148), dois consertos que ela achou e o peso da publicação
 **Branch:** claude/f101-texts-organized
 
