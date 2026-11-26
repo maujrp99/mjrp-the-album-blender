@@ -23,7 +23,7 @@ const pt = {
     'meta.desc': 'O The Album Blender é um app web para quem ouve álbuns inteiros: monte séries com seus álbuns do momento, ranqueie as faixas e gere playlists equilibradas.',
     'meta.ogdesc': 'Monte séries com seus álbuns do momento, ranqueie as faixas, gere playlists equilibradas e catalogue suas mídias físicas.',
     // the menu and the top of the page
-    'm.start': 'Criar', 'm.albums': 'Álbuns', 'm.blend': 'Blend', 'm.playlists': 'Playlists', 'm.inventory': 'Inventário',
+    'm.start': 'Criar', 'm.albums': 'Álbuns', 'm.blend': 'Blend', 'm.playlists': 'Playlists', 'm.inventory': 'Inventário', 'm.admin': 'Admin',
     'menu.aria': 'Menu: cada item leva à história dele nesta página',
     'flip.aria': 'Virar o lado',
     'signin': 'Entrar', 'openapp': 'Abrir o app',
@@ -79,7 +79,7 @@ const en = {
     'meta.title': 'The Album Blender — for people who listen to whole albums',
     'meta.desc': 'The Album Blender is a web app for people who listen to whole albums: build series from your albums of the moment, rank the tracks and make balanced playlists.',
     'meta.ogdesc': 'Build series from your albums of the moment, rank the tracks, make balanced playlists and catalogue your physical media.',
-    'm.start': 'Create', 'm.albums': 'Albums', 'm.blend': 'Blend', 'm.playlists': 'Playlists', 'm.inventory': 'Inventory',
+    'm.start': 'Create', 'm.albums': 'Albums', 'm.blend': 'Blend', 'm.playlists': 'Playlists', 'm.inventory': 'Inventory', 'm.admin': 'Admin',
     'menu.aria': 'Menu: each item takes you to its story on this page',
     'flip.aria': 'Flip the record',
     'signin': 'Sign in', 'openapp': 'Open the app',

@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 22:51] step — o link «Admin» da página de entrada vem do dicionário dela
+**Branch:** main
+
+A publicação parou em `test/splash/copy.test.js`: a página não pode ter texto próprio. O link passa a ler `m.admin` do dicionário (`public/splash/copy.js`).
+
 ## [2026-11-25 22:44] step — o rodapé da página de entrada também ganha o link «Admin»
 **Branch:** main
 
