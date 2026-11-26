@@ -23,7 +23,7 @@
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 114899,
+    "background": 115128,
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",

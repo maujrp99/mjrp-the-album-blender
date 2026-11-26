@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-25 22:37] step — o teto de peso medido de novo (link «Admin» e as telas do portão)
+**Branch:** main
+
+A publicação parou no peso: principal 207.494 B + depois da primeira tela 280.921 B = 488.415 B, 79 B acima. Pela regra da casa (medido + 150): `background` 114.899 → 115.128.
+
 ## [2026-11-25 22:32] step — o teste da moldura igual à de antes ignora o link «Admin» do rodapé
 **Branch:** main
 
