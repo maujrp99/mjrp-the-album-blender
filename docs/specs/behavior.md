@@ -1,4 +1,4 @@
-# Behavior - MJRP_AlbumsBalancedPlaylists_v0
+# Behavior - mjrp-the-album-blender
 
 Onde se vê o comportamento que não é tela: a saída de um comando, um código de saída, um arquivo gerado, um hook que
 bloqueia, a resposta de uma API, o que um agente faz. Cada estado é um nó do grafo de requisitos, com block ID no fim

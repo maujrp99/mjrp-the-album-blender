@@ -1,6 +1,6 @@
 <!-- GERADO de docs/specs/constitution.md — não edite aqui: a fonte escrita é docs/specs/constitution.md (PRINCIPLES.md, Parte III). Regenerado em 2026-11-20 (v2.0.0); a v1.0.0 ficou em _archive/2026-11-20-constitution-v1/docs/specs/constitution.md. -->
 
-# Constitution - MJRP_AlbumsBalancedPlaylists_v0
+# Constitution - mjrp-the-album-blender
 
 Este projeto segue o `PRINCIPLES.md` do MJRP Harness, versão 1.0 - cópia carimbada na raiz deste projeto (`PRINCIPLES.md`).
 

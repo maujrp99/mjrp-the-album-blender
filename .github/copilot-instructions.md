@@ -1,4 +1,4 @@
-<!-- Copilot instructions for MJRP_AlbumsBalancedPlaylists_v0 -->
+<!-- Copilot instructions for mjrp-the-album-blender -->
 
 # Purpose (30–50 lines)
 This file gives AI coding agents the minimal, actionable knowledge to be productive in this repo: architecture, workflows, conventions, and where to modify behavior safely.

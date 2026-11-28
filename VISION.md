@@ -1,4 +1,4 @@
-# MJRP_AlbumsBalancedPlaylists_v0
+# mjrp-the-album-blender
 
 <!-- Conform, pacote A, 2026-10-28 12:00. Cada campo cita a documentação do v0; nada aqui foi redigido do zero.
      Abreviações das fontes: Prod_Vision = docs/MJRP_Album_Blender_Prod_Vision.md · README = README.md ·

@@ -1,4 +1,4 @@
-# PRD - MJRP_AlbumsBalancedPlaylists_v0
+# PRD - mjrp-the-album-blender
 **Status**: Draft · **Atualizado**: 2026-10-28
 
 <!-- Conform, pacote A, 2026-10-28. Tudo aqui vem da documentação do v0 ou do mapa do código do v0 feito pelo V1; a fonte vem entre parênteses.

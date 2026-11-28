@@ -1,4 +1,4 @@
-# AGENTS.md - MJRP_AlbumsBalancedPlaylists_v0
+# AGENTS.md - mjrp-the-album-blender
 
 Instruções canônicas deste projeto, para qualquer AI Platform (Claude Code, Gemini, ou outra). `CLAUDE.md`/`GEMINI.md` importam este arquivo - o que é específico de uma ferramenta vive lá, nunca aqui.
 

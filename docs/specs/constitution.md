@@ -1,4 +1,4 @@
-# Constitution - MJRP_AlbumsBalancedPlaylists_v0
+# Constitution - mjrp-the-album-blender
 
 Este projeto segue o `PRINCIPLES.md` do MJRP Harness, versão 1.0 - cópia carimbada na raiz deste projeto (`PRINCIPLES.md`).
 

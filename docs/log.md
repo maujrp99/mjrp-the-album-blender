@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-28 14:37] step — o projeto passa a se chamar mjrp-the-album-blender (as menções vivas)
+**Branch:** main
+
+O MJRP (2026-11-28, pelo agente do harness): «renomear o album blender v0 simplesmente para mjrp-the-album-blender»; a parte de dentro é do orquestrador do V0. Trocado nas menções vivas: AGENTS.md, VISION, ROADMAP, os títulos de `docs/specs/` (arch, behavior, constitution, data-model, prd, tech-stack, uat), `board-mapping.json` (project), `.specify/memory/constitution.md`, `.github/copilot-instructions.md`, o `name` do `package.json` e do `package-lock.json`. Fica como está: o histórico (log, relatórios, ADRs, arquivos), a URL do repositório no README (o MJRP renomeia o repositório), o projeto e o site do Firebase (`mjrp-playlist-generator`). Nenhum script tinha o caminho absoluto da pasta.
+
 ## [2026-11-25 22:51] step — o link «Admin» da página de entrada vem do dicionário dela
 **Branch:** main
 

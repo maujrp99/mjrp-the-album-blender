@@ -3,7 +3,7 @@
      UAT-14..UAT-25: dívida técnica da auditoria de arquitetura (`reports/audits/2026-10-28-mjrpalbumblender-v0-architecture-audit.md`), cada uma com `violates::`.
      UAT-26..UAT-29 (correção do conform, 2026-10-29): dois defeitos do mapa do V1 (H10, S8), o token do Spotify no `localStorage` (`PRINCIPLES.md` §I.14) e as 61 tasks de histórico sem `rounds::`.
      A ordem é cronológica, não de prioridade; a gravidade é técnica (guia de severidade da mjrp-ensuring-quality). Nenhum OK do humano foi preenchido. -->
-# UAT — MJRP_AlbumsBalancedPlaylists_v0
+# UAT — mjrp-the-album-blender
 **Status**: Live · **Atualizado**: 2026-11-21 23:00
 
 ## Rodada 2 — v4.0

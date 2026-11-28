@@ -1,4 +1,4 @@
-# ROADMAP - MJRP_AlbumsBalancedPlaylists_v0
+# ROADMAP - mjrp-the-album-blender
 
 Em que ordem, com que prova. Os resultados nascem aqui, da Visão; cada épico do `docs/specs/prd.md` serve a um deles (`serves::`). O ROADMAP não deriva do PRD. Cada resultado leva de 1 a 3 tags de categoria (`tags::`, em inglês e kebab-case); o épico que o serve as herda.
 
