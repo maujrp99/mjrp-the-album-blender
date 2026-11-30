@@ -1,14 +1,14 @@
 /**
  * The state of the Painel's «Receitas da Mistura» section (F92, REQ-01, REQ-02, REQ-07, REQ-09): the list read (published, or the code),
  * what the owner changed - the order, show and hide, the ONE recommended, the look, the ingredients, the texts -, the builder of a recipe
- * made of blocks, and every state a save can be in: the confirmation of what goes live, saving, saved, failed with the reason, and the
+ * made of blocks, and every state a save can be in (F105: with no step that confirms): saving, saved, failed with the reason, and the
  * conflict when the list changed on another device.
  *
  * The storage is given (`RecipesStore`); the document, its `rev` and the earlier value are the repository's.
  */
 import { useCallback, useEffect, useState } from 'react'
 import {
-    addRecipe, blankRecipe, builderProblem, changesOf, copyOf, documentOf, draftOf, moveRecipe, recommend, setVisible, skipsFromTheTop, withRecipe,
+    addRecipe, blankRecipe, builderProblem, changesOf, copyOf, documentOf, draftOf, invalidRecipes, moveRecipe, recommend, setVisible, skipsFromTheTop, withRecipe,
     type Catalog, type Dictionary, type Draft, type Locale, type RecipeDraft,
 } from './recipesModel'
 import type { RecipesRead, RecipesStore } from './recipesStore'
@@ -17,7 +17,6 @@ import { getLocale } from '../../i18n/t.js'
 
 export type RecipesSave =
     | { step: 'idle' }
-    | { step: 'confirm' }
     | { step: 'saving' }
     | { step: 'saved' }
     | { step: 'failed'; reason: 'network' | 'rules' | 'session' | 'other'; detail: string }
@@ -53,6 +52,8 @@ export interface Recipes {
     unsaved: number
     /** Saving is on although nothing changed: nothing is published yet, or the list could not be read (the prototype, UAT-321). */
     publishable: boolean
+    /** The recipes with a text past its limit (F103): while there is one, nothing is saved. */
+    invalid: string[]
     save: RecipesSave
     said: Said | null
     guard: boolean
@@ -65,13 +66,13 @@ export interface Recipes {
     change: (id: string, change: Partial<RecipeDraft>) => void
     discard: () => void
     askSave: () => void
-    back: () => void
     confirm: () => void
     resolve: (choice: 'mine' | 'theirs') => void
     build: (start: { from: 'blank' } | { from: 'copy'; id: string } | { from: 'edit'; id: string }) => void
     shape: (change: Partial<Builder>) => void
     closeBuilder: () => void
-    keepBuilder: () => void
+    /** Keeps what the builder holds: the id of the recipe kept (the one edited, or the new one), or null when it is refused. */
+    keepBuilder: () => string | null
 }
 
 const EMPTY: Draft = { order: [], recommended: '', recipes: {} }
@@ -89,6 +90,9 @@ export function nameOf(recipe: RecipeDraft | undefined): string {
 
 /** A new recipe that skips from the top is born with the slider of its skip shown on the Blend screen, as «Deep cuts» is (REQ-10); any other keeps what it shows (F102: the owner may turn the skip on in Configurar). */
 const withSkipSlider = (recipe: RecipeDraft): RecipeDraft => (skipsFromTheTop(recipe) && !recipe.shown.includes('skip') ? { ...recipe, shown: [...recipe.shown, 'skip'] } : recipe)
+
+/** A save has something to publish: a change, or a list that is the code's (nothing published yet, or the read failed); a text past its limit holds it (F103). */
+const canPublish = (unsaved: number, invalid: string[], read: RecipesRead | null): boolean => invalid.length === 0 && (unsaved > 0 || read?.source === 'code' || read?.source === 'failed')
 
 export function useRecipes(deps: RecipesDeps): Recipes {
     const [phase, setPhase] = useState<Phase>('reading')
@@ -121,7 +125,8 @@ export function useRecipes(deps: RecipesDeps): Recipes {
     // a list read from the code (nothing published, or a list to mend) is saved even untouched: it is how the owner publishes it
     const mend = read?.source === 'bad'
     const unsaved = phase === 'ready' ? changesOf(saved, draft) + (mend ? 1 : 0) : 0
-    const publishable = phase === 'ready' && (unsaved > 0 || read?.source === 'code' || read?.source === 'failed')
+    const invalid = phase === 'ready' ? invalidRecipes(draft) : []
+    const publishable = phase === 'ready' && canPublish(unsaved, invalid, read)
 
     const edit = (next: Draft) => { setDraft(next); setGuard(false); if (save.step !== 'saving') setSave({ step: 'idle' }) }
     const name = (id: string) => nameOf(draft.recipes[id])
@@ -144,7 +149,7 @@ export function useRecipes(deps: RecipesDeps): Recipes {
     const startBuilder = (recipe: RecipeDraft, editing: string | null, from: string) => setBuilder({ recipe, editing, from, tried: false })
 
     return {
-        phase, read, saved, draft, unsaved, publishable, save, said, guard, moved, builder, reread,
+        phase, read, saved, draft, unsaved, publishable, invalid, save, said, guard, moved, builder, reread,
         move: (id, to) => {
             const from = draft.order.indexOf(id)
             if (from < 0 || to < 0 || to >= draft.order.length || from === to) return
@@ -162,8 +167,8 @@ export function useRecipes(deps: RecipesDeps): Recipes {
         },
         change: (id, change) => edit(withRecipe(draft, id, change)),
         discard: () => { setDraft(saved); setSave({ step: 'idle' }); setGuard(false); setMoved(null); setSaid({ key: 'discarded', name: '' }) },
-        askSave: () => { if (publishable) setSave({ step: 'confirm' }) },
-        back: () => setSave({ step: 'idle' }),
+        // F105 (REQ-01): «Salvar» publishes at once; a text past its limit (not publishable) and the conflict still stop it
+        askSave: () => { if (publishable && read && save.step !== 'saving') void run(read.rev) },
         confirm: () => { if (read) void run(read.rev) },
         resolve: (choice) => {
             if (save.step !== 'conflict') return
@@ -178,18 +183,22 @@ export function useRecipes(deps: RecipesDeps): Recipes {
         shape: (change) => setBuilder((now) => (now ? { ...now, ...change } : now)),
         closeBuilder: () => setBuilder(null),
         keepBuilder: () => {
-            if (!builder) return
+            if (!builder) return null
             const problem = builderProblem(builder.recipe)
-            if (problem) { setBuilder({ ...builder, tried: true }); return }
+            if (problem) { setBuilder({ ...builder, tried: true }); return null }
             const { definition, texts, look } = builder.recipe
-            if (builder.editing) {
-                edit(withRecipe(draft, builder.editing, { definition, texts, look }))
+            let kept = builder.editing
+            if (kept) {
+                edit(withRecipe(draft, kept, { definition, texts, look }))
                 setSaid({ key: 'blocks', name: nameOf(builder.recipe) })
             } else {
-                edit(addRecipe(draft, withSkipSlider(builder.recipe)).draft)
+                const added = addRecipe(draft, withSkipSlider(builder.recipe))
+                kept = added.id
+                edit(added.draft)
                 setSaid({ key: 'added', name: nameOf(builder.recipe) })
             }
             setBuilder(null)
+            return kept
         },
     }
 }

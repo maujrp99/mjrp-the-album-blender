@@ -4,7 +4,7 @@
  * ingredients and where each starts, the texts in the two languages, the blocks; a new recipe is born hidden at the end with an id never
  * used before; and what a save publishes (the document of shared/content/recipes.js). Pure.
  */
-import { ingredientFits, nextRecipeId } from '@shared/content/recipes.js'
+import { RECIPES_LIMITS, ingredientFits, nextRecipeId } from '@shared/content/recipes.js'
 import { RECIPE_DEFAULTS, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 
 export type Locale = 'pt' | 'en'
@@ -153,6 +153,50 @@ export function builderProblem(recipe: RecipeDraft): 'bounds' | 'name' | null {
 }
 
 const same = (one: unknown, other: unknown) => JSON.stringify(one) === JSON.stringify(other)
+
+/* ---------- the two groups of a recipe on its screen (F103, REQ-01) ---------- */
+
+/** «Ingredientes» (what the person sees, where each starts, the blocks) and «Texto e aparência» (the texts and the look). */
+export type Group = 'ing' | 'txt'
+export const GROUPS: readonly Group[] = ['ing', 'txt']
+
+/** A text of a recipe past its limit (shared/content/recipes.js `RECIPES_LIMITS`: a save would be refused). */
+export interface TextError { locale: Locale; field: TextField; length: number; limit: number }
+
+const lengthOfText = (text: string): number => Array.from(text).length
+
+/** The limit of a text of a recipe, in characters. */
+export const textLimit = (field: TextField): number => (RECIPES_LIMITS as Record<TextField, number>)[field]
+
+/** Every text of a recipe past its limit, Portuguese first. */
+export function textErrors(recipe: RecipeDraft): TextError[] {
+    const out: TextError[] = []
+    for (const locale of LOCALES) {
+        for (const field of TEXT_FIELDS) {
+            const length = lengthOfText(recipe.texts[locale][field])
+            if (length > textLimit(field)) out.push({ locale, field, length, limit: textLimit(field) })
+        }
+    }
+    return out
+}
+
+/** The recipes of the list with a text past its limit: what holds «Salvar». */
+export const invalidRecipes = (draft: Draft): string[] => draft.order.filter((id) => textErrors(draft.recipes[id]).length > 0)
+
+/** Whether a group of a recipe differs from what was read; a recipe never read (a new one) has nothing to differ from. */
+export function groupChanged(now: RecipeDraft, was: RecipeDraft | undefined, group: Group): boolean {
+    if (!was) return false
+    return group === 'txt' ? !same([now.texts, now.look], [was.texts, was.look]) : !same([now.shown, now.start, now.definition], [was.shown, was.start, was.definition])
+}
+
+/** How many errors a group holds: the texts past their limit (and, in the builder once it was tried, the missing name); the blocks the validator refuses. */
+export function groupErrors(recipe: RecipeDraft, group: Group, missingName = false): number {
+    if (group === 'txt') return textErrors(recipe).length + (missingName ? 1 : 0)
+    return recipe.definition && !validateRecipeDefinition(recipe.definition).ok ? 1 : 0
+}
+
+/** Whether the recipe has no name in either language. */
+export const hasNoName = (recipe: RecipeDraft): boolean => !LOCALES.some((locale) => filled(recipe.texts[locale].name))
 
 /** How many things differ from what was read: the order, the recommended, each recipe. */
 export function changesOf(saved: Draft, draft: Draft): number {

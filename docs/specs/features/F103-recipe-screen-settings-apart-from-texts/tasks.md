@@ -2,7 +2,10 @@
 
 ## Pre-Implementation
 - [x] a rodada de protótipo (`mjrp-designing-ui`) com a crítica de UX antes de ir ao MJRP — `design/proposals/f103-recipe-screen/compare.html`, `reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md`
-- [ ] o MJRP aprova uma opção do protótipo
+- [x] o MJRP aprova uma opção do protótipo — opção C, 2026-11-30 14:02 («opcao C aprovada para essa iteração, pode implementar pls»), `docs/specs/info-arch.md` § Protótipos aprovados
 
 ## Implementation
-- [ ] TASK-01 construir a tela aprovada · implements:: REQ-01
+- [x] TASK-01 construir a tela aprovada · implements:: REQ-01
+  - Evidência: `test/screens/admin/RecipeTabs.test.tsx` (19 casos: um por estado `^f103-*` construído — aberta, texto e aparência, não salvo, salvo, texto inválido, as travas do Zé, receita de blocos, construtor editar / nova / sem nome / fora dos limites —, o teclado das abas, o português e o modelo dos grupos) e `test/screens/admin/RecipesPanel.test.tsx` (19 casos, atualizados para as abas). Suíte inteira verde em 2026-11-30: 485 arquivos, 6.688 testes. Tipos, lint e peso (`scripts/publication-budget.mjs`) verdes.
+  - Não construído: `^f103-recipe-confirm` (a F105 tirou o passo de confirmar) e `^f103-list-duplicated` (é da F104).
+- [ ] TASK-02 reconferência visual independente da tela construída contra `option-c-tabs.html`, a 1280 e a 390 · implements:: REQ-01

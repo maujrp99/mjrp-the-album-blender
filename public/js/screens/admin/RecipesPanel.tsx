@@ -6,191 +6,26 @@
  * of blocks - «Mudar os blocos». «Nova receita, de blocos» opens the builder (RecipeBuilder.tsx). One «Salvar» that confirms what goes
  * live and publishes at once, as the other sections'.
  *
+ * F103 (REQ-01): the open recipe is two tabs, «Ingredientes» and «Texto e aparência» (RecipeGroups.tsx); a text past its limit holds
+ * «Salvar», the bar says so and, with that recipe closed, a notice over the list leads to the field. F105 (REQ-01, REQ-02): «Salvar»
+ * publishes at once, with no step that confirms; «Salvo e no ar» then says what is live - what shows, in which order, the recommended.
+ *
  * It is drawn with the admin kit's pieces (`ak-*`) and the Painel's own (`cms-*`, `rcp-*`), under the same skin; the card of the
  * Blend screen («Como fica na tela de Blend») is the site's own (ui/recipe/RecipeCards).
  */
 import { useEffect, useRef, useState, type DragEvent } from 'react'
-import { RECIPE_COLORS, RECIPE_ICONS } from '@shared/content/recipes.js'
 import { getLocale, t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
-import { RecipeCards, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
-import { DEFAULT_CHOICES, GROUPING_STRATEGIES, OUTPUT_MODES, RANKING_TYPES, skipTopOf } from '../../models/recipeIngredients.js'
-import { ICON_NAMES, cardsOf, looksOf } from '../../models/recipeLooks.js'
+import { looksOf } from '../../models/recipeLooks.js'
 import { FailedMessage, SavingMessage } from './SaveBar'
 import { TopKeys } from './TopKeys'
-import { ownSourceIdOf } from '@shared/content/recipeDefinition.js'
 import { RecipeBuilder } from './RecipeBuilder'
+import { RecipeConfig, badgeOf, shownName, textFieldId } from './RecipeGroups'
 import type { OwnSources } from './useSources'
-import { INGREDIENTS, LOCALES, TEXT_FIELDS, ingredientBlocked, type Ingredient, type Locale, type RecipeDraft, type StartValue } from './recipesModel'
-import { nameOf, type Recipes } from './useRecipes'
-
-/** The gradient of a colour of the closed list, as the site's card draws it. */
-export const swatchOf = (color: string): string => {
-    const looks = looksOf({ color, icon: 'music' })
-    return `bg-gradient-to-br ${looks.from} ${looks.to}`
-}
-
-/** The name of a recipe in the list, or «(sem nome)». */
-const shownName = (recipe: RecipeDraft | undefined): string => nameOf(recipe) || t('admin.recipes.noName')
-
-/** The badge of a recipe in the list: its text, or the screen's word for one with none. */
-const badgeOf = (recipe: RecipeDraft): string => recipe.texts[getLocale() === 'pt' ? 'pt' : 'en'].badge.trim() || recipe.texts.pt.badge.trim() || recipe.texts.en.badge.trim() || t('ui.recipe.badgeDefault')
-
-/** A recipe of the draft as the site's card takes it. */
-export function cardOf(id: string, recipe: RecipeDraft, isRecommended: boolean): RecipeOfCard {
-    const [card] = cardsOf([{ id, isRecommended, look: recipe.look, badge: badgeOf(recipe), definition: recipe.definition, texts: recipe.texts, fromCode: recipe.fromCode }]) as RecipeOfCard[]
-    return card
-}
-
-/** «Como fica na tela de Blend»: the site's own card. */
-export function WhereItShows({ id, recipe, isRecommended }: { id: string; recipe: RecipeDraft; isRecommended: boolean }) {
-    return (
-        <div className="ak-where rcp-where" data-where={id}>
-            <b>{t('admin.recipes.config.where')}</b>
-            <div className="rcp-mini"><RecipeCards recipes={[cardOf(id, recipe, isRecommended)]} selectedId={null} onSelect={() => undefined} /></div>
-        </div>
-    )
-}
-
-/* ---------- the texts and the look ---------- */
-
-function TextField({ id, locale, field, value, invalid, onChange }: { id: string; locale: Locale; field: string; value: string; invalid?: boolean; onChange: (text: string) => void }) {
-    const htmlId = ['recipe', id, field, locale].join('-')
-    const props = { id: htmlId, className: 'ak-input', value, 'data-field': `${field}.${locale}`, onChange: (event: { target: { value: string } }) => onChange(event.target.value) }
-    return (
-        <div className="rcp-fld">
-            <label className="ak-lb" htmlFor={htmlId}>{t(`admin.recipes.field.${field}.${locale}`)}</label>
-            {field === 'description' ? <textarea {...props} /> : <input {...props} aria-invalid={invalid ? true : undefined} />}
-        </div>
-    )
-}
-
-/** The name, description and badge, in Portuguese and in English. */
-export function TextsFields({ id, recipe, invalid, onChange }: { id: string; recipe: RecipeDraft; invalid?: boolean; onChange: (texts: RecipeDraft['texts']) => void }) {
-    const set = (locale: Locale, field: (typeof TEXT_FIELDS)[number], text: string) => onChange({ ...recipe.texts, [locale]: { ...recipe.texts[locale], [field]: text } })
-    return (
-        <div className="rcp-two">
-            {LOCALES.map((locale) => (
-                <div key={locale} className="rcp-fset">
-                    {TEXT_FIELDS.map((field) => <TextField key={field} id={id} locale={locale} field={field} value={recipe.texts[locale][field]} invalid={invalid && field === 'name'} onChange={(text) => set(locale, field, text)} />)}
-                </div>
-            ))}
-        </div>
-    )
-}
-
-/** The colour and the icon, each from its closed list. */
-export function LookPicker({ recipe, onChange }: { recipe: RecipeDraft; onChange: (look: RecipeDraft['look']) => void }) {
-    return (
-        <>
-            <div className="rcp-fld">
-                <span className="ak-lb">{t('admin.recipes.color')} <span className="ak-badge">{t('admin.recipes.closedList')}</span></span>
-                <div className="rcp-sws" role="radiogroup" aria-label={t('admin.recipes.color')}>
-                    {RECIPE_COLORS.map((color) => (
-                        <button key={color} type="button" role="radio" aria-checked={recipe.look.color === color} aria-label={t(`admin.recipes.colors.${color}`)} title={t(`admin.recipes.colors.${color}`)}
-                            className={`rcp-sw-c ${swatchOf(color)}`} data-color={color} onClick={() => onChange({ ...recipe.look, color })} />
-                    ))}
-                </div>
-            </div>
-            <div className="rcp-fld">
-                <span className="ak-lb">{t('admin.recipes.icon')} <span className="ak-badge">{t('admin.recipes.closedList')}</span></span>
-                <div className="rcp-sws" role="radiogroup" aria-label={t('admin.recipes.icon')}>
-                    {RECIPE_ICONS.map((icon) => (
-                        <button key={icon} type="button" role="radio" aria-checked={recipe.look.icon === icon} aria-label={t(`admin.recipes.icons.${icon}`)} title={t(`admin.recipes.icons.${icon}`)}
-                            className="rcp-sw-i" data-icon={icon} onClick={() => onChange({ ...recipe.look, icon })}>
-                            <Icon name={(ICON_NAMES as Record<string, string>)[icon]} className="w-5 h-5" />
-                        </button>
-                    ))}
-                </div>
-            </div>
-        </>
-    )
-}
-
-/* ---------- the ingredients ---------- */
-
-const camel = (value: string): string => value.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase())
-const range = (from: number, to: number): number[] => Array.from({ length: Math.max(0, to - from + 1) }, (_, index) => from + index)
-const DURATIONS = [30, 45, 60, 75, 90, 120, 150, 180]
-
-/** The options of an ingredient where it may start, as the Blend screen offers them. */
-function optionsOf(ingredient: Ingredient, recipe: RecipeDraft): Array<[StartValue, string]> {
-    switch (ingredient) {
-        case 'trackCount': return range(1, 10).map((n) => [n, t('admin.recipes.option.top', { n })])
-        case 'skip': { const from = recipe.definition?.skip ?? 0; return range(from, skipTopOf(from)).map((n) => [n, t('admin.recipes.option.skip', { n })]) }
-        case 'groupingStrategy': return GROUPING_STRATEGIES.filter(({ value }) => !(recipe.definition && value === 'shuffle')).map(({ value }) => [value, t(`ui.recipe.grouping.${camel(value)}.label`)])
-        case 'outputMode': return OUTPUT_MODES.map(({ value }) => [value, t(`ui.recipe.structure.${value}.label`)])
-        case 'duration': return DURATIONS.map((n) => [n, t('admin.recipes.option.minutes', { n })])
-        default: return RANKING_TYPES.map(({ value }) => [value, t(`ui.recipe.source.${value}.label`)])
-    }
-}
-
-/** Where an ingredient starts: the owner's, else the screen's own start (the skip: the recipe's). */
-const startOf = (ingredient: Ingredient, recipe: RecipeDraft): StartValue => recipe.start[ingredient]
-    ?? (ingredient === 'skip' ? recipe.definition?.skip ?? 0 : (DEFAULT_CHOICES as Record<string, StartValue>)[ingredient])
-
-function IngredientRow({ id, ingredient, recipe, onChange }: { id: string; ingredient: Ingredient; recipe: RecipeDraft; onChange: (change: Partial<RecipeDraft>) => void }) {
-    const blocked = ingredientBlocked(ingredient, id)
-    const on = !blocked && recipe.shown.includes(ingredient)
-    const toggle = (checked: boolean) => onChange({ shown: checked ? [...recipe.shown, ingredient] : recipe.shown.filter((one) => one !== ingredient) })
-    const pick = (value: string) => onChange({ start: { ...recipe.start, [ingredient]: Number.isNaN(Number(value)) ? value : Number(value) } })
-    const selectId = ['recipe', id, 'start', ingredient].join('-')
-    return (
-        <div className={on ? 'rcp-igr' : 'rcp-igr dim'} data-ingredient={ingredient}>
-            <label className="rcp-ck">
-                <input type="checkbox" checked={on} disabled={Boolean(blocked)} onChange={(event) => toggle(event.target.checked)} />
-                <span>{t(`admin.recipes.ingredient.${ingredient}`)}{blocked && <small>{t(`admin.recipes.ingredient.blocked.${blocked}`)}</small>}</span>
-            </label>
-            <label className="ak-vh" htmlFor={selectId}>{t('admin.recipes.ingredient.startsAt', { name: t(`admin.recipes.ingredient.${ingredient}`) })}</label>
-            <select id={selectId} className="ak-input" disabled={!on} value={String(startOf(ingredient, recipe))} onChange={(event) => pick(event.target.value)}>
-                {optionsOf(ingredient, recipe).map(([value, label]) => <option key={String(value)} value={String(value)}>{label}</option>)}
-            </select>
-        </div>
-    )
-}
+import { textErrors, type Draft, type Group, type RecipeDraft } from './recipesModel'
+import type { Recipes } from './useRecipes'
 
 /* ---------- a recipe of the list ---------- */
-
-function Config({ recipes, id }: { recipes: Recipes; id: string }) {
-    const recipe = recipes.draft.recipes[id]
-    const change = (next: Partial<RecipeDraft>) => recipes.change(id, next)
-    return (
-        <div className="rcp-body" data-config={id}>
-            <div className="rcp-col">
-                <fieldset className="rcp-fset"><legend>{t('admin.recipes.config.texts')}</legend>
-                    <TextsFields id={id} recipe={recipe} onChange={(texts) => change({ texts })} />
-                    {recipe.fromCode && <p className="ak-hint">{t('admin.recipes.config.textsHint')}</p>}
-                </fieldset>
-                <fieldset className="rcp-fset"><legend>{t('admin.recipes.config.look')}</legend><LookPicker recipe={recipe} onChange={(look) => change({ look })} /></fieldset>
-                <fieldset className="rcp-fset"><legend>{t('admin.recipes.config.ingredients')}</legend>
-                    <div className="rcp-ig">{INGREDIENTS.map((ingredient) => <IngredientRow key={ingredient} id={id} ingredient={ingredient} recipe={recipe} onChange={change} />)}</div>
-                </fieldset>
-                {recipe.definition
-                    ? <fieldset className="rcp-fset"><legend>{t('admin.recipes.config.blocks')}</legend><BlockSummary recipe={recipe} />
-                        <div><button type="button" className="ak-btn" data-act="edit-blocks" onClick={() => recipes.build({ from: 'edit', id })}>{t('admin.recipes.config.editBlocks')}</button></div></fieldset>
-                    : <p className="ak-hint">{t('admin.recipes.config.codeRecipe')}</p>}
-            </div>
-            <div className="rcp-side">
-                <WhereItShows id={id} recipe={recipe} isRecommended={recipes.draft.recommended === id} />
-                <p className="ak-hint">{t(recipe.visible ? 'admin.recipes.config.visible' : 'admin.recipes.config.invisible')}{recipes.draft.recommended === id ? ` ${t('admin.recipes.config.isRecommended')}` : ''}</p>
-            </div>
-        </div>
-    )
-}
-
-/** The blocks of a recipe, in words. */
-function BlockSummary({ recipe }: { recipe: RecipeDraft }) {
-    const blocks = recipe.definition!
-    const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-    const minutes = blocks.minSeconds ? t('admin.recipes.builder.shortUnder', { time: clock(blocks.minSeconds) }) : t('admin.recipes.builder.shortNone')
-    const words = [
-        t(`admin.recipes.builder.sources.${ownSourceIdOf(blocks.source) === null ? blocks.source : 'own'}`), t(`admin.recipes.builder.${blocks.direction}`), t('admin.recipes.option.skip', { n: blocks.skip }),
-        `${t('admin.recipes.builder.take')}: ${blocks.take}`, `${t('admin.recipes.builder.shortLabel')}: ${minutes}`,
-        `${t('admin.recipes.builder.longLabel')}: ${blocks.maxSeconds ? t('admin.recipes.builder.longOver', { time: clock(blocks.maxSeconds) }) : t('admin.recipes.builder.shortNone')}`,
-        t(`ui.recipe.grouping.${camel(blocks.grouping)}.label`),
-    ]
-    return <div className="rcp-blocksum">{words.map((word) => <span key={word} className="ak-badge">{word}</span>)}</div>
-}
 
 const UP = <Icon name="UpChevron" className="w-4 h-4" />
 const DOWN = <Icon name="ChevronDown" className="w-4 h-4" />
@@ -207,9 +42,9 @@ function Tags({ recipe, isRecommended }: { recipe: RecipeDraft; isRecommended: b
     )
 }
 
-interface RowProps { recipes: Recipes; id: string; index: number; open: boolean; onOpen: (id: string | null) => void; drag: DragHandlers }
+interface RowProps { recipes: Recipes; id: string; index: number; open: boolean; onOpen: (id: string | null) => void; tab: Group; onTab: (group: Group) => void; drag: DragHandlers }
 
-function RowHead({ recipes, id, index, open, onOpen }: Omit<RowProps, 'drag'>) {
+function RowHead({ recipes, id, index, open, onOpen }: Omit<RowProps, 'drag' | 'tab' | 'onTab'>) {
     const recipe = recipes.draft.recipes[id]
     const last = index === recipes.draft.order.length - 1
     const isRecommended = recipes.draft.recommended === id
@@ -245,13 +80,13 @@ function RowHead({ recipes, id, index, open, onOpen }: Omit<RowProps, 'drag'>) {
 }
 
 function Row(props: RowProps) {
-    const { recipes, id, open, drag } = props
+    const { recipes, id, open, tab, onTab, drag } = props
     const recipe = recipes.draft.recipes[id]
     const classes = ['rcp-row', recipe.visible ? '' : 'off', open ? 'open' : '', recipes.moved === id ? 'moved' : '', drag.over === id ? 'over' : ''].filter(Boolean).join(' ')
     return (
         <li className={classes} data-rid={id} draggable onDragStart={(event) => drag.start(event, id)} onDragOver={(event) => drag.overOn(event, id)} onDrop={(event) => drag.drop(event, id)} onDragEnd={drag.end}>
             <RowHead {...props} />
-            {open && <Config recipes={recipes} id={id} />}
+            {open && <RecipeConfig recipes={recipes} id={id} tab={tab} onTab={onTab} />}
         </li>
     )
 }
@@ -290,24 +125,19 @@ function useDrag(recipes: Recipes): DragHandlers {
 
 /* ---------- the save bar ---------- */
 
-function Confirm({ recipes }: { recipes: Recipes }) {
-    const { draft } = recipes
+/** What is live after a save (F105 REQ-02): what shows and in which order, what is hidden, the recommended - what the step that confirmed used to say. */
+function Saved({ draft }: { draft: Draft }) {
     const names = (ids: string[]) => ids.map((id) => shownName(draft.recipes[id])).join(' · ')
     const visible = draft.order.filter((id) => draft.recipes[id].visible)
     const hidden = draft.order.filter((id) => !draft.recipes[id].visible)
     return (
-        <div className="cms-msg conf" role="alertdialog" aria-label={t('admin.confirm.label')} data-state="confirm">
-            <b>{t('admin.recipes.confirm.title')}</b>
+        <div className="cms-msg ok" role="status" data-state="saved">
+            <b>✓ {t('admin.recipes.saved')}</b>
             <ul>
                 <li>{tPlural('admin.recipes.confirm.visible', visible.length, { count: visible.length, names: names(visible) })}</li>
                 {hidden.length > 0 && <li>{t('admin.recipes.confirm.hidden', { names: names(hidden) })}</li>}
                 <li>{t('admin.recipes.confirm.recommended', { name: shownName(draft.recipes[draft.recommended]) })}</li>
             </ul>
-            <span className="cms-soft">{t('admin.recipes.confirm.note')}</span>
-            <div className="cms-acts">
-                <button type="button" className="ak-btn pri" data-act="save-confirm" onClick={recipes.confirm}>{t('admin.recipes.confirm.go')}</button>
-                <button type="button" className="ak-btn" data-act="save-back" onClick={recipes.back}>{t('admin.confirm.back')}</button>
-            </div>
         </div>
     )
 }
@@ -315,9 +145,8 @@ function Confirm({ recipes }: { recipes: Recipes }) {
 function Message({ recipes }: { recipes: Recipes }) {
     const state = recipes.save
     switch (state.step) {
-        case 'confirm': return <Confirm recipes={recipes} />
         case 'saving': return <SavingMessage />
-        case 'saved': return <div className="cms-msg ok" role="status" data-state="saved">✓ {t('admin.recipes.saved')}</div>
+        case 'saved': return <Saved draft={recipes.saved} />
         case 'failed': return <FailedMessage reason={state.reason} detail={state.detail} onRetry={recipes.confirm} />
         case 'conflict': return (
             <div className="cms-msg conf" role="alert" data-state="conflict">
@@ -333,26 +162,50 @@ function Message({ recipes }: { recipes: Recipes }) {
     }
 }
 
-function RecipesBar({ recipes }: { recipes: Recipes }) {
+/** What the bar says: a text past its limit first (it holds the save), else what is not saved, else that all is saved. */
+function barWords(count: number, invalid: number): { state: string; title: string; hint: string } {
+    if (invalid) return { state: 'cms-bar bad', title: tPlural('admin.recipes.bar.invalid', invalid, { count: invalid }), hint: t('admin.recipes.bar.invalidHint') }
+    if (count) return { state: 'cms-bar has', title: tPlural('admin.recipes.bar.unsaved', count, { count }), hint: t('admin.bar.unsavedHint') }
+    return { state: 'cms-bar', title: t('admin.bar.saved'), hint: t('admin.bar.savedHint') }
+}
+
+/** The keys of the top bar. In the builder they wait: what it holds joins the list first («Guardar os blocos», «Pôr na lista»). */
+function RecipesBar({ recipes, inBuilder = false }: { recipes: Recipes; inBuilder?: boolean }) {
     const count = recipes.unsaved
+    const invalid = recipes.invalid.length
     const busy = recipes.save.step === 'saving'
-    const held = busy || recipes.save.step === 'confirm' || recipes.save.step === 'conflict'
+    const held = busy || recipes.save.step === 'conflict' || inBuilder
+    const words = barWords(count, invalid)
     return (
         <>
             <TopKeys>
-                <div className={count ? 'cms-bar has' : 'cms-bar'} data-unsaved={count}>
+                <div className={words.state} data-unsaved={count} data-invalid={invalid}>
                     <div className="cms-bar-info" aria-live="polite">
-                        <b>{count ? tPlural('admin.recipes.bar.unsaved', count, { count }) : t('admin.bar.saved')}</b>
-                        <span>{count ? t('admin.bar.unsavedHint') : t('admin.bar.savedHint')}</span>
+                        <b>{words.title}</b>
+                        <span>{words.hint}</span>
                     </div>
                     <div className="cms-acts">
-                        <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy} onClick={recipes.discard}>{t('admin.bar.discard')}</button>
+                        <button type="button" className="ak-btn" data-act="discard" disabled={!count || busy || inBuilder} onClick={recipes.discard}>{t('admin.bar.discard')}</button>
                         <button type="button" className="ak-btn pri" data-act="save" disabled={!recipes.publishable || held} onClick={recipes.askSave}>{t('admin.bar.save')}</button>
                     </div>
                 </div>
             </TopKeys>
-            <Message recipes={recipes} />
+            {!inBuilder && <Message recipes={recipes} />}
         </>
+    )
+}
+
+/** A text past its limit in a recipe that is closed (F103): which one, and the way to the field. With the recipe open the field says it, and this stays out so the screen does not move under what is typed. */
+function InvalidNotice({ recipes, open, onGo }: { recipes: Recipes; open: string | null; onGo: (id: string, fieldId: string) => void }) {
+    const id = recipes.invalid.find((one) => one !== open)
+    if (!id) return null
+    const recipe = recipes.draft.recipes[id]
+    const [error] = textErrors(recipe)
+    return (
+        <div className="ak-notice err rcp-inv" role="alert" data-invalid-notice={id}>
+            <span>{t('admin.recipes.invalid.notice', { name: shownName(recipe), field: t(`admin.recipes.field.${error.field}.${error.locale}`).toLowerCase(), count: error.length, limit: error.limit })}</span>
+            <button type="button" className="ak-btn" data-act="goto-error" onClick={() => onGo(id, textFieldId(id, error.field, error.locale))}>{t('admin.recipes.invalid.go')}</button>
+        </div>
     )
 }
 
@@ -378,8 +231,7 @@ function Said({ recipes }: { recipes: Recipes }) {
     return <p className="rcp-said" aria-live="polite">{said ? t(`admin.recipes.said.${said.key}`, { name: said.name, place: said.place ?? '' }) : ''}</p>
 }
 
-function List({ recipes }: { recipes: Recipes }) {
-    const [open, setOpen] = useState<string | null>(null)
+function List({ recipes, open, onOpen, tab, onTab }: { recipes: Recipes; open: string | null; onOpen: (id: string | null) => void; tab: Group; onTab: (group: Group) => void }) {
     const drag = useDrag(recipes)
     const box = useRef<HTMLOListElement>(null)
     // after an arrow, the keyboard stays on the recipe that moved: its button of the same direction, or the other at an end
@@ -398,18 +250,32 @@ function List({ recipes }: { recipes: Recipes }) {
     }
     return (
         <ol className="rcp-list" aria-label={t('admin.recipes.list')} ref={box} onClick={onClick}>
-            {recipes.draft.order.map((id, index) => <Row key={id} recipes={recipes} id={id} index={index} open={open === id} onOpen={setOpen} drag={drag} />)}
+            {recipes.draft.order.map((id, index) => <Row key={id} recipes={recipes} id={id} index={index} open={open === id} onOpen={onOpen} tab={tab} onTab={onTab} drag={drag} />)}
         </ol>
     )
 }
 
 export function RecipesSection({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
-    if (recipes.builder) return <RecipeBuilder recipes={recipes} own={own} />
+    // which recipe is open and on which tab: kept while the builder is on screen, so «Mudar os blocos» comes back to the recipe it left
+    const [open, setOpen] = useState<string | null>(null)
+    const [tab, setTab] = useState<Group>('ing')
+    const [wanted, setWanted] = useState<string | null>(null)
+    const openAt = (id: string | null, group: Group = 'ing') => { setOpen(id); setTab(group) }
+    // «Ir para o campo»: the field is on the page only after the recipe opened on its tab; it lands in the middle of the window, its sentence in sight
+    useEffect(() => {
+        if (!wanted) return
+        const field = document.getElementById(wanted)
+        field?.scrollIntoView?.({ block: 'center' })
+        field?.focus({ preventScroll: true })
+        setWanted(null)
+    }, [wanted])
+    if (recipes.builder) return <><RecipesBar recipes={recipes} inBuilder /><RecipeBuilder recipes={recipes} own={own} onKept={(id) => openAt(id)} /></>
     return (
         <>
             <RecipesBar recipes={recipes} />
+            <InvalidNotice recipes={recipes} open={open} onGo={(id, fieldId) => { openAt(id, 'txt'); setWanted(fieldId) }} />
             {recipes.guard && <div className="ak-notice err" role="alert" data-guard>{t('admin.recipes.guard')}</div>}
-            <List recipes={recipes} />
+            <List recipes={recipes} open={open} onOpen={(id) => openAt(id)} tab={tab} onTab={setTab} />
             <Said recipes={recipes} />
             <div className="rcp-addrow">
                 <button type="button" className="ak-btn pri" data-act="new-recipe" onClick={() => recipes.build({ from: 'blank' })}><Icon name="Plus" className="w-4 h-4" />{t('admin.recipes.add')}</button>

@@ -178,7 +178,8 @@ export interface RecipesOptions {
 }
 
 /** The site's words of a recipe of the code, as the Painel starts from them: «<id> · <field> · <language>». */
-export const recipeWords: Dictionary = (id, field, locale) => `${id} · ${field} · ${locale}`
+/** The words of a recipe of the code, for a test: they say what they are. The badge is short, inside its limit of 24 characters (F103: a text past its limit holds the save). */
+export const recipeWords: Dictionary = (id, field, locale) => (field === 'badge' ? `${field} ${locale}` : `${id} · ${field} · ${locale}`)
 
 export function fakeRecipes(options: RecipesOptions = {}): { store: FakeRecipes; dictionary: Dictionary; copyMark: { pt: string; en: string } } {
     let now = options.start ?? recipesRead()

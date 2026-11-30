@@ -284,6 +284,57 @@
 .rcp-bact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
 .rcp-bact p { flex: 1 1 260px; margin: 0; font-size: 13px; color: var(--ak-soft); }
 .rcp-row button:focus-visible, .rcp-builder button:focus-visible, .rcp-builder .ak-input:focus-visible { outline: 2px solid var(--ak-accent); outline-offset: 2px; }
+/* The screen of a recipe in two tabs (F103; design/proposals/f103-recipe-screen/option-c-tabs.html, docs/specs/design-system.md): «Ingredientes»
+   and «Texto e aparência». A tab says what its group holds while out of view: the dot for a change not saved, the red mark for an error. */
+.rcp-open { display: grid; gap: 14px; padding: 12px 14px 16px; border-top: 1px solid var(--ak-line); }
+.rcp-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--ak-line); }
+.rcp-tab { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; }
+[data-admin-skin="albumblender"] .rcp-tab { font: 600 15px var(--ak-display); color: var(--ak-soft); }
+.rcp-tab:hover { background: var(--ak-panel-2); }
+[data-admin-skin="albumblender"] .rcp-tab[aria-selected="true"] { color: var(--ak-fg); border-bottom-color: var(--ak-accent); }
+.rcp-tab:focus-visible { outline: 2px solid var(--ak-accent); outline-offset: -2px; }
+.rcp-tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ak-accent); }
+.rcp-tab .ak-badge { flex: none; font: 700 10.5px/18px var(--ak-mono); white-space: nowrap; }
+.rcp-tabp { display: grid; gap: 14px; min-width: 0; }
+.rcp-tabh { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.rcp-tabsay { flex: 1 1 240px; margin: 0; font-size: 12.5px; color: var(--ak-soft); }
+.rcp-marks { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.rcp-grp-b { display: grid; gap: 14px; min-width: 0; }
+.rcp-grp-b.split { grid-template-columns: minmax(0, 1fr) minmax(240px, 300px); align-items: start; }
+.rcp-g-side { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.rcp-g-main { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.rcp-two { align-items: start; }
+.rcp-two > .rcp-fset { align-content: start; }
+/* the ingredients in two columns when the group has the width of the page; one that is off is not a locked one */
+.rcp-ig.two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.rcp-igr.is-off { background: transparent; }
+.rcp-igr.is-off .rcp-ck > span, .rcp-igr.locked .rcp-ck > span { color: var(--ak-soft); }
+.rcp-igr.locked { border-style: dashed; background: transparent; }
+.rcp-igr .rcp-ck > span { min-width: 0; }
+.rcp-ck input { flex: none; }
+.rcp-igr select.ak-input, .rcp-fld .ak-input { min-height: 44px; }
+.rcp-igr select.ak-input:disabled { opacity: .55; }
+.rcp-igr .rcp-ck small.lock { display: flex; align-items: center; gap: 4px; color: var(--ak-warn); }
+.rcp-lock-i { flex: none; width: 16px; height: 16px; }
+small.lock .rcp-lock-i { width: 12px; height: 12px; }
+.rcp-lockn { display: flex; align-items: flex-start; gap: 8px; margin: 0; padding: 8px 12px; border: 1px dashed var(--ak-warn); border-radius: 10px; font-size: 13px; color: var(--ak-warn); }
+.rcp-lockn .rcp-lock-i { margin-top: 2px; }
+.rcp-sub { margin: 0; font: 600 14.5px var(--ak-display); }
+.rcp-blocks { display: grid; gap: 8px; min-width: 0; }
+/* a text field with its count near its limit; past it, the count and the field are red */
+.rcp-cnt { font: 500 11px var(--ak-mono); color: var(--ak-soft); }
+.rcp-cnt.over { color: var(--ak-err); font-weight: 700; }
+.rcp-fld .ak-err-t, .rcp-bact .ak-err-t { margin: 0; }
+.cms .ak-top > .cms-bar.bad .cms-bar-info b { color: var(--ak-err); }
+.rcp-inv .ak-btn { min-height: 44px; }
+.rcp-inv > span { flex: 1 1 220px; min-width: 0; }
+/* the builder in the two tabs: the blocks with the preview beside them */
+.rcp-bcols { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+.rcp-pv.in-grp { top: 104px; border: 0; padding: 0; background: none; }
+.rcp-builder h1:focus { outline: none; }
+.rcp-bact .ak-btn { min-height: 44px; }
+.rcp-bact .rcp-refusal { flex-basis: 100%; }
+.rcp-lnk { min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; color: inherit; }
 @media (max-width: 860px) {
     .rcp-row-h { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; column-gap: 8px; }
     .rcp-ctl { display: flex; flex-direction: column; align-items: center; gap: 4px; grid-row: span 2; }
@@ -293,6 +344,14 @@
     .rcp-pv { position: static; }
     .rcp-pvr { grid-template-columns: 22px minmax(0, 1fr) max-content; }
     .rcp-pvr .b { display: none; }
+    .rcp-open { padding: 10px 10px 14px; }
+    .rcp-grp-b.split, .rcp-ig.two, .rcp-bcols { grid-template-columns: minmax(0, 1fr); }
+    .rcp-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rcp-tab { justify-content: center; gap: 6px; padding: 0 4px; text-align: center; }
+    [data-admin-skin="albumblender"] .rcp-tab { font-size: 14px; }
+    .rcp-pv.in-grp { position: static; }
+    .rcp-grp-b.split > .rcp-g-side { order: -1; }
+    .rcp-cnt { font-size: 12px; }
 }
 
 /* The Painel on the kit's shell (F100): the kit draws the side menu and the top bar; the root no longer lays out a rail. */

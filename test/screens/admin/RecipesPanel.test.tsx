@@ -99,13 +99,16 @@ describe('«Configure»: the texts, the look and the ingredients (REQ-02)', () =
         const { app, click, row } = await show()
         await click(`${row('deep-cuts')} [data-act="configure"]`)
         const body = app.querySelector('[data-config="deep-cuts"]')!
+        // F103: «Ingredients» is the tab that opens
+        // F102 (REQ-01): to configure is to configure - no ingredient of a recipe made of blocks is locked
+        expect(body.querySelectorAll('[data-ingredient]')).toHaveLength(6)
+        for (const input of body.querySelectorAll<HTMLInputElement>('[data-ingredient] input[type="checkbox"]')) expect(input.disabled, input.closest('[data-ingredient]')!.getAttribute('data-ingredient')!).toBe(false)
+        expect(body.querySelector('[data-ingredient] small.lock')).toBeNull()
+        expect((body.querySelector('[data-ingredient="skip"] input') as HTMLInputElement).checked).toBe(true)
+        await click('[data-config="deep-cuts"] [data-tab="txt"]')
         expect((body.querySelector('[data-field="name.pt"]') as HTMLInputElement).value).toBe('deep-cuts · name · pt')
         expect(body.querySelectorAll('[data-color]')).toHaveLength(8)
         expect(body.querySelectorAll('[data-icon]')).toHaveLength(10)
-        // F102 (REQ-01): to configure is to configure - no ingredient of a recipe made of blocks is locked
-        for (const input of body.querySelectorAll<HTMLInputElement>('[data-ingredient] input[type="checkbox"]')) expect(input.disabled, input.closest('[data-ingredient]')!.getAttribute('data-ingredient')!).toBe(false)
-        expect(body.querySelector('[data-ingredient] small')).toBeNull()
-        expect((body.querySelector('[data-ingredient="skip"] input') as HTMLInputElement).checked).toBe(true)
         expect(body.querySelector('[data-where="deep-cuts"] .blend-recipe-card')).not.toBeNull()
         await click('[data-config="deep-cuts"] [data-color="fire"]')
         expect(app.querySelector('[data-config="deep-cuts"] [data-color="fire"]')?.getAttribute('aria-checked')).toBe('true')
@@ -122,7 +125,6 @@ describe('«Configure»: the texts, the look and the ingredients (REQ-02)', () =
         await click('[data-config="top-n-acclaimed"] [data-ingredient="skip"] input[type="checkbox"]')
         expect(skip().checked).toBe(true)
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         const saved = store.saves[0].recipes as { recipes: Record<string, { shown: string[] }> }
         expect(saved.recipes['deep-cuts'].shown).toEqual(expect.arrayContaining(['skip', 'trackCount', 'rankingType']))
         expect(saved.recipes['top-n-acclaimed'].shown).toContain('skip')
@@ -135,23 +137,26 @@ describe('«Configure»: the texts, the look and the ingredients (REQ-02)', () =
         const body = app.querySelector('[data-config="mjrp-balanced-cascade"]')!
         const skip = body.querySelector<HTMLInputElement>('[data-ingredient="skip"] input[type="checkbox"]')!
         expect([skip.disabled, skip.checked]).toEqual([true, false])
-        expect(body.querySelector('[data-ingredient="skip"] small')?.textContent).toBe('this recipe skips no tracks')
+        expect(body.querySelector('[data-ingredient="skip"] small.lock')?.textContent).toBe('locked in this recipe: it skips no tracks')
         const locked = [...body.querySelectorAll<HTMLInputElement>('[data-ingredient] input[type="checkbox"]')].filter((input) => input.disabled)
         expect(locked).toHaveLength(1)
     })
 })
 
 describe('the save (F82: saving publishes)', () => {
-    it('confirms what goes live, then publishes ONE document the validator takes, with the order, the hidden and the recommended', async () => {
+    it('F105: «Save» publishes at once, with no step that confirms - ONE document the validator takes -, and «Saved and live» says what shows, what is hidden and the recommended', async () => {
         const { app, click, row, store, text } = await show()
         await click(`${row('least-played')} [data-act="visible"]`)
         await click(`${row('deep-cuts')} [data-act="recommend"]`)
         await click('[data-act="save"]')
-        expect(text('[data-state="confirm"]')).toContain('The recommended one:')
-        expect(text('[data-state="confirm"]')).toContain('Hidden:')
-        expect(app.querySelectorAll('[data-state="confirm"] ul > li')).toHaveLength(3)
-        await click('[data-act="save-confirm"]')
+        expect(app.querySelector('[data-state="confirm"]')).toBeNull()
+        expect(app.querySelector('[data-act="save-confirm"]')).toBeNull()
         expect(store.saves).toHaveLength(1)
+        expect(text('[data-state="saved"]')).toContain('Saved and live')
+        expect(text('[data-state="saved"]')).toContain('The recommended one: deep-cuts · name · en.')
+        expect(text('[data-state="saved"]')).toContain('Hidden: least-played · name · en.')
+        expect(text('[data-state="saved"] ul > li')).toMatch(/^5 show, in this order: mjrp-balanced-cascade · name · en · /)
+        expect(app.querySelectorAll('[data-state="saved"] ul > li')).toHaveLength(3)
         const saved = store.saves[0].recipes as { recommended: string; recipes: Record<string, { visible: boolean }> }
         expect(saved.recommended).toBe('deep-cuts')
         expect(saved.recipes['least-played'].visible).toBe(false)
@@ -182,6 +187,7 @@ describe('the builder of a recipe made of blocks (REQ-01, REQ-06, REQ-09)', () =
         await act2(copy)
         const fates = [...app.querySelectorAll('.rcp-pvr')].map((li) => `${li.querySelector('.tt')?.firstChild?.textContent}:${li.getAttribute('data-fate')}`)
         expect(fates.slice(0, 6)).toEqual(['Karma Police:skip', 'No Surprises:skip', 'Let Down:skip', 'Paranoid Android:in', 'Exit Music (For a Film):in', 'Airbag:in'])
+        await click('[data-builder] [data-tab="txt"]')
         expect((app.querySelector('[data-field="name.en"]') as HTMLInputElement).value).toBe('deep-cuts · name · en (copy)')
 
         async function act2(button: HTMLButtonElement) { await open!.act(() => { button.click() }) }
@@ -200,10 +206,10 @@ describe('the builder of a recipe made of blocks (REQ-01, REQ-06, REQ-09)', () =
         expect(app.querySelector('[data-preview-waits]')).toBeNull()
         expect(app.querySelector('.rcp-pvlist')).not.toBeNull()
         expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(false)
+        await click('[data-builder] [data-tab="txt"]')
         await typeIn(app, act, '[data-field="name.en"]', 'Far down')
         await click('[data-act="keep-builder"]')
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         const saved = store.saves[0].recipes as { recipes: Record<string, { definition?: object }> }
         expect(saved.recipes['blocks-1'].definition).toMatchObject({ skip: 11, take: 6 })
         expect(readRecipesDocument({ _schemaVersion: 1, rev: 1, ...saved }, { code: codeRecipesShape() }).ok).toBe(true)

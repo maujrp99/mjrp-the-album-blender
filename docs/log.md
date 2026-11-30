@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:28] step — a tela de uma receita em duas abas (F103) e o Salvar de Receitas sem o passo de confirmar (F105)
+**Branch:** claude/f103-recipe-screen-tabs
+
+Construída a opção C aprovada (`design/proposals/f103-recipe-screen/option-c-tabs.html`): em «Configurar» e no construtor de blocos, «Ingredientes» e «Texto e aparência» são duas abas (padrão ARIA; setas, Home e End), com o ponto de mudança não salva, «1 erro» e «falta o nome» na aba. Texto fora do limite: a contagem, o campo vermelho, a barra «1 texto fora do limite», o Salvar em espera e o aviso «Ir para o campo». Peças novas em `RecipeGroups.tsx`; a linha da lista não foi tocada (a F104 mexe nela). F105 (TASK-02): em Receitas, «Salvar» publica na hora, e «Salvo e no ar» traz o resumo que o quadro dava; por isso o estado `^f103-recipe-confirm` do protótipo não foi construído. Testes: 485 arquivos, 6.688 verdes; tipos, lint e peso verdes (nenhum teto mudou). Falta a reconferência visual independente (TASK-02 da F103).
+
 ## [2026-11-30 14:05] docs — F105 born on main: Save publishes without a confirm step, in every Panel section
 **Branch:** main
 
