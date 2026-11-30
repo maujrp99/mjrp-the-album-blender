@@ -16,7 +16,7 @@ import { parseAlbumQuery } from './albumQuery.js'
 import { Reason, compareKeptAlbum } from '@shared/albumIdentity.js'
 
 export {
-    compareAlbumIdentity, compareKeptAlbum, compareOnlyAnswer, pickAlbum, titleWithoutEditionNotes, Verdict, Reason, IDENTITY_RULE_VERSION
+    compareAlbumIdentity, compareKeptAlbum, compareOnlyAnswer, pickAlbum, titleWithoutEditionNotes, titlesToSearch, Verdict, Reason, IDENTITY_RULE_VERSION
 } from '@shared/albumIdentity.js'
 
 /**
