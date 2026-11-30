@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:41] feat — the recipes' tones in the order of the hues
+**Branch:** main
+
+MJRP: «falta uma ordenação de tons … é pq não tá ordenado, aí tá bagunçado pra achar» (and, on the yellow, «ah tem sim»: it stays). `RECIPE_COLORS` now runs warm to cool, gray last: red, rose, fire, orange, amber, yellow, lime | green, teal, sky, blue, violet, purple, gray. Site published before this with the recipe tabs (F103, main a0d7b7a).
+
 ## [2026-11-30 15:45] review — F103: a reconferência visual independente passa (0 P0 · 0 P1 · 7 P2)
 **Branch:** claude/f103-recipe-screen-tabs
 

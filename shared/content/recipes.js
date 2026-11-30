@@ -27,7 +27,7 @@ import { RECIPE_GROUPINGS, validateRecipeDefinition } from './recipeDefinition.j
 export const RECIPES_SCHEMA_VERSION = 1
 
 /** The closed lists of the look (docs/specs/design-system.md, «Receitas da mistura»). */
-export const RECIPE_COLORS = Object.freeze(['amber', 'green', 'rose', 'sky', 'violet', 'teal', 'fire', 'gray', 'red', 'orange', 'yellow', 'lime', 'blue', 'purple'])
+export const RECIPE_COLORS = Object.freeze(['red', 'rose', 'fire', 'orange', 'amber', 'yellow', 'lime', 'green', 'teal', 'sky', 'blue', 'violet', 'purple', 'gray']) // in the order of the hues, warm to cool, gray last (MJRP, 2026-11-30: «falta uma ordenação de tons»)
 export const RECIPE_ICONS = Object.freeze(['sparkles', 'trending-up', 'award', 'user', 'compass', 'trending-down', 'disc', 'music', 'headphones', 'flame', 'scissors'])
 /** The ingredients the Blend screen may show, and the language of the texts. */
 export const RECIPE_INGREDIENTS = Object.freeze(['trackCount', 'skip', 'groupingStrategy', 'outputMode', 'duration', 'rankingType'])
