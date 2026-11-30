@@ -64,7 +64,7 @@ describe('the Blend screen with the recipes the owner configured (F102)', () => 
     })
     afterEach(async () => { await screen?.leave(); screen = null; document.body.innerHTML = ''; vi.restoreAllMocks() })
 
-    it('REQ-02: «Top Spotify» with the skip on - the slider starts at 0, goes as far as the Top # lets it, and the skip chosen is generated', async () => {
+    it('REQ-02: «Top Spotify» with the skip on - the slider starts at 0, goes to 10 whatever the Top # (REQ-04), and the skip chosen is generated', async () => {
         await open({ 'top-n-popular': entryOf({ shown: ['trackCount', 'skip', 'groupingStrategy', 'outputMode'] }) })
         await click('[data-recipe-id="top-n-popular"]')
         const slider = () => $<HTMLInputElement>('#blend-skip-slider')!
@@ -72,14 +72,14 @@ describe('the Blend screen with the recipes the owner configured (F102)', () => 
         expect($('#blend-skip-display')!.textContent).toBe('0')
         // a recipe that skips none of its own says no «the recipe's 0»
         expect($('#blend-skip-extra')).toBeNull()
-        // Top 10: skip + take goes to 15, so the slider goes to 5
+        // F102 REQ-04: Top 10 no longer shortens the slider (the old skip + take of 15 stopped it at 5)
         await click('[data-count="10"]')
-        expect(slider().max).toBe('5')
-        await slide(4)
-        expect($('#blend-skip-display')!.textContent).toBe('4')
-        expect($('#blend-skip-says')!.textContent).toContain('takes the next 10 (from the 5th to the 14th)')
+        expect(slider().max).toBe('10')
+        await slide(9)
+        expect($('#blend-skip-display')!.textContent).toBe('9')
+        expect($('#blend-skip-says')!.textContent).toContain('takes the next 10 (from the 10th to the 19th)')
         await generateNow()
-        expect(asked()).toMatchObject({ algorithmId: 'top-n-popular', trackCount: 10, skip: 4 })
+        expect(asked()).toMatchObject({ algorithmId: 'top-n-popular', trackCount: 10, skip: 9 })
     })
 
     it('REQ-02: a «Top N» of another source says the skip in plain words, and one with the skip off is handed none', async () => {

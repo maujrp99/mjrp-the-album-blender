@@ -12,8 +12,8 @@ import { BlockRecipeAlgorithm } from '../../public/js/algorithms/BlockRecipeAlgo
 import { TopNAlgorithm } from '../../public/js/algorithms/TopNAlgorithm.js'
 import { createRankingStrategy } from '../../public/js/ranking/index.js'
 import { resolveRankingId, sourcesForRecipe } from '../../public/js/models/recipeSources.js'
-import { validateRecipeDefinition, maxSkipFor } from '../../shared/content/recipeDefinition.js'
-import { SKIP_RANGE } from '../../public/js/models/recipeIngredients.js'
+import { validateRecipeDefinition } from '../../shared/content/recipeDefinition.js'
+import { SKIP_RANGE, skipTopOf } from '../../public/js/models/recipeIngredients.js'
 
 const POPULARITY = [50, 90, 70, null, 90, 20, 60, 30]
 
@@ -46,15 +46,16 @@ describe('«Deep cuts»: Spotify, from the top, skip 3, take 3 by album (REQ-04)
         expect(titlesOf([album('A', POPULARITY)], { algorithmId: 'deep-cuts', skip: 6 })).toEqual(['At6'])
     })
 
-    it('a skip out of the limits is held inside them: never under 3, never over 10 (with a take of 3)', () => {
+    it('a skip out of its slider is held inside it: never under 3, never over 10', () => {
         expect(titlesOf([album('A', POPULARITY)], { algorithmId: 'deep-cuts', skip: 1 })).toEqual(['At7', 'At1', 'At8'])
         const many = album('B', Array.from({ length: 16 }, (_, i) => 100 - i))
         expect(titlesOf([many], { algorithmId: 'deep-cuts', skip: 14 })).toEqual(['Bt11', 'Bt12', 'Bt13'])
     })
 
-    it('the slider of the screen goes from its own skip to the limit for its take (the two places agree)', () => {
-        const { skip, take } = getAlgorithm('deep-cuts').definition
-        expect(SKIP_RANGE).toEqual({ min: skip, max: maxSkipFor(take) })
+    it('the slider of the screen goes from its own skip to the top the engine holds it to (the two places agree)', () => {
+        const { skip } = getAlgorithm('deep-cuts').definition
+        expect(SKIP_RANGE).toEqual({ min: skip, max: skipTopOf(skip) })
+        expect(SKIP_RANGE.max).toBe(10)
     })
 
     it('ignores the Top # of the menu and the source chosen there: its own blocks decide', () => {
@@ -125,8 +126,15 @@ describe('the engine of the blocks', () => {
         expect(() => new BlockRecipeAlgorithm({ definition: { minSeconds: 200, maxSeconds: 200 } })).toThrow(/maxSeconds>minSeconds/)
     })
 
-    it('a definition out of the limits is refused whole: the engine will not run it', () => {
-        expect(() => new BlockRecipeAlgorithm({ definition: { skip: 10, take: 6 } })).toThrow(/skip\+take/)
+    it('a definition under a floor is refused whole: the engine will not run it', () => {
+        expect(() => new BlockRecipeAlgorithm({ definition: { take: 0 } })).toThrow(/take/)
+    })
+
+    it('F102 REQ-04: a definition past the old ceilings is taken, and the engine is handed its blocks as they are', () => {
+        const far = new BlockRecipeAlgorithm({ definition: { skip: 10, take: 6 } })
+        expect(far.blocksFor({})).toMatchObject({ skip: 10, take: 6 })
+        const further = new BlockRecipeAlgorithm({ definition: { skip: 40, take: 60, minSeconds: 3600, maxSeconds: 10800 } })
+        expect(further.blocksFor({})).toMatchObject({ skip: 40, take: 60, minSeconds: 3600, maxSeconds: 10800 })
     })
 
     it('keeps the recipe id on the playlists, so a saved playlist names its recipe', () => {

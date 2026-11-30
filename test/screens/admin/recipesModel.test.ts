@@ -87,11 +87,13 @@ describe('a new recipe (REQ-01, REQ-07)', () => {
         expect(copy.texts.en.name).toBe('deep-cuts.name.en (copy)')
     })
 
-    it('the builder refuses a recipe with no name, and one over the limits', () => {
+    it('the builder refuses a recipe with no name, and one with the lengths crossed; no number is too large (F102 REQ-04)', () => {
         expect(builderProblem(blankRecipe())).toBe('name')
         const named = withRecipeTexts(blankRecipe(), 'Minha')
         expect(builderProblem(named)).toBeNull()
-        expect(builderProblem({ ...named, definition: { ...named.definition!, skip: 10, take: 6 } })).toBe('bounds')
+        expect(builderProblem({ ...named, definition: { ...named.definition!, skip: 10, take: 6 } })).toBeNull()
+        expect(builderProblem({ ...named, definition: { ...named.definition!, skip: 40, take: 60, minSeconds: 3600, maxSeconds: 7200 } })).toBeNull()
+        expect(builderProblem({ ...named, definition: { ...named.definition!, minSeconds: 120, maxSeconds: 120 } })).toBe('bounds')
     })
 })
 

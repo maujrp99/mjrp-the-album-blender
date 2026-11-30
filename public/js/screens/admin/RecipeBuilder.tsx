@@ -1,12 +1,17 @@
 /**
  * The builder of a recipe made of blocks (F92, REQ-01, REQ-06, REQ-09; the approved prototype, design/proposals/f92-recipes/prototype-v1.html,
  * tab «Admin · Construtor de receita»): a new recipe, «Em branco» or «Uma cópia de» a recipe of blocks on the list, or the blocks of one.
- * The numbered blocks - the source of the ranking, from the top or the bottom, skip (0 to 10) and take (1 to 10) on each album with skip plus
- * take at most 15, leave out the short tracks, the grouping (no shuffle) -, the rule that is always the same, the texts and the look; at the
- * side, the preview on a sample album by the one engine (recipePreview.ts) and the card as the Blend screen draws it. A recipe out of the
- * limits cannot be put on the list; one with no name is refused and says why. A new recipe joins the list at its end, hidden.
+ * The numbered blocks - the source of the ranking, from the top or the bottom, skip and take on each album, leave out the short and the long
+ * tracks, the grouping (no shuffle) -, the rule that is always the same, the texts and the look; at the side, the preview on a sample album
+ * by the one engine (recipePreview.ts) and the card as the Blend screen draws it. One with no name is refused and says why. A new recipe
+ * joins the list at its end, hidden.
+ *
+ * F102 (REQ-04): the numbers have no ceiling. Skip and take are − number +, and the number is a field the owner may type in; each length
+ * has its slider for the usual range and, beside it, a field of seconds for any other. ONE rule is left: with both exclusions on, the
+ * longest kept is above the shortest; a recipe that breaks it cannot be put on the list, and its preview waits.
  */
-import { RECIPE_GROUPINGS, RECIPE_LIMITS, RECIPE_SOURCES, ownSourceIdOf, ownSourceRef, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
+import { useState } from 'react'
+import { RECIPE_GROUPINGS, RECIPE_MINIMUMS, RECIPE_SOURCES, ownSourceIdOf, ownSourceRef, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 import { t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
 import { LookPicker, TextsFields, WhereItShows } from './RecipesPanel'
@@ -32,14 +37,52 @@ function Block({ n, title, hint, bad, children }: { n: number; title: string; hi
     )
 }
 
-/** − value +, inside the limits of the block. */
-function Stepper({ name, label, value, min, max, onChange }: { name: string; label: string; value: number; min: number; max: number; onChange: (value: number) => void }) {
+/** What was typed, as a whole number of `min` or more that JavaScript holds exactly; null for anything else (it is not taken). */
+const typedNumber = (text: string, min: number): number | null => {
+    const value = /^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN
+    return Number.isSafeInteger(value) && value >= min ? value : null
+}
+
+/**
+ * A number the owner types, with no ceiling (F102 REQ-04). What is typed and is not a whole number of `min` or more stays in the field
+ * while he types (marked invalid) and is not taken; leaving the field, or changing the number another way (the − and the +, the slider),
+ * puts the number in use back.
+ */
+function NumberField({ id, label, value, min, onChange }: { id?: string; label: string; value: number; min: number; onChange: (value: number) => void }) {
+    const [kept, setKept] = useState<{ text: string; over: number } | null>(null)
+    const typed = kept && kept.over === value ? kept.text : null
+    const setTyped = (text: string | null) => setKept(text === null ? null : { text, over: value })
+    const hear = (text: string) => {
+        const next = typedNumber(text, min)
+        setTyped(next === null ? text : null)
+        if (next !== null && next !== value) onChange(next)
+    }
+    return <input type="text" inputMode="numeric" pattern="[0-9]*" className="rcp-num" id={id} aria-label={label} aria-invalid={typed !== null} value={typed ?? String(value)} onChange={(event) => hear(event.target.value)} onBlur={() => setTyped(null)} />
+}
+
+/** − number +: from the floor of the block up, with no ceiling; the number itself is a field. */
+function Stepper({ name, label, value, min, onChange }: { name: string; label: string; value: number; min: number; onChange: (value: number) => void }) {
     return (
         <span className="rcp-stp" data-stepper={name}>
             <button type="button" className="ak-icon" aria-label={t('admin.recipes.builder.less', { name: label })} disabled={value <= min} onClick={() => onChange(value - 1)}>−</button>
-            <output aria-live="polite">{value}</output>
-            <button type="button" className="ak-icon" aria-label={t('admin.recipes.builder.more', { name: label })} disabled={value >= max} onClick={() => onChange(value + 1)}>+</button>
+            <NumberField label={label} value={value} min={min} onChange={onChange} />
+            <button type="button" className="ak-icon" aria-label={t('admin.recipes.builder.more', { name: label })} disabled={value >= Number.MAX_SAFE_INTEGER} onClick={() => onChange(value + 1)}>+</button>
         </span>
+    )
+}
+
+/** How far the slider of each length goes: the usual range. The field of seconds beside it takes any other, and the slider then reaches it. */
+const SLIDER_TOP = { minSeconds: 300, maxSeconds: 1800 } as const
+
+/** One length to leave out by: the slider, what it says, and the seconds as a field with no ceiling. */
+function Length({ block, id, secondsId, label, says, value, onChange }: { block: 'minSeconds' | 'maxSeconds'; id: string; secondsId: string; label: string; says: string; value: number; onChange: (value: number) => void }) {
+    return (
+        <div className="rcp-rng" data-length={block}>
+            <label className="rcp-rng-l" htmlFor={id}>{label}</label>
+            <input type="range" id={id} min={RECIPE_MINIMUMS[block]} max={Math.max(SLIDER_TOP[block], value)} step={15} value={value} onChange={(event) => onChange(Number(event.target.value))} />
+            <output>{says}</output>
+            <span className="rcp-sec"><NumberField id={secondsId} label={t('admin.recipes.builder.inSeconds', { name: label })} value={value} min={RECIPE_MINIMUMS[block]} onChange={onChange} /><span aria-hidden="true">{t('admin.recipes.builder.seconds')}</span></span>
+        </div>
     )
 }
 
@@ -92,7 +135,7 @@ function Preview({ builder }: { builder: Builder }) {
                     <Counts preview={preview} definition={definition} />
                     {preview.albums.map((album) => <AlbumRows key={album.album.id} album={album} />)}
                 </>
-            ) : <p className="ak-err-t">{t('admin.recipes.builder.outOfBounds')}</p>}
+            ) : <p className="ak-err-t" data-preview-waits>{t('admin.recipes.builder.outOfBounds')}</p>}
             <WhereItShows id="builder" recipe={{ ...builder.recipe, visible: true }} isRecommended={false} />
         </aside>
     )
@@ -147,9 +190,7 @@ function Blocks({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
     const builder = recipes.builder!
     const definition = builder.recipe.definition!
     const set = (change: Partial<Definition>) => recipes.shape({ recipe: { ...builder.recipe, definition: { ...definition, ...change } } })
-    const over = definition.skip + definition.take > RECIPE_LIMITS.skipPlusTake
     const crossed = lengthsCrossed(definition)
-    const most = RECIPE_LIMITS.skipPlusTake - definition.skip
     return (
         <>
             <Block n={1} title={t('admin.recipes.builder.source')} hint={t('admin.recipes.builder.sourceHint')}>
@@ -164,25 +205,17 @@ function Blocks({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
                     {(['top', 'bottom'] as const).map((direction) => <button key={direction} type="button" aria-pressed={definition.direction === direction} onClick={() => set({ direction })}>{t(`admin.recipes.builder.${direction}`)}</button>)}
                 </span>
             </Block>
-            <Block n={3} title={t('admin.recipes.builder.skip')} hint={t('admin.recipes.builder.skipHint')} bad={over}>
-                <Stepper name="skip" label={t('admin.recipes.builder.skip')} value={definition.skip} min={RECIPE_LIMITS.skip.min} max={RECIPE_LIMITS.skip.max} onChange={(skip) => set({ skip })} />
+            <Block n={3} title={t('admin.recipes.builder.skip')} hint={t('admin.recipes.builder.skipHint')}>
+                <Stepper name="skip" label={t('admin.recipes.builder.skip')} value={definition.skip} min={RECIPE_MINIMUMS.skip} onChange={(skip) => set({ skip })} />
             </Block>
-            <Block n={4} title={t('admin.recipes.builder.take')} hint={t('admin.recipes.builder.takeHint')} bad={over}>
-                <Stepper name="take" label={t('admin.recipes.builder.take')} value={definition.take} min={RECIPE_LIMITS.take.min} max={RECIPE_LIMITS.take.max} onChange={(take) => set({ take })} />
-                <p className={over ? 'rcp-meter bad' : 'rcp-meter'}>{t('admin.recipes.builder.meter', { sum: definition.skip + definition.take })}</p>
-                {over && <p className="ak-err-t" role="alert" data-over>{t('admin.recipes.builder.over', { skip: definition.skip, take: definition.take, most })}</p>}
+            <Block n={4} title={t('admin.recipes.builder.take')} hint={t('admin.recipes.builder.takeHint')}>
+                <Stepper name="take" label={t('admin.recipes.builder.take')} value={definition.take} min={RECIPE_MINIMUMS.take} onChange={(take) => set({ take })} />
             </Block>
             <Block n={5} title={t('admin.recipes.builder.short')} hint={t('admin.recipes.builder.shortHint')} bad={crossed}>
-                <div className="rcp-rng">
-                    <label className="rcp-rng-l" htmlFor="rcp-short">{t('admin.recipes.builder.shortLabel')}</label>
-                    <input type="range" id="rcp-short" min={RECIPE_LIMITS.minSeconds.min} max={RECIPE_LIMITS.minSeconds.max} step={15} value={definition.minSeconds} onChange={(event) => set({ minSeconds: Number(event.target.value) })} />
-                    <output>{definition.minSeconds ? t('admin.recipes.builder.shortUnder', { time: clockOf(definition.minSeconds) }) : t('admin.recipes.builder.shortNone')}</output>
-                </div>
-                <div className="rcp-rng" data-long>
-                    <label className="rcp-rng-l" htmlFor="rcp-long">{t('admin.recipes.builder.long')}</label>
-                    <input type="range" id="rcp-long" min={RECIPE_LIMITS.maxSeconds.min} max={RECIPE_LIMITS.maxSeconds.max} step={15} value={definition.maxSeconds} onChange={(event) => set({ maxSeconds: Number(event.target.value) })} />
-                    <output>{definition.maxSeconds ? t('admin.recipes.builder.longOver', { time: clockOf(definition.maxSeconds) }) : t('admin.recipes.builder.shortNone')}</output>
-                </div>
+                <Length block="minSeconds" id="rcp-short" secondsId="rcp-short-seconds" label={t('admin.recipes.builder.shortLabel')} value={definition.minSeconds} onChange={(minSeconds) => set({ minSeconds })}
+                    says={definition.minSeconds ? t('admin.recipes.builder.shortUnder', { time: clockOf(definition.minSeconds) }) : t('admin.recipes.builder.shortNone')} />
+                <Length block="maxSeconds" id="rcp-long" secondsId="rcp-long-seconds" label={t('admin.recipes.builder.long')} value={definition.maxSeconds} onChange={(maxSeconds) => set({ maxSeconds })}
+                    says={definition.maxSeconds ? t('admin.recipes.builder.longOver', { time: clockOf(definition.maxSeconds) }) : t('admin.recipes.builder.shortNone')} />
                 {crossed && <p className="ak-err-t" role="alert" data-crossed>{t('admin.recipes.builder.crossed', { min: clockOf(definition.minSeconds), max: clockOf(definition.maxSeconds) })}</p>}
             </Block>
             <Block n={6} title={t('admin.recipes.builder.grouping')} hint={t('admin.recipes.builder.groupingHint')}>

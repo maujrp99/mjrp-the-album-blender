@@ -11,11 +11,10 @@
  */
 import { useEffect, useRef, useState, type DragEvent } from 'react'
 import { RECIPE_COLORS, RECIPE_ICONS } from '@shared/content/recipes.js'
-import { maxSkipFor } from '@shared/content/recipeDefinition.js'
 import { getLocale, t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
 import { RecipeCards, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
-import { DEFAULT_CHOICES, GROUPING_STRATEGIES, OUTPUT_MODES, RANKING_TYPES } from '../../models/recipeIngredients.js'
+import { DEFAULT_CHOICES, GROUPING_STRATEGIES, OUTPUT_MODES, RANKING_TYPES, skipTopOf } from '../../models/recipeIngredients.js'
 import { ICON_NAMES, cardsOf, looksOf } from '../../models/recipeLooks.js'
 import { FailedMessage, SavingMessage } from './SaveBar'
 import { TopKeys } from './TopKeys'
@@ -118,7 +117,7 @@ const DURATIONS = [30, 45, 60, 75, 90, 120, 150, 180]
 function optionsOf(ingredient: Ingredient, recipe: RecipeDraft): Array<[StartValue, string]> {
     switch (ingredient) {
         case 'trackCount': return range(1, 10).map((n) => [n, t('admin.recipes.option.top', { n })])
-        case 'skip': { const from = recipe.definition?.skip ?? 0; return range(from, maxSkipFor(recipe.definition?.take ?? 3)).map((n) => [n, t('admin.recipes.option.skip', { n })]) }
+        case 'skip': { const from = recipe.definition?.skip ?? 0; return range(from, skipTopOf(from)).map((n) => [n, t('admin.recipes.option.skip', { n })]) }
         case 'groupingStrategy': return GROUPING_STRATEGIES.filter(({ value }) => !(recipe.definition && value === 'shuffle')).map(({ value }) => [value, t(`ui.recipe.grouping.${camel(value)}.label`)])
         case 'outputMode': return OUTPUT_MODES.map(({ value }) => [value, t(`ui.recipe.structure.${value}.label`)])
         case 'duration': return DURATIONS.map((n) => [n, t('admin.recipes.option.minutes', { n })])
