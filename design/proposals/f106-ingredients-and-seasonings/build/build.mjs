@@ -73,8 +73,8 @@ const end = skin.indexOf('\n}', media) + 2
 if (from < 0 || media < 0) throw new Error('the recipes block of admin-skin.css was not found')
 const panelCss = fs.readFileSync(path.join(HERE, 'panel.css'), 'utf8').replace('/*@@TODAY@@*/', skin.slice(from, end))
 const own = (file) => fs.readFileSync(path.join(HERE, file), 'utf8')
-// The owner's own words over today's texts, in the prototype (MJRP, 2026-11-30: «Estrutura da playlist => Uma ou Várias Playlists?»)
-const OWNER_WORDS = { 'admin.recipes.ingredient.outputMode': 'Uma ou Várias Playlists?' } // on the Blend screen it is drawn as his question in blend.js
+// The owner's own words over today's texts, in the prototype (MJRP, 2026-11-30: «Estrutura da playlist => Uma ou várias Playlists?»)
+const OWNER_WORDS = { 'admin.recipes.ingredient.outputMode': 'Uma ou várias Playlists?' } // on the Blend screen it is drawn as his question in blend.js
 const owned = (text) => Object.entries(OWNER_WORDS).reduce((out, [key, word]) => out.split(`"${key}":"Estrutura da playlist"`).join(`"${key}":"${word}"`), text)
 const json = (data) => owned(JSON.stringify(data)).replace(/</g, '\\u003c')
 
