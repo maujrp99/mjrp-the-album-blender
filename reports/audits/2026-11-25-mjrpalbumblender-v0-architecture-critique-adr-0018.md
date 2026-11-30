@@ -12,8 +12,9 @@ p1: 2
 p2: 3
 hygiene_notes: 5
 human_decisions: 0
-status: open
+status: closed
 supersedes: "none"
+closed_by: "ADR-0018 aceita pelo MJRP, 2026-11-30 19:29"
 ---
 
 # Architecture audit — ADR-0018 · modularização fina dos serviços · 2026-11-25 10:48

@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:29] acceptance — ADR-0018 aceita pelo MJRP
+
+> Participantes: MJRP (pela tela do Control Center) · Branch: main
+
+- ADR aceita: ADR-0018 (docs/decisions/0018-fine-grained-services.md)
+- Críticas fechadas: reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0018.md
+- Commit feito pelo comando da tela, lote 20261130-192914-59f9f8a7, carimbo `Human-accepted: adr:ADR-0018`.
+
 ## [2026-11-30 19:20] docs — F107 born on main: the album (and year) under each track of a playlist
 **Branch:** main
 

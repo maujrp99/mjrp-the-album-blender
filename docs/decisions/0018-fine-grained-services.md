@@ -1,8 +1,8 @@
 # ADR-0018: Fine-Grained Service Modularization
 
 **Date**: 2026-01-10
-**Status**: Proposed
-**Deciders**: MJRP, Antigravity AI Agent
+**Status**: Accepted
+**Deciders**: MJRP, 2026-11-30 19:29
 **Related Sprint**: Sprint 19 (Track C)
 
 ## Context
