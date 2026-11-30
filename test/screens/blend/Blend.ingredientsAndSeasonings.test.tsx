@@ -66,7 +66,10 @@ describe('the Blend screen by the rule «base e ajuste» (F106)', () => {
     const options = () => all('.blend-track-count-btn').map((button) => button.textContent)
     const pressed = (selector: string) => all(`${selector}[aria-pressed="true"]`).map((button) => button.textContent)
     const asked = () => JSON.parse(world.calls.find((call: string) => call.startsWith('generate '))!.replace(/^generate \S+ /, '')) as Record<string, unknown>
+    /** F106 (REQ-06): step 4 and «Misture!» wait until step 3 is ended with the button «Tempere!», when the recipe has something to adjust in it (test/screens/blend/Blend.seasoningsGate.test.tsx). */
+    const season = async () => { if ($('#blend-season-btn')) await click('#blend-season-btn') }
     const generateNow = async () => {
+        await season()
         await click('#blend-generate-btn')
         await screen!.act(async () => { await new Promise(resolve => setTimeout(resolve, 30)) })
     }
@@ -75,7 +78,7 @@ describe('the Blend screen by the rule «base e ajuste» (F106)', () => {
         const visit = new BlendVisit()
         screen = await renderScreen(Blend, { visit, catalog: catalogWith(over) }, { screen: 'blend', view: { prepare: async () => { visit.start() }, dispose: () => visit.dispose() } })
         await click('.blend-series-card')
-        if (recipe) await click(`[data-recipe-id="${recipe}"]`)
+        if (recipe) { await click(`[data-recipe-id="${recipe}"]`); await season() }
     }
 
     beforeEach(async () => {
@@ -98,8 +101,10 @@ describe('the Blend screen by the rule «base e ajuste» (F106)', () => {
         await click('[data-recipe-id="top-n-popular"]')
         expect(all('section h2').map((title) => `${title.textContent} · ${title.nextElementSibling?.textContent}`))
             .toEqual(['Escolha a Sua Mistura · Passo 1', 'Escolha a Sua Receita · Passo 2', 'Escolha os Seus Ingredientes · Passo 3', 'Tempere! · Passo 4', 'Misture! · Passo 5'])
-        // from step 2 the faixa goes to the last one: the four before it are done
-        expect(all('.blend-stepper__step').map((step) => step.getAttribute('aria-current'))).toEqual([null, null, null, null, 'step'])
+        // REQ-06: the faixa follows the steps - step 3 is the current one until it is ended, then step 4
+        expect(all('.blend-stepper__step').map((step) => step.getAttribute('aria-current'))).toEqual([null, null, 'step', null, null])
+        await season()
+        expect(all('.blend-stepper__step').map((step) => step.getAttribute('aria-current'))).toEqual([null, null, null, 'step', null])
         // open, not folded: its controls are on the page with no press
         expect(controls('seasonings').length).toBeGreaterThan(0)
         expect($('[data-step="seasonings"] [aria-expanded]')).toBeNull()

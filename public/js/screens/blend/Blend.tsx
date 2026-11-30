@@ -27,13 +27,20 @@
  * steps. The rule «base e ajuste» splits what was step 3: step 3, «Ingredientes», is the base every recipe needs (the source, the priority,
  * how many to skip and to select); step 4, «Tempere!», open, is the optional adjustments (the grouping, the playlist setup, the total
  * duration); «Misture!» is step 5. Each question is in the owner's words and the words of the recipe live in the controls (ui/recipe/RecipeSteps.tsx).
- * The faixa has five marks; from 2 it still goes to the last one. What is above about «step 3» and «step 4» was written when there were four.
+ * What is above about «step 3» and «step 4» was written when there were four.
+ *
+ * F106 (REQ-06; MJRP, 2026-11-30: «os passos só são liberados quando você completa o passo anterior … só liberar quando terminar os ingredientes»):
+ * step 4 waits, locked as step 2 is before a series, until the person ends step 3 with the button «Tempere!» (the name of the next step) at its
+ * foot; the button takes the focus to the title of step 4. A recipe with nothing to adjust in step 3 (every ingredient «já pronto») opens step 4 by
+ * itself, with no button. «Misture!» opens with step 4: the seasonings are optional, so it never waits for a press of its own. Another recipe
+ * locks step 4 again. The faixa follows: 3 is the current mark while step 4 waits, then 4 (or 5, when step 4 has nothing to adjust, and
+ * while it blends). The bar of the phone waits with the last step.
  */
-import { Fragment, useMemo, useState, useSyncExternalStore } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, useSyncExternalStore, type Ref } from 'react'
 import { Icon } from '../../ui/Icon'
 import { RecipeCards, recipeWord, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
 import type { Choices } from '../../ui/recipe/Ingredients'
-import { BaseIngredients, Seasonings, type RecipeBase, type RecipeOfSteps } from '../../ui/recipe/RecipeSteps'
+import { BaseIngredients, Seasonings, adjustsBase, adjustsSeasonings, type RecipeBase, type RecipeOfSteps } from '../../ui/recipe/RecipeSteps'
 import { broken } from '../../ui/recipe/broken'
 import { getLocale, t } from '../../i18n/t.js'
 import { baseOf, runOf, visibleRecipes } from '../../algorithms/recipeCatalog.js'
@@ -64,12 +71,8 @@ const BADGE = 'text-xs text-muted px-2 py-1 bg-white/5 rounded-full'
 /** The state of a mark: what its `key` carries, so a mark whose state changes is made anew. */
 const markState = (isDone: boolean, isActive: boolean): string => (isDone ? 'done' : isActive ? 'current' : 'waiting')
 
-/** The faixa of the five steps: the current one in orange, the done ones in green with a check. The steps 3 and 4 are never the current one (from 2 it goes to the last: a defect kept). */
-function Stepper({ hasSeries, hasRecipe }: { hasSeries: boolean; hasRecipe: boolean }) {
-    let current = 1
-    if (hasSeries) current = 2
-    if (hasRecipe) current = 3
-    if (hasSeries && hasRecipe) current = LAST
+/** The faixa of the five steps: the current one in orange, the done ones in green with a check. It follows the steps as they open (REQ-06). */
+function Stepper({ current }: { current: number }) {
     return (
         <div className="inline-flex items-center gap-2 md:gap-4 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 blend-stepper blend-stepper--five">
             {STEPS.map((step, index) => {
@@ -94,11 +97,11 @@ function Stepper({ hasSeries, hasRecipe }: { hasSeries: boolean; hasRecipe: bool
     )
 }
 
-function Heading({ icon, title, step }: { icon: string; title: string; step: number }) {
+function Heading({ icon, title, step, titleRef }: { icon: string; title: string; step: number; titleRef?: Ref<HTMLHeadingElement> }) {
     return (
         <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-8 text-orange-400 flex items-center justify-center"><Icon name={icon} className="w-full h-full" /></div>
-            <h2 className="text-xl font-bold">{title}</h2>
+            <h2 ref={titleRef} tabIndex={titleRef ? -1 : undefined} className={titleRef ? 'text-xl font-bold outline-none' : 'text-xl font-bold'}>{title}</h2>
             <span className={BADGE}>{t('blend.step', { n: step })}</span>
         </div>
     )
@@ -167,9 +170,10 @@ const skipOf = (recipe: CatalogRecipe, choices: Choices): number | null => {
 }
 
 /** What the bar of the phone says: the step that is missing, or what will be blended («pula K» for a recipe with the skip). */
-function barNoteOf(chosen: Series | null, recipe: CatalogRecipe | null, choices: Choices): string {
+function barNoteOf(chosen: Series | null, recipe: CatalogRecipe | null, choices: Choices, open: boolean): string {
     if (!chosen) return t('blend.bar.step1')
     if (!recipe) return t('blend.bar.step2')
+    if (!open) return t('blend.bar.step3')
     const skip = skipOf(recipe, choices)
     if (skip !== null) return t('blend.bar.readySkip', { recipe: recipeName(recipe), skip, duration: choices.duration })
     return t('blend.bar.ready', { recipe: recipeName(recipe), duration: choices.duration })
@@ -195,8 +199,8 @@ function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series
 
 interface StepsProps { recipe: BlendRecipe | null; choices: Choices; onChange: (next: Choices) => void; draws: number }
 
-/** Step 3, the base: what the recipe already decides, and the ingredients the owner lets the person adjust. */
-function IngredientsSection({ recipe, choices, onChange, draws }: StepsProps) {
+/** Step 3, the base: what the recipe already decides, and the ingredients the owner lets the person adjust; at its foot, while step 4 waits, the button that ends it (REQ-06). */
+function IngredientsSection({ recipe, choices, onChange, draws, onSeason }: StepsProps & { onSeason: (() => void) | null }) {
     if (!recipe) return null
     return (
         <section className="glass-panel rounded-2xl p-6 mb-6 animate-fadeIn" data-step="ingredients">
@@ -204,16 +208,28 @@ function IngredientsSection({ recipe, choices, onChange, draws }: StepsProps) {
             <div id="blend-ingredients-panel">
                 <BaseIngredients recipe={recipe} choices={choices} onChange={onChange} recipeChosen={draws} />
             </div>
+            {onSeason ? (
+                <div className="mt-6 text-center">
+                    <button type="button" id="blend-season-btn" className="tech-btn-primary px-6 py-3 min-h-[44px] text-base font-bold rounded-xl" onClick={onSeason}>{t('blend.seasonings.title')}</button>
+                </div>
+            ) : null}
         </section>
     )
 }
 
-/** Step 4, «Tempere!»: the optional adjustments, open (F106: the option A of the prototype). */
-function SeasoningsSection({ recipe, choices, onChange, draws }: StepsProps) {
+/** Step 4, «Tempere!»: the optional adjustments, open (F106: the option A of the prototype) once step 3 is ended; locked until then (REQ-06). */
+function SeasoningsSection({ recipe, choices, onChange, draws, open, titleRef }: StepsProps & { open: boolean; titleRef: Ref<HTMLHeadingElement> }) {
     if (!recipe) return null
+    if (!open) {
+        return (
+            <section className="glass-panel rounded-2xl p-6 mb-6 opacity-40" data-step="seasonings" data-locked="true">
+                <Locked title={t('blend.seasonings.title')} step={4} about={t('blend.step4.locked')} />
+            </section>
+        )
+    }
     return (
         <section className="glass-panel rounded-2xl p-6 mb-6 animate-fadeIn" data-step="seasonings">
-            <Heading icon="Layers" title={t('blend.seasonings.title')} step={4} />
+            <Heading icon="Layers" title={t('blend.seasonings.title')} step={4} titleRef={titleRef} />
             <div id="blend-seasonings-panel">
                 <Seasonings recipe={recipe} choices={choices} onChange={onChange} recipeChosen={draws} />
             </div>
@@ -272,13 +288,21 @@ function Summary({ recipe, chosen, choices }: { recipe: CatalogRecipe; chosen: S
 /**
  * The section of the last step, «Misture!». The section itself stays on the page: only its contents are made anew at each draw (a `key` on the contents), as the hand-made
  * screen did. A section taken out and put back in the same update, with the focused button of the ingredients taken out in between, makes Chromium lay the
- * page out without it and clamp the scroll (the page jumped up): the outer element never leaves.
+ * page out without it and clamp the scroll (the page jumped up): the outer element never leaves. REQ-06: with a recipe chosen it is the same
+ * element whether it waits for step 3 (the lock) or is open, so another recipe, which locks it again, does not take it out either.
  */
-function GenerateSection({ chosen, recipe, choices, generating, onGenerate, draws }: GenerateProps & { draws: number }) {
+function GenerateSection({ chosen, recipe, choices, generating, onGenerate, draws, open }: GenerateProps & { draws: number; open: boolean }) {
     if (!chosen) return null
     if (!recipe) {
         return (
             <section key="locked" className="glass-panel rounded-2xl p-6 opacity-40">
+                <Locked title={t('blend.step4.title')} step={LAST} about={t('blend.step4.locked')} />
+            </section>
+        )
+    }
+    if (!open) {
+        return (
+            <section key="ready" className="glass-panel rounded-2xl p-6 opacity-40">
                 <Locked title={t('blend.step4.title')} step={LAST} about={t('blend.step4.locked')} />
             </section>
         )
@@ -320,6 +344,31 @@ function ResultsArea({ results }: { results: Results }) {
     )
 }
 
+/**
+ * REQ-06: step 4 opens when the person ends step 3 with «Tempere!» (the focus goes to its title), or by itself when step 3 leaves nothing
+ * to adjust; «Misture!» opens with it. `season` is the press of the button, null when there is no button to draw; `lock` is another recipe.
+ */
+function useSeasoningsGate(recipe: BlendRecipe | null, choices: Choices) {
+    const [seasoned, setSeasoned] = useState(false)
+    const open = recipe !== null && (seasoned || !adjustsBase(recipe, choices))
+    const title = useRef<HTMLHeadingElement>(null)
+    useEffect(() => {
+        if (!seasoned) return
+        // to the middle of the screen (clear of the bars of the phone), at once for who asked for less motion
+        title.current?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth', block: 'center' })
+        title.current?.focus({ preventScroll: true })
+    }, [seasoned])
+    return { open, title, season: open || !recipe ? null : () => setSeasoned(true), lock: () => setSeasoned(false) }
+}
+
+/** The current mark of the faixa: the first step that still waits for the person; step 4 does not hold it when it has nothing to adjust, nor while it blends. */
+function stepOf(hasSeries: boolean, recipe: BlendRecipe | null, choices: Choices, open: boolean, generating: boolean): number {
+    if (!hasSeries) return 1
+    if (!recipe) return 2
+    if (!open) return 3
+    return adjustsSeasonings(recipe, choices) && !generating ? 4 : LAST
+}
+
 interface Props {
     visit: BlendVisit
     /** The catalog of the recipes; the site's when left out. */
@@ -358,11 +407,15 @@ export function Blend({ visit, catalog = siteCatalog }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- the words of a new recipe follow the language
     const recipes = useMemo(() => recipesOfCatalog(current), [current, locale])
     const recipe = recipes.find(candidate => candidate.id === recipeId) ?? null
+    const gate = useSeasoningsGate(recipe, choices)
+    const { open } = gate
+    const step = stepOf(Boolean(chosen), recipe, choices, open, generating)
     const choose = (series: Series) => { setPicked(series); startOver() }
     const chooseEntity = (entity: string) => { setPicked(null); startOver(); visit.setEntity(entity) }
     // a recipe brings where its ingredients start (the owner's, in the Painel; else, for what stands over its blocks, the recipe's own value - F102); a recipe of the code brings none: the choices stay as they were
     const chooseRecipe = (next: RecipeOfCard) => {
         setRecipeId(next.id)
+        gate.lock()
         const start = recipes.find(candidate => candidate.id === next.id)?.start
         if (start && Object.keys(start).length) setChoices(now => ({ ...now, ...start }))
         startOver()
@@ -372,7 +425,7 @@ export function Blend({ visit, catalog = siteCatalog }: Props) {
     const change = (next: Choices) => { setChoices(next); drawnAnew() }
 
     const run = async () => {
-        if (!chosen || !recipe) return
+        if (!chosen || !recipe || !open) return
         if (recipe.unavailable) { setResults({ kind: 'error', message: t('blend.sourceUnavailable') }); return }
         setGenerating(true)
         drawnAnew()
@@ -392,18 +445,18 @@ export function Blend({ visit, catalog = siteCatalog }: Props) {
                     <h1 className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">{t('blend.title')}</h1>
                 </div>
                 <p className="text-muted text-lg mb-6 blend-head__motto">{t('blend.motto')}</p>
-                <Stepper hasSeries={Boolean(chosen)} hasRecipe={Boolean(recipe)} />
+                <Stepper current={step} />
             </div>
             <section className="glass-panel rounded-2xl p-6 mb-6">
                 <Heading icon="Disc" title={t('blend.step1.title')} step={1} />
                 <Step1 visit={visit} chosen={chosen} onChoose={choose} onEntity={chooseEntity} />
             </section>
             <RecipeSection chosen={chosen} recipes={recipes} recipeId={recipeId} onSelect={chooseRecipe} />
-            <IngredientsSection recipe={recipe} choices={choices} onChange={change} draws={ingredientDraws} />
-            <SeasoningsSection recipe={recipe} choices={choices} onChange={change} draws={ingredientDraws} />
-            <GenerateSection draws={draws} chosen={chosen} recipe={recipe} choices={choices} generating={generating} onGenerate={start} />
+            <IngredientsSection recipe={recipe} choices={choices} onChange={change} draws={ingredientDraws} onSeason={gate.season} />
+            <SeasoningsSection recipe={recipe} choices={choices} onChange={change} draws={ingredientDraws} open={open} titleRef={gate.title} />
+            <GenerateSection open={open} draws={draws} chosen={chosen} recipe={recipe} choices={choices} generating={generating} onGenerate={start} />
             <ResultsArea results={results} />
-            {phone ? <PhoneBar drawn={draws} note={barNoteOf(chosen, recipe, choices)} ready={Boolean(chosen && recipe)} generating={generating} onGenerate={start} /> : null}
+            {phone ? <PhoneBar drawn={draws} note={barNoteOf(chosen, recipe, choices, open)} ready={Boolean(chosen && open)} generating={generating} onGenerate={start} /> : null}
         </div>
     )
 }

@@ -38,8 +38,10 @@ describe('Blend: what stays mounted and what is made anew', () => {
     const click = async (selector: string) => { await act(async () => { (app.querySelector(selector) as HTMLElement).click(); await flush() }) }
     const card = (id: string) => `.blend-series-card[data-series-id="${id}"]`
     const marks = () => Array.from(app.querySelectorAll('.blend-stepper__mark > div:first-child'))
-    const ready = async () => { await click(card('s1')); await click('[data-recipe-id="top-n-popular"]') }
-    const stepFour = () => app.querySelector('#blend-generate-section')!.closest('section')!
+    // F106 (REQ-06): step 3 is ended with the button at its foot, which opens the seasonings and the last step
+    const ready = async () => { await click(card('s1')); await click('[data-recipe-id="top-n-popular"]'); await click('#blend-season-btn') }
+    /** The section of the last step, open or waiting: the last section of the page before the result area. */
+    const stepFour = () => app.querySelector('#blend-results')!.previousElementSibling as HTMLElement
 
     beforeEach(() => {
         reset({ series: SERIES, db: null })
@@ -74,8 +76,14 @@ describe('Blend: what stays mounted and what is made anew', () => {
         await open()
         await ready()
         const section = stepFour()
+        expect(section.querySelector('#blend-generate-section')).not.toBeNull()
         await click('[data-recipe-id="top-n-acclaimed"]')
+        // another recipe locks it again (REQ-06), and it is still the same element
         expect(stepFour()).toBe(section)
+        expect(section.querySelector('#blend-generate-section')).toBeNull()
+        await click('#blend-season-btn')
+        expect(stepFour()).toBe(section)
+        expect(section.querySelector('#blend-generate-section')).not.toBeNull()
     })
 
     it('P2-1: a mark of the stepper is made anew when its state changes, and only that one', async () => {

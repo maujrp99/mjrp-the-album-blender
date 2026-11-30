@@ -51,6 +51,8 @@ describe('the Blend screen once left', () => {
         const rendered = await renderScreen(Blend, visits, { screen: 'blend', view })
         await rendered.act(async () => { document.querySelector<HTMLElement>('.blend-series-card')!.click() })
         await rendered.act(async () => { document.querySelector<HTMLElement>('[data-recipe-id="top-n-popular"]')!.click() })
+        // F106 (REQ-06): step 3 is ended with the button at its foot before «Blend It!» opens
+        await rendered.act(async () => { document.querySelector<HTMLElement>('#blend-season-btn')!.click() })
         await rendered.act(async () => { document.querySelector<HTMLElement>('#blend-generate-btn')!.click() })
         expect(world.calls.some((call: string) => call.startsWith('generate '))).toBe(true)
         await rendered.leave()

@@ -12,6 +12,11 @@
 - Ponteiro no cabeçalho de: ADR-0025 (Emendada por), ADR-0016 (Emendada por), ADR-0017 (Emendada por), ADR-0022 (Emendada por), ADR-0023 (Emendada por)
 - Commit feito pelo comando da tela, lote 20261130-201823-54c5a29e, carimbo `Human-accepted: adr:ADR-0024`.
 
+## [2026-11-30 20:18] review — F106 gate: independent visual recheck of the «Tempere!» button, pass
+**Branch:** claude/f106-seasonings-gate
+
+A separate agent rebuilt the branch and ran its proof script (Chromium and WebKit, 1280 and 390): 48 of 48; looked at the captures and used the flow. Step 4 locked like the other locked steps, the button is visible and 50 px tall on the phone, the press opens step 4 and moves the tracker, the bar of the phone says «Passo 3 de 5». Verdict pass, p0 0, p1 0. Report: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106-gate.md`; evidence `reports/evidence/F106/gate-recheck/`.
+
 ## [2026-11-30 20:12] review — F108 visual recheck: no screen changed (pass, p0 0)
 **Branch:** claude/f108-spotify-black-rose
 
@@ -21,6 +26,12 @@ Independent visual recheck by an agent that did not implement F108: the albums s
 **Branch:** main
 
 The requirements graph flagged F106 as Done with REQ-01..05 lacking `verified_by`. Each REQ now names its tests and the independent visual recheck (reports/audits/2026-11-30-…-recheck-f106.md, reports/evidence/F106/followups/).
+
+## [2026-11-30 19:57] step — F106 REQ-06: step 4 «Tempere!» waits for the end of step 3, and the step tracker follows
+**Branch:** claude/f106-seasonings-gate
+
+MJRP (2026-11-30): «os passos só são liberados quando você completa o passo anterior, e o progresso não está seguindo isso, e o Tempere está aparecendo junto com o ingrediente; só liberar quando terminar os ingredientes»; to the proposed button named after the next step: «sim, segue com o botão Tempere!». On the Blend screen, step 4 is locked (as step 2 is before a series) until the person presses «Tempere!» at the foot of step 3; the focus goes to the title of step 4. A recipe with every ingredient «já pronto» opens step 4 by itself, with no button. «Misture!» opens with step 4 (no second button: the seasonings are optional); another recipe locks step 4 again. The tracker counts the five steps and is at 3 while step 4 waits, then at 4 (at 5 when step 4 has nothing to adjust, and while it blends). The bar of the phone waits with the last step («Passo 3 de 5: conclua os ingredientes»). One reading for him to confirm: «Misture!» opening together with step 4.
+Checks: typecheck, eslint, the whole suite (490 files, 6758 tests), the rules test, the publication weight budget (main script 208,275 B, 3 B short of the margin: ceilings set again by the rule, note `//f106-gate`); in a browser, Chromium and WebKit at 1280 and 390, `reports/evidence/F106/seasonings-gate/gate-run.txt` (48 of 48). `test/fixtures/blendAfterF106.json` taken again (pages only). Small change, no judge (the owner's standing word). Not pushed, not deployed, not merged.
 
 ## [2026-11-30 19:43] acceptance — ADR-0023 aceita pelo MJRP
 

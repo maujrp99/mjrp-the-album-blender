@@ -45,6 +45,8 @@ describe('the Blend screen with the recipes the owner configured (F102)', () => 
     })
     const asked = () => JSON.parse(world.calls.find((call: string) => call.startsWith('generate '))!.replace(/^generate \S+ /, '')) as Record<string, unknown>
     const generateNow = async () => {
+        // F106 (REQ-06): «Blend It!» waits until step 3 is ended with the button at its foot, when the recipe has one
+        if ($('#blend-season-btn')) await click('#blend-season-btn')
         await click('#blend-generate-btn')
         await screen!.act(async () => { await new Promise(resolve => setTimeout(resolve, 30)) })
     }

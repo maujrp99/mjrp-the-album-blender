@@ -29,10 +29,19 @@ const BAR = '#blend-bar-btn'
 const card = (id) => `.blend-series-card[data-series-id="${id}"]`
 const recipe = (id) => `[data-recipe-id="${id}"]`
 
-/** Opens on a series and a recipe: the ground of the scenarios that change an ingredient or generate. */
+/**
+ * F106 (REQ-06): step 4 and «Blend It!» wait until the person ends step 3 with the button «Season It!» at its foot. A scenario that goes on to
+ * a seasoning or to the blend presses it, when the screen shows it (the hand-made screen had no such button; a recipe with nothing to adjust in
+ * step 3 has none either).
+ */
+const SEASON = '#blend-season-btn'
+const season = async (h) => { if (document.querySelector(SEASON)) await h.click(SEASON) }
+
+/** Opens on a series and a recipe, with step 3 ended: the ground of the scenarios that change an ingredient or generate. */
 const ready = async (h, recipeId = 'top-n-popular') => {
     await h.click(card('s1'))
     await h.click(recipe(recipeId))
+    await season(h)
 }
 
 /**
@@ -119,7 +128,7 @@ export const SCENARIOS = [
     } },
     { name: 'an option hidden by the next recipe still goes to the generation', world: { series: THREE }, run: async (h) => {
         await ready(h, 'top-n-popular'); await h.click('.blend-track-count-btn[data-count="7"]'); await h.click('.blend-grouping-btn[data-grouping="artist_rank"]'); await h.click('.blend-output-btn[data-output="single"]')
-        await h.click(recipe('mjrp-balanced-cascade')); h.snap('balanced'); await h.click(GENERATE); await h.settle(); h.calls('asked')
+        await h.click(recipe('mjrp-balanced-cascade')); h.snap('balanced'); await season(h); await h.click(GENERATE); await h.settle(); h.calls('asked')
     } },
     { name: 'no album is ready', world: { series: THREE, generate: 'none' }, run: async (h) => {
         await ready(h); await h.click(GENERATE); await h.settle(); h.snap('results', '#blend-results'); h.snap('button'); h.calls('asked')
@@ -152,11 +161,11 @@ export const SCENARIOS = [
     } },
     { name: 'the phone: the note of the bar in each step and Blending…', phone: true, world: { series: THREE, generate: 'hold' }, run: async (h) => {
         h.snap('bar one', '#blend-phone-bar'); await h.click('#blend-series-pick'); await h.click('.blend-sheet__row[data-series-id="s1"]'); await h.settle(); h.snap('bar two', '#blend-phone-bar')
-        await h.click(recipe('top-n-popular')); h.snap('bar three', '#blend-phone-bar'); h.snap('page'); h.focusOn(BAR)
+        await h.click(recipe('top-n-popular')); h.snap('bar three', '#blend-phone-bar'); h.snap('page'); await season(h); h.focusOn(BAR)
         await h.click(BAR); h.snap('blending', '#blend-phone-bar'); h.note('focus', h.focus()); h.calls('asked'); h.release(); await h.settle(); h.snap('after', '#blend-phone-bar'); h.calls('after')
     } },
     { name: 'the phone: the bar takes the same path as the button', phone: true, world: { series: THREE }, query: { seriesId: 's2' }, run: async (h) => {
-        await h.click(recipe('mjrp-balanced-cascade')); await h.slide('#blend-duration-slider', 120); h.snap('bar', '#blend-phone-bar'); await h.click(BAR); await h.settle(); h.calls('asked')
+        await h.click(recipe('mjrp-balanced-cascade')); await season(h); await h.slide('#blend-duration-slider', 120); h.snap('bar', '#blend-phone-bar'); await h.click(BAR); await h.settle(); h.calls('asked')
     } },
     { name: 'the phone: the recipes in one column and the ingredients', phone: true, world: { series: THREE }, query: { seriesId: 's1' }, run: async (h) => {
         h.snap('step 2'); await h.click(recipe('top-n-popular')); h.snap('step 3')
