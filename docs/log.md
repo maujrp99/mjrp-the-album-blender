@@ -14,6 +14,21 @@ MJRP, sobre os limites numéricos do construtor (pular até 10, pegar até 10, o
 - Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6669 testes verdes (1 pulado); regras no emulador, 78 verdes; peso dentro do teto com a margem (script principal 207.604 B, depois da primeira tela 281.536 B: menor que o medido antes, tetos intocados).
 - Falta: conferir num navegador real com a conta de super admin (TASK-07) e o passo retroativo (o REQ-06 da F92 e o PRD ainda citam os tetos, TASK-05).
 
+## [2026-11-30 13:49] review — F103 prototype recheck and «Duplicar»: P0 0, P1 1
+**Branch:** main
+
+The UX judge's recheck of the F103 prototype: the six first P1 closed; «Duplicar» (F104) brought one P1 (#22: a fresh unsaved copy cannot be undone alone) and five P2. #22 and #24 (two copies with the same name) sent to the F104 build; the choice of option stays with MJRP (recommendation C, tabs).
+
+## [2026-11-30 13:46] design — the recipe screen with the ingredients apart from text and look (F103): today's screen and three options in a comparator, with «Duplicar» (F104) and the UX critique
+**Branch:** claude/f103-recipe-screen-prototype
+
+MJRP: «vamos separar o que é configuração de feature do que é ajuste de texto?»; «coloque aparência junto com texto, separe dos ingredientes»; and, mid-round, «seria legal na lista de receitas pode duplicar uma receita!». One axis, how far apart the two groups stand: A two stacked sections, B two columns, C two tabs (the agent's recommendation); the reference is today's screen. Files in `design/proposals/f103-recipe-screen/` (generator `build/build.mjs`, real texts and recipes from the code), the comparator `compare.html`; described in `docs/specs/info-arch.md` (inventory RCS-01 to RCS-19, 13 states) and `docs/specs/design-system.md` (patterns pending his approval). Critique by a separate agent: `reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md`, passes, P0 0, P1 6, all fixed in the round. Nothing published, nothing approved: the choice is his.
+
+## [2026-11-30 13:40] docs — duplicate a recipe from the list (F104) born on main; F102 published
+**Branch:** main
+
+MJRP: «1. tira 2. publica» → the builder's limits go except max duration > min (in construction, `claude/f102-builder-without-limits`); F102 site published from main 8bc4e53. Then «ah seria legal na lista de receitas pode duplicar uma receita!» → F104, fast lane, built after the limits branch merges (same files); the F103 prototype gets «Duplicar» in the list.
+
 ## [2026-11-30 13:25] step — Configurar sem travas para o super admin, e o motor obedece (F102)
 **Branch:** claude/f102-configure-without-locks
 
