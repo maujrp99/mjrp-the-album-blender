@@ -1,9 +1,9 @@
 # ADR-0023: The Site's Screens Move to React and TypeScript, Screen by Screen, With the Texts in a Dictionary per Language
 
-**Status**: Proposed
+**Status**: Accepted
 **Date**: 2026-11-21
 **Acceptance**: MJRP — it brings a UI framework into the site and amends the constitution he ratified (v2.0.0: *Proibições*, *Tipagem*, art. I.2, art. II); it records a choice of his («sim vamos com react», 2026-11-21)
-**Deciders**: drafted by the Claude agent (session `claude/f83-site-screens-in-react`), pending acceptance. The MJRP chose React in conversation on 2026-11-21 (`docs/log.md`, 08:53 and 08:58); he has not read this record
+**Deciders**: MJRP, 2026-11-30 19:43
 **Supersedes / Superseded by**: none. It keeps ADR-0016, ADR-0017, ADR-0019, ADR-0021 and ADR-0022 (the last still Proposed, accepted in conversation «pra essa iteração»)
 **Critique**: `reports/audits/2026-11-21-mjrpalbumblender-v0-f83-architecture-critique.md` (can go to the MJRP: 0 P0, 10 P1, 3 P2; answered in the proposal, § 17)
 **Related work**: release v6.0, features F83, F81, F82, stories S-65, S-63

@@ -3,6 +3,15 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:43] acceptance — ADR-0023 aceita pelo MJRP
+
+> Participantes: MJRP (pela tela do Control Center) · Branch: main
+
+- ADR aceita: ADR-0023 (docs/decisions/0023-site-screens-in-react-screen-by-screen.md)
+- Críticas fechadas: reports/audits/2026-11-21-mjrpalbumblender-v0-f83-architecture-critique.md, reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0023.md
+- Ponteiro no cabeçalho de: ADR-0016 (Emendada por), ADR-0017 (Emendada por), ADR-0019 (Emendada por), ADR-0021 (Emendada por), ADR-0022 (Emendada por)
+- Commit feito pelo comando da tela, lote 20261130-194350-9b48a3d2, carimbo `Human-accepted: adr:ADR-0023`.
+
 ## [2026-11-30 19:41] acceptance — ADR-0022 aceita pelo MJRP
 
 > Participantes: MJRP (pela tela do Control Center) · Branch: main

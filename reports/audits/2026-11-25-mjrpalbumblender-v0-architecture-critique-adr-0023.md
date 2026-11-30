@@ -12,8 +12,9 @@ p1: 1
 p2: 2
 hygiene_notes: 4
 human_decisions: 1
-status: open
+status: closed
 supersedes: "none"
+closed_by: "ADR-0023 aceita pelo MJRP, 2026-11-30 19:43"
 ---
 
 # Architecture audit — ADR-0023 · as telas do site em React e TypeScript · 2026-11-25 10:48

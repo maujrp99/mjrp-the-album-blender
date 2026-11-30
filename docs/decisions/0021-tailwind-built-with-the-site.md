@@ -3,6 +3,7 @@
 **Date**: 2026-11-19
 **Status**: Accepted
 **Deciders**: MJRP, 2026-11-30 19:39
+**Emendada por**: ADR-0023 (Accepted, 2026-11-30 19:43)
 **Acceptance**: MJRP
 **Related work**: release v5.0, feature F59 (slice E), issue UAT-25
 

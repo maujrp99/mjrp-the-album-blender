@@ -3,6 +3,7 @@
 **Date**: 2026-01-10
 **Status**: Accepted
 **Deciders**: MJRP, Antigravity AI Agent
+**Emendada por**: ADR-0023 (Accepted, 2026-11-30 19:43)
 **Related Sprint**: Sprint 18
 
 ## Context

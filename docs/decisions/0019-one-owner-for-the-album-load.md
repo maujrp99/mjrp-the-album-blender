@@ -4,6 +4,7 @@
 **Status**: Proposed
 **Acceptance**: tech lead
 **Deciders**: MJRP (approved the design in conversation on 2026-11-19, «go for it»), Claude agent (drafter). Formal acceptance of this record is pending.
+**Emendada por**: ADR-0023 (Accepted, 2026-11-30 19:43)
 **Related work**: release v4.0, features F45, F46, F47, F48, F51
 
 ## Context

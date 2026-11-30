@@ -12,8 +12,9 @@ p1: 10
 p2: 3
 hygiene_notes: 5
 human_decisions: 4
-status: open
+status: closed
 supersedes: none
+closed_by: "ADR-0023 aceita pelo MJRP, 2026-11-30 19:43"
 ---
 
 # Crítica de arquitetura — ADR-0023 e a proposta da F83 (as telas do site em React, com os idiomas) · 2026-11-21 10:21
