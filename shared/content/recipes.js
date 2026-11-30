@@ -13,6 +13,7 @@
  *                  start: { ingredient: value }, definition?: the blocks (shared/content/recipeDefinition.js) }
  * A text left out is the dictionary's (a recipe of the code); a recipe that is not in the code brings its blocks and a name in at
  * least one language. A recipe is never deleted, only hidden, and its id is never used again (REQ-07).
+ * `shown` is any of the ingredients (F102: nothing is locked for the owner), but the ones of `LOCKED_INGREDIENTS`.
  * A problem of the FRAME (the fields of the document, the ids, the order, the size) refuses the document WHOLE: the site keeps the recipes
  * of the code (REQ-06). A problem of ONE RECIPE refuses that recipe ALONE, named in `rejected`, and the others go on (ADR-0025; F99): a
  * recipe written for a newer site (a block or a value this reader does not know, as a source it cannot name) never takes the owner's other
@@ -78,10 +79,10 @@ function definitionProblem(recipe, blocks) {
 /** A recipe the code does not know has a name in at least one language. */
 const nameProblem = (recipe, blocks) => (blocks === null && !RECIPE_LANGUAGES.some(language => filled(recipe.texts[language]?.name)) ? 'name' : null)
 
-function shownProblem(recipe) {
+function shownProblem(recipe, blocks, id) {
     const shown = recipe.shown
     if (!Array.isArray(shown) || new Set(shown).size !== shown.length || !shown.every(ingredient => RECIPE_INGREDIENTS.includes(ingredient))) return 'shown'
-    return 'definition' in recipe && !shownFits(shown, recipe.definition) ? 'shown' : null
+    return shownFits(shown, id) ? null : 'shown'
 }
 
 const startProblem = (start) => (!isPlainMap(start) || !Object.entries(start).every(([ingredient, value]) => STARTS[ingredient]?.(value)) ? 'start' : null)
@@ -101,18 +102,26 @@ const RECIPE_CHECKS = Object.freeze([
 ])
 
 /** Why a recipe of the document is refused, or null. `blocks`: true for a recipe made of blocks, false for a fixed one of the code, null when the code does not know it. */
-function recipeProblem(recipe, blocks) {
+function recipeProblem(recipe, blocks, id) {
     if (!isPlainMap(recipe)) return 'recipe'
     for (const check of RECIPE_CHECKS) {
-        const problem = check(recipe, blocks)
+        const problem = check(recipe, blocks, id)
         if (problem) return problem
     }
     return null
 }
 
-/** A recipe made of blocks never shows the Top # nor the source (its blocks decide); the skip only when it skips from the top. */
-export const shownFits = (shown, definition) => !shown.includes('trackCount') && !shown.includes('rankingType')
-    && (!shown.includes('skip') || (definition.direction === 'top' && definition.skip > 0))
+/**
+ * F102 (REQ-01): to configure is to configure - the owner may show any ingredient of any recipe, and the engine obeys it. The recipes
+ * named here are the exception and keep their lock: the balanced playlists have no skip (their engine is not the one of the rankings).
+ */
+export const LOCKED_INGREDIENTS = Object.freeze({ 'mjrp-balanced-cascade': Object.freeze(['skip']) })
+
+/** Whether a recipe may show an ingredient. */
+export const ingredientFits = (ingredient, id) => !(LOCKED_INGREDIENTS[id] ?? []).includes(ingredient)
+
+/** Whether a recipe may show this list of ingredients: every one of them, but the locked ones of the recipes that keep a lock. */
+export const shownFits = (shown, id) => shown.every(ingredient => ingredientFits(ingredient, id))
 
 const orderProblem = (data, ids) => (data.order.length !== ids.length || new Set(data.order).size !== ids.length || !data.order.every(id => Object.hasOwn(data.recipes, id))
     ? refused('order') : null)
@@ -131,7 +140,7 @@ const blocksOf = (code, id) => (Object.hasOwn(code, id) ? code[id].blocks : null
 /** Every recipe of the document that is refused, in the order of the document, each with why. */
 function refusedRecipes(data, code) {
     return data.order
-        .map(id => ({ id, reason: recipeProblem(data.recipes[id], blocksOf(code, id)) }))
+        .map(id => ({ id, reason: recipeProblem(data.recipes[id], blocksOf(code, id), id) }))
         .filter(entry => entry.reason !== null)
 }
 

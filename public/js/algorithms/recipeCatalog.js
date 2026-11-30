@@ -37,13 +37,22 @@ const madeOfBlocks = (id) => getAlgorithm(id)?.prototype instanceof BlockRecipeA
 /** The recipes of the code, as the validator of the document takes them: which are made of blocks. */
 export const codeRecipesShape = () => Object.fromEntries(getAllAlgorithms().map(({ id }) => [id, { blocks: madeOfBlocks(id) }]))
 
+/** The most played on Spotify, from the top: what the words of the slider of «Deep cuts» say. Any other order is said in plain words. */
+const skipsTheMostPlayed = (blocks) => blocks?.source === 'spotify' && blocks?.direction === 'top'
+
+/** The range of the skip of a recipe (models/recipeIngredients.js), and whether its words are the plain ones (F102). A «Top N» has no blocks to change, but its fixed definition says its source. */
+function skipRangeOfRecipe(id, definition, shown) {
+    const range = skipRangeOf(definition, shown)
+    return skipsTheMostPlayed(definition ?? getAlgorithm(id)?.definition) ? range : { ...range, plain: true }
+}
+
 function codeEntry({ id, badge, isRecommended }) {
     const definition = madeOfBlocks(id) ? { ...getAlgorithm(id).definition } : null
     const shown = ingredientsOf(id)
     return {
         id, badge, fromCode: true, origin: definition ? 'blocks' : 'code', visible: true, isRecommended: Boolean(isRecommended),
         look: { ...(CODE_LOOKS[id] || GRAY) }, texts: {}, shown, start: {}, definition,
-        skipRange: shown.skip ? skipRangeOf(definition) : null
+        skipRange: shown.skip ? skipRangeOfRecipe(id, definition, shown) : null
     }
 }
 
@@ -73,7 +82,7 @@ function publishedEntry(id, published, code, sources) {
     return {
         id, badge: code?.badge, fromCode: Boolean(code), origin: definition ? 'blocks' : 'code', visible: published.visible, isRecommended: false,
         look: { ...published.look }, texts: published.texts, shown, start: { ...published.start }, definition,
-        skipRange: shown.skip ? skipRangeOf(definition) : null,
+        skipRange: shown.skip ? skipRangeOfRecipe(id, definition, shown) : null,
         ...(unavailableOf(definition, sources) ? { unavailable: unavailableOf(definition, sources) } : {})
     }
 }
@@ -106,16 +115,24 @@ export function catalogOf(data, why = 'not_found', options = {}) {
 /** The recipes the Blend screen offers: the visible ones, in the owner's order. */
 export const visibleRecipes = (catalog) => catalog.recipes.filter(recipe => recipe.visible)
 
+/** F102 (REQ-03): what of the screen stands over the blocks of a recipe, by what it shows. */
+const standsOverTheBlocks = (shown) => ({ ...(shown.trackCount ? { adjustableTake: true } : {}), ...(shown.rankingType ? { adjustableSource: true } : {}) })
+
 /**
  * What a generation is handed besides the ingredients, so that it runs TODAY's definition of the recipe (REQ-07): its blocks, whether its
  * skip may move and, for a recipe the owner made, its name. Nothing for a fixed recipe of the code.
+ * F102 (REQ-03): a recipe made of blocks that shows the Top # or the source says so (`adjustableTake`, `adjustableSource`): only then does
+ * what the person chose on the screen stand over the block; a recipe that does not show them runs as its blocks say.
  */
 export function runOf(recipe, locale) {
     if (!recipe?.definition) return {}
-    const run = { definition: checkedDefinition(recipe.definition), adjustableSkip: Boolean(recipe.shown?.skip && recipe.skipRange) }
+    const run = { definition: checkedDefinition(recipe.definition), adjustableSkip: Boolean(recipe.shown?.skip && recipe.skipRange), ...standsOverTheBlocks(recipe.shown ?? {}) }
     if (!recipe.fromCode) run.recipeName = recipeTextOf(recipe, 'name', locale) || recipe.id
     return run
 }
+
+/** F102: whether the Top # and the source chosen on the screen stand over the blocks (a recipe that shows them). */
+const adjustableOf = (config) => ({ adjustableTake: config.adjustableTake === true, adjustableSource: config.adjustableSource === true })
 
 /**
  * The algorithm of a generation, always by the one engine: a recipe of the code is its class (a recipe made of blocks with today's
@@ -125,9 +142,9 @@ export function runOf(recipe, locale) {
 export function createRecipeAlgorithm(config) {
     const definition = checkedDefinition(config.definition)
     if (getAlgorithm(config.algorithmId)) {
-        const blocks = madeOfBlocks(config.algorithmId) && definition ? { definition, ...(typeof config.adjustableSkip === 'boolean' ? { adjustableSkip: config.adjustableSkip } : {}) } : {}
+        const blocks = madeOfBlocks(config.algorithmId) && definition ? { definition, ...(typeof config.adjustableSkip === 'boolean' ? { adjustableSkip: config.adjustableSkip } : {}), ...adjustableOf(config) } : {}
         return createAlgorithm(config.algorithmId, blocks)
     }
     if (!definition) return null
-    return new BlockRecipeAlgorithm({ definition, adjustableSkip: Boolean(config.adjustableSkip), title: config.recipeName })
+    return new BlockRecipeAlgorithm({ definition, adjustableSkip: Boolean(config.adjustableSkip), ...adjustableOf(config), title: config.recipeName })
 }

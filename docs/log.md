@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 13:25] step — Configurar sem travas para o super admin, e o motor obedece (F102)
+**Branch:** claude/f102-configure-without-locks
+
+MJRP: «configurar é configurar, para o superadmin, tudo»; «tire as travas dos algoritmos para o super admin, com exceção do MJRP Zé's Balanced playlist». Via rápida, construída numa sessão.
+- **REQ-01:** em «Configurar» nenhum ingrediente fica desligado, a não ser o pular das Playlists Equilibradas (`mjrp-balanced-cascade`), que fica como era. A regra mora num lugar só (`shared/content/recipes.js` `LOCKED_INGREDIENTS`) e vale no Painel e na conferência do documento; servidor e regras do Firestore não conferem `shown`, nada mudou lá.
+- **REQ-02:** «Quantas pular» funciona nas receitas do código (Top Spotify, Top BestEverAlbums, As Melhores): pula as N mais bem colocadas de cada álbum antes de pegar; o deslizador começa em 0 e vai até onde o Top # deixa (pular + pegar até 15).
+- **REQ-03:** numa receita de blocos, «Quantas por álbum» e «Fonte do ranking», quando ligados, valem por cima do bloco; desligados, valem os blocos. Ligados e sem ninguém mexer, começam no valor do próprio bloco.
+- Limites numéricos (`RECIPE_LIMITS`) intocados: o pedido da tela é segurado neles. Escolhas e riscos em `docs/specs/features/F102-recipe-configure-without-locks/plan.md`.
+- Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6662 testes verdes (1 pulado); regras no emulador, 78 verdes; build e peso dentro do teto. O peso cresceu (+143 B no script principal e +933 B depois da primeira tela sobre o que estava escrito) e os tetos foram medidos de novo pela regra do arquivo (`//f102`).
+- Falta: conferir num navegador real com a conta de super admin (TASK-04) e o passo retroativo dos documentos (TASK-05).
+
 ## [2026-11-30 13:04] docs — two recipe features born on main: no locks in Configurar (F102), the recipe screen with settings apart from texts (F103)
 **Branch:** main
 

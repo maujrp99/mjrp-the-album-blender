@@ -8,12 +8,16 @@
  * A recipe the owner made in the Painel (F92 TASK-08) is this class itself, given its blocks, whether its skip may move and its name
  * (algorithms/recipeCatalog.js `createRecipeAlgorithm`): the same engine, never a second one.
  *
+ * F102 (REQ-03): a recipe that shows the Top # or the ranking source on the Blend screen (`adjustableTake`, `adjustableSource`) takes what
+ * the person chose there over the block (the take, the source); one that does not show them runs as its blocks say.
+ *
  * @module algorithms/BlockRecipeAlgorithm
  */
 import { TopNAlgorithm } from './TopNAlgorithm.js'
 import { createRankingStrategy } from '../ranking/index.js'
 import { isOwnSource, ownStrategyOf } from '../models/ownSources.js'
-import { RECIPE_GROUPINGS, maxSkipFor, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
+import { skipFor, takeFor } from '../models/recipeIngredients.js'
+import { RECIPE_GROUPINGS, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 
 /** The definition, checked; a refused one stops here (nothing of it is used). */
 function checked(definition) {
@@ -27,6 +31,9 @@ function checked(definition) {
  * when it is not there the recipe is NOT made (OwnSourceUnavailable): the door by name would hand the balanced ranking in silence.
  */
 const strategyOfSource = (source) => (isOwnSource(source) ? ownStrategyOf(source) : createRankingStrategy(source))
+
+/** The source of the blocks for each ranking the Blend screen offers (the generation's names: models/recipeIngredients.js `configOf`). */
+const SOURCE_OF_RANKING = Object.freeze({ spotify: 'spotify', bea: 'bea', balanced: 'combined' })
 
 export class BlockRecipeAlgorithm extends TopNAlgorithm {
     static metadata = {
@@ -47,6 +54,8 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
      * @param {Object} opts
      * @param {Object} [opts.definition] - the blocks; the class's own when left out
      * @param {boolean} [opts.adjustableSkip] - whether the skip may move; the class's own when left out
+     * @param {boolean} [opts.adjustableTake] - whether the Top # chosen on the screen stands over the take of the blocks
+     * @param {boolean} [opts.adjustableSource] - whether the ranking source chosen on the screen stands over the source of the blocks
      * @param {string} [opts.title] - the name of a recipe the owner made (the title of its playlists)
      */
     constructor(opts = {}) {
@@ -54,25 +63,43 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
         super({ ...opts, trackCount: definition.take, rankingStrategy: opts.rankingStrategy || strategyOfSource(definition.source) })
         this.definition = definition
         this.adjustableSkip = typeof opts.adjustableSkip === 'boolean' ? opts.adjustableSkip : new.target.adjustableSkip
+        this.adjustableTake = opts.adjustableTake === true
+        this.adjustableSource = opts.adjustableSource === true
         this.title = typeof opts.title === 'string' && opts.title.trim() ? opts.title.trim() : null
     }
 
-    /** The skip asked on the screen, held between the definition's skip and the limit; the definition's when it is not adjustable. */
-    skipOf(asked) {
-        const { skip, take } = this.definition
-        if (!this.adjustableSkip || !Number.isInteger(asked)) return skip
-        return Math.min(Math.max(asked, skip), maxSkipFor(take))
+    /** The skip asked on the screen, held between the definition's skip and the limit for the take; the definition's when it is not adjustable. */
+    skipOf(asked, take = this.definition.take) {
+        return this.adjustableSkip ? skipFor(asked, this.definition, take) : this.definition.skip
     }
 
-    blocksFor({ skip }) {
-        const { source, direction, take, minSeconds, maxSeconds } = this.definition
-        return { source, direction, skip: this.skipOf(skip), take, minSeconds, maxSeconds, countsTracksWithoutData: false }
+    /** The Top # asked on the screen, held so that the definition's skip still fits; the definition's take when it is not adjustable. */
+    takeOf(asked) {
+        return this.adjustableTake ? takeFor(asked, this.definition) : this.definition.take
     }
 
-    /** The Top # of the menu is not read (the take is the definition's); the shuffle is not a grouping of a recipe made of blocks. */
+    /** The source: the one of the ranking chosen on the screen when the recipe shows it; else the definition's. */
+    sourceOf(rankingId) {
+        return (this.adjustableSource && SOURCE_OF_RANKING[rankingId]) || this.definition.source
+    }
+
+    /** `trackCount` comes already held (`generate`); left out, it is the definition's take. */
+    blocksFor({ skip, trackCount, rankingId }) {
+        const { direction, minSeconds, maxSeconds } = this.definition
+        const take = Number.isInteger(trackCount) ? trackCount : this.definition.take
+        return { source: this.sourceOf(rankingId), direction, skip: this.skipOf(skip, take), take, minSeconds, maxSeconds, countsTracksWithoutData: false }
+    }
+
+    /**
+     * The Top # of the menu is read only by a recipe that shows it (else the take is the definition's), and so is the source; the shuffle
+     * is not a grouping of a recipe made of blocks.
+     */
     generate(albums, opts = {}) {
         const groupingStrategy = RECIPE_GROUPINGS.includes(opts.groupingStrategy) ? opts.groupingStrategy : this.definition.grouping
-        return super.generate(albums, { ...opts, trackCount: this.definition.take, groupingStrategy })
+        // a source chosen on the screen is ranked by its own strategy (the generation hands it; a direct call may not)
+        const chosen = this.sourceOf(opts.rankingId) !== this.definition.source
+        const rankingStrategy = opts.rankingStrategy || (chosen ? createRankingStrategy(opts.rankingId) : undefined)
+        return super.generate(albums, { ...opts, rankingStrategy, trackCount: this.takeOf(opts.trackCount), groupingStrategy })
     }
 
     rankLabel(i, blocks) {

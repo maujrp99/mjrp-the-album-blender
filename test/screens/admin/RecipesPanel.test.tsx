@@ -96,12 +96,42 @@ describe('«Configure»: the texts, the look and the ingredients (REQ-02)', () =
         expect((body.querySelector('[data-field="name.pt"]') as HTMLInputElement).value).toBe('deep-cuts · name · pt')
         expect(body.querySelectorAll('[data-color]')).toHaveLength(8)
         expect(body.querySelectorAll('[data-icon]')).toHaveLength(10)
-        // the blocks decide the Top # and the source of a recipe made of blocks
-        expect((body.querySelector('[data-ingredient="trackCount"] input') as HTMLInputElement).disabled).toBe(true)
+        // F102 (REQ-01): to configure is to configure - no ingredient of a recipe made of blocks is locked
+        for (const input of body.querySelectorAll<HTMLInputElement>('[data-ingredient] input[type="checkbox"]')) expect(input.disabled, input.closest('[data-ingredient]')!.getAttribute('data-ingredient')!).toBe(false)
+        expect(body.querySelector('[data-ingredient] small')).toBeNull()
         expect((body.querySelector('[data-ingredient="skip"] input') as HTMLInputElement).checked).toBe(true)
         expect(body.querySelector('[data-where="deep-cuts"] .blend-recipe-card')).not.toBeNull()
         await click('[data-config="deep-cuts"] [data-color="fire"]')
         expect(app.querySelector('[data-config="deep-cuts"] [data-color="fire"]')?.getAttribute('aria-checked')).toBe('true')
+    })
+
+    it('F102 REQ-01: the owner turns on the Top # and the source of a recipe made of blocks and the skip of a «Top N», and the save publishes them', async () => {
+        const { app, click, row, store } = await show()
+        await click(`${row('deep-cuts')} [data-act="configure"]`)
+        await click('[data-config="deep-cuts"] [data-ingredient="trackCount"] input[type="checkbox"]')
+        await click('[data-config="deep-cuts"] [data-ingredient="rankingType"] input[type="checkbox"]')
+        await click(`${row('top-n-acclaimed')} [data-act="configure"]`)
+        const skip = () => app.querySelector<HTMLInputElement>('[data-config="top-n-acclaimed"] [data-ingredient="skip"] input[type="checkbox"]')!
+        expect(skip().disabled).toBe(false)
+        await click('[data-config="top-n-acclaimed"] [data-ingredient="skip"] input[type="checkbox"]')
+        expect(skip().checked).toBe(true)
+        await click('[data-act="save"]')
+        await click('[data-act="save-confirm"]')
+        const saved = store.saves[0].recipes as { recipes: Record<string, { shown: string[] }> }
+        expect(saved.recipes['deep-cuts'].shown).toEqual(expect.arrayContaining(['skip', 'trackCount', 'rankingType']))
+        expect(saved.recipes['top-n-acclaimed'].shown).toContain('skip')
+        expect(readRecipesDocument({ _schemaVersion: 1, rev: 1, ...saved }, { code: codeRecipesShape(), whole: true })).toMatchObject({ ok: true, rejected: [] })
+    })
+
+    it('F102 REQ-01: the balanced playlists keep their lock - the skip cannot be turned on, and the row says why', async () => {
+        const { app, click, row } = await show()
+        await click(`${row('mjrp-balanced-cascade')} [data-act="configure"]`)
+        const body = app.querySelector('[data-config="mjrp-balanced-cascade"]')!
+        const skip = body.querySelector<HTMLInputElement>('[data-ingredient="skip"] input[type="checkbox"]')!
+        expect([skip.disabled, skip.checked]).toEqual([true, false])
+        expect(body.querySelector('[data-ingredient="skip"] small')?.textContent).toBe('this recipe skips no tracks')
+        const locked = [...body.querySelectorAll<HTMLInputElement>('[data-ingredient] input[type="checkbox"]')].filter((input) => input.disabled)
+        expect(locked).toHaveLength(1)
     })
 })
 

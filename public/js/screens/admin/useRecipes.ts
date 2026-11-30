@@ -8,7 +8,7 @@
  */
 import { useCallback, useEffect, useState } from 'react'
 import {
-    addRecipe, blankRecipe, builderProblem, changesOf, copyOf, documentOf, draftOf, ingredientBlocked, moveRecipe, recommend, setVisible, withRecipe,
+    addRecipe, blankRecipe, builderProblem, changesOf, copyOf, documentOf, draftOf, moveRecipe, recommend, setVisible, skipsFromTheTop, withRecipe,
     type Catalog, type Dictionary, type Draft, type Locale, type RecipeDraft,
 } from './recipesModel'
 import type { RecipesRead, RecipesStore } from './recipesStore'
@@ -87,11 +87,8 @@ export function nameOf(recipe: RecipeDraft | undefined): string {
     return recipe?.texts[first].name.trim() || recipe?.texts[other].name.trim() || ''
 }
 
-/** A new recipe that skips from the top shows the slider of its skip on the Blend screen, as «Deep cuts» does (REQ-10); one that does not, never. */
-const withSkipSlider = (recipe: RecipeDraft): RecipeDraft => {
-    const others = recipe.shown.filter((ingredient) => ingredient !== 'skip')
-    return { ...recipe, shown: ingredientBlocked('skip', recipe) ? others : [...others, 'skip'] }
-}
+/** A new recipe that skips from the top is born with the slider of its skip shown on the Blend screen, as «Deep cuts» is (REQ-10); any other keeps what it shows (F102: the owner may turn the skip on in Configurar). */
+const withSkipSlider = (recipe: RecipeDraft): RecipeDraft => (skipsFromTheTop(recipe) && !recipe.shown.includes('skip') ? { ...recipe, shown: [...recipe.shown, 'skip'] } : recipe)
 
 export function useRecipes(deps: RecipesDeps): Recipes {
     const [phase, setPhase] = useState<Phase>('reading')

@@ -21,17 +21,23 @@
  * duration slider is (the event `input` on the element; it keeps the focus), with the number, «as 3 + X», what it takes and the strip of the
  * positions 1 to 13 (the approved prototype, design/proposals/f92-recipes/prototype-v1.html). A recipe made of blocks is not offered the
  * shuffle, and says why. What a recipe shows comes from the catalog (`shown`, `skipRange`); by the id of a recipe of the code when it is not given.
+ *
+ * F102: any recipe the owner turned the skip on for shows the slider (REQ-02, a «Top N» from 0; REQ-03, a recipe made of blocks from its own skip); when the recipe
+ * takes the Top # chosen, the slider goes as far as that Top # lets it (a Top # button draws the sections anew, the slider with them).
  */
 import { useLayoutEffect, useRef, useState } from 'react'
 import { Icon } from '../Icon'
 import { t } from '../../i18n/t.js'
 import { broken } from './broken'
-import { OUTPUT_MODES, RANKING_TYPES, SKIP_RANGE, TRACK_COUNTS, groupingsOf, ingredientsOf, showsDuration } from '../../models/recipeIngredients.js'
+import { OUTPUT_MODES, RANKING_TYPES, SKIP_RANGE, TRACK_COUNTS, groupingsOf, ingredientsOf, showsDuration, skipRangeFor } from '../../models/recipeIngredients.js'
 
 /** What a recipe shows (models/recipeIngredients.js `ingredientsOf`, or the catalog's). */
 export type Shown = ReturnType<typeof ingredientsOf>
-/** How far the slider of the skip goes, and how many it takes after. */
-export interface SkipRange { min: number; max: number; take: number }
+/**
+ * How far the slider of the skip goes, and how many it takes after. `byTopNumber`: the recipe takes the Top # chosen, so the range follows it.
+ * `plain`: the recipe does not skip the most played on Spotify (another source, or from the bottom), so the slider says it in plain words.
+ */
+export interface SkipRange { min: number; max: number; take: number; byTopNumber?: boolean; plain?: boolean }
 import type { Choices } from '../../models/recipeIngredients.js'
 
 export type { Choices }
@@ -64,7 +70,7 @@ export function Ingredients({ recipeId, shown: given, skipRange, choices, onChan
     return (
         <div key={`${recipeChosen}.${pressed}`} className="space-y-6">
             {shown.trackCount ? <TopNumber chosen={choices.trackCount} onChoose={(trackCount) => choose({ trackCount })} /> : null}
-            {shown.skip ? <Skip range={skipRange ?? { ...SKIP_RANGE, take: 3 }} choices={choices} onChange={onChange} /> : null}
+            {shown.skip ? <Skip range={skipRangeFor(skipRange ?? { ...SKIP_RANGE, take: 3 }, choices) as SkipRange} choices={choices} onChange={onChange} /> : null}
             {shown.groupingStrategy ? <Grouping options={groupingsOf(shown)} noShuffle={Boolean(shown.noShuffle)} chosen={choices.groupingStrategy} onChoose={(groupingStrategy) => choose({ groupingStrategy })} /> : null}
             {shown.outputMode ? <Structure chosen={choices.outputMode} onChoose={(outputMode) => choose({ outputMode })} /> : null}
             {showsDuration(shown, choices.outputMode) ? <Duration choices={choices} onChange={onChange} /> : null}
@@ -182,10 +188,11 @@ function Skip({ range, choices, onChange }: { range: SkipRange; choices: Choices
         // eslint-disable-next-line react-hooks/exhaustive-deps -- the slider is made once for each draw of the section; what it reads is in `latest`
     }, [])
     const extra = value - range.min
+    const words = range.plain ? 'Plain' : ''
     return (
         <div>
             <label className={LABEL} htmlFor="blend-skip-slider">
-                <Icon name="Compass" className="w-4 h-4 inline mr-2" />{t('ui.recipe.skip.label')}
+                <Icon name="Compass" className="w-4 h-4 inline mr-2" />{t(`ui.recipe.skip.label${words}`)}
             </label>
             <div className="flex items-center gap-4">
                 <input
@@ -196,16 +203,16 @@ function Skip({ range, choices, onChange }: { range: SkipRange; choices: Choices
                     step="1"
                     id="blend-skip-slider"
                     defaultValue={drawnWith}
-                    aria-valuetext={t('ui.recipe.skip.valueText', { n: value })}
+                    aria-valuetext={t(`ui.recipe.skip.valueText${words}`, { n: value })}
                     aria-describedby="blend-skip-says"
                     className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-orange-400"
                 />
                 <span className="grid justify-items-center min-w-[72px]">
                     <span id="blend-skip-display" className="text-2xl font-bold text-orange-400 leading-none">{value}</span>
-                    <small id="blend-skip-extra" className="text-[11px] text-muted mt-1 whitespace-nowrap">{extra ? t('ui.recipe.skip.plus', { base: range.min, x: extra }) : t('ui.recipe.skip.base', { base: range.min })}</small>
+                    {range.min > 0 ? <small id="blend-skip-extra" className="text-[11px] text-muted mt-1 whitespace-nowrap">{extra ? t('ui.recipe.skip.plus', { base: range.min, x: extra }) : t('ui.recipe.skip.base', { base: range.min })}</small> : null}
                 </span>
             </div>
-            <p id="blend-skip-says" className="text-xs text-muted mt-2">{t('ui.recipe.skip.says', { skip: value, take: range.take, first: value + 1, last: value + range.take })}</p>
+            <p id="blend-skip-says" className="text-xs text-muted mt-2">{t(`ui.recipe.skip.says${words}`, { skip: value, take: range.take, first: value + 1, last: value + range.take })}</p>
             <div className="grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1 mt-3" id="blend-skip-strip" aria-hidden="true">
                 {STRIP.map((position) => {
                     const kind = cellOf(position, value, range.take)

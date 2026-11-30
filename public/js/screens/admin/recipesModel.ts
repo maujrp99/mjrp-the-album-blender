@@ -4,7 +4,7 @@
  * ingredients and where each starts, the texts in the two languages, the blocks; a new recipe is born hidden at the end with an id never
  * used before; and what a save publishes (the document of shared/content/recipes.js). Pure.
  */
-import { nextRecipeId, shownFits } from '@shared/content/recipes.js'
+import { ingredientFits, nextRecipeId } from '@shared/content/recipes.js'
 import { RECIPE_DEFAULTS, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 
 export type Locale = 'pt' | 'en'
@@ -88,12 +88,16 @@ export function draftOf(catalog: Catalog, dictionary: Dictionary): Draft {
     return { order: catalog.recipes.map((recipe) => recipe.id), recommended: catalog.recommended ?? catalog.recipes[0]?.id ?? '', recipes }
 }
 
-/** Why an ingredient cannot be shown for a recipe: its blocks decide (Top #, source), or it does not skip from the top (the skip); null when it can. */
-export function ingredientBlocked(ingredient: Ingredient, recipe: RecipeDraft): 'blocks' | 'skip' | null {
-    if (recipe.definition && (ingredient === 'trackCount' || ingredient === 'rankingType')) return 'blocks'
-    if (ingredient === 'skip' && !(recipe.definition && shownFits(['skip'], recipe.definition))) return 'skip'
-    return null
+/**
+ * Why an ingredient cannot be shown for a recipe, or null when it can. F102 (REQ-01): to configure is to configure - every ingredient of
+ * every recipe can, but the ones of the recipes that keep a lock (shared/content/recipes.js `LOCKED_INGREDIENTS`: the skip of the balanced playlists).
+ */
+export function ingredientBlocked(ingredient: Ingredient, id: string): 'locked' | null {
+    return ingredientFits(ingredient, id) ? null : 'locked'
 }
+
+/** A recipe made of blocks that skips from the top: a new one is born with the slider of its skip shown (REQ-10 of F92). */
+export const skipsFromTheTop = (recipe: RecipeDraft): boolean => Boolean(recipe.definition && recipe.definition.direction === 'top' && recipe.definition.skip > 0)
 
 export function moveRecipe(draft: Draft, from: number, to: number): Draft {
     if (from === to || from < 0 || to < 0 || from >= draft.order.length || to >= draft.order.length) return draft
@@ -176,7 +180,7 @@ function textsToSave(id: string, recipe: RecipeDraft, dictionary: Dictionary): P
 export function documentOf(draft: Draft, dictionary: Dictionary) {
     const recipes = Object.fromEntries(draft.order.map((id) => {
         const recipe = draft.recipes[id]
-        const shown = recipe.shown.filter((ingredient) => !ingredientBlocked(ingredient, recipe))
+        const shown = recipe.shown.filter((ingredient) => !ingredientBlocked(ingredient, id))
         const start = Object.fromEntries(shown.filter((ingredient) => recipe.start[ingredient] !== undefined).map((ingredient) => [ingredient, recipe.start[ingredient]]))
         return [id, {
             visible: recipe.visible, look: { color: recipe.look.color, icon: recipe.look.icon }, texts: textsToSave(id, recipe, dictionary), shown, start,

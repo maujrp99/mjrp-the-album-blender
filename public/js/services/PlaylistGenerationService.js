@@ -104,8 +104,10 @@ export class PlaylistGenerationService {
             groupingStrategy: config.groupingStrategy,
             // Sprint 17: Pass variable track count (N)
             trackCount: config.trackCount || config.n,
-            // F92 (REQ-10): how many of the most popular «Deep cuts» skips (only a recipe with an adjustable skip reads it)
-            skip: config.skip
+            // F92 (REQ-10), F102 (REQ-02): how many of the best placed to skip (only a recipe that shows the skip is handed one)
+            skip: config.skip,
+            // F102 (REQ-03): the ranking of this generation; a recipe made of blocks that shows the source takes it over its block
+            rankingId
         })
 
         // Transform result to normalized playlist format
