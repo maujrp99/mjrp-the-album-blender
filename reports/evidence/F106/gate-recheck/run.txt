@@ -1,0 +1,50 @@
+PASS chromium-1280 a series and no recipe: five marks, the faixa at 2, no button — {"marks":5,"current":2,"currentLabel":"Receita","button":null,"seasoningsLocked":false,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"h1#","titleInView":false,"bar":null,"sideways":0}
+PASS chromium-1280 step 3 to adjust: a real button «Tempere!» at the foot of step 3, 44 px tall or more — {"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true}
+PASS chromium-1280 step 4 and «Misture!» locked, no control of step 4, no «Misture!» button — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true},"seasoningsLocked":true,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"h1#","titleInView":false,"bar":null,"sideways":0}
+PASS chromium-1280 the faixa at 3 («Ingredientes») — 3 Ingredientes
+PASS chromium-1280 «Tempere!» by Enter: the button leaves, step 4 open with its controls, «Misture!» open — {"marks":5,"current":4,"currentLabel":"Temperos","button":null,"seasoningsLocked":false,"seasoningControls":3,"blendLocked":false,"generate":true,"focus":"the title of step 4","titleInView":true,"bar":null,"sideways":0}
+PASS chromium-1280 the focus is on the title of step 4, and the title is on the screen — the title of step 4 inView true
+PASS chromium-1280 the faixa at 4 («Temperos») — 4 Temperos
+PASS chromium-1280 another recipe: step 4 locked again, the button back, the faixa at 3 — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true},"seasoningsLocked":true,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"body#","titleInView":false,"bar":null,"sideways":0}
+PASS chromium-1280 every ingredient ready («As menos ouvidas»): no button, step 4 open by itself, the faixa at 4 — {"marks":5,"current":4,"currentLabel":"Temperos","button":null,"seasoningsLocked":false,"seasoningControls":3,"blendLocked":false,"generate":true,"focus":"body#","titleInView":false,"bar":null,"sideways":0}
+PASS chromium-1280 no sideways scroll — 0,0,0,0
+PASS chromium-1280 no console error
+PASS chromium-390 a series and no recipe: five marks, the faixa at 2, no button — {"marks":5,"current":2,"currentLabel":"Receita","button":null,"seasoningsLocked":false,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"h1#","titleInView":false,"bar":{"note":"Passo 2 de 5: escolha uma receita","off":true},"sideways":0}
+PASS chromium-390 step 3 to adjust: a real button «Tempere!» at the foot of step 3, 44 px tall or more — {"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true}
+PASS chromium-390 step 4 and «Misture!» locked, no control of step 4, no «Misture!» button — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true},"seasoningsLocked":true,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"h1#","titleInView":false,"bar":{"note":"Passo 3 de 5: conclua os ingredientes","off":true},"sideways":0}
+PASS chromium-390 the faixa at 3 («Ingredientes») — 3 Ingredientes
+PASS chromium-390 the bar of the phone waits: off, «Passo 3 de 5» — {"note":"Passo 3 de 5: conclua os ingredientes","off":true}
+PASS chromium-390 «Tempere!» by Enter: the button leaves, step 4 open with its controls, «Misture!» open — {"marks":5,"current":4,"currentLabel":"Temperos","button":null,"seasoningsLocked":false,"seasoningControls":3,"blendLocked":false,"generate":false,"focus":"the title of step 4","titleInView":true,"bar":{"note":"Top Faixas por Popularidade no Spotify · 60 min","off":false},"sideways":0}
+PASS chromium-390 the focus is on the title of step 4, and the title is on the screen — the title of step 4 inView true
+PASS chromium-390 the faixa at 4 («Temperos») — 4 Temperos
+PASS chromium-390 the bar of the phone is ready — {"note":"Top Faixas por Popularidade no Spotify · 60 min","off":false}
+PASS chromium-390 another recipe: step 4 locked again, the button back, the faixa at 3 — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true},"seasoningsLocked":true,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"body#","titleInView":false,"bar":{"note":"Passo 3 de 5: conclua os ingredientes","off":true},"sideways":0}
+PASS chromium-390 every ingredient ready («As menos ouvidas»): no button, step 4 open by itself, the faixa at 4 — {"marks":5,"current":4,"currentLabel":"Temperos","button":null,"seasoningsLocked":false,"seasoningControls":3,"blendLocked":false,"generate":false,"focus":"body#","titleInView":false,"bar":{"note":"As menos ouvidas · 60 min","off":false},"sideways":0}
+PASS chromium-390 no sideways scroll — 0,0,0,0
+PASS chromium-390 no console error
+PASS webkit-1280 a series and no recipe: five marks, the faixa at 2, no button — {"marks":5,"current":2,"currentLabel":"Receita","button":null,"seasoningsLocked":false,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"h1#","titleInView":false,"bar":null,"sideways":0}
+PASS webkit-1280 step 3 to adjust: a real button «Tempere!» at the foot of step 3, 44 px tall or more — {"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true}
+PASS webkit-1280 step 4 and «Misture!» locked, no control of step 4, no «Misture!» button — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true},"seasoningsLocked":true,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"h1#","titleInView":false,"bar":null,"sideways":0}
+PASS webkit-1280 the faixa at 3 («Ingredientes») — 3 Ingredientes
+PASS webkit-1280 «Tempere!» by Enter: the button leaves, step 4 open with its controls, «Misture!» open — {"marks":5,"current":4,"currentLabel":"Temperos","button":null,"seasoningsLocked":false,"seasoningControls":3,"blendLocked":false,"generate":true,"focus":"the title of step 4","titleInView":true,"bar":null,"sideways":0}
+PASS webkit-1280 the focus is on the title of step 4, and the title is on the screen — the title of step 4 inView true
+PASS webkit-1280 the faixa at 4 («Temperos») — 4 Temperos
+PASS webkit-1280 another recipe: step 4 locked again, the button back, the faixa at 3 — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true},"seasoningsLocked":true,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"body#","titleInView":false,"bar":null,"sideways":0}
+PASS webkit-1280 every ingredient ready («As menos ouvidas»): no button, step 4 open by itself, the faixa at 4 — {"marks":5,"current":4,"currentLabel":"Temperos","button":null,"seasoningsLocked":false,"seasoningControls":3,"blendLocked":false,"generate":true,"focus":"body#","titleInView":false,"bar":null,"sideways":0}
+PASS webkit-1280 no sideways scroll — 0,0,0,0
+PASS webkit-1280 no console error
+PASS webkit-390 a series and no recipe: five marks, the faixa at 2, no button — {"marks":5,"current":2,"currentLabel":"Receita","button":null,"seasoningsLocked":false,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"h1#","titleInView":false,"bar":{"note":"Passo 2 de 5: escolha uma receita","off":true},"sideways":0}
+PASS webkit-390 step 3 to adjust: a real button «Tempere!» at the foot of step 3, 44 px tall or more — {"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true}
+PASS webkit-390 step 4 and «Misture!» locked, no control of step 4, no «Misture!» button — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true},"seasoningsLocked":true,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"h1#","titleInView":false,"bar":{"note":"Passo 3 de 5: conclua os ingredientes","off":true},"sideways":0}
+PASS webkit-390 the faixa at 3 («Ingredientes») — 3 Ingredientes
+PASS webkit-390 the bar of the phone waits: off, «Passo 3 de 5» — {"note":"Passo 3 de 5: conclua os ingredientes","off":true}
+PASS webkit-390 «Tempere!» by Enter: the button leaves, step 4 open with its controls, «Misture!» open — {"marks":5,"current":4,"currentLabel":"Temperos","button":null,"seasoningsLocked":false,"seasoningControls":3,"blendLocked":false,"generate":false,"focus":"the title of step 4","titleInView":true,"bar":{"note":"Top Faixas por Popularidade no Spotify · 60 min","off":false},"sideways":0}
+PASS webkit-390 the focus is on the title of step 4, and the title is on the screen — the title of step 4 inView true
+PASS webkit-390 the faixa at 4 («Temperos») — 4 Temperos
+PASS webkit-390 the bar of the phone is ready — {"note":"Top Faixas por Popularidade no Spotify · 60 min","off":false}
+PASS webkit-390 another recipe: step 4 locked again, the button back, the faixa at 3 — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"BUTTON","type":"button","text":"Tempere!","w":160,"h":50,"inStep3":true},"seasoningsLocked":true,"seasoningControls":0,"blendLocked":true,"generate":false,"focus":"body#","titleInView":false,"bar":{"note":"Passo 3 de 5: conclua os ingredientes","off":true},"sideways":0}
+PASS webkit-390 every ingredient ready («As menos ouvidas»): no button, step 4 open by itself, the faixa at 4 — {"marks":5,"current":4,"currentLabel":"Temperos","button":null,"seasoningsLocked":false,"seasoningControls":3,"blendLocked":false,"generate":false,"focus":"body#","titleInView":false,"bar":{"note":"As menos ouvidas · 60 min","off":false},"sideways":0}
+PASS webkit-390 no sideways scroll — 0,0,0,0
+PASS webkit-390 no console error
+
+48 of 48

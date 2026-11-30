@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 20:18] review — F106 gate: independent visual recheck of the «Tempere!» button, pass
+**Branch:** claude/f106-seasonings-gate
+
+A separate agent rebuilt the branch and ran its proof script (Chromium and WebKit, 1280 and 390): 48 of 48; looked at the captures and used the flow. Step 4 locked like the other locked steps, the button is visible and 50 px tall on the phone, the press opens step 4 and moves the tracker, the bar of the phone says «Passo 3 de 5». Verdict pass, p0 0, p1 0. Report: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106-gate.md`; evidence `reports/evidence/F106/gate-recheck/`.
+
 ## [2026-11-30 19:57] step — F106 REQ-06: step 4 «Tempere!» waits for the end of step 3, and the step tracker follows
 **Branch:** claude/f106-seasonings-gate
 
