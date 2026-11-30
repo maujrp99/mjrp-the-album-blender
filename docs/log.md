@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:23] decision — the «base e ajuste» rule: ingredients and seasonings (F106)
+**Branch:** main
+
+MJRP set the six questions of a recipe and split them as ingredients and seasonings; asked «duração das faixas pra mim poderia ser tempero?», he took the agent's «base e ajuste» rule: «gosto da regra "«base e ajuste»:" e ela deveria estar escrita em negrito no Header da seção Receitas da mistura». Ingredients (the base): source, priority (top or bottom), skip, select. Seasonings (optional adjustments, starting at «any»): track duration, grouping, structure, total duration. F106 born on main, standard lane, prototype first; it carries the open ask that the texts follow source and priority (no «Top» on a bottom recipe) and the start follows the block.
+
 ## [2026-11-30 14:14] step — F104 junta a main (o construtor sem limites, F102 REQ-04)
 **Branch:** claude/f104-duplicate-a-recipe
 
