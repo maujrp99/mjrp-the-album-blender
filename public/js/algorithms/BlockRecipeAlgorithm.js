@@ -2,9 +2,9 @@
  * BlockRecipeAlgorithm - a recipe of the blend made of blocks (F92, REQ-04, REQ-06): the definition (shared/content/recipeDefinition.js)
  * says the source, the direction, how many tracks of each album to skip and to take, the exclusion and the grouping. It runs through the one
  * engine (TopNAlgorithm.generate, selectByBlocks.js) with the fixed rules of the blocks: a track with no data never counts, a tie goes by the
- * order on the album. A definition out of the limits is refused whole: the recipe is not made.
+ * order on the album. A definition the validator refuses is refused whole: the recipe is not made.
  *
- * `adjustableSkip`: the person may move the skip on the Blend screen (REQ-10, «Deep cuts»), from the definition's skip up to the limit.
+ * `adjustableSkip`: the person may move the skip on the Blend screen (REQ-10, «Deep cuts»), from the definition's skip up to the top of its slider.
  * A recipe the owner made in the Painel (F92 TASK-08) is this class itself, given its blocks, whether its skip may move and its name
  * (algorithms/recipeCatalog.js `createRecipeAlgorithm`): the same engine, never a second one.
  *
@@ -68,12 +68,12 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
         this.title = typeof opts.title === 'string' && opts.title.trim() ? opts.title.trim() : null
     }
 
-    /** The skip asked on the screen, held between the definition's skip and the limit for the take; the definition's when it is not adjustable. */
-    skipOf(asked, take = this.definition.take) {
-        return this.adjustableSkip ? skipFor(asked, this.definition, take) : this.definition.skip
+    /** The skip asked on the screen, held between the definition's skip and the top of its slider; the definition's when it is not adjustable. */
+    skipOf(asked) {
+        return this.adjustableSkip ? skipFor(asked, this.definition) : this.definition.skip
     }
 
-    /** The Top # asked on the screen, held so that the definition's skip still fits; the definition's take when it is not adjustable. */
+    /** The Top # asked on the screen; the definition's take when it is not adjustable. */
     takeOf(asked) {
         return this.adjustableTake ? takeFor(asked, this.definition) : this.definition.take
     }
@@ -87,7 +87,7 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
     blocksFor({ skip, trackCount, rankingId }) {
         const { direction, minSeconds, maxSeconds } = this.definition
         const take = Number.isInteger(trackCount) ? trackCount : this.definition.take
-        return { source: this.sourceOf(rankingId), direction, skip: this.skipOf(skip, take), take, minSeconds, maxSeconds, countsTracksWithoutData: false }
+        return { source: this.sourceOf(rankingId), direction, skip: this.skipOf(skip), take, minSeconds, maxSeconds, countsTracksWithoutData: false }
     }
 
     /**

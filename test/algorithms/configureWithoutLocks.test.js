@@ -28,7 +28,7 @@ function album(id = 'A', popularity = POPULARITY) {
         }))
     }
 }
-const long = () => album('B', Array.from({ length: 16 }, (_, index) => 100 - index))
+const long = (length = 16) => album('B', Array.from({ length }, (_, index) => 100 - index))
 
 const generate = (albums, config) => playlistGenerationService.generate(albums, { outputMode: 'single', groupingStrategy: 'by_album', ...config })
 const titlesOf = (albums, config) => generate(albums, config).playlists.flatMap(playlist => playlist.tracks.map(track => track.title))
@@ -67,11 +67,12 @@ describe('REQ-02: «Quantas pular» on the recipes of the code', () => {
         expect(titlesOf([album('A'), album('C')], { algorithmId: 'top-n-popular', trackCount: 1, skip: 1 })).toEqual(['At5', 'Ct5'])
     })
 
-    it('a skip of 0, none, or one that is not a whole number skips nothing; one over the limit for the Top # is held to it', () => {
+    it('a skip of 0, none, or one that is not a whole number skips nothing; one past the top of the slider (10) is held to it', () => {
         const top = ['At2', 'At5', 'At3']
         for (const skip of [0, undefined, null, -2, 1.5, '2']) expect(titlesOf([album()], { algorithmId: 'top-n-popular', trackCount: 3, skip }), String(skip)).toEqual(top)
-        // Top 10: skip + take goes to 15, so at most 5 are skipped
-        expect(titlesOf([long()], { algorithmId: 'top-n-popular', trackCount: 10, skip: 9 })).toEqual(Array.from({ length: 10 }, (_, index) => `Bt${index + 6}`))
+        // F102 REQ-04: the Top # no longer shortens the skip (the old skip + take of 15): Top 10 after skipping 9 is the 10th on
+        expect(titlesOf([long(30)], { algorithmId: 'top-n-popular', trackCount: 10, skip: 9 })).toEqual(Array.from({ length: 10 }, (_, index) => `Bt${index + 10}`))
+        expect(titlesOf([long()], { algorithmId: 'top-n-popular', trackCount: 2, skip: 14 })).toEqual(['Bt11', 'Bt12'])
     })
 
     it('the playlists remember the skip for «gerar de novo»', () => {
@@ -79,7 +80,7 @@ describe('REQ-02: «Quantas pular» on the recipes of the code', () => {
         expect(result.playlists[0]._meta).toMatchObject({ algorithmId: 'top-n-popular', trackCount: 3, skip: 2 })
     })
 
-    it('the catalog: a «Top N» the owner turned the skip on for shows the slider from 0, as far as the Top # chosen lets it, in plain words but for Spotify', () => {
+    it('the catalog: a «Top N» the owner turned the skip on for shows the slider from 0 to 10 whatever the Top # chosen, in plain words but for Spotify', () => {
         const catalog = catalogOf(published({
             'top-n-popular': entryOf({ shown: ['trackCount', 'skip'] }),
             'top-n-acclaimed': entryOf({ shown: ['trackCount', 'skip'], start: { skip: 2 } })
@@ -88,7 +89,7 @@ describe('REQ-02: «Quantas pular» on the recipes of the code', () => {
         expect(popular.skipRange).toEqual({ min: 0, max: 10, take: 3, byTopNumber: true })
         expect(recipeOf(catalog, 'top-n-acclaimed').skipRange).toMatchObject({ min: 0, plain: true })
         expect(recipeOf(catalog, 'top-n-user').skipRange).toBeNull()
-        expect(skipRangeFor(popular.skipRange, { trackCount: 10 })).toMatchObject({ min: 0, max: 5, take: 10 })
+        expect(skipRangeFor(popular.skipRange, { trackCount: 10 })).toMatchObject({ min: 0, max: 10, take: 10 })
         expect(skipRangeFor(popular.skipRange, { trackCount: 5 })).toMatchObject({ min: 0, max: 10, take: 5 })
         // nobody touched the slider: it starts at 0 (never at the 3 of «Deep cuts»), or where the owner said
         expect(startsOf(popular)).toEqual({ skip: 0 })
@@ -125,12 +126,22 @@ describe('REQ-03: on a recipe made of blocks, the Top # and the source chosen st
         expect(generate([album()], configFor(recipe, { trackCount: 2 })).playlists[0]._meta).toMatchObject({ trackCount: 2, skip: 3 })
     })
 
-    it('the Top # is held so that the skip of the block still fits the limit (skip + take at most 15), and the slider follows it', () => {
+    it('F102 REQ-04: the Top # is not held by the skip of the block any more, and the slider always has room past the recipe\'s own skip', () => {
         const recipe = recipeOf(catalogOf(published({ 'deep-cuts': entryOf({ shown: ['skip', 'trackCount'], definition: { ...DEEP, skip: 8 } }) })), 'deep-cuts')
-        // skip 8: at most 7 are taken, whatever the Top # asked
-        expect(titlesOf([long()], configFor(recipe, { trackCount: 10 }))).toEqual(Array.from({ length: 7 }, (_, index) => `Bt${index + 9}`))
-        expect(skipRangeFor(recipe.skipRange, { trackCount: 10 })).toMatchObject({ min: 8, max: 8, take: 7 })
-        expect(skipRangeFor(recipe.skipRange, { trackCount: 2 })).toMatchObject({ min: 8, max: 10, take: 2 })
+        // skip 8 and Top 10: the 9th to the 18th (the old limit took 7)
+        expect(titlesOf([long(30)], configFor(recipe, { trackCount: 10 }))).toEqual(Array.from({ length: 10 }, (_, index) => `Bt${index + 9}`))
+        expect(skipRangeFor(recipe.skipRange, { trackCount: 10 })).toMatchObject({ min: 8, max: 13, take: 10 })
+        expect(skipRangeFor(recipe.skipRange, { trackCount: 2 })).toMatchObject({ min: 8, max: 13, take: 2 })
+    })
+
+    it('F102 REQ-04: a recipe the owner built past the old ceilings runs as its blocks say, and its slider starts at its own skip', () => {
+        const recipe = recipeOf(catalogOf(published({ 'deep-cuts': entryOf({ shown: ['skip'], definition: { ...DEEP, skip: 12, take: 11 } }) })), 'deep-cuts')
+        expect(recipe.skipRange).toMatchObject({ min: 12, max: 17, take: 11 })
+        expect(startsOf(recipe)).toEqual({ skip: 12 })
+        expect(titlesOf([long(30)], configFor(recipe))).toEqual(Array.from({ length: 11 }, (_, index) => `Bt${index + 13}`))
+        expect(titlesOf([long(30)], configFor(recipe, { skip: 15 }))).toEqual(Array.from({ length: 11 }, (_, index) => `Bt${index + 16}`))
+        // past the top of the slider it is held to it (17), never refused
+        expect(titlesOf([long(30)], configFor(recipe, { skip: 99 }))).toEqual(Array.from({ length: 11 }, (_, index) => `Bt${index + 18}`))
     })
 
     it('the source shown: the one chosen ranks the tracks and is the ranking of the generation; nobody touched it, the source of the block', () => {

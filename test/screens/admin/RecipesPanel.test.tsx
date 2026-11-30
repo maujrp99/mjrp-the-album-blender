@@ -16,6 +16,12 @@ import { panelProps, recipesRead, type, type PropsOptions } from './support'
 let open: RenderedScreen | null = null
 afterEach(async () => { await open?.leave(); open = null; window.localStorage.removeItem(PREVIEW_KEY); await setLocale('en') })
 
+/** Types into a field of the builder, as the owner does. */
+const typeIn = (app: Element, act: RenderedScreen['act'], selector: string, text: string) => act(() => type(app.querySelector(selector) as HTMLInputElement, text))
+
+/** The number a stepper of the builder shows. */
+const numberOf = (app: Element, name: string): string => (app.querySelector(`[data-stepper="${name}"] input`) as HTMLInputElement).value
+
 async function show(options: PropsOptions = {}) {
     const props = panelProps({ section: 'recipes', ...options })
     open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
@@ -181,14 +187,77 @@ describe('the builder of a recipe made of blocks (REQ-01, REQ-06, REQ-09)', () =
         async function act2(button: HTMLButtonElement) { await open!.act(() => { button.click() }) }
     })
 
-    it('out of the limits (skip 10, take 6) it cannot be put on the list, and the preview waits', async () => {
-        const { app, click } = await show()
+    it('F102 REQ-04: past the old ceilings (skip 11, take 6) it goes on the list, nothing warns and the preview runs', async () => {
+        const { app, act, click, store } = await show()
         await click('[data-act="new-recipe"]')
-        for (let i = 0; i < 10; i++) await click('[data-stepper="skip"] button:last-child')
+        for (let i = 0; i < 11; i++) await click('[data-stepper="skip"] button:last-child')
         for (let i = 0; i < 3; i++) await click('[data-stepper="take"] button:last-child')
-        expect(app.querySelector('[data-over]')?.textContent).toContain('Take up to 5')
+        expect(numberOf(app, 'skip')).toBe('11')
+        expect(numberOf(app, 'take')).toBe('6')
+        expect((app.querySelector('[data-stepper="skip"] button:last-child') as HTMLButtonElement).disabled).toBe(false)
+        expect(app.querySelector('[data-over]')).toBeNull()
+        expect(app.querySelector('.rcp-meter')).toBeNull()
+        expect(app.querySelector('[data-preview-waits]')).toBeNull()
+        expect(app.querySelector('.rcp-pvlist')).not.toBeNull()
+        expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(false)
+        await typeIn(app, act, '[data-field="name.en"]', 'Far down')
+        await click('[data-act="keep-builder"]')
+        await click('[data-act="save"]')
+        await click('[data-act="save-confirm"]')
+        const saved = store.saves[0].recipes as { recipes: Record<string, { definition?: object }> }
+        expect(saved.recipes['blocks-1'].definition).toMatchObject({ skip: 11, take: 6 })
+        expect(readRecipesDocument({ _schemaVersion: 1, rev: 1, ...saved }, { code: codeRecipesShape() }).ok).toBe(true)
+    })
+
+    it('F102 REQ-04: the number of a stepper is a field: a larger one is typed, what is not a whole number is not taken', async () => {
+        const { app, act, click } = await show()
+        await click('[data-act="new-recipe"]')
+        await typeIn(app, act, '[data-stepper="take"] input', '40')
+        await typeIn(app, act, '[data-stepper="skip"] input', '25')
+        expect(app.querySelector('[data-preview-album="okc"] [data-taken]')?.getAttribute('data-taken')).toBe('0')
+        expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(false)
+        // the − and the + go on from what was typed
+        await click('[data-stepper="take"] button:last-child')
+        expect(numberOf(app, 'take')).toBe('41')
+        // «2.5», «abc», nothing and a take of 0 are not taken: the field says so and the recipe keeps its number
+        for (const wrong of ['2.5', 'abc', '', '0']) {
+            await typeIn(app, act, '[data-stepper="take"] input', wrong)
+            expect((app.querySelector('[data-stepper="take"] input') as HTMLInputElement).getAttribute('aria-invalid'), wrong).toBe('true')
+            expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled, wrong).toBe(false)
+        }
+        await click('[data-stepper="take"] button:first-child')
+        expect(numberOf(app, 'take')).toBe('40')
+        // the floor stays: skip 0 cannot go down
+        await typeIn(app, act, '[data-stepper="skip"] input', '0')
+        expect((app.querySelector('[data-stepper="skip"] button:first-child') as HTMLButtonElement).disabled).toBe(true)
+    })
+
+    it('F102 REQ-04: the lengths take any number of seconds, typed beside the slider; the one rule left is the longest above the shortest', async () => {
+        const { app, act, click } = await show()
+        await click('[data-act="new-recipe"]')
+        await typeIn(app, act, '#rcp-short-seconds', '3600')
+        await typeIn(app, act, '#rcp-long-seconds', '10800')
+        expect((app.querySelector('#rcp-short') as HTMLInputElement).max).toBe('3600')
+        expect((app.querySelector('#rcp-long') as HTMLInputElement).max).toBe('10800')
+        expect(app.querySelector('[data-crossed]')).toBeNull()
+        expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(false)
+        expect(app.querySelector('.rcp-pvlist')).not.toBeNull()
+        await typeIn(app, act, '#rcp-long-seconds', '3000')
+        expect(app.querySelector('[data-crossed]')?.textContent).toContain('must be above the shortest')
+        expect(app.querySelector('[data-preview-waits]')?.textContent).toBe('The preview comes back when the longest length is above the shortest.')
         expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(true)
-        expect(app.querySelector('.rcp-pvlist')).toBeNull()
+    })
+
+    it('F102 REQ-04: the builder says no ceiling anywhere, in either language', async () => {
+        for (const locale of ['en', 'pt']) {
+            window.localStorage.setItem(PREVIEW_KEY, locale)
+            await setLocale(locale)
+            const { app, click } = await show()
+            await click('[data-act="new-recipe"]')
+            const said = [...app.querySelectorAll('.rcp-blk-h p')].map((hint) => hint.textContent).join(' | ')
+            expect(said, locale).not.toMatch(/\d/)
+            await open!.leave(); open = null
+        }
     })
 
     it('a track with no data never goes in: «Least played» on The Velvet Underground & Nico', async () => {

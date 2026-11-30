@@ -3,6 +3,21 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:14] step — F104 junta a main (o construtor sem limites, F102 REQ-04)
+**Branch:** claude/f104-duplicate-a-recipe
+
+A `main` andou com o construtor sem limites; conflito em `RecipesPanel.tsx` e `recipesModel.ts`, resolvido ficando com os dois: sem os tetos da `main`, com «Duplicar» e «Tirar a cópia» deste ramo. Suíte inteira: 485 arquivos, 6690 passaram, 1 pulado; tipos e lint limpos. Orçamento de peso medido de novo no molde da publicação: principal 207.609 B, depois da primeira tela 281.563 B; tetos pela regra (207.759 B; limite da soma 489.322 B), nota `//f104`.
+
+## [2026-11-30 14:05] docs — F105 born on main: Save publishes without a confirm step, in every Panel section
+**Branch:** main
+
+MJRP: «1. aprovado» (the builder-without-limits merge, done: bd6c8c3) «2. em todas» → F105, fast lane: the confirm step leaves every Panel section; a short «Salvo e no ar» with the summary stays. Recipes go in the F103 build (same files); the other sections on their own branch.
+
+## [2026-11-30 14:02] approval — F103 option C (tabs) approved for this iteration
+**Branch:** main
+
+MJRP: «opcao C aprovada para essa iteração, pode implementar pls». Recorded in info-arch § Protótipos aprovados with the 13 F103 states; the build starts on top of the builder-without-limits branch (same files).
+
 ## [2026-11-30 14:00] step — «Duplicar» na lista de Receitas da Mistura (F104)
 **Branch:** claude/f104-duplicate-a-recipe
 
@@ -15,6 +30,27 @@ MJRP: «ah seria legal na lista de receitas pode duplicar uma receita!». Via r�
 - Não tocado: o construtor, os limites dos blocos e as dicas (o ramo `claude/f102-builder-without-limits`).
 - Verificação: `test/screens/admin/recipesDuplicate.test.tsx` 21 testes; suíte inteira 485 arquivos, 6683 passaram, 1 pulado; tipos e lint limpos; orçamento de peso no molde da publicação dentro, com a margem (principal 207.610 B, +3; depois da primeira tela 281.689 B, +34; tetos pela regra, nota `//f104`).
 - Para o MJRP decidir: a cópia da «Top N pelo meu ranking» não cai na ordem do álbum quando o álbum não foi ranqueado (regra fixa dos blocos), diferente da original. Falta: a prova num navegador real, na prévia (do juiz), e o passo retroativo.
+
+## [2026-11-30 14:00] step — o construtor de receitas sem tetos para o super admin (F102, REQ-04)
+**Branch:** claude/f102-builder-without-limits
+
+MJRP, sobre os limites numéricos do construtor (pular até 10, pegar até 10, os dois juntos até 15, curtas até 5 min, longas até 30 min): «1. tira».
+- **Validador** (`shared/content/recipeDefinition.js`): saem `RECIPE_LIMITS` e `maxSkipFor`; ficam os pisos (`RECIPE_MINIMUMS`: pular 0, pegar 1, durações 0) e UMA regra entre blocos: com as duas exclusões ligadas, a duração máxima passa da mínima, senão a definição é recusada. Guarda técnica única: número inteiro que o JavaScript guarda exato (`Number.isSafeInteger`). Servidor e regras do Firestore não conferem esses números: nada mudou lá.
+- **Construtor** (`RecipeBuilder.tsx`): pular e pegar são «− número +» com o número num campo de escrever; cada duração tem o deslizador de sempre e um campo em segundos. Saem o medidor «pular + pegar: N de no máximo 15», o aviso de «passa do limite» e os tetos das dicas (pt e en). «A prévia volta quando…» fica só para a duração máxima abaixo da mínima.
+- **Tela de Mistura** (o que a pessoa ajusta): Top # continua 1 a 10; o deslizador de pular continua até 10 mas não encolhe mais com o Top # (encolhia pelo teto de 15); receita que pula mais de 5 ganha 5 além do próprio pular (pula 12: de 12 a 17). O motor segura o pedido nessa faixa, nunca recusa.
+- Escolhas e risco (sites abertos com a versão antiga recusam uma receita acima dos tetos antigos até recarregar) em `docs/specs/features/F102-recipe-configure-without-locks/plan.md` § REQ-04; `info-arch.md` do construtor acertado (BLD-04 a BLD-06, o estado «fora dos limites»).
+- Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6669 testes verdes (1 pulado); regras no emulador, 78 verdes; peso dentro do teto com a margem (script principal 207.604 B, depois da primeira tela 281.536 B: menor que o medido antes, tetos intocados).
+- Falta: conferir num navegador real com a conta de super admin (TASK-07) e o passo retroativo (o REQ-06 da F92 e o PRD ainda citam os tetos, TASK-05).
+
+## [2026-11-30 13:49] review — F103 prototype recheck and «Duplicar»: P0 0, P1 1
+**Branch:** main
+
+The UX judge's recheck of the F103 prototype: the six first P1 closed; «Duplicar» (F104) brought one P1 (#22: a fresh unsaved copy cannot be undone alone) and five P2. #22 and #24 (two copies with the same name) sent to the F104 build; the choice of option stays with MJRP (recommendation C, tabs).
+
+## [2026-11-30 13:46] design — the recipe screen with the ingredients apart from text and look (F103): today's screen and three options in a comparator, with «Duplicar» (F104) and the UX critique
+**Branch:** claude/f103-recipe-screen-prototype
+
+MJRP: «vamos separar o que é configuração de feature do que é ajuste de texto?»; «coloque aparência junto com texto, separe dos ingredientes»; and, mid-round, «seria legal na lista de receitas pode duplicar uma receita!». One axis, how far apart the two groups stand: A two stacked sections, B two columns, C two tabs (the agent's recommendation); the reference is today's screen. Files in `design/proposals/f103-recipe-screen/` (generator `build/build.mjs`, real texts and recipes from the code), the comparator `compare.html`; described in `docs/specs/info-arch.md` (inventory RCS-01 to RCS-19, 13 states) and `docs/specs/design-system.md` (patterns pending his approval). Critique by a separate agent: `reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md`, passes, P0 0, P1 6, all fixed in the round. Nothing published, nothing approved: the choice is his.
 
 ## [2026-11-30 13:40] docs — duplicate a recipe from the list (F104) born on main; F102 published
 **Branch:** main

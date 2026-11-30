@@ -88,7 +88,7 @@ describe('recipeIngredients: the options on offer', () => {
 })
 
 describe('the skip of «Deep cuts» on the Blend screen (F92, REQ-10)', () => {
-    it('goes from the 3 of the recipe (X = 0) to 10, the limit of REQ-06 with a take of 3; it starts at 3', () => {
+    it('goes from the 3 of the recipe (X = 0) to 10; it starts at 3', () => {
         expect(SKIP_RANGE).toEqual({ min: 3, max: 10 })
         expect(DEFAULT_CHOICES.skip).toBe(3)
     })

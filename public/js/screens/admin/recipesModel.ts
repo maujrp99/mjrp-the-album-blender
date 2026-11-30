@@ -199,7 +199,7 @@ export function removeCopy(draft: Draft, id: string): Draft | null {
     return { ...draft, order: draft.order.filter((one) => one !== id), recipes: Object.fromEntries(Object.entries(draft.recipes).filter(([one]) => one !== id)) }
 }
 
-/** What the builder refuses: blocks out of the limits of REQ-06, or a recipe with no name in either language. */
+/** What the builder refuses: blocks the validator refuses (F102 REQ-04: only the lengths crossed, from this builder), or a recipe with no name in either language. */
 export function builderProblem(recipe: RecipeDraft): 'bounds' | 'name' | null {
     if (!recipe.definition || !validateRecipeDefinition(recipe.definition).ok) return 'bounds'
     return LOCALES.some((locale) => filled(recipe.texts[locale].name)) ? null : 'name'

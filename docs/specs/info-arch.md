@@ -14,6 +14,7 @@
 > O Painel no casco do kit (F100), rodada 1 de desenho, 2026-11-24: design/proposals/f100-admin/prototype-v1.html (o Painel com o menu lateral do kit do admin, como o admin do site profissional: Visão geral, Texto em arquivo (.md), Identidade e marca, Ícone e aba, Topo e menu «talvez» e as seções de hoje); comparador design/proposals/f100-admin/compare.html, com o Painel de hoje como «Referência» e o admin do site profissional como «Modelo»; nenhuma aprovada; § O Painel no casco do kit (F100)
 > Os Textos do Painel organizados (F101), rodada 1 de desenho, 2026-11-25: três opções num eixo, «como se acha a tela de um texto» — design/proposals/f101-texts/option-a-side-list.html, option-b-areas-in-menu.html e option-c-search-first.html, com os Textos de hoje como «Referência» (reference-today.html); comparador design/proposals/f101-texts/compare.html; nenhuma aprovada (esboço, à espera do MJRP); § Os Textos do Painel organizados (F101)
 > Os Textos do Painel organizados (F101), rodada 2 de desenho, 2026-11-25: a direção escolhida pelo MJRP, A2 — design/proposals/f101-texts/option-a2-side-list-b-index.html (a opção A com a lista ao lado no formato do índice «Nesta área» da B); a mais nova no comparador design/proposals/f101-texts/compare.html, ao lado da A e da B que ele viu; aprovada pelo MJRP em 2026-11-25 20:41 («1. sim»; § Protótipos aprovados); § Os Textos do Painel organizados (F101) › Rodada 2; **construída em 2026-11-25** (ramo `claude/f101-texts-organized`, ainda fora da `main`): § Os Textos do Painel organizados (F101) › Construído
+> A tela de uma receita, com os ingredientes separados do texto (F103), rodada 1 de desenho, 2026-11-30: três opções num eixo, «o quanto os dois grupos ficam separados» — design/proposals/f103-recipe-screen/option-a-stacked-sections.html, option-b-side-by-side.html e option-c-tabs.html, com a tela de hoje em reference-today.html e o comparador em design/proposals/f103-recipe-screen/compare.html; nenhuma aprovada
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -469,6 +470,18 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - shows:: [[#^f101-texts-screen]], [[#^f101-texts-waiting]], [[#^f101-texts-only-pending]], [[#^f101-texts-only-pending-empty]], [[#^f101-texts-search]], [[#^f101-texts-search-empty]], [[#^f101-texts-owned-elsewhere]], [[#^f101-texts-panel-own]], [[#^f101-texts-editing]], [[#^f101-texts-confirm]], [[#^f101-texts-conflict]], [[#^f101-texts-reading]], [[#^f101-texts-read-failed]], [[#^f101-texts-a-phone-sheet]]
 - Mudou em relação à versão anterior: primeira versão aprovada; A, B e C da rodada 1 ficam como registro, não aprovadas
 
+### A tela de uma receita, ingredientes separados de texto e aparência (F103)
+- reference_kind:: live
+- reference_path:: design/proposals/f103-recipe-screen/option-c-tabs.html
+- Níveis propostos (MP-01): eixo "o quanto os dois grupos ficam separados" · A (duas seções empilhadas) / B (duas colunas lado a lado) / C (duas abas, um grupo de cada vez) · escolhido: C
+- Auditoria: reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md (passa, P0 0; P1 #22 do «Duplicar» vai à construção da F104)
+- Aprovado por: MJRP em 2026-11-30 14:02
+- Palavras do humano: «opcao C aprovada para essa iteração, pode implementar pls»
+- Como foi entendido: aprova a C (`option-c-tabs.html`) como a referência julgada da F103, nas larguras 1280 e 390, em «Configurar» e no construtor de blocos, com os estados listados em `shows::`; «para essa iteração»: a forma pode mudar numa próxima rodada. Pede a construção.
+- Ressalvas: os textos novos seguem propostos (sublinhado tracejado) até a palavra dele; o aviso de texto fora do limite antes de salvar é decisão do agente, revisável; «Configurar» e o construtor seguem dois lugares.
+- shows:: [[#^f103-recipe-open]], [[#^f103-recipe-text-look]], [[#^f103-recipe-unsaved]], [[#^f103-recipe-confirm]], [[#^f103-recipe-saved]], [[#^f103-recipe-text-invalid]], [[#^f103-recipe-ze-locks]], [[#^f103-recipe-blocks]], [[#^f103-builder-edit]], [[#^f103-builder-new]], [[#^f103-builder-no-name]], [[#^f103-builder-out-of-bounds]], [[#^f103-list-duplicated]]
+- Mudou em relação à versão anterior: primeira versão aprovada; A e B ficam como registro, não aprovadas
+
 ## Inventário do protótipo
 
 Fonte: `design/inception/inventory-value-v5.1.html`, escolhida pelo MJRP em 2026-11-20 01:20 entre ela e a v5 (a v5, com borda no lugar do fundo, fica como registro) (a tela real do inventário, capturada como o app a desenha, com o que a F75 propõe; as versões anteriores ficam para comparar) · wireframes: `design/wireframes/inventory-value-v5.1-inventory.png`, `design/wireframes/inventory-value-v5.1-album-window.png` · prévia de como o cartão se segura: `design/proposals/inventory-card-border-proposal.html` · prévia do cartão em três níveis: `design/proposals/inventory-card-proposal.html` · comparador: https://claude.ai/artifact/R6r5dLJ48JXJZDSRy6T5Ck (Artifact do Claude, privado; a cópia local é `design/proposals/inventory/comparator.html`).
@@ -746,9 +759,9 @@ Fonte: `design/proposals/f92-recipes/prototype-v1.html` (2026-11-24; nenhum apro
 | BLD-01 | — | «Começar de: Em branco · Uma cópia de <receita de blocos>» | agir | F92 REQ-01 (REQ-11: o MJRP não quer exemplos fixos depois das duas receitas) |
 | BLD-02 | — | 1 · Fonte do ranking: Spotify, crítica (BestEverAlbums), combinada, minha classificação | agir | F92 REQ-06 |
 | BLD-03 | — | 2 · De onde começar: do topo (as mais) ou do fim (as menos) | agir | F92 REQ-06 |
-| BLD-04 | — | 3 · Pular, em cada álbum (0 a 10) | agir | F92 REQ-06 |
-| BLD-05 | — | 4 · Pegar, em cada álbum (1 a 10) e «pular + pegar: N de no máximo 15» | agir | F92 REQ-06 |
-| BLD-06 | — | 5 · Tirar as faixas curtas (0 a 5 minutos) | agir | F92 REQ-06 |
+| BLD-04 | — | 3 · Pular, em cada álbum: «− número +», o número é um campo de escrever, sem teto (a partir de 0) | agir | F92 REQ-06; F102 REQ-04 |
+| BLD-05 | — | 4 · Pegar, em cada álbum: «− número +», o número é um campo de escrever, sem teto (a partir de 1) | agir | F92 REQ-06; F102 REQ-04 |
+| BLD-06 | — | 5 · Tirar as faixas curtas e as longas: um deslizador para cada duração e, ao lado, um campo em segundos, sem teto | agir | F92 REQ-06, REQ-13; F102 REQ-04 |
 | BLD-07 | — | 6 · Agrupamento, sem «Aleatório» | agir | F92 REQ-06 |
 | BLD-08 | — | As regras fixas: faixa sem dado fica fora; empate pela ordem no álbum | informar | F92 REQ-04, REQ-06 |
 | BLD-09 | — | 7 · Nome, descrição, selo e aparência | agir | F92 REQ-02 |
@@ -783,7 +796,7 @@ Fonte: `design/proposals/f92-recipes/prototype-v1.html` (2026-11-24; nenhum apro
 - **Construtor · nova receita.** «Começar de: Em branco · Uma cópia de …»; ao guardar, ela entra no fim da lista, escondida, com «nova · não salva». ^f92-admin-builder-new
 - **Construtor · prévia com faixa sem dado.** Em The Velvet Underground & Nico, «European Son» fica «sem dado» e nunca entra, nem como a menos ouvida. ^f92-admin-builder-preview-no-data
 - **Construtor · sem nome.** «Dê um nome à receita, em pelo menos um idioma. Sem nome, ela não entra na lista.» ^f92-admin-builder-no-name
-- **Construtor · fora dos limites.** «Pular 10 e pegar 6 passa do limite: pular mais pegar vai até 15. Pegue até 5, ou pule menos.»; o botão apaga; a prévia espera. ^f92-admin-builder-out-of-bounds
+- **Construtor · fora dos limites.** Só há um caso (F102 REQ-04: os números não têm teto): com as duas exclusões de duração ligadas, a máxima não passa da mínima. «A duração máxima (2:00) precisa passar da mínima (2:00): aumente a máxima, ou diminua a mínima.»; o botão apaga; a prévia espera: «A prévia volta quando a duração máxima passar da mínima.» ^f92-admin-builder-out-of-bounds
 
 ### Content Map · receitas (F92)
 
@@ -1220,3 +1233,99 @@ Uma tela que o mapa não conhece (uma área nova do dicionário, a área de um t
 **Segue em aberto com o MJRP:** os nomes das quatro áreas e das quatro telas do Painel sem nome no menu («Menu e moldura do Painel», «Salvar, confirmar e conflito», «Fonte do ranking, com IA», «Editor e peças do Painel»), propostos pelo agente.
 
 **Não visto:** um celular de verdade e o toque; o Safari de verdade (a prova usa o WebKit do Playwright); os estados «lendo» e «a leitura falhou» no navegador.
+
+## A tela de uma receita, com os ingredientes separados do texto (F103) · rodada 1 de desenho
+
+Fonte: `design/proposals/f103-recipe-screen/` (2026-11-30; nenhuma aprovada) — `reference-today.html` («Referência», a tela de hoje refeita com as regras de `admin-skin.css`), `option-a-stacked-sections.html`, `option-b-side-by-side.html`, `option-c-tabs.html` e o comparador `compare.html`. Gerador: `build/build.mjs`, que lê do código os textos (`i18n/pt/admin.js`, `ui.recipe.*`, `blend.recipes.*`), as seis receitas (aparência, o que cada uma mostra, os blocos), as listas fechadas, os limites e a série de exemplo. Larguras: 1280 e 390.
+
+**O pedido** (MJRP, 2026-11-30): «vamos melhorar essa tela de receita, vamos separar o que é configuração de feature do que é ajuste de texto?»; e depois: «no protótipo coloque aparência junto com texto, separe dos ingredientes».
+
+**O eixo (MP-01):** «o quanto os dois grupos de uma receita ficam separados». A · duas seções, uma embaixo da outra (Consolidar) / B · lado a lado, em duas colunas (Elevar) / C · duas abas, um grupo de cada vez (Transformar). A tela de hoje é a âncora («Referência»). As três mostram os mesmos campos do mesmo modelo. Recomendada pelo agente: **C**. O MJRP escolhe.
+
+**Os dois grupos**, iguais nas três opções e nas duas telas («Configurar», na linha aberta da lista, e o construtor de blocos):
+- **Ingredientes:** os seis ingredientes que a pessoa vê na tela de Mistura e onde cada um começa; numa receita de blocos, o resumo dos blocos e «Mudar os blocos»; no construtor, os seis blocos, a regra fixa e a prévia na série de exemplo.
+- **Texto e aparência:** nome, descrição e selo em português e em inglês, a cor, o ícone e o cartão «Como fica na tela de Mistura».
+
+**Sitemap e navegação:** nada muda. «Configurar» segue na linha aberta da lista; o construtor segue na subpágina «Receitas da Mistura › <receita> · os blocos». Navegação local nova: «Nesta receita» (A) ou as duas abas (C). O que fica ao lado e pode vir depois: juntar «Configurar» e o construtor numa página só da receita.
+
+**Duplicar (F104)**, pedido do MJRP no meio da rodada (2026-11-30): «seria legal na lista de receitas pode duplicar uma receita!». Entra igual nas três opções, na linha da lista (RCS-18, RCS-19); a «Referência» não tem.
+
+**As travas** seguem a F102: nas opções, todo ingrediente se liga, menos na receita `mjrp-balanced-cascade`, que mantém a trava de hoje («Quantas pular»), com o motivo. A «Referência» desenha as travas de hoje.
+
+**Medidas** (altura da receita aberta, cenário «uma receita do código»; 1 tela = 900 px no computador, 844 no celular): hoje 1,17 / 2,64 · A 1,18 / 3,06 · B 1,40 / 2,92 (com os idiomas um sobre o outro) · C 0,55 / 1,47 na aba «Ingredientes» (0,72 / 1,75 na aba «Texto e aparência»). No construtor («Mudar os blocos»): hoje 2,26 / 5,25 · A 2,64 / 5,60 · B 3,52 / 5,51 · C 1,99 / 3,98. Nenhuma passa do limite de referência no computador, menos a B no construtor (3,5 telas); a prévia das faixas do construtor é a de hoje, sem «Ver mais» (fora desta rodada). Sem transbordo horizontal em nenhuma largura; no celular, todo alvo com 44 px ou mais.
+
+### Inventário do protótipo · a tela de uma receita (F103)
+
+| ID | Hoje | Proposta | Função do produto | Destino |
+|---|---|---|---|---|
+| RCS-01 | «Configurar» abre uma coluna só: textos, aparência, ingredientes, blocos | A receita aberta tem dois grupos com nome, «Ingredientes» e «Texto e aparência» (A: duas seções; B: duas colunas; C: duas abas). Ação: «Configurar» abre a receita no grupo «Ingredientes» | agir | F103 REQ-01 |
+| RCS-02 | — | O cabeçalho de um grupo: o nome, uma linha do que ele guarda e as marcas («N de 6 à vista», «mudou · não salvo», «1 erro») | informar | F103 REQ-01 |
+| RCS-03 | — | (A) «Nesta receita»: dois atalhos. Ação: tocar leva a tela até o grupo e põe o foco no título dele | agir | F103 REQ-01 |
+| RCS-04 | — | (C) As duas abas. Ação: tocar (ou as setas do teclado) troca o grupo à vista; a aba fora da vista mostra um ponto laranja se tem mudança não salva e «1 erro» se tem erro | agir | F103 REQ-01 |
+| RCS-05 | Legenda «Ingredientes que a pessoa vê, e onde cada um começa» | A guia «Como ler» acima das seis linhas | informar | F103 REQ-01 |
+| RCS-06 | Seis linhas: a caixa de marcar, o nome, o motivo da trava, «Começa em» | As mesmas seis, em duas colunas quando o grupo tem a largura da página. Ação: marcar liga «Começa em» e soma 1 em «à vista»; desmarcar apaga só a caixa «Começa em» | agir | F103 REQ-01 · F102 REQ-01 |
+| RCS-07 | Trava em toda receita («os blocos decidem», «só nas receitas de blocos que pulam as do topo») | Trava só na receita do Zé: linha tracejada, cadeado e o motivo, com um aviso no alto do grupo | informar | F102 REQ-01 |
+| RCS-08 | — | Numa receita de blocos, sob «Quantas por álbum» e «Fonte do ranking»: ligado, vale por cima do bloco | informar | F102 REQ-03 |
+| RCS-09 | «Os blocos»: o resumo e «Mudar os blocos» | O mesmo, dentro de «Ingredientes». Ação: «Mudar os blocos» abre o construtor no grupo «Ingredientes · os blocos» | agir | F103 REQ-01 |
+| RCS-10 | Nome, descrição e selo, português e inglês lado a lado | Os mesmos, dentro de «Texto e aparência». Ação: digitar muda o cartão ao lado na hora | agir | F103 REQ-01 |
+| RCS-11 | Um texto fora do limite não é avisado antes de salvar | A contagem aparece perto do limite («30 de 24»); fora dele, o campo fica vermelho e diz quanto tirar; a barra diz «1 texto fora do limite» e «Salvar» apaga; com a receita fechada, um aviso em cima da lista diz qual é e leva ao campo (com ela aberta o aviso não aparece, para a tela não se mexer enquanto se digita). Ação: «Ir para o campo» abre a receita em «Texto e aparência» com o foco no campo | informar, agir | F103 REQ-01 (novo: pede a palavra do MJRP) |
+| RCS-12 | Cor e ícone, listas fechadas | Os mesmos, dentro de «Texto e aparência». Ação: tocar muda o cartão e o ícone da linha | agir | F103 REQ-01 |
+| RCS-13 | «Como fica na tela de Mistura» ao lado da coluna inteira | O cartão ao lado de «Texto e aparência» (em cima dos campos, na B e no celular) | informar | F103 REQ-01 |
+| RCS-14 | Construtor: blocos 1 a 6, a regra fixa, o bloco 7 (nome e aparência); ao lado, a prévia com o cartão no pé | Construtor em dois grupos: «Ingredientes · os blocos» (blocos 1 a 6, a regra fixa, a prévia) e «Texto e aparência» (os textos, a aparência, o cartão); o bloco 7 deixa de existir | agir | F103 REQ-01 |
+| RCS-15 | «Dê um nome à receita…» no bloco 7 | Antes de tentar, «falta o nome» no grupo «Texto e aparência» (na C, na aba). Sem nome, depois de tentar: o campo em vermelho no grupo «Texto e aparência», «1 erro» no grupo (ou na aba) e, junto do botão, «Falta o nome, em «Texto e aparência»». Ação: «Pôr na lista, escondida» sem nome leva ao campo do nome | informar | F103 REQ-01 |
+| RCS-16 | — | (B) O total da prévia fica preso acima dos blocos, porque os álbuns descem para baixo deles | informar | F103 REQ-01 |
+| RCS-17 | A barra de salvar, a confirmação, «Salvo e no ar» | Iguais | agir | F92 (sem mudança) |
+| RCS-18 | — (uma cópia só nasce no construtor, por «Começar de: Uma cópia de …») | «Duplicar» em cada linha da lista, nas três opções. Ação: a cópia entra logo abaixo da original, escondida, com o nome «<nome> (cópia)» e os selos «escondida» e «nova · não salva»; a linha fica marcada, uma frase diz onde ela nasceu, a barra conta a mudança e o foco vai ao «Configurar» da cópia. Uma receita Top N do código duplica como receita de blocos (a fonte dela, do topo, pegando o Top nº em que ela começa) | agir | F104 |
+| RCS-19 | — | Na receita do Zé não há «Duplicar»; a linha diz «Sem «Duplicar»: esta receita não cabe em blocos.» | informar | F104 |
+
+#### Lacunas
+- A prévia do construtor mostra todas as faixas dos três álbuns, sem «Ver mais»: é a de hoje e fica fora desta rodada.
+- Quais ingredientes a receita do Zé mantém travados depende da F102; o protótipo desenha a trava de hoje.
+- Sem estado «lendo» e «a leitura falhou» próprios: são os da lista (F92) e não mudam.
+
+### Estados · a tela de uma receita (F103)
+
+- **A lista, com a cópia que acabou de entrar.** «Duplicar» em «Top Faixas por Popularidade no Spotify»: «Top Faixas por Popularidade no Spotify (cópia)» no 3º lugar, «de blocos», escondida, «nova · não salva», a linha marcada e a frase de onde nasceu; a receita do Zé sem «Duplicar», com o porquê. ^f103-list-duplicated
+- **Receita aberta, tudo salvo.** Uma receita do código aberta em «Ingredientes»: a guia, as seis linhas (todas ligáveis), «Receita do código: o que ela escolhe não muda aqui, só como aparece.»; o outro grupo é «Texto e aparência». ^f103-recipe-open
+- **Texto e aparência.** Nome, descrição e selo nos dois idiomas, cor, ícone e o cartão «Como fica na tela de Mistura» ao lado. ^f103-recipe-text-look
+- **Mudanças não salvas nos dois grupos.** A barra diz «1 mudança não salva»; cada grupo (ou aba) marca «mudou · não salvo». ^f103-recipe-unsaved
+- **Confirmar o que vai ao ar.** A confirmação de hoje, com a receita aberta embaixo. ^f103-recipe-confirm
+- **Salvo e no ar.** «Salvo e no ar: as receitas da tela de Mistura.»; as marcas somem. ^f103-recipe-saved
+- **Texto inválido.** O selo em português com 30 caracteres (limite 24): a contagem, o campo vermelho, «Passa do limite de 24 caracteres: tire 6.», «1 erro» no grupo (na C, na aba), «1 texto fora do limite» na barra e «Salvar» apagado; com a receita fechada, o aviso em cima da lista com «Ir para o campo». ^f103-recipe-text-invalid
+- **A receita do Zé, com as travas.** O aviso «Só esta receita mantém travas…» e «Quantas das mais populares pular» travado, com o cadeado e o motivo; os outros cinco ligáveis. ^f103-recipe-ze-locks
+- **Receita de blocos.** «Quantas por álbum» e «Fonte do ranking» ligáveis, com a linha «ligado, … vale por cima do bloco»; «Os blocos» com o resumo e «Mudar os blocos». ^f103-recipe-blocks
+- **Construtor · os blocos de uma receita.** Trilha, o nome da receita, os dois grupos; «Ingredientes · os blocos» com os seis blocos e a prévia; «Guardar os blocos». ^f103-builder-edit
+- **Construtor · nova receita.** «Começar de», os dois grupos, «Pôr na lista, escondida»; em branco, «falta o nome» em «Texto e aparência». ^f103-builder-new
+- **Construtor · sem nome.** O campo do nome em vermelho, «Dê um nome à receita…», «1 erro» em «Texto e aparência» e «Falta o nome, em «Texto e aparência»» junto do botão. ^f103-builder-no-name
+- **Construtor · fora dos limites.** Os blocos 3 e 4 em vermelho, «Pular 10 e pegar 6 passa do limite…», «1 erro» em «Ingredientes · os blocos», o botão apagado e a prévia em espera. ^f103-builder-out-of-bounds
+
+### Content Map · a tela de uma receita (F103)
+
+Texto **proposto pelo agente** (sublinhado tracejado no protótipo), à espera do MJRP; o resto é o de hoje (`i18n/pt/admin.js`, `admin.recipes.*`).
+
+| Elemento | Português | Nota |
+|---|---|---|
+| Grupo 1 | «Ingredientes» · «O que a pessoa ajusta na tela de Mistura, e onde cada um começa.» · no construtor, «Ingredientes · os blocos» · «Os blocos: o que a receita lê, pula e pega em cada álbum.» | a palavra dele: «separe dos ingredientes» |
+| Grupo 2 | «Texto e aparência» · «Como a receita se chama e se parece, em português e em inglês.» | a palavra dele: «aparência junto com texto» |
+| Marcas | «N de 6 à vista» · «mudou · não salvo» · «1 erro» / «N erros» | |
+| Guia | «Como ler: marcado, a pessoa vê o ingrediente no passo «Ingredientes» da tela de Mistura e ajusta; a caixa ao lado é onde ele começa. Desmarcado, a receita decide sozinha.» | CO-03: acima das linhas |
+| Trava (Zé) | «Só esta receita mantém travas: o ingrediente travado, ela decide sozinha. Nas outras, tudo se liga.» · «travado nesta receita: ela não pula faixas» | o motivo final é da F102 |
+| Por cima do bloco | «ligado, o que a pessoa escolher vale por cima do bloco «Pegar»» · «… do bloco «Fonte do ranking»» | F102 REQ-03 |
+| Texto fora do limite | «30 de 24» · «Passa do limite de 24 caracteres: tire 6.» · «1 texto fora do limite» · ««Deep cuts Spotify»: selo em português tem 30 caracteres e o limite é 24. Salvar volta quando o texto couber.» · «Ir para o campo» | limites de `shared/content/recipes.js`: nome 80, descrição 300, selo 24 |
+| Atalhos (A) | «Nesta receita:» | |
+| Duplicar (F104) | «Duplicar» · «<nome> (cópia)» (a marca é a de hoje, `admin.recipes.copyMark`) · ««<nome> (cópia)» nasceu escondida, logo abaixo da original, no Nº lugar. Ligue-a e salve para aparecer na tela de Mistura.» · «Sem «Duplicar»: esta receita não cabe em blocos.» | pedido do MJRP, 2026-11-30 |
+| Sem nome (construtor) | «falta o nome» (antes de tentar, no grupo ou na aba) · «Falta o nome, em «Texto e aparência».» · «Ir para o nome» | junto do botão |
+
+### Decisões do agente nesta rodada (revisáveis)
+
+- **«Ingredientes» vem primeiro**, «Texto e aparência» depois, nas duas telas: configurar é o trabalho principal desta tela, e no construtor os blocos já vêm antes do nome.
+- **«Configurar» e o construtor continuam em dois lugares** (o pedido no sentido mais estreito); juntar os dois numa página da receita fica como o passo seguinte possível.
+- **O aviso de texto fora do limite é novo**: hoje nada avisa antes de salvar. Entrou porque o grupo «Texto e aparência» precisa dizer quando tem erro, sobretudo nas abas.
+- **Na B, o português e o inglês ficam um sobre o outro** (na metade da largura um nome não cabia inteiro: crítica, P1).
+- **Na B, no construtor, a prévia das faixas desce para baixo dos blocos**, com o total preso em cima: as duas colunas não cabem ao lado da prévia.
+- **«Duplicar» fica antes de «Configurar» na linha**, com ícone e contorno (ação secundária); a cópia de uma Top N pega o Top nº em que a original começa (3, se ninguém mudou).
+- **Os nomes «Deep cuts Spotify» e «As Melhores (Meu Ranking)»** são os que o MJRP usa; os outros textos são os do dicionário.
+
+**Auditoria:** `reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md` (passa: P0 0, P1 6, todos consertados na mesma rodada; P2 14, sete consertados, os outros anotados no relatório).
+
+**Não visto:** um celular de verdade e o toque; o Safari; um leitor de tela falando; o comparador publicado (nada foi publicado nesta rodada).
