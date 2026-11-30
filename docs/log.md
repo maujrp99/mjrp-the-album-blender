@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:52] feat — six more tones for the recipes' look, in two rows of seven
+**Branch:** main
+
+MJRP: «pode colocar mais opções de tons de cores, vermelho, laranja, amarelo, verde, azul e roxo? ter duas linhas de cores pra escolher para os ícones das receitas?». `RECIPE_COLORS` gains red, orange, yellow, lime, blue, purple (Vermelho, Laranja, Amarelo, Verde-limão, Azul-escuro, Roxo; names are the agent's, editable in Textos); gradients in recipeLooks.js; the picker is a grid of seven per row (14 tones, fits 390). Straight on main, no judge (small change).
+
 ## [2026-11-30 14:49] decision — F105: Funções switches save in one click, for now
 **Branch:** main
 

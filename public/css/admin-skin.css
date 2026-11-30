@@ -207,7 +207,7 @@
 .rcp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .rcp-fld { display: grid; gap: 5px; min-width: 0; }
 .rcp-fld textarea.ak-input { min-height: 68px; resize: vertical; line-height: 1.45; }
-.rcp-sws { display: flex; flex-wrap: wrap; gap: 6px; }
+.rcp-sws { display: grid; grid-template-columns: repeat(7, 44px); gap: 6px; } /* two rows of seven tones (MJRP, 2026-11-30) */
 .rcp-sw-c { width: 44px; height: 44px; padding: 0; border: 2px solid transparent; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ak-swatch-line); }
 .rcp-sw-c[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--ak-accent); }
 .rcp-sw-i { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ak-line); border-radius: 10px; background: var(--ak-panel-2); }

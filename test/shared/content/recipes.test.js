@@ -32,7 +32,7 @@ const readEach = (data) => readRecipesDocument(data, { code: CODE })
 
 describe('the closed lists of the look (REQ-02) and the ingredients', () => {
     it('8 colours and 10 icons, as the design system lists them', () => {
-        expect(RECIPE_COLORS).toEqual(['amber', 'green', 'rose', 'sky', 'violet', 'teal', 'fire', 'gray'])
+        expect(RECIPE_COLORS).toEqual(['amber', 'green', 'rose', 'sky', 'violet', 'teal', 'fire', 'gray', 'red', 'orange', 'yellow', 'lime', 'blue', 'purple'])
         expect(RECIPE_ICONS).toEqual(['sparkles', 'trending-up', 'award', 'user', 'compass', 'trending-down', 'disc', 'music', 'headphones', 'flame', 'scissors'])
     })
     it('the six ingredients of the Blend screen', () => {

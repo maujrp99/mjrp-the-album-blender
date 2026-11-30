@@ -100,7 +100,7 @@ describe('«Configure»: the texts, the look and the ingredients (REQ-02)', () =
         await click(`${row('deep-cuts')} [data-act="configure"]`)
         const body = app.querySelector('[data-config="deep-cuts"]')!
         expect((body.querySelector('[data-field="name.pt"]') as HTMLInputElement).value).toBe('deep-cuts · name · pt')
-        expect(body.querySelectorAll('[data-color]')).toHaveLength(8)
+        expect(body.querySelectorAll('[data-color]')).toHaveLength(14)
         expect(body.querySelectorAll('[data-icon]')).toHaveLength(11)
         // F102 (REQ-01): to configure is to configure - no ingredient of a recipe made of blocks is locked
         for (const input of body.querySelectorAll<HTMLInputElement>('[data-ingredient] input[type="checkbox"]')) expect(input.disabled, input.closest('[data-ingredient]')!.getAttribute('data-ingredient')!).toBe(false)

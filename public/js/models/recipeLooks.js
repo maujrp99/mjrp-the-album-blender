@@ -17,7 +17,14 @@ const COLORS = Object.freeze({
     violet: { from: 'from-violet-500', to: 'to-fuchsia-600', fromTint: 'from-violet-500/10', toTint: 'to-fuchsia-600/10', badge: 'bg-violet-500/20 text-violet-300' },
     teal: { from: 'from-teal-600', to: 'to-cyan-700', fromTint: 'from-teal-600/10', toTint: 'to-cyan-700/10', badge: 'bg-teal-600/20 text-teal-300' },
     fire: { from: 'from-orange-500', to: 'to-red-600', fromTint: 'from-orange-500/10', toTint: 'to-red-600/10', badge: 'bg-orange-500/20 text-orange-400' },
-    gray: { from: 'from-gray-500', to: 'to-gray-600', fromTint: 'from-gray-500/10', toTint: 'to-gray-600/10', badge: 'bg-gray-500/20 text-gray-400' }
+    gray: { from: 'from-gray-500', to: 'to-gray-600', fromTint: 'from-gray-500/10', toTint: 'to-gray-600/10', badge: 'bg-gray-500/20 text-gray-400' },
+    // the second row of tones (MJRP, 2026-11-30: «vermelho, laranja, amarelo, verde, azul e roxo»): one hue each, darker at the end
+    red: { from: 'from-red-500', to: 'to-red-700', fromTint: 'from-red-500/10', toTint: 'to-red-700/10', badge: 'bg-red-500/20 text-red-400' },
+    orange: { from: 'from-orange-400', to: 'to-orange-600', fromTint: 'from-orange-400/10', toTint: 'to-orange-600/10', badge: 'bg-orange-400/20 text-orange-300' },
+    yellow: { from: 'from-yellow-300', to: 'to-yellow-500', fromTint: 'from-yellow-300/10', toTint: 'to-yellow-500/10', badge: 'bg-yellow-400/20 text-yellow-300' },
+    lime: { from: 'from-lime-400', to: 'to-green-600', fromTint: 'from-lime-400/10', toTint: 'to-green-600/10', badge: 'bg-lime-400/20 text-lime-300' },
+    blue: { from: 'from-blue-500', to: 'to-indigo-700', fromTint: 'from-blue-500/10', toTint: 'to-indigo-700/10', badge: 'bg-blue-500/20 text-blue-300' },
+    purple: { from: 'from-purple-500', to: 'to-purple-800', fromTint: 'from-purple-500/10', toTint: 'to-purple-800/10', badge: 'bg-purple-500/20 text-purple-300' }
 })
 
 /** icon of the closed list -> the name the Icon of the site draws it by. */
