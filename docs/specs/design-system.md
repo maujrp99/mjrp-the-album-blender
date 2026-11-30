@@ -544,6 +544,21 @@ Dos protótipos em `design/proposals/f101-texts/` (2026-11-25). *(proposto pelo 
 - **A abertura com a busca** (opção C, `.tx-hero`): um cartão com o convite em Syne 20 px e o campo de 52 px; **o mapa das telas** (`.tx-map`): um cartão por área, em duas colunas (uma no celular), uma linha de 40 px por tela.
 - **Texto proposto no protótipo:** sublinhado tracejado, como nos outros protótipos.
 
+## A tela de uma receita (F103) · padrões propostos, pendentes de aprovação do MJRP
+
+Dos protótipos em `design/proposals/f103-recipe-screen/` (2026-11-30). *(proposto pelo agente — pendente de aprovação do MJRP)* Reusados sem mudança: o casco do kit e a pele do Painel (o menu lateral, a barra do topo com o estado de salvar, `.ak-btn`, `.ak-input`, `.ak-badge`, `.ak-notice`, `.ak-where`, `.ak-num`), tudo da F92 (`.rcp-row`, `.rcp-igr`, `.rcp-two`, `.rcp-sws`, `.rcp-blk`, `.rcp-chip`, `.rcp-seg`, `.rcp-stp`, `.rcp-pv`, a guia de leitura `.rcp-pvguide`, `.rcp-bact`) e o cartão do site. Novos; os de uma opção só ficam se ela for a escolhida:
+
+- **O grupo de uma receita** (`.rcp-grp`, opções A e B): um painel com borda de 1 px e cantos de 12 px sobre `#0a0a0c`; o cabeçalho em `#1c1c22` com o nome em Syne 17 px, uma linha do que ele guarda em 12,5 px `#a0a0a8` e, à direita, as marcas. Com erro, a borda do painel fica `#f87171`.
+- **As marcas de um grupo:** `.ak-badge` neutro para a contagem («3 de 6 à vista»), `.ak-badge.accent` para «mudou · não salvo», `.ak-badge.err` (novo: fundo vermelho suave, texto `#f87171`) para «1 erro»; `.ak-badge.new` (laranja suave) para «falta o nome», no construtor, antes de qualquer tentativa.
+- **As abas de uma receita** (`.rcp-tabs`, opção C): duas abas de 48 px sobre um fio de 1 px; o nome em Syne 15 px, `#a0a0a8`; a escolhida em branco com um fio laranja de 3 px embaixo; um ponto laranja de 8 px na aba com mudança não salva (o do padrão da F99) e o selo «1 erro» na aba com erro. No celular, as duas dividem a largura. Dentro da aba aberta o erro não é repetido: o selo fica só na aba.
+- **«Nesta receita»** (`.rcp-jump`, opção A): pílulas de 44 px com contorno, o nome do grupo e a marca dele.
+- **Os ingredientes em duas colunas** (`.rcp-ig.two`): quando o grupo tem a largura da página; uma coluna abaixo de 860 px.
+- **Ingrediente desligado e ingrediente travado:** desligado, a linha sem fundo e o nome em `#a0a0a8`, só «Começa em» apagado; travado (`.rcp-igr.locked`), borda tracejada, sem fundo, o nome em `#a0a0a8` e a caixa apagada, com o cadeado e o motivo em `#fca5a5` na força toda (a linha não esmaece inteira: o motivo precisa de 4,5:1). O aviso da receita com travas (`.rcp-lockn`): borda tracejada `#fca5a5`, o cadeado e a frase.
+- **O campo de texto com contagem** (`.rcp-cnt`): a contagem em mono 11 px ao lado do rótulo, a partir de 80% do limite; fora do limite, vermelha, o campo com borda `#f87171` e a frase do quanto tirar embaixo (`.ak-err-t`).
+- **«Duplicar» na linha de uma receita (F104):** um `.ak-btn` de contorno com o ícone de cópia, antes de «Configurar»; a cópia recém-nascida usa a marca da linha mexida (fundo laranja suave) e os selos «escondida» e «nova · não salva», que já existem. Onde não há «Duplicar», uma linha de 12 px em `#a0a0a8` sob os selos diz o porquê.
+- **O total da prévia preso** (`.rcp-pvkeep`, opção B, no construtor): a faixa «A playlist que sai» com borda laranja, presa abaixo da barra do topo.
+- **Texto proposto no protótipo:** sublinhado tracejado, como nos outros protótipos.
+
 ## Arquivo
 
 Texto substituído na F86 (2026-11-21), guardado palavra por palavra para as referências antigas (UAT, log). O que vale está nas seções acima.

@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 13:46] design — the recipe screen with the ingredients apart from text and look (F103): today's screen and three options in a comparator, with «Duplicar» (F104) and the UX critique
+**Branch:** claude/f103-recipe-screen-prototype
+
+MJRP: «vamos separar o que é configuração de feature do que é ajuste de texto?»; «coloque aparência junto com texto, separe dos ingredientes»; and, mid-round, «seria legal na lista de receitas pode duplicar uma receita!». One axis, how far apart the two groups stand: A two stacked sections, B two columns, C two tabs (the agent's recommendation); the reference is today's screen. Files in `design/proposals/f103-recipe-screen/` (generator `build/build.mjs`, real texts and recipes from the code), the comparator `compare.html`; described in `docs/specs/info-arch.md` (inventory RCS-01 to RCS-19, 13 states) and `docs/specs/design-system.md` (patterns pending his approval). Critique by a separate agent: `reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md`, passes, P0 0, P1 6, all fixed in the round. Nothing published, nothing approved: the choice is his.
+
 ## [2026-11-30 13:40] docs — duplicate a recipe from the list (F104) born on main; F102 published
 **Branch:** main
 

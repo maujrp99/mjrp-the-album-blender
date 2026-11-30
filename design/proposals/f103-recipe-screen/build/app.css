@@ -1,0 +1,228 @@
+/*
+ * F103 · the screen of a recipe, with the settings apart from the texts (mjrp-designing-ui, one design round). One stylesheet for the
+ * four files the build writes (reference-today, option-a, option-b, option-c): the kit's shell as approved in F100 (ui/admin-kit/kit.css
+ * under public/css/admin-skin.css), today's rules of the recipes copied by the build from admin-skin.css (the mark below), the site's
+ * recipe card, and the patterns this round ADDS, marked NEW (F103) and listed in docs/specs/design-system.md, pending the MJRP's approval.
+ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#0a0a0c;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+[hidden]{display:none!important}
+[data-admin-skin]{
+  --ak-bg:#0a0a0c; --ak-panel:#101014; --ak-panel-2:#1c1c22; --ak-fg:#ffffff; --ak-soft:#a0a0a8; --ak-line:rgba(255,255,255,.18);
+  --ak-accent:#f97316; --ak-accent-fg:#0b0b0b; --ak-accent-soft:rgba(249,115,22,.18);
+  --ak-ok:#4ade80; --ak-ok-soft:rgba(74,222,128,.14); --ak-warn:#fca5a5; --ak-warn-soft:rgba(220,38,38,.14);
+  --ak-err:#f87171; --ak-err-soft:rgba(220,38,38,.16); --ak-new:#fb923c; --ak-new-soft:rgba(249,115,22,.16);
+  --ak-preview-bg:#000000; --ak-preview-fg:#ffffff; --ak-swatch-line:rgba(255,255,255,.32);
+  --ak-display:"Syne",system-ui,sans-serif; --ak-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ak-mono:ui-monospace,SFMono-Regular,Menlo,monospace; --ak-radius:12px;
+  background:var(--ak-bg);color:var(--ak-fg);font:400 14px/1.5 var(--ak-sans)
+}
+[data-admin-skin] button{color:var(--ak-fg)}
+[data-admin-skin] :focus-visible{outline:2px solid var(--ak-accent);outline-offset:2px}
+.ak-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* the prototype's own strip (hidden with bare=1) */
+.proto{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px;background:#000;border-bottom:1px solid rgba(255,255,255,.18);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#a0a0a8}
+.proto b{color:#fff}
+.proto label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
+.proto select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:#16161a;color:#fff}
+.proto u,u.pp{text-decoration:underline dashed;text-decoration-color:#a0a0a8;text-underline-offset:3px}
+.bare .proto{display:none}
+
+/* ===== the kit's shell (kit.css under the Painel's skin, as F100 approved it) ===== */
+.ak{position:relative;display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.ak-side{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:12px;height:100vh;overflow:auto;padding:14px 10px;background:var(--ak-panel);border-right:1px solid var(--ak-line)}
+.ak-logo{display:grid;gap:1px;padding:2px 8px 6px}
+.ak-logo b{font:600 18px var(--ak-display)}
+.ak-logo small{font:500 10px var(--ak-mono);color:var(--ak-soft)}
+.ak-group{padding:0 8px 2px;font:700 10px var(--ak-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ak-soft)}
+.ak-nav{display:grid;gap:2px}
+.ak-nav a,.ak-nav span.off{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;border-radius:var(--ak-radius);font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;color:var(--ak-fg)}
+.ak-nav a:hover{background:var(--ak-panel-2)}
+.ak-nav a[aria-current="page"]{background:var(--ak-accent-soft);box-shadow:inset 3px 0 0 var(--ak-accent)}
+.ak-nav span.off{color:var(--ak-soft);cursor:default}
+.ak-side-end{margin-top:auto;display:grid;gap:2px;border-top:1px solid var(--ak-line);padding-top:8px}
+.ak-side-end a{display:flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:var(--ak-radius);font-weight:600;font-size:13.5px;cursor:pointer}
+.ak-who{display:flex;align-items:center;gap:10px;padding:4px 10px 8px}
+.ak-who small{display:block;color:var(--ak-soft);font-size:12px}
+.ak-avatar{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ak-accent);color:var(--ak-accent-fg);font:700 13px var(--ak-display)}
+.ak-main{display:flex;flex-direction:column;min-width:0}
+.ak-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px;background:var(--ak-panel);border-bottom:1px solid var(--ak-line)}
+.ak-top h1{flex:1 1 320px;min-width:0;font:600 20px/1.2 var(--ak-display)}
+.ak-top h1 small{display:block;margin-top:2px;font:500 11px/1.45 var(--ak-mono);color:var(--ak-soft);max-width:92ch}
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 12px;background:transparent;border:1px solid var(--ak-line);border-radius:var(--ak-radius);font-size:13px;font-weight:700;text-decoration:none;color:var(--ak-fg)}
+.ak-btn:hover{background:var(--ak-panel-2)}
+[data-admin-skin] .ak-btn.pri{background:var(--ak-accent);color:var(--ak-accent-fg);border-color:var(--ak-accent)}
+.ak-btn:disabled{opacity:.5;cursor:not-allowed}
+.ak-menu-btn{display:none}
+.ak-pad{display:flex;flex-direction:column;gap:14px;width:100%;max-width:1180px;margin:0 auto;padding:16px}
+.ak-notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:var(--ak-radius);font-size:13.5px;background:var(--ak-panel-2)}
+.ak-notice.err{background:var(--ak-err-soft);color:var(--ak-err)}
+.ak-notice .ak-btn{color:inherit;border-color:currentColor;min-height:44px;margin-left:auto}
+.ak-input{width:100%;min-height:44px;padding:8px 12px;background:var(--ak-bg);border:1px solid var(--ak-line);border-radius:calc(var(--ak-radius) - 2px);color:var(--ak-fg);font-size:14px}
+.ak-input[aria-invalid="true"]{border-color:var(--ak-err)}
+select.ak-input{appearance:auto}
+.ak-input:disabled{opacity:.55;cursor:not-allowed}
+.ak-hint{font-size:12.5px;color:var(--ak-soft);margin:0}
+.ak-hint b{color:var(--ak-fg)}
+.ak-lb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:700}
+.ak-badge{display:inline-block;padding:0 7px;border-radius:999px;font:700 10.5px/18px var(--ak-mono);background:var(--ak-panel-2);color:var(--ak-soft);border:1px solid var(--ak-line);white-space:nowrap}
+.ak-badge.accent{background:var(--ak-accent-soft);color:var(--ak-fg);border-color:transparent}
+.ak-badge.warn{background:var(--ak-warn-soft);color:var(--ak-warn);border-color:transparent}
+.ak-badge.new{background:var(--ak-new-soft);color:var(--ak-new);border-color:transparent}
+.ak-badge.err{background:var(--ak-err-soft);color:var(--ak-err);border-color:transparent}
+.ak-num{flex:none;display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:var(--ak-accent-soft);color:var(--ak-fg);font:700 12px var(--ak-mono)}
+.ak-err-t{font-size:12px;font-weight:700;color:var(--ak-err);margin:0}
+.ak-where{display:grid;gap:6px;padding:12px;background:var(--ak-preview-bg);color:var(--ak-preview-fg);border-radius:var(--ak-radius);font-size:13px}
+.ak-where>b{font:700 10px var(--ak-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.ak-switch{display:inline-flex;align-items:center;gap:8px;padding:0;background:transparent;border:0;font-size:12.5px;font-weight:700}
+.ak-switch i{position:relative;width:36px;height:20px;border-radius:999px;background:var(--ak-line);transition:background .2s}
+.ak-switch i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ak-fg);transition:transform .2s}
+.ak-switch[aria-checked="true"] i{background:var(--ak-accent)}
+.ak-switch[aria-checked="true"] i::after{transform:translateX(16px);background:var(--ak-accent-fg)}
+.ak-icon{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;background:transparent;border:1px solid transparent;border-radius:calc(var(--ak-radius) - 4px);font-size:14px}
+.ak-icon:hover:not(:disabled){border-color:var(--ak-line);background:var(--ak-panel-2)}
+.ak-icon:disabled{opacity:.35;cursor:not-allowed}
+/* the Painel's own pieces the recipes use (admin-skin.css .cms-*) */
+.cms-soft{color:var(--ak-soft)}
+.cms-site{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin:0}
+.cms-site b{color:var(--ak-fg)}
+.cms-head{display:grid;gap:4px}
+.cms-head h1{font:700 28px/1.15 var(--ak-display)}
+.cms-head p{color:var(--ak-soft);max-width:62ch}
+.cms-bar{display:flex;align-items:center;gap:8px 12px}
+.cms-bar-info{text-align:right;font-size:12.5px}
+.cms-bar.has .cms-bar-info b{color:var(--ak-accent)}
+.cms-bar.bad .cms-bar-info b{color:var(--ak-err)}
+.cms-acts{display:flex;flex-wrap:wrap;gap:8px}
+.cms-msg{display:grid;gap:8px;padding:12px 14px;border-radius:var(--ak-radius);background:var(--ak-panel-2);font-size:13.5px}
+.cms-msg ul{margin:0;padding-left:18px}
+.cms-msg.conf{border:1px solid var(--ak-accent)}
+.cms-msg.ok{background:var(--ak-ok-soft);color:var(--ak-ok)}
+.cms-msg .ak-btn{min-height:44px}
+
+/* ===== the site's recipe card (ui/recipe/RecipeCards.tsx + models/recipeLooks.js), as «Como fica na tela de Mistura» draws it ===== */
+.rc{position:relative;display:block;width:100%;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);text-align:left;font-family:var(--ak-display)}
+.rc.rec{border-color:rgba(251,191,36,.4);background:linear-gradient(135deg,rgba(120,53,15,.1),rgba(124,45,18,.05));margin-top:8px}
+.rc-top{position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:2px 8px;font-size:10px;font-weight:700;border-radius:999px;background:#fbbf24;color:#000;white-space:nowrap}
+.rc-icw{display:flex;justify-content:center;margin-bottom:12px}
+.rc-ic{width:48px;height:48px;margin:0 auto 8px;border-radius:12px;display:grid;place-items:center;box-shadow:0 10px 15px -3px rgba(0,0,0,.4);color:#fff}
+.rc-ic .i{width:24px;height:24px}
+.rc h4{font:700 16px/1.3 var(--ak-display);margin:0 0 4px;overflow-wrap:anywhere}
+.rc.rec h4{color:#fbbf24}
+.rc-pill{display:inline-block;max-width:100%;padding:2px 8px;font-size:10px;border-radius:999px;margin-bottom:8px;font-weight:700;overflow-wrap:anywhere}
+.rc p{margin:0;font-size:11px;line-height:1.35;color:#a0a0a8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g-amber{background:linear-gradient(135deg,#fbbf24,#f97316)} .g-green{background:linear-gradient(135deg,#22c55e,#059669)} .g-rose{background:linear-gradient(135deg,#f43f5e,#f97316)}
+.g-sky{background:linear-gradient(135deg,#0ea5e9,#2563eb)} .g-violet{background:linear-gradient(135deg,#8b5cf6,#c026d3)} .g-teal{background:linear-gradient(135deg,#0d9488,#0e7490)}
+.g-fire{background:linear-gradient(135deg,#f97316,#dc2626)} .g-gray{background:linear-gradient(135deg,#6b7280,#4b5563)}
+.p-amber{background:rgba(251,191,36,.2);color:#fbbf24} .p-green{background:rgba(34,197,94,.2);color:#4ade80} .p-rose{background:rgba(244,63,94,.2);color:#fb7185}
+.p-sky{background:rgba(14,165,233,.2);color:#38bdf8} .p-violet{background:rgba(139,92,246,.2);color:#c4b5fd} .p-teal{background:rgba(13,148,136,.2);color:#5eead4}
+.p-fire{background:rgba(249,115,22,.2);color:#fb923c} .p-gray{background:rgba(107,114,128,.2);color:#9ca3af}
+
+/* ===== today's recipes (public/css/admin-skin.css, copied by the build) ===== */
+/*@@TODAY@@*/
+.rcp-pvr.long .tt{color:var(--ak-soft);font-style:italic}
+
+/* ===== NEW (F103) ===== */
+/* a group of the recipe: «Ingredientes» or «Texto e aparência». A titled panel: the name in Syne, one line that says what is in it,
+   and at the right what it holds now (how many ingredients are on view) and its marks (changed, an error) */
+.rcp-grp{display:grid;min-width:0;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-bg);scroll-margin-top:84px}
+.rcp-grp-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 14px;border-bottom:1px solid var(--ak-line);border-radius:var(--ak-radius) var(--ak-radius) 0 0;background:var(--ak-panel-2)}
+.rcp-grp-h h3{font:600 17px/1.25 var(--ak-display);overflow-wrap:anywhere}
+.rcp-grp-h p{flex:1 1 220px;font-size:12.5px;color:var(--ak-soft)}
+.rcp-marks{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.rcp-grp-b{display:grid;gap:14px;padding:14px;min-width:0}
+.rcp-grp-b.split{grid-template-columns:minmax(0,1fr) minmax(240px,300px);align-items:start}
+.rcp-grp.bad{border-color:var(--ak-err)}
+.rcp-g-side{display:grid;gap:10px;align-content:start;min-width:0}
+.rcp-g-main{display:grid;gap:14px;min-width:0;align-content:start}
+/* the open recipe: the two groups */
+.rcp-open{display:grid;gap:14px;padding:12px 14px 16px;border-top:1px solid var(--ak-line)}
+.rcp-open.cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+/* option B: in half the width the two languages go one above the other, so a name shows whole */
+.rcp-open.cols .rcp-two,.rcp-bhalf .rcp-two{grid-template-columns:minmax(0,1fr)}
+/* the ingredients in two columns when the group has the width of the page */
+.rcp-ig.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rcp-igr.locked{border-style:dashed;background:transparent}
+.rcp-igr.locked .rcp-ck>span{color:var(--ak-soft)}
+/* an ingredient that is off is not a locked one: its name stays at full strength, only where it starts waits */
+.rcp-igr.is-off{background:transparent}
+.rcp-igr.is-off .rcp-ck>span{color:var(--ak-soft)}
+[data-new] .rcp-two{align-items:start}
+[data-new] .rcp-two>.rcp-fset{align-content:start}
+.rcp-igr .rcp-ck small.lock{display:flex;align-items:center;gap:4px;color:var(--ak-warn)}
+.rcp-igr .rcp-ck small.lock .i{width:12px;height:12px}
+.rcp-igr .rcp-ck>span{min-width:0}
+.rcp-ck input{flex:none}
+.rcp-st{display:grid;gap:3px;min-width:0}
+.rcp-st>span{font:700 10px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ak-soft)}
+.rcp-lockn{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px dashed var(--ak-warn);border-radius:10px;font-size:13px;color:var(--ak-warn)}
+.rcp-lockn .i{margin-top:2px}
+.rcp-sub{font:600 14.5px var(--ak-display)}
+.rcp-blocks{display:grid;gap:8px;min-width:0}
+/* F104: why a recipe has no «Duplicar» */
+.rcp-row-t small.rcp-nodup{margin-top:4px;color:var(--ak-soft)}
+/* a text field with its count and its limit */
+.rcp-cnt{justify-self:end;font:500 11px var(--ak-mono);color:var(--ak-soft)}
+.rcp-cnt.over{color:var(--ak-err);font-weight:700}
+.rcp-lang{font:700 10.5px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ak-soft)}
+/* option A: the way to each group, at the top of the open recipe */
+.rcp-jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--ak-soft)}
+.rcp-jump a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--ak-line);border-radius:999px;font-weight:700;font-size:13px;color:var(--ak-fg);cursor:pointer;text-decoration:none}
+.rcp-jump a:hover{background:var(--ak-panel-2)}
+/* option C: the two groups as tabs; the dot says the tab has a change not saved, the red mark that it has an error */
+.rcp-tabs{display:flex;gap:0;border-bottom:1px solid var(--ak-line)}
+.rcp-tab{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font:600 15px var(--ak-display);color:var(--ak-soft)}
+[data-admin-skin] .rcp-tab{color:var(--ak-soft)}
+.rcp-tab:hover{background:var(--ak-panel-2)}
+[data-admin-skin] .rcp-tab[aria-selected="true"]{color:var(--ak-fg);border-bottom-color:var(--ak-accent)}
+.rcp-tab .dot{width:8px;height:8px;border-radius:50%;background:var(--ak-accent)}
+.rcp-tab .ak-badge{font-family:var(--ak-mono)}
+.rcp-tabp{display:grid;gap:14px;min-width:0}
+.rcp-tabsay{font-size:12.5px;color:var(--ak-soft)}
+/* the builder with the two groups */
+.rcp-bcols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:16px;align-items:start}
+.rcp-bhalf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.rcp-pvkeep{position:sticky;top:104px;z-index:2;display:grid;gap:6px;padding:10px 12px;border:1px solid var(--ak-accent);border-radius:10px;background:var(--ak-panel)}
+.rcp-pvkeep .rcp-pvtotal{padding:0;background:none}
+.rcp-pv.in-grp{position:sticky;top:104px;border:0;padding:0;background:none}
+.rcp-pv.flow{position:static}
+.rcp-bact .ak-btn{min-height:44px}
+.rcp-bact .rcp-lnk,.ak-notice .rcp-lnk{min-height:44px;padding:0 4px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
+.rcp-toast{position:fixed;left:50%;bottom:18px;z-index:40;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 14px;border-radius:12px;background:#fff;color:#0b0b0b;font-size:13px;font-weight:600}
+
+/* ===== the phone and the narrow window (the kit's 960 px rule; the recipes' own 860 px rule is in today's block) ===== */
+@media (max-width:960px){
+  .ak{grid-template-columns:minmax(0,1fr)}
+  .ak-side{position:fixed;inset:0 auto 0 0;z-index:20;width:min(300px,86vw);height:100dvh;transform:translateX(-102%);transition:transform .2s}
+  .ak.drawer .ak-side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+  .ak-nav a,.ak-side-end a{min-height:44px}
+  .ak-menu-btn{display:inline-flex;min-height:44px}
+  .ak-top{padding:8px 12px}
+  .ak-top h1{flex:1 1 0;font-size:18px}
+  .ak-top h1 small{display:none}
+  .ak-top .cms-bar{flex:1 1 100%;justify-content:space-between}
+  .ak-top .cms-bar-info{text-align:left}
+  .ak-top .ak-btn,.rcp-row .ak-btn,.rcp-addrow .ak-btn,.rcp-later .ak-btn{min-height:44px}
+  .ak-pad{padding:12px}
+  .cms-head h1{font-size:22px}
+}
+@media (max-width:860px){
+  .rcp-open{padding:10px 10px 14px}
+  .rcp-open.cols,.rcp-grp-b.split,.rcp-ig.two,.rcp-bcols,.rcp-bhalf{grid-template-columns:minmax(0,1fr)}
+  .rcp-grp-b{padding:12px}
+  .rcp-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rcp-tab{justify-content:center;padding:0 6px;font-size:14px;text-align:center}
+  .rcp-pv.in-grp{position:static}
+  .rcp-pvkeep{top:122px}
+  .rcp-grp{scroll-margin-top:126px}
+  .rcp-grp-b.split>.rcp-g-side{order:-1}
+  .rcp-cnt{font-size:12px}
+  .rcp-sw-c,.rcp-sw-i{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){ .ak-side,.ak-switch i,.ak-switch i::after,.rcp-row{transition:none} }
