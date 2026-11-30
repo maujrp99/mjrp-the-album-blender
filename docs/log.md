@@ -3,6 +3,19 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:00] step — «Duplicar» na lista de Receitas da Mistura (F104)
+**Branch:** claude/f104-duplicate-a-recipe
+
+MJRP: «ah seria legal na lista de receitas pode duplicar uma receita!». Via rápida, construída numa sessão (REQ-01, REQ-02), mais dois achados da crítica de UX do protótipo.
+
+- Cada linha da lista ganha «Duplicar»: a cópia nasce logo abaixo da original, escondida, «nova · não salva», com «(cópia)» / «(copy)» no nome, a mesma aparência, os mesmos ingredientes, começos e blocos; vai ao ar só com o «Salvar» que já existe.
+- As «Top N» do código duplicam como receita de blocos, com os blocos que a própria classe declara (`codeBlocksOf`, `public/js/algorithms/recipeCatalog.js`); a «Playlists Equilibradas do Zé» não tem «Duplicar» e a linha diz por quê.
+- Crítica de UX: «Tirar a cópia» numa cópia ainda não salva (as outras mudanças ficam; salva, a receita nunca é apagada); duplicar duas vezes numera o nome («(cópia 2)»).
+- Fora do pedido, pequenos: nome no limite de 80 caracteres é cortado para a marca caber; a lista cheia (40) desliga «Duplicar»; um começo em «embaralhar» não passa para a cópia.
+- Não tocado: o construtor, os limites dos blocos e as dicas (o ramo `claude/f102-builder-without-limits`).
+- Verificação: `test/screens/admin/recipesDuplicate.test.tsx` 21 testes; suíte inteira 485 arquivos, 6683 passaram, 1 pulado; tipos e lint limpos; orçamento de peso no molde da publicação dentro, com a margem (principal 207.610 B, +3; depois da primeira tela 281.689 B, +34; tetos pela regra, nota `//f104`).
+- Para o MJRP decidir: a cópia da «Top N pelo meu ranking» não cai na ordem do álbum quando o álbum não foi ranqueado (regra fixa dos blocos), diferente da original. Falta: a prova num navegador real, na prévia (do juiz), e o passo retroativo.
+
 ## [2026-11-30 13:40] docs — duplicate a recipe from the list (F104) born on main; F102 published
 **Branch:** main
 

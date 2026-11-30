@@ -44,7 +44,8 @@ import { identityWriter } from '../../services/content/adminIdentity.js'
 import { switchesWriter } from '../../services/content/adminSwitches.js'
 import { serverLockOf } from '../../services/features/featureWiring.js'
 import { switchesStore, type ServerLock, type SwitchesRepository } from './switchesStore'
-import type { Dictionary } from './recipesModel'
+import { codeBlocksOf } from '../../algorithms/recipeCatalog.js'
+import type { CodeBlocks, Dictionary } from './recipesModel'
 import { recipeKeyOf } from '../../ui/recipe/RecipeCards'
 import { fixedCrateOf } from './fixedCrate'
 import { albumBlenderPorts, kitTexts, routerNavigation } from './kitPorts'
@@ -124,6 +125,7 @@ function panelProps(): PanelProps {
             store: recipesStore({ repository: (): Promise<RecipesRepository> => recipesWriter() as Promise<RecipesRepository>, uid }),
             dictionary: recipeDictionary,
             copyMark: { pt: adminPt['admin.recipes.copyMark'], en: adminEn['admin.recipes.copyMark'] },
+            codeBlocks: codeBlocksOf as CodeBlocks,
         },
         // the «own source» screen (F99): the published sources, the draft by the server's route, the strategy by the door of the rankings
         sources: {

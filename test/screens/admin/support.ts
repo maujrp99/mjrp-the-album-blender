@@ -16,13 +16,13 @@ import { fillEntryPage } from '../../../scripts/entryPage.mjs'
 import { readFileSync } from 'node:fs'
 import type { CrateRead, CrateSaveAnswer, CrateStore } from '../../../public/js/screens/admin/crateStore'
 import type { RecipesRead, RecipesSaveAnswer, RecipesStore } from '../../../public/js/screens/admin/recipesStore'
-import type { Dictionary } from '../../../public/js/screens/admin/recipesModel'
+import type { CodeBlocks, Dictionary } from '../../../public/js/screens/admin/recipesModel'
 import type { DraftAnswer, DraftAsk } from '../../../public/js/screens/admin/sourceDraft'
 import type { SourceDefinition, SourceStrategy } from '../../../public/js/screens/admin/sourceModel'
 import type { OwnSource, SourcesRead, SourcesStore } from '../../../public/js/screens/admin/sourcesStore'
 import type { SourcesDeps } from '../../../public/js/screens/admin/useSources'
 import { createOwnRankingStrategy } from '../../../public/js/ranking/index.js'
-import { catalogOf, codeCatalog } from '../../../public/js/algorithms/recipeCatalog.js'
+import { catalogOf, codeBlocksOf, codeCatalog } from '../../../public/js/algorithms/recipeCatalog.js'
 import { albumBlenderPorts, kitTexts, type ContentStore, type SaveAnswer, type Stored } from '../../../public/js/screens/admin/kitPorts'
 import type { Dict, Locale } from '../../../public/js/screens/admin/model'
 import type { IdentityRead, IdentitySaveAnswer, IdentityStore, IdentityValue } from '../../../public/js/screens/admin/identityStore'
@@ -180,7 +180,7 @@ export interface RecipesOptions {
 /** The site's words of a recipe of the code, as the Painel starts from them: «<id> · <field> · <language>». */
 export const recipeWords: Dictionary = (id, field, locale) => `${id} · ${field} · ${locale}`
 
-export function fakeRecipes(options: RecipesOptions = {}): { store: FakeRecipes; dictionary: Dictionary; copyMark: { pt: string; en: string } } {
+export function fakeRecipes(options: RecipesOptions = {}): { store: FakeRecipes; dictionary: Dictionary; copyMark: { pt: string; en: string }; codeBlocks: CodeBlocks } {
     let now = options.start ?? recipesRead()
     let answer = options.answer
     const store: FakeRecipes = {
@@ -198,7 +198,7 @@ export function fakeRecipes(options: RecipesOptions = {}): { store: FakeRecipes;
             return { status: 'saved', rev: now.rev, catalog: now.catalog }
         },
     }
-    return { store, dictionary: recipeWords, copyMark: { pt: ' (cópia)', en: ' (copy)' } }
+    return { store, dictionary: recipeWords, copyMark: { pt: ' (cópia)', en: ' (copy)' }, codeBlocks: codeBlocksOf as CodeBlocks }
 }
 
 export interface FakeIdentity extends IdentityStore { saves: Array<{ loadedRev: number; value: IdentityValue }> }
