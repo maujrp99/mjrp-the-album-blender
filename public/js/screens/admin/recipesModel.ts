@@ -146,7 +146,7 @@ export function addRecipe(draft: Draft, recipe: RecipeDraft): { draft: Draft; id
     return { draft: { ...draft, order: [...draft.order, id], recipes: { ...draft.recipes, [id]: { ...recipe, visible: false, origin: 'blocks', fromCode: false, isNew: true } } }, id }
 }
 
-/** What the builder refuses: blocks out of the limits of REQ-06, or a recipe with no name in either language. */
+/** What the builder refuses: blocks the validator refuses (F102 REQ-04: only the lengths crossed, from this builder), or a recipe with no name in either language. */
 export function builderProblem(recipe: RecipeDraft): 'bounds' | 'name' | null {
     if (!recipe.definition || !validateRecipeDefinition(recipe.definition).ok) return 'bounds'
     return LOCALES.some((locale) => filled(recipe.texts[locale].name)) ? null : 'name'

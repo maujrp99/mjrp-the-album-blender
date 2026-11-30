@@ -114,10 +114,20 @@ describe('reading the published document', () => {
         expect(readRecipesDocument(bad, { code: CODE, whole: true })).toMatchObject({ ok: false, reason: 'shown', id: 'mjrp-balanced-cascade' })
     })
 
-    it('a definition out of the limits of REQ-06 refuses the WHOLE document (the code goes on)', () => {
+    it('a definition the validator refuses (the lengths crossed, a take of 0) refuses the WHOLE document (the code goes on)', () => {
         const bad = doc()
-        bad.recipes['deep-cuts'].definition = { source: 'spotify', direction: 'top', skip: 10, take: 6 }
+        bad.recipes['deep-cuts'].definition = { source: 'spotify', direction: 'top', skip: 3, take: 3, minSeconds: 200, maxSeconds: 100 }
         expect(read(bad)).toMatchObject({ ok: false, reason: 'definition', id: 'deep-cuts' })
+        bad.recipes['deep-cuts'].definition = { source: 'spotify', direction: 'top', skip: 3, take: 0 }
+        expect(read(bad)).toMatchObject({ ok: false, reason: 'definition', id: 'deep-cuts' })
+    })
+
+    it('F102 REQ-04: a definition past the old ceilings (skip 10 with take 6; skip 40, take 60, an hour and three) is read', () => {
+        const far = doc()
+        far.recipes['deep-cuts'].definition = { source: 'spotify', direction: 'top', skip: 10, take: 6 }
+        expect(read(far).ok).toBe(true)
+        far.recipes['deep-cuts'].definition = { source: 'spotify', direction: 'top', skip: 40, take: 60, minSeconds: 3600, maxSeconds: 10800 }
+        expect(read(far).ok).toBe(true)
     })
 
     it('a recipe that is not in the code must bring its blocks; a fixed recipe of the code cannot be given blocks', () => {
@@ -197,7 +207,7 @@ describe('the site reads each recipe by itself (ADR-0025; F99): one it refuses n
     it('every recipe refused, or no shown recipe left: the document is refused, and the code goes on', () => {
         const bad = entry({ look: look('pink') })
         expect(readEach({ ...doc(), order: ['top-n-popular'], recommended: 'top-n-popular', recipes: { 'top-n-popular': bad } })).toEqual({ ok: false, reason: 'look', id: 'top-n-popular' })
-        const hidden = withRecipe('blocks-1', made({ definition: { ...blocks, take: 99 } }), { recommended: 'blocks-1' })
+        const hidden = withRecipe('blocks-1', made({ definition: { ...blocks, take: 0 } }), { recommended: 'blocks-1' })
         Object.keys(hidden.recipes).forEach(id => { if (id !== 'blocks-1') hidden.recipes[id] = { ...hidden.recipes[id], visible: false } })
         expect(readEach(hidden)).toEqual({ ok: false, reason: 'recommended' })
     })

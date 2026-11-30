@@ -158,7 +158,7 @@ export class TopNAlgorithm extends BaseAlgorithm {
      * rule of REQ-12 (a track with no data never counts, a tie by the other source, then the album order). The base class run on its own
      * has no source, and «Top N by my own ranking» keeps its fallback: the order of the ranking strategy, every track counting.
      * F102 (REQ-02): «Quantas pular» - the skip asked on the screen (only a recipe that shows it is handed one) skips the N best placed of
-     * each album before taking, held to the limit for the Top # (skip + take); none asked, none skipped.
+     * each album before taking, held to the top of its slider (10); none asked, none skipped.
      * @param {{ trackCount: number, skip?: number }} opts
      * @returns {{ source?: string, direction: string, skip: number, take: number, minSeconds: number, maxSeconds?: number, countsTracksWithoutData: boolean }}
      */
@@ -167,7 +167,7 @@ export class TopNAlgorithm extends BaseAlgorithm {
         // «Top N by my own ranking» keeps today's order for an album the person did not rank (the album order): the spec names only the
         // «Top N» by popularity and by acclaim as changed by REQ-12 (a question for the owner, in the log)
         const countsTracksWithoutData = !source || source === 'user'
-        return { ...(source ? { source } : {}), direction: 'top', skip: skipFor(skip, { skip: 0 }, trackCount), take: trackCount, minSeconds: 0, countsTracksWithoutData }
+        return { ...(source ? { source } : {}), direction: 'top', skip: skipFor(skip, { skip: 0 }), take: trackCount, minSeconds: 0, countsTracksWithoutData }
     }
 
     /** The label of the i-th track chosen in an album. */

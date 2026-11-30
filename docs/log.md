@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:00] step — o construtor de receitas sem tetos para o super admin (F102, REQ-04)
+**Branch:** claude/f102-builder-without-limits
+
+MJRP, sobre os limites numéricos do construtor (pular até 10, pegar até 10, os dois juntos até 15, curtas até 5 min, longas até 30 min): «1. tira».
+- **Validador** (`shared/content/recipeDefinition.js`): saem `RECIPE_LIMITS` e `maxSkipFor`; ficam os pisos (`RECIPE_MINIMUMS`: pular 0, pegar 1, durações 0) e UMA regra entre blocos: com as duas exclusões ligadas, a duração máxima passa da mínima, senão a definição é recusada. Guarda técnica única: número inteiro que o JavaScript guarda exato (`Number.isSafeInteger`). Servidor e regras do Firestore não conferem esses números: nada mudou lá.
+- **Construtor** (`RecipeBuilder.tsx`): pular e pegar são «− número +» com o número num campo de escrever; cada duração tem o deslizador de sempre e um campo em segundos. Saem o medidor «pular + pegar: N de no máximo 15», o aviso de «passa do limite» e os tetos das dicas (pt e en). «A prévia volta quando…» fica só para a duração máxima abaixo da mínima.
+- **Tela de Mistura** (o que a pessoa ajusta): Top # continua 1 a 10; o deslizador de pular continua até 10 mas não encolhe mais com o Top # (encolhia pelo teto de 15); receita que pula mais de 5 ganha 5 além do próprio pular (pula 12: de 12 a 17). O motor segura o pedido nessa faixa, nunca recusa.
+- Escolhas e risco (sites abertos com a versão antiga recusam uma receita acima dos tetos antigos até recarregar) em `docs/specs/features/F102-recipe-configure-without-locks/plan.md` § REQ-04; `info-arch.md` do construtor acertado (BLD-04 a BLD-06, o estado «fora dos limites»).
+- Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6669 testes verdes (1 pulado); regras no emulador, 78 verdes; peso dentro do teto com a margem (script principal 207.604 B, depois da primeira tela 281.536 B: menor que o medido antes, tetos intocados).
+- Falta: conferir num navegador real com a conta de super admin (TASK-07) e o passo retroativo (o REQ-06 da F92 e o PRD ainda citam os tetos, TASK-05).
+
 ## [2026-11-30 13:25] step — Configurar sem travas para o super admin, e o motor obedece (F102)
 **Branch:** claude/f102-configure-without-locks
 

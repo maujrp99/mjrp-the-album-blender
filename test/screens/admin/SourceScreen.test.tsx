@@ -63,7 +63,7 @@ describe('the way in, from the builder (REQ-04)', () => {
         await click('[data-act="to-own-source"]')
         await click('[data-act="source-to-builder"]')
         expect(app.querySelector('[data-source-screen]')).toBeNull()
-        expect(app.querySelector('[data-stepper="take"] output')?.textContent).toBe('4')
+        expect((app.querySelector('[data-stepper="take"] input') as HTMLInputElement).value).toBe('4')
     })
 })
 

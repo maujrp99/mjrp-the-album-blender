@@ -746,9 +746,9 @@ Fonte: `design/proposals/f92-recipes/prototype-v1.html` (2026-11-24; nenhum apro
 | BLD-01 | — | «Começar de: Em branco · Uma cópia de <receita de blocos>» | agir | F92 REQ-01 (REQ-11: o MJRP não quer exemplos fixos depois das duas receitas) |
 | BLD-02 | — | 1 · Fonte do ranking: Spotify, crítica (BestEverAlbums), combinada, minha classificação | agir | F92 REQ-06 |
 | BLD-03 | — | 2 · De onde começar: do topo (as mais) ou do fim (as menos) | agir | F92 REQ-06 |
-| BLD-04 | — | 3 · Pular, em cada álbum (0 a 10) | agir | F92 REQ-06 |
-| BLD-05 | — | 4 · Pegar, em cada álbum (1 a 10) e «pular + pegar: N de no máximo 15» | agir | F92 REQ-06 |
-| BLD-06 | — | 5 · Tirar as faixas curtas (0 a 5 minutos) | agir | F92 REQ-06 |
+| BLD-04 | — | 3 · Pular, em cada álbum: «− número +», o número é um campo de escrever, sem teto (a partir de 0) | agir | F92 REQ-06; F102 REQ-04 |
+| BLD-05 | — | 4 · Pegar, em cada álbum: «− número +», o número é um campo de escrever, sem teto (a partir de 1) | agir | F92 REQ-06; F102 REQ-04 |
+| BLD-06 | — | 5 · Tirar as faixas curtas e as longas: um deslizador para cada duração e, ao lado, um campo em segundos, sem teto | agir | F92 REQ-06, REQ-13; F102 REQ-04 |
 | BLD-07 | — | 6 · Agrupamento, sem «Aleatório» | agir | F92 REQ-06 |
 | BLD-08 | — | As regras fixas: faixa sem dado fica fora; empate pela ordem no álbum | informar | F92 REQ-04, REQ-06 |
 | BLD-09 | — | 7 · Nome, descrição, selo e aparência | agir | F92 REQ-02 |
@@ -783,7 +783,7 @@ Fonte: `design/proposals/f92-recipes/prototype-v1.html` (2026-11-24; nenhum apro
 - **Construtor · nova receita.** «Começar de: Em branco · Uma cópia de …»; ao guardar, ela entra no fim da lista, escondida, com «nova · não salva». ^f92-admin-builder-new
 - **Construtor · prévia com faixa sem dado.** Em The Velvet Underground & Nico, «European Son» fica «sem dado» e nunca entra, nem como a menos ouvida. ^f92-admin-builder-preview-no-data
 - **Construtor · sem nome.** «Dê um nome à receita, em pelo menos um idioma. Sem nome, ela não entra na lista.» ^f92-admin-builder-no-name
-- **Construtor · fora dos limites.** «Pular 10 e pegar 6 passa do limite: pular mais pegar vai até 15. Pegue até 5, ou pule menos.»; o botão apaga; a prévia espera. ^f92-admin-builder-out-of-bounds
+- **Construtor · fora dos limites.** Só há um caso (F102 REQ-04: os números não têm teto): com as duas exclusões de duração ligadas, a máxima não passa da mínima. «A duração máxima (2:00) precisa passar da mínima (2:00): aumente a máxima, ou diminua a mínima.»; o botão apaga; a prévia espera: «A prévia volta quando a duração máxima passar da mínima.» ^f92-admin-builder-out-of-bounds
 
 ### Content Map · receitas (F92)
 
