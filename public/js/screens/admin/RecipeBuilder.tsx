@@ -9,14 +9,19 @@
  * F102 (REQ-04): the numbers have no ceiling. Skip and take are − number +, and the number is a field the owner may type in; each length
  * has its slider for the usual range and, beside it, a field of seconds for any other. ONE rule is left: with both exclusions on, the
  * longest kept is above the shortest; a recipe that breaks it cannot be put on the list, and its preview waits.
+ *
+ * F103 (REQ-01; the approved prototype, design/proposals/f103-recipe-screen/option-c-tabs.html): the builder is two tabs. «Ingredientes ·
+ * os blocos» holds the six blocks, the rule that is always the same and the preview; «Texto e aparência» holds the names, the look and the
+ * card (the old block 7 is gone). The name is in the tab that is not the first: before any try its tab says «falta o nome»; refused, the
+ * builder goes to that tab with the keyboard on the name, and the line by the button says where the name is.
  */
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { RECIPE_GROUPINGS, RECIPE_MINIMUMS, RECIPE_SOURCES, ownSourceIdOf, ownSourceRef, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 import { t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
-import { LookPicker, TextsFields, WhereItShows } from './RecipesPanel'
+import { GroupPanel, GroupTabs, TextAndLook, WhereItShows, marksOf, textFieldId } from './RecipeGroups'
 import { FATES, SAMPLE_SERIES, clockOf, lengthOf, previewOf, type AlbumPreview, type Fate, type SeriesPreview } from './recipePreview'
-import { builderProblem, type Definition, type RecipeDraft } from './recipesModel'
+import { LOCALES, builderProblem, hasNoName, type Definition, type Group, type RecipeDraft } from './recipesModel'
 import { nameOf, type Builder, type Recipes } from './useRecipes'
 import type { OwnSources } from './useSources'
 import type { OwnSource } from './sourcesStore'
@@ -123,7 +128,7 @@ function Preview({ builder }: { builder: Builder }) {
     const definition = builder.recipe.definition!
     const preview = validateRecipeDefinition(definition).ok ? previewOf(definition) : null
     return (
-        <aside className="rcp-pv" aria-label={t('admin.recipes.builder.previewLabel')} data-preview="series">
+        <aside className="rcp-pv in-grp" aria-label={t('admin.recipes.builder.previewLabel')} data-preview="series">
             <h3>{t('admin.recipes.builder.preview')}</h3>
             <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.builder.guide', { count: SAMPLE_SERIES.length })}{definition.source === 'spotify' ? '' : ` ${t(ownSourceIdOf(definition.source) === null ? 'admin.recipes.builder.guideOther' : 'admin.recipes.builder.guideOwn')}`}</p>
             {preview ? (
@@ -136,7 +141,6 @@ function Preview({ builder }: { builder: Builder }) {
                     {preview.albums.map((album) => <AlbumRows key={album.album.id} album={album} />)}
                 </>
             ) : <p className="ak-err-t" data-preview-waits>{t('admin.recipes.builder.outOfBounds')}</p>}
-            <WhereItShows id="builder" recipe={{ ...builder.recipe, visible: true }} isRecommended={false} />
         </aside>
     )
 }
@@ -228,46 +232,82 @@ function Blocks({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
     )
 }
 
-function Names({ recipes }: { recipes: Recipes }) {
+/** The id the builder's pieces carry on the page (its tabs, its fields). */
+const BUILDER = 'builder'
+
+/** The trail, the title (the name of the recipe whose blocks change) and, for a new recipe, what it starts from. The keyboard lands on the title (the audit's finding 13). */
+function Head({ recipes }: { recipes: Recipes }) {
     const builder = recipes.builder!
-    const noName = builder.tried && builderProblem(builder.recipe) === 'name'
-    const change = (next: Partial<RecipeDraft>) => recipes.shape({ recipe: { ...builder.recipe, ...next } })
+    const title = useRef<HTMLHeadingElement>(null)
+    useEffect(() => { title.current?.focus({ preventScroll: true }) }, [])
+    const name = builder.editing ? nameOf(recipes.draft.recipes[builder.editing]) : null
     return (
-        <Block n={7} title={t('admin.recipes.builder.names')} hint={t('admin.recipes.builder.namesHint')} bad={noName}>
-            <TextsFields id="builder" recipe={builder.recipe} invalid={noName} onChange={(texts) => change({ texts })} />
-            {noName && <p className="ak-err-t" role="alert" data-no-name>{t('admin.recipes.builder.noName')}</p>}
-            <LookPicker recipe={builder.recipe} onChange={(look) => change({ look })} />
-        </Block>
+        <>
+            <p className="rcp-crumb"><button type="button" data-act="to-list" onClick={recipes.closeBuilder}>{t('admin.recipes.builder.crumb')}</button> › {name === null ? t('admin.recipes.builder.newTitle') : t('admin.recipes.builder.editCrumb', { name })}</p>
+            <header className="cms-head">
+                <h1 ref={title} tabIndex={-1}>{name ?? t('admin.recipes.builder.newTitle')}</h1>
+                <p>{t('admin.recipes.builder.lead')}</p>
+            </header>
+            {name === null && <StartFrom recipes={recipes} />}
+        </>
     )
 }
 
-export function RecipeBuilder({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
+/** «Guardar os blocos» or «Pôr na lista, escondida», «Cancelar», and, refused with no name, where the name is. */
+function Keys({ recipes, missing, awayFromName, onKeep, onName }: { recipes: Recipes; missing: boolean; awayFromName: boolean; onKeep: () => void; onName: () => void }) {
     const builder = recipes.builder!
-    const editing = builder.editing ? recipes.draft.recipes[builder.editing] : null
-    const definition = builder.recipe.definition!
-    const over = !validateRecipeDefinition(definition).ok
-    const name = nameOf(editing ?? undefined)
+    const words = builder.editing ? { keep: 'keep', note: 'keepNote' } : { keep: 'put', note: 'putNote' }
+    return (
+        <div className="rcp-bact">
+            <button type="button" className="ak-btn pri" data-act="keep-builder" disabled={!validateRecipeDefinition(builder.recipe.definition!).ok} onClick={onKeep}>{t(`admin.recipes.builder.${words.keep}`)}</button>
+            <button type="button" className="ak-btn" data-act="cancel-builder" onClick={recipes.closeBuilder}>{t('admin.recipes.builder.cancel')}</button>
+            <p>{t(`admin.recipes.builder.${words.note}`)}</p>
+            {missing && (
+                <p className="ak-err-t rcp-refusal" role="alert" data-refusal>
+                    {t('admin.recipes.builder.noNameWhere')}
+                    {awayFromName && <> <button type="button" className="rcp-lnk" data-act="goto-name" onClick={onName}>{t('admin.recipes.builder.toName')}</button></>}
+                </p>
+            )}
+        </div>
+    )
+}
+
+export function RecipeBuilder({ recipes, own, onKept }: { recipes: Recipes; own?: OwnSources; onKept?: (id: string) => void }) {
+    const builder = recipes.builder!
+    const [tab, setTab] = useState<Group>('ing')
+    const [wanted, setWanted] = useState<string | null>(null)
+    useEffect(() => {
+        if (!wanted) return
+        document.getElementById(wanted)?.focus()
+        setWanted(null)
+    }, [wanted])
+    const noName = hasNoName(builder.recipe)
+    const missing = builder.tried && noName
+    const marks = marksOf(builder.recipe, builder.editing ? recipes.saved.recipes[builder.editing] : undefined, missing, !builder.tried && noName)
+    const change = (next: Partial<RecipeDraft>) => recipes.shape({ recipe: { ...builder.recipe, ...next } })
+    const toName = () => { setTab('txt'); setWanted(textFieldId(BUILDER, 'name', LOCALES[0])) }
+    const keep = () => {
+        // with no name the builder refuses and goes to where the name is
+        if (builderProblem(builder.recipe) === 'name') toName()
+        const kept = recipes.keepBuilder()
+        if (kept) onKept?.(kept)
+    }
     return (
         <div className="rcp-builder" data-builder={builder.editing ? 'edit' : 'new'}>
-            <p className="rcp-crumb"><button type="button" data-act="to-list" onClick={recipes.closeBuilder}>{t('admin.recipes.builder.crumb')}</button> › {editing ? t('admin.recipes.builder.editCrumb', { name }) : t('admin.recipes.builder.newTitle')}</p>
-            <header className="cms-head">
-                <h1>{editing ? t('admin.recipes.builder.editTitle', { name }) : t('admin.recipes.builder.newTitle')}</h1>
-                <p>{t('admin.recipes.builder.lead')}</p>
-            </header>
-            {!editing && <StartFrom recipes={recipes} />}
-            <div className="rcp-bld">
-                <div className="rcp-col">
-                    <Blocks recipes={recipes} own={own} />
-                    <div className="rcp-fixed"><b>{t('admin.recipes.builder.fixedTitle')}</b> {t('admin.recipes.builder.fixed')}</div>
-                    <Names recipes={recipes} />
-                </div>
-                <Preview builder={builder} />
-            </div>
-            <div className="rcp-bact">
-                <button type="button" className="ak-btn pri" data-act="keep-builder" disabled={over} onClick={recipes.keepBuilder}>{t(editing ? 'admin.recipes.builder.keep' : 'admin.recipes.builder.put')}</button>
-                <button type="button" className="ak-btn" data-act="cancel-builder" onClick={recipes.closeBuilder}>{t('admin.recipes.builder.cancel')}</button>
-                <p>{t(editing ? 'admin.recipes.builder.keepNote' : 'admin.recipes.builder.putNote')}</p>
-            </div>
+            <Head recipes={recipes} />
+            <GroupTabs id={BUILDER} tab={tab} onTab={setTab} marks={marks} inBuilder />
+            <GroupPanel id={BUILDER} tab={tab} changed={marks[tab].changed} inBuilder>
+                {tab === 'ing' ? (
+                    <div className="rcp-bcols">
+                        <div className="rcp-col">
+                            <Blocks recipes={recipes} own={own} />
+                            <div className="rcp-fixed"><b>{t('admin.recipes.builder.fixedTitle')}</b> {t('admin.recipes.builder.fixed')}</div>
+                        </div>
+                        <Preview builder={builder} />
+                    </div>
+                ) : <TextAndLook id={BUILDER} recipe={builder.recipe} missingName={missing} onChange={change} side={<WhereItShows id={BUILDER} recipe={{ ...builder.recipe, visible: true }} isRecommended={false} />} />}
+            </GroupPanel>
+            <Keys recipes={recipes} missing={missing} awayFromName={tab !== 'txt'} onKeep={keep} onName={toName} />
         </div>
     )
 }

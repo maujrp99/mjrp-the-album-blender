@@ -197,7 +197,6 @@ describe('REQ-01: «Duplicate» on a row of the list (the screen)', () => {
         await click(`${row('deep-cuts')} [data-act="duplicate"]`)
         expect(store.saves).toHaveLength(0)
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(store.saves).toHaveLength(1)
         const saved = store.saves[0].recipes as Saved
         expect(saved.order.slice(4, 6)).toEqual(['deep-cuts', 'blocks-1'])
@@ -240,7 +239,6 @@ describe('REQ-01: «Duplicate» on a row of the list (the screen)', () => {
         expect(text(`${row('blocks-2')} .rcp-row-t b`)).toBe('deep-cuts · name · en (copy 2)')
         expect(app.querySelectorAll('[data-act="remove-copy"]')).toHaveLength(2)
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect((store.saves[0].recipes as Saved).recipes['blocks-2'].texts.pt.name).toBe('deep-cuts · name · pt (cópia 2)')
         expect(app.querySelector('[data-state="saved"]')).not.toBeNull()
         expect(order()).toContain('deep-cuts blocks-2 blocks-1')
@@ -280,7 +278,6 @@ describe('REQ-02: the recipes of the code on the list (the screen)', () => {
         await click(`${row('blocks-1')} [data-act="configure"]`)
         expect(app.querySelector('[data-config="blocks-1"] [data-act="edit-blocks"]')).not.toBeNull()
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         const saved = store.saves[0].recipes as Saved
         expect(saved.order.slice(1, 3)).toEqual(['top-n-popular', 'blocks-1'])
         expect(saved.recipes['blocks-1'].definition).toEqual({ ...getAlgorithm('top-n-popular').definition })

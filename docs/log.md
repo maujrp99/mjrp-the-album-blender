@@ -3,6 +3,16 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:45] review — F103: a reconferência visual independente passa (0 P0 · 0 P1 · 7 P2)
+**Branch:** claude/f103-recipe-screen-tabs
+
+Juiz separado, build local do commit fcd524b contra `design/proposals/f103-recipe-screen/option-c-tabs.html`, Chromium e WebKit, 1280 e 390: a tela construída é a opção C aprovada; os dois P1 da primeira passada (a marca da aba em duas linhas e «Começa em» com 38 px, ambos a 390) fecharam, medidos; 7 por linha nas cores e nos ícones, sem rolagem lateral. Ficam 7 P2, listados na TASK-02 da F103. Relatório: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f103.md`; evidência em `reports/evidence/F103/recheck/`.
+
+## [2026-11-30 15:40] fix — o ícone «tesoura» das receitas ganha nome no Painel (achado da reconferência da F103)
+**Branch:** claude/f103-recipe-screen-tabs
+
+A reconferência visual da F103 achou, fora dela: a tesoura (vinda da `main`) aparecia com a chave crua `admin.recipes.icons.scissors` no leitor de tela e na dica do mouse. Entraram «Tesoura» e «Scissors» nos dois dicionários do Painel. Não muda o desenho da tela.
+
 ## [2026-11-30 15:30] chore — budget re-measured after the recipes' colours and scissors
 **Branch:** main
 
@@ -22,6 +32,11 @@ Asked «A aba vira «Ingredientes e temperos»?», MJRP first said «2. sim», t
 **Branch:** main
 
 MJRP: «A receita já decide. => Ingredientes já prontos:». Step 3's fixed-answers line is his words (unmarked); step 4's matching line is a proposal, «Temperos já prontos:», marked.
+
+## [2026-11-30 15:20] step — F103: a main junta ao ramo (F104, F105, as 14 cores, a tesoura) e os consertos da reconferência visual
+**Branch:** claude/f103-recipe-screen-tabs
+
+Juntei a `main` no ramo: «Duplicar» e «Tirar a cópia» (F104) seguem na linha da lista, ao lado das abas; os três testes da F104 que apertavam «Pôr no ar» passaram a salvar num toque (F105). As 14 cores ficam em 7 por linha na aba «Texto e aparência», também no celular. Da reconferência visual independente (0 P0, 2 P1 a 390 px): a marca da aba não quebra mais em duas linhas e «Começa em» tem 44 px. Peso medido de novo no ramo junto (207.652 B e 281.740 B) e os tetos refeitos pela regra, nota `//f103`. Suíte: 486 arquivos, 6.712 verdes; tipos e lint verdes.
 
 ## [2026-11-30 15:18] design — F106: «Uma ou várias Playlists?», as he wrote it
 **Branch:** main
@@ -72,6 +87,11 @@ A reconferência visual independente (1ª passada, sobre `f254ec3`): 0 P0, 1 P1,
 - **P1:** quem salvava com a página rolada não via «Salvo e no ar» (a mensagem nasce no topo do conteúdo e o «Salvar» fica na barra que acompanha a página). Agora o que o salvar disse (salvo, recusado, falhou, conflito) é trazido para a janela, em Textos, Caixa e nas telas da identidade (`Said`, em `SaveBar.tsx`).
 - **P2, Funções:** a mensagem do cartão ficou verde com «✓», como nas outras seções, e é trazida para a janela no celular.
 - Portão rodado de novo sem publicar: tipos e lint sem erro; 484 arquivos, 6672 testes verdes (1 pulado); peso dentro dos tetos (script principal 207.604 B, depois da primeira tela 281.537 B; tetos intocados).
+
+## [2026-11-30 14:28] step — a tela de uma receita em duas abas (F103) e o Salvar de Receitas sem o passo de confirmar (F105)
+**Branch:** claude/f103-recipe-screen-tabs
+
+Construída a opção C aprovada (`design/proposals/f103-recipe-screen/option-c-tabs.html`): em «Configurar» e no construtor de blocos, «Ingredientes» e «Texto e aparência» são duas abas (padrão ARIA; setas, Home e End), com o ponto de mudança não salva, «1 erro» e «falta o nome» na aba. Texto fora do limite: a contagem, o campo vermelho, a barra «1 texto fora do limite», o Salvar em espera e o aviso «Ir para o campo». Peças novas em `RecipeGroups.tsx`; a linha da lista não foi tocada (a F104 mexe nela). F105 (TASK-02): em Receitas, «Salvar» publica na hora, e «Salvo e no ar» traz o resumo que o quadro dava; por isso o estado `^f103-recipe-confirm` do protótipo não foi construído. Testes: 485 arquivos, 6.688 verdes; tipos, lint e peso verdes (nenhum teto mudou). Falta a reconferência visual independente (TASK-02 da F103).
 
 ## [2026-11-30 14:25] decision — F104: the copy of «As Melhores (Meu Ranking)» keeps the block rule
 **Branch:** main

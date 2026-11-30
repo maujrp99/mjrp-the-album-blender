@@ -1,0 +1,14 @@
+PASS chromium-1280 product: «Salvar» publishes at once and the document carries the edit — ["trackCount","groupingStrategy","outputMode","duration"]
+PASS chromium-1280 product: typing the name and picking a colour change the card and the row at once — Outro nome BEA Pula a faixa mais aclamada de cada álbum e pega as duas seguintes. · rcp-ico bg-gradient-to-br from-teal-600 to-cyan-700
+PASS chromium-1280 product: no console error; Apple and Spotify never asked
+PASS chromium-390 product: «Salvar» publishes at once and the document carries the edit — ["trackCount","groupingStrategy","outputMode","duration"]
+PASS chromium-390 product: typing the name and picking a colour change the card and the row at once — Outro nome BEA Pula a faixa mais aclamada de cada álbum e pega as duas seguintes. · rcp-ico bg-gradient-to-br from-teal-600 to-cyan-700
+PASS chromium-390 product: no console error; Apple and Spotify never asked
+PASS webkit-1280 product: «Salvar» publishes at once and the document carries the edit — ["trackCount","groupingStrategy","outputMode","duration"]
+PASS webkit-1280 product: typing the name and picking a colour change the card and the row at once — Outro nome BEA Pula a faixa mais aclamada de cada álbum e pega as duas seguintes. · rcp-ico bg-gradient-to-br from-teal-600 to-cyan-700
+PASS webkit-1280 product: no console error; Apple and Spotify never asked
+PASS webkit-390 product: «Salvar» publishes at once and the document carries the edit — ["trackCount","groupingStrategy","outputMode","duration"]
+PASS webkit-390 product: typing the name and picking a colour change the card and the row at once — Outro nome BEA Pula a faixa mais aclamada de cada álbum e pega as duas seguintes. · rcp-ico bg-gradient-to-br from-teal-600 to-cyan-700
+PASS webkit-390 product: no console error; Apple and Spotify never asked
+
+12 of 12 passed
