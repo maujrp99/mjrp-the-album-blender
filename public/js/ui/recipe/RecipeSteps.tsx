@@ -62,11 +62,11 @@ export interface ReadyChip { key: string; icon: string; name?: string; text: str
 function Ready({ title, chips, kind }: { title: string; chips: ReadyChip[]; kind: string }) {
     const id = useId()
     return (
-        <div className="blend-ready flex flex-wrap items-center gap-x-3 gap-y-2" data-ready={kind}>
+        <div className="blend-ready flex flex-wrap items-center gap-x-2 gap-y-2" data-ready={kind}>
             <b id={id} className="blend-ready__title text-sm font-semibold leading-5 text-white">{title}</b>
-            <ul aria-labelledby={id} className="blend-ready__list flex-1 min-w-0 flex flex-wrap gap-1.5 m-0 p-0 list-none">
+            <ul aria-labelledby={id} className="blend-ready__list flex-1 min-w-0 flex flex-wrap gap-1 m-0 p-0 list-none">
                 {chips.map(chip => (
-                    <li key={chip.key} data-chip={chip.key} className="blend-ready__chip inline-flex items-center gap-1.5 min-h-[28px] py-1 pl-2 pr-2.5 whitespace-nowrap rounded-full bg-white/[0.07] text-white text-[13px] font-semibold leading-5">
+                    <li key={chip.key} data-chip={chip.key} className="blend-ready__chip inline-flex items-center gap-1 min-h-[28px] py-1 pl-1.5 pr-2 whitespace-nowrap rounded-full bg-white/[0.07] text-white text-[13px] font-semibold leading-5">
                         <ChipIcon name={chip.icon} />{chip.name ? <span className="sr-only">{chip.name}: </span> : null}{chip.text}
                     </li>
                 ))}
@@ -77,7 +77,7 @@ function Ready({ title, chips, kind }: { title: string; chips: ReadyChip[]; kind
 
 /** The owner's question as the label of a control, alone on its line, with its unit beside it («por álbum»). */
 function Ask({ icon, question, unit, htmlFor }: { icon: string; question: string; unit?: string; htmlFor?: string }) {
-    const inside = <><Icon name={icon} className="w-4 h-4 inline mr-2 align-[-3px]" />{question}{unit ? <span className="blend-ask__unit ml-2 text-[13px] font-normal text-muted whitespace-nowrap">{unit}</span> : null}</>
+    const inside = <><Icon name={icon} className="w-4 h-4 inline mr-2 align-[-3px]" />{question}{unit ? <>{' '}<span className="blend-ask__unit ml-1 text-[13px] font-normal text-[#a0a0a8] whitespace-nowrap">{unit}</span></> : null}</>
     const className = 'blend-ask block text-[15px] font-semibold text-white mb-2.5'
     return htmlFor ? <label className={className} htmlFor={htmlFor}>{inside}</label> : <p className={className}>{inside}</p>
 }
@@ -227,12 +227,12 @@ export function Seasonings({ recipe, choices, onChange, recipeChosen = 0 }: Step
     return (
         <div key={`${recipeChosen}.${pressed}`} className="space-y-5">
             <Ready kind="seasonings" title={t('ui.recipe.ready.seasonings')} chips={[lengthChip(recipe)]} />
-            {none ? <p className="text-[13px] text-muted" data-no-seasonings>{t('ui.recipe.seasonings.none')}</p> : null}
+            {none ? <p className="text-[13px] text-[#a0a0a8]" data-no-seasonings>{t('ui.recipe.seasonings.none')}</p> : null}
             {shown.groupingStrategy ? <GroupingQuestion shown={shown} chosen={choices.groupingStrategy} onChoose={(groupingStrategy) => choose({ groupingStrategy })} /> : null}
             {shown.outputMode ? <SetupQuestion chosen={choices.outputMode} onChoose={(outputMode) => choose({ outputMode })} /> : null}
             {duration ? (
                 <div data-ingredient="duration">
-                    <Duration choices={choices} onChange={onChange} head={<Ask icon="Clock" question={t('ui.recipe.ask.duration')} htmlFor="blend-duration-slider" />} />
+                    <Duration choices={choices} onChange={onChange} valueText={(minutes) => t('ui.recipe.duration.minutes', { minutes })} head={<Ask icon="Clock" question={t('ui.recipe.ask.duration')} htmlFor="blend-duration-slider" />} />
                 </div>
             ) : null}
         </div>

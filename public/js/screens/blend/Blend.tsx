@@ -38,7 +38,7 @@ import { broken } from '../../ui/recipe/broken'
 import { getLocale, t } from '../../i18n/t.js'
 import { baseOf, runOf, visibleRecipes } from '../../algorithms/recipeCatalog.js'
 import { cardsOf } from '../../models/recipeLooks.js'
-import { DEFAULT_CHOICES, skipRangeFor, startsOf } from '../../models/recipeIngredients.js'
+import { DEFAULT_CHOICES, RANKING_TYPES, skipRangeFor, startsOf } from '../../models/recipeIngredients.js'
 import { recipeCatalog as siteCatalog } from '../../services/content/recipeCatalog.js'
 import { useFocusLikeAfterAnewDraw } from '../../react-bridge/useFocusLikeAfterAnewDraw'
 import { useLocale } from '../../react-bridge/useLocale'
@@ -143,13 +143,17 @@ export interface CatalogPort {
 
 interface Entry { id: string; shown: CatalogRecipe['shown']; skipRange: CatalogRecipe['skipRange']; start: Partial<Choices>; definition?: (NonNullable<RecipeOfSteps['definition']> & { source: string; direction: string }) | null; unavailable?: string }
 
+/** F106 (REQ-03): a recipe that lets the source be chosen starts at its own source, when the screen offers it (a «Top N» of the code has no blocks to say it). */
+const ownSourceStart = (shown: CatalogRecipe['shown'], base: RecipeBase): Partial<Choices> => (shown.rankingType && RANKING_TYPES.some(({ value }) => value === base.source) ? { rankingType: base.source } : {})
+
 /** The visible recipes of the catalog, as this screen draws them. */
 function recipesOfCatalog(catalog: unknown): BlendRecipe[] {
     const entries = visibleRecipes(catalog as Parameters<typeof visibleRecipes>[0]) as Entry[]
     const cards = cardsOf(entries as Parameters<typeof cardsOf>[0]) as RecipeOfCard[]
     return cards.map((card, index) => {
         const entry = entries[index]
-        return { ...card, shown: entry.shown, skipRange: entry.skipRange, start: startsOf(entry) as Partial<Choices>, base: baseOf(entry), definition: entry.definition ?? null, run: runOf(entry, getLocale()), ...(entry.unavailable ? { unavailable: entry.unavailable } : {}) }
+        const base = baseOf(entry)
+        return { ...card, shown: entry.shown, skipRange: entry.skipRange, start: { ...ownSourceStart(entry.shown, base), ...startsOf(entry) } as Partial<Choices>, base, definition: entry.definition ?? null, run: runOf(entry, getLocale()), ...(entry.unavailable ? { unavailable: entry.unavailable } : {}) }
     })
 }
 

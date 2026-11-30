@@ -79,9 +79,11 @@ function optionsOf(ingredient: Ingredient, recipe: RecipeDraft, base: Base): Arr
  * Where an ingredient starts on the Blend screen, by the rule the screen itself uses (models/recipeIngredients.js `startsOf`): the owner's
  * start, else the recipe's own value of what stands over its blocks (REQ-03: the take of the block, its skip, its source), else the screen's.
  */
-function startOf(ingredient: Ingredient, recipe: RecipeDraft): StartValue {
+function startOf(ingredient: Ingredient, recipe: RecipeDraft, base: Base): StartValue {
     const starts = startsOf({ shown: { [ingredient]: true }, start: recipe.start, definition: recipe.definition, skipRange: { min: recipe.definition?.skip ?? 0 }, fromCode: recipe.fromCode } as Parameters<typeof startsOf>[0]) as Record<string, StartValue | undefined>
-    return starts[ingredient] ?? (DEFAULT_CHOICES as Record<string, StartValue>)[ingredient]
+    // the source of a recipe of the code with no blocks is its own too, when the screen offers it (as the Blend screen starts it)
+    const ownSource = ingredient === 'rankingType' && RANKING_TYPES.some(({ value }) => value === base.source) ? base.source : undefined
+    return starts[ingredient] ?? ownSource ?? (DEFAULT_CHOICES as Record<string, StartValue>)[ingredient]
 }
 
 /** F102 REQ-03: the two ingredients that, turned on in a recipe made of blocks, count over a block of it. */
@@ -116,7 +118,7 @@ function IngredientRow({ id, ingredient, recipe, onChange }: { id: string; ingre
                 <span>{name}<RowNotes ingredient={ingredient} recipe={recipe} base={base} blocked={blocked} /></span>
             </label>
             <label className="ak-vh" htmlFor={selectId}>{t('admin.recipes.ingredient.startsAt', { name })}</label>
-            <select id={selectId} className="ak-input" disabled={!on} value={String(startOf(ingredient, recipe))} onChange={(event) => pick(event.target.value)}>
+            <select id={selectId} className="ak-input" disabled={!on} value={String(startOf(ingredient, recipe, base))} onChange={(event) => pick(event.target.value)}>
                 {optionsOf(ingredient, recipe, base).map(([value, label]) => <option key={String(value)} value={String(value)}>{label}</option>)}
             </select>
         </div>

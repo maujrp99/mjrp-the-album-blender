@@ -107,7 +107,7 @@ function TopNumber({ chosen, onChoose }: { chosen: number; onChoose: (count: num
     )
 }
 
-export function Duration({ choices, onChange, head }: { choices: Choices; onChange: (next: Choices) => void; head?: ReactNode }) {
+export function Duration({ choices, onChange, head, valueText }: { choices: Choices; onChange: (next: Choices) => void; head?: ReactNode; valueText?: (minutes: number) => string }) {
     const slider = useRef<HTMLInputElement>(null)
     // the number beside the slider is written with the space at its ends the hand-made HTML had, until the slider moves: then the hand-made panel wrote «90m» in its place
     const [moved, setMoved] = useState(false)
@@ -148,6 +148,7 @@ export function Duration({ choices, onChange, head }: { choices: Choices; onChan
                     step="5"
                     id="blend-duration-slider"
                     defaultValue={drawnWith}
+                    aria-valuetext={valueText?.(duration)}
                     className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-orange-400"
                 />
                 <span id="blend-duration-display" className="text-2xl font-bold text-orange-400 w-12 text-center">{moved ? t('ui.recipe.duration.value', { minutes: duration }) : broken(t('ui.recipe.duration.value', { minutes: duration }), 24, 20)}</span>

@@ -190,6 +190,7 @@ export const ui = {
     'ui.recipe.ready.ownSource': 'Fonte própria',
     'ui.recipe.seasonings.none': 'Esta receita não tem outros temperos para ajustar.',
     'ui.recipe.skip.first': '1 = a {word}',
+    'ui.recipe.duration.minutes': '{minutes} minutos',
     'ui.recipe.skip.onSpotify': 'no Spotify',
     'ui.recipe.says.none.one': 'Não pula nenhuma: pega a {word} de cada álbum{where}.',
     'ui.recipe.says.none.other': 'Não pula nenhuma: pega as {take} {words} de cada álbum{where}.',

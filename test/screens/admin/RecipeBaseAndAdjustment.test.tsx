@@ -95,6 +95,8 @@ describe('REQ-02, REQ-03: «Configurar», the two groups inside the tab «Ingred
         expect(text('[data-ingredient="skip"] [data-mine]')).toBe('nesta receita: quantas das mais populares pular; na tela de Mistura é um deslizador')
         expect(optionsOf('trackCount')).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `Top ${n}`))
         expect(startOf('trackCount')).toBe('Top 3')
+        // the source starts at the recipe's own, as the Blend screen starts it
+        expect(startOf('rankingType')).toBe('Popularidade no Spotify')
         expect(optionsOf('skip')).toEqual(['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10'])
         // how many the person sees: in each group of three, and in all
         expect(all('[data-subgroup] [data-seen]').map((mark) => mark.textContent)).toEqual(['1 de 3 à vista', '2 de 3 à vista'])

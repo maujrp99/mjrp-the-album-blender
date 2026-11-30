@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 17:38] fix — F106: the findings of the independent visual recheck (0 P0 · 2 P1 · 4 P2 on 6fa34e5)
+**Branch:** claude/f106-ingredients-and-seasonings
+
+The judge's first pass on 6fa34e5 found no P0. Fixed here: (P1) the four chips of «Ingredientes já prontos:» wrapped at 1280 on a recipe with nothing to adjust — the row is tighter and fits in one line (the cause stays: the site loads Syne at 400, 700 and 800, so every weight-600 text is drawn at 700, wider than the prototype; loading 600 changes the whole site and is the owner's call); (P1) in «Configurar», «Começa em» of the source of a «Top N» of the code said «Combinada» — it now says the recipe's own source, and the Blend screen starts there too; (P2) the unit «por álbum» in gray (the class it used has no rule in the site's CSS) and with a real space before it for a screen reader; «BASE E AJUSTE» at 14 px, as the prototype renders it; the slider of the total duration says «60 minutos» to a screen reader. Pictures of the Blend pages taken again; weight budget set on the final measure (main 208,422 B, background 120,435 B).
+
 ## [2026-11-30 16:41] step — F106 built: ingredientes e temperos on the Blend screen and in the Painel, as the approved v2 shows
 **Branch:** claude/f106-ingredients-and-seasonings
 

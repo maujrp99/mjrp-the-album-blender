@@ -190,6 +190,7 @@ export const ui = {
     'ui.recipe.ready.ownSource': 'Own source',
     'ui.recipe.seasonings.none': 'This recipe has no other seasonings to adjust.',
     'ui.recipe.skip.first': '1 = the {word}',
+    'ui.recipe.duration.minutes': '{minutes} minutes',
     'ui.recipe.skip.onSpotify': 'on Spotify',
     'ui.recipe.says.none.one': 'Skips none: takes the {word} track of each album{where}.',
     'ui.recipe.says.none.other': 'Skips none: takes the {take} {words} tracks of each album{where}.',

@@ -110,7 +110,7 @@ describe('the Blend screen by the rule «base e ajuste» (F106)', () => {
         expect(text('[data-ready="ingredients"] b')).toBe('Ingredientes já prontos:')
         expect(chips('ingredients')).toEqual(['Popularidade no Spotify', 'Top · mais populares', 'Pula nenhuma'])
         expect(controls('ingredients')).toEqual(['trackCount'])
-        expect(text('[data-ingredient="trackCount"] .blend-ask')).toBe('Quantas faixas selecionar?por álbum')
+        expect(text('[data-ingredient="trackCount"] .blend-ask')).toBe('Quantas faixas selecionar? por álbum')
         expect(options()).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `Top ${n}`))
         expect(pressed('.blend-track-count-btn')).toEqual(['Top 3'])
         expect($('[data-ingredient="trackCount"] [role="group"]')!.getAttribute('aria-label')).toBe('Quantas faixas selecionar? Quantas das mais populares por álbum')
@@ -130,7 +130,7 @@ describe('the Blend screen by the rule «base e ajuste» (F106)', () => {
         expect(pressed('.blend-track-count-btn')).toEqual(['3'])
         expect($('[data-step="ingredients"]')!.textContent).not.toMatch(/Top \d/)
         expect($('[data-ingredient="trackCount"] [role="group"]')!.getAttribute('aria-label')).toBe('Quantas faixas selecionar? Quantas das menos ouvidas por álbum')
-        expect(text('[data-ingredient="skip"] .blend-ask')).toBe('Quantas faixas pular?por álbum')
+        expect(text('[data-ingredient="skip"] .blend-ask')).toBe('Quantas faixas pular? por álbum')
         expect($('label.blend-ask[for="blend-skip-slider"]')).not.toBeNull()
         // the sentence stays for a screen reader (the strip shows it to the eye), and is what the slider says of its value
         const says = $('#blend-skip-says')!
@@ -183,6 +183,7 @@ describe('the Blend screen by the rule «base e ajuste» (F106)', () => {
         expect(pressed('.blend-ranking-btn').length).toBe(1)
         expect(controls('seasonings')).toEqual(['duration'])
         expect($('label.blend-ask[for="blend-duration-slider"]')!.textContent).toBe('Duração total de cada playlist (minutos)')
+        expect($('#blend-duration-slider')!.getAttribute('aria-valuetext')).toBe('60 minutos')
         // the words follow the source the person chooses
         await click('[data-ranking="spotify"]')
         expect(chips('ingredients')).toEqual(['Top · mais populares', 'Seleciona pela duração da playlist'])

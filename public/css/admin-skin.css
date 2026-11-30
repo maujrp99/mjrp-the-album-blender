@@ -367,7 +367,7 @@ small.lock .rcp-lock-i { width: 12px; height: 12px; }
 .rcp-rule p { margin: 0; max-width: 60ch; font-size: 14px; line-height: 1.5; }
 .rcp-rule strong { font-weight: 700; color: var(--ak-fg); }
 .rcp-rule em { font-style: normal; color: var(--ak-new); }
-.rcp-rule .rcp-rule-k { font: 700 12px/21px var(--ak-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ak-soft); white-space: nowrap; }
+.rcp-rule .rcp-rule-k { font: 700 14px/21px var(--ak-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ak-soft); white-space: nowrap; }
 /* The two groups inside the tab «Ingredientes», four questions each, in the order of the rule; in the builder, the title of each group of blocks. */
 .rcp-sgs { display: grid; gap: 14px; min-width: 0; }
 .rcp-sgs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
