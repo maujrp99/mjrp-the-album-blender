@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:30] chore — budget re-measured after the recipes' colours and scissors
+**Branch:** main
+
+The site deploy stopped on the weight budget (35 B over): the six tones and the scissors drawing sit on the first screen's path. Background ceiling set by the file's rule to 116,070 B (measured main 207,585 + after 281,772 + 150 − 373,437).
+
 ## [2026-11-30 15:26] decision — F106: the Blend screen follows option A (the «Tempere!» step open)
 **Branch:** main
 
