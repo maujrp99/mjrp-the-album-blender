@@ -1,8 +1,8 @@
 # Tasks — Feature F106 · Plan: [[plan]]
 
 ## Pre-Implementation
-- [x] a rodada de protótipo (mjrp-designing-ui) com a crítica de UX antes de ir ao MJRP · `design/proposals/f106-ingredients-and-seasonings/compare.html`
-- [x] o MJRP aprova uma opção do protótipo · 2026-11-30 16:07, «v2 da tela aprovado! pode implementar pls» (`docs/specs/info-arch.md` § Protótipos aprovados)
+- [x] TASK-07 a rodada de protótipo (mjrp-designing-ui) com a crítica de UX antes de ir ao MJRP · `design/proposals/f106-ingredients-and-seasonings/compare.html` · implements:: REQ-01, REQ-02, REQ-03
+- [x] TASK-08 o MJRP aprova uma opção do protótipo · 2026-11-30 16:07, «v2 da tela aprovado! pode implementar pls» (`docs/specs/info-arch.md` § Protótipos aprovados) · implements:: REQ-01, REQ-02, REQ-03
 
 ## Implementation
 - [x] TASK-01 a regra em negrito no cabeçalho · implements:: REQ-01 · `RecipesRule` (`public/js/screens/admin/RecipesPanel.tsx`), `.rcp-rule` (`public/css/admin-skin.css`) · teste: `test/screens/admin/RecipeBaseAndAdjustment.test.tsx` (`^f106-panel-rule`)
@@ -12,6 +12,8 @@
 - [x] TASK-05 a Syne no peso 600 e o respiro das fichas de volta ao do protótipo · implements:: REQ-05 · `public/index.html`, `public/splash.html` (o peso 600 no pedido da fonte), `public/js/ui/recipe/RecipeSteps.tsx` (fichas com 8 e 10 px de respiro e 6 px entre elas) · medido no site construído: as quatro fichas numa linha de 28 px a 1280, no Chromium e no WebKit, `reports/evidence/F106/followups/blend-four-chips-with-syne-600.txt` (o roteiro da reconferência, 20 de 20: `blend-judge-run-with-syne-600.txt`) · `test/fixtures/blendAfterF106.json` tirado de novo
 
 ## Verification
-- [x] lint, tipos e a suíte inteira (488 arquivos, 6736 testes) · o orçamento de peso medido de novo (`scripts/bundle-budget.json`, nota `//f106`)
-- [x] reconferência visual independente (juiz separado) da tela de Mistura e do Painel contra os dois arquivos v2, a 1280 e a 390 · evidência: reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106.md (segunda passada em 15cb5f3: pass, p0 0, p1 0, p2 1)
-- [x] REQ-04 e REQ-05: tipos, lint, a suíte inteira (489 arquivos, 6748 testes), o teste das regras e o orçamento de peso no build de publicação (dentro, sem mudar os tetos: 208.258 B no script principal) · mudança pequena, sem juiz, pela palavra permanente do MJRP para mudanças pequenas
+- [x] TASK-09 lint, tipos e a suíte inteira (488 arquivos, 6736 testes) · o orçamento de peso medido de novo (`scripts/bundle-budget.json`, nota `//f106`) · implements:: REQ-01, REQ-02, REQ-03
+- [x] TASK-10 reconferência visual independente (juiz separado) da tela de Mistura e do Painel contra os dois arquivos v2, a 1280 e a 390 · evidência: reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106.md (segunda passada em 15cb5f3: pass, p0 0, p1 0, p2 1) · implements:: REQ-01, REQ-02, REQ-03
+- [x] TASK-11 REQ-04 e REQ-05: tipos, lint, a suíte inteira (489 arquivos, 6748 testes), o teste das regras e o orçamento de peso no build de publicação (dentro, sem mudar os tetos: 208.258 B no script principal) · mudança pequena, sem juiz, pela palavra permanente do MJRP para mudanças pequenas · implements:: REQ-04, REQ-05
+
+- [ ] TASK-06 o passo retroativo da via rápida: spec, plan e tasks no molde do SDD (Approved, Problem Statement, Observable States, Success Criteria, Out of Scope, Open Questions; Architecture Approach, Technical Design, Dependencies, Documents Consulted, Risks; Documentation) · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05

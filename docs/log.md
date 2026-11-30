@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:58] step — F106: each requirement names the test that verifies it
+**Branch:** main
+
+The requirements graph flagged F106 as Done with REQ-01..05 lacking `verified_by`. Each REQ now names its tests and the independent visual recheck (reports/audits/2026-11-30-…-recheck-f106.md, reports/evidence/F106/followups/).
+
 ## [2026-11-30 19:43] acceptance — ADR-0023 aceita pelo MJRP
 
 > Participantes: MJRP (pela tela do Control Center) · Branch: main

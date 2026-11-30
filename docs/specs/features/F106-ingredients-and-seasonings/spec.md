@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: In Progress
 lane: standard
 solution_type: feature
 imports: ["[[S-74-grow-and-manage-the-blend-algorithms-from-the-cms]]"]
@@ -14,10 +14,15 @@ planned_for: "[[ROADMAP#^REL-41]]"
 
 ## Requirements
 - [REQ-01] O cabeçalho da seção Receitas da Mistura traz, em negrito, a regra «base e ajuste»: o que são ingredientes e o que são temperos · fixes S-74
+  verified_by:: `test/screens/admin/RecipeBaseAndAdjustment.test.tsx` e a reconferência visual independente `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106.md`
 - [REQ-02] A tela de Mistura, «Configurar» e o construtor de blocos agrupam as perguntas em Ingredientes (fonte, prioridade, pular, selecionar) e Temperos (duração das faixas, agrupamento, estrutura, duração total) · fixes S-74
+  verified_by:: `test/screens/blend/Blend.ingredientsAndSeasonings.test.tsx`, `test/screens/admin/RecipeBaseAndAdjustment.test.tsx` e `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106.md`
 - [REQ-03] O texto de cada pergunta segue a fonte e a prioridade da receita (as mais ou as menos populares, as mais ou as pior avaliadas, as do seu ranking), sem «Top» numa receita do fim; o valor de partida de um ingrediente segue o bloco da receita · fixes S-74
+  verified_by:: `test/screens/blend/Blend.ingredientsAndSeasonings.test.tsx`, `test/screens/admin/RecipeBaseAndAdjustment.test.tsx`
 - [REQ-04] O painel de gerar de novo, na tela de playlists, faz as mesmas perguntas da tela de Mistura, com as palavras do MJRP e nos mesmos dois grupos (Ingredientes e Temperos), sem «Top» numa receita do fim; o que ele faz não muda, só os rótulos e o agrupamento · fixes S-74
+  verified_by:: `test/screens/playlists/RegeneratePanel.ingredientsAndSeasonings.test.tsx`, `reports/evidence/F106/followups/`
 - [REQ-05] O site carrega a fonte Syne no peso 600, para o texto pedido em 600 sair em 600 (antes saía em 700); com ele, as fichas de «Ingredientes já prontos:» voltam ao respiro do protótipo aprovado, desde que as quatro caibam numa linha a 1280 · fixes S-74
+  verified_by:: `reports/evidence/F106/followups/` (as quatro fichas numa linha de 28 px a 1280, Chromium e WebKit, com a Syne 600)
 
 ## Notas da rodada de protótipo (2026-11-30)
 Protótipo e comparador em `design/proposals/f106-ingredients-and-seasonings/` (`compare.html`); a descrição está em `docs/specs/info-arch.md` § Ingredientes e temperos, a regra «base e ajuste» (F106). Duas instruções do MJRP no meio da rodada mudam o que os requisitos pedem; ficam aqui com as palavras dele, para a escrita dos requisitos:
