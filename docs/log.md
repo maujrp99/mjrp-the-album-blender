@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:25] decision — F104: the copy of «As Melhores (Meu Ranking)» keeps the block rule
+**Branch:** main
+
+MJRP: «aceito a diferença». A copy of `top-n-user` is a block recipe: on an album he did not rank it leaves the tracks out (no data never counts), while the original falls back to album order. «Duplicar» stays on that recipe.
+
 ## [2026-11-30 14:23] decision — the «base e ajuste» rule: ingredients and seasonings (F106)
 **Branch:** main
 
