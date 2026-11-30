@@ -4,7 +4,7 @@
  * ingredients and where each starts, the texts in the two languages, the blocks; a new recipe is born hidden at the end with an id never
  * used before; and what a save publishes (the document of shared/content/recipes.js). Pure.
  */
-import { ingredientFits, nextRecipeId } from '@shared/content/recipes.js'
+import { RECIPES_LIMITS, ingredientFits, nextRecipeId } from '@shared/content/recipes.js'
 import { RECIPE_DEFAULTS, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 
 export type Locale = 'pt' | 'en'
@@ -31,6 +31,8 @@ export interface RecipeDraft {
     fromCode: boolean
     /** Made in this visit of the Painel, not saved yet. */
     isNew?: boolean
+    /** F104: born of «Duplicar» in this visit; until it is saved it can be taken off the list by itself. */
+    isCopy?: boolean
 }
 
 export interface Draft {
@@ -144,6 +146,57 @@ export function copyOf(recipe: RecipeDraft, mark: Record<Locale, string>): Recip
 export function addRecipe(draft: Draft, recipe: RecipeDraft): { draft: Draft; id: string } {
     const id = nextRecipeId(draft.order)
     return { draft: { ...draft, order: [...draft.order, id], recipes: { ...draft.recipes, [id]: { ...recipe, visible: false, origin: 'blocks', fromCode: false, isNew: true } } }, id }
+}
+
+/** The blocks a recipe of the code is written in, or null when it does not fit in blocks (algorithms/recipeCatalog.js `codeBlocksOf`). */
+export type CodeBlocks = (id: string) => Definition | null
+
+/** The blocks a copy of a recipe starts from: its own, else the ones the code writes it in (a «Top N»); null: it cannot be duplicated. */
+export const blocksToCopy = (draft: Draft, id: string, codeBlocks: CodeBlocks): Definition | null => draft.recipes[id]?.definition ?? codeBlocks(id)
+
+/** A name cut so that it still fits the limit of the document with the mark of a copy after it. */
+const roomFor = (name: string, mark: string): string => Array.from(name).slice(0, RECIPES_LIMITS.name - Array.from(mark).length).join('')
+
+/** The mark of the n-th copy: « (cópia)», then « (cópia 2)», « (cópia 3)»… (the number goes inside the mark's parenthesis). */
+const numbered = (mark: string, n: number): string => (n < 2 ? mark : mark.replace(/\)\s*$/, ` ${n})`))
+
+/** Whether a recipe of the list already has this name in this language. */
+const nameTaken = (draft: Draft, locale: Locale, name: string): boolean => name !== '' && draft.order.some((one) => draft.recipes[one].texts[locale].name.trim() === name.trim())
+
+/** The names of a copy, cut to fit, with the first mark that leaves no two recipes of the list with the same name in either language. */
+function copyNames(draft: Draft, recipe: RecipeDraft, mark: Record<Locale, string>): { names: Record<Locale, string>; marks: Record<Locale, string> } {
+    for (let n = 1; ; n += 1) {
+        const marks = { pt: numbered(mark.pt, n), en: numbered(mark.en, n) }
+        const names = { pt: roomFor(recipe.texts.pt.name, marks.pt), en: roomFor(recipe.texts.en.name, marks.en) }
+        if (!LOCALES.some((locale) => filled(names[locale]) && nameTaken(draft, locale, `${names[locale]}${marks[locale]}`))) return { names, marks }
+    }
+}
+
+/**
+ * F104 (REQ-01, REQ-02): a recipe of the list duplicated - the copy right below the original, hidden, new and not saved, with an id never
+ * used, «(cópia)» in its names («(cópia 2)»… when that name is on the list already), the same look, shown ingredients and starts, and the
+ * same blocks (a «Top N» of the code: the blocks the code writes it in). The shuffle is not a grouping of a recipe made of blocks: a start
+ * on it is left out. null when there are no blocks to copy.
+ */
+export function duplicateRecipe(draft: Draft, id: string, mark: Record<Locale, string>, codeBlocks: CodeBlocks): { draft: Draft; id: string } | null {
+    const definition = blocksToCopy(draft, id, codeBlocks)
+    if (!definition) return null
+    const recipe = draft.recipes[id]
+    const { names, marks } = copyNames(draft, recipe, mark)
+    const texts = { pt: { ...recipe.texts.pt, name: names.pt }, en: { ...recipe.texts.en, name: names.en } }
+    const copy = copyOf({ ...recipe, texts, definition }, marks)
+    if (copy.start.groupingStrategy === 'shuffle') delete copy.start.groupingStrategy
+    const added = addRecipe(draft, { ...copy, isCopy: true })
+    return { draft: { ...added.draft, order: draft.order.flatMap((one) => (one === id ? [one, added.id] : [one])) }, id: added.id }
+}
+
+/** F104: whether a recipe is a copy made in this visit and not saved yet - the only kind that leaves the list (a saved recipe is never deleted, REQ-07 of F92). */
+export const isUnsavedCopy = (recipe: RecipeDraft | undefined): boolean => Boolean(recipe?.isNew && recipe.isCopy)
+
+/** F104: an unsaved copy taken off the list by itself, the other changes kept. null: not an unsaved copy, or it is the recommended (recommend another first). */
+export function removeCopy(draft: Draft, id: string): Draft | null {
+    if (!isUnsavedCopy(draft.recipes[id]) || draft.recommended === id) return null
+    return { ...draft, order: draft.order.filter((one) => one !== id), recipes: Object.fromEntries(Object.entries(draft.recipes).filter(([one]) => one !== id)) }
 }
 
 /** What the builder refuses: blocks the validator refuses (F102 REQ-04: only the lengths crossed, from this builder), or a recipe with no name in either language. */

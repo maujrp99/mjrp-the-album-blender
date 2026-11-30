@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:14] step — F104 junta a main (o construtor sem limites, F102 REQ-04)
+**Branch:** claude/f104-duplicate-a-recipe
+
+A `main` andou com o construtor sem limites; conflito em `RecipesPanel.tsx` e `recipesModel.ts`, resolvido ficando com os dois: sem os tetos da `main`, com «Duplicar» e «Tirar a cópia» deste ramo. Suíte inteira: 485 arquivos, 6690 passaram, 1 pulado; tipos e lint limpos. Orçamento de peso medido de novo no molde da publicação: principal 207.609 B, depois da primeira tela 281.563 B; tetos pela regra (207.759 B; limite da soma 489.322 B), nota `//f104`.
+
 ## [2026-11-30 14:05] docs — F105 born on main: Save publishes without a confirm step, in every Panel section
 **Branch:** main
 
@@ -12,6 +17,19 @@ MJRP: «1. aprovado» (the builder-without-limits merge, done: bd6c8c3) «2. em 
 **Branch:** main
 
 MJRP: «opcao C aprovada para essa iteração, pode implementar pls». Recorded in info-arch § Protótipos aprovados with the 13 F103 states; the build starts on top of the builder-without-limits branch (same files).
+
+## [2026-11-30 14:00] step — «Duplicar» na lista de Receitas da Mistura (F104)
+**Branch:** claude/f104-duplicate-a-recipe
+
+MJRP: «ah seria legal na lista de receitas pode duplicar uma receita!». Via rápida, construída numa sessão (REQ-01, REQ-02), mais dois achados da crítica de UX do protótipo.
+
+- Cada linha da lista ganha «Duplicar»: a cópia nasce logo abaixo da original, escondida, «nova · não salva», com «(cópia)» / «(copy)» no nome, a mesma aparência, os mesmos ingredientes, começos e blocos; vai ao ar só com o «Salvar» que já existe.
+- As «Top N» do código duplicam como receita de blocos, com os blocos que a própria classe declara (`codeBlocksOf`, `public/js/algorithms/recipeCatalog.js`); a «Playlists Equilibradas do Zé» não tem «Duplicar» e a linha diz por quê.
+- Crítica de UX: «Tirar a cópia» numa cópia ainda não salva (as outras mudanças ficam; salva, a receita nunca é apagada); duplicar duas vezes numera o nome («(cópia 2)»).
+- Fora do pedido, pequenos: nome no limite de 80 caracteres é cortado para a marca caber; a lista cheia (40) desliga «Duplicar»; um começo em «embaralhar» não passa para a cópia.
+- Não tocado: o construtor, os limites dos blocos e as dicas (o ramo `claude/f102-builder-without-limits`).
+- Verificação: `test/screens/admin/recipesDuplicate.test.tsx` 21 testes; suíte inteira 485 arquivos, 6683 passaram, 1 pulado; tipos e lint limpos; orçamento de peso no molde da publicação dentro, com a margem (principal 207.610 B, +3; depois da primeira tela 281.689 B, +34; tetos pela regra, nota `//f104`).
+- Para o MJRP decidir: a cópia da «Top N pelo meu ranking» não cai na ordem do álbum quando o álbum não foi ranqueado (regra fixa dos blocos), diferente da original. Falta: a prova num navegador real, na prévia (do juiz), e o passo retroativo.
 
 ## [2026-11-30 14:00] step — o construtor de receitas sem tetos para o super admin (F102, REQ-04)
 **Branch:** claude/f102-builder-without-limits
