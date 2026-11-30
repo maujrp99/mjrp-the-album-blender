@@ -50,6 +50,23 @@ describe('findSpotifyAlbum (server)', () => {
     })
 })
 
+describe('findSpotifyAlbum (server): Thin Lizzy «Black Rose: A Rock Legend», listed by Spotify as «Black Rose»', () => {
+    const LIZZY = ['Thin Lizzy']
+    const blackRose = { title: 'Black Rose: A Rock Legend', artist: 'Thin Lizzy' }
+
+    it('the albums of the artist have «Black Rose» and its deluxe edition: the plain one is the album', async () => {
+        const http = httpWith((q) => (q.includes('album:') ? [] : [item('s-live', 'Live And Dangerous', LIZZY), item('s-deluxe', 'Black Rose (Deluxe Edition)', LIZZY), item('s-rose', 'Black Rose', LIZZY)]))
+
+        expect((await findSpotifyAlbum(blackRose, 'token', http)).id).toBe('s-rose')
+    })
+
+    it('«Black Rose» by another artist, and the other albums of Thin Lizzy: no album', async () => {
+        const http = httpWith(() => [item('s-other', 'Black Rose', ['Volbeat']), item('s-live', 'Live And Dangerous', LIZZY), item('s-bad', 'Bad Reputation', LIZZY)])
+
+        expect(await findSpotifyAlbum(blackRose, 'token', http)).toBeNull()
+    })
+})
+
 describe('findSpotifyAlbum (server): the second tier of the rule (F55, slice 2)', () => {
     const PAGE_PLANT = ['Jimmy Page', 'Robert Plant']
     const noQuarter = { title: 'No Quarter', artist: 'Jimmy Page & Robert Plant' }

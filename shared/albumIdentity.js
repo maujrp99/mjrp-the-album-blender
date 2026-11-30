@@ -73,8 +73,9 @@ import { normalizeText } from './platform/text.js' // the engine's Unicode table
  * has no such album" that was decided with another version is not believed (the app's server
  * stamps its answer with it; AlbumCacheAdapter compares it on read).
  * 1: F55 (exact title, edition, title before a subtitle). 2: F68 (this review).
+ * 3: Thin Lizzy «Black Rose: A Rock Legend» is «Black Rose» (KNOWN_WRITINGS).
  */
-export const IDENTITY_RULE_VERSION = 2
+export const IDENTITY_RULE_VERSION = 3
 
 export const Verdict = Object.freeze({
     SAME: 'same',
@@ -355,6 +356,11 @@ export const KNOWN_WRITINGS = Object.freeze([
         artist: 'AC/DC',
         titles: Object.freeze(['POWER UP', 'PWR/UP']),
         seen: 'Apple Music writes «POWER UP»; BestEverAlbums writes «PWR/UP», as the cover does (suggest.php, 2026-11-19).'
+    }),
+    Object.freeze({
+        artist: 'Thin Lizzy',
+        titles: Object.freeze(['Black Rose: A Rock Legend', 'Black Rose']),
+        seen: 'Apple Music and BestEverAlbums write «Black Rose: A Rock Legend»; Spotify lists the album also as «Black Rose» and «Black Rose (Deluxe Edition)» (its public catalogue pages, 2026-11-30). No rule derives it: a long title asked for is never the short album («The Wall: Live in Berlin» is not «The Wall»).'
     })
 ])
 

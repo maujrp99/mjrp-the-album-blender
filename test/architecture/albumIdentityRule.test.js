@@ -162,17 +162,17 @@ describe('the second tier of the rule is granted only by pickAlbum, over the lis
  * then bump the version in shared/albumIdentity.js and write both here.
  */
 describe('the lists of the rule and its version move together', () => {
-    it('version 2: these equivalences of artists, these rules of the second tier, these known writings', () => {
+    it('version 3: these equivalences of artists, these rules of the second tier, these known writings', () => {
         expect({
             version: IDENTITY_RULE_VERSION,
             artists: ARTIST_EQUIVALENCES.map(equivalence => equivalence.name),
             secondTier: SECOND_TIER_RULES.map(rule => rule.reason),
             knownWritings: KNOWN_WRITINGS.map(known => `${known.artist}: ${known.titles.join(' = ')}`)
         }).toEqual({
-            version: 2,
+            version: 3,
             artists: ['same-words', 'same-names-in-another-order'],
             secondTier: ['title-before-subtitle', 'title-without-parentheses', 'title-in-parentheses', 'title-with-artist-name', 'title-written-otherwise'],
-            knownWritings: ['Frank Ocean: Blonde = Blond', 'Joy Division: Substance 1977-1980 = Substance', 'AC/DC: POWER UP = PWR/UP']
+            knownWritings: ['Frank Ocean: Blonde = Blond', 'Joy Division: Substance 1977-1980 = Substance', 'AC/DC: POWER UP = PWR/UP', 'Thin Lizzy: Black Rose: A Rock Legend = Black Rose']
         })
     })
 
@@ -206,6 +206,7 @@ describe('one way to take the edition notes out of a title', () => {
         expect(read('server/lib/scrapers/besteveralbums.js')).toMatch(/titlesToSearch\(asked\)/)
         expect(read('server/lib/services/spotifyPopularity.js')).toMatch(/titleWithoutEditionNotes\(asked\.title\)/)
         expect(read('public/js/services/SpotifyService.js')).toMatch(/titleWithoutEditionNotes\(albumName\)/)
+        expect(read('public/js/services/SpotifyService.js')).toMatch(/titlesToSearch\(asked\)/)
     })
 
     it('the scraper cuts no title by itself: no split at ":" or " - "', () => {

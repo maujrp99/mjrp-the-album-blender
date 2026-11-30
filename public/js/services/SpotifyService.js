@@ -1,6 +1,6 @@
 
 import { SpotifyAuthService } from './SpotifyAuthService.js'
-import { pickAlbum, spotifyCandidate, titleWithoutEditionNotes } from '../models/askedAlbum.js'
+import { pickAlbum, spotifyCandidate, titleWithoutEditionNotes, titlesToSearch } from '../models/askedAlbum.js'
 import { SpotifyReconnectError, SpotifyRateLimitError, SpotifyRefusedError } from './spotify/spotifyErrors.js'
 
 /** The longest wait a rate limit may ask of a patient caller before it is reported instead. */
@@ -27,6 +27,14 @@ async function errorOf(response) {
     if (response.status === 403) return new SpotifyRefusedError(said || null)
     return new Error(said || `Spotify API Error: ${response.status}`)
 }
+
+/**
+ * A name as the value of a field of the search text ("artist:…", "album:…"). Quotes and
+ * parentheses are dropped, and so is a ":" of the name («Black Rose: A Rock Legend»), because in
+ * the search text ":" is what separates a field from its value. Diacritics are kept: Spotify
+ * handles them well.
+ */
+const fieldValue = (name) => String(name).replace(/['"()]/g, '').replace(/\s*:\s*/g, ' ').trim()
 
 /**
  * SpotifyService
@@ -123,8 +131,10 @@ export const SpotifyService = {
     /**
      * The Spotify album that is the album asked for, or null.
      *
-     * Three searches, from the narrowest to the widest: artist and the title without its edition
-     * notes (the rule's own `titleWithoutEditionNotes`), artist and the title as written, the albums of the artist. The searches only LIST candidates; which one is
+     * The searches, from the narrowest to the widest: artist and each title the rule says to ask
+     * for (`titlesToSearch`: the title without its edition notes, then the other writings the rule
+     * knows of this album, as Thin Lizzy's «Black Rose: A Rock Legend», listed as «Black Rose»),
+     * artist and the title as written, the albums of the artist. The searches only LIST candidates; which one is
      * accepted is decided by the one identity rule (shared/albumIdentity.js, F55). No candidate
      * passes: null. There is no "first result" and no "closest album of the artist".
      *
@@ -140,7 +150,7 @@ export const SpotifyService = {
         const asked = { artist, title: albumName, year }
         const cleanAlbumName = titleWithoutEditionNotes(albumName)
         const searches = [
-            () => this._searchAlbumQuery(artist, cleanAlbumName),
+            ...titlesToSearch(asked).map(title => () => this._searchAlbumQuery(artist, title)),
             ...(cleanAlbumName !== albumName ? [() => this._searchAlbumQuery(artist, albumName)] : []),
             () => this._searchByArtist(artist)
         ]
@@ -161,8 +171,7 @@ export const SpotifyService = {
      * @returns {Promise<Array>}
      */
     async _searchByArtist(artistName) {
-        // Diacritics are kept: Spotify handles them well
-        const q = `artist:${artistName}`.replace(/['"()]/g, '')
+        const q = `artist:${fieldValue(artistName)}`
         const params = new URLSearchParams({ q, type: 'album', limit: 20 })
         const data = await this._fetch(`/search?${params.toString()}`)
         return data?.albums?.items || []
@@ -174,10 +183,7 @@ export const SpotifyService = {
      * @returns {Promise<Array>}
      */
     async _searchAlbumQuery(artist, albumName) {
-        // Clean query but preserve diacritics. Spotify handles them well.
-        const cleanArtist = artist.replace(/['"()]/g, '')
-        const cleanAlbum = albumName.replace(/['"()]/g, '')
-        const params = new URLSearchParams({ q: `artist:${cleanArtist} album:${cleanAlbum}`, type: 'album', limit: 5 })
+        const params = new URLSearchParams({ q: `artist:${fieldValue(artist)} album:${fieldValue(albumName)}`, type: 'album', limit: 5 })
 
         const data = await this._fetch(`/search?${params.toString()}`)
         return data?.albums?.items || []

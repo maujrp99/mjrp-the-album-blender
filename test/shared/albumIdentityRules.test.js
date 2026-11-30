@@ -241,11 +241,28 @@ describe('title-written-otherwise: two writings of one album, listed one by one 
         expect(compareAlbumIdentity(by(artist)(`${one} (Deluxe Edition)`), by(artist)(other))).toEqual(alone(Reason.TITLE_WRITTEN_OTHERWISE))
     })
 
+    it('Thin Lizzy: «Black Rose: A Rock Legend» asked for is «Black Rose», also with an edition note on either', () => {
+        const lizzy = by('Thin Lizzy')
+        expect(compareAlbumIdentity(lizzy('Black Rose: A Rock Legend'), lizzy('Black Rose'))).toEqual(alone(Reason.TITLE_WRITTEN_OTHERWISE))
+        expect(compareAlbumIdentity(lizzy('Black Rose: A Rock Legend'), lizzy('Black Rose (Deluxe Edition)'))).toEqual(alone(Reason.TITLE_WRITTEN_OTHERWISE))
+        expect(compareAlbumIdentity(lizzy('Black Rose: A Rock Legend (Deluxe Edition)'), lizzy('Black Rose'))).toEqual(alone(Reason.TITLE_WRITTEN_OTHERWISE))
+        // the other way was already the album, by the rule of the subtitle
+        expect(compareAlbumIdentity(lizzy('Black Rose'), lizzy('Black Rose: A Rock Legend'))).toEqual(alone(Reason.TITLE_BEFORE_SUBTITLE))
+        // and the title as Spotify also writes it is the title itself
+        expect(verdictOf(lizzy('Black Rose: A Rock Legend'), lizzy('Black Rose (A Rock Legend)'))).toBe(Verdict.SAME)
+    })
+
     it('it is a fact about one artist, not a rule of spelling', () => {
         expect(verdictOf(by('Cœur de pirate')('Blonde'), by('Cœur de pirate')('Blond'))).toBe(Verdict.DIFFERENT)
         expect(verdictOf(by('New Order')('Substance 1987'), by('New Order')('Substance'))).toBe(Verdict.DIFFERENT)
         expect(verdictOf(by('Elton John')('Greatest Hits 1970-2002'), by('Elton John')('Greatest Hits'))).toBe(Verdict.DIFFERENT)
         expect(verdictOf(by('Frank Ocean')('Blonde'), by('Frank Ocean')('Blonded'))).toBe(Verdict.DIFFERENT)
+        // «Black Rose» is «Black Rose: A Rock Legend» for Thin Lizzy only, and for no other title of theirs
+        expect(verdictOf(by('Volbeat')('Black Rose: A Rock Legend'), by('Volbeat')('Black Rose'))).toBe(Verdict.DIFFERENT)
+        expect(verdictOf(by('Thin Lizzy')('Black Rose: A Rock Legend'), by('Volbeat')('Black Rose'))).toBe(Verdict.DIFFERENT)
+        expect(verdictOf(by('Thin Lizzy')('Black Rose: A Rock Legend'), by('Thin Lizzy')('Black Rose: Live in Sydney'))).toBe(Verdict.DIFFERENT)
+        expect(verdictOf(by('Thin Lizzy')('Black Rose: A Rock Legend'), by('Thin Lizzy')('Live And Dangerous'))).toBe(Verdict.DIFFERENT)
+        expect(verdictOf(by('Thin Lizzy')('Jailbreak: A Rock Legend'), by('Thin Lizzy')('Jailbreak'))).toBe(Verdict.DIFFERENT)
     })
 })
 
@@ -268,6 +285,7 @@ describe('the search texts come from the rule', () => {
         expect(titlesToSearch({ artist: 'AC/DC', title: 'POWER UP' })).toEqual(['POWER UP', 'PWR/UP'])
         expect(titlesToSearch({ artist: 'Frank Ocean', title: 'Blonde (Explicit)' })).toEqual(['Blonde', 'Blond'])
         expect(titlesToSearch({ artist: 'Joy Division', title: 'Substance 1977-1980' })).toEqual(['Substance 1977-1980', 'Substance'])
+        expect(titlesToSearch({ artist: 'Thin Lizzy', title: 'Black Rose: A Rock Legend (Deluxe Edition)' })).toEqual(['Black Rose: A Rock Legend', 'Black Rose'])
         expect(titlesToSearch({ artist: 'Cœur de pirate', title: 'Blonde' })).toEqual(['Blonde'])
         expect(titlesToSearch({ artist: 'X', title: '' })).toEqual([])
         expect(titlesToSearch(null)).toEqual([])

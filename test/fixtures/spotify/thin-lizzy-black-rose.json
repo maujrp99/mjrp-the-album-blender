@@ -1,0 +1,16 @@
+{
+  "about": "Written BY HAND on 2026-11-30 from Spotify's public catalogue pages (open.spotify.com/album/<id>), never from the API: the three listings Spotify has of Thin Lizzy's 1979 album, and neighbours the rule must keep refusing (an id that starts with n- is a stand-in id; the release dates are approximate). Only what the identity rule reads is here (name, artists, release_date), with id and album_type.",
+  "theAlbum": [
+    { "id": "2XpfQmawSa0VF5sVtqSLac", "name": "Black Rose: A Rock Legend", "album_type": "album", "release_date": "1979-04-13", "artists": [{ "name": "Thin Lizzy" }] },
+    { "id": "74J4goYLcEur0WFYZeu4Js", "name": "Black Rose (Deluxe Edition)", "album_type": "compilation", "release_date": "2011-01-01", "artists": [{ "name": "Thin Lizzy" }] },
+    { "id": "6iH6E5ePYSOooTiY3p80sR", "name": "Black Rose", "album_type": "album", "release_date": "1979-04-13", "artists": [{ "name": "Thin Lizzy" }] }
+  ],
+  "neighbours": [
+    { "id": "n-live-dangerous", "name": "Live And Dangerous", "album_type": "album", "release_date": "1978-06-02", "artists": [{ "name": "Thin Lizzy" }] },
+    { "id": "n-bad-reputation", "name": "Bad Reputation", "album_type": "album", "release_date": "1977-09-02", "artists": [{ "name": "Thin Lizzy" }] },
+    { "id": "n-one-night-only", "name": "One Night Only", "album_type": "album", "release_date": "2000-06-20", "artists": [{ "name": "Thin Lizzy" }] },
+    { "id": "n-alibi-single", "name": "Waiting For An Alibi", "album_type": "single", "release_date": "1979-02-23", "artists": [{ "name": "Thin Lizzy" }] },
+    { "id": "17VCSADyIPyKS4cGXE1xbH", "name": "Warriors of the Black Rose: A Tribute To Thin Lizzy", "album_type": "album", "release_date": "2012-01-01", "artists": [{ "name": "John Gumby Goodwin" }] },
+    { "id": "n-other-artist-single", "name": "Black Rose", "album_type": "single", "release_date": "2016-06-03", "artists": [{ "name": "Volbeat" }, { "name": "Danko Jones" }] }
+  ]
+}
