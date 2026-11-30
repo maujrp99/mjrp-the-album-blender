@@ -146,6 +146,31 @@ html:not([data-mode="ref"]) .ig-l{color:#fff;font-weight:600;font-size:15px}
 .fold-b{display:grid;gap:24px;margin-top:20px}
 @media (prefers-reduced-motion:reduce){ .fold .chev{transition:none} }
 
+/* ===== NEW (F106, round 2): fewer words, and the fixed answers as chips (MJRP: «clutter», «tá bem feio») ===== */
+/* a text the agent proposes: one small dot after it, no underline */
+.pp2::after,.proto i.dot{content:"";display:inline-block;width:5px;height:5px;margin-left:5px;border-radius:50%;background:#a0a0a8;vertical-align:middle;opacity:.8}
+.proto i.dot{margin:0 2px}
+/* «Ingredientes já prontos:»: the name on the left, then one chip per answer (the card's badge, grown: an icon and the value in the recipe's accent) */
+.rdy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.rdy>b{font-size:14px;font-weight:600;line-height:20px;color:#fff}
+.rdy ul{flex:1 1 0;min-width:0;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none;background:none}
+.rdy li{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:4px 10px 4px 8px;white-space:nowrap;border-radius:999px;background:rgba(255,255,255,.07);color:#fff;font-size:13px;font-weight:600;line-height:20px}
+.rdy li .i{width:14px;height:14px;color:#fb923c}
+.rdy li .pp2::after{opacity:.6}
+/* the question's unit beside it, on the same line (the critique's P1: «por álbum» had left the screen with the line under the question) */
+.ig-l .unit{margin-left:8px;font-size:13px;font-weight:400;color:#a0a0a8;white-space:nowrap}
+html[data-mode="a2"] .leg{font-size:12px}
+/* two previews of the same line, for the comparator only (one axis: how much colour and shape the answers get) */
+html[data-v="color"] .rdy li .i{color:inherit;opacity:.85}
+html[data-v="color"] .rdy li .pp2::after{background:currentColor}
+html[data-v="color"] .rdy .p-amber li{background:rgba(251,191,36,.14);color:#fbbf24} html[data-v="color"] .rdy .p-green li{background:rgba(34,197,94,.14);color:#4ade80} html[data-v="color"] .rdy .p-rose li{background:rgba(244,63,94,.14);color:#fb7185}
+html[data-v="color"] .rdy .p-sky li{background:rgba(14,165,233,.14);color:#38bdf8} html[data-v="color"] .rdy .p-violet li{background:rgba(139,92,246,.14);color:#c4b5fd} html[data-v="color"] .rdy .p-teal li{background:rgba(13,148,136,.16);color:#5eead4}
+html[data-v="color"] .rdy .p-fire li{background:rgba(249,115,22,.14);color:#fb923c} html[data-v="color"] .rdy .p-gray li{background:rgba(107,114,128,.2);color:#d1d5db}
+html[data-v="plain"] .rdy ul{gap:6px 18px}
+html[data-v="plain"] .rdy li{padding:0;background:none;border-radius:0}
+html[data-mode="a2"] .igs{gap:20px}
+html[data-mode="a2"] .ig-l.own{margin-bottom:10px}
+
 @media (max-width:1023px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:767px){
   .bl{padding:16px 16px 132px}
@@ -190,4 +215,9 @@ html:not([data-mode="ref"]) .ig-l{color:#fff;font-weight:600;font-size:15px}
   .fold .ft{grid-column:1} .fold .chev{grid-column:2;grid-row:1} .fold .fv{grid-column:1 / -1} .fold .tag{grid-column:1 / -1;justify-self:start}
   .grp-h p,.dec,.none,.fold .fv{font-size:14px;line-height:20px}
   .dec span small{font-size:14px}
+  .rdy{gap:8px}
+  .rdy>b{flex:1 0 100%}
+  .rdy ul{flex:1 0 100%}
+  .rdy li{font-size:14px;min-height:32px;max-width:100%}
+  @media (max-width:359px){ .rdy li{white-space:normal;border-radius:14px} }
 }

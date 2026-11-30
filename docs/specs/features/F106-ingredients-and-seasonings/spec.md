@@ -21,3 +21,11 @@ planned_for: "[[ROADMAP#^REL-41]]"
 Protótipo e comparador em `design/proposals/f106-ingredients-and-seasonings/` (`compare.html`); a descrição está em `docs/specs/info-arch.md` § Ingredientes e temperos, a regra «base e ajuste» (F106). Duas instruções do MJRP no meio da rodada mudam o que os requisitos pedem; ficam aqui com as palavras dele, para a escrita dos requisitos:
 - **Dois passos na tela de Mistura.** «ingredientes e temperos deveriam estar separados na tela do blend, não devem ser o mesmo passo». O protótipo desenha Ingredientes no passo 3, Temperos num passo novo, o 4, e «Misture!» no 5 (REQ-02).
 - **Os rótulos das seis perguntas são as palavras dele**, sem mudar: «Qual fonte de ranqueamento utilizar?» · «Qual prioridade utilizar, Top or Bottom? (melhores ou piores, mais populares ou menos populares, mais bem avaliadas ou pior avaliadas.)» · «Quantas faixas pular?» · «Quantas faixas selecionar?» · «Qual duração das faixas selecionar? Qualquer, curtas ou longas» · «Qual o agrupamento utilizar». A tela de Mistura e «Configurar» mantêm a pergunta e põem embaixo a linha da receita («Quantas das menos ouvidas por álbum»), que é o que o REQ-03 pede.
+
+## Notas da rodada 2 de protótipo (2026-11-30)
+A v2 está no mesmo comparador; a descrição, em `docs/specs/info-arch.md` § Ingredientes e temperos (F106) · rodada 2 de desenho. O que o MJRP decidiu ou pediu, com as palavras dele, para a escrita dos requisitos:
+- **A opção A na tela de Mistura.** «2 é seguir a opção A do protótipo»: o passo «Tempere!» aberto, não dobrado.
+- **Menos texto na tela de Mistura.** «clutter:, excesso de infor:» sobre as frases explicativas e a linha embaixo de cada pergunta; «e tá bem feio o que está no print» sobre «Ingredientes já prontos:». Na v2 a palavra da receita (REQ-03) vive nos controles: os botões 1 a 10 numa receita do fim, a legenda do «pular», a ficha da prioridade.
+- **A nomenclatura dele em todo rótulo do Painel.** «vi que os labels dos blocos não estão seguindo minha nomenclatura definida, gostaria que arrumasse isso»: nenhum rótulo de hoje ao lado das seis perguntas, também no resumo dos blocos e nas opções.
+- **A pergunta da estrutura.** «Uma ou várias Playlists?» => «Qual a configuração de playlists? Uma ou mais.»
+- **Em aberto:** o nome da aba de «Configurar».

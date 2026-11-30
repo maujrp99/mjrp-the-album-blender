@@ -17,6 +17,9 @@
   'use strict'
   var MODE = document.documentElement.dataset.mode
   var NEW = MODE !== 'ref'
+  // round 2 (MJRP, 2026-11-30: «vi que os labels dos blocos não estão seguindo minha nomenclatura definida, gostaria que arrumasse isso»):
+  // no label of today is left beside his six questions: the summary of the blocks, the options of the skip, the two sliders of block 5
+  var V2 = document.documentElement.dataset.v === '2'
   var D = window.DATA
   var PT = D.pt
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
@@ -119,7 +122,7 @@
   function optionsOf(ingredient, recipe) {
     var def = recipe.definition
     if (ingredient === 'trackCount') return range(1, 10).map(function (n) { return [n, recipe.definition && recipe.definition.direction === 'bottom' ? String(n) : T('admin.recipes.option.top', { n: n })] }) // F106: never «Top» from the bottom
-    if (ingredient === 'skip') return range(def ? def.skip : 0, maxSkipFor(def ? def.skip : 0)).map(function (n) { return [n, T('admin.recipes.option.skip', { n: n })] })
+    if (ingredient === 'skip') return range(def ? def.skip : 0, maxSkipFor(def ? def.skip : 0)).map(function (n) { return [n, V2 ? String(n) : T('admin.recipes.option.skip', { n: n })] })
     if (ingredient === 'groupingStrategy') return D.groupings.concat(def ? [] : ['shuffle']).map(function (v) { return [v, T('ui.recipe.grouping.' + camel(v) + '.label')] })
     if (ingredient === 'outputMode') return ['single', 'multiple', 'auto'].map(function (v) { return [v, T('ui.recipe.structure.' + v + '.label')] })
     if (ingredient === 'duration') return DURATIONS.map(function (n) { return [n, T('admin.recipes.option.minutes', { n: n })] })
@@ -332,6 +335,7 @@
     var words = [T('admin.recipes.builder.sources.' + def.source), (def.direction === 'top' ? 'Top' : 'Bottom') + ' (' + ((PAIRS[def.source] || WORDS[def.source] || WORDS.combined)[def.direction]) + ')', T('admin.recipes.option.skip', { n: def.skip }), T('admin.recipes.builder.take') + ': ' + def.take,
       'Duração das faixas: ' + lengthWords(def),
       T('ui.recipe.grouping.' + camel(def.grouping) + '.label')]
+    if (V2) { words[2] = def.skip ? 'Pula ' + def.skip : 'Pula nenhuma'; words[3] = 'Seleciona ' + def.take } // his verbs («pular», «selecionar»), not today's «Pegar, em cada álbum»
     var badge = function (w) { return '<span class="ak-badge">' + esc(w) + '</span>' }
     return '<div class="rcp-blocksum two"><div><b>' + P('Ingredientes') + '</b>' + words.slice(0, 4).map(badge).join('') + '</div><div><b>' + P('Temperos') + '</b>' + words.slice(4).map(badge).join('') + '</div></div>'
   }
@@ -371,8 +375,8 @@
   var HOW = 'marcado, a pessoa vê a pergunta na tela de Mistura (os Ingredientes no passo 3, os Temperos no passo 4) e ajusta; a caixa ao lado é onde ela começa. Desmarcado, a receita decide sozinha. «A receita decide» marca o que só muda nos blocos.'
   var SHORT = { ing: 'A base: as quatro perguntas que toda receita responde.', sea: 'Os ajustes opcionais: quatro, e nenhum é obrigatório.' }
   /** F106: a question the person never adjusts (the priority, the length of the tracks): the recipe decides, and the row says where it changes. */
-  function fixedRow(title, valueHtml, from) {
-    return '<div class="rcp-igr fixed"><div class="rcp-fx"><span>' + esc(title) + '<small>' + P(esc(from)) + '</small></span></div><b class="rcp-fxv">' + valueHtml + '</b></div>'
+  function fixedRow(title, valueHtml, from, hint) {
+    return '<div class="rcp-igr fixed"><div class="rcp-fx"><span>' + esc(title) + (hint ? '<small>' + esc(hint) + '</small>' : '') + '<small>' + P(esc(from)) + '</small></span></div><b class="rcp-fxv">' + valueHtml + '</b></div>'
   }
   function subgroup(id, kind, rows, shownCount, total) {
     return '<section class="rcp-sg" aria-labelledby="sg-' + id + '-' + kind + '"><div class="rcp-sgh"><h3 id="sg-' + id + '-' + kind + '">' + P(kind === 'ing' ? 'Ingredientes' : 'Temperos') + '</h3>' +
@@ -391,7 +395,7 @@
     var seen = function (list) { return list.filter(function (i) { return !blocked(i, recipe, id) && recipe.shown.indexOf(i) >= 0 }).length }
     return '<p class="rcp-pvguide"><b>' + esc(T('admin.recipes.builder.howToRead')) + '</b> ' + P(HOW) + '</p>' + lockNote +
       '<div class="rcp-sgs' + (wide ? ' two' : '') + '">' +
-      subgroup(id, 'ing', [ingredientRow(id, 'rankingType'), fixedRow(Q.priority, priorityWords(base), from), ingredientRow(id, 'skip'), ingredientRow(id, 'trackCount')], seen(['rankingType', 'skip', 'trackCount']), 3) +
+      subgroup(id, 'ing', [ingredientRow(id, 'rankingType'), fixedRow(Q.priority, priorityWords(base), from, V2 ? Q.priorityHint : ''), ingredientRow(id, 'skip'), ingredientRow(id, 'trackCount')], seen(['rankingType', 'skip', 'trackCount']), 3) +
       subgroup(id, 'sea', [fixedRow(Q.length, esc(lengthWords(def)), from), ingredientRow(id, 'groupingStrategy'), ingredientRow(id, 'outputMode'), ingredientRow(id, 'duration')], seen(['groupingStrategy', 'outputMode', 'duration']), 3) +
       '</div>' + blocks
   }
@@ -504,9 +508,9 @@
       blockQ(2, Q.priority, esc(Q.priorityHint), false, '<span class="rcp-seg" role="group" aria-label="' + esc(Q.priority) + '">' + ['top', 'bottom'].map(function (d) { return '<button type="button" id="dir-' + d + '" aria-pressed="' + (def.direction === d) + '" data-do="direction" data-v="' + d + '">' + priorityWords({ source: def.source, direction: d }) + '</button>' }).join('') + '</span>') +
       blockQ(3, Q.skip, P('nesta receita: quantas ' + esc(das) + ' deixar passar, em cada álbum, antes de selecionar'), over, stepper('skip', Q.skip, def.skip, L.skip.min, L.skip.max)) +
       blockQ(4, Q.take, P('nesta receita: quantas ' + esc(das) + ' entram, em cada álbum, depois das puladas'), over, stepper('take', Q.take, def.take, L.take.min, L.take.max)) +
-      head('sea') + blockQ(5, Q.length, P('começa em «Qualquer»; curtas tem uma duração máxima, longas tem uma mínima'), crossed, '<p class="rcp-len" aria-live="polite">' + P('Agora:') + ' <b>' + esc(lengthWords(def)) + '</b></p>' +
-        '<div class="rcp-rng"><label class="rcp-rng-l" for="rcp-long">' + P('Curtas: duração máxima') + '</label><input type="range" id="rcp-long" data-range="maxSeconds" min="' + L.maxSeconds.min + '" max="' + L.maxSeconds.max + '" step="15" value="' + def.maxSeconds + '"><output>' + (def.maxSeconds ? 'até ' + clockOf(def.maxSeconds) : P('sem máxima')) + '</output></div>' +
-        '<div class="rcp-rng"><label class="rcp-rng-l" for="rcp-short">' + P('Longas: duração mínima') + '</label><input type="range" id="rcp-short" data-range="minSeconds" min="' + L.minSeconds.min + '" max="' + L.minSeconds.max + '" step="15" value="' + def.minSeconds + '"><output>' + (def.minSeconds ? 'a partir de ' + clockOf(def.minSeconds) : P('sem mínima')) + '</output></div>' +
+      head('sea') + blockQ(5, Q.length, P(V2 ? 'começa em «Qualquer»; curtas vão até um tempo, longas começam num tempo' : 'começa em «Qualquer»; curtas tem uma duração máxima, longas tem uma mínima'), crossed, '<p class="rcp-len" aria-live="polite">' + P('Agora:') + ' <b>' + esc(lengthWords(def)) + '</b></p>' +
+        '<div class="rcp-rng"><label class="rcp-rng-l" for="rcp-long">' + P(V2 ? 'Curtas' : 'Curtas: duração máxima') + '</label><input type="range" id="rcp-long" data-range="maxSeconds" min="' + L.maxSeconds.min + '" max="' + L.maxSeconds.max + '" step="15" value="' + def.maxSeconds + '"><output>' + (def.maxSeconds ? 'até ' + clockOf(def.maxSeconds) : P(V2 ? 'desligado' : 'sem máxima')) + '</output></div>' +
+        '<div class="rcp-rng"><label class="rcp-rng-l" for="rcp-short">' + P(V2 ? 'Longas' : 'Longas: duração mínima') + '</label><input type="range" id="rcp-short" data-range="minSeconds" min="' + L.minSeconds.min + '" max="' + L.minSeconds.max + '" step="15" value="' + def.minSeconds + '"><output>' + (def.minSeconds ? 'a partir de ' + clockOf(def.minSeconds) : P(V2 ? 'desligado' : 'sem mínima')) + '</output></div>' +
         (crossed ? '<p class="ak-err-t" role="alert">' + esc(B('crossed', { min: clockOf(def.minSeconds), max: clockOf(def.maxSeconds) })) + '</p>' : '')) +
       blockQ(6, Q.grouping, esc(B('groupingHint')), false, '<div class="rcp-chips">' + D.groupings.map(function (g) { return chip(def.grouping === g, 'id="grp-chip-' + g + '" data-do="grouping" data-v="' + g + '"', esc(T('ui.recipe.grouping.' + camel(g) + '.label'))) }).join('') + '</div><p class="ak-hint">' + esc(B('noShuffle')) + '</p>') +
       '<p class="rcp-later-s">' + P('Os outros dois temperos, a <b>estrutura da playlist</b> e a <b>duração total</b>, não são blocos: a pessoa ajusta no passo «Temperos» da tela de Mistura, e onde começam se escolhe em «Configurar».') + '</p>' +
@@ -579,7 +583,7 @@
   function ruleBand() {
     return '<div class="rcp-rule" role="note" aria-label="A regra base e ajuste"><p class="rcp-rule-k">' + P('Base e ajuste') + '</p><p><strong>' + P('<em>Ingredientes</em> são ' + esc(RULE.ing)) + '</strong></p><p><strong>' + P('<em>Temperos</em> são ' + esc(RULE.sea)) + '</strong></p></div>'
   }
-  var NAME = { ref: 'Referência · a receita de hoje', a: 'Opção A · duas seções, uma embaixo da outra', b: 'Opção B · lado a lado, em duas colunas', c: 'Painel · Ingredientes e temperos, sobre as abas da F103' }
+  var NAME = { ref: 'Referência · a receita de hoje', a: 'Opção A · duas seções, uma embaixo da outra', b: 'Opção B · lado a lado, em duas colunas', c: V2 ? 'Painel · v2 · as suas seis perguntas em todo rótulo' : 'Painel · Ingredientes e temperos, sobre as abas da F103' }
   function render(focusId) {
     var active = document.activeElement, keepFocus = focusId ? { id: focusId } : active && active.id ? { id: active.id, at: active.selectionStart } : null
     var strip = '<div class="proto"><b>' + NAME[MODE] + '</b><label>Cenário <select id="scn">' + SCENARIOS.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === S.id ? ' selected' : '') + '>' + s[1] + '</option>' }).join('') + '</select></label>' +

@@ -3,6 +3,16 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:49] step — F106: design round 2, the Blend screen with fewer words and chips (option A), the Panel with his six questions on every label, with the UX critique
+**Branch:** claude/f106-prototype-v2
+
+MJRP (2026-11-30): «clutter:, excesso de infor:», «e tá bem feio o que está no print»; «2 é seguir a opção A do protótipo»; on the Panel, «vi que os labels dos blocos não estão seguindo minha nomenclatura definida, gostaria que arrumasse isso»; «Uma ou várias Playlists?» => «Qual a configuração de playlists? Uma ou mais.». New files beside the ones he saw (v1 intact, kept by `SEEN` in `build/build.mjs`): `blend-option-a-v2-fewer-words-chips.html` (no sentence under the step titles, no line under a question, «Ingredientes já prontos:» as neutral chips, «por álbum» beside the question) and `panel-ingredients-and-seasonings-v2-his-questions.html` (no label of today beside his questions: the blocks summary, the skip options, block 5). Option B stays as the refused record. `compare.html` opens on v2 beside v1; the Panel side shows three scenarios and «Outros casos»; three previews of the ready line on one axis. `info-arch.md` (round 2: inventory, Content Map with the removed texts and the chips, measures), `design-system.md` (the chip, pending his approval), the spec's notes and the reading page updated. Nothing published, nothing deployed.
+
+## [2026-11-30 15:49] review — F106 round 2: UX critique of the two v2 files, by a separate agent
+**Branch:** claude/f106-prototype-v2
+
+Report: `reports/audits/2026-11-30-f106-ingredients-and-seasonings-v2-ux-audit.md`. Verdict: passes (P0 0 · P1 3 · P2 9). The three P1 were handled by the author after the report, with no second pass of the judge: the chip colour (now neutral in every recipe), «por álbum» back beside the question, and the form of the ready line offered as three previews on one axis. Three P2 closed, six open and listed in `info-arch.md`.
+
 ## [2026-11-30 15:20] design — F106: «Ingredientes já prontos:»
 **Branch:** main
 
