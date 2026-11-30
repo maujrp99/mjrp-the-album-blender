@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="ref">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mistura de hoje</title>
+<meta name="description" content="F106 · Referência: o passo 3 da tela de Mistura como está hoje, uma lista só, com «Top nº» também numa receita do fim; quatro passos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+ * F106 · «base e ajuste» on the Blend screen (mjrp-designing-ui, one design round). The screen of today drawn again from the classes of
+ * public/js/screens/blend/Blend.tsx, ui/recipe/Ingredients.tsx and RecipeCards.tsx (Tailwind's values written out), so the «Referência» and
+ * the two options share one skin; the phone follows public/css/mobile/blend.css (the bar with «Misturar!», no button in step 4).
+ * What this round ADDS is marked NEW (F106) and listed in docs/specs/design-system.md, pending the MJRP's approval.
+ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#0a0a0c;color:#fff;font:400 16px/1.5 "Syne",system-ui,-apple-system,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+:focus-visible{outline:2px solid #fb923c;outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* the strip of the prototype */
+.proto{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px;background:#000;border-bottom:1px solid rgba(255,255,255,.18);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#a0a0a8}
+.proto b{color:#fff}
+.proto label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
+.proto select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:#16161a;color:#fff}
+.proto u,u.pp{text-decoration:underline dashed;text-decoration-color:#a0a0a8;text-underline-offset:3px}
+body.bare .proto{display:none}
+
+/* the page */
+.bl{max-width:1024px;margin:0 auto;padding:32px 16px}
+.bl-head{text-align:center;margin-bottom:32px}
+.bl-head .t{display:inline-flex;align-items:center;gap:12px;margin-bottom:12px}
+.bl-head .t span{font-size:36px;line-height:1}
+.bl-head h1{font-size:36px;font-weight:700;line-height:1.1;background:linear-gradient(90deg,#fb923c,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bl-head .motto{color:#a0a0a8;font-size:18px;margin-bottom:24px}
+.stp{display:inline-flex;align-items:center;gap:16px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+.stp-s{display:flex;align-items:center;gap:8px}
+.stp-m{display:flex;flex-direction:column;align-items:center}
+.stp-m i{width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.2);display:grid;place-items:center;font:normal 14px/1 inherit;background:rgba(255,255,255,.05);color:#a0a0a8}
+.stp-m i .i{width:22px;height:22px}
+.stp-m span{font-size:12px;margin-top:4px;color:#a0a0a8}
+.stp-s.done i{background:#22c55e;border-color:#22c55e;color:#fff}
+.stp-s.done span{color:#4ade80}
+.stp-s.now i{background:#fb923c;border-color:#fb923c;color:#000;box-shadow:0 10px 15px -3px rgba(251,146,60,.3)}
+.stp-s.now span{color:#fb923c;font-weight:700}
+.stp-l{width:32px;height:2px;background:rgba(255,255,255,.2)}
+.stp-l.done{background:#22c55e}
+.glass{background:rgba(10,10,12,.6);border:1px solid rgba(255,255,255,.1);box-shadow:0 8px 32px 0 rgba(0,0,0,.37);border-radius:16px;padding:24px;margin-bottom:24px}
+.glass.go{border:2px solid rgba(251,146,60,.3)}
+.hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.hd .ic{width:32px;height:32px;color:#fb923c;display:grid;place-items:center}
+.hd .ic .i{width:100%;height:100%}
+.hd h2{font-size:20px;font-weight:700;line-height:1.3}
+.hd .bdg{font-size:12px;color:#a0a0a8;padding:4px 8px;background:rgba(255,255,255,.05);border-radius:999px;white-space:nowrap}
+.srs{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid #fb923c;background:rgba(251,146,60,.12)}
+.srs b{display:block}
+.srs small{color:#a0a0a8;font-size:13px}
+
+/* the recipe cards (ui/recipe/RecipeCards.tsx) */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rc{position:relative;display:block;width:100%;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);text-align:left;color:#fff}
+.rc:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1)}
+.rc.rec{border-color:rgba(251,191,36,.4);background:linear-gradient(135deg,rgba(120,53,15,.1),rgba(124,45,18,.05))}
+.rc.sel{border-color:#fbbf24;background:linear-gradient(135deg,rgba(124,45,18,.3),rgba(120,53,15,.2));box-shadow:0 0 0 2px #fb923c,0 10px 15px -3px rgba(251,146,60,.2)}
+.rc-top{position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:2px 8px;font-size:10px;font-weight:700;border-radius:999px;background:#fbbf24;color:#000;white-space:nowrap}
+.rc-ic{width:48px;height:48px;margin:0 auto 20px;border-radius:12px;display:grid;place-items:center;box-shadow:0 10px 15px -3px rgba(0,0,0,.4);color:#fff}
+.rc-ic .i{width:24px;height:24px}
+.rc h4{font-size:16px;font-weight:700;line-height:1.3;margin-bottom:4px;overflow-wrap:anywhere}
+.rc.rec h4,.rc.sel h4{color:#fbbf24}
+.rc-pill{display:inline-block;padding:2px 8px;font-size:10px;border-radius:999px;margin-bottom:8px}
+.rc p{font-size:11px;line-height:1.375;color:#a0a0a8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g-amber{background:linear-gradient(135deg,#fbbf24,#f97316)} .g-green{background:linear-gradient(135deg,#22c55e,#059669)} .g-rose{background:linear-gradient(135deg,#f43f5e,#f97316)}
+.g-sky{background:linear-gradient(135deg,#0ea5e9,#2563eb)} .g-violet{background:linear-gradient(135deg,#8b5cf6,#c026d3)} .g-teal{background:linear-gradient(135deg,#0d9488,#0e7490)}
+.g-fire{background:linear-gradient(135deg,#f97316,#dc2626)} .g-gray{background:linear-gradient(135deg,#6b7280,#4b5563)}
+.p-amber{background:rgba(251,191,36,.2);color:#fbbf24} .p-green{background:rgba(34,197,94,.2);color:#4ade80} .p-rose{background:rgba(244,63,94,.2);color:#fb7185}
+.p-sky{background:rgba(14,165,233,.2);color:#38bdf8} .p-violet{background:rgba(139,92,246,.2);color:#c4b5fd} .p-teal{background:rgba(13,148,136,.2);color:#5eead4}
+.p-fire{background:rgba(249,115,22,.2);color:#fb923c} .p-gray{background:rgba(107,114,128,.2);color:#9ca3af}
+
+/* the ingredients (ui/recipe/Ingredients.tsx) */
+.igs{display:grid;gap:24px}
+.ig-l{display:block;font-size:14px;font-weight:500;margin-bottom:12px;color:#a0a0a8}
+.ig-l .i{display:inline;vertical-align:-3px;margin-right:8px}
+.ig-h{font-size:12px;color:#a0a0a8;margin-top:8px}
+.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ob{min-height:44px;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);text-align:center;font-weight:600;font-size:14px}
+.ob:hover,.wb:hover,.gb:hover{border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.1)}
+.ob[aria-pressed="true"],.wb[aria-pressed="true"],.gb[aria-pressed="true"]{border-color:#fb923c;background:rgba(251,146,60,.2);box-shadow:0 0 0 1px #fb923c}
+.ob[aria-pressed="true"]{color:#fb923c}
+.wb{padding:16px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);text-align:left;display:flex;align-items:center;gap:12px}
+.wb .sq{width:40px;height:40px;flex:none;border-radius:8px;background:rgba(28,28,34,.6);display:grid;place-items:center;color:#a0a0a8}
+.wb .sq .i{width:20px;height:20px}
+.wb b{display:block;font-weight:500}
+.wb small{font-size:12px;color:#a0a0a8}
+.wb[aria-pressed="true"] .sq,.wb[aria-pressed="true"] b,.gb[aria-pressed="true"] b,.gb[aria-pressed="true"] .i{color:#fb923c}
+.gb{padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);text-align:left}
+.gb span{display:flex;align-items:center;gap:8px;margin-bottom:4px;color:#a0a0a8}
+.gb b{font-weight:500;font-size:14px;color:#fff}
+.gb small{display:block;font-size:10px;line-height:1.25;color:#a0a0a8}
+.sl{display:flex;align-items:center;gap:16px}
+.sl input[type=range]{width:100%;height:44px;accent-color:#fb923c;cursor:pointer}
+.sl .num{font-size:24px;font-weight:700;color:#fb923c;min-width:48px;text-align:center;line-height:1}
+.sl .numw{display:grid;justify-items:center;min-width:72px}
+.sl .numw small{font-size:11px;color:#a0a0a8;margin-top:4px;white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:4px;margin-top:12px}
+.strip span{height:28px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:700}
+.strip .skipped{background:rgba(255,255,255,.1);color:#a0a0a8;text-decoration:line-through}
+.strip .taken{background:#fb923c;color:#000}
+.strip .rest{border:1px dashed rgba(255,255,255,.25);color:#a0a0a8}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:6px;font-size:11px;color:#a0a0a8}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.leg .k1{background:rgba(255,255,255,.1)} .leg .k2{background:#fb923c} .leg .k3{border:1px dashed rgba(255,255,255,.35)}
+
+/* step 4 and the phone's bar */
+.sum{font-size:14px;color:#a0a0a8;margin-bottom:16px}
+.sum b{color:#fb923c}
+.go-btn{padding:16px 32px;font-size:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;border-radius:12px;border:1px solid #ff8800;background:linear-gradient(90deg,rgba(255,136,0,.2),rgba(255,136,0,.4) 50%,rgba(255,136,0,.2));color:#fff}
+.bar{display:none}
+
+/* ===== NEW (F106): the base in step 3, the adjustments in step 4 ===== */
+.say{font-size:14px;line-height:1.45;color:#a0a0a8;margin:-6px 0 16px}
+/* the owner's question as the label of a control, and under it the words of this recipe */
+html:not([data-mode="ref"]) .ig-l{color:#fff;font-weight:600;font-size:15px}
+.ig-l.own{margin-bottom:4px}
+.ig-l.own.alone{margin-bottom:12px}
+.ig-s{font-size:13px;line-height:1.45;color:#a0a0a8;margin-bottom:12px}
+.fold+.fold-b{margin-top:20px}
+.grp{display:grid;gap:20px;min-width:0}
+.grp+.grp{margin-top:8px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14)}
+.grp-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.grp-h h3{font-size:17px;font-weight:700;line-height:1.3;color:#fff}
+.grp-h p{font-size:13px;line-height:1.45;color:#a0a0a8}
+/* what the recipe already decides: read-only, so it has no border of a control */
+.dec{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.04);font-size:13px;line-height:1.45}
+.dec>b{font-weight:600;color:#a0a0a8}
+.dec span{color:#fff}
+.dec span small{font-size:13px;color:#a0a0a8;margin-right:4px}
+.none{font-size:13px;color:#a0a0a8}
+/* option B: the seasonings folded under one row */
+.fold{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:6px 14px;width:100%;min-height:56px;padding:10px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);text-align:left}
+.fold:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.1)}
+.fold .ft{font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.fold .fv{min-width:0;font-size:13px;line-height:1.45;color:#a0a0a8}
+.fold .fv b{color:#fff;font-weight:500}
+.fold .tag{flex:none;padding:2px 10px;border-radius:999px;font-size:12px;line-height:18px;background:rgba(255,255,255,.08);color:#d0d0d6;white-space:nowrap}
+.fold .tag.on{background:rgba(251,146,60,.2);color:#fdba74}
+.fold .chev{flex:none;transition:transform .15s}
+.fold[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.fold-b{display:grid;gap:24px;margin-top:20px}
+@media (prefers-reduced-motion:reduce){ .fold .chev{transition:none} }
+
+@media (max-width:1023px){ .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .cards{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:767px){
+  .bl{padding:16px 16px 132px}
+  .bl-head{margin-bottom:16px}
+  .bl-head .t span{font-size:24px}
+  .bl-head h1{font-size:22px;line-height:28px}
+  .bl-head .motto{display:none}
+  .stp{gap:8px;padding:10px 12px}
+  .stp-s{gap:4px}
+  .stp-m i{width:32px;height:32px}
+  .stp-m span{font-size:11px}
+  .stp-l{width:16px}
+  .glass{padding:16px;margin-bottom:16px}
+  .hd{flex-wrap:wrap;gap:8px 10px}
+  .hd h2{font-size:18px;flex:1 1 0;min-width:0}
+  .rc-top{display:none}
+  .rc{padding:12px}
+  .rc h4{font-size:15px;line-height:20px}
+  .rc p{font-size:13px;line-height:18px;color:#c4c4cc}
+  .rc-pill{font-size:11px}
+  .g4,.g3{grid-template-columns:minmax(0,1fr)}
+  .ig-l,.ig-h{font-size:14px;line-height:20px}
+  .gb{min-height:56px}
+  .gb small{font-size:12px;line-height:16px}
+  .wb small{font-size:13px}
+  .sl .num{font-size:20px;min-width:56px;text-align:right}
+  .go-btn{display:none}
+  .glass.go{border:0;padding:0;background:none;box-shadow:none}
+  .glass.go .hd{display:none}
+  .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 16px calc(8px + env(safe-area-inset-bottom));background:rgba(16,16,20,.96);border-top:1px solid rgba(255,255,255,.14)}
+  .bar p{flex:1 1 auto;font-size:14px;line-height:18px;color:#d0d0d6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .bar button{flex:none;min-height:48px;padding:0 22px;border-radius:12px;border:0;font-size:16px;font-weight:700;background:linear-gradient(135deg,#f97316,#dc2626);color:#fff}
+  .grp-h{display:grid;gap:2px}
+  .say,.ig-s{font-size:14px;line-height:20px}
+  .ig-l.own{font-size:15px}
+  .leg{font-size:12px}
+  .stp.five{gap:4px;padding:10px 8px}
+  .stp.five .stp-s{gap:2px}
+  .stp.five .stp-l{width:8px}
+  .stp.five .stp-m span{font-size:11px;max-width:62px;text-align:center;line-height:1.2}
+  .fold{grid-template-columns:minmax(0,1fr) auto;padding:12px 14px}
+  .fold .ft{grid-column:1} .fold .chev{grid-column:2;grid-row:1} .fold .fv{grid-column:1 / -1} .fold .tag{grid-column:1 / -1;justify-self:start}
+  .grp-h p,.dec,.none,.fold .fv{font-size:14px;line-height:20px}
+  .dec span small{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.DATA = {"codeLooks":{"mjrp-balanced-cascade":{"color":"amber","icon":"sparkles"},"top-n-popular":{"color":"green","icon":"trending-up"},"top-n-acclaimed":{"color":"rose","icon":"award"},"top-n-user":{"color":"sky","icon":"user"},"deep-cuts":{"color":"violet","icon":"compass"},"least-played":{"color":"teal","icon":"trending-down"}},"shown":{"mjrp-balanced-cascade":{"duration":true,"outputMode":false,"rankingType":true,"groupingStrategy":false},"top-n-popular":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":true},"top-n-acclaimed":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":true},"top-n-user":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":true},"deep-cuts":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":false,"noShuffle":true,"skip":true},"least-played":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":false,"noShuffle":true}},"defaultChoices":{"duration":60,"outputMode":"auto","groupingStrategy":"by_album","rankingType":"combined","trackCount":3,"skip":3},"definitions":{"deep-cuts":{"source":"spotify","direction":"top","skip":3,"take":3,"minSeconds":0,"maxSeconds":0,"grouping":"by_album"},"least-played":{"source":"spotify","direction":"bottom","skip":0,"take":3,"minSeconds":0,"maxSeconds":0,"grouping":"by_album"}},"series":[{"name":"OK Computer · Radiohead (1997)"},{"name":"The Velvet Underground & Nico (1967)"},{"name":"Wish You Were Here · Pink Floyd (1975)"}],"pt":{"blend.recipes.mjrpBalancedCascade.name":"[MJRP] Playlists Equilibradas do Zé","blend.recipes.mjrpBalancedCascade.description":"Monta playlists equilibradas misturando as melhores faixas de cada álbum. As playlists curtas são juntadas automaticamente.","blend.recipes.mjrpBalancedCascade.badge":"EQUILIBRADA","blend.recipes.topNPopular.name":"Top Faixas por Popularidade no Spotify","blend.recipes.topNPopular.description":"Escolha as suas faixas favoritas, com base na popularidade no Spotify.","blend.recipes.topNPopular.badge":"SPOTIFY","blend.recipes.topNAcclaimed.name":"Top Faixas Aclamadas no BestEverAlbums","blend.recipes.topNAcclaimed.description":"Escolha as faixas aclamadas pela crítica, com base no BestEverAlbums.","blend.recipes.topNAcclaimed.badge":"BEA","blend.recipes.topNUser.name":"Top Faixas pela Minha Própria Classificação","blend.recipes.topNUser.description":"Crie playlists a partir das suas classificações pessoais das faixas.","blend.recipes.deepCuts.name":"Deep cuts","blend.recipes.deepCuts.description":"Pula as faixas mais conhecidas de cada álbum e pega as que vêm logo depois.","blend.recipes.deepCuts.badge":"SPOTIFY","blend.recipes.leastPlayed.name":"As menos ouvidas","blend.recipes.leastPlayed.description":"O oposto do top: as faixas menos ouvidas de cada álbum, pela popularidade no Spotify. Faixa sem dado nunca conta.","blend.recipes.leastPlayed.badge":"SPOTIFY","blend.title":"O Menu de Mistura","blend.motto":"\"Sua Música, Sua Receita\"","blend.stepper.mix":"Mistura","blend.stepper.recipe":"Receita","blend.stepper.ingredients":"Ingredientes","blend.stepper.blend":"Misture! Pronto!","blend.step":"Passo {n}","blend.step1.title":"Escolha a Sua Mistura","blend.step2.title":"Escolha a Sua Receita","blend.step2.locked":"Conclua o Passo 1 para liberar","blend.step3.title":"Escolha os Seus Ingredientes","blend.step4.title":"Misture!","blend.step4.locked":"Conclua os passos anteriores para liberar","blend.entity.label":"Misture a sua música por","blend.entity.albums":"Álbuns","blend.entity.artists":"Artistas","blend.entity.genres":"Gêneros","blend.entity.tracks":"Faixas","blend.entity.comingSoon":" (Em breve)","blend.series.label":"Escolha a série","blend.series.none":"Nenhuma série para este tipo","blend.series.albums.one":"{count} álbum","blend.series.albums.other":"{count} álbuns","blend.generate.one":"Misture a sua playlist de álbuns!","blend.generate.multiple":"Misture as suas playlists de álbuns!","blend.generate.busy":"Misturando...","blend.summary.using":"Usando","blend.summary.on":"em","blend.summary.settings":"({duration} min, modo {mode})","blend.summary.settingsSkip":"({duration} min, pula {skip}, modo {mode})","blend.mode.auto":"automático","blend.mode.single":"uma playlist","blend.mode.multiple":"várias playlists","blend.generated.one":"{count} playlist gerada!","blend.generated.other":"{count} playlists geradas!","blend.failed":"Não deu para gerar","blend.sourceUnavailable":"Esta receita usa uma fonte do ranking própria que não pôde ser lida agora. Ela não é gerada com outra ordem: recarregue a página ou escolha outra receita.","blend.phone.seriesLabel":"Série","blend.phone.choose":"Escolha uma série","blend.phone.noSeries":"Nenhuma série ainda: crie uma em Criar","blend.phone.toChoose":"{count} séries para escolher","blend.phone.actionChoose":"Escolher","blend.phone.actionChange":"Trocar","blend.phone.untitled":"Série sem nome","blend.sheet.search":"Buscar série","blend.sheet.close":"Fechar","blend.sheet.count.one":"{count} série","blend.sheet.count.other":"{count} séries","blend.sheet.countOf":"{shown} de {all} séries","blend.sheet.empty":"Nenhuma série com esse nome.","blend.bar.step1":"Passo 1 de 4: escolha uma série","blend.bar.step2":"Passo 2 de 4: escolha uma receita","blend.bar.ready":"{recipe} · {duration} min","blend.bar.readySkip":"{recipe} · pula {skip} · {duration} min","blend.bar.button":"Misturar!","blend.bar.busy":"Misturando…","blend.recipes.topNUser.badge":"MINHA","ui.recipe.recommended":"★ RECOMENDADA","ui.recipe.badgeDefault":"ALGORITMO","ui.recipe.topNumber.label":"Escolha o seu Top nº","ui.recipe.topNumber.option":"Top {n}","ui.recipe.topNumber.hint":"Escolha quantas das melhores faixas pegar de cada álbum.","ui.recipe.skip.label":"Quantas das mais populares pular","ui.recipe.skip.valueText":"Pular as {n} faixas mais populares","ui.recipe.skip.hint":"Quantas das faixas mais populares de cada álbum no Spotify pular antes de pegar três: {min} de partida, até {max}.","ui.recipe.skip.plus":"as {base} + {x}","ui.recipe.skip.base":"as {base} da receita","ui.recipe.skip.says":"Pula as {skip} mais tocadas de cada álbum no Spotify e pega as {take} seguintes (da {first}ª à {last}ª).","ui.recipe.skip.labelPlain":"Quantas pular","ui.recipe.skip.valueTextPlain":"Pular as {n} primeiras da receita","ui.recipe.skip.saysPlain":"Pula as {skip} primeiras de cada álbum, na ordem da receita, e pega as {take} seguintes (da {first}ª à {last}ª).","ui.recipe.skip.skipped":"pulada","ui.recipe.skip.taken":"entra","ui.recipe.skip.rest":"fica de fora","ui.recipe.skip.fewer":"Num álbum com menos faixas com dado, entram menos.","ui.recipe.grouping.noShuffle":"Sem «Aleatório»: esta receita dá sempre as mesmas faixas.","ui.recipe.duration.label":"Duração alvo (minutos)","ui.recipe.duration.value":"{minutes}m","ui.recipe.duration.hint":"Quanto tempo cada volume deve ter?","ui.recipe.structure.label":"Estrutura da playlist","ui.recipe.structure.single.label":"Uma playlist","ui.recipe.structure.single.description":"Uma playlist com todas as faixas","ui.recipe.structure.multiple.label":"Várias playlists","ui.recipe.structure.multiple.description":"Dividida pelos limites de duração","ui.recipe.structure.auto.label":"Automático","ui.recipe.structure.auto.description":"Uma playlist, dividida quando passa da meta","ui.recipe.source.label":"Fonte do ranking","ui.recipe.source.spotify.label":"Popularidade no Spotify","ui.recipe.source.spotify.description":"Com base nas reproduções","ui.recipe.source.bea.label":"Escolha da crítica","ui.recipe.source.bea.description":"Com base nas posições do BEA","ui.recipe.source.combined.label":"Combinada","ui.recipe.source.combined.description":"Primeiro a crítica, a popularidade onde não há nota","ui.recipe.grouping.label":"Agrupamento das faixas","ui.recipe.grouping.byAlbum.label":"Por álbum","ui.recipe.grouping.byAlbum.description":"Mantém a sequência do álbum","ui.recipe.grouping.flatRanked.label":"Por posição","ui.recipe.grouping.flatRanked.description":"Todas as nº 1, depois todas as nº 2...","ui.recipe.grouping.artistRank.label":"Por artista e depois por posição","ui.recipe.grouping.artistRank.description":"Agrupa por artista","ui.recipe.grouping.rankedInterleave.label":"Intercalado equilibrado","ui.recipe.grouping.rankedInterleave.description":"Revezamento por posição","ui.recipe.grouping.shuffle.label":"Aleatório","ui.recipe.grouping.shuffle.description":"Surpreenda-me"}}</script>
+<script>
+/*
+ * F106 · «base e ajuste» on the Blend screen. One script for three files (MODE: ref = the screen of today, a = two titled groups, both open,
+ * b = the seasonings folded under «Ajustar temperos»). The texts are the real dictionaries and the recipes are the six of the code
+ * (window.DATA, written by build.mjs from the source); what the owner turned on in the Painel is the SCENARIO's. The two options show the
+ * same controls from the same model: the only axis is how much of the seasonings stays in sight.
+ * The rules it follows are the app's: what a recipe shows (models/recipeIngredients.js), where each ingredient starts (`startsOf`: the block's
+ * own take, skip and source), how far the skip goes (`skipRangeOf`), when the duration shows (`showsDuration`).
+ * URL: #s=<scenario>&bare=1 (bare: no strip, for the comparator).
+ */
+(function () {
+  'use strict'
+  var MODE = document.documentElement.dataset.mode
+  var NEW = MODE !== 'ref'
+  var D = window.DATA, PT = D.pt
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  function T(key, vars) { var s = PT[key] === undefined ? key : PT[key]; for (var n in (vars || {})) s = s.split('{' + n + '}').join(vars[n]); return s }
+  /** A text the agent proposes (not in the dictionaries yet): dashed underline, as in the other prototypes. */
+  var P = function (s) { return '<u class="pp">' + s + '</u>' }
+  var clone = function (value) { return JSON.parse(JSON.stringify(value)) }
+  var camel = function (value) { return value.replace(/[-_](\w)/g, function (_, letter) { return letter.toUpperCase() }) }
+
+  /* icons: Lucide's shapes, drawn here (the app uses lucide through ui/Icon) */
+  var ICONS = {
+    sparkles: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+    'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    'trending-down': '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+    award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    disc: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/>',
+    headphones: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+    flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>',
+    list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',
+    'list-music': '<path d="M21 15V6M12 12H3M16 6H3M12 18H3"/><circle cx="18.5" cy="15.5" r="2.5"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    scale: '<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM2 16l3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    merge: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/>',
+    shuffle: '<path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4M2 6h1.9c1.5 0 2.9.9 3.6 2.2M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>',
+    down: '<polyline points="6 9 12 15 18 9"/>'
+  }
+  var icon = function (name, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS.music) + '</svg>' }
+
+  // ----- the words follow the source and the priority of the recipe (F106 REQ-03) -----
+  var WORDS = {
+    spotify: { top: ['mais populares', 'mais popular'], bottom: ['menos ouvidas', 'menos ouvida'] },
+    bea: { top: ['mais bem avaliadas', 'mais bem avaliada'], bottom: ['pior avaliadas', 'pior avaliada'] },
+    combined: { top: ['melhores', 'melhor'], bottom: ['piores', 'pior'] },
+    user: { top: ['primeiras do seu ranking', 'primeira do seu ranking'], bottom: ['últimas do seu ranking', 'última do seu ranking'] }
+  }
+  /** The owner's own words for the six questions of a recipe (MJRP, 2026-11-30): labels as he wrote them, never marked as a proposal. */
+  var Q = { source: 'Qual fonte de ranqueamento utilizar?', skip: 'Quantas faixas pular?', take: 'Quantas faixas selecionar?', grouping: 'Qual o agrupamento utilizar' }
+  var SOURCE_NAME = { spotify: T('ui.recipe.source.spotify.label'), bea: T('ui.recipe.source.bea.label'), combined: T('ui.recipe.source.combined.label'), user: 'A sua classificação' }
+  var CODE_BASE = { 'mjrp-balanced-cascade': 'combined', 'top-n-popular': 'spotify', 'top-n-acclaimed': 'bea', 'top-n-user': 'user' }
+
+  // ----- the catalog: the six recipes of the code, as the owner has them -----
+  var ORDER = ['mjrp-balanced-cascade', 'top-n-popular', 'top-n-acclaimed', 'deep-cuts', 'least-played', 'top-n-user']
+  var PUBLISHED = { 'deep-cuts': 'Deep cuts Spotify', 'top-n-user': 'As Melhores (Meu Ranking)' }
+  var GROUPINGS = [['by_album', 'disc'], ['flat_ranked', 'trending-up'], ['artist_rank', 'users'], ['ranked_interleave', 'merge'], ['shuffle', 'shuffle']]
+  var STRUCTURES = [['single', 'list-music'], ['multiple', 'grid'], ['auto', 'sparkles']]
+  var SOURCES = [['spotify', 'trending-up'], ['bea', 'award'], ['combined', 'scale']]
+  function recipeOf(id) {
+    var key = camel(id), def = D.definitions[id] ? clone(D.definitions[id]) : null
+    return { id: id, name: PUBLISHED[id] || T('blend.recipes.' + key + '.name'), description: T('blend.recipes.' + key + '.description'), badge: PT['blend.recipes.' + key + '.badge'] || T('ui.recipe.badgeDefault'),
+      look: D.codeLooks[id], shown: clone(D.shown[id]), definition: def, start: {} }
+  }
+  var baseOf = function (recipe) { return recipe.definition ? { source: recipe.definition.source, direction: recipe.definition.direction } : { source: CODE_BASE[recipe.id] || 'combined', direction: 'top' } }
+  var wordsOf = function (recipe) { var b = baseOf(recipe); return (WORDS[b.source] || WORDS.combined)[b.direction] }
+  var pillOf = function (recipe) { var b = baseOf(recipe); return 'p-' + ({ spotify: 'green', bea: 'rose' }[recipe.id === 'mjrp-balanced-cascade' ? '' : b.source] || recipe.look.color) }
+  /** models/recipeIngredients.js `skipRangeOf` and `skipRangeFor`. */
+  function skipRange(recipe, choices) {
+    var def = recipe.definition, own = def ? def.skip : 0, byTop = def ? Boolean(recipe.shown.trackCount) : true
+    return { min: own, max: Math.max(10, own + 5), take: byTop ? choices.trackCount : def.take }
+  }
+  /** `startsOf`: the owner's start, else the recipe's own value of what stands over its blocks. */
+  function startsOf(recipe) {
+    var def = recipe.definition, out = {}
+    if (recipe.shown.skip) out.skip = def ? def.skip : 0
+    if (recipe.shown.trackCount && def) out.trackCount = def.take
+    if (recipe.shown.rankingType && def && SOURCE_NAME[def.source] && def.source !== 'user') out.rankingType = def.source
+    for (var k in recipe.start) out[k] = recipe.start[k]
+    return out
+  }
+  var showsDuration = function (recipe, choices) { return Boolean(recipe.shown.duration) || (Boolean(recipe.shown.outputMode) && choices.outputMode !== 'single') }
+
+  // ----- the scenarios -----
+  var SCENARIOS = [
+    ['top', 'Do topo · Top Faixas por Popularidade no Spotify'],
+    ['bottom', 'Do fim · As menos ouvidas, com «quantas» e «pular» ligados no Painel'],
+    ['bottom5', 'Do fim · As menos ouvidas, o bloco pega 5 (começa em 5)'],
+    ['deep', 'Do topo, pulando · Deep cuts Spotify'],
+    ['bea', 'Do topo, pela crítica · Top Faixas Aclamadas no BestEverAlbums'],
+    ['user', 'Do topo, pelo ranking da pessoa · As Melhores (Meu Ranking)'],
+    ['ze', 'A recomendada · Playlists Equilibradas do Zé'],
+    ['adjusted', 'Temperos ajustados · dois fora do padrão da receita'],
+    ['fixed', 'Nada da base para ajustar · As menos ouvidas como nasce no código'],
+    ['noseason', 'Sem temperos · o dono desligou os três no Painel']
+  ]
+  var PICK = { top: 'top-n-popular', bottom: 'least-played', bottom5: 'least-played', deep: 'deep-cuts', bea: 'top-n-acclaimed', user: 'top-n-user', ze: 'mjrp-balanced-cascade', adjusted: 'top-n-popular', fixed: 'least-played', noseason: 'top-n-popular' }
+  var S
+  function choose(id) {
+    S.recipeId = id
+    var starts = startsOf(S.recipes[id])
+    for (var k in starts) S.choices[k] = starts[k]
+    if (!S.recipes[id].definition && S.recipes[id].shown.trackCount && S.recipes[id].start.trackCount === undefined) S.choices.trackCount = D.defaultChoices.trackCount
+    S.starts = clone(D.defaultChoices); for (var j in starts) S.starts[j] = starts[j] // where this recipe starts: what «ajustado» is measured against
+    S.open = false
+  }
+  function start(id) {
+    var recipes = {}
+    ORDER.forEach(function (rid) { recipes[rid] = recipeOf(rid) })
+    if (id === 'bottom' || id === 'bottom5') { recipes['least-played'].shown.trackCount = true; recipes['least-played'].shown.skip = true }
+    if (id === 'bottom5') recipes['least-played'].definition.take = 5
+    if (id === 'noseason') { recipes['top-n-popular'].shown.groupingStrategy = false; recipes['top-n-popular'].shown.outputMode = false }
+    S = { id: id, recipes: recipes, recommended: 'mjrp-balanced-cascade', choices: clone(D.defaultChoices), starts: null, open: false }
+    choose(PICK[id])
+    if (id === 'adjusted') { S.choices.groupingStrategy = 'flat_ranked'; S.choices.outputMode = 'multiple'; S.open = true }
+  }
+
+  // ----- the controls -----
+  function label(iconName, html, forId) { return '<' + (forId ? 'label for="' + forId + '"' : 'p') + ' class="ig-l">' + icon(iconName) + html + '</' + (forId ? 'label' : 'p') + '>' }
+  /** F106: the owner's question as the label, and under it the words of THIS recipe (its source and its priority: REQ-03). */
+  function ask(iconName, question, subHtml, forId) { return '<' + (forId ? 'label for="' + forId + '"' : 'p') + ' class="ig-l own' + (subHtml ? '' : ' alone') + '">' + icon(iconName) + esc(question) + '</' + (forId ? 'label' : 'p') + '>' + (subHtml ? '<p class="ig-s">' + subHtml + '</p>' : '') }
+  function topNumber(recipe) {
+    var bottom = baseOf(recipe).direction === 'bottom', das = 'das ' + wordsOf(recipe)[0], n = S.choices.trackCount
+    var head = NEW ? ask('music', Q.take, P('Quantas ' + esc(das) + ' por álbum')) : label('music', esc(T('ui.recipe.topNumber.label')))
+    return '<div data-ing="trackCount">' + head + '<div class="g5" role="group" aria-label="' + (NEW ? esc(Q.take) + ' Quantas ' + esc(das) + ' por álbum' : esc(T('ui.recipe.topNumber.label'))) + '">' +
+      [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (v) { return '<button type="button" class="ob" id="tc-' + v + '" aria-pressed="' + (n === v) + '" data-do="trackCount" data-v="' + v + '">' + (NEW && bottom ? v : esc(T('ui.recipe.topNumber.option', { n: v }))) + '</button>' }).join('') +
+      '</div>' + (NEW ? '' : '<p class="ig-h">' + esc(T('ui.recipe.topNumber.hint')) + '</p>') + '</div>'
+  }
+  /** The sentence under the slider of the skip, by the source and the priority (F106), with its singular and its zero. */
+  function skipSays(recipe, skip, take) {
+    var w = wordsOf(recipe), spot = baseOf(recipe).source === 'spotify' ? ' no Spotify' : ''
+    var takes = take === 1 ? 'pega a seguinte (a ' + (skip + 1) + 'ª)' : 'pega as ' + take + ' seguintes (da ' + (skip + 1) + 'ª à ' + (skip + take) + 'ª)'
+    if (skip === 0) return 'Não pula nenhuma: pega ' + (take === 1 ? 'a ' + w[1] : 'as ' + take + ' ' + w[0]) + ' de cada álbum' + spot + '.'
+    return 'Pula ' + (skip === 1 ? 'a ' + w[1] : 'as ' + skip + ' ' + w[0]) + ' de cada álbum' + spot + ' e ' + takes + '.'
+  }
+  /** What the slider of the skip says beside and under it: written again alone while the slider moves, so the slider keeps the drag. */
+  function skipParts(recipe) {
+    var range = skipRange(recipe, S.choices), base = baseOf(recipe), w = wordsOf(recipe)
+    var value = Math.min(Math.max(S.choices.skip, range.min), range.max), extra = value - range.min
+    var plain = !(base.source === 'spotify' && base.direction === 'top') ? 'Plain' : ''
+    var says = !NEW ? esc(T('ui.recipe.skip.says' + plain, { skip: value, take: range.take, first: value + 1, last: value + range.take })) : P(esc(skipSays(recipe, value, range.take)))
+    var cell = function (p) { return p <= value ? 'skipped' : p <= value + range.take ? 'taken' : 'rest' }
+    return {
+      num: '<span class="num" id="skip-num">' + value + '</span>' + (range.min > 0 ? '<small>' + esc(extra ? T('ui.recipe.skip.plus', { base: range.min, x: extra }) : T('ui.recipe.skip.base', { base: range.min })) + '</small>' : ''),
+      rest: '<p class="ig-h" id="skip-says" aria-live="polite">' + says + '</p><div class="strip" aria-hidden="true">' + [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].map(function (p) { return '<span class="' + cell(p) + '">' + p + '</span>' }).join('') + '</div>' +
+        '<div class="leg" aria-hidden="true"><span><i class="k1"></i>' + esc(T('ui.recipe.skip.skipped')) + '</span><span><i class="k2"></i>' + esc(T('ui.recipe.skip.taken')) + '</span><span><i class="k3"></i>' + esc(T('ui.recipe.skip.rest')) + '</span>' +
+        (NEW ? '<span>' + P('1 é a ' + esc(w[1]) + ' do álbum') + '</span>' : '') + '</div><p class="ig-h">' + esc(T('ui.recipe.skip.fewer')) + '</p>'
+    }
+  }
+  function skipControl(recipe) {
+    var range = skipRange(recipe, S.choices), base = baseOf(recipe), w = wordsOf(recipe), parts = skipParts(recipe)
+    var value = Math.min(Math.max(S.choices.skip, range.min), range.max)
+    var plain = !(base.source === 'spotify' && base.direction === 'top') ? 'Plain' : ''
+    var head = NEW ? ask('compass', Q.skip, P('Quantas das ' + esc(w[0]) + ' pular'), 'skip-slider') : label('compass', esc(T('ui.recipe.skip.label' + plain)), 'skip-slider')
+    return '<div data-ing="skip">' + head + '<div class="sl"><input type="range" id="skip-slider" min="' + range.min + '" max="' + range.max + '" step="1" value="' + value + '" aria-valuetext="' + esc(NEW ? skipSays(recipe, value, range.take) : T('ui.recipe.skip.valueText' + plain, { n: value })) + '" aria-describedby="skip-says" data-range="skip">' +
+      '<span class="numw" id="skip-numw">' + parts.num + '</span></div><div id="skip-rest">' + parts.rest + '</div></div>'
+  }
+  function grouping(recipe) {
+    var options = GROUPINGS.filter(function (g) { return !(recipe.definition && g[0] === 'shuffle') })
+    var name = NEW ? Q.grouping : T('ui.recipe.grouping.label')
+    return '<div data-ing="groupingStrategy">' + (NEW ? ask('layers', name) : label('layers', esc(name))) + '<div class="g4" role="group" aria-label="' + esc(name) + '">' + options.map(function (g) {
+      var key = 'ui.recipe.grouping.' + camel(g[0])
+      return '<button type="button" class="gb" id="gr-' + g[0] + '" aria-pressed="' + (S.choices.groupingStrategy === g[0]) + '" data-do="groupingStrategy" data-v="' + g[0] + '"><span>' + icon(g[1]) + '<b>' + esc(T(key + '.label')) + '</b></span><small>' + esc(T(key + '.description')) + '</small></button>'
+    }).join('') + '</div>' + (recipe.definition ? '<p class="ig-h">' + esc(T('ui.recipe.grouping.noShuffle')) + '</p>' : '') + '</div>'
+  }
+  function wide(kind, list, key, iconName, chosen, own) {
+    var name = own || T(key + '.label')
+    return '<div data-ing="' + kind + '">' + (own ? ask(iconName, name) : label(iconName, esc(name))) + '<div class="g3" role="group" aria-label="' + esc(name) + '">' + list.map(function (o) {
+      return '<button type="button" class="wb" id="' + kind + '-' + o[0] + '" aria-pressed="' + (chosen === o[0]) + '" data-do="' + kind + '" data-v="' + o[0] + '"><span class="sq">' + icon(o[1]) + '</span><span><b>' + esc(T(key + '.' + o[0] + '.label')) + '</b><small>' + esc(T(key + '.' + o[0] + '.description')) + '</small></span></button>'
+    }).join('') + '</div></div>'
+  }
+  var structure = function () { return wide('outputMode', STRUCTURES, 'ui.recipe.structure', 'grid', S.choices.outputMode) }
+  var source = function () { return wide('rankingType', SOURCES, 'ui.recipe.source', 'trending-up', S.choices.rankingType, NEW ? Q.source : null) }
+  function duration() {
+    var text = NEW ? P('Duração total de cada playlist (minutos)') : esc(T('ui.recipe.duration.label'))
+    return '<div data-ing="duration">' + label('clock', text, 'dur-slider') + '<div class="sl"><input type="range" id="dur-slider" min="30" max="180" step="5" value="' + S.choices.duration + '" aria-valuetext="' + S.choices.duration + ' minutos" data-range="duration">' +
+      '<span class="num" id="dur-num">' + esc(T('ui.recipe.duration.value', { minutes: S.choices.duration })) + '</span></div><p class="ig-h">' + esc(T('ui.recipe.duration.hint')) + '</p></div>'
+  }
+
+  // ----- step 3, today: one list, in today's order -----
+  function ingredientsToday(recipe) {
+    var sh = recipe.shown
+    return '<div class="igs">' + (sh.trackCount ? topNumber(recipe) : '') + (sh.skip ? skipControl(recipe) : '') + (sh.groupingStrategy ? grouping(recipe) : '') + (sh.outputMode ? structure() : '') +
+      (showsDuration(recipe, S.choices) ? duration() : '') + (sh.rankingType ? source() : '') + '</div>'
+  }
+
+  // ----- NEW (F106): the base is step 3, the adjustments are step 4 (MJRP, 2026-11-30: «não devem ser o mesmo passo») -----
+  var decLine = function (out) { return '<p class="dec"><b>' + P('A receita já decide:') + '</b>' + out.map(function (o) { return '<span><small>' + P(esc(o[0])) + '</small>' + P(esc(o[1])) + '</span>' }).join('') + '</p>' }
+  /** What of the base the recipe decides alone: one quiet line, so the four questions of the base are always answered on the screen. */
+  function decided(recipe) {
+    var sh = recipe.shown, base = baseOf(recipe), w = wordsOf(recipe), def = recipe.definition, out = []
+    if (!sh.rankingType) out.push(['Fonte', SOURCE_NAME[base.source] || 'Fonte própria'])
+    out.push(['Prioridade', (base.direction === 'top' ? 'Top' : 'Bottom') + ' (as ' + w[0] + ')'])
+    if (recipe.id === 'mjrp-balanced-cascade') out.push(['Seleciona', 'o que couber na duração de cada playlist'])
+    else {
+      if (!sh.skip) out.push(['Pula', def && def.skip > 0 ? def.skip + ' por álbum' : 'nenhuma'])
+      if (!sh.trackCount && def) out.push(['Seleciona', def.take + ' por álbum'])
+    }
+    return decLine(out)
+  }
+  function stepIngredients(recipe) {
+    var sh = recipe.shown
+    return '<p class="say">' + P('A base da receita: de onde vêm as faixas e quantas entram.') + '</p><div class="igs">' + decided(recipe) + (sh.rankingType ? source() : '') + (sh.skip ? skipControl(recipe) : '') + (sh.trackCount ? topNumber(recipe) : '') + '</div>'
+  }
+  function seasonings(recipe) {
+    var sh = recipe.shown, list = []
+    if (sh.groupingStrategy) list.push(grouping(recipe))
+    if (sh.outputMode) list.push(structure())
+    if (showsDuration(recipe, S.choices)) list.push(duration())
+    return list
+  }
+  /** The seasonings in words, and how many the person moved from where the recipe starts. */
+  function seasoningWords(recipe) {
+    var sh = recipe.shown, words = [], moved = 0
+    var add = function (key, word) { words.push('<b>' + esc(word) + '</b>'); if (S.choices[key] !== S.starts[key]) moved += 1 }
+    if (sh.groupingStrategy) add('groupingStrategy', T('ui.recipe.grouping.' + camel(S.choices.groupingStrategy) + '.label'))
+    if (sh.outputMode) add('outputMode', T('ui.recipe.structure.' + S.choices.outputMode + '.label'))
+    if (showsDuration(recipe, S.choices)) add('duration', S.choices.duration + ' min')
+    return { words: words, moved: moved }
+  }
+  function stepSeasonings(recipe) {
+    var seas = seasonings(recipe), sw = seasoningWords(recipe)
+    var say = '<p class="say">' + P('Opcionais: começam no padrão da receita. Se você não mexer, nada muda.') + '</p>'
+    var fixed = decLine([['Duração das faixas', 'Qualquer']])
+    if (!seas.length) return say + '<div class="igs">' + fixed + '<p class="none">' + P('Esta receita não tem outros temperos para ajustar.') + '</p></div>'
+    // option A, and a step with one seasoning only (folding one control saves nothing): open
+    if (MODE === 'a' || seas.length === 1) return say + '<div class="igs">' + fixed + seas.join('') + '</div>'
+    var tag = sw.moved ? '<span class="tag on">' + P(sw.moved === 1 ? '1 ajustado' : sw.moved + ' ajustados') + '</span>' : '<span class="tag">' + P('no padrão da receita') + '</span>'
+    return say + '<button type="button" class="fold" id="fold" aria-expanded="' + S.open + '"' + (S.open ? ' aria-controls="fold-b"' : '') + ' data-do="fold">' +
+      '<span class="ft">' + P(S.open ? 'Fechar temperos' : 'Ajustar temperos') + '</span><span class="fv">' + sw.words.join(' · ') + '</span>' + tag + icon('down', 'chev') + '</button>' +
+      (S.open ? '<div class="igs fold-b" id="fold-b">' + fixed + seas.join('') + '</div>' : '')
+  }
+
+  // ----- the page -----
+  function heading(iconName, title, step) { return '<div class="hd"><span class="ic">' + icon(iconName) + '</span><h2>' + title + '</h2><span class="bdg">' + esc(T('blend.step', { n: step })) + '</span></div>' }
+  function stepper() {
+    var steps = NEW ? [['mix', 'disc'], ['recipe', 'file'], ['ingredients', 'list'], ['seasonings', 'layers'], ['blend', 'sparkles']] : [['mix', 'disc'], ['recipe', 'file'], ['ingredients', 'list'], ['blend', 'sparkles']]
+    var last = steps.length - 1
+    return '<div class="stp' + (NEW ? ' five' : '') + '">' + steps.map(function (s, i) {
+      var done = i < last, now = i === last
+      return '<div class="stp-s' + (done ? ' done' : now ? ' now' : '') + '"><div class="stp-m"><i>' + (done ? '✓' : icon(s[1])) + '</i><span>' + (s[0] === 'seasonings' ? P('Temperos') : esc(T('blend.stepper.' + s[0]))) + '</span></div>' + (i < last ? '<div class="stp-l' + (done ? ' done' : '') + '"></div>' : '') + '</div>'
+    }).join('') + '</div>'
+  }
+  function cards() {
+    return '<div class="cards">' + ORDER.map(function (id) {
+      var r = S.recipes[id], rec = S.recommended === id, sel = S.recipeId === id
+      return '<button type="button" class="rc' + (sel ? ' sel' : rec ? ' rec' : '') + '" id="rc-' + id + '" aria-pressed="' + sel + '" data-do="recipe" data-v="' + id + '">' + (rec ? '<span class="rc-top">' + esc(T('ui.recipe.recommended')) + '</span>' : '') +
+        '<span class="rc-ic g-' + r.look.color + '">' + icon(r.look.icon) + '</span><h4>' + esc(r.name) + '</h4><span class="rc-pill ' + pillOf(r) + '">' + esc(r.badge) + '</span><p>' + esc(r.description) + '</p></button>'
+    }).join('') + '</div>'
+  }
+  var NAME = { ref: 'Referência · a tela de Mistura de hoje', a: 'Opção A · Temperos num passo próprio, aberto', b: 'Opção B · Temperos num passo próprio, dobrado em «Ajustar temperos»' }
+  var SERIES = 'Rock dos anos 90'
+  function render(focusId) {
+    var recipe = S.recipes[S.recipeId], active = document.activeElement, keep = focusId || (active && active.id) || null
+    var mode = S.choices.outputMode, skipOn = recipe.shown.skip
+    var settings = skipOn ? T('blend.summary.settingsSkip', { duration: S.choices.duration, skip: S.choices.skip, mode: mode }) : T('blend.summary.settings', { duration: S.choices.duration, mode: mode })
+    var note = skipOn ? T('blend.bar.readySkip', { recipe: recipe.name, skip: S.choices.skip, duration: S.choices.duration }) : T('blend.bar.ready', { recipe: recipe.name, duration: S.choices.duration })
+    var strip = '<div class="proto"><b>' + NAME[MODE] + '</b><label>Cenário <select id="scn">' + SCENARIOS.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === S.id ? ' selected' : '') + '>' + s[1] + '</option>' }).join('') + '</select></label>' +
+      '<span>' + (NEW ? 'Textos e receitas reais; a série é de exemplo. <u>Sublinhado tracejado</u>: texto proposto pelo agente, à espera do MJRP.' : 'A tela de hoje, redesenhada com os textos e as regras do código; a série é de exemplo.') + '</span></div>'
+    document.getElementById('app').innerHTML = strip + '<main class="bl"><div class="bl-head"><div class="t"><span aria-hidden="true">🍹</span><h1>' + esc(T('blend.title')) + '</h1></div><p class="motto">' + esc(T('blend.motto')) + '</p>' + stepper() + '</div>' +
+      '<section class="glass">' + heading('disc', esc(T('blend.step1.title')), 1) + '<div class="srs">' + icon('disc') + '<span><b>' + SERIES + '</b><small>' + D.series.length + ' álbuns · série de exemplo</small></span></div></section>' +
+      '<section class="glass">' + heading('file', esc(T('blend.step2.title')), 2) + cards() + '</section>' +
+      '<section class="glass" id="step3">' + heading('list', esc(T('blend.step3.title')), 3) + (NEW ? stepIngredients(recipe) : ingredientsToday(recipe)) + '</section>' +
+      (NEW ? '<section class="glass" id="step4">' + heading('layers', P('Ajuste os Seus Temperos'), 4) + stepSeasonings(recipe) + '</section>' : '') +
+      '<section class="glass go">' + heading('sparkles', esc(T('blend.step4.title')), NEW ? 5 : 4) + '<p class="sum">' + esc(T('blend.summary.using')) + ' <b>' + esc(recipe.name) + '</b> ' + esc(T('blend.summary.on')) + ' <b>' + SERIES + '</b> ' + esc(settings) + '</p>' +
+      '<button type="button" class="go-btn" data-do="go">' + esc(T(mode === 'multiple' ? 'blend.generate.multiple' : 'blend.generate.one')) + '</button></section></main>' +
+      '<div class="bar"><p>' + esc(note) + '</p><button type="button" data-do="go">' + esc(T('blend.bar.button')) + '</button></div>'
+    if (keep) { var el = document.getElementById(keep); if (el) el.focus({ preventScroll: true }) }
+  }
+  document.addEventListener('click', function (event) {
+    var el = event.target.closest('[data-do]'); if (!el) return
+    var act = el.dataset.do, v = el.dataset.v
+    if (act === 'recipe') choose(v)
+    else if (act === 'trackCount') S.choices.trackCount = Number(v)
+    else if (act === 'fold') S.open = !S.open
+    else if (act === 'go') return
+    else S.choices[act] = v
+    render(el.id)
+  })
+  // a slider keeps the focus and its place: only what it says is written again
+  document.addEventListener('input', function (event) {
+    var el = event.target, key = el.dataset.range
+    if (!key) return
+    S.choices[key] = Number(el.value)
+    if (key === 'duration') document.getElementById('dur-num').textContent = T('ui.recipe.duration.value', { minutes: S.choices.duration })
+    else { var parts = skipParts(S.recipes[S.recipeId]); document.getElementById('skip-numw').innerHTML = parts.num; document.getElementById('skip-rest').innerHTML = parts.rest }
+  })
+  document.addEventListener('change', function (event) {
+    if (event.target.dataset.range) { render(event.target.id); return } // the slider let go: the summary and the bar follow
+    if (event.target.id === 'scn') location.hash = 's=' + event.target.value + (document.body.classList.contains('bare') ? '&bare=1' : '')
+  })
+  function boot() {
+    var args = {}; location.hash.replace(/^#/, '').split('&').forEach(function (pair) { var kv = pair.split('='); if (kv[0]) args[kv[0]] = kv[1] || '1' })
+    document.body.classList.toggle('bare', Boolean(args.bare))
+    start(SCENARIOS.some(function (s) { return s[0] === args.s }) ? args.s : 'top'); render(); window.scrollTo(0, 0)
+    // the comparator opens each frame at the step this round is about
+    var at = args.at && document.getElementById(args.at); if (at) window.scrollTo(0, at.getBoundingClientRect().top + window.scrollY - 12)
+  }
+  window.addEventListener('hashchange', boot)
+  boot()
+})()
+</script>
+</body>
+</html>

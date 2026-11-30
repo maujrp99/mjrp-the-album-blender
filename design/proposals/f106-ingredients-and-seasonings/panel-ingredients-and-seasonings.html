@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="pt-BR" data-mode="c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel · base e ajuste</title>
+<meta name="description" content="F106 · O Painel: a regra «base e ajuste» em negrito no cabeçalho de Receitas da Mistura, e «Configurar» e o construtor de blocos nos dois grupos, sobre as abas aprovadas da F103.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+ * F103 · the screen of a recipe, with the settings apart from the texts (mjrp-designing-ui, one design round). One stylesheet for the
+ * four files the build writes (reference-today, option-a, option-b, option-c): the kit's shell as approved in F100 (ui/admin-kit/kit.css
+ * under public/css/admin-skin.css), today's rules of the recipes copied by the build from admin-skin.css (the mark below), the site's
+ * recipe card, and the patterns this round ADDS, marked NEW (F103) and listed in docs/specs/design-system.md, pending the MJRP's approval.
+ */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:#0a0a0c;color:#fff;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+[hidden]{display:none!important}
+[data-admin-skin]{
+  --ak-bg:#0a0a0c; --ak-panel:#101014; --ak-panel-2:#1c1c22; --ak-fg:#ffffff; --ak-soft:#a0a0a8; --ak-line:rgba(255,255,255,.18);
+  --ak-accent:#f97316; --ak-accent-fg:#0b0b0b; --ak-accent-soft:rgba(249,115,22,.18);
+  --ak-ok:#4ade80; --ak-ok-soft:rgba(74,222,128,.14); --ak-warn:#fca5a5; --ak-warn-soft:rgba(220,38,38,.14);
+  --ak-err:#f87171; --ak-err-soft:rgba(220,38,38,.16); --ak-new:#fb923c; --ak-new-soft:rgba(249,115,22,.16);
+  --ak-preview-bg:#000000; --ak-preview-fg:#ffffff; --ak-swatch-line:rgba(255,255,255,.32);
+  --ak-display:"Syne",system-ui,sans-serif; --ak-sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --ak-mono:ui-monospace,SFMono-Regular,Menlo,monospace; --ak-radius:12px;
+  background:var(--ak-bg);color:var(--ak-fg);font:400 14px/1.5 var(--ak-sans)
+}
+[data-admin-skin] button{color:var(--ak-fg)}
+[data-admin-skin] :focus-visible{outline:2px solid var(--ak-accent);outline-offset:2px}
+.ak-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* the prototype's own strip (hidden with bare=1) */
+.proto{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:8px 16px;background:#000;border-bottom:1px solid rgba(255,255,255,.18);font:13px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#a0a0a8}
+.proto b{color:#fff}
+.proto label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%}
+.proto select{min-height:44px;max-width:100%;padding:0 10px;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:#16161a;color:#fff}
+.proto u,u.pp{text-decoration:underline dashed;text-decoration-color:#a0a0a8;text-underline-offset:3px}
+.bare .proto{display:none}
+
+/* ===== the kit's shell (kit.css under the Painel's skin, as F100 approved it) ===== */
+.ak{position:relative;display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.ak-side{position:sticky;top:0;align-self:start;display:flex;flex-direction:column;gap:12px;height:100vh;overflow:auto;padding:14px 10px;background:var(--ak-panel);border-right:1px solid var(--ak-line)}
+.ak-logo{display:grid;gap:1px;padding:2px 8px 6px}
+.ak-logo b{font:600 18px var(--ak-display)}
+.ak-logo small{font:500 10px var(--ak-mono);color:var(--ak-soft)}
+.ak-group{padding:0 8px 2px;font:700 10px var(--ak-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ak-soft)}
+.ak-nav{display:grid;gap:2px}
+.ak-nav a,.ak-nav span.off{display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;border-radius:var(--ak-radius);font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer;color:var(--ak-fg)}
+.ak-nav a:hover{background:var(--ak-panel-2)}
+.ak-nav a[aria-current="page"]{background:var(--ak-accent-soft);box-shadow:inset 3px 0 0 var(--ak-accent)}
+.ak-nav span.off{color:var(--ak-soft);cursor:default}
+.ak-side-end{margin-top:auto;display:grid;gap:2px;border-top:1px solid var(--ak-line);padding-top:8px}
+.ak-side-end a{display:flex;align-items:center;min-height:40px;padding:6px 10px;border-radius:var(--ak-radius);font-weight:600;font-size:13.5px;cursor:pointer}
+.ak-who{display:flex;align-items:center;gap:10px;padding:4px 10px 8px}
+.ak-who small{display:block;color:var(--ak-soft);font-size:12px}
+.ak-avatar{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:var(--ak-accent);color:var(--ak-accent-fg);font:700 13px var(--ak-display)}
+.ak-main{display:flex;flex-direction:column;min-width:0}
+.ak-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 16px;background:var(--ak-panel);border-bottom:1px solid var(--ak-line)}
+.ak-top h1{flex:1 1 320px;min-width:0;font:600 20px/1.2 var(--ak-display)}
+.ak-top h1 small{display:block;margin-top:2px;font:500 11px/1.45 var(--ak-mono);color:var(--ak-soft);max-width:92ch}
+.ak-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 12px;background:transparent;border:1px solid var(--ak-line);border-radius:var(--ak-radius);font-size:13px;font-weight:700;text-decoration:none;color:var(--ak-fg)}
+.ak-btn:hover{background:var(--ak-panel-2)}
+[data-admin-skin] .ak-btn.pri{background:var(--ak-accent);color:var(--ak-accent-fg);border-color:var(--ak-accent)}
+.ak-btn:disabled{opacity:.5;cursor:not-allowed}
+.ak-menu-btn{display:none}
+.ak-pad{display:flex;flex-direction:column;gap:14px;width:100%;max-width:1180px;margin:0 auto;padding:16px}
+.ak-notice{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:var(--ak-radius);font-size:13.5px;background:var(--ak-panel-2)}
+.ak-notice.err{background:var(--ak-err-soft);color:var(--ak-err)}
+.ak-notice .ak-btn{color:inherit;border-color:currentColor;min-height:44px;margin-left:auto}
+.ak-input{width:100%;min-height:44px;padding:8px 12px;background:var(--ak-bg);border:1px solid var(--ak-line);border-radius:calc(var(--ak-radius) - 2px);color:var(--ak-fg);font-size:14px}
+.ak-input[aria-invalid="true"]{border-color:var(--ak-err)}
+select.ak-input{appearance:auto}
+.ak-input:disabled{opacity:.55;cursor:not-allowed}
+.ak-hint{font-size:12.5px;color:var(--ak-soft);margin:0}
+.ak-hint b{color:var(--ak-fg)}
+.ak-lb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:12.5px;font-weight:700}
+.ak-badge{display:inline-block;padding:0 7px;border-radius:999px;font:700 10.5px/18px var(--ak-mono);background:var(--ak-panel-2);color:var(--ak-soft);border:1px solid var(--ak-line);white-space:nowrap}
+.ak-badge.accent{background:var(--ak-accent-soft);color:var(--ak-fg);border-color:transparent}
+.ak-badge.warn{background:var(--ak-warn-soft);color:var(--ak-warn);border-color:transparent}
+.ak-badge.new{background:var(--ak-new-soft);color:var(--ak-new);border-color:transparent}
+.ak-badge.err{background:var(--ak-err-soft);color:var(--ak-err);border-color:transparent}
+.ak-num{flex:none;display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;background:var(--ak-accent-soft);color:var(--ak-fg);font:700 12px var(--ak-mono)}
+.ak-err-t{font-size:12px;font-weight:700;color:var(--ak-err);margin:0}
+.ak-where{display:grid;gap:6px;padding:12px;background:var(--ak-preview-bg);color:var(--ak-preview-fg);border-radius:var(--ak-radius);font-size:13px}
+.ak-where>b{font:700 10px var(--ak-mono);letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.ak-switch{display:inline-flex;align-items:center;gap:8px;padding:0;background:transparent;border:0;font-size:12.5px;font-weight:700}
+.ak-switch i{position:relative;width:36px;height:20px;border-radius:999px;background:var(--ak-line);transition:background .2s}
+.ak-switch i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--ak-fg);transition:transform .2s}
+.ak-switch[aria-checked="true"] i{background:var(--ak-accent)}
+.ak-switch[aria-checked="true"] i::after{transform:translateX(16px);background:var(--ak-accent-fg)}
+.ak-icon{display:inline-grid;place-items:center;width:30px;height:30px;padding:0;background:transparent;border:1px solid transparent;border-radius:calc(var(--ak-radius) - 4px);font-size:14px}
+.ak-icon:hover:not(:disabled){border-color:var(--ak-line);background:var(--ak-panel-2)}
+.ak-icon:disabled{opacity:.35;cursor:not-allowed}
+/* the Painel's own pieces the recipes use (admin-skin.css .cms-*) */
+.cms-soft{color:var(--ak-soft)}
+.cms-site{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;margin:0}
+.cms-site b{color:var(--ak-fg)}
+.cms-head{display:grid;gap:4px}
+.cms-head h1{font:700 28px/1.15 var(--ak-display)}
+.cms-head p{color:var(--ak-soft);max-width:62ch}
+.cms-bar{display:flex;align-items:center;gap:8px 12px}
+.cms-bar-info{text-align:right;font-size:12.5px}
+.cms-bar.has .cms-bar-info b{color:var(--ak-accent)}
+.cms-bar.bad .cms-bar-info b{color:var(--ak-err)}
+.cms-acts{display:flex;flex-wrap:wrap;gap:8px}
+.cms-msg{display:grid;gap:8px;padding:12px 14px;border-radius:var(--ak-radius);background:var(--ak-panel-2);font-size:13.5px}
+.cms-msg ul{margin:0;padding-left:18px}
+.cms-msg.conf{border:1px solid var(--ak-accent)}
+.cms-msg.ok{background:var(--ak-ok-soft);color:var(--ak-ok)}
+.cms-msg .ak-btn{min-height:44px}
+
+/* ===== the site's recipe card (ui/recipe/RecipeCards.tsx + models/recipeLooks.js), as «Como fica na tela de Mistura» draws it ===== */
+.rc{position:relative;display:block;width:100%;padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);text-align:left;font-family:var(--ak-display)}
+.rc.rec{border-color:rgba(251,191,36,.4);background:linear-gradient(135deg,rgba(120,53,15,.1),rgba(124,45,18,.05));margin-top:8px}
+.rc-top{position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:2px 8px;font-size:10px;font-weight:700;border-radius:999px;background:#fbbf24;color:#000;white-space:nowrap}
+.rc-icw{display:flex;justify-content:center;margin-bottom:12px}
+.rc-ic{width:48px;height:48px;margin:0 auto 8px;border-radius:12px;display:grid;place-items:center;box-shadow:0 10px 15px -3px rgba(0,0,0,.4);color:#fff}
+.rc-ic .i{width:24px;height:24px}
+.rc h4{font:700 16px/1.3 var(--ak-display);margin:0 0 4px;overflow-wrap:anywhere}
+.rc.rec h4{color:#fbbf24}
+.rc-pill{display:inline-block;max-width:100%;padding:2px 8px;font-size:10px;border-radius:999px;margin-bottom:8px;font-weight:700;overflow-wrap:anywhere}
+.rc p{margin:0;font-size:11px;line-height:1.35;color:#a0a0a8;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.g-amber{background:linear-gradient(135deg,#fbbf24,#f97316)} .g-green{background:linear-gradient(135deg,#22c55e,#059669)} .g-rose{background:linear-gradient(135deg,#f43f5e,#f97316)}
+.g-sky{background:linear-gradient(135deg,#0ea5e9,#2563eb)} .g-violet{background:linear-gradient(135deg,#8b5cf6,#c026d3)} .g-teal{background:linear-gradient(135deg,#0d9488,#0e7490)}
+.g-fire{background:linear-gradient(135deg,#f97316,#dc2626)} .g-gray{background:linear-gradient(135deg,#6b7280,#4b5563)}
+.p-amber{background:rgba(251,191,36,.2);color:#fbbf24} .p-green{background:rgba(34,197,94,.2);color:#4ade80} .p-rose{background:rgba(244,63,94,.2);color:#fb7185}
+.p-sky{background:rgba(14,165,233,.2);color:#38bdf8} .p-violet{background:rgba(139,92,246,.2);color:#c4b5fd} .p-teal{background:rgba(13,148,136,.2);color:#5eead4}
+.p-fire{background:rgba(249,115,22,.2);color:#fb923c} .p-gray{background:rgba(107,114,128,.2);color:#9ca3af}
+
+/* ===== today's recipes (public/css/admin-skin.css, copied by the build) ===== */
+.rcp-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rcp-row { border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); transition: box-shadow .15s, background-color .3s; }
+.rcp-row.off { border-style: dashed; background: var(--ak-bg); }
+.rcp-row.off .rcp-row-t b, .rcp-row.off .rcp-pos { color: var(--ak-soft); }
+.rcp-row.moved { background: var(--ak-accent-soft); }
+.rcp-row.over { box-shadow: inset 0 3px 0 var(--ak-accent); }
+.rcp-row.open { border-color: var(--ak-accent); }
+.rcp-row-h { display: flex; align-items: center; gap: 8px; padding: 8px 10px; }
+.rcp-ctl { display: contents; }
+.rcp-grip { display: grid; place-items: center; width: 24px; height: 44px; color: var(--ak-soft); cursor: grab; touch-action: none; }
+.rcp-ord { display: inline-flex; gap: 2px; }
+.rcp-ord .ak-icon, .rcp-stp .ak-icon { min-width: 44px; min-height: 44px; border-color: var(--ak-line); }
+.rcp-pos { min-width: 28px; font: 700 15px var(--ak-mono); color: color-mix(in srgb, var(--ak-accent) 70%, var(--ak-fg)); text-align: center; }
+.rcp-ico { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: #fff; }
+.rcp-row-t { flex: 1 1 200px; min-width: 0; }
+.rcp-row-t b { display: block; font: 600 16px/1.3 var(--ak-display); }
+.rcp-row-t small { display: block; font-size: 12px; color: var(--ak-soft); }
+.rcp-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+.ak-badge.rcp-hid { border: 1px dashed var(--ak-soft); background: transparent; color: var(--ak-fg); }
+.ak-badge.rcp-new { background: var(--ak-new-soft); color: var(--ak-new); border-color: transparent; }
+.rcp-acts { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-left: auto; }
+.rcp-acts .ak-switch { min-height: 44px; padding: 0 4px; }
+.rcp-star { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border: 1px solid var(--ak-line); border-radius: calc(var(--ak-radius) - 4px); background: transparent; }
+[data-admin-skin="albumblender"] .rcp-star { font: 700 12.5px var(--ak-sans); }
+[data-admin-skin="albumblender"] .rcp-star[aria-pressed="true"] { background: #fbbf24; border-color: #fbbf24; color: #0b0b0b; }
+.rcp-star:disabled { opacity: .4; cursor: not-allowed; }
+.rcp-said { min-height: 20px; margin: 2px 2px 0; font-size: 13px; color: var(--ak-soft); }
+.rcp-body { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(260px, 1fr); gap: 16px; padding: 12px 14px 16px; border-top: 1px solid var(--ak-line); }
+.rcp-col { display: grid; gap: 14px; min-width: 0; align-content: start; }
+.rcp-side { display: grid; gap: 10px; align-content: start; }
+.rcp-fset { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.rcp-fset > legend { margin-bottom: 8px; padding: 0; font: 600 15px var(--ak-display); }
+.rcp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rcp-fld { display: grid; gap: 5px; min-width: 0; }
+.rcp-fld textarea.ak-input { min-height: 68px; resize: vertical; line-height: 1.45; }
+.rcp-sws { display: flex; flex-wrap: wrap; gap: 6px; }
+.rcp-sw-c { width: 44px; height: 44px; padding: 0; border: 2px solid transparent; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ak-swatch-line); }
+.rcp-sw-c[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--ak-accent); }
+.rcp-sw-i { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ak-line); border-radius: 10px; background: var(--ak-panel-2); }
+.rcp-sw-i[aria-checked="true"] { border-color: var(--ak-accent); background: var(--ak-accent-soft); box-shadow: 0 0 0 1px var(--ak-accent); }
+.rcp-ig { display: grid; gap: 6px; }
+.rcp-igr { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 8px; align-items: center; padding: 6px 10px; border: 1px solid var(--ak-line); border-radius: 10px; background: var(--ak-panel-2); }
+.rcp-igr.dim { opacity: .6; }
+.rcp-ck { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13.5px; }
+.rcp-ck input { width: 18px; height: 18px; accent-color: var(--ak-accent); }
+.rcp-ck small { display: block; color: var(--ak-soft); font-size: 12px; }
+.rcp-blocksum { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--ak-panel-2); }
+.rcp-where { justify-items: stretch; }
+.rcp-mini { max-width: 260px; }
+.rcp-mini > div { grid-template-columns: minmax(0, 1fr); }
+.rcp-addrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.rcp-later { display: grid; gap: 8px; padding: 14px; border: 1px dashed var(--ak-line); border-radius: var(--ak-radius); color: var(--ak-soft); }
+.rcp-later h3 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--ak-fg); font: 600 16px var(--ak-display); }
+.rcp-later h3 svg { color: var(--ak-new); }
+.rcp-later p { margin: 0; }
+/* the builder: the numbered blocks at the left, the preview on a sample album at the right */
+.rcp-builder { display: grid; gap: 14px; }
+.rcp-crumb { margin: 0; font-size: 13px; color: var(--ak-soft); }
+.rcp-crumb button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--ak-fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--ak-accent); text-underline-offset: 3px; }
+.rcp-bld { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+.rcp-blk { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
+.rcp-blk.bad { border-color: var(--ak-err); }
+.rcp-blk-h { display: flex; align-items: flex-start; gap: 10px; }
+.rcp-blk-h b { display: block; font: 600 16px/1.25 var(--ak-display); }
+.rcp-blk-h p { margin: 2px 0 0; font-size: 12.5px; color: var(--ak-soft); }
+.rcp-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rcp-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; border: 1px solid var(--ak-line); border-radius: 999px; background: none; }
+[data-admin-skin="albumblender"] .rcp-chip { font-weight: 600; font-size: 13.5px; }
+[data-admin-skin="albumblender"] .rcp-chip[aria-pressed="true"] { background: var(--ak-accent); color: var(--ak-accent-fg); border-color: var(--ak-accent); }
+.rcp-chip:disabled { opacity: .45; cursor: not-allowed; }
+.rcp-seg { display: inline-flex; flex-wrap: wrap; overflow: hidden; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.rcp-seg button { min-height: 44px; padding: 4px 14px; border: 0; background: transparent; }
+[data-admin-skin="albumblender"] .rcp-seg button { font-weight: 700; font-size: 13.5px; }
+[data-admin-skin="albumblender"] .rcp-seg button[aria-pressed="true"] { background: var(--ak-accent); color: var(--ak-accent-fg); }
+.rcp-stp { display: inline-flex; align-items: center; gap: 8px; }
+.rcp-num { width: 5.5ch; min-height: 44px; box-sizing: content-box; padding: 0 8px; text-align: center; font: 700 22px var(--ak-display); color: inherit; background: transparent; border: 1px solid var(--ak-line); border-radius: 8px; }
+.rcp-num[aria-invalid="true"] { border-color: var(--ak-err); }
+.rcp-sec { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--ak-soft); }
+.rcp-rng .rcp-num { flex: none; font-size: 15px; }
+.rcp-rng { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.rcp-rng-l { flex-basis: 100%; font-size: 13px; font-weight: 600; }
+.rcp-rng input { flex: 1; min-height: 44px; accent-color: var(--ak-accent); }
+.rcp-rng output { min-width: 120px; font-weight: 700; }
+.rcp-fixed { padding: 10px 12px; border: 1px dashed var(--ak-line); border-radius: 10px; font-size: 13px; color: var(--ak-soft); }
+.rcp-fixed b { color: var(--ak-fg); }
+.rcp-pv { position: sticky; top: 8px; display: grid; gap: 8px; padding: 14px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
+.rcp-pv h3 { font: 600 17px var(--ak-display); }
+.rcp-pvguide { margin: 0; padding: 8px 10px; border-left: 3px solid var(--ak-accent); border-radius: 0 8px 8px 0; background: var(--ak-panel-2); font-size: 12.5px; color: var(--ak-soft); }
+.rcp-pvguide b { color: var(--ak-fg); }
+.rcp-pvsum { margin: 0; font-size: 14px; }
+.rcp-pvsum b { font: 700 18px var(--ak-display); }
+.rcp-pvcount { display: flex; flex-wrap: wrap; gap: 6px; }
+.rcp-pvtotal { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--ak-accent-soft); font-size: 13px; }
+.rcp-pvtotal b { font: 700 16px var(--ak-display); }
+.rcp-pvalbum { display: grid; gap: 6px; padding-top: 10px; border-top: 1px solid var(--ak-line); }
+.rcp-pvalbum h4 { font: 600 14.5px var(--ak-display); }
+.rcp-pvlist { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.rcp-pvr { display: grid; grid-template-columns: 26px minmax(0, 1fr) 64px max-content; gap: 8px; align-items: center; padding: 6px 8px; border-radius: 8px; font-size: 13px; }
+.rcp-pvr .n { color: var(--ak-soft); font: 700 12px var(--ak-mono); text-align: right; }
+.rcp-pvr .tt { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rcp-pvr .tt small { margin-left: 6px; color: var(--ak-soft); font-size: 11.5px; }
+.rcp-pvr .b { height: 6px; overflow: hidden; border-radius: 3px; background: var(--ak-panel-2); }
+.rcp-pvr .b i { display: block; height: 100%; background: var(--ak-soft); }
+.rcp-pvr .v { justify-self: end; }
+.rcp-pvr .v .ak-badge { white-space: nowrap; }
+.rcp-pvr.in { background: var(--ak-accent-soft); }
+.rcp-pvr.in .tt { font-weight: 700; }
+.rcp-pvr.in .b i { background: var(--ak-accent); }
+.rcp-pvr.skip .tt, .rcp-pvr.out .tt { color: var(--ak-soft); }
+.rcp-pvr.skip .tt { text-decoration: line-through; }
+.rcp-pvr.nodata .tt, .rcp-pvr.short .tt { color: var(--ak-soft); font-style: italic; }
+.rcp-bact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 12px 14px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
+.rcp-bact p { flex: 1 1 260px; margin: 0; font-size: 13px; color: var(--ak-soft); }
+.rcp-row button:focus-visible, .rcp-builder button:focus-visible, .rcp-builder .ak-input:focus-visible { outline: 2px solid var(--ak-accent); outline-offset: 2px; }
+@media (max-width: 860px) {
+    .rcp-row-h { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: start; column-gap: 8px; }
+    .rcp-ctl { display: flex; flex-direction: column; align-items: center; gap: 4px; grid-row: span 2; }
+    .rcp-ord { flex-direction: column; }
+    .rcp-acts { grid-column: 2 / -1; justify-content: flex-start; margin-left: 0; }
+    .rcp-body, .rcp-bld, .rcp-two, .rcp-igr { grid-template-columns: minmax(0, 1fr); }
+    .rcp-pv { position: static; }
+    .rcp-pvr { grid-template-columns: 22px minmax(0, 1fr) max-content; }
+    .rcp-pvr .b { display: none; }
+}
+.rcp-pvr.long .tt{color:var(--ak-soft);font-style:italic}
+
+/* ===== NEW (F103) ===== */
+/* a group of the recipe: «Ingredientes» or «Texto e aparência». A titled panel: the name in Syne, one line that says what is in it,
+   and at the right what it holds now (how many ingredients are on view) and its marks (changed, an error) */
+.rcp-grp{display:grid;min-width:0;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-bg);scroll-margin-top:84px}
+.rcp-grp-h{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 14px;border-bottom:1px solid var(--ak-line);border-radius:var(--ak-radius) var(--ak-radius) 0 0;background:var(--ak-panel-2)}
+.rcp-grp-h h3{font:600 17px/1.25 var(--ak-display);overflow-wrap:anywhere}
+.rcp-grp-h p{flex:1 1 220px;font-size:12.5px;color:var(--ak-soft)}
+.rcp-marks{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.rcp-grp-b{display:grid;gap:14px;padding:14px;min-width:0}
+.rcp-grp-b.split{grid-template-columns:minmax(0,1fr) minmax(240px,300px);align-items:start}
+.rcp-grp.bad{border-color:var(--ak-err)}
+.rcp-g-side{display:grid;gap:10px;align-content:start;min-width:0}
+.rcp-g-main{display:grid;gap:14px;min-width:0;align-content:start}
+/* the open recipe: the two groups */
+.rcp-open{display:grid;gap:14px;padding:12px 14px 16px;border-top:1px solid var(--ak-line)}
+.rcp-open.cols{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+/* option B: in half the width the two languages go one above the other, so a name shows whole */
+.rcp-open.cols .rcp-two,.rcp-bhalf .rcp-two{grid-template-columns:minmax(0,1fr)}
+/* the ingredients in two columns when the group has the width of the page */
+.rcp-ig.two{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.rcp-igr.locked{border-style:dashed;background:transparent}
+.rcp-igr.locked .rcp-ck>span{color:var(--ak-soft)}
+/* an ingredient that is off is not a locked one: its name stays at full strength, only where it starts waits */
+.rcp-igr.is-off{background:transparent}
+.rcp-igr.is-off .rcp-ck>span{color:var(--ak-soft)}
+[data-new] .rcp-two{align-items:start}
+[data-new] .rcp-two>.rcp-fset{align-content:start}
+.rcp-igr .rcp-ck small.lock{display:flex;align-items:center;gap:4px;color:var(--ak-warn)}
+.rcp-igr .rcp-ck small.lock .i{width:12px;height:12px}
+.rcp-igr .rcp-ck>span{min-width:0}
+.rcp-ck input{flex:none}
+.rcp-st{display:grid;gap:3px;min-width:0}
+.rcp-st>span{font:700 10px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ak-soft)}
+.rcp-lockn{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px dashed var(--ak-warn);border-radius:10px;font-size:13px;color:var(--ak-warn)}
+.rcp-lockn .i{margin-top:2px}
+.rcp-sub{font:600 14.5px var(--ak-display)}
+.rcp-blocks{display:grid;gap:8px;min-width:0}
+/* F104: why a recipe has no «Duplicar» */
+.rcp-row-t small.rcp-nodup{margin-top:4px;color:var(--ak-soft)}
+/* a text field with its count and its limit */
+.rcp-cnt{justify-self:end;font:500 11px var(--ak-mono);color:var(--ak-soft)}
+.rcp-cnt.over{color:var(--ak-err);font-weight:700}
+.rcp-lang{font:700 10.5px var(--ak-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ak-soft)}
+/* option A: the way to each group, at the top of the open recipe */
+.rcp-jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:12.5px;color:var(--ak-soft)}
+.rcp-jump a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--ak-line);border-radius:999px;font-weight:700;font-size:13px;color:var(--ak-fg);cursor:pointer;text-decoration:none}
+.rcp-jump a:hover{background:var(--ak-panel-2)}
+/* option C: the two groups as tabs; the dot says the tab has a change not saved, the red mark that it has an error */
+.rcp-tabs{display:flex;gap:0;border-bottom:1px solid var(--ak-line)}
+.rcp-tab{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 16px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;font:600 15px var(--ak-display);color:var(--ak-soft)}
+[data-admin-skin] .rcp-tab{color:var(--ak-soft)}
+.rcp-tab:hover{background:var(--ak-panel-2)}
+[data-admin-skin] .rcp-tab[aria-selected="true"]{color:var(--ak-fg);border-bottom-color:var(--ak-accent)}
+.rcp-tab .dot{width:8px;height:8px;border-radius:50%;background:var(--ak-accent)}
+.rcp-tab .ak-badge{font-family:var(--ak-mono)}
+.rcp-tabp{display:grid;gap:14px;min-width:0}
+.rcp-tabsay{font-size:12.5px;color:var(--ak-soft)}
+/* the builder with the two groups */
+.rcp-bcols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:16px;align-items:start}
+.rcp-bhalf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.rcp-pvkeep{position:sticky;top:104px;z-index:2;display:grid;gap:6px;padding:10px 12px;border:1px solid var(--ak-accent);border-radius:10px;background:var(--ak-panel)}
+.rcp-pvkeep .rcp-pvtotal{padding:0;background:none}
+.rcp-pv.in-grp{position:sticky;top:104px;border:0;padding:0;background:none}
+.rcp-pv.flow{position:static}
+.rcp-bact .ak-btn{min-height:44px}
+.rcp-bact .rcp-lnk,.ak-notice .rcp-lnk{min-height:44px;padding:0 4px;border:0;background:none;font-weight:700;text-decoration:underline;text-underline-offset:3px;color:inherit}
+.rcp-toast{position:fixed;left:50%;bottom:18px;z-index:40;transform:translateX(-50%);max-width:calc(100vw - 32px);padding:10px 14px;border-radius:12px;background:#fff;color:#0b0b0b;font-size:13px;font-weight:600}
+
+/* ===== the phone and the narrow window (the kit's 960 px rule; the recipes' own 860 px rule is in today's block) ===== */
+@media (max-width:960px){
+  .ak{grid-template-columns:minmax(0,1fr)}
+  .ak-side{position:fixed;inset:0 auto 0 0;z-index:20;width:min(300px,86vw);height:100dvh;transform:translateX(-102%);transition:transform .2s}
+  .ak.drawer .ak-side{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.6)}
+  .ak-nav a,.ak-side-end a{min-height:44px}
+  .ak-menu-btn{display:inline-flex;min-height:44px}
+  .ak-top{padding:8px 12px}
+  .ak-top h1{flex:1 1 0;font-size:18px}
+  .ak-top h1 small{display:none}
+  .ak-top .cms-bar{flex:1 1 100%;justify-content:space-between}
+  .ak-top .cms-bar-info{text-align:left}
+  .ak-top .ak-btn,.rcp-row .ak-btn,.rcp-addrow .ak-btn,.rcp-later .ak-btn{min-height:44px}
+  .ak-pad{padding:12px}
+  .cms-head h1{font-size:22px}
+}
+@media (max-width:860px){
+  .rcp-open{padding:10px 10px 14px}
+  .rcp-open.cols,.rcp-grp-b.split,.rcp-ig.two,.rcp-bcols,.rcp-bhalf{grid-template-columns:minmax(0,1fr)}
+  .rcp-grp-b{padding:12px}
+  .rcp-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rcp-tab{justify-content:center;padding:0 6px;font-size:14px;text-align:center}
+  .rcp-pv.in-grp{position:static}
+  .rcp-pvkeep{top:122px}
+  .rcp-grp{scroll-margin-top:126px}
+  .rcp-grp-b.split>.rcp-g-side{order:-1}
+  .rcp-cnt{font-size:12px}
+  .rcp-sw-c,.rcp-sw-i{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){ .ak-side,.ak-switch i,.ak-switch i::after,.rcp-row{transition:none} }
+
+/* ===== NEW (F106) · «base e ajuste»: the rule in the head of the section, and the two groups inside «Ingredientes e temperos» ===== */
+/* the rule: the band under the bar of the section, same panel, in bold; it scrolls away with the page (the bar stays) */
+.rcp-rule{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px 20px;align-items:start;padding:12px 16px 14px;background:var(--ak-panel);border-bottom:1px solid var(--ak-line)}
+.rcp-rule p{font-size:14px;line-height:1.5;max-width:60ch}
+.rcp-rule strong{font-weight:700;color:var(--ak-fg)}
+.rcp-rule em{font-style:normal;color:var(--ak-new)}
+.rcp-rule-k{font:700 12px/21px var(--ak-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--ak-soft);white-space:nowrap}
+/* the two groups of the tab: four questions each, in the order of the rule */
+.rcp-sgs{display:grid;gap:14px;min-width:0}
+.rcp-sgs.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.rcp-sg{display:grid;gap:8px;min-width:0;padding:12px;border:1px solid var(--ak-line);border-radius:var(--ak-radius);background:var(--ak-bg)}
+.rcp-sgh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.rcp-sgh h3{font:700 16px/1.3 var(--ak-display)}
+.rcp-sgh p{flex:1 1 100%;font-size:12.5px;line-height:1.45;color:var(--ak-soft)}
+.rcp-sgh.blk{padding:6px 2px 0}
+.rcp-sgh.blk:not(:first-child){margin-top:10px;padding-top:16px;border-top:1px solid var(--ak-line)}
+/* a question the person never adjusts: no box to tick and no select, the value in words */
+.rcp-igr.fixed{background:transparent;border-style:dashed}
+.rcp-fx{display:flex;align-items:center;min-height:44px;font-size:13.5px}
+.rcp-fx small{display:block;color:var(--ak-soft);font-size:12px}
+.rcp-fxv{font-weight:600;font-size:13.5px;text-align:right}
+.rcp-blocksum.two{display:grid;gap:8px}
+.rcp-blocksum.two>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rcp-blocksum.two b{font:600 12.5px var(--ak-display);min-width:96px}
+.rcp-len{font-size:13.5px}
+.rcp-len b{font-weight:700}
+@media (min-width:861px){ .rcp-sgs .rcp-igr{grid-template-columns:minmax(0,1fr) 224px} }
+.rcp-later-s{font-size:12.5px;line-height:1.5;color:var(--ak-soft);padding:0 2px}
+.rcp-later-s b{color:var(--ak-fg);font-weight:600}
+@media (max-width:960px){
+  .rcp-rule{grid-template-columns:minmax(0,1fr);padding:10px 12px 12px}
+}
+@media (max-width:860px){
+  .rcp-sgs.two{grid-template-columns:minmax(0,1fr)}
+  .rcp-fxv{text-align:left}
+  .rcp-tab{min-height:52px;line-height:1.2}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.DATA = {"codeLooks":{"mjrp-balanced-cascade":{"color":"amber","icon":"sparkles"},"top-n-popular":{"color":"green","icon":"trending-up"},"top-n-acclaimed":{"color":"rose","icon":"award"},"top-n-user":{"color":"sky","icon":"user"},"deep-cuts":{"color":"violet","icon":"compass"},"least-played":{"color":"teal","icon":"trending-down"}},"shown":{"mjrp-balanced-cascade":{"duration":true,"outputMode":false,"rankingType":true,"groupingStrategy":false},"top-n-popular":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":true},"top-n-acclaimed":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":true},"top-n-user":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":true},"deep-cuts":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":false,"noShuffle":true,"skip":true},"least-played":{"groupingStrategy":true,"outputMode":true,"duration":false,"rankingType":false,"trackCount":false,"noShuffle":true}},"defaultChoices":{"duration":60,"outputMode":"auto","groupingStrategy":"by_album","rankingType":"combined","trackCount":3,"skip":3},"definitions":{"deep-cuts":{"source":"spotify","direction":"top","skip":3,"take":3,"minSeconds":0,"maxSeconds":0,"grouping":"by_album"},"least-played":{"source":"spotify","direction":"bottom","skip":0,"take":3,"minSeconds":0,"maxSeconds":0,"grouping":"by_album"}},"series":[{"id":"okc","name":"OK Computer · Radiohead (1997)","tracks":[["Airbag","4:44",62],["Paranoid Android","6:27",74],["Subterranean Homesick Alien","4:27",58],["Exit Music (For a Film)","4:24",70],["Let Down","4:59",76],["Karma Police","4:21",82],["Fitter Happier","1:57",45],["Electioneering","3:50",50],["Climbing Up the Walls","4:45",55],["No Surprises","3:48",80],["Lucky","4:19",56],["The Tourist","5:24",54]]},{"id":"vu","name":"The Velvet Underground & Nico (1967)","tracks":[["Sunday Morning","2:56",72],["I'm Waiting for the Man","4:39",66],["Femme Fatale","2:38",60],["Venus in Furs","5:12",68],["Run Run Run","4:22",45],["All Tomorrow's Parties","6:00",50],["Heroin","7:12",58],["There She Goes Again","2:41",42],["I'll Be Your Mirror","2:14",48],["The Black Angel's Death Song","3:11",33],["European Son","7:46",null]]},{"id":"wywh","name":"Wish You Were Here · Pink Floyd (1975)","tracks":[["Shine On You Crazy Diamond (Parts I–V)","13:32",71],["Welcome to the Machine","7:31",64],["Have a Cigar","5:08",60],["Wish You Were Here","5:34",84],["Shine On You Crazy Diamond (Parts VI–IX)","12:22",52]]}],"pt":{"admin.title":"Admin","admin.nav.label":"Seções do admin","admin.nav.texts":"Textos","admin.nav.switches":"Funções","admin.nav.recipes":"Receitas da Mistura","admin.nav.crate":"Caixa","admin.crate.title":"Caixa do The Album Blender","admin.crate.lead":"Os álbuns que a página de entrada mostra: na caixa, no computador, e na fileira do celular. Escolha os álbuns, o lado e a ordem. Salvar põe no ar na hora, depois de você confirmar o que vai.","admin.crate.source.label":"O que a página de entrada mostra","admin.crate.source.published":"a caixa publicada aqui","admin.crate.source.fixed":"o conjunto fixo do código (nada foi publicado ainda)","admin.crate.source.mend":"o conjunto fixo do código: a caixa publicada não passa na conferência. Salvar o que está aqui conserta.","admin.crate.side.a":"Lado A","admin.crate.side.b":"Lado B","admin.crate.side.hint.a":"O primeiro é o álbum da frente quando a página abre.","admin.crate.side.hint.b":"O primeiro é o álbum da frente depois que a caixa vira.","admin.crate.count.one":"{count} álbum","admin.crate.count.other":"{count} álbuns","admin.crate.limits":"de {min} a {max}","admin.crate.few":"O {side} precisa de pelo menos {min} álbuns (até {max}). Adicione um, ou traga um do outro lado.","admin.crate.many":"O {side} tem no máximo {max} álbuns (pelo menos {min}). Tire um, ou mande um para o outro lado.","admin.crate.full":"O {side} está cheio ({max} álbuns): não entra mais nenhum até um sair.","admin.crate.up":"Subir","admin.crate.down":"Descer","admin.crate.toSide.a":"Para o lado A","admin.crate.toSide.b":"Para o lado B","admin.crate.remove":"Tirar","admin.crate.add.title":"Adicionar um álbum","admin.crate.add.label":"Álbum ou artista, ou o link de um álbum no Apple Music","admin.crate.add.search":"Buscar","admin.crate.add.results":"Álbuns encontrados no Apple Music","admin.crate.add.busy":"Buscando no Apple Music…","admin.crate.add.none":"Nenhum álbum encontrado. Tente o nome do artista, ou cole o link do álbum no Apple Music.","admin.crate.add.failed":"A busca não funcionou: {reason}.","admin.crate.add.reason.session":"a sua sessão acabou; entre de novo","admin.crate.add.reason.notAdmin":"esta conta não é administradora","admin.crate.add.reason.notConfigured":"o servidor ainda não tem uma chave do Apple Music que funcione","admin.crate.add.reason.service":"o Apple Music não respondeu","admin.crate.add.reason.tooMany":"muitas buscas em pouco tempo; espere um minuto e tente de novo","admin.crate.add.reason.invalid":"o servidor não aceitou esta busca","admin.crate.add.reason.notALink":"este endereço não é de um álbum do Apple Music","admin.crate.add.to.a":"Adicionar ao lado A","admin.crate.add.to.b":"Adicionar ao lado B","admin.crate.add.inCrate":"já está na caixa","admin.crate.bar.unsaved":"A caixa tem mudanças não salvas","admin.crate.bar.savedHint":"A página de entrada mostra a caixa como você vê aqui. Salvar põe no ar na hora.","admin.crate.bar.invalid":"um lado está fora dos limites: acerte para salvar","admin.crate.confirm.title":"A caixa vai ao ar agora: {a} no lado A, {b} no lado B.","admin.crate.confirm.added.one":"{count} álbum entra: {names}","admin.crate.confirm.added.other":"{count} álbuns entram: {names}","admin.crate.confirm.removed.one":"{count} álbum sai: {names}","admin.crate.confirm.removed.other":"{count} álbuns saem: {names}","admin.crate.confirm.moved":"A ordem ou o lado dos álbuns que ficam muda.","admin.crate.confirm.note":"Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.","admin.crate.confirm.same":"Os álbuns, os lados e a ordem são os que a página já mostra.","admin.crate.saved":"Salvo e no ar: a caixa da página de entrada.","admin.crate.conflict.title":"A caixa mudou noutro aparelho seu depois que você abriu esta página.","admin.crate.conflict.theirs":"A outra caixa (já no ar) tem {a} no lado A e {b} no lado B.","admin.recipes.title":"Receitas da Mistura","admin.recipes.lead":"As receitas que a tela de Mistura oferece: quais aparecem, em que ordem, qual é a recomendada, como cada uma se parece e com que ingredientes começa. Salvar põe no ar na hora, depois de você confirmar o que vai.","admin.recipes.source.label":"O que a tela de Mistura mostra","admin.recipes.source.published":"as receitas publicadas aqui","admin.recipes.source.code":"as receitas do código","admin.recipes.source.codeNote":"nada publicado ainda: a tela é igual à de hoje","admin.recipes.source.failed":"as receitas do código (a reserva)","admin.recipes.source.failedTag":"não foi possível ler: o banco não respondeu","admin.recipes.source.failedNote":"A lista abaixo é a do código, não a publicada. Salvar publica esta lista; se você não mexer, nada muda na tela de Mistura.","admin.recipes.source.bad":"as receitas do código: a lista publicada não passa na conferência. Salvar o que está aqui conserta.","admin.recipes.list":"Receitas, na ordem da tela de Mistura","admin.recipes.grip":"Arraste para mudar a ordem","admin.recipes.up":"Subir {name}","admin.recipes.down":"Descer {name}","admin.recipes.noName":"(sem nome)","admin.recipes.kind.code":"do código","admin.recipes.kind.blocks":"de blocos","admin.recipes.tag.recommended":"★ recomendada","admin.recipes.tag.hidden":"escondida","admin.recipes.tag.new":"nova · não salva","admin.recipes.shows":"{name} aparece na tela de Mistura","admin.recipes.on":"Aparece","admin.recipes.off":"Escondida","admin.recipes.recommend":"Recomendar","admin.recipes.recommended":"Recomendada","admin.recipes.recommendHidden":"Mostre a receita antes de recomendá-la","admin.recipes.configure":"Configurar","admin.recipes.close":"Fechar","admin.recipes.duplicate":"Duplicar","admin.recipes.duplicateOf":"Duplicar {name}","admin.recipes.duplicateNo":"Não dá para duplicar: esta receita não é feita de blocos.","admin.recipes.duplicateFull":"A lista já tem o máximo de {max} receitas.","admin.recipes.removeCopy":"Tirar a cópia","admin.recipes.removeCopyOf":"Tirar a cópia {name}","admin.recipes.removeCopyHeld":"Recomende outra receita antes de tirar esta cópia.","admin.recipes.said.removed":"{name} saiu da lista: a cópia ainda não tinha sido salva.","admin.recipes.said.duplicated":"{name} foi duplicada: a cópia está logo abaixo, escondida. Salve a lista para guardá-la.","admin.recipes.guard":"A recomendada não pode sumir da tela de Mistura. Recomende outra receita antes de esconder esta.","admin.recipes.said.moved":"{name} foi para o {place}º lugar.","admin.recipes.said.shown":"{name} aparece na tela de Mistura.","admin.recipes.said.hidden":"{name} está escondida: não aparece na tela de Mistura.","admin.recipes.said.recommended":"{name} é a recomendada: só ela traz o selo na tela de Mistura.","admin.recipes.said.discarded":"As mudanças foram descartadas.","admin.recipes.said.added":"{name} entrou no fim da lista, escondida. Ligue-a e salve para aparecer na tela de Mistura.","admin.recipes.said.blocks":"Os blocos de {name} mudaram. Salve a lista para pôr no ar.","admin.recipes.config.texts":"Nome, descrição e selo","admin.recipes.config.textsHint":"Numa receita do código, o texto que você não mudar continua o do dicionário do site.","admin.recipes.config.look":"Aparência","admin.recipes.config.ingredients":"Ingredientes que a pessoa vê, e onde cada um começa","admin.recipes.config.blocks":"Os blocos","admin.recipes.config.editBlocks":"Mudar os blocos","admin.recipes.config.codeRecipe":"Receita do código: o que ela escolhe não muda aqui, só como aparece.","admin.recipes.config.where":"Como fica na tela de Mistura","admin.recipes.config.visible":"Aparece na tela de Mistura.","admin.recipes.config.invisible":"Escondida: não aparece na tela de Mistura.","admin.recipes.config.isRecommended":"É a recomendada.","admin.recipes.field.name.pt":"Nome em português","admin.recipes.field.description.pt":"Descrição em português","admin.recipes.field.badge.pt":"Selo em português","admin.recipes.field.name.en":"Nome em inglês","admin.recipes.field.description.en":"Descrição em inglês","admin.recipes.field.badge.en":"Selo em inglês","admin.recipes.color":"Cor","admin.recipes.icon":"Ícone","admin.recipes.closedList":"lista fechada","admin.recipes.colors.amber":"Âmbar","admin.recipes.colors.green":"Verde","admin.recipes.colors.rose":"Rosa","admin.recipes.colors.sky":"Azul","admin.recipes.colors.violet":"Violeta","admin.recipes.colors.teal":"Água","admin.recipes.colors.fire":"Fogo","admin.recipes.colors.gray":"Cinza","admin.recipes.icons.sparkles":"Brilho","admin.recipes.icons.trending-up":"Sobe","admin.recipes.icons.award":"Prêmio","admin.recipes.icons.user":"Pessoa","admin.recipes.icons.compass":"Bússola","admin.recipes.icons.trending-down":"Desce","admin.recipes.icons.disc":"Álbum","admin.recipes.icons.music":"Nota","admin.recipes.icons.headphones":"Fones","admin.recipes.icons.flame":"Chama","admin.recipes.ingredient.trackCount":"Quantas por álbum (Top nº)","admin.recipes.ingredient.skip":"Quantas das mais populares pular (deslizador)","admin.recipes.ingredient.groupingStrategy":"Agrupamento das faixas","admin.recipes.ingredient.outputMode":"Estrutura da playlist","admin.recipes.ingredient.duration":"Duração alvo","admin.recipes.ingredient.rankingType":"Fonte do ranking","admin.recipes.ingredient.startsAt":"Começa em: {name}","admin.recipes.ingredient.blocked.locked":"esta receita não pula faixas","admin.recipes.option.top":"Top {n}","admin.recipes.option.skip":"pular {n}","admin.recipes.option.minutes":"{n} min","admin.recipes.add":"Nova receita, de blocos","admin.recipes.addHint":"Uma receita nova nasce escondida. Receita não se apaga: só se esconde.","admin.recipes.later.title":"Criar algoritmo próprio com IA","admin.recipes.later.body":"Você cria, com ajuda de IA, a fonte do ranking de uma receita, como a sua equilibrada, sem depender do Spotify nem do BestEverAlbums. Ela passa por testes e pela prévia antes de você ligá-la.","admin.recipes.later.button":"Criar uma fonte do ranking","admin.recipes.bar.unsaved.one":"{count} mudança não salva","admin.recipes.bar.unsaved.other":"{count} mudanças não salvas","admin.recipes.confirm.title":"As receitas vão ao ar agora, na tela de Mistura:","admin.recipes.confirm.visible.one":"Aparece {count}: {names}.","admin.recipes.confirm.visible.other":"Aparecem {count}, nesta ordem: {names}.","admin.recipes.confirm.hidden":"Escondidas: {names}.","admin.recipes.confirm.recommended":"A recomendada: {name}.","admin.recipes.confirm.note":"Quem abrir a tela de Mistura a partir de agora vê esta lista. Uma playlist guardada nunca muda de faixas. Para voltar atrás, você muda de novo e salva.","admin.recipes.confirm.go":"Pôr no ar","admin.recipes.saved":"Salvo e no ar: as receitas da tela de Mistura.","admin.recipes.conflict.title":"As receitas mudaram noutro aparelho seu depois que você abriu esta página.","admin.recipes.conflict.theirs":"A outra lista (já no ar) mostra {count} receitas; a recomendada é {name}.","admin.recipes.copyMark":" (cópia)","admin.recipes.builder.crumb":"Receitas da Mistura","admin.recipes.builder.newTitle":"Nova receita, de blocos","admin.recipes.builder.editTitle":"Os blocos de {name}","admin.recipes.builder.editCrumb":"{name} · os blocos","admin.recipes.builder.lead":"Você escolhe os blocos; um motor só, fixo e testado, faz o resto. Nada de código. A prévia mostra, num álbum de exemplo, o que a receita faria.","admin.recipes.builder.startFrom":"Começar de:","admin.recipes.builder.blank":"Em branco","admin.recipes.builder.copyOf":"Uma cópia de {name}","admin.recipes.builder.source":"Fonte do ranking","admin.recipes.builder.sourceHint":"o que ordena as faixas de cada álbum","admin.recipes.builder.sources.spotify":"Popularidade no Spotify","admin.recipes.builder.sources.bea":"Escolha da crítica (BestEverAlbums)","admin.recipes.builder.sources.combined":"Combinada","admin.recipes.builder.sources.user":"Minha classificação","admin.recipes.builder.sources.own":"Fonte própria","admin.recipes.builder.direction":"De onde começar","admin.recipes.builder.directionHint":"do topo da lista ou do fim","admin.recipes.builder.top":"Do topo (as mais)","admin.recipes.builder.bottom":"Do fim (as menos)","admin.recipes.builder.skip":"Pular, em cada álbum","admin.recipes.builder.skipHint":"quantas deixar passar antes de pegar","admin.recipes.builder.take":"Pegar, em cada álbum","admin.recipes.builder.takeHint":"quantas entram depois das puladas","admin.recipes.builder.less":"{name}: menos","admin.recipes.builder.more":"{name}: mais","admin.recipes.builder.seconds":"segundos","admin.recipes.builder.inSeconds":"{name}, em segundos","admin.recipes.builder.short":"Tirar as faixas curtas e as longas","admin.recipes.builder.shortHint":"faixas fora destas durações não entram; o campo ao lado aceita qualquer número de segundos","admin.recipes.builder.shortLabel":"Tirar faixas mais curtas que …","admin.recipes.builder.shortNone":"nenhuma","admin.recipes.builder.shortUnder":"menos de {time}","admin.recipes.builder.grouping":"Agrupamento","admin.recipes.builder.groupingHint":"como as faixas escolhidas se juntam na playlist","admin.recipes.builder.noShuffle":"Sem «Aleatório»: a mesma receita e os mesmos álbuns dão sempre as mesmas faixas.","admin.recipes.builder.fixedTitle":"Sempre, em toda receita de blocos:","admin.recipes.builder.fixed":"uma faixa sem dado fica fora (nunca conta, nem como a menos ouvida); no empate, desempata a outra fonte (o Spotify ou o BestEverAlbums) e depois a ordem da faixa no álbum.","admin.recipes.builder.names":"Nome, descrição, selo e aparência","admin.recipes.builder.namesHint":"como a pessoa vê a receita, nos dois idiomas","admin.recipes.builder.noName":"Dê um nome à receita, em pelo menos um idioma. Sem nome, ela não entra na lista.","admin.recipes.builder.preview":"O que esta série daria","admin.recipes.builder.previewLabel":"Prévia numa série de exemplo","admin.recipes.builder.howToRead":"Como ler:","admin.recipes.builder.guide":"a receita roda numa série, não num álbum: aqui, uma série de exemplo com {count} álbuns. Em cada álbum, as faixas na ordem em que a receita as lê, com a popularidade de 0 a 100. Os álbuns e as faixas são reais; a popularidade é um número de exemplo, inventado.","admin.recipes.builder.guideOther":"O exemplo só tem a popularidade no Spotify: com outra fonte, a ordem real muda.","admin.recipes.builder.outOfBounds":"A prévia volta quando a duração máxima passar da mínima.","admin.recipes.builder.enter.one":"{count} faixa entra","admin.recipes.builder.enter.other":"{count} faixas entram","admin.recipes.builder.fromAlbum":"deste álbum:","admin.recipes.builder.none":"nenhuma. Pule menos ou pegue mais.","admin.recipes.builder.count.in":"{count} entram","admin.recipes.builder.count.skip":"{count} puladas","admin.recipes.builder.count.out":"{count} de fora","admin.recipes.builder.count.nodata":"{count} sem dado","admin.recipes.builder.count.short":"{count} curtas demais","admin.recipes.builder.row.in":"entra","admin.recipes.builder.row.skip":"pulada","admin.recipes.builder.row.out":"fica de fora","admin.recipes.builder.row.nodata":"sem dado","admin.recipes.builder.row.short":"curta demais","admin.recipes.builder.long":"Tirar faixas mais longas que …","admin.recipes.builder.longLabel":"Duração máxima","admin.recipes.builder.longOver":"mais de {time}","admin.recipes.builder.crossed":"A duração máxima ({max}) precisa passar da mínima ({min}): aumente a máxima, ou diminua a mínima.","admin.recipes.builder.total.one":"A playlist que sai: {count} faixa · {time}","admin.recipes.builder.total.other":"A playlist que sai: {count} faixas · {time}","admin.recipes.builder.totalOf":"dos {count} álbuns da série","admin.recipes.builder.count.long":"{count} longas demais","admin.recipes.builder.row.long":"longa demais","admin.recipes.builder.keep":"Guardar os blocos","admin.recipes.builder.put":"Pôr na lista, escondida","admin.recipes.builder.cancel":"Cancelar","admin.recipes.builder.keepNote":"A mudança vai ao ar quando você salvar a lista. Uma playlist guardada nunca muda de faixas.","admin.recipes.builder.putNote":"Ela nasce escondida: aparece na tela de Mistura só quando você a liga e salva a lista.","admin.who.you":"Você","admin.who.role":"superadministrador","admin.texts.title":"Textos","admin.texts.lead":"Ache a tela pela área, veja o inglês e o português lado a lado e mude o que quiser. Salvar põe no ar na hora, depois de você confirmar o que vai.","admin.texts.screens":"Tela","admin.texts.search":"Achar pela palavra que aparece na tela","admin.texts.onlyPending":"Só os que aguardam você ({count})","admin.texts.bulk.one":"{count} texto em português desta tela aguarda você.","admin.texts.bulk.other":"{count} textos em português desta tela aguardam você.","admin.texts.approveSelected":"Aprovar os selecionados ({count})","admin.texts.approveScreen":"Aprovar todos desta tela","admin.texts.approveOne":"Aprovar o português","admin.texts.select":"Selecionar {key}","admin.texts.edit":"Editar","admin.texts.close":"Fechar","admin.texts.area.app":"Telas do app","admin.texts.area.export":"Exportar","admin.texts.area.common":"Em todas as telas","admin.texts.area.panel":"O Painel","admin.texts.area.new":"novo","admin.texts.legend.count":"à direita, quantos textos a tela tem","admin.texts.legend.waiting":"quantos aguardam você","admin.texts.legend.found":"à direita, quantos textos a lista de agora achou em cada tela","admin.texts.head.texts.one":"{count} texto","admin.texts.head.texts.other":"{count} textos","admin.texts.head.waiting.one":"{count} aguarda você","admin.texts.head.waiting.other":"{count} aguardam você","admin.texts.sum.search.one":"{count} texto com «{query}»","admin.texts.sum.search.other":"{count} textos com «{query}»","admin.texts.sum.waiting.one":"{count} texto aguarda você","admin.texts.sum.waiting.other":"{count} textos aguardam você","admin.texts.sum.screens.one":"em {count} tela","admin.texts.sum.screens.other":"em {count} telas","admin.texts.group.of":"{shown} de {total}","admin.texts.group.open":"Abrir a tela","admin.texts.more":"Ver mais {count} · faltam {rest}","admin.texts.pick":"Tela · {area}","admin.texts.sheet":"Escolha a tela","admin.texts.owned.tag":"muda em {screen}","admin.texts.owned.open":"Abrir {screen} →","admin.texts.note.shell":"Oito textos daqui têm tela própria no Painel: o nome do app ({identity}), o título da aba ({tab}) e os cinco nomes do menu ({menu}). Aparecem aqui para a busca achar; mudam lá.","admin.texts.note.panelMenu":"Os rótulos e as dicas da tela {menu} do Painel. Os nomes do menu do app estão em {frame}.","admin.texts.note.panelTexts":"Os textos desta tela que você está usando: os nomes das telas, a busca, as etiquetas e os avisos.","admin.lang.en":"Inglês","admin.lang.pt":"Português","admin.tag.pending":"aguardando você","admin.tag.unsaved":"não salvo","admin.tag.live":"no ar","admin.tag.rich":"texto corrido · editor rico","admin.tag.orphan":"órfão","admin.tag.rejected":"recusado pela versão atual","admin.orphan.note":"Esta chave deixou de existir no código: o site não a mostra. Ela fica aqui até você tirá-la no console.","admin.empty.pending.title":"Nada aguardando você.","admin.empty.pending.body":"Todos os textos em português já foram aprovados.","admin.empty.pending.showAll":"Mostrar todos os textos","admin.empty.search.title":"Nenhum texto com «{query}».","admin.empty.search.body":"A busca olha o inglês, o português e a chave, em todas as telas.","admin.empty.search.clear":"Limpar a busca","admin.bar.saved":"Tudo salvo","admin.bar.savedHint":"O site está como você vê aqui. Salvar põe no ar na hora.","admin.bar.unsaved.one":"{count} mudança não salva","admin.bar.unsaved.other":"{count} mudanças não salvas","admin.bar.unsavedHint":"salvar põe no ar","admin.bar.save":"Salvar","admin.bar.discard":"Descartar","admin.confirm.label":"Confirmar","admin.confirm.title.one":"{count} texto vai ao ar agora.","admin.confirm.title.other":"{count} textos vão ao ar agora.","admin.confirm.more":"e mais {count}","admin.confirm.note":"Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.","admin.confirm.go":"Salvar e pôr no ar","admin.confirm.back":"Voltar","admin.save.saving":"Salvando… o site continua no ar com a versão de agora.","admin.save.saved.one":"Salvo e no ar: {count} texto.","admin.save.saved.other":"Salvo e no ar: {count} textos.","admin.save.approved.one":"Aprovado e no ar: {count} texto em português.","admin.save.approved.other":"Aprovados e no ar: {count} textos em português.","admin.save.failed":"Não salvou: {reason} Nada mudou no site, e as suas mudanças continuam aqui.","admin.save.retry":"Tentar de novo","admin.save.reason.network":"o banco não respondeu.","admin.save.reason.rules":"o banco recusou: as regras ainda não aceitam esta gravação (um campo novo, ou um texto fora do formato).","admin.save.reason.session":"a sua sessão acabou; entre de novo.","admin.save.reason.other":"a gravação falhou ({detail}).","admin.save.invalid.one":"Não salvou: {count} texto não passa na conferência. Conserte e salve de novo.","admin.save.invalid.other":"Não salvou: {count} textos não passam na conferência. Conserte e salve de novo.","admin.conflict.title":"Este texto mudou noutro aparelho seu depois que você abriu esta página.","admin.conflict.loaded":"Como estava","admin.conflict.other":"A outra mudança (já no ar)","admin.conflict.yours":"A sua","admin.conflict.mine":"Salvar a minha","admin.conflict.theirs":"Ficar com a outra","admin.conflict.codeText":"(o texto do código)","admin.noPermission.title":"Sem permissão.","admin.noPermission.body":"Esta conta não tem o registro de administrador, então nada pode ser salvo aqui. O registro é criado uma vez, no console do Firebase.","admin.read.reading":"Lendo o que está publicado…","admin.read.failed":"Não foi possível ler o que está publicado. Nada pode ser editado até a leitura funcionar.","admin.read.retry":"Ler de novo","admin.site.label":"O que o site mostra","admin.site.reading":"lendo o que está publicado…","admin.site.unread":"não foi possível ler: {why}","admin.site.why.timeout":"o banco demorou mais de 3 segundos","admin.site.why.failed":"o banco não respondeu","admin.site.why.bad_document":"o documento publicado não está no formato que o site conhece","admin.site.none":"ainda não há nada publicado neste idioma","admin.site.published":"publicado (vindo do banco)","admin.site.copy":"cópia (guardada neste navegador, até 30 dias)","admin.site.code":"código (a reserva)","admin.site.rejected.one":"{count} texto recusado pela versão atual","admin.site.rejected.other":"{count} textos recusados pela versão atual","admin.invalid.empty":"O texto não pode ficar vazio.","admin.invalid.placeholders":"Precisa ter os mesmos {marcadores} do inglês.","admin.invalid.markup":"Não pode ter \u003c nem >.","admin.invalid.too_long":"Passa de 3 vezes o tamanho do inglês.","admin.invalid.rich_unreadable":"A formatação não pôde ser lida.","admin.invalid.link_not_allowed":"Um link precisa ser https, e-mail ou uma página do site.","admin.invalid.line_break":"Este texto tem uma linha só.","admin.invalid.not_text":"Isto não é um texto.","admin.invalid.unknown_key":"A chave deixou de existir no código.","admin.warning.long":"Bem mais longo que o inglês: confira se cabe na tela.","admin.translate.reason.notConfigured":"o serviço de tradução ainda não está configurado no servidor (falta a chave dele)","admin.translate.reason.notAdmin":"esta conta não é administradora","admin.translate.reason.tooLong":"o texto é longo demais para traduzir de uma vez (mais de 4000 caracteres)","admin.translate.reason.service":"o serviço de tradução não respondeu","admin.translate.reason.session":"a sua sessão acabou; entre de novo","admin.translate.reason.tooMany":"muitas traduções pedidas em pouco tempo; espere um minuto e tente de novo","admin.translate.reason.invalid":"o servidor não aceitou este pedido (um texto vazio, ou um idioma que ele não conhece)","admin.translate.reason.unusable":"a tradução veio cortada, vazia ou sem um {marcador} do original, então foi descartada","admin.translate.reason.credit":"o crédito do serviço de tradução acabou","admin.kit.saved":"Tudo salvo","admin.kit.unsaved":"{count} mudanças não salvas","admin.kit.unsavedOne":"1 mudança não salva","admin.kit.save":"Salvar","admin.kit.saving":"Salvando…","admin.kit.day":"Dia","admin.kit.night":"Noite","admin.kit.loadFailed":"Não carregou.","admin.kit.retry":"Tentar de novo","admin.kit.saveFailed":"Não salvou.","admin.kit.conflict":"Este conteúdo mudou em outro lugar depois que você abriu.","admin.kit.reload":"Ler de novo","admin.kit.sessionExpired":"A sua sessão acabou.","admin.kit.signIn":"Entrar","admin.kit.refused":"A gravação foi recusada.","admin.kit.untranslated":"sem tradução","admin.kit.edit":"Editar","admin.kit.close":"Fechar","admin.kit.remove":"Remover","admin.kit.confirmRemove":"Remover de vez?","admin.kit.moveUp":"Subir","admin.kit.moveDown":"Descer","admin.kit.drag":"Arrastar","admin.kit.live":"No ar","admin.kit.offAir":"Fora do ar","admin.kit.fresh":"novo","admin.kit.empty":"vazio","admin.kit.onPage":"Na página","admin.kit.whereItShows":"Onde aparece","admin.kit.upload":"Enviar imagem","admin.kit.replace":"Trocar imagem","admin.kit.removeImage":"Remover imagem","admin.kit.newMark":"nova · vale no próximo build","admin.kit.undo":"Desfazer","admin.kit.sentBuild":"Enviado. Vale no próximo build.","admin.kit.uploading":"Enviando…","admin.kit.uploaded":"Enviada","admin.kit.noImage":"Sem imagem","admin.kit.standardTitle":"Ícone atual","admin.kit.inUse":"Em uso nesta aba.","admin.kit.backToStandard":"Voltar ao padrão","admin.kit.uploadIcon":"Enviar outro ícone","admin.kit.iconNewMark":"novo · vale no próximo build","admin.kit.keepsUntilBuild":"O ícone de hoje continua até o próximo build.","admin.kit.iconStays":"O ícone atual continua.","admin.kit.tabSample":"Amostra da aba","admin.kit.cropNeeded":"Falta o recorte: a imagem é {ratio}, o lugar é {target}.","admin.kit.notSent":"Não enviada","admin.kit.sent":"Enviada","admin.kit.sentNext":"Salve para levar ao site.","admin.kit.ready":"pronta","admin.kit.usePicked":"Usar a escolhida","admin.kit.cropTop":"Topo","admin.kit.cropCenter":"Centro","admin.kit.cropBottom":"Base","admin.kit.measure":"{width} × {height} px · {size}","admin.kit.back":"Voltar","admin.kit.sequence":"Sequência","admin.kit.sectionIndex":"Nesta tela","admin.kit.sectionIndexLabel":"Índice desta tela","admin.kit.menu":"Menu","admin.kit.openSection":"Abrir","admin.kit.sectionCount":"{fields} campos · {states}","admin.kit.problems.summary":"{count} problemas a consertar antes de salvar.","admin.kit.translate.from":"Traduzir do {language}","admin.kit.translate.busy":"Traduzindo…","admin.kit.translate.nothing":"Sem texto em {language} para traduzir","admin.kit.translate.original":"Original em {language}","admin.kit.translate.suggestion":"Sugestão em {language} · revise antes de aceitar","admin.kit.translate.replaces":"Aceitar troca o texto do campo.","admin.kit.translate.overLimit":"Passa do limite em {count} caracteres. Encurte antes de aceitar.","admin.kit.translate.failed":"Não deu para traduzir: {reason}. O campo continua como estava.","admin.kit.translate.accept":"Aceitar","admin.kit.translate.discard":"Descartar","admin.kit.translate.again":"Traduzir de novo","admin.kit.translate.retry":"Tentar de novo","admin.kit.translate.review":"Revisão da tradução","admin.kit.translate.lang.en":"inglês","admin.kit.translate.lang.pt":"português","admin.rich.tools.style.name":"Estilo do parágrafo","admin.rich.tools.style.does":"Texto, Texto grande ou Subtítulo. Os tamanhos são os do site.","admin.rich.tools.bold.name":"Negrito","admin.rich.tools.bold.does":"Destaca o trecho; no site, na cor de destaque.","admin.rich.tools.italic.name":"Itálico","admin.rich.tools.italic.does":"Para títulos de álbuns, termos e ênfase leve.","admin.rich.tools.underline.name":"Sublinhado","admin.rich.tools.underline.does":"Linha discreta, em cinza, para não parecer link.","admin.rich.tools.strike.name":"Tachado","admin.rich.tools.strike.does":"Risca o trecho: uma ideia que mudou.","admin.rich.tools.sup.name":"Sobrescrito","admin.rich.tools.sup.does":"Texto pequeno no alto: notas e «1º».","admin.rich.tools.sub.name":"Subscrito","admin.rich.tools.sub.does":"Texto pequeno embaixo: fórmulas.","admin.rich.tools.mark.name":"Marca-texto","admin.rich.tools.mark.does":"Fundo suave atrás do trecho.","admin.rich.tools.link.name":"Link","admin.rich.tools.link.does":"Para uma página do site ou um endereço de fora.","admin.rich.tools.quote.name":"Citação","admin.rich.tools.quote.does":"Frase em destaque, grande e em itálico.","admin.rich.tools.ul.name":"Lista","admin.rich.tools.ul.does":"Itens com marcador. Também: «- » no começo da linha.","admin.rich.tools.ol.name":"Lista numerada","admin.rich.tools.ol.does":"Itens em ordem. Também: «1. » no começo da linha.","admin.rich.tools.hr.name":"Separador","admin.rich.tools.hr.does":"Uma linha entre dois trechos.","admin.rich.tools.box.name":"Caixa de destaque","admin.rich.tools.box.does":"Um parágrafo em moldura: nota ou aviso.","admin.rich.tools.clear.name":"Limpar formatação","admin.rich.tools.clear.does":"Tira negrito, itálico e o resto do trecho.","admin.rich.tools.plus.name":"Inserir","admin.rich.tools.plus.does":"Abre o menu de inserir. Também: digite «/» no começo da linha.","admin.rich.tools.big.name":"Abrir maior","admin.rich.tools.big.does":"O mesmo campo numa tela larga, com a barra inteira.","admin.rich.tools.undo.name":"Desfazer","admin.rich.tools.redo.name":"Refazer","admin.rich.inserts.p.name":"Texto","admin.rich.inserts.p.does":"O tamanho normal","admin.rich.inserts.lead.name":"Texto grande","admin.rich.inserts.lead.does":"Para abrir um trecho","admin.rich.inserts.h3.name":"Subtítulo","admin.rich.inserts.h3.does":"Divide o texto longo","admin.rich.inserts.quote.name":"Citação","admin.rich.inserts.quote.does":"Frase em destaque","admin.rich.inserts.ul.name":"Lista","admin.rich.inserts.ul.does":"Com marcadores","admin.rich.inserts.ol.name":"Lista numerada","admin.rich.inserts.ol.does":"Em ordem","admin.rich.inserts.hr.name":"Separador","admin.rich.inserts.hr.does":"Linha entre trechos","admin.rich.inserts.box.name":"Caixa de destaque","admin.rich.inserts.box.does":"Nota ou aviso","admin.rich.styles.p":"Texto","admin.rich.styles.lead":"Texto grande","admin.rich.styles.h3":"Subtítulo","admin.rich.groups.text":"Texto","admin.rich.groups.blocks":"Blocos","admin.rich.toolbar":"Formatação de {label}","admin.rich.count.one":"{count} palavra · {minutes} min de leitura","admin.rich.count.other":"{count} palavras · {minutes} min de leitura","admin.rich.footHint":"«/» insere · Enter abre parágrafo · Shift+Enter quebra a linha","admin.rich.pasted":"Colado sem a formatação de fora. Ficaram os parágrafos.","admin.rich.callout":"Escreva a nota aqui.","admin.rich.expanded.kicker":"Editando","admin.rich.expanded.close":"Voltar à prévia","admin.rich.link.title":"Link","admin.rich.link.address":"Endereço","admin.rich.link.placeholder":"https://… ou escolha uma página","admin.rich.link.outside":"Link para fora do site abre em outra aba.","admin.rich.link.remove":"Remover link","admin.rich.link.apply":"Aplicar","admin.rich.link.invalid":"Esse endereço não serve: use https://…, um e-mail (mailto:) ou uma página do site.","admin.rich.plainHint":"Texto simples: a linha em branco vira parágrafo no site.","admin.shell.brand":"The Album Blender","admin.shell.small":"Painel","admin.shell.group":"O app","admin.overview.title":"Visão geral","admin.overview.subtitle":"O que espera você e cada área do Painel.","admin.overview.waiting.title":"Espera você","admin.overview.waiting.none":"Nada espera você: todos os textos em português estão aprovados.","admin.overview.waiting.texts.one":"{count} texto em português para aprovar.","admin.overview.waiting.texts.other":"{count} textos em português para aprovar.","admin.overview.waiting.open":"Aprovar em Textos →","admin.foot.site":"Ver o site ↗","admin.foot.signOut":"Sair","admin.switches.title":"Funções (liga e desliga)","admin.switches.lead":"Cada chave liga ou desliga uma função do site em produção, na hora. Desligada, a função some da tela sem deixar buraco e o código dela não é baixado.","admin.switches.tag.on":"ligada em produção","admin.switches.tag.off":"desligada em produção","admin.switches.tag.unknown":"não foi possível ler","admin.switches.label.on":"Ligada","admin.switches.label.off":"Desligada","admin.switches.dt.what":"O que faz","admin.switches.dt.where":"Onde aparece","admin.switches.dt.off":"Desligada, a pessoa vê","admin.switches.dt.who":"Para quem","admin.switches.live":"vale em produção, sem publicar código","admin.switches.ask.off":"Desligar «{name}» em produção? Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.","admin.switches.ask.on":"Ligar «{name}» em produção? Aparece na próxima abertura do site (o servidor, em até 1 minuto).","admin.switches.confirm.off":"Desligar agora","admin.switches.confirm.on":"Ligar agora","admin.switches.cancel":"Cancelar","admin.switches.saving":"Salvando…","admin.switches.saved.on":"Ligada em produção. Aparece na próxima abertura do site.","admin.switches.saved.off":"Desligada em produção. Some na próxima abertura do site.","admin.switches.conflict":"Outro salvamento chegou no meio. Isto é o que está no ar agora; nada foi mudado.","admin.switches.failed":"Não foi possível salvar. Nada mudou em produção; tente de novo.","admin.switches.lock.title":"Segunda trava, o servidor:","admin.switches.lock.asking":"perguntando ao servidor…","admin.switches.lock.on":"responde ligado. Os valores do Discogs aparecem para você.","admin.switches.lock.off":"responde desligado. Ou esta chave está desligada (o servidor a segue em até 1 minuto), ou a variável do serviço (DISCOGS_VALUES) está desligada, ou você não está entre as pessoas nomeadas. Com essa trava desligada, esta chave não liga nada.","admin.switches.lock.unknown":"não conseguiu ler esta chave. Não é o mesmo que desligada: nada do Discogs aparece até ele ler de novo (tenta a cada minuto).","admin.switches.lock.no_answer":"não respondeu. Não é o mesmo que desligada: nada do Discogs aparece até ele responder.","admin.switches.candidates":"Candidatas a ganhar chave depois: exportar para o Spotify; exportar para a Apple Music.","admin.switches.discogsValues.name":"Valores do Discogs","admin.switches.discogsValues.what":"Lê no Discogs o valor estimado de cada álbum do inventário.","admin.switches.discogsValues.where":"Inventário: o botão «Atualizar valores», os avisos dos valores, o valor lido de cada álbum, o crédito do Discogs e o Discogs entre as lojas de «Onde comprar».","admin.switches.discogsValues.off":"Nada do Discogs: nem botão, nem aviso, nem valor lido, nem crédito, nem link da loja, nem buraco. Os valores que a pessoa escreveu, as outras lojas e o resto do inventário seguem iguais.","admin.switches.discogsValues.who":"Definido no servidor (a variável DISCOGS_VALUES_FOR): todos com conta, ou as pessoas nomeadas lá. Este documento é público, por isso nenhum nome fica aqui.","admin.switches.discogsValues.note":"O servidor só liga com as duas travas ligadas: esta chave e a variável do serviço, que continua o corte de emergência.","admin.switches.usageMeasurement.name":"Medição de uso","admin.switches.usageMeasurement.what":"Conta as tarefas que as pessoas fazem (criar série, gerar, exportar, tocar num link de compra), sem nenhum dado pessoal. Os números vão para o PostHog.","admin.switches.usageMeasurement.where":"Em nenhum lugar da tela. Só no painel do PostHog.","admin.switches.usageMeasurement.off":"Nada muda para a pessoa. Nada é enviado, e o código da medição nem é baixado.","admin.switches.usageMeasurement.note":"Esta chave só desliga. Ligada, a medição segue a configuração com que o site foi publicado (desligada até uma publicação levar a chave do serviço).","admin.switches.portugueseForAll.name":"Português para todos","admin.switches.portugueseForAll.what":"Deixa qualquer pessoa usar o app em português.","admin.switches.portugueseForAll.where":"A escolha de idioma, em todas as telas do app.","admin.switches.portugueseForAll.off":"A pessoa vê o app só em inglês.","admin.switches.portugueseForAll.note":"Não conectada: o português está aberto a todos desde 23 nov (decisão sua), então esta chave não fecha nada até você decidir se deve.","admin.nav.identity":"Identidade e marca","admin.identity.title":"Identidade e marca","admin.identity.lead":"O nome do app, onde ele aparece e a marca. Salvar põe no ar na hora, depois de você confirmar o que vai.","admin.identity.name.title":"O nome do app","admin.identity.name.hint":"Em inglês e em português, lado a lado: na barra do computador e na barra do celular.","admin.identity.places.title":"Onde o nome aparece","admin.identity.places.count.one":"{count} lugar","admin.identity.places.count.other":"{count} lugares","admin.identity.places.more":"Ver os outros {count}","admin.identity.place.shell.logo.title":"A barra do computador (o texto da imagem do nome)","admin.identity.place.shell.phone.appName":"A barra do celular","admin.identity.how.follows":"segue o nome","admin.identity.how.hand":"escrito à mão","admin.identity.how.code":"no código","admin.identity.openInTexts":"Abrir em Textos →","admin.identity.code.entryPage":"O título da página de entrada","admin.identity.code.exports":"As descrições das playlists exportadas","admin.identity.code.appleMusic":"O pedido de acesso ao Apple Music","admin.identity.code.note":"Muda numa entrega, nunca pelo Painel.","admin.identity.mark.title":"A marca","admin.identity.mark.hint":"A imagem que acompanha o nome no app e na página de entrada.","admin.nav.tab":"Ícone e aba","admin.tab.title":"Ícone e aba","admin.tab.lead":"O título da aba do navegador no app, na página de entrada e neste Painel, em inglês e em português, com a prévia, e o ícone.","admin.tab.titleBlock":"Título da aba","admin.tab.titleHint":"Uma faixa por aba: o app, a página de entrada e este Painel.","admin.tab.icon.title":"O ícone","admin.tab.icon.hint":"O ícone das três abas, ao lado do título.","admin.tab.when.title":"Quando vale","admin.tab.when.saved":"Os títulos: ao salvar, na hora.","admin.tab.when.icon":"O ícone: ao salvar. Uma aba já aberta mostra o novo quando o app é aberto de novo.","admin.tab.when.others":"A página de entrada lê o título, o ícone e a marca logo depois de abrir: por um instante mostra os do próprio arquivo.","admin.nav.file":"Texto em arquivo (.md)","admin.file.title":"Texto em arquivo (.md)","admin.file.download.title":"Baixar","admin.file.download.count":"{count} textos, em {screens} telas, em inglês e em português.","admin.file.download.hint":"Uma seção por tela, um título por texto e uma linha por idioma, com o texto entre aspas. O arquivo traz o que está salvo agora.","admin.file.download.go":"Baixar os textos (.md)","admin.file.upload.title":"Enviar","admin.file.upload.hint":"O arquivo só muda textos que já existem. Os marcadores entre chaves têm de continuar no texto.","admin.file.upload.go":"Enviar o arquivo (.md)","admin.file.saveFirst.one":"Há {count} mudança não salva no Painel. Salve ou descarte antes de enviar um arquivo.","admin.file.saveFirst.other":"Há {count} mudanças não salvas no Painel. Salve ou descarte antes de enviar um arquivo.","admin.file.notSent.title":"Não enviado.","admin.file.notSent.body":"«{name}» não é o arquivo de textos do The Album Blender. Nada mudou. Baixe os textos aqui e envie esse arquivo.","admin.file.done.one":"{count} texto no ar. O arquivo que você baixou antes ficou velho: baixe de novo antes de mudar outra vez.","admin.file.done.other":"{count} textos no ar. O arquivo que você baixou antes ficou velho: baixe de novo antes de mudar outra vez.","admin.file.review.title":"O que muda","admin.file.review.count.one":"{count} texto muda","admin.file.review.count.other":"{count} textos mudam","admin.file.review.nothing":"O arquivo não muda nenhum texto.","admin.file.review.site":"No site agora","admin.file.review.file":"No arquivo","admin.file.review.both":"mudou nos dois lados","admin.file.review.which":"Qual texto fica:","admin.file.review.keep.site":"Manter o do site","admin.file.review.keep.file":"Usar o do arquivo","admin.file.review.apply.one":"Pôr no ar {count} mudança","admin.file.review.apply.other":"Pôr no ar {count} mudanças","admin.file.review.cancel":"Cancelar","admin.file.review.pickFirst.one":"Falta escolher {count} texto.","admin.file.review.pickFirst.other":"Falta escolher {count} textos.","admin.file.refused.title":"Recusados: ficam de fora","admin.file.refused.line":"linha {line}","admin.file.refused.unknown_key":"Essa chave não existe no site.","admin.file.refused.unreadable":"Não deu para ler esta linha: o texto fica entre aspas, depois de «- en:» ou «- pt:».","admin.nav.menu":"Topo e menu","admin.menu.title":"Topo e menu","admin.menu.lead":"Os nomes das cinco paradas do menu do app, em inglês e em português. A barra do computador e a barra do celular leem os mesmos nomes.","admin.menu.names.title":"Os nomes","admin.menu.names.hint":"Um nome por parada, para as duas barras. Nomes curtos cabem melhor no celular.","admin.menu.preview.title":"Como fica","admin.menu.preview.hint":"A barra com os nomes que estão na tela agora, salvos ou não.","admin.file.lead":"Baixe todos os textos num arquivo, mude onde quiser e envie de volta; o arquivo é conferido e você vê o que muda antes de pôr no ar.","admin.overview.areas":"As áreas do Painel","admin.overview.area.open":"Abrir →","admin.overview.area.file":"{count} textos num arquivo","admin.overview.area.allApproved":"Tudo aprovado","admin.overview.area.waiting.one":"{count} espera você","admin.overview.area.waiting.other":"{count} esperam você","admin.overview.area.unsaved":"mudança não salva","admin.overview.area.switchesOn.one":"{count} ligada","admin.overview.area.switchesOn.other":"{count} ligadas","admin.identity.saved":"No ar.","admin.identity.conflict":"Outra mudança foi ao ar enquanto você mexia. O que está na tela agora é o que está no ar; refaça a sua e salve.","admin.menu.order.title":"A ordem do menu","admin.menu.order.hint":"A ordem das cinco paradas, na barra do computador e na barra do celular.","admin.menu.order.up":"Subir {name}","admin.menu.order.down":"Descer {name}","admin.menu.order.changed":"Fora do lugar salvo: {names}. Salvar põe a ordem nova no ar.","admin.menu.order.same":"A ordem na tela é a que está no ar.","admin.menu.stop":"Parada «{name}»","admin.overview.last.title":"Última publicação:","admin.overview.last.none":"nada foi publicado pelo Painel ainda.","admin.overview.last.now":"agora","admin.overview.last.today":"hoje, {time}","admin.overview.last.texts.one":"{count} texto de Textos ({language})","admin.overview.last.texts.other":"{count} textos de Textos ({language})","admin.overview.last.doc.crate":"a Caixa","admin.overview.last.doc.recipes":"as Receitas da Mistura","admin.overview.last.doc.site":"as Funções (liga e desliga)","admin.overview.last.doc.identity":"a identidade do app (menu, abas, imagens)","admin.overview.last.you":"por você","admin.overview.last.other":"por outra conta","admin.identity.swap":"Trocar pelo nome","admin.identity.swap.hint":"«Trocar pelo nome» põe o nome que está no campo acima no lugar do nome salvo; vale ao salvar.","admin.image.site":"o arquivo do site","admin.image.sent":"enviada por você","admin.image.back":"Voltar ao arquivo do site","admin.image.rule":"{types}, até {kb} kB. Vale ao salvar.","admin.image.refused.type":"Esse arquivo não serve: só {types}.","admin.image.refused.size":"O arquivo é grande demais: até {kb} kB.","admin.image.refused.read":"Não deu para ler o arquivo. Tente de novo.","admin.image.mark.alt":"A marca de agora","admin.image.mark.upload":"Enviar outra marca","admin.image.icon.alt":"O ícone de agora","admin.image.icon.upload":"Enviar outro ícone","admin.tab.band.app":"A aba do app","admin.tab.band.entry":"A aba da página de entrada","admin.tab.band.panel":"A aba deste Painel","admin.tab.blank.entry":"em branco: o título da própria página","admin.tab.blank.panel":"em branco: o título do app","admin.source.crumb":"Fonte própria, com IA","admin.source.back":"Voltar ao construtor","admin.source.title":"Uma fonte do ranking, criada com IA","admin.source.lead":"A fonte ordena as faixas de cada álbum; a receita decide quantas pega.","admin.source.tabs.label":"Conversa ou prévia","admin.source.tabs.chat":"Conversa","admin.source.tabs.preview":"Prévia","admin.source.tabs.new":"versão nova","admin.source.chat.title":"Conversa com a IA","admin.source.chat.restart":"Recomeçar","admin.source.chat.restartAsk":"Recomeçar apaga esta conversa e as versões dela.","admin.source.chat.restartYes":"Apagar e recomeçar","admin.source.chat.restartNo":"Manter","admin.source.chat.log":"Mensagens","admin.source.chat.you":"Você","admin.source.chat.ai":"IA","admin.source.chat.welcome":"Diga, em palavras, como ordenar as faixas de cada álbum. Eu escrevo uma regra com os dados que o The Album Blender tem e a explico; a prévia mostra o que ela faz numa série. Nada vira código, e nada liga sem você salvar.","admin.source.chat.signals":"Os dados que eu posso usar:","admin.source.chat.examples":"Para começar, toque num exemplo ou escreva o seu:","admin.source.chat.examplesLabel":"Exemplos para começar","admin.source.example.sideB":"as faixas que abrem o lado B","admin.source.example.balanced":"a minha equilibrada","admin.source.example.mine":"o meu ranking, e o Spotify onde eu não ranqueei","admin.source.example.apple":"as que eu mais toquei no Apple Music","admin.source.chat.placeholder":"Descreva como ordenar as faixas de cada álbum…","admin.source.chat.field":"Mensagem para a IA","admin.source.chat.send":"Enviar","admin.source.chat.note":"A IA vê só o que você escreve e a lista de dados; nunca os seus álbuns. Ela propõe; nada muda sem você salvar.","admin.source.chat.tooLong":"A mensagem passa de {max} caracteres.","admin.source.thinking":"Escrevendo a regra…","admin.source.thinking.sent":"✓ pedido enviado","admin.source.thinking.writing":"escrevendo a regra com os dados que existem","admin.source.thinking.checking":"conferindo se ela cabe","admin.source.rule.label":"Regra proposta, versão {v}","admin.source.rule.kicker":"Regra proposta · versão {v}","admin.source.rule.title":"Versão {v}","admin.source.rule.checked":"conferida","admin.source.rule.lead":"Ordena as faixas de cada álbum assim:","admin.source.rule.tieLabel":"Empate:","admin.source.rule.tie":"vale a ordem da faixa no álbum (sempre, em toda fonte).","admin.source.rule.uses":"Usa:","admin.source.rule.asData":"Ver como dados","admin.source.rule.asDataHint":"O que fica guardado: dados numa lista fechada, não código. Você não precisa ler.","admin.source.rule.passed":"Passou na conferência: só dados que existem, {count} de no máximo 6 critérios. A prévia já mostra esta versão.","admin.source.rule.toPreview":"Ver na prévia","admin.source.rule.old":"versão {v} · substituída pela seguinte","admin.source.rule.reuse":"Voltar a esta","admin.source.key.albumPosition.asc":"A posição no álbum: da primeira faixa em diante.","admin.source.key.albumPosition.desc":"A posição no álbum: da última faixa para trás.","admin.source.key.duration.asc":"A duração: as mais curtas primeiro.","admin.source.key.duration.desc":"A duração: as mais longas primeiro.","admin.source.key.ownRank.asc":"O seu ranking: a sua nº 1 primeiro.","admin.source.key.ownRank.desc":"O seu ranking: do fim da sua lista para o começo.","admin.source.key.spotifyPopularity.asc":"A popularidade no Spotify: a menor primeiro.","admin.source.key.spotifyPopularity.desc":"A popularidade no Spotify: a maior primeiro.","admin.source.key.acclaimRank.asc":"A posição no BestEverAlbums: a mais aclamada do álbum primeiro.","admin.source.key.acclaimRank.desc":"A posição no BestEverAlbums: a menos aclamada do álbum primeiro.","admin.source.key.acclaimRating.asc":"A nota no BestEverAlbums: a menor primeiro.","admin.source.key.acclaimRating.desc":"A nota no BestEverAlbums: a maior primeiro.","admin.source.key.acclaimScore.asc":"A pontuação no BestEverAlbums: a menor primeiro.","admin.source.key.acclaimScore.desc":"A pontuação no BestEverAlbums: a maior primeiro.","admin.source.standIn.asc":" Onde não há, {signal}, do menor número para o maior.","admin.source.standIn.desc":" Onde não há, {signal}, do maior número para o menor.","admin.source.missing.last":"Faixa sem o dado: vai depois das que têm.","admin.source.missing.first":"Faixa sem o dado: vai antes das que têm.","admin.source.missing.worth":"Faixa sem o dado: vale {value}.","admin.source.signal.albumPosition.name":"Posição no álbum","admin.source.signal.albumPosition.lower":"a posição no álbum","admin.source.signal.albumPosition.what":"1 = a primeira faixa","admin.source.signal.duration.name":"Duração","admin.source.signal.duration.lower":"a duração","admin.source.signal.duration.what":"em minutos e segundos","admin.source.signal.ownRank.name":"O seu ranking","admin.source.signal.ownRank.lower":"o seu ranking","admin.source.signal.ownRank.what":"a posição que a pessoa deu à faixa no álbum; 1 = a preferida. Vale o ranking de quem gera a playlist","admin.source.signal.spotifyPopularity.name":"Popularidade no Spotify","admin.source.signal.spotifyPopularity.lower":"a popularidade no Spotify","admin.source.signal.spotifyPopularity.what":"de 0 a 100","admin.source.signal.acclaimRank.name":"Posição no BestEverAlbums","admin.source.signal.acclaimRank.lower":"a posição no BestEverAlbums","admin.source.signal.acclaimRank.what":"1 = a mais aclamada do álbum","admin.source.signal.acclaimRating.name":"Nota no BestEverAlbums","admin.source.signal.acclaimRating.lower":"a nota no BestEverAlbums","admin.source.signal.acclaimRating.what":"a nota que a faixa tem lá","admin.source.signal.acclaimScore.name":"Pontuação no BestEverAlbums","admin.source.signal.acclaimScore.lower":"a pontuação no BestEverAlbums","admin.source.signal.acclaimScore.what":"de 0 a 100","admin.source.refused.kicker":"Regra proposta · não passou","admin.source.refused.badge":"recusada","admin.source.refused.not_in_language.title":"A conferência recusou esta proposta","admin.source.refused.not_in_language.text":"A regra escrita não cabe na linguagem das fontes. O que a conferência achou:","admin.source.refused.not_in_language.draft":"A regra de agora não passa na conferência, e por isso a IA não foi consultada. O que a conferência achou:","admin.source.refused.out_of_language.kicker":"Dado que falta","admin.source.refused.out_of_language.title":"Ainda não temos esse dado","admin.source.refused.out_of_language.badge":"ainda não temos","admin.source.refused.out_of_language.text":"O pedido usa algo que as fontes ainda não sabem dizer. Trazer um dado novo é uma feature à parte.","admin.source.refused.out_of_language.none":"Nenhuma regra foi escrita, e a prévia não mudou.","admin.source.refused.unknown_version.kicker":"Versão mais nova","admin.source.refused.unknown_version.title":"Esta regra é de uma versão mais nova da linguagem","admin.source.refused.unknown_version.text":"Este Painel lê até a versão {lang} da linguagem das fontes. Recarregue a página para usar a versão nova; nada foi lido pela metade.","admin.source.refused.unknown_version.reload":"Recarregar","admin.source.refused.unchanged":"Nada mudou: a prévia continua na versão {v}, a última que passou.","admin.source.refused.unchangedNone":"Nada mudou: ainda não há regra na prévia.","admin.source.fault.not_in_language":"«{field}» tem uma palavra que a linguagem não tem.","admin.source.fault.out_of_limits":"«{field}» passa do limite: uma fonte vai até 6 critérios, cada um com até 3 dados.","admin.source.fault.repeated":"«{field}» repete o mesmo dado.","admin.source.fault.unknown_field":"«{field}» não existe na linguagem.","admin.source.fault.unknown_version":"A regra é de uma versão mais nova da linguagem.","admin.source.fault.other":"«{field}» não tem a forma esperada.","admin.source.failed.kicker":"Sem resposta","admin.source.failed.kept":"A sua mensagem está guardada, e a prévia não mudou.","admin.source.failed.retry":"Tentar de novo","admin.source.failed.service.title":"A IA não respondeu a tempo","admin.source.failed.service.text":"Tente de novo; se falhar outra vez, a fonte de hoje continua valendo.","admin.source.failed.notConfigured.title":"A IA ainda não está ligada no servidor","admin.source.failed.notConfigured.text":"Falta a chave da IA no servidor, ou ela foi recusada.","admin.source.failed.credit.title":"O crédito da IA acabou","admin.source.failed.credit.text":"A conta da IA está sem crédito.","admin.source.failed.unusable.title":"A resposta da IA não deu para usar","admin.source.failed.unusable.text":"Ela veio cortada ou fora da forma pedida. Tente de novo.","admin.source.failed.tooMany.title":"Muitos pedidos em pouco tempo","admin.source.failed.tooMany.text":"O limite é de 40 pedidos por hora. Espere um pouco e tente de novo.","admin.source.failed.dailyLimit.title":"O limite de hoje acabou","admin.source.failed.dailyLimit.text":"São 50 pedidos por dia. Amanhã ele volta.","admin.source.failed.session.title":"A sua sessão terminou","admin.source.failed.session.text":"Entre de novo no Painel e tente outra vez.","admin.source.failed.notAdmin.title":"Esta conta não é de administrador","admin.source.failed.notAdmin.text":"Só o administrador pede regras à IA.","admin.source.failed.tooLong.title":"A mensagem é longa demais","admin.source.failed.tooLong.text":"O limite é de 2.000 caracteres. Encurte e envie de novo.","admin.source.failed.invalid.title":"O pedido não pôde ser enviado","admin.source.failed.invalid.text":"É um defeito do Painel, não seu. Tente de novo.","admin.source.failed.preview.title":"A prévia não pôde ser montada","admin.source.failed.preview.text":"A regra chegou, mas a peça do site que a lê não carregou. Tente de novo.","admin.source.preview.label":"Prévia na série de exemplo","admin.source.preview.title":"O que esta regra daria","admin.source.preview.version":"versão {v}","admin.source.sample.label":"Série de exemplo:","admin.source.sample.name":"Radiohead · anos 90","admin.source.sample.count":"{count} álbuns","admin.source.preview.howToRead":"Como ler:","admin.source.preview.guide":"em cada álbum, as faixas na ordem que esta regra dá, com o porquê ao lado; as primeiras entram na playlist.","admin.source.preview.guideMoved":" ▲▼ diz quanto a faixa mudou desde a versão anterior.","admin.source.preview.guideInvented":" As faixas e as durações são reais; a popularidade, o ranking e os números do BestEverAlbums são de exemplo, inventados.","admin.source.preview.guideOwn":" «O seu ranking» é o de quem gera a playlist: aqui vale o de exemplo; na Mistura, o de cada pessoa.","admin.source.preview.playlist":"A playlist que sairia","admin.source.preview.total":"{count} faixas · {minutes} min","admin.source.preview.take":"Pegar de cada álbum","admin.source.preview.top":"Top {n}","admin.source.preview.empty.title":"Ainda sem regra para mostrar","admin.source.preview.empty.text":"Quando a IA propuser uma regra, aqui aparece o que ela faria nesta série: a ordem das faixas de cada álbum, o porquê de cada posição, e a playlist que sairia.","admin.source.preview.albumLine":"{title} · {year} · {tracks} faixas","admin.source.preview.album":"{year} · {tracks} faixas · {taken} entram","admin.source.preview.notRanked":"Este álbum não tem o seu ranking: aqui ele não decide nada.","admin.source.preview.more":"Ver as outras {count} faixas","admin.source.preview.less":"Mostrar menos","admin.source.fate.in":"entra","admin.source.fate.out":"fica de fora","admin.source.fate.nodata":"sem dado","admin.source.moved.up":"subiu {n}","admin.source.moved.down":"desceu {n}","admin.source.moved.same":"não mudou","admin.source.value.albumPosition":"faixa {n} de {of}","admin.source.value.ownRank":"seu nº {n}","admin.source.value.spotifyPopularity":"Spotify {n}","admin.source.value.acclaimRank":"BestEverAlbums nº {n}","admin.source.value.acclaimRating":"nota BestEverAlbums {n}","admin.source.value.acclaimScore":"pontuação BestEverAlbums {n}","admin.source.none.albumPosition":"sem posição no álbum","admin.source.none.duration":"sem duração","admin.source.none.ownRank":"sem o seu ranking","admin.source.none.spotifyPopularity":"sem dado no Spotify","admin.source.none.acclaimRank":"sem posição no BestEverAlbums","admin.source.none.acclaimRating":"sem nota no BestEverAlbums","admin.source.none.acclaimScore":"sem pontuação no BestEverAlbums","admin.source.save.hintNone":"«Salvar fonte» aparece quando houver uma regra que passou na conferência.","admin.source.save.namePt":"Nome em português","admin.source.save.nameEn":"Nome em inglês","admin.source.save.hint":"Dê um nome à fonte, em pelo menos um idioma. Salva a versão {v}, a da prévia; nenhuma receita muda até você escolher a fonte no construtor.","admin.source.save.do":"Salvar fonte","admin.source.save.doing":"Salvando…","admin.source.save.open":"Salvar fonte…","admin.source.save.phoneHint":"Versão {v}, a da prévia. Salvar não muda nenhuma receita.","admin.source.save.cancel":"Cancelar","admin.source.save.failed":"Não deu para salvar. A fonte continua só nesta conversa; tente de novo.","admin.source.save.refused":"O banco recusou o salvamento: a regra do banco que lista as fontes precisa estar publicada, e a sua sessão, ativa. Nada foi salvo.","admin.source.saved.title":"Salva.","admin.source.saved.text":"«{name}» já aparece no construtor, no bloco 1, «Fonte do ranking». Nenhuma receita muda até você escolhê-la ali.","admin.source.saved.toBuilder":"Voltar ao construtor","admin.source.saved.keep":"Continuar conversando","admin.source.saved.line":"Salva: «{name}» (versão {v}) · {when}","admin.recipes.builder.ownSource":"Uma fonte própria, criada com IA","admin.recipes.builder.ownSourceMore":"Outra fonte, criada com IA","admin.recipes.builder.ownHint":"Descreva em palavras uma ordem que nenhuma destas dá; a IA escreve a regra, e você vê a prévia antes de salvar.","admin.recipes.builder.ownBadge":"própria","admin.recipes.builder.ownChosen":"A fonte «{name}» foi salva e está escolhida no bloco 1. A receita muda quando você guardar os blocos e salvar a lista.","admin.recipes.builder.ownGone":"Fonte própria que este Painel não lê","admin.recipes.builder.ownGoneHint":"A receita aponta para uma fonte própria que não está publicada ou que este Painel não lê. Com ela, a receita fica indisponível na tela da Mistura; escolha outra fonte.","admin.recipes.builder.guideOwn":"O exemplo abaixo ordena pela popularidade no Spotify: a ordem desta fonte própria está na prévia da tela dela.","admin.leave":"Há mudanças não salvas. Sair do admin e perdê-las?","blend.recipes.mjrpBalancedCascade.name":"[MJRP] Playlists Equilibradas do Zé","blend.recipes.mjrpBalancedCascade.description":"Monta playlists equilibradas misturando as melhores faixas de cada álbum. As playlists curtas são juntadas automaticamente.","blend.recipes.mjrpBalancedCascade.badge":"EQUILIBRADA","blend.recipes.topNPopular.name":"Top Faixas por Popularidade no Spotify","blend.recipes.topNPopular.description":"Escolha as suas faixas favoritas, com base na popularidade no Spotify.","blend.recipes.topNPopular.badge":"SPOTIFY","blend.recipes.topNAcclaimed.name":"Top Faixas Aclamadas no BestEverAlbums","blend.recipes.topNAcclaimed.description":"Escolha as faixas aclamadas pela crítica, com base no BestEverAlbums.","blend.recipes.topNAcclaimed.badge":"BEA","blend.recipes.topNUser.name":"Top Faixas pela Minha Própria Classificação","blend.recipes.topNUser.description":"Crie playlists a partir das suas classificações pessoais das faixas.","blend.recipes.deepCuts.name":"Deep cuts","blend.recipes.deepCuts.description":"Pula as faixas mais conhecidas de cada álbum e pega as que vêm logo depois.","blend.recipes.deepCuts.badge":"SPOTIFY","blend.recipes.leastPlayed.name":"As menos ouvidas","blend.recipes.leastPlayed.description":"O oposto do top: as faixas menos ouvidas de cada álbum, pela popularidade no Spotify. Faixa sem dado nunca conta.","blend.recipes.leastPlayed.badge":"SPOTIFY","blend.recipes.topNUser.badge":"MINHA","ui.recipe.recommended":"★ RECOMENDADA","ui.recipe.badgeDefault":"ALGORITMO","ui.recipe.topNumber.label":"Escolha o seu Top nº","ui.recipe.topNumber.option":"Top {n}","ui.recipe.topNumber.hint":"Escolha quantas das melhores faixas pegar de cada álbum.","ui.recipe.skip.label":"Quantas das mais populares pular","ui.recipe.skip.valueText":"Pular as {n} faixas mais populares","ui.recipe.skip.hint":"Quantas das faixas mais populares de cada álbum no Spotify pular antes de pegar três: {min} de partida, até {max}.","ui.recipe.skip.plus":"as {base} + {x}","ui.recipe.skip.base":"as {base} da receita","ui.recipe.skip.says":"Pula as {skip} mais tocadas de cada álbum no Spotify e pega as {take} seguintes (da {first}ª à {last}ª).","ui.recipe.skip.labelPlain":"Quantas pular","ui.recipe.skip.valueTextPlain":"Pular as {n} primeiras da receita","ui.recipe.skip.saysPlain":"Pula as {skip} primeiras de cada álbum, na ordem da receita, e pega as {take} seguintes (da {first}ª à {last}ª).","ui.recipe.skip.skipped":"pulada","ui.recipe.skip.taken":"entra","ui.recipe.skip.rest":"fica de fora","ui.recipe.skip.fewer":"Num álbum com menos faixas com dado, entram menos.","ui.recipe.grouping.noShuffle":"Sem «Aleatório»: esta receita dá sempre as mesmas faixas.","ui.recipe.duration.label":"Duração alvo (minutos)","ui.recipe.duration.value":"{minutes}m","ui.recipe.duration.hint":"Quanto tempo cada volume deve ter?","ui.recipe.structure.label":"Estrutura da playlist","ui.recipe.structure.single.label":"Uma playlist","ui.recipe.structure.single.description":"Uma playlist com todas as faixas","ui.recipe.structure.multiple.label":"Várias playlists","ui.recipe.structure.multiple.description":"Dividida pelos limites de duração","ui.recipe.structure.auto.label":"Automático","ui.recipe.structure.auto.description":"Uma playlist, dividida quando passa da meta","ui.recipe.source.label":"Fonte do ranking","ui.recipe.source.spotify.label":"Popularidade no Spotify","ui.recipe.source.spotify.description":"Com base nas reproduções","ui.recipe.source.bea.label":"Escolha da crítica","ui.recipe.source.bea.description":"Com base nas posições do BEA","ui.recipe.source.combined.label":"Combinada","ui.recipe.source.combined.description":"Primeiro a crítica, a popularidade onde não há nota","ui.recipe.grouping.label":"Agrupamento das faixas","ui.recipe.grouping.byAlbum.label":"Por álbum","ui.recipe.grouping.byAlbum.description":"Mantém a sequência do álbum","ui.recipe.grouping.flatRanked.label":"Por posição","ui.recipe.grouping.flatRanked.description":"Todas as nº 1, depois todas as nº 2...","ui.recipe.grouping.artistRank.label":"Por artista e depois por posição","ui.recipe.grouping.artistRank.description":"Agrupa por artista","ui.recipe.grouping.rankedInterleave.label":"Intercalado equilibrado","ui.recipe.grouping.rankedInterleave.description":"Revezamento por posição","ui.recipe.grouping.shuffle.label":"Aleatório","ui.recipe.grouping.shuffle.description":"Surpreenda-me"},"en":{"blend.recipes.mjrpBalancedCascade.name":"[MJRP] Zé's Balanced Playlists","blend.recipes.mjrpBalancedCascade.description":"Builds balanced playlists by blending the best tracks of each album. Short playlists are merged automatically.","blend.recipes.mjrpBalancedCascade.badge":"BALANCED","blend.recipes.topNPopular.name":"Top Tracks by Spotify Popularity","blend.recipes.topNPopular.description":"Pick your favorite tracks, based on Spotify popularity.","blend.recipes.topNPopular.badge":"SPOTIFY","blend.recipes.topNAcclaimed.name":"Top Acclaimed Tracks on BestEverAlbums","blend.recipes.topNAcclaimed.description":"Pick the critically acclaimed tracks, based on BestEverAlbums.","blend.recipes.topNAcclaimed.badge":"BEA","blend.recipes.topNUser.name":"Top Tracks by My Own Ranking","blend.recipes.topNUser.description":"Create playlists from your personal track rankings.","blend.recipes.deepCuts.name":"Deep Cuts","blend.recipes.deepCuts.description":"Skips each album's best-known tracks and picks the ones right after them.","blend.recipes.deepCuts.badge":"SPOTIFY","blend.recipes.leastPlayed.name":"Least Played","blend.recipes.leastPlayed.description":"The opposite of the top: the least played tracks of each album, by Spotify popularity. A track with no data never counts.","blend.recipes.leastPlayed.badge":"SPOTIFY","blend.recipes.topNUser.badge":"USER","ui.recipe.recommended":"★ RECOMMENDED","ui.recipe.badgeDefault":"ALGORITHM","ui.recipe.topNumber.label":"Choose your Top #","ui.recipe.topNumber.option":"Top {n}","ui.recipe.topNumber.hint":"Select how many top tracks to pick from each album.","ui.recipe.skip.label":"How many of the most popular to skip","ui.recipe.skip.valueText":"Skip the {n} most popular tracks","ui.recipe.skip.hint":"How many of the most popular tracks of each album on Spotify to skip before taking three: {min} to start, up to {max}.","ui.recipe.skip.plus":"the {base} + {x}","ui.recipe.skip.base":"the recipe's {base}","ui.recipe.skip.says":"Skips the {skip} most played tracks of each album on Spotify and takes the next {take} (from the {first}th to the {last}th).","ui.recipe.skip.labelPlain":"How many to skip","ui.recipe.skip.valueTextPlain":"Skip the recipe's first {n} tracks","ui.recipe.skip.saysPlain":"Skips the first {skip} tracks of each album, in the recipe's order, and takes the next {take} (from the {first}th to the {last}th).","ui.recipe.skip.skipped":"skipped","ui.recipe.skip.taken":"in","ui.recipe.skip.rest":"left out","ui.recipe.skip.fewer":"An album with fewer tracks with data gives fewer.","ui.recipe.grouping.noShuffle":"No «Shuffle»: this recipe always gives the same tracks.","ui.recipe.duration.label":"Target Duration (minutes)","ui.recipe.duration.value":"{minutes}m","ui.recipe.duration.hint":"How long should each volume be?","ui.recipe.structure.label":"Playlist Structure","ui.recipe.structure.single.label":"Single Playlist","ui.recipe.structure.single.description":"One playlist with all tracks","ui.recipe.structure.multiple.label":"Multiple Playlists","ui.recipe.structure.multiple.description":"Split by duration limits","ui.recipe.structure.auto.label":"Auto","ui.recipe.structure.auto.description":"One playlist, split when over the target","ui.recipe.source.label":"Ranking Source","ui.recipe.source.spotify.label":"Spotify Popularity","ui.recipe.source.spotify.description":"Based on play counts","ui.recipe.source.bea.label":"Critics Choice","ui.recipe.source.bea.description":"Based on BEA rankings","ui.recipe.source.combined.label":"Combined","ui.recipe.source.combined.description":"Acclaim first, popularity where unrated","ui.recipe.grouping.label":"Grouping Tracks","ui.recipe.grouping.byAlbum.label":"By Album","ui.recipe.grouping.byAlbum.description":"Keep Album Sequence","ui.recipe.grouping.flatRanked.label":"By Ranking","ui.recipe.grouping.flatRanked.description":"Every #1, then every #2...","ui.recipe.grouping.artistRank.label":"By Artist then By Rank","ui.recipe.grouping.artistRank.description":"Cluster by Artist","ui.recipe.grouping.rankedInterleave.label":"Balanced Interleave","ui.recipe.grouping.rankedInterleave.description":"Round Robin by Rank","ui.recipe.grouping.shuffle.label":"Shuffle","ui.recipe.grouping.shuffle.description":"Surprise Me"},"colors":["amber","green","rose","sky","violet","teal","fire","gray"],"icons":["sparkles","trending-up","award","user","compass","trending-down","disc","music","headphones","flame"],"textLimits":{"recipes":40,"bytes":65536,"name":80,"description":300,"badge":24},"blockLimits":{"skip":{"min":0,"max":9999},"take":{"min":1,"max":9999},"minSeconds":{"min":0,"max":300},"maxSeconds":{"min":0,"max":1800}},"blockDefaults":{"source":"spotify","direction":"top","skip":0,"take":3,"minSeconds":0,"maxSeconds":0,"grouping":"by_album"},"sources":["spotify","bea","combined","user"],"groupings":["by_album","flat_ranked","artist_rank","ranked_interleave"]}</script>
+<script>
+/*
+ * F106 · «base e ajuste»: the Panel's side, drawn ON TOP of F103's approved option C (the two tabs). This file is F103's script
+ * (design/proposals/f103-recipe-screen/build/app.js) with what F106 changes marked `F106`: the rule in bold in the head of the section,
+ * the tab «Ingredientes e temperos» split into the two groups (four questions each, in the order of the rule), the words that follow the
+ * source and the priority of the recipe, the start that follows the block, and the builder's blocks in the two groups.
+ * The original head of F103 follows.
+ *
+ * F103 · the screen of a recipe, with the settings apart from the texts. One script for the four files (MODE: ref = today,
+ * a = the two groups as two stacked sections, b = the two groups side by side, c = the two groups as two tabs).
+ * The texts are the real dictionaries and the recipes are the six of the code (window.DATA, written by build.mjs from the source);
+ * what is unsaved, saved or invalid is the SCENARIO's. Every option shows the same fields from the same model: the only axis is
+ * how far apart the two groups stand. The options draw the locks as F102 leaves them (none, but on «mjrp-balanced-cascade»);
+ * the reference draws today's.
+ * URL: #s=<scenario>&bare=1 (bare: no strip, for the comparator).
+ */
+(function () {
+  'use strict'
+  var MODE = document.documentElement.dataset.mode
+  var NEW = MODE !== 'ref'
+  var D = window.DATA
+  var PT = D.pt
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c] }) }
+  function T(key, vars) { var s = PT[key] === undefined ? key : PT[key]; for (var n in (vars || {})) s = s.split('{' + n + '}').join(vars[n]); return s }
+  function TP(key, count, vars) { var v = { count: count }; for (var n in (vars || {})) v[n] = vars[n]; return T(key + (count === 1 ? '.one' : '.other'), v) }
+  /** A text the agent proposes (not in the dictionaries yet): dashed underline, as in the other prototypes. */
+  var P = function (s) { return '<u class="pp">' + s + '</u>' }
+  var clone = function (value) { return JSON.parse(JSON.stringify(value)) }
+  var same = function (a, b) { return JSON.stringify(a) === JSON.stringify(b) }
+  var camel = function (value) { return value.replace(/[-_](\w)/g, function (_, letter) { return letter.toUpperCase() }) }
+
+  /* icons: Lucide's shapes, drawn here (the app uses lucide through ui/Icon) */
+  var ICONS = {
+    sparkles: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/>',
+    'trending-up': '<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+    'trending-down': '<polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/>',
+    award: '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+    disc: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2"/>',
+    headphones: '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
+    flame: '<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+    grip: '<circle cx="9" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="18" r="1"/>',
+    up: '<polyline points="18 15 12 9 6 15"/>', down: '<polyline points="6 9 12 15 18 9"/>', right: '<polyline points="9 18 15 12 9 6"/>',
+    star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    wand: '<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8 19 13M17.8 6.2 19 5M3 21l9-9M12.2 6.2 11 5"/>',
+    copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+  }
+  var icon = function (name, cls) { return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[name] || ICONS.music) + '</svg>' }
+
+  // ----- F106: the words follow the source and the priority of the recipe -----
+  var WORDS = {
+    spotify: { top: 'mais populares', bottom: 'menos ouvidas' },
+    bea: { top: 'mais bem avaliadas', bottom: 'pior avaliadas' },
+    combined: { top: 'melhores', bottom: 'piores' },
+    user: { top: 'primeiras do seu ranking', bottom: 'últimas do seu ranking' }
+  }
+  /**
+   * The owner's own words for the six questions of a recipe (MJRP, 2026-11-30): the labels as he wrote them, never marked as a proposal.
+   * PAIRS: his words for the two ends of each source («melhores ou piores, mais populares ou menos populares, mais bem avaliadas ou pior avaliadas»).
+   */
+  var Q = {
+    source: 'Qual fonte de ranqueamento utilizar?', priority: 'Qual prioridade utilizar, Top or Bottom?',
+    priorityHint: '(melhores ou piores, mais populares ou menos populares, mais bem avaliadas ou pior avaliadas.)',
+    skip: 'Quantas faixas pular?', take: 'Quantas faixas selecionar?', length: 'Qual duração das faixas selecionar? Qualquer, curtas ou longas', grouping: 'Qual o agrupamento utilizar'
+  }
+  var PAIRS = { spotify: { top: 'mais populares', bottom: 'menos populares' }, bea: { top: 'mais bem avaliadas', bottom: 'pior avaliadas' }, combined: { top: 'melhores', bottom: 'piores' } }
+  /** «Top (mais populares)»: his word for the end, and his pair for the source; a source he did not name (the person's ranking, an own source) gets the agent's words, marked. */
+  function priorityWords(base) {
+    var end = base.direction === 'top' ? 'Top' : 'Bottom', pair = PAIRS[base.source]
+    return pair ? esc(end + ' (' + pair[base.direction] + ')') : esc(end) + ' ' + P('(' + esc((WORDS[base.source] || WORDS.combined)[base.direction]) + ')')
+  }
+  var CODE_BASE = { 'mjrp-balanced-cascade': 'combined', 'top-n-popular': 'spotify', 'top-n-acclaimed': 'bea', 'top-n-user': 'user' }
+  /** The base of a recipe: its source and its priority (its blocks', or what the code of a recipe of the code does). */
+  function baseOf(id, recipe) {
+    var def = recipe.definition
+    return def ? { source: def.source, direction: def.direction } : { source: CODE_BASE[id] || 'combined', direction: 'top' }
+  }
+  var wordsOf = function (base) { return (WORDS[base.source] || WORDS.combined)[base.direction] }
+  var RULE = {
+    ing: 'a base que toda receita precisa: qual fonte de ranqueamento, qual prioridade (do topo ou do fim), quantas faixas pular e quantas selecionar.',
+    sea: 'os ajustes opcionais, que começam em «qualquer»: a duração das faixas, o agrupamento, a estrutura da playlist e a duração total.'
+  }
+
+  // ----- the model (screens/admin/recipesModel.ts, as far as this screen goes) -----
+  var INGREDIENTS = ['trackCount', 'skip', 'groupingStrategy', 'outputMode', 'duration', 'rankingType']
+  var LOCALES = ['pt', 'en'], TEXT_FIELDS = ['name', 'description', 'badge']
+  var ZE = 'mjrp-balanced-cascade'
+  /** The list as the owner has it, in his order. Two names are the ones he published in the Painel; the rest is the dictionary's. */
+  var ORDER = ['mjrp-balanced-cascade', 'top-n-popular', 'top-n-acclaimed', 'deep-cuts', 'least-played', 'top-n-user']
+  var PUBLISHED = { 'deep-cuts': { pt: { name: 'Deep cuts Spotify' } }, 'top-n-user': { pt: { name: 'As Melhores (Meu Ranking)' } } }
+  function codeRecipe(id) {
+    var key = camel(id), texts = {}
+    LOCALES.forEach(function (loc) {
+      texts[loc] = {}
+      TEXT_FIELDS.forEach(function (field) { texts[loc][field] = D[loc]['blend.recipes.' + key + '.' + field] || '' })
+      var own = (PUBLISHED[id] || {})[loc] || {}
+      for (var f in own) texts[loc][f] = own[f]
+    })
+    var shown = D.shown[id] || {}
+    return { visible: true, look: clone(D.codeLooks[id]), texts: texts, shown: INGREDIENTS.filter(function (i) { return shown[i] }), start: {}, definition: D.definitions[id] ? clone(D.definitions[id]) : null, fromCode: true, base: CODE_BASE[id] }
+  }
+  function blankRecipe() {
+    return { visible: false, look: { color: 'gray', icon: 'music' }, texts: { pt: { name: '', description: '', badge: '' }, en: { name: '', description: '', badge: '' } }, shown: ['groupingStrategy', 'outputMode'], start: {}, definition: clone(D.blockDefaults), fromCode: false }
+  }
+  /** Today's rule (recipesModel.ts `ingredientBlocked`): the blocks decide the Top nº and the source; the skip only for a recipe of blocks that skips from the top. */
+  function todayBlocked(ingredient, recipe) {
+    if (recipe.definition && (ingredient === 'trackCount' || ingredient === 'rankingType')) return 'blocks'
+    if (ingredient === 'skip' && !(recipe.definition && recipe.definition.direction === 'top' && recipe.definition.skip > 0)) return 'skip'
+    return null
+  }
+  /** F102: no lock, but on the recipe of Zé. */
+  function blocked(ingredient, recipe, id) { return !NEW || id === ZE ? todayBlocked(ingredient, recipe) : null }
+  var range = function (from, to) { var out = []; for (var n = from; n <= to; n += 1) out.push(n); return out }
+  var maxSkipFor = function (own) { return Math.max(10, own + 5) } // models/recipeIngredients.js `skipTopOf` (F102 REQ-04: the blocks have no ceiling)
+  var DURATIONS = [30, 45, 60, 75, 90, 120, 150, 180]
+  function optionsOf(ingredient, recipe) {
+    var def = recipe.definition
+    if (ingredient === 'trackCount') return range(1, 10).map(function (n) { return [n, recipe.definition && recipe.definition.direction === 'bottom' ? String(n) : T('admin.recipes.option.top', { n: n })] }) // F106: never «Top» from the bottom
+    if (ingredient === 'skip') return range(def ? def.skip : 0, maxSkipFor(def ? def.skip : 0)).map(function (n) { return [n, T('admin.recipes.option.skip', { n: n })] })
+    if (ingredient === 'groupingStrategy') return D.groupings.concat(def ? [] : ['shuffle']).map(function (v) { return [v, T('ui.recipe.grouping.' + camel(v) + '.label')] })
+    if (ingredient === 'outputMode') return ['single', 'multiple', 'auto'].map(function (v) { return [v, T('ui.recipe.structure.' + v + '.label')] })
+    if (ingredient === 'duration') return DURATIONS.map(function (n) { return [n, T('admin.recipes.option.minutes', { n: n })] })
+    return ['spotify', 'bea', 'combined'].map(function (v) { return [v, T('ui.recipe.source.' + v + '.label')] })
+  }
+  function startOf(ingredient, recipe) {
+    if (recipe.start[ingredient] !== undefined) return recipe.start[ingredient]
+    if (ingredient === 'trackCount' && recipe.definition) return recipe.definition.take // F106: the start follows the block
+    if (ingredient === 'rankingType') { var own = recipe.definition ? recipe.definition.source : recipe.base; if (['spotify', 'bea', 'combined'].indexOf(own) >= 0) return own } // the recipe's own source
+    return ingredient === 'skip' ? (recipe.definition ? recipe.definition.skip : 0) : D.defaultChoices[ingredient]
+  }
+  /** F104 · «Duplicar»: a Top N recipe of the code duplicates as a recipe of blocks (its source, from the top, taking what its Top nº starts at); the recipe of Zé does not fit in blocks. */
+  var TOP_SOURCE = { 'top-n-popular': 'spotify', 'top-n-acclaimed': 'bea', 'top-n-user': 'user' }
+  var canDuplicate = function (id, recipe) { return Boolean(recipe.definition || TOP_SOURCE[id]) }
+  function copyOf(id, recipe) {
+    var copy = clone(recipe)
+    if (!copy.definition) { copy.definition = clone(D.blockDefaults); copy.definition.source = TOP_SOURCE[id]; copy.definition.take = Number(startOf('trackCount', recipe)) }
+    LOCALES.forEach(function (loc) { if (filled(copy.texts[loc].name)) copy.texts[loc].name += T('admin.recipes.copyMark') })
+    copy.fromCode = false; copy.visible = false; copy.isNew = true
+    return copy
+  }
+  function duplicate(s, id) {
+    var copyId = 'recipe-' + (s.order.length + 1), at = s.order.indexOf(id) + 1
+    s.recipes[copyId] = copyOf(id, s.recipes[id]); s.order.splice(at, 0, copyId); s.fresh = copyId
+    s.said = '«' + shownName(s.recipes[copyId]) + '» nasceu escondida, logo abaixo da original, no ' + (at + 1) + 'º lugar. Ligue-a e salve para aparecer na tela de Mistura.'; s.saidProposed = true
+    return copyId
+  }
+  var filled = function (text) { return typeof text === 'string' && text.trim() !== '' }
+  var nameOf = function (recipe) { return recipe ? (recipe.texts.pt.name.trim() || recipe.texts.en.name.trim()) : '' }
+  var shownName = function (recipe) { return nameOf(recipe) || T('admin.recipes.noName') }
+  var badgeOf = function (recipe) { return recipe.texts.pt.badge.trim() || recipe.texts.en.badge.trim() || T('ui.recipe.badgeDefault') }
+  /** Which source colours the badge: a recipe of blocks by its own source, a recipe of the code by the code it carries. */
+  function pillOf(id, recipe) {
+    var bySource = { spotify: 'green', bea: 'rose' }
+    var kind = recipe.definition ? bySource[recipe.definition.source] : { 'top-n-popular': 'green', 'top-n-acclaimed': 'rose' }[id]
+    return 'p-' + (kind || recipe.look.color)
+  }
+  /** What a text of a recipe breaks: a length past the limit of shared/content/recipes.js (name 80, description 300, badge 24). */
+  function textErrors(recipe) {
+    var out = []
+    LOCALES.forEach(function (loc) {
+      TEXT_FIELDS.forEach(function (field) {
+        var len = Array.from(recipe.texts[loc][field]).length, limit = D.textLimits[field]
+        if (len > limit) out.push({ loc: loc, field: field, len: len, limit: limit })
+      })
+    })
+    return out
+  }
+  var noName = function (recipe) { return !recipe.fromCode && !LOCALES.some(function (loc) { return filled(recipe.texts[loc].name) }) }
+  var definitionOver = function () { return false } // F102 REQ-04: no ceiling on the blocks any more
+  var lengthsCrossed = function (def) { return def.minSeconds > 0 && def.maxSeconds > 0 && def.maxSeconds <= def.minSeconds }
+
+  // ----- the preview on the sample series (screens/admin/recipePreview.ts) -----
+  var FATES = ['in', 'skip', 'out', 'nodata', 'short', 'long']
+  var FATE_TAG = { in: 'accent', skip: '', out: '', nodata: 'warn', short: 'warn', long: 'warn' }
+  var secondsOf = function (length) { var p = length.split(':').map(Number); return p[0] * 60 + p[1] }
+  var clockOf = function (seconds) { return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') }
+  var lengthOf = function (seconds) { return seconds >= 3600 ? Math.floor(seconds / 3600) + ':' + String(Math.floor((seconds % 3600) / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0') : clockOf(seconds) }
+  function previewOfAlbum(def, album) {
+    var tracks = album.tracks.map(function (t, index) { return { title: t[0], length: t[1], popularity: t[2], duration: secondsOf(t[1]), position: index + 1 } })
+    var fits = function (t) { return t.popularity !== null && !(def.minSeconds > 0 && t.duration < def.minSeconds) && !(def.maxSeconds > 0 && t.duration > def.maxSeconds) }
+    var ordered = tracks.filter(fits).sort(function (a, b) { return (def.direction === 'top' ? b.popularity - a.popularity : a.popularity - b.popularity) || a.position - b.position })
+    var rows = ordered.map(function (t, rank) { return { title: t.title, length: t.length, popularity: t.popularity, duration: t.duration, fate: rank < def.skip ? 'skip' : rank < def.skip + def.take ? 'in' : 'out', rank: rank + 1 } })
+    tracks.filter(function (t) { return !fits(t) }).forEach(function (t) {
+      rows.push({ title: t.title, length: t.length, popularity: t.popularity, duration: t.duration, fate: t.popularity === null ? 'nodata' : def.minSeconds > 0 && t.duration < def.minSeconds ? 'short' : 'long', rank: null })
+    })
+    var counts = {}; FATES.forEach(function (f) { counts[f] = 0 }); rows.forEach(function (r) { counts[r.fate] += 1 })
+    var taken = rows.filter(function (r) { return r.fate === 'in' })
+    return { album: album, rows: rows, taken: taken.map(function (r) { return r.title }), seconds: taken.reduce(function (s, r) { return s + r.duration }, 0), counts: counts }
+  }
+  function previewOf(def) {
+    var albums = D.series.map(function (album) { return previewOfAlbum(def, album) })
+    var counts = {}; FATES.forEach(function (f) { counts[f] = albums.reduce(function (s, a) { return s + a.counts[f] }, 0) })
+    return { albums: albums, counts: counts, tracks: counts.in, seconds: albums.reduce(function (s, a) { return s + a.seconds }, 0) }
+  }
+
+  // ----- the scenarios -----
+  var SCENARIOS = [
+    ['list', 'A lista · a regra no cabeçalho'], ['code', 'Configurar · do topo · Top Faixas por Popularidade no Spotify'],
+    ['least', 'Configurar · do fim · As menos ouvidas'], ['least5', 'Configurar · do fim · As menos ouvidas, o bloco pega 5'],
+    ['blocks', 'Configurar · Deep cuts Spotify (pula as mais populares)'], ['ze', 'Configurar · a receita do Zé, com as travas'],
+    ['unsaved', 'Configurar · mudanças não salvas'],
+    ['builder-least', 'Mudar os blocos · do fim · As menos ouvidas'], ['builder-edit', 'Mudar os blocos · do topo · Deep cuts Spotify'],
+    ['builder-new', 'Nova receita · da crítica, do topo'], ['builder-length', 'Nova receita · com o tempero da duração das faixas']
+  ]
+  var S
+  function start(id) {
+    var recipes = {}
+    ORDER.forEach(function (rid) { recipes[rid] = codeRecipe(rid) })
+    var s = { id: id, order: ORDER.slice(), recommended: ZE, recipes: recipes, saved: null, open: null, tab: 'ing', builder: null, save: null, said: '', guard: false, drawer: false, toast: '' }
+    var edit = function () {
+      var r = s.recipes['top-n-popular']
+      r.texts.pt.badge = 'MAIS OUVIDAS'
+      r.shown = INGREDIENTS.filter(function (i) { return r.shown.indexOf(i) >= 0 || i === 'duration' })
+      r.start.trackCount = 5
+    }
+    if (id === 'saved') edit()
+    // F106: «As menos ouvidas» as the owner has it in the Painel, with «quantas» and «pular» turned on (F102 lets him)
+    if (id === 'least' || id === 'least5' || id === 'builder-least') { var lp = s.recipes['least-played']; lp.shown = INGREDIENTS.filter(function (i) { return lp.shown.indexOf(i) >= 0 || i === 'trackCount' || i === 'skip' }); if (id === 'least5') lp.definition.take = 5 }
+    s.saved = clone({ order: s.order, recommended: s.recommended, recipes: s.recipes })
+    if (id === 'duplicated' && NEW) duplicate(s, 'top-n-popular')
+    if (id === 'code' || id === 'unsaved' || id === 'confirm' || id === 'saved') s.open = 'top-n-popular'
+    if (id === 'unsaved' || id === 'confirm') edit()
+    if (id === 'confirm') s.save = 'confirm'
+    if (id === 'saved') s.save = { said: T('admin.recipes.saved') }
+    if (id === 'invalid') { s.open = 'deep-cuts'; s.tab = 'txt'; s.recipes['deep-cuts'].texts.pt.badge = 'AS QUE VÊM DEPOIS DOS SUCESSOS' }
+    if (id === 'ze') s.open = ZE
+    if (id === 'blocks') s.open = 'deep-cuts'
+    if (id === 'least' || id === 'least5') s.open = 'least-played'
+    if (id === 'builder-least') s.builder = { recipe: clone(s.recipes['least-played']), editing: 'least-played', from: 'edit', tried: false }
+    if (id === 'builder-edit') s.builder = { recipe: clone(s.recipes['deep-cuts']), editing: 'deep-cuts', from: 'edit', tried: false }
+    if (id.indexOf('builder-n') === 0 || id === 'builder-over' || id === 'builder-length') {
+      var b = blankRecipe()
+      b.definition.source = 'bea'; b.definition.skip = 1; b.definition.take = 2
+      b.look = { color: 'rose', icon: 'award' }
+      if (id === 'builder-length') { b.definition.minSeconds = 90; b.definition.maxSeconds = 480 }
+      if (id === 'builder-new' || id === 'builder-length') { b.texts.pt = { name: 'As segundas da crítica', description: 'Pula a faixa mais aclamada de cada álbum e pega as duas seguintes.', badge: 'BEA' }; b.texts.en.badge = 'BEA' }
+      if (id === 'builder-over') { b.definition.skip = 10; b.definition.take = 6; b.texts.pt.name = 'As segundas da crítica' }
+      s.builder = { recipe: b, editing: null, from: 'blank', tried: id === 'builder-noname' }
+      if (id === 'builder-noname') s.tab = 'txt'
+    }
+    return s
+  }
+
+  // ----- the questions the screen asks of the model -----
+  var R = function (id) { return id === 'builder' ? S.builder.recipe : S.recipes[id] }
+  var savedOf = function (id) { return id === 'builder' ? (S.builder.editing ? S.saved.recipes[S.builder.editing] : null) : S.saved.recipes[id] }
+  function unsavedCount() {
+    var count = same(S.saved.order, S.order) ? 0 : 1
+    if (S.saved.recommended !== S.recommended) count += 1
+    S.order.forEach(function (id) { if (!same(S.saved.recipes[id], S.recipes[id])) count += 1 })
+    return count
+  }
+  /** What changed in a group of a recipe since the last save: 'ing' = what the person sees, where it starts and the blocks; 'txt' = the texts and the look. */
+  function changed(id, group) {
+    var now = R(id), was = savedOf(id)
+    if (!was) return false
+    return group === 'txt' ? !same([now.texts, now.look], [was.texts, was.look]) : !same([now.shown, now.start, now.definition], [was.shown, was.start, was.definition])
+  }
+  function groupErrors(id, group) {
+    var r = R(id)
+    if (group === 'txt') return textErrors(r).length + (id === 'builder' && S.builder.tried && noName(r) ? 1 : 0)
+    return r.definition && (definitionOver(r.definition) || lengthsCrossed(r.definition)) ? 1 : 0
+  }
+  /** Every recipe of the list with a text past its limit: what holds «Salvar» in the options. */
+  function invalidRecipes() { return S.order.filter(function (id) { return textErrors(S.recipes[id]).length }) }
+
+  // ----- the pieces -----
+  function card(id, recipe, isRecommended) {
+    return '<div class="rc' + (isRecommended ? ' rec' : '') + '">' + (isRecommended ? '<div class="rc-top">' + esc(T('ui.recipe.recommended')) + '</div>' : '') +
+      '<div class="rc-icw"><div class="rc-ic g-' + recipe.look.color + '">' + icon(recipe.look.icon) + '</div></div>' +
+      '<h4>' + esc(shownName(recipe)) + '</h4><span class="rc-pill ' + pillOf(id, recipe) + '">' + esc(badgeOf(recipe)) + '</span><p>' + esc(recipe.texts.pt.description || recipe.texts.en.description) + '</p></div>'
+  }
+  function where(id) {
+    var recipe = R(id), isRec = id !== 'builder' && S.recommended === id
+    return '<div class="ak-where rcp-where"><b>' + esc(T('admin.recipes.config.where')) + '</b><div class="rcp-mini">' + card(id === 'builder' ? S.builder.editing || 'builder' : id, recipe, isRec) + '</div></div>'
+  }
+  function visibleHint(id) {
+    if (id === 'builder') return ''
+    var recipe = R(id)
+    return '<p class="ak-hint">' + esc(T(recipe.visible ? 'admin.recipes.config.visible' : 'admin.recipes.config.invisible')) + (S.recommended === id ? ' ' + esc(T('admin.recipes.config.isRecommended')) : '') + '</p>'
+  }
+  function textField(id, loc, field) {
+    var recipe = R(id), value = recipe.texts[loc][field], htmlId = ['recipe', id, field, loc].join('-')
+    var limit = D.textLimits[field], len = Array.from(value).length, over = NEW && len > limit
+    var missing = id === 'builder' && S.builder.tried && field === 'name' && noName(recipe)
+    var attrs = ' id="' + htmlId + '" class="ak-input" data-text="' + id + '" data-field="' + field + '" data-loc="' + loc + '"' + (over || missing ? ' aria-invalid="true" aria-describedby="' + (over ? htmlId + '-e' : 'builder-no-name') + '"' : '')
+    var input = field === 'description' ? '<textarea' + attrs + '>' + esc(value) + '</textarea>' : '<input' + attrs + ' value="' + esc(value) + '" autocomplete="off">'
+    // NEW: the count shows near the limit and past it; past it, the field says by how much
+    var count = NEW && len >= limit * 0.8 ? '<span class="rcp-cnt' + (over ? ' over' : '') + '">' + P(len + ' de ' + limit) + '</span>' : ''
+    var error = over ? '<p class="ak-err-t" aria-live="polite" id="' + htmlId + '-e">' + P('Passa do limite de ' + limit + ' caracteres: tire ' + (len - limit) + '.') + '</p>' : ''
+    return '<div class="rcp-fld"><label class="ak-lb" for="' + htmlId + '">' + esc(T('admin.recipes.field.' + field + '.' + loc)) + count + '</label>' + input + error + '</div>'
+  }
+  function textsFields(id) {
+    return '<div class="rcp-two">' + LOCALES.map(function (loc) { return '<div class="rcp-fset">' + TEXT_FIELDS.map(function (field) { return textField(id, loc, field) }).join('') + '</div>' }).join('') + '</div>'
+  }
+  function lookPicker(id) {
+    var recipe = R(id)
+    var closed = ' <span class="ak-badge">' + esc(T('admin.recipes.closedList')) + '</span>'
+    return '<div class="rcp-fld"><span class="ak-lb">' + esc(T('admin.recipes.color')) + closed + '</span><div class="rcp-sws" role="radiogroup" aria-label="' + esc(T('admin.recipes.color')) + '">' +
+      D.colors.map(function (color) { var name = T('admin.recipes.colors.' + color); return '<button type="button" role="radio" aria-checked="' + (recipe.look.color === color) + '" aria-label="' + esc(name) + '" title="' + esc(name) + '" class="rcp-sw-c g-' + color + '" id="sw-' + id + '-c-' + color + '" data-do="color" data-id="' + id + '" data-v="' + color + '"></button>' }).join('') + '</div></div>' +
+      '<div class="rcp-fld"><span class="ak-lb">' + esc(T('admin.recipes.icon')) + closed + '</span><div class="rcp-sws" role="radiogroup" aria-label="' + esc(T('admin.recipes.icon')) + '">' +
+      D.icons.map(function (name) { var label = T('admin.recipes.icons.' + name); return '<button type="button" role="radio" aria-checked="' + (recipe.look.icon === name) + '" aria-label="' + esc(label) + '" title="' + esc(label) + '" class="rcp-sw-i" id="sw-' + id + '-i-' + name + '" data-do="icon" data-id="' + id + '" data-v="' + name + '">' + icon(name) + '</button>' }).join('') + '</div></div>'
+  }
+  /** F102 REQ-03, for a recipe of blocks: what turning this ingredient on does to its block. */
+  var OVER_BLOCK = { trackCount: 'ligado, o que a pessoa escolher vale por cima do bloco 4', rankingType: 'ligado, o que a pessoa escolher vale por cima do bloco 1' }
+  function ingredientRow(id, ingredient) {
+    var recipe = R(id), lock = blocked(ingredient, recipe, id)
+    var on = !lock && recipe.shown.indexOf(ingredient) >= 0
+    var selectId = ['recipe', id, 'start', ingredient].join('-'), name = T('admin.recipes.ingredient.' + ingredient), base = baseOf(id, recipe), das = 'das ' + wordsOf(base), nameHtml = null
+    // F106: the name is the owner's question; under it, the words of THIS recipe (its source and its priority: REQ-03)
+    var mine = ''
+    if (ingredient === 'rankingType') name = Q.source
+    if (ingredient === 'trackCount') { name = Q.take; mine = '<small>' + P('nesta receita: quantas ' + esc(das) + ' por álbum') + '</small>' }
+    if (ingredient === 'skip') { name = Q.skip; mine = '<small>' + P('nesta receita: quantas ' + esc(das) + ' pular; na tela de Mistura é um deslizador') + '</small>' }
+    if (ingredient === 'groupingStrategy') name = Q.grouping
+    if (ingredient === 'duration') { name = 'Duração total de cada playlist'; nameHtml = P(esc(name)) }
+    var note = mine
+    if (lock && !NEW) note = '<small>' + esc(T('admin.recipes.ingredient.blocked.' + lock)) + '</small>'
+    else if (lock) note = mine + '<small class="lock">' + icon('lock') + P('travado nesta receita: ela não pula faixas') + '</small>'
+    else if (NEW && recipe.definition && OVER_BLOCK[ingredient]) note = mine + '<small>' + P(OVER_BLOCK[ingredient]) + '</small>'
+    return '<div class="rcp-igr' + (on || NEW ? '' : ' dim') + (lock && NEW ? ' locked' : '') + (NEW && !on && !lock ? ' is-off' : '') + '" data-ingredient="' + ingredient + '">' +
+      '<label class="rcp-ck"><input type="checkbox" id="ck-' + id + '-' + ingredient + '" data-shown="' + id + '" data-ingredient="' + ingredient + '"' + (on ? ' checked' : '') + (lock ? ' disabled' : '') + '><span>' + (nameHtml || esc(name)) + note + '</span></label>' +
+      '<label class="ak-vh" for="' + selectId + '">' + esc(T('admin.recipes.ingredient.startsAt', { name: name })) + '</label>' +
+      '<select id="' + selectId + '" class="ak-input" data-start="' + id + '" data-ingredient="' + ingredient + '"' + (on ? '' : ' disabled') + '>' +
+      optionsOf(ingredient, recipe).map(function (o) { return '<option value="' + o[0] + '"' + (String(o[0]) === String(startOf(ingredient, recipe)) ? ' selected' : '') + '>' + esc(o[1]) + '</option>' }).join('') + '</select></div>'
+  }
+  function blockSummary(recipe) {
+    var def = recipe.definition
+    var words = [T('admin.recipes.builder.sources.' + def.source), (def.direction === 'top' ? 'Top' : 'Bottom') + ' (' + ((PAIRS[def.source] || WORDS[def.source] || WORDS.combined)[def.direction]) + ')', T('admin.recipes.option.skip', { n: def.skip }), T('admin.recipes.builder.take') + ': ' + def.take,
+      'Duração das faixas: ' + lengthWords(def),
+      T('ui.recipe.grouping.' + camel(def.grouping) + '.label')]
+    var badge = function (w) { return '<span class="ak-badge">' + esc(w) + '</span>' }
+    return '<div class="rcp-blocksum two"><div><b>' + P('Ingredientes') + '</b>' + words.slice(0, 4).map(badge).join('') + '</div><div><b>' + P('Temperos') + '</b>' + words.slice(4).map(badge).join('') + '</div></div>'
+  }
+  /** F106: the seasoning of the length of the tracks, in words; «qualquer» when the recipe takes any. */
+  function lengthWords(def) {
+    if (!def || (!def.minSeconds && !def.maxSeconds)) return 'Qualquer'
+    if (def.minSeconds && def.maxSeconds) return 'De ' + clockOf(def.minSeconds) + ' a ' + clockOf(def.maxSeconds)
+    return def.minSeconds ? 'Longas (a partir de ' + clockOf(def.minSeconds) + ')' : 'Curtas (até ' + clockOf(def.maxSeconds) + ')'
+  }
+  var editBlocks = function (id) { return '<div><button type="button" class="ak-btn" data-do="edit-blocks" data-id="' + id + '">' + esc(T('admin.recipes.config.editBlocks')) + '</button></div>' }
+
+  // ----- «Configurar», today -----
+  function configToday(id) {
+    var recipe = R(id)
+    return '<div class="rcp-body" data-config="' + id + '"><div class="rcp-col">' +
+      '<fieldset class="rcp-fset"><legend>' + esc(T('admin.recipes.config.texts')) + '</legend>' + textsFields(id) + (recipe.fromCode ? '<p class="ak-hint">' + esc(T('admin.recipes.config.textsHint')) + '</p>' : '') + '</fieldset>' +
+      '<fieldset class="rcp-fset"><legend>' + esc(T('admin.recipes.config.look')) + '</legend>' + lookPicker(id) + '</fieldset>' +
+      '<fieldset class="rcp-fset"><legend>' + esc(T('admin.recipes.config.ingredients')) + '</legend><div class="rcp-ig">' + INGREDIENTS.map(function (i) { return ingredientRow(id, i) }).join('') + '</div></fieldset>' +
+      (recipe.definition ? '<fieldset class="rcp-fset"><legend>' + esc(T('admin.recipes.config.blocks')) + '</legend>' + blockSummary(recipe) + editBlocks(id) + '</fieldset>' : '<p class="ak-hint">' + esc(T('admin.recipes.config.codeRecipe')) + '</p>') +
+      '</div><div class="rcp-side">' + where(id) + visibleHint(id) + '</div></div>'
+  }
+
+  // ----- NEW: the two groups -----
+  var GROUPS = {
+    ing: { name: 'Ingredientes e temperos', say: 'A base e os ajustes: o que a pessoa vê na tela de Mistura, e onde cada um começa.', sayBuilder: 'Os blocos da receita: a base primeiro, os ajustes depois.' },
+    txt: { name: 'Texto e aparência', say: 'Como a receita se chama e se parece, em português e em inglês.' }
+  }
+  var groupName = function (group, id) { return GROUPS[group].name + (group === 'ing' && id === 'builder' ? ' · os blocos' : '') }
+  function marks(id, group, inTab) {
+    var out = '', recipe = R(id), errors = groupErrors(id, group)
+    if (group === 'ing' && id !== 'builder') { var n = recipe.shown.filter(function (i) { return !blocked(i, recipe, id) }).length; out += '<span class="ak-badge">' + P(n + ' de ' + INGREDIENTS.length + ' à vista') + '</span>' }
+    if (!inTab && group === 'txt' && id === 'builder' && !S.builder.tried && noName(recipe)) out += '<span class="ak-badge new">' + P('falta o nome') + '</span>'
+    if (changed(id, group)) out += '<span class="ak-badge accent">' + P('mudou · não salvo') + '</span>'
+    if (errors && !inTab) out += '<span class="ak-badge err">' + P(errors === 1 ? '1 erro' : errors + ' erros') + '</span>'
+    return out
+  }
+  var HOW = 'marcado, a pessoa vê a pergunta na tela de Mistura (os Ingredientes no passo 3, os Temperos no passo 4) e ajusta; a caixa ao lado é onde ela começa. Desmarcado, a receita decide sozinha. «A receita decide» marca o que só muda nos blocos.'
+  var SHORT = { ing: 'A base: as quatro perguntas que toda receita responde.', sea: 'Os ajustes opcionais: quatro, e nenhum é obrigatório.' }
+  /** F106: a question the person never adjusts (the priority, the length of the tracks): the recipe decides, and the row says where it changes. */
+  function fixedRow(title, valueHtml, from) {
+    return '<div class="rcp-igr fixed"><div class="rcp-fx"><span>' + esc(title) + '<small>' + P(esc(from)) + '</small></span></div><b class="rcp-fxv">' + valueHtml + '</b></div>'
+  }
+  function subgroup(id, kind, rows, shownCount, total) {
+    return '<section class="rcp-sg" aria-labelledby="sg-' + id + '-' + kind + '"><div class="rcp-sgh"><h3 id="sg-' + id + '-' + kind + '">' + P(kind === 'ing' ? 'Ingredientes' : 'Temperos') + '</h3>' +
+      '<span class="ak-badge">' + P(shownCount + ' de ' + total + ' à vista') + '</span><p>' + P(SHORT[kind]) + '</p></div><div class="rcp-ig">' + rows.join('') + '</div></section>'
+  }
+  /** The inside of «Ingredientes» for a recipe of the list: the reading guide, the six ingredients, and the blocks (or why there are none). */
+  function ingredientsBody(id, wide) {
+    var recipe = R(id)
+    var lockNote = id === ZE ? '<p class="rcp-lockn">' + icon('lock') + '<span>' + P('Só esta receita mantém travas: o ingrediente travado, ela decide sozinha. Nas outras, tudo se liga.') + '</span></p>' : ''
+    var blocks = recipe.definition
+      ? '<div class="rcp-blocks"><h4 class="rcp-sub">' + esc(T('admin.recipes.config.blocks')) + '</h4>' + blockSummary(recipe) + editBlocks(id) + '</div>'
+      : '<p class="ak-hint">' + esc(T('admin.recipes.config.codeRecipe')) + '</p>'
+    // F106: the eight questions of the rule, four in each group, always in the same order
+    var base = baseOf(id, recipe), def = recipe.definition
+    var from = def ? 'a receita decide · muda em «Mudar os blocos»' : 'a receita decide · é do código'
+    var seen = function (list) { return list.filter(function (i) { return !blocked(i, recipe, id) && recipe.shown.indexOf(i) >= 0 }).length }
+    return '<p class="rcp-pvguide"><b>' + esc(T('admin.recipes.builder.howToRead')) + '</b> ' + P(HOW) + '</p>' + lockNote +
+      '<div class="rcp-sgs' + (wide ? ' two' : '') + '">' +
+      subgroup(id, 'ing', [ingredientRow(id, 'rankingType'), fixedRow(Q.priority, priorityWords(base), from), ingredientRow(id, 'skip'), ingredientRow(id, 'trackCount')], seen(['rankingType', 'skip', 'trackCount']), 3) +
+      subgroup(id, 'sea', [fixedRow(Q.length, esc(lengthWords(def)), from), ingredientRow(id, 'groupingStrategy'), ingredientRow(id, 'outputMode'), ingredientRow(id, 'duration')], seen(['groupingStrategy', 'outputMode', 'duration']), 3) +
+      '</div>' + blocks
+  }
+  /** The inside of «Texto e aparência»: the texts in the two languages and the look, with the card of the Mistura screen beside (or above, when narrow). */
+  function textBody(id, narrow) {
+    var recipe = R(id)
+    var fields = textsFields(id) + (recipe.fromCode ? '<p class="ak-hint">' + esc(T('admin.recipes.config.textsHint')) + '</p>' : '') +
+      (id === 'builder' && S.builder.tried && noName(recipe) ? '<p class="ak-err-t" role="alert" id="builder-no-name">' + esc(T('admin.recipes.builder.noName')) + '</p>' : '') + lookPicker(id)
+    var side = where(id) + visibleHint(id)
+    return narrow ? '<div class="rcp-g-side">' + side + '</div><div class="rcp-g-main">' + fields + '</div>' : '<div class="rcp-g-main">' + fields + '</div><div class="rcp-g-side">' + side + '</div>'
+  }
+  function group(id, kind, body, split) {
+    var bad = groupErrors(id, kind) > 0
+    return '<section class="rcp-grp' + (bad ? ' bad' : '') + '" id="grp-' + id + '-' + kind + '" aria-labelledby="grp-' + id + '-' + kind + '-h">' +
+      '<div class="rcp-grp-h"><h3 id="grp-' + id + '-' + kind + '-h">' + P(esc(groupName(kind, id))) + '</h3><p>' + P(esc(kind === 'ing' && id === 'builder' ? GROUPS.ing.sayBuilder : GROUPS[kind].say)) + '</p><div class="rcp-marks">' + marks(id, kind) + '</div></div>' +
+      '<div class="rcp-grp-b' + (split ? ' split' : '') + '">' + body + '</div></section>'
+  }
+  function jump(id) {
+    return '<nav class="rcp-jump" aria-label="' + esc('Nesta receita') + '">' + P('Nesta receita:') + ['ing', 'txt'].map(function (kind) {
+      return '<a href="#grp-' + id + '-' + kind + '" data-do="jump" data-to="grp-' + id + '-' + kind + '">' + P(esc(groupName(kind, id))) + (groupErrors(id, kind) ? '<span class="ak-badge err">' + P('erro') + '</span>' : kind === 'txt' && id === 'builder' && noName(R(id)) ? '<span class="ak-badge new">' + P('falta o nome') + '</span>' : changed(id, kind) ? '<span class="ak-badge accent">' + P('mudou') + '</span>' : '') + '</a>'
+    }).join('') + '</nav>'
+  }
+  function tabs(id) {
+    return '<div class="rcp-tabs" role="tablist" aria-label="' + esc('Grupos da receita') + '">' + ['ing', 'txt'].map(function (kind) {
+      var on = S.tab === kind, errors = groupErrors(id, kind)
+      return '<button type="button" role="tab" class="rcp-tab" id="tab-' + id + '-' + kind + '" aria-selected="' + on + '" aria-controls="tabp-' + id + '" tabindex="' + (on ? 0 : -1) + '" data-do="tab" data-v="' + kind + '">' + P(esc(groupName(kind, id))) +
+        (errors ? '<span class="ak-badge err">' + P(errors === 1 ? '1 erro' : errors + ' erros') + '</span>' : kind === 'txt' && id === 'builder' && noName(R(id)) ? '<span class="ak-badge new">' + P('falta o nome') + '</span>' : changed(id, kind) ? '<span class="dot" aria-hidden="true"></span><span class="ak-vh">mudou, não salvo</span>' : '') + '</button>'
+    }).join('') + '</div>'
+  }
+  function tabPanel(id, body, split) {
+    var kind = S.tab
+    return '<div class="rcp-tabp" role="tabpanel" id="tabp-' + id + '" aria-labelledby="tab-' + id + '-' + kind + '"><div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center"><p class="rcp-tabsay" style="flex:1 1 240px">' +
+      P(esc(kind === 'ing' && id === 'builder' ? GROUPS.ing.sayBuilder : GROUPS[kind].say)) + '</p><div class="rcp-marks">' + marks(id, kind, true) + '</div></div><div class="rcp-grp-b' + (split ? ' split' : '') + '" style="padding:0">' + body + '</div></div>'
+  }
+  function configNew(id) {
+    if (MODE === 'a') return '<div class="rcp-open" data-config="' + id + '">' + jump(id) + group(id, 'ing', ingredientsBody(id, true)) + group(id, 'txt', textBody(id), true) + '</div>'
+    if (MODE === 'b') return '<div class="rcp-open cols" data-config="' + id + '">' + group(id, 'ing', ingredientsBody(id, false)) + group(id, 'txt', textBody(id, true)) + '</div>'
+    return '<div class="rcp-open" data-config="' + id + '">' + tabs(id) + (S.tab === 'ing' ? tabPanel(id, ingredientsBody(id, true)) : tabPanel(id, textBody(id), true)) + '</div>'
+  }
+
+  // ----- the list -----
+  function rowHead(id, index) {
+    var recipe = S.recipes[id], last = index === S.order.length - 1, isRec = S.recommended === id, name = shownName(recipe), open = S.open === id
+    var tags = (isRec ? '<span class="ak-badge accent">' + esc(T('admin.recipes.tag.recommended')) + '</span>' : '') + '<span class="ak-badge">' + esc(badgeOf(recipe)) + '</span>' +
+      (recipe.visible ? '' : '<span class="ak-badge rcp-hid">' + esc(T('admin.recipes.tag.hidden')) + '</span>') + (recipe.isNew ? '<span class="ak-badge rcp-new">' + esc(T('admin.recipes.tag.new')) + '</span>' : '')
+    return '<div class="rcp-row-h"><span class="rcp-ctl"><span class="rcp-grip" title="' + esc(T('admin.recipes.grip')) + '" aria-hidden="true">' + icon('grip') + '</span><span class="rcp-ord">' +
+      '<button type="button" class="ak-icon" id="up-' + id + '" data-do="up" data-id="' + id + '" aria-label="' + esc(T('admin.recipes.up', { name: name })) + '"' + (index === 0 ? ' disabled' : '') + '>' + icon('up') + '</button>' +
+      '<button type="button" class="ak-icon" id="down-' + id + '" data-do="down" data-id="' + id + '" aria-label="' + esc(T('admin.recipes.down', { name: name })) + '"' + (last ? ' disabled' : '') + '>' + icon('down') + '</button></span><span class="rcp-pos">' + (index + 1) + '</span></span>' +
+      '<span class="rcp-ico g-' + recipe.look.color + '">' + icon(recipe.look.icon) + '</span>' +
+      '<div class="rcp-row-t"><b>' + esc(name) + '</b><small>' + esc(recipe.texts.en.name || '—') + ' · ' + esc(T('admin.recipes.kind.' + (recipe.definition ? 'blocks' : 'code'))) + '</small><div class="rcp-tags">' + tags + '</div>' + (NEW && !canDuplicate(id, recipe) ? '<small class="rcp-nodup">' + P('Sem «Duplicar»: esta receita não cabe em blocos.') + '</small>' : '') + '</div>' +
+      '<div class="rcp-acts"><button type="button" class="ak-switch" role="switch" id="vis-' + id + '" aria-checked="' + recipe.visible + '" aria-label="' + esc(T('admin.recipes.shows', { name: name })) + '" data-do="visible" data-id="' + id + '"><i aria-hidden="true"></i><span>' + esc(T(recipe.visible ? 'admin.recipes.on' : 'admin.recipes.off')) + '</span></button>' +
+      '<button type="button" class="rcp-star" id="rec-' + id + '" aria-pressed="' + isRec + '" data-do="recommend" data-id="' + id + '"' + (recipe.visible ? '' : ' disabled title="' + esc(T('admin.recipes.recommendHidden')) + '"') + '>' + icon('star') + esc(T(isRec ? 'admin.recipes.recommended' : 'admin.recipes.recommend')) + '</button>' +
+      (NEW && canDuplicate(id, recipe) ? '<button type="button" class="ak-btn" id="dup-' + id + '" data-do="duplicate" data-id="' + id + '" aria-label="' + esc('Duplicar ' + name) + '">' + icon('copy') + P('Duplicar') + '</button>' : '') +
+      '<button type="button" class="ak-btn" id="cfg-' + id + '" data-do="configure" data-id="' + id + '" aria-expanded="' + open + '">' + esc(T(open ? 'admin.recipes.close' : 'admin.recipes.configure')) + '</button></div></div>'
+  }
+  function list() {
+    return '<ol class="rcp-list" aria-label="' + esc(T('admin.recipes.list')) + '">' + S.order.map(function (id, index) {
+      var recipe = S.recipes[id], open = S.open === id
+      return '<li class="rcp-row' + (recipe.visible ? '' : ' off') + (open ? ' open' : '') + (S.fresh === id ? ' moved' : '') + '" data-rid="' + id + '">' + rowHead(id, index) + (open ? (NEW ? configNew(id) : configToday(id)) : '') + '</li>'
+    }).join('') + '</ol>'
+  }
+  function message() {
+    var names = function (ids) { return ids.map(function (id) { return shownName(S.recipes[id]) }).join(' · ') }
+    if (S.save === 'confirm') {
+      var visible = S.order.filter(function (id) { return S.recipes[id].visible }), hidden = S.order.filter(function (id) { return !S.recipes[id].visible })
+      return '<div class="cms-msg conf" role="alertdialog" aria-label="' + esc(T('admin.confirm.label')) + '"><b>' + esc(T('admin.recipes.confirm.title')) + '</b><ul><li>' + esc(TP('admin.recipes.confirm.visible', visible.length, { names: names(visible) })) + '</li>' +
+        (hidden.length ? '<li>' + esc(T('admin.recipes.confirm.hidden', { names: names(hidden) })) + '</li>' : '') + '<li>' + esc(T('admin.recipes.confirm.recommended', { name: shownName(S.recipes[S.recommended]) })) + '</li></ul>' +
+        '<span class="cms-soft">' + esc(T('admin.recipes.confirm.note')) + '</span><div class="cms-acts"><button type="button" class="ak-btn pri" id="save-go" data-do="save-confirm">' + esc(T('admin.recipes.confirm.go')) + '</button><button type="button" class="ak-btn" data-do="save-back">' + esc(T('admin.confirm.back')) + '</button></div></div>'
+    }
+    if (S.save && S.save.said) return '<div class="cms-msg ok" role="status">✓ ' + esc(S.save.said) + '</div>'
+    return ''
+  }
+  /** NEW: a text past its limit holds «Salvar» and says where it is; one press goes to the field. */
+  function invalidNotice() {
+    var ids = NEW ? invalidRecipes().filter(function (id) { return S.open !== id }) : []
+    if (!ids.length) return ''
+    var id = ids[0], e = textErrors(S.recipes[id])[0]
+    return '<div class="ak-notice err" role="alert">' + P('«' + esc(shownName(S.recipes[id])) + '»: ' + esc(T('admin.recipes.field.' + e.field + '.' + e.loc).toLowerCase()) + ' tem ' + e.len + ' caracteres e o limite é ' + e.limit + '. Salvar volta quando o texto couber.') +
+      '<button type="button" class="ak-btn" data-do="goto-error" data-id="' + id + '" data-field="' + e.field + '" data-loc="' + e.loc + '">' + P('Ir para o campo') + '</button></div>'
+  }
+  function sourceLine() { return '<p class="cms-site"><span class="cms-soft">' + esc(T('admin.recipes.source.label')) + ':</span> <b>' + esc(T('admin.recipes.source.published')) + '</b></p>' }
+  function listPage() {
+    return sourceLine() + message() + invalidNotice() + (S.guard ? '<div class="ak-notice err" role="alert">' + esc(T('admin.recipes.guard')) + '</div>' : '') + list() +
+      '<p class="rcp-said" aria-live="polite">' + (S.saidProposed ? P(esc(S.said)) : esc(S.said)) + '</p>' +
+      '<div class="rcp-addrow"><button type="button" class="ak-btn pri" data-do="new-recipe">' + icon('plus') + esc(T('admin.recipes.add')) + '</button><span class="ak-hint">' + esc(T('admin.recipes.addHint')) + '</span></div>' +
+      '<section class="rcp-later" aria-label="' + esc(T('admin.recipes.later.title')) + '"><h3>' + icon('wand') + esc(T('admin.recipes.later.title')) + '</h3><p>' + esc(T('admin.recipes.later.body')) + '</p><div><button type="button" class="ak-btn" data-do="leave" data-to="own">' + esc(T('admin.recipes.later.button')) + '</button></div></section>'
+  }
+
+  // ----- the builder -----
+  function block(n, title, hint, bad, inner) {
+    return '<div class="rcp-blk' + (bad ? ' bad' : '') + '" data-block="' + n + '"><div class="rcp-blk-h"><span class="ak-num">' + n + '</span><div><b>' + esc(title) + '</b><p>' + esc(hint) + '</p></div></div>' + inner + '</div>'
+  }
+  var B = function (key, vars) { return T('admin.recipes.builder.' + key, vars) }
+  function chip(pressed, attrs, inner) { return '<button type="button" class="rcp-chip" aria-pressed="' + pressed + '" ' + attrs + '>' + inner + '</button>' }
+  function stepper(name, label, value, min, max) {
+    return '<span class="rcp-stp"><button type="button" class="ak-icon" id="stp-' + name + '-less" data-do="step" data-name="' + name + '" data-by="-1" aria-label="' + esc(B('less', { name: label })) + '"' + (value <= min ? ' disabled' : '') + '>−</button><output aria-live="polite">' + value + '</output>' +
+      '<button type="button" class="ak-icon" id="stp-' + name + '-more" data-do="step" data-name="' + name + '" data-by="1" aria-label="' + esc(B('more', { name: label })) + '"' + (value >= max ? ' disabled' : '') + '>+</button></span>'
+  }
+  function blocks() {
+    var def = S.builder.recipe.definition, L = D.blockLimits
+    var over = false, crossed = lengthsCrossed(def)
+    var das = 'das ' + wordsOf(def)
+    var head = function (kind) { return '<div class="rcp-sgh blk"><h3>' + P(kind === 'ing' ? 'Ingredientes' : 'Temperos') + '</h3><p>' + P(SHORT[kind]) + '</p></div>' }
+    /** A block under the owner's question: the title is his, as he wrote it; the line under it is today's (plain) or the agent's (marked). */
+    var blockQ = function (n, title, hintHtml, bad, inner) {
+      return '<div class="rcp-blk' + (bad ? ' bad' : '') + '" data-block="' + n + '"><div class="rcp-blk-h"><span class="ak-num">' + n + '</span><div><b>' + esc(title) + '</b><p>' + hintHtml + '</p></div></div>' + inner + '</div>'
+    }
+    return head('ing') + blockQ(1, Q.source, esc(B('sourceHint')), false, '<div class="rcp-chips">' + D.sources.map(function (source) { return chip(def.source === source, 'id="src-' + source + '" data-do="source" data-v="' + source + '"', esc(B('sources.' + source))) }).join('') +
+        '<button type="button" class="rcp-chip" data-do="leave" data-to="own">' + icon('wand') + esc(B('ownSource')) + icon('right') + '</button></div><p class="ak-hint">' + esc(B('ownHint')) + '</p>') +
+      blockQ(2, Q.priority, esc(Q.priorityHint), false, '<span class="rcp-seg" role="group" aria-label="' + esc(Q.priority) + '">' + ['top', 'bottom'].map(function (d) { return '<button type="button" id="dir-' + d + '" aria-pressed="' + (def.direction === d) + '" data-do="direction" data-v="' + d + '">' + priorityWords({ source: def.source, direction: d }) + '</button>' }).join('') + '</span>') +
+      blockQ(3, Q.skip, P('nesta receita: quantas ' + esc(das) + ' deixar passar, em cada álbum, antes de selecionar'), over, stepper('skip', Q.skip, def.skip, L.skip.min, L.skip.max)) +
+      blockQ(4, Q.take, P('nesta receita: quantas ' + esc(das) + ' entram, em cada álbum, depois das puladas'), over, stepper('take', Q.take, def.take, L.take.min, L.take.max)) +
+      head('sea') + blockQ(5, Q.length, P('começa em «Qualquer»; curtas tem uma duração máxima, longas tem uma mínima'), crossed, '<p class="rcp-len" aria-live="polite">' + P('Agora:') + ' <b>' + esc(lengthWords(def)) + '</b></p>' +
+        '<div class="rcp-rng"><label class="rcp-rng-l" for="rcp-long">' + P('Curtas: duração máxima') + '</label><input type="range" id="rcp-long" data-range="maxSeconds" min="' + L.maxSeconds.min + '" max="' + L.maxSeconds.max + '" step="15" value="' + def.maxSeconds + '"><output>' + (def.maxSeconds ? 'até ' + clockOf(def.maxSeconds) : P('sem máxima')) + '</output></div>' +
+        '<div class="rcp-rng"><label class="rcp-rng-l" for="rcp-short">' + P('Longas: duração mínima') + '</label><input type="range" id="rcp-short" data-range="minSeconds" min="' + L.minSeconds.min + '" max="' + L.minSeconds.max + '" step="15" value="' + def.minSeconds + '"><output>' + (def.minSeconds ? 'a partir de ' + clockOf(def.minSeconds) : P('sem mínima')) + '</output></div>' +
+        (crossed ? '<p class="ak-err-t" role="alert">' + esc(B('crossed', { min: clockOf(def.minSeconds), max: clockOf(def.maxSeconds) })) + '</p>' : '')) +
+      blockQ(6, Q.grouping, esc(B('groupingHint')), false, '<div class="rcp-chips">' + D.groupings.map(function (g) { return chip(def.grouping === g, 'id="grp-chip-' + g + '" data-do="grouping" data-v="' + g + '"', esc(T('ui.recipe.grouping.' + camel(g) + '.label'))) }).join('') + '</div><p class="ak-hint">' + esc(B('noShuffle')) + '</p>') +
+      '<p class="rcp-later-s">' + P('Os outros dois temperos, a <b>estrutura da playlist</b> e a <b>duração total</b>, não são blocos: a pessoa ajusta no passo «Temperos» da tela de Mistura, e onde começam se escolhe em «Configurar».') + '</p>' +
+      '<div class="rcp-fixed"><b>' + esc(B('fixedTitle')) + '</b> ' + esc(B('fixed')) + '</div>'
+  }
+  function total(pv) {
+    return '<p class="rcp-pvtotal"><b>' + esc(TP('admin.recipes.builder.total', pv.tracks, { time: lengthOf(pv.seconds) })) + '</b><span class="cms-soft"> ' + esc(B('totalOf', { count: D.series.length })) + '</span></p>'
+  }
+  function counts(pv, def) {
+    return '<div class="rcp-pvcount">' + FATES.filter(function (f) { return f === 'short' ? def.minSeconds > 0 : f === 'long' ? def.maxSeconds > 0 : true }).map(function (f) { return '<span class="ak-badge ' + FATE_TAG[f] + '">' + esc(B('count.' + f, { count: pv.counts[f] })) + '</span>' }).join('') + '</div>'
+  }
+  /** The preview on the sample series. `cls`: how it stands in the layout; `withCard`: today's, with the card of the Mistura screen at its foot; `headless`: the total is said elsewhere. */
+  function preview(cls, withCard, headless) {
+    var def = S.builder.recipe.definition, ok = !definitionOver(def) && !lengthsCrossed(def), pv = ok ? previewOf(def) : null
+    var guide = '<p class="rcp-pvguide"><b>' + esc(B('howToRead')) + '</b> ' + esc(B('guide', { count: D.series.length })) + (def.source === 'spotify' ? '' : ' ' + esc(B('guideOther'))) + '</p>'
+    var albums = pv ? pv.albums.map(function (a) {
+      return '<section class="rcp-pvalbum"><h4>' + esc(a.album.name) + '</h4><p class="rcp-pvsum"><b>' + esc(TP('admin.recipes.builder.enter', a.taken.length)) + '</b> <span class="cms-soft">' + esc(B('fromAlbum')) + '</span> ' + esc(a.taken.join(', ') || B('none')) + '</p><ol class="rcp-pvlist">' +
+        a.rows.map(function (row) { return '<li class="rcp-pvr ' + row.fate + '"><span class="n">' + (row.rank === null ? '–' : row.rank) + '</span><span class="tt" title="' + esc(row.title) + '">' + esc(row.title) + '<small>' + row.length + '</small></span><span class="b" aria-hidden="true"><i style="width:' + (row.popularity || 0) + '%"></i></span><span class="v"><span class="ak-badge ' + FATE_TAG[row.fate] + '">' + esc(B('row.' + row.fate)) + (row.popularity !== null ? ' · ' + row.popularity : '') + '</span></span></li>' }).join('') + '</ol></section>'
+    }).join('') : ''
+    return '<aside class="rcp-pv' + (cls ? ' ' + cls : '') + '" aria-label="' + esc(B('previewLabel')) + '"><h3>' + esc(B('preview')) + '</h3>' + guide +
+      (pv ? (headless ? '' : total(pv) + counts(pv, def)) + albums : '<p class="ak-err-t">' + esc(B('outOfBounds')) + '</p>') + (withCard ? where('builder') : '') + '</aside>'
+  }
+  /** Option B: the total of the preview stays in sight above the blocks, because the albums are far below. */
+  function keep() {
+    var def = S.builder.recipe.definition, ok = !definitionOver(def) && !lengthsCrossed(def)
+    return '<div class="rcp-pvkeep" aria-live="polite">' + (ok ? total(previewOf(def)) + counts(previewOf(def), def) : '<p class="ak-err-t">' + esc(B('outOfBounds')) + '</p>') + '</div>'
+  }
+  function startFrom() {
+    var copies = S.order.filter(function (id) { return S.recipes[id].definition })
+    return '<div class="rcp-chips" role="group" aria-label="' + esc(B('startFrom')) + '"><span class="cms-soft">' + esc(B('startFrom')) + '</span>' + chip(S.builder.from === 'blank', 'id="from-blank" data-do="from" data-v="blank"', esc(B('blank'))) +
+      copies.map(function (id) { return chip(S.builder.from === id, 'id="from-' + id + '" data-do="from" data-v="' + id + '"', esc(B('copyOf', { name: nameOf(S.recipes[id]) }))) }).join('') + '</div>'
+  }
+  function builderPage() {
+    var b = S.builder, editing = b.editing ? S.recipes[b.editing] : null, name = nameOf(editing), def = b.recipe.definition
+    var over = definitionOver(def) || lengthsCrossed(def), missing = b.tried && noName(b.recipe)
+    var head = '<p class="rcp-crumb"><button type="button" data-do="to-list">' + esc(B('crumb')) + '</button> › ' + esc(editing ? B('editCrumb', { name: name }) : B('newTitle')) + '</p>' +
+      '<header class="cms-head"><h1>' + (NEW && editing ? P(esc(name)) : esc(editing ? B('editTitle', { name: name }) : B('newTitle'))) + '</h1><p>' + esc(B('lead')) + '</p></header>' + (editing ? '' : startFrom())
+    // NEW: with the name in another group, the refusal says where it is and goes there
+    var refusal = NEW && missing ? '<p class="ak-err-t" role="alert" style="flex-basis:100%">' + P('Falta o nome, em «Texto e aparência».') + (MODE === 'c' && S.tab !== 'txt' ? ' <button type="button" class="rcp-lnk" data-do="goto-name">' + P('Ir para o nome') + '</button>' : '') + '</p>' : ''
+    var acts = '<div class="rcp-bact"><button type="button" class="ak-btn pri" id="keep" data-do="keep-builder"' + (over ? ' disabled' : '') + '>' + esc(B(editing ? 'keep' : 'put')) + '</button><button type="button" class="ak-btn" data-do="to-list">' + esc(B('cancel')) + '</button><p>' + esc(B(editing ? 'keepNote' : 'putNote')) + '</p>' + refusal + '</div>'
+    var body
+    if (!NEW) {
+      body = '<div class="rcp-bld"><div class="rcp-col">' + blocks() + block(7, B('names'), B('namesHint'), missing, textsFields('builder') + (missing ? '<p class="ak-err-t" role="alert" id="builder-no-name">' + esc(B('noName')) + '</p>' : '') + lookPicker('builder')) + '</div>' + preview('', true) + '</div>'
+    } else if (MODE === 'a') {
+      body = jump('builder') + group('builder', 'ing', '<div class="rcp-bcols"><div class="rcp-col">' + blocks() + '</div>' + preview('in-grp') + '</div>') + group('builder', 'txt', textBody('builder'), true)
+    } else if (MODE === 'b') {
+      body = '<div class="rcp-bhalf">' + group('builder', 'ing', keep() + '<div class="rcp-col">' + blocks() + '</div>' + preview('in-grp flow', false, true)) + group('builder', 'txt', textBody('builder', true)) + '</div>'
+    } else {
+      body = tabs('builder') + (S.tab === 'ing' ? tabPanel('builder', '<div class="rcp-bcols"><div class="rcp-col">' + blocks() + '</div>' + preview('in-grp') + '</div>') : tabPanel('builder', textBody('builder'), true))
+    }
+    return '<div class="rcp-builder" data-builder="' + (b.editing ? 'edit' : 'new') + '">' + head + body + acts + '</div>'
+  }
+
+  // ----- the shell -----
+  function side() {
+    var item = function (id, name) { return id === 'recipes' ? '<a aria-current="page" data-do="to-list">' + esc(name) + '</a>' : '<a data-do="leave" data-to="' + id + '">' + esc(name) + '</a>' }
+    return '<aside class="ak-side"><div class="ak-logo"><b>' + esc(T('admin.shell.brand')) + '</b><small>' + esc(T('admin.shell.small')) + ' · mjrp-playlist-generator.web.app</small></div><div class="ak-group">' + esc(T('admin.shell.group')) + '</div>' +
+      '<nav class="ak-nav" aria-label="' + esc(T('admin.nav.label')) + '">' + item('overview', T('admin.overview.title')) + ['file', 'identity', 'tab', 'menu', 'texts', 'crate', 'recipes'].map(function (id) { return item(id, T('admin.nav.' + id)) }).join('') +
+      '<span class="off">' + esc(T('admin.nav.switches')) + '</span></nav>' +
+      '<div class="ak-side-end"><div class="ak-who"><span class="ak-avatar">M</span><span><b>' + esc(T('admin.who.you')) + '</b><small>' + esc(T('admin.who.role')) + '</small></span></div><a data-do="leave" data-to="site">' + esc(T('admin.foot.site')) + '</a><a data-do="leave" data-to="out">' + esc(T('admin.foot.signOut')) + '</a></div></aside>'
+  }
+  function top() {
+    var n = unsavedCount(), held = S.save === 'confirm', bad = NEW && invalidRecipes().length
+    var info = bad ? P(bad === 1 ? '1 texto fora do limite' : bad + ' textos fora do limite') : esc(n ? TP('admin.recipes.bar.unsaved', n) : T('admin.bar.saved'))
+    return '<header class="ak-top"><button type="button" class="ak-btn ak-menu-btn" data-do="drawer">☰ Menu</button><h1>' + esc(T('admin.recipes.title')) + '<small>' + esc(T('admin.recipes.lead')) + '</small></h1>' +
+      '<div class="cms-bar' + (bad ? ' bad' : n ? ' has' : '') + '"><div class="cms-bar-info" aria-live="polite"><b>' + info + '</b></div><div class="cms-acts">' +
+      '<button type="button" class="ak-btn" id="discard" data-do="discard"' + (n ? '' : ' disabled') + '>' + esc(T('admin.bar.discard')) + '</button><button type="button" class="ak-btn pri" id="save" data-do="save"' + (n && !held && !bad && !S.builder ? '' : ' disabled') + '>' + esc(T('admin.bar.save')) + '</button></div></div></header>'
+  }
+  /** F106 REQ-01: the rule «base e ajuste», in bold, in the head of the section (under the bar that stays, so it does not ride along the page). */
+  function ruleBand() {
+    return '<div class="rcp-rule" role="note" aria-label="A regra base e ajuste"><p class="rcp-rule-k">' + P('Base e ajuste') + '</p><p><strong>' + P('<em>Ingredientes</em> são ' + esc(RULE.ing)) + '</strong></p><p><strong>' + P('<em>Temperos</em> são ' + esc(RULE.sea)) + '</strong></p></div>'
+  }
+  var NAME = { ref: 'Referência · a receita de hoje', a: 'Opção A · duas seções, uma embaixo da outra', b: 'Opção B · lado a lado, em duas colunas', c: 'Painel · Ingredientes e temperos, sobre as abas da F103' }
+  function render(focusId) {
+    var active = document.activeElement, keepFocus = focusId ? { id: focusId } : active && active.id ? { id: active.id, at: active.selectionStart } : null
+    var strip = '<div class="proto"><b>' + NAME[MODE] + '</b><label>Cenário <select id="scn">' + SCENARIOS.map(function (s) { return '<option value="' + s[0] + '"' + (s[0] === S.id ? ' selected' : '') + '>' + s[1] + '</option>' }).join('') + '</select></label>' +
+      '<span>' + (NEW ? 'F106 sobre a opção C aprovada da F103. Textos e receitas reais. <u>Sublinhado tracejado</u>: texto proposto pelo agente, à espera do MJRP.' : 'A tela de hoje, com as travas de hoje. Um texto fora do limite não é avisado antes de salvar.') + '</span></div>'
+    document.getElementById('app').innerHTML = strip + '<div class="ak' + (S.drawer ? ' drawer' : '') + '" data-admin-skin="albumblender"' + (NEW ? ' data-new' : '') + '>' + side() +
+      '<div class="ak-main">' + top() + (S.builder ? '' : ruleBand()) + '<main class="ak-pad">' + (S.builder ? builderPage() : listPage()) + '</main></div>' + (S.toast ? '<div class="rcp-toast" role="status">' + esc(S.toast) + '</div>' : '') + '</div>'
+    if (keepFocus) { var el = document.getElementById(keepFocus.id); if (el) { el.focus({ preventScroll: !focusId }); if (keepFocus.at !== undefined && keepFocus.at !== null) { try { el.setSelectionRange(keepFocus.at, keepFocus.at) } catch (e) { /* not a text field */ } } } }
+  }
+  var toastTimer
+  function toast(text) { S.toast = text; clearTimeout(toastTimer); toastTimer = setTimeout(function () { S.toast = ''; render() }, 2600) }
+  var settle = function () { if (S.save && S.save.said) S.save = null; S.guard = false; S.saidProposed = false; S.fresh = null }
+  var PLACE = { overview: T('admin.overview.title'), site: 'o site', out: 'a saída da conta', own: 'a tela da fonte própria, com IA' }
+  function move(id, to) {
+    var from = S.order.indexOf(id); if (to < 0 || to >= S.order.length) return
+    S.order.splice(from, 1); S.order.splice(to, 0, id); S.said = T('admin.recipes.said.moved', { name: shownName(S.recipes[id]), place: to + 1 })
+  }
+  function keepBuilder() {
+    var b = S.builder
+    if (noName(b.recipe)) { b.tried = true; if (MODE === 'c') S.tab = 'txt'; return 'recipe-builder-name-pt' }
+    if (b.editing) { S.recipes[b.editing] = b.recipe; S.said = T('admin.recipes.said.blocks', { name: shownName(b.recipe) }); S.open = b.editing }
+    else { var id = 'recipe-' + (S.order.length + 1); b.recipe.visible = false; b.recipe.isNew = true; S.recipes[id] = b.recipe; S.order.push(id); S.said = T('admin.recipes.said.added', { name: shownName(b.recipe) }); S.open = id }
+    S.builder = null; S.tab = 'ing'
+    return null
+  }
+
+  document.addEventListener('click', function (event) {
+    var el = event.target.closest('[data-do]'); if (!el) return
+    var act = el.dataset.do, d = el.dataset, focus = null
+    settle()
+    if (act === 'configure') { S.open = S.open === d.id ? null : d.id; S.tab = 'ing' }
+    else if (act === 'tab') { S.tab = d.v }
+    else if (act === 'duplicate') { focus = 'cfg-' + duplicate(S, d.id) }
+    else if (act === 'jump') { event.preventDefault(); var target = document.getElementById(d.to); if (target) { target.scrollIntoView({ block: 'start' }); var h = target.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }) } } return }
+    else if (act === 'color') R(d.id).look.color = d.v
+    else if (act === 'icon') R(d.id).look.icon = d.v
+    else if (act === 'visible') { var r = S.recipes[d.id]; if (r.visible && S.recommended === d.id) S.guard = true; else { r.visible = !r.visible; S.said = T('admin.recipes.said.' + (r.visible ? 'shown' : 'hidden'), { name: shownName(r) }) } }
+    else if (act === 'recommend') { S.recommended = d.id; S.said = T('admin.recipes.said.recommended', { name: shownName(S.recipes[d.id]) }) }
+    else if (act === 'up') move(d.id, S.order.indexOf(d.id) - 1)
+    else if (act === 'down') move(d.id, S.order.indexOf(d.id) + 1)
+    else if (act === 'save') S.save = 'confirm'
+    else if (act === 'save-back') S.save = null
+    else if (act === 'save-confirm') { S.order.forEach(function (id) { delete S.recipes[id].isNew }); S.saved = clone({ order: S.order, recommended: S.recommended, recipes: S.recipes }); S.save = { said: T('admin.recipes.saved') } }
+    else if (act === 'discard') { var back = clone(S.saved); S.order = back.order; S.recommended = back.recommended; S.recipes = back.recipes; S.save = null; S.said = T('admin.recipes.said.discarded'); if (S.open && !S.recipes[S.open]) S.open = null }
+    else if (act === 'new-recipe') { S.builder = { recipe: blankRecipe(), editing: null, from: 'blank', tried: false }; S.tab = 'ing'; window.scrollTo(0, 0) }
+    else if (act === 'edit-blocks') { S.builder = { recipe: clone(S.recipes[d.id]), editing: d.id, from: 'edit', tried: false }; S.tab = 'ing'; window.scrollTo(0, 0) }
+    else if (act === 'to-list') { S.builder = null; S.drawer = false; S.tab = 'ing' }
+    else if (act === 'keep-builder') focus = keepBuilder()
+    else if (act === 'goto-name') { S.tab = 'txt'; focus = 'recipe-builder-name-pt' }
+    else if (act === 'goto-error') { S.open = d.id; S.tab = 'txt'; focus = ['recipe', d.id, d.field, d.loc].join('-') }
+    else if (act === 'from') { if (d.v === 'blank') S.builder = { recipe: blankRecipe(), editing: null, from: 'blank', tried: false }; else { var copy = clone(S.recipes[d.v]); copy.fromCode = false; copy.visible = false; LOCALES.forEach(function (loc) { if (copy.texts[loc].name) copy.texts[loc].name += T('admin.recipes.copyMark') }); S.builder = { recipe: copy, editing: null, from: d.v, tried: false } } }
+    else if (act === 'source') S.builder.recipe.definition.source = d.v
+    else if (act === 'direction') S.builder.recipe.definition.direction = d.v
+    else if (act === 'grouping') S.builder.recipe.definition.grouping = d.v
+    else if (act === 'step') S.builder.recipe.definition[d.name] += Number(d.by)
+    else if (act === 'drawer') S.drawer = !S.drawer
+    else if (act === 'leave') { S.drawer = false; toast('Fora deste protótipo: ' + (PLACE[d.to] || T('admin.nav.' + d.to)) + '.') }
+    render(focus)
+  })
+  document.addEventListener('click', function (event) { if (S.drawer && !event.target.closest('.ak-side') && !event.target.closest('[data-do="drawer"]')) { S.drawer = false; render() } }, true)
+  document.addEventListener('input', function (event) {
+    var el = event.target, d = el.dataset
+    if (d.text) { settle(); R(d.text).texts[d.loc][d.field] = el.value; render() }
+    else if (d.range) { S.builder.recipe.definition[d.range] = Number(el.value); render() }
+  })
+  document.addEventListener('change', function (event) {
+    var el = event.target, d = el.dataset
+    if (el.id === 'scn') { location.hash = 's=' + el.value + (document.body.classList.contains('bare') ? '&bare=1' : ''); return }
+    if (d.shown) { settle(); var r = R(d.shown); r.shown = INGREDIENTS.filter(function (i) { return i === d.ingredient ? el.checked : r.shown.indexOf(i) >= 0 }); render() }
+    else if (d.start) { settle(); var v = el.value; R(d.start).start[d.ingredient] = isNaN(Number(v)) ? v : Number(v); render() }
+  })
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && S.drawer) { S.drawer = false; render() }
+    // the tabs of option C: the arrows move between them, as a tab list does
+    var tab = event.target.closest && event.target.closest('[role="tab"]')
+    if (tab && ['ArrowRight', 'ArrowLeft', 'Home', 'End'].indexOf(event.key) >= 0) { S.tab = event.key === 'Home' ? 'ing' : event.key === 'End' ? 'txt' : S.tab === 'ing' ? 'txt' : 'ing'; render(tab.id.replace(/-(ing|txt)$/, '-' + S.tab)); event.preventDefault() }
+  })
+  function boot() {
+    var args = {}; location.hash.replace(/^#/, '').split('&').forEach(function (pair) { var kv = pair.split('='); if (kv[0]) args[kv[0]] = kv[1] || '1' })
+    document.body.classList.toggle('bare', Boolean(args.bare))
+    S = start(SCENARIOS.some(function (s) { return s[0] === args.s }) ? args.s : 'list'); render(); window.scrollTo(0, 0)
+  }
+  window.addEventListener('hashchange', boot)
+  boot()
+})()
+</script>
+</body>
+</html>

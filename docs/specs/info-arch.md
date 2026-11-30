@@ -15,6 +15,7 @@
 > Os Textos do Painel organizados (F101), rodada 1 de desenho, 2026-11-25: três opções num eixo, «como se acha a tela de um texto» — design/proposals/f101-texts/option-a-side-list.html, option-b-areas-in-menu.html e option-c-search-first.html, com os Textos de hoje como «Referência» (reference-today.html); comparador design/proposals/f101-texts/compare.html; nenhuma aprovada (esboço, à espera do MJRP); § Os Textos do Painel organizados (F101)
 > Os Textos do Painel organizados (F101), rodada 2 de desenho, 2026-11-25: a direção escolhida pelo MJRP, A2 — design/proposals/f101-texts/option-a2-side-list-b-index.html (a opção A com a lista ao lado no formato do índice «Nesta área» da B); a mais nova no comparador design/proposals/f101-texts/compare.html, ao lado da A e da B que ele viu; aprovada pelo MJRP em 2026-11-25 20:41 («1. sim»; § Protótipos aprovados); § Os Textos do Painel organizados (F101) › Rodada 2; **construída em 2026-11-25** (ramo `claude/f101-texts-organized`, ainda fora da `main`): § Os Textos do Painel organizados (F101) › Construído
 > A tela de uma receita, com os ingredientes separados do texto (F103), rodada 1 de desenho, 2026-11-30: três opções num eixo, «o quanto os dois grupos ficam separados» — design/proposals/f103-recipe-screen/option-a-stacked-sections.html, option-b-side-by-side.html e option-c-tabs.html, com a tela de hoje em reference-today.html e o comparador em design/proposals/f103-recipe-screen/compare.html; nenhuma aprovada
+> Ingredientes e temperos, a regra «base e ajuste» (F106), rodada 1 de desenho, 2026-11-30: a tela de Mistura com Ingredientes no passo 3 e Temperos num passo próprio, o 4, em duas opções num eixo, «como o passo dos Temperos se apresenta» — design/proposals/f106-ingredients-and-seasonings/blend-option-a-seasonings-step-open.html e blend-option-b-seasonings-step-folded.html, com a tela de hoje em blend-reference-today.html; o Painel (a regra no cabeçalho, «Configurar» e o construtor de blocos nos dois grupos) em panel-ingredients-and-seasonings.html, sobre a opção C aprovada da F103; comparador design/proposals/f106-ingredients-and-seasonings/compare.html; nenhuma aprovada (à espera do MJRP); § Ingredientes e temperos, a regra «base e ajuste» (F106)
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -1329,3 +1330,112 @@ Texto **proposto pelo agente** (sublinhado tracejado no protótipo), à espera d
 **Auditoria:** `reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md` (passa: P0 0, P1 6, todos consertados na mesma rodada; P2 14, sete consertados, os outros anotados no relatório).
 
 **Não visto:** um celular de verdade e o toque; o Safari; um leitor de tela falando; o comparador publicado (nada foi publicado nesta rodada).
+
+## Ingredientes e temperos, a regra «base e ajuste» (F106) · rodada 1 de desenho
+
+Fonte: `design/proposals/f106-ingredients-and-seasonings/` (2026-11-30; nenhuma aprovada) — a tela de Mistura em `blend-reference-today.html` («Referência», a tela de hoje redesenhada com os textos e as regras do código), `blend-option-a-seasonings-step-open.html` e `blend-option-b-seasonings-step-folded.html`; o Painel em `panel-ingredients-and-seasonings.html`, desenhado por cima da opção C aprovada da F103 (`design/proposals/f103-recipe-screen/option-c-tabs.html`, que é a «Referência» do Painel); o comparador em `compare.html`. Gerador: `build/build.mjs`, que lê do código os textos (`i18n/pt/admin.js`, `ui.recipe.*`, `blend.*`), as seis receitas (aparência, o que cada uma mostra, os blocos), onde cada escolha começa e a série de exemplo. Largura: 1280 e 390.
+
+**O pedido** (MJRP, 2026-11-30): as seis perguntas de uma receita, e «podemos fazer uma analogia e separar entre ingredientes e temperos?»; «gosto da regra "«base e ajuste»:" e ela deveria estar escrita em negrito no Header da seção Receitas da mistura». No meio da rodada, mais duas instruções dele:
+- «ingredientes e temperos deveriam estar separados na tela do blend, não devem ser o mesmo passo».
+- Os rótulos das seis perguntas são as palavras dele, sem mudar: «Qual fonte de ranqueamento utilizar?» · «Qual prioridade utilizar, Top or Bottom? (melhores ou piores, mais populares ou menos populares, mais bem avaliadas ou pior avaliadas.)» · «Quantas faixas pular?» · «Quantas faixas selecionar?» · «Qual duração das faixas selecionar? Qualquer, curtas ou longas» · «Qual o agrupamento utilizar».
+
+**A regra, igual nas três telas:** **Ingredientes** são a base que toda receita precisa (fonte, prioridade, quantas pular, quantas selecionar); **Temperos** são os ajustes opcionais (duração das faixas, agrupamento, estrutura da playlist, duração total). São oito perguntas, quatro em cada grupo, sempre na mesma ordem. As seis primeiras têm o rótulo do MJRP; a estrutura e a duração total, que ele não escreveu como pergunta, ficam com o rótulo de hoje e o proposto.
+
+**O eixo (MP-01), na tela de Mistura:** «como o passo dos Temperos se apresenta». A · aberto, com todos os controles no padrão da receita / B · dobrado em «Ajustar temperos», com o que está valendo escrito na linha. São duas saídas porque o próprio MJRP nomeou o eixo com duas («aberto» ou «dobrado»); a opção de um passo só, que existia antes do pedido dele, foi retirada. A tela de hoje é a âncora («Referência»). Recomendada pelo agente: **B**. O MJRP escolhe. No Painel não há eixo: uma versão, sobre as abas aprovadas.
+
+**Sitemap e navegação:** a tela de Mistura passa de quatro para cinco passos: 1 Mistura · 2 Receita · 3 Ingredientes · 4 Temperos (novo) · 5 Misture!. A faixa dos passos ganha a marca «Temperos». No Painel nada muda de lugar: a regra entra no cabeçalho da seção, a aba «Ingredientes» da F103 passa a se chamar «Ingredientes e temperos» (proposta), e o construtor segue na subpágina.
+
+**Medidas** (1 tela = 900 px no computador, 844 no celular; receita do topo, «Top Faixas por Popularidade no Spotify»): hoje o passo 3 mede 0,85 / 1,45 · A, passos 3 e 4 juntos, 1,14 / 1,92 · B, passos 3 e 4 juntos, 0,59 / 0,85. Na receita do fim com «quantas» e «pular» ligados: hoje 1,04 / 1,73 · A 1,36 / 2,18 · B 0,86 / 1,15. No Painel: a regra mede 90 px no computador (0,10 tela) e 224 px no celular (0,27); «Configurar» aberto numa receita do código 0,68 / 1,70 (na F103: 0,55 / 1,47) e numa receita de blocos 0,90 / 1,98; o construtor 2,14 / 4,48 (na F103: 1,99 / 3,98). O construtor passa de três telas no celular: quase tudo é a prévia das faixas, que não tem «Ver mais» e já estava assim (lacuna anotada na F103).
+
+### Inventário do protótipo · Ingredientes e temperos (F106)
+
+| ID | Hoje | Proposta | Função do produto | Destino |
+|---|---|---|---|---|
+| IGT-01 | O cabeçalho de «Receitas da Mistura» tem o título e uma linha do que a seção guarda | Embaixo da barra do cabeçalho, uma faixa com a regra «base e ajuste» em negrito, em duas frases (Ingredientes, Temperos). Rola com a página (a barra fica presa; a regra não) e só aparece na lista, não no construtor | informar | F106 REQ-01 |
+| IGT-02 | Mistura: quatro passos; o passo 3, «Escolha os Seus Ingredientes», é uma lista só | Mistura: cinco passos. O passo 3 guarda a base (Ingredientes) e o passo 4, novo, os Temperos; «Misture!» vira o passo 5 e a faixa dos passos ganha «Temperos» | informar | F106 REQ-02 |
+| IGT-03 | — | Passo 3: a frase «A base da receita: de onde vêm as faixas e quantas entram.» e a linha «A receita já decide:», que diz o que da base a pessoa não ajusta nesta receita (fonte, prioridade, quantas pula, quantas seleciona) | informar | F106 REQ-02 |
+| IGT-04 | «Fonte do ranking», no fim da lista | «Qual fonte de ranqueamento utilizar?», primeira do passo 3 quando o dono ligou. Ação: tocar uma das três fontes a escolhe; o resumo do passo 5 segue | agir | F106 REQ-02 |
+| IGT-05 | «Quantas das mais populares pular» ou «Quantas pular», com a frase «Pula as N primeiras… na ordem da receita» | «Quantas faixas pular?» e, embaixo, a linha da receita («Quantas das menos ouvidas pular»); a frase e a legenda seguem a fonte e a prioridade («Não pula nenhuma: pega as 3 menos ouvidas de cada álbum no Spotify.», «1 é a menos ouvida do álbum»). Ação: arrastar muda o número, a frase e a faixa das posições 1 a 13 | agir | F106 REQ-03 |
+| IGT-06 | «Escolha o seu Top nº», «Top 1» a «Top 10», «Escolha quantas das melhores faixas…», também numa receita do fim | «Quantas faixas selecionar?» e, embaixo, a linha da receita («Quantas das menos ouvidas por álbum»); numa receita do fim os botões são 1 a 10, nunca «Top»; numa do topo, «Top 1» a «Top 10». O botão de partida é o do bloco da receita (o bloco pega 5: começa em 5). Ação: tocar um número o escolhe e refaz a frase do «pular» | agir | F106 REQ-03 |
+| IGT-07 | — | Passo 4: a frase «Opcionais: começam no padrão da receita. Se você não mexer, nada muda.» e a linha «A receita já decide: Duração das faixas · Qualquer» | informar | F106 REQ-02 |
+| IGT-08 | «Agrupamento das faixas», «Estrutura da playlist», «Duração alvo (minutos)» no meio da lista | No passo 4: «Qual o agrupamento utilizar», «Estrutura da playlist», «Duração total de cada playlist (minutos)». Ação: tocar ou arrastar muda a escolha; a duração some com «Uma playlist», como hoje | agir | F106 REQ-02 |
+| IGT-09 | — | (B) O passo 4 dobrado: o botão «Ajustar temperos», o que está valendo («Por álbum · Automático · 60 min») e a marca «no padrão da receita» ou «N ajustados». Ação: tocar abre os controles embaixo e o botão vira «Fechar temperos»; trocar de receita fecha de novo. Com um tempero só, o passo já vem aberto | agir | F106 REQ-02 |
+| IGT-10 | Painel, aba «Ingredientes» (F103): seis linhas numa lista | A aba «Ingredientes e temperos»: dois grupos, «Ingredientes» e «Temperos», cada um com o título, uma linha, a contagem «N de 3 à vista» e quatro linhas na ordem da regra | informar | F106 REQ-02 |
+| IGT-11 | As seis linhas, com o nome do dicionário («Quantas por álbum (Top nº)»…) | As linhas levam a pergunta do MJRP como nome e, embaixo, a linha da receita («nesta receita: quantas das menos ouvidas por álbum»). Ação: marcar a caixa mostra a pergunta na tela de Mistura; a caixa ao lado é onde ela começa. O início de «selecionar» segue o bloco «selecionar» e o da fonte segue a fonte da receita; numa receita do fim as opções são 1 a 10 | agir | F106 REQ-02 · REQ-03 |
+| IGT-12 | — | Duas linhas sem caixa, «a receita decide»: a prioridade («Bottom (menos populares)») e a duração das faixas («Qualquer»), com onde mudam («muda em «Mudar os blocos»» ou «é do código») | informar | F106 REQ-02 |
+| IGT-13 | «Os blocos»: sete selos em linha | Os mesmos selos em duas linhas, «Ingredientes» e «Temperos» | informar | F106 REQ-02 |
+| IGT-14 | Construtor: blocos 1 a 6 em sequência, com os títulos «Fonte do ranking», «De onde começar», «Pular, em cada álbum», «Pegar, em cada álbum», «Tirar as faixas curtas e as longas», «Agrupamento» | Construtor: os blocos 1 a 4 sob «Ingredientes» e os 5 e 6 sob «Temperos»; o título de cada bloco é a pergunta do MJRP. Ação: escolher a fonte troca as palavras do bloco 2 («Top (mais bem avaliadas)» / «Bottom (pior avaliadas)») e a linha dos blocos 3 e 4 | agir | F106 REQ-02 · REQ-03 |
+| IGT-15 | Bloco 5: dois deslizadores, «Tirar faixas mais curtas que …» e «Tirar faixas mais longas que …» | Bloco 5: «Agora: Qualquer» (ou «Curtas (até 4:00)», «Longas (a partir de 6:00)», «De 1:30 a 8:00») em cima dos dois deslizadores, «Curtas: duração máxima» e «Longas: duração mínima». Ação: arrastar muda a frase «Agora» e a prévia | agir | F106 REQ-02 |
+| IGT-16 | — | No construtor, embaixo do bloco 6: a estrutura da playlist e a duração total não são blocos; a pessoa ajusta no passo «Temperos» e o início se escolhe em «Configurar» | informar | F106 REQ-02 |
+
+#### Lacunas
+- A duração das faixas não é ajustável pela pessoa: aparece na tela de Mistura só como «A receita já decide». Deixar a pessoa escolher «Qualquer, curtas ou longas» é um requisito novo, fora desta rodada.
+- A prioridade também não é ajustável pela pessoa: a receita é a prioridade.
+- O campo de segundos ao lado dos deslizadores do bloco 5 (que hoje existe no construtor) não foi desenhado; fica como está.
+- Os estados «sem série», «nenhuma receita ainda», «misturando» e os erros da tela de Mistura não mudam (F92); com cinco passos, as frases «Passo 1 de 4» e «Passo 2 de 4» da barra do celular passam a «de 5».
+- Sem wireframes em `design/wireframes/` nesta rodada: as telas estão no comparador.
+
+### Estados · Ingredientes e temperos (F106)
+
+- **Mistura · receita do topo.** «Top Faixas por Popularidade no Spotify»: no passo 3, «A receita já decide: Fonte Popularidade no Spotify · Prioridade Top (as mais populares) · Pula nenhuma» e «Quantas faixas selecionar?» com «Top 1» a «Top 10», o 3 escolhido; no passo 4, os três temperos. ^f106-blend-top
+- **Mistura · receita do fim.** «As menos ouvidas» com «quantas» e «pular» ligados no Painel: «Prioridade Bottom (as menos ouvidas)», «Quantas faixas pular?» com «Não pula nenhuma: pega as 3 menos ouvidas de cada álbum no Spotify.» e «Quantas faixas selecionar?» com os botões 1 a 10, sem «Top». ^f106-blend-bottom
+- **Mistura · o início segue o bloco.** A mesma receita com o bloco pegando 5: o botão 5 vem escolhido e a frase diz «pega as 5 menos ouvidas». ^f106-blend-start-follows-block
+- **Mistura · pulando do topo.** «Deep cuts Spotify»: o deslizador de 3 a 10 com «as 3 da receita», «Pula as 3 mais populares de cada álbum no Spotify e pega as 3 seguintes (da 4ª à 6ª).» e «Seleciona 3 por álbum» na linha do que a receita decide. ^f106-blend-skip-top
+- **Mistura · a recomendada.** «Playlists Equilibradas do Zé»: no passo 3 a fonte para escolher e «Seleciona o que couber na duração de cada playlist»; no passo 4 só a duração, aberta nas duas opções. ^f106-blend-ze
+- **Mistura · nada da base para ajustar.** «As menos ouvidas» como nasce no código: o passo 3 tem só a linha «A receita já decide» com as quatro respostas. ^f106-blend-base-fixed
+- **Mistura · sem temperos.** O dono desligou os três: o passo 4 diz «Esta receita não tem outros temperos para ajustar.» ^f106-blend-no-seasonings
+- **Mistura · temperos dobrados (B).** O passo 4 com «Ajustar temperos», «Por álbum · Automático · 60 min» e «no padrão da receita». ^f106-blend-seasonings-folded
+- **Mistura · temperos ajustados (B).** O passo 4 aberto, «Fechar temperos», «Por posição · Várias playlists · 60 min» e «2 ajustados». ^f106-blend-seasonings-adjusted
+- **Painel · a regra no cabeçalho.** A lista das receitas com a faixa «Base e ajuste» em negrito embaixo da barra. ^f106-panel-rule
+- **Painel · Configurar, receita do topo.** A aba «Ingredientes e temperos» com os dois grupos; «Top (mais populares)» e «Qualquer» como «a receita decide · é do código»; «Quantas faixas selecionar?» começando em «Top 3». ^f106-panel-config-top
+- **Painel · Configurar, receita do fim.** «As menos ouvidas»: «Bottom (menos populares)», «nesta receita: quantas das menos ouvidas por álbum», o início em «3» (em «5» quando o bloco pega 5), sem «Top». ^f106-panel-config-bottom
+- **Painel · Configurar, a receita do Zé.** As travas da F103 dentro do grupo «Ingredientes». ^f106-panel-config-ze
+- **Painel · construtor, receita do fim.** Os blocos 1 a 4 sob «Ingredientes» e 5 e 6 sob «Temperos», com as perguntas como títulos e «Bottom (menos populares)» escolhido. ^f106-builder-bottom
+- **Painel · construtor, com a duração das faixas.** O bloco 5 com «Agora: De 1:30 a 8:00» e a prévia contando as curtas e as longas demais. ^f106-builder-length
+
+### Content Map · Ingredientes e temperos (F106)
+
+**Texto do MJRP** (as palavras dele, 2026-11-30; sem sublinhado no protótipo, não é proposta):
+
+| Elemento | Português | Onde |
+|---|---|---|
+| Pergunta 1 | «Qual fonte de ranqueamento utilizar?» | título do bloco 1; linha de «Configurar»; controle do passo 3 |
+| Pergunta 2 | «Qual prioridade utilizar, Top or Bottom?» · «(melhores ou piores, mais populares ou menos populares, mais bem avaliadas ou pior avaliadas.)» | título e linha do bloco 2; linha «a receita decide» de «Configurar» |
+| Pergunta 3 | «Quantas faixas pular?» | título do bloco 3; linha de «Configurar»; controle do passo 3 |
+| Pergunta 4 | «Quantas faixas selecionar?» | título do bloco 4; linha de «Configurar»; controle do passo 3 |
+| Pergunta 5 | «Qual duração das faixas selecionar? Qualquer, curtas ou longas» | título do bloco 5; linha «a receita decide» de «Configurar» |
+| Pergunta 6 | «Qual o agrupamento utilizar» | título do bloco 6; linha de «Configurar»; controle do passo 4 |
+| A regra | «Ingredientes são a base que toda receita precisa: qual fonte de ranqueamento, qual prioridade (do topo ou do fim), quantas faixas pular e quantas selecionar.» · «Temperos são os ajustes opcionais, que começam em «qualquer»: a duração das faixas, o agrupamento, a estrutura da playlist e a duração total.» | a faixa do cabeçalho; a regra é dele, a redação das duas frases é do agente e espera a palavra dele |
+| Os pares da prioridade | «Top» · «Bottom» · melhores / piores · mais populares / menos populares · mais bem avaliadas / pior avaliadas | as opções do bloco 2 e a linha «a receita decide» |
+
+**Onde a tela de Mistura e «Configurar» adaptam as palavras dele** (REQ-03, proposto pelo agente, sublinhado tracejado): a pergunta fica como ele escreveu e, embaixo, uma linha diz as faixas desta receita.
+
+| Elemento | Português | Nota |
+|---|---|---|
+| Linha da receita, «selecionar» | «Quantas das menos ouvidas por álbum» (fim, Spotify) · «Quantas das mais populares por álbum» (topo, Spotify) · «Quantas das mais bem avaliadas por álbum» · «Quantas das melhores por álbum» · «Quantas das primeiras do seu ranking por álbum» | numa receita do fim os botões são 1 a 10; do topo, «Top 1» a «Top 10» |
+| Linha da receita, «pular» | «Quantas das menos ouvidas pular» · «Não pula nenhuma: pega as 3 menos ouvidas de cada álbum no Spotify.» · «Pula as 2 menos ouvidas de cada álbum no Spotify e pega as 3 seguintes (da 3ª à 5ª).» · «Pula a menos ouvida…» · «1 é a menos ouvida do álbum» | «menos ouvidas» vem do nome da receita; o par dele para o Spotify é «menos populares» |
+| O que a receita decide | «A receita já decide:» · «Fonte» · «Prioridade Top (as mais populares)» · «Pula nenhuma» · «Seleciona 3 por álbum» · «Seleciona o que couber na duração de cada playlist» · «Duração das faixas Qualquer» | |
+| Passo 3 | «A base da receita: de onde vêm as faixas e quantas entram.» | o título do passo é o de hoje |
+| Passo 4 | «Ajuste os Seus Temperos» · «Temperos» (na faixa dos passos) · «Opcionais: começam no padrão da receita. Se você não mexer, nada muda.» · «Esta receita não tem outros temperos para ajustar.» | |
+| Temperos dobrados (B) | «Ajustar temperos» · «Fechar temperos» · «no padrão da receita» · «1 ajustado» / «N ajustados» | |
+| Quarto tempero | «Duração total de cada playlist (minutos)» | hoje «Duração alvo (minutos)»; vale para cada playlist |
+| Painel, aba e grupos | «Ingredientes e temperos» · «Ingredientes» · «A base: as quatro perguntas que toda receita responde.» · «Temperos» · «Os ajustes opcionais: quatro, e nenhum é obrigatório.» · «N de 3 à vista» | o nome da aba é proposta |
+| Painel, a receita decide | «a receita decide · muda em «Mudar os blocos»» · «a receita decide · é do código» · «nesta receita: quantas das menos ouvidas por álbum» · «nesta receita: quantas das menos ouvidas pular; na tela de Mistura é um deslizador» | |
+| Construtor | «nesta receita: quantas das menos ouvidas deixar passar, em cada álbum, antes de selecionar» · «… entram, em cada álbum, depois das puladas» · «começa em «Qualquer»; curtas tem uma duração máxima, longas tem uma mínima» · «Agora:» · «Curtas (até 4:00)» · «Longas (a partir de 6:00)» · «De 1:30 a 8:00» · «Curtas: duração máxima» · «Longas: duração mínima» · «sem máxima» · «sem mínima» | |
+
+### Decisões do agente nesta rodada (revisáveis)
+
+- **A ordem dentro do passo 3 é a da regra:** fonte, prioridade, pular, selecionar. Hoje «selecionar» vem antes de «pular» e a fonte fica no fim.
+- **A prioridade e a duração das faixas continuam da receita** (dos blocos): a pessoa as lê, não as muda. As oito perguntas aparecem em todas as telas; duas como «a receita decide».
+- **«Temperos começam em «qualquer»» não bate com a tela:** só a duração das faixas começa em «Qualquer»; o agrupamento, a estrutura e a duração total começam num padrão (Por álbum, Automático, 60 min). A faixa do cabeçalho guarda as palavras dele; a tela de Mistura diz «começam no padrão da receita». Espera a palavra dele.
+- **«Duração total» vale para cada playlist** quando a estrutura é «Várias playlists» ou «Automático»: o rótulo proposto diz «de cada playlist». Espera a palavra dele.
+- **«Menos ouvidas» e «menos populares»** são hoje duas palavras para o fim do Spotify: a primeira vem do nome da receita, a segunda do par que ele escreveu. Espera a palavra dele.
+- **Na B, o passo com um tempero só vem aberto:** dobrar um controle não encurta a tela e esconderia a única escolha da receita recomendada.
+- **A marca «N ajustados» conta contra o início da receita**, também depois de trocar de receita; não há «voltar ao padrão».
+- **A regra aparece inteira uma vez**, no cabeçalho da seção; os grupos levam uma linha curta.
+- **O construtor guarda os dois deslizadores de hoje** (dá para tirar as curtas e as longas ao mesmo tempo) e ganha a frase «Agora» nas três palavras dele.
+- **A série «Rock dos anos 90» é de exemplo**, e a tela diz isso.
+
+**Auditoria:** `reports/audits/2026-11-30-f106-ingredients-and-seasonings-ux-audit.md` (passa: P0 0; P1 9 na primeira passada, antes das duas instruções do MJRP; depois do redesenho e da reconferência, 8 fechados e 1 aberto, que era esta descrição faltando no `info-arch.md` e fecha com esta seção; P2 10 abertos, anotados no relatório: entre eles, sem «voltar ao padrão» na B, a ordem dos deslizadores do bloco 5, e 1 px de sobra lateral a 320 px).
+
+**Não visto:** um celular de verdade e o toque; o Safari; um leitor de tela falando; o computador em tamanho real (o painel do navegador desta sessão é estreito: no computador as medidas vieram do DOM e a crítica olhou com outro navegador); o comparador publicado (nada foi publicado nesta rodada).
