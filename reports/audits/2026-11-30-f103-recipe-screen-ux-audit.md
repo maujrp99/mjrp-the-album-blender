@@ -4,12 +4,12 @@ subject: "F103 · A tela de uma receita, com os ingredientes separados do texto 
 feature: F103
 project: mjrp-the-album-blender
 moment: discovery
-judged: "2026-11-30 13:45"
+judged: "2026-11-30 13:50"
 who_judged: separate-agent
 verdict: passes
 p0: 0
-p1: 0
-p2: 8
+p1: 1
+p2: 13
 human_decisions: 3
 status: open
 ---
@@ -21,7 +21,7 @@ status: open
 > Quem julgou: agente separado (recebeu só a skill e os artefatos; não desenhou nem conversou com quem desenhou). Olhou as telas renderizadas (Chromium sem janela, Playwright) nas duas larguras e mediu por script: campos de cada opção, alvos, tamanhos de texto, contraste, estrutura de títulos e abas, foco depois de cada ação, alturas e deslocamentos.
 
 ## Veredito
-**Depois da reconferência (2026-11-30 13:45): passa (P0: 0 · P1: 0 · P2: 8) — os 6 P1 fecharam, medidos; pode ir ao MJRP para a escolha, que é dele. Ver § Reconferência, no fim.**
+**Depois da reconferência e de «Duplicar» (2026-11-30 13:50): passa (P0: 0 · P1: 1 · P2: 13) — os 6 P1 da primeira passada fecharam, medidos; «Duplicar» (F104) trouxe 1 P1 novo (achado 22: a cópia não tem como ser desfeita sozinha). Pode ir ao MJRP para a escolha, que é dele; recomendo consertar o 22 antes. Ver § Reconferência e § «Duplicar», no fim.**
 
 Na primeira passada (2026-11-30 13:40): passa (P0: 0 · P1: 6 · P2: 14). Recomendo consertar antes os 6 P1: três valem para a opção C (dois são das três opções, um é só dela), dois são só da B e um só da A.
 
@@ -134,6 +134,33 @@ Safari, um celular de verdade e o toque; o leitor de tela falando (só a estrutu
 
 Nada mais quebrou: 0 px de transbordo a 1280 e a 390 nos 12 cenários das três opções (e nas duas abas da C), nenhum alvo abaixo de 44 px no celular, nenhum campo cortado, os mesmos campos de hoje nas três (`code`, `ze`, `blocks`, `builder-new`), nenhum erro de página.
 
-**Fora desta reconferência, não julgado:** entre as duas passadas entrou **«Duplicar» (F104)** nas três opções (RCS-18, RCS-19: o botão em cada linha, a frase «Sem «Duplicar»…» na receita do Zé, o cenário «a cópia acabou de entrar»). Não estava na primeira passada nem no pedido de reconferência; pede a sua própria passada antes de ir ao MJRP como parte desta rodada. Uma coisa vista de passagem, sem julgar: com o botão a mais, o nome «Top Faixas Aclamadas no BestEverAlbums» passou a quebrar em duas linhas na lista a 1280.
+**Julgado depois, na seção seguinte** (quando esta parte foi escrita ainda não tinha sido): entre as duas passadas entrou **«Duplicar» (F104)** nas três opções (RCS-18, RCS-19: o botão em cada linha, a frase «Sem «Duplicar»…» na receita do Zé, o cenário «a cópia acabou de entrar»). Não estava na primeira passada nem no pedido de reconferência; pede a sua própria passada antes de ir ao MJRP como parte desta rodada. Uma coisa vista de passagem, sem julgar: com o botão a mais, o nome «Top Faixas Aclamadas no BestEverAlbums» passou a quebrar em duas linhas na lista a 1280.
 
 Capturas e medidas desta reconferência: `/private/tmp/claude-501/-Users-maujrp-mjrp-projects-mjrp-the-album-blender/9eab664e-fcb6-4526-b01c-c280b2bcc4a3/scratchpad/f103-critique/out-recheck/` (`recheck.log`). Como antes: sem entrada no `docs/log.md`, sem commit.
+
+## «Duplicar» na lista (F104) · julgado na mesma reconferência · 2026-11-30 13:50
+
+> Objeto: o cenário `duplicated` das três opções (a lista é a mesma nas três; medido nas três), o botão apertado com mouse e com teclado a partir do cenário `list`, a 1280 × 900 e a 390 × 844 (e 320 para o refluxo); `info-arch.md` RCS-18, RCS-19, estado ^f103-list-duplicated; `design-system.md`, linha «Duplicar na linha de uma receita (F104)». A «Referência» não tem «Duplicar» (conferido). Quem julgou: o mesmo agente separado.
+
+**Veredito desta parte: passa (P0: 0), com 1 P1 e 5 P2.** Somado ao resto: **P0: 0 · P1: 1 · P2: 13.**
+
+| # | Opção | ID | Sev | Âncora | Evidência | Check de aceite (S/N) | Esforço/Impacto | Antes → Depois | Skill dona |
+|---|---|---|---|---|---|---|---|---|---|
+| 22 | A, B, C | IN-05 · IN-09 | **P1** | a ação `duplicate` e `rowHead()` em `build/app.js` (linhas 102–107, 370, 526) | Um toque cria uma receita, e a tela não tem como tirar só ela: nenhum «desfazer» na frase, na linha ou na barra (medido: nenhum controle). A única volta é «Descartar», que leva junto todas as outras mudanças não salvas (com uma edição pendente em outra receita: «3 mudanças não salvas», e «Descartar» volta tudo a 6 receitas). Depois de «Pôr no ar» a cópia fica para sempre, porque «Receita não se apaga: só se esconde». E o botão fica a 6 px de «Configurar», o mais usado da linha | Depois de «Duplicar», e antes de salvar, dá para tirar só a cópia, sem descartar as outras mudanças? S/N | médio / alto | o toque errado custa todas as mudanças ou uma receita para sempre → a cópia recém-nascida pode ser desfeita sozinha enquanto não foi salva | `mjrp-designing-ui` |
+| 23 | A, B, C | CO-04 | P2 | `unsavedCount()` em `build/app.js` | Um «Duplicar» faz a barra dizer «**2** mudanças não salvas» (conta a receita nova e a ordem); a segunda cópia, 3; a terceira, 4. Soma-se ao achado 7 | Depois de um «Duplicar», a barra conta 1? S/N | baixo / médio | 1 ação = 2 mudanças → 1 ação = 1 | `mjrp-designing-ui` |
+| 24 | A, B, C | IA-02 | P2 | `copyOf()` em `build/app.js` (linha 98) | Duplicar duas vezes a mesma receita dá duas linhas com o mesmo nome, «… (cópia)», os mesmos selos e o mesmo rótulo para o leitor de tela; só a posição as separa. A cópia de uma cópia vira «… (cópia) (cópia)» | Duas cópias da mesma receita nascem com nomes diferentes? S/N | baixo / médio | duas «(cópia)» iguais → cada cópia com o seu nome | `mjrp-designing-ui` |
+| 25 | A, B, C | DE-02 | P2 | `.rcp-row-h` e `.rcp-acts`, lista a 1280 | Com o quarto botão, o nome de três receitas quebra em duas linhas a 1280 (hoje cabem em uma): a linha vai de 81 para 102 px e a lista de 525 para 588 px (+12%). A linha do Zé cresce para 103 px (244 no celular, era 204) por causa da frase fixa «Sem «Duplicar»…» | A 1280, os nomes das seis receitas cabem numa linha, como hoje? S/N | médio / médio | nome quebrado para caber um botão de uso raro → o nome inteiro numa linha | `mjrp-designing-ui` |
+| 26 | A, B, C | IN-04 · IN-08 | P2 | `.rcp-said` em `listPage()` (linha 401) | A frase que diz onde a cópia nasceu e o passo seguinte («Ligue-a e salve…») fica embaixo da lista: a 390 nasce fora da janela (em 1.526 px numa janela de 844); a 1280 fica no pé (858 de 900). No celular quem enxerga só tem a linha marcada | A 390, a frase do passo seguinte aparece na janela depois de «Duplicar»? S/N | baixo / médio | o passo seguinte fora da vista → junto da linha que nasceu | `mjrp-designing-ui` |
+| 27 | A, B, C | CO-05 | P2 | a frase de `duplicate()` (linha 105) e a linha da cópia | A cópia de uma receita «do código» nasce «de blocos» (outro motor: Popularidade no Spotify, do topo, pular 0, pegar 3). A tela só diz isso nas duas palavras «de blocos» da linha; a frase não diz que a cópia mudou de tipo nem que agora os blocos mandam | A frase (ou a linha) diz que a cópia de uma receita do código é uma receita de blocos? S/N | baixo / médio | a mudança de tipo calada → dita em palavras | `mjrp-designing-ui` |
+
+### O que está bom, manter («Duplicar»)
+- **A cópia se vê e se acha:** a linha nova nasce logo abaixo da original, marcada (fundo laranja suave, borda tracejada, «Escondida», selos «escondida» e «nova · não salva»: não é só cor), e a confirmação de salvar a lista em «Escondidas».
+- **O foco:** vai ao «Configurar» da cópia, à vista e livre da barra do topo nas duas larguras (398 px a 1280, 655 px a 390), com o anel no teclado; um segundo Enter abre a cópia em vez de duplicar de novo. A frase está numa região `aria-live="polite"`.
+- **Alvos e contraste:** «Duplicar» com 102 × 44 px no celular (102 × 36 a 1280), rótulo «Duplicar <nome>» para o leitor de tela; a frase do Zé 7,3:1 (12 px), o nome da cópia sobre o fundo marcado 6,1:1, «nova · não salva» 5,4:1, a frase de onde nasceu 7,6:1. Nenhum transbordo a 1280, 390 e 320.
+- **A receita do Zé** não tem o botão e diz por quê, em vez de um botão apagado sem motivo.
+- **O design system** tem a linha do padrão, e a tela a segue (contorno, ícone de cópia, antes de «Configurar», a marca da linha mexida).
+
+### Decisões do MJRP (acréscimo à decisão 2)
+Os textos novos de «Duplicar»: «Duplicar», «<nome> (cópia)», a frase «…nasceu escondida, logo abaixo da original, no Nº lugar. Ligue-a e salve…» e «Sem «Duplicar»: esta receita não cabe em blocos.».
+
+Medidas e capturas: `/private/tmp/claude-501/-Users-maujrp-mjrp-projects-mjrp-the-album-blender/9eab664e-fcb6-4526-b01c-c280b2bcc4a3/scratchpad/f103-critique/out-dup/` (`dup.log`).

@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 13:49] review — F103 prototype recheck and «Duplicar»: P0 0, P1 1
+**Branch:** main
+
+The UX judge's recheck of the F103 prototype: the six first P1 closed; «Duplicar» (F104) brought one P1 (#22: a fresh unsaved copy cannot be undone alone) and five P2. #22 and #24 (two copies with the same name) sent to the F104 build; the choice of option stays with MJRP (recommendation C, tabs).
+
 ## [2026-11-30 13:46] design — the recipe screen with the ingredients apart from text and look (F103): today's screen and three options in a comparator, with «Duplicar» (F104) and the UX critique
 **Branch:** claude/f103-recipe-screen-prototype
 
