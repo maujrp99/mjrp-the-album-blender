@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 20:12] review — F108 visual recheck: no screen changed (pass, p0 0)
+**Branch:** claude/f108-spotify-black-rose
+
+Independent visual recheck by an agent that did not implement F108: the albums screen (`/albums`) built from the branch and from `main`, at 1280 and 390, Chromium, local servers only (Apple, Spotify and Firebase aborted). Only animated pixels differ (121 and 148 pixels: the menu equalizer, a footer animation); structure, text and colors identical. Verdict `pass`, p0 0, p1 0, p2 1 (the album card was not captured: no signed-in library in a stand-in run). Report: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f108.md`; evidence: `reports/evidence/F108/recheck/`. Not pushed, not merged.
+
 ## [2026-11-30 19:16] step — Spotify did not find Thin Lizzy «Black Rose: A Rock Legend»
 **Branch:** claude/f108-spotify-black-rose
 
