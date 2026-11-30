@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:25] decision — F106: the tab keeps its name «Ingredientes»
+**Branch:** main
+
+Asked «A aba vira «Ingredientes e temperos»?», MJRP first said «2. sim», then, after interrupting, «2. nao». The «Configurar» tab stays «Ingredientes» (F103's approved name); the two groups live inside it. Colours publish under his «1. publica as cores agora».
+
 ## [2026-11-30 15:20] design — F106: «Ingredientes já prontos:»
 **Branch:** main
 
