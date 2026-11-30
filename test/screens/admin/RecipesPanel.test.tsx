@@ -249,8 +249,8 @@ describe('the builder of a recipe made of blocks (REQ-01, REQ-06, REQ-09)', () =
         expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(false)
         expect(app.querySelector('.rcp-pvlist')).not.toBeNull()
         await typeIn(app, act, '#rcp-long-seconds', '3000')
-        expect(app.querySelector('[data-crossed]')?.textContent).toContain('must be above the shortest')
-        expect(app.querySelector('[data-preview-waits]')?.textContent).toBe('The preview comes back when the longest length is above the shortest.')
+        expect(app.querySelector('[data-crossed]')?.textContent).toContain('must be above that of the long ones')
+        expect(app.querySelector('[data-preview-waits]')?.textContent).toBe('The preview comes back when the time of the short ones is above that of the long ones.')
         expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(true)
     })
 
@@ -302,7 +302,7 @@ describe('the builder of a recipe made of blocks (REQ-01, REQ-06, REQ-09)', () =
         const short = app.querySelector('#rcp-short') as HTMLInputElement
         await act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(long, '120'); long.dispatchEvent(new Event('input', { bubbles: true })) })
         await act(() => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(short, '120'); short.dispatchEvent(new Event('input', { bubbles: true })) })
-        expect(app.querySelector('[data-crossed]')?.textContent).toContain('must be above the shortest')
+        expect(app.querySelector('[data-crossed]')?.textContent).toContain('must be above that of the long ones')
         expect((app.querySelector('[data-act="keep-builder"]') as HTMLButtonElement).disabled).toBe(true)
         expect(app.querySelector('.rcp-pvlist')).toBeNull()
     })

@@ -3,6 +3,23 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 17:43] review — F106 visual recheck: pass, p0 0 (second pass on 15cb5f3)
+**Branch:** claude/f106-ingredients-and-seasonings
+
+The independent judge's first pass on 6fa34e5 (fail: p0 0, p1 2, p2 4) and its second pass on the fix 15cb5f3: pass, p0 0, p1 0, p2 1 (Syne 600 not loaded, so weight-600 text renders at 700 — the owner's call). Report and evidence committed after the last screen commit; the recheck task ticked.
+
+## [2026-11-30 17:38] fix — F106: the findings of the independent visual recheck (0 P0 · 2 P1 · 4 P2 on 6fa34e5)
+**Branch:** claude/f106-ingredients-and-seasonings
+
+The judge's first pass on 6fa34e5 found no P0. Fixed here: (P1) the four chips of «Ingredientes já prontos:» wrapped at 1280 on a recipe with nothing to adjust — the row is tighter and fits in one line (the cause stays: the site loads Syne at 400, 700 and 800, so every weight-600 text is drawn at 700, wider than the prototype; loading 600 changes the whole site and is the owner's call); (P1) in «Configurar», «Começa em» of the source of a «Top N» of the code said «Combinada» — it now says the recipe's own source, and the Blend screen starts there too; (P2) the unit «por álbum» in gray (the class it used has no rule in the site's CSS) and with a real space before it for a screen reader; «BASE E AJUSTE» at 14 px, as the prototype renders it; the slider of the total duration says «60 minutos» to a screen reader. Pictures of the Blend pages taken again; weight budget set on the final measure (main 208,422 B, background 120,435 B).
+
+## [2026-11-30 16:41] step — F106 built: ingredientes e temperos on the Blend screen and in the Painel, as the approved v2 shows
+**Branch:** claude/f106-ingredients-and-seasonings
+
+REQ-01, REQ-02, REQ-03, from the two approved v2 files. **Blend screen:** five steps — «Ingredientes» is step 3 (the row «Ingredientes já prontos:» in neutral chips with an orange icon, then the source, the skip and the select the owner turned on), «Tempere!» is step 4, open («Temperos já prontos:», the grouping, «Qual a configuração de playlists? Uma ou mais.», the total duration), «Misture!» is step 5. The questions are his words, letter by letter; the words of the recipe live in the controls (1 to 10 on a recipe from the bottom, never «Top»; «1 = a menos ouvida»; «Bottom · menos ouvidas»), by `models/recipeWords.js` and `baseOf`. A shown ingredient starts at the recipe's own value; a «Top N» of the code now starts at its 3 too. **Painel:** the rule «base e ajuste» in bold under the bar of «Receitas da Mistura»; inside the tab «Ingredientes» the two groups of four questions (two of them «a receita decide»); the builder's blocks 1–4 under Ingredientes and 5–6 under Temperos; no label of before left (the summary of the blocks and the options of the skip included). Texts in `i18n/{pt,en}`.
+Tests: one per state, `test/screens/blend/Blend.ingredientsAndSeasonings.test.tsx` and `test/screens/admin/RecipeBaseAndAdjustment.test.tsx`; the suite 488 files, 6736 tests. `Blend.sameAsBefore` compares the pages F106 changed with a new picture (`test/fixtures/blendAfterF106.json`), and the focus and what the screen asks of the world still with the hand-made screen's. Weight budget re-measured (note `//f106`: main 208,414 B, background 120,305 B).
+Choices to tell the owner (plan.md): the panel to generate again keeps the labels of before; `.is-fixed` instead of the prototype's `.fixed`; the chip of the track length says the blocks' limits. Audit P2 closed: 5, 6, 12 (4 does not show). The independent visual recheck comes next.
+
 ## [2026-11-30 16:07] approval — F106 v2 approved (Blend option A v2 and the Panel v2)
 **Branch:** main
 

@@ -43,6 +43,18 @@ export const codeRecipesShape = () => Object.fromEntries(getAllAlgorithms().map(
  */
 export const codeBlocksOf = (id) => checkedDefinition(getAlgorithm(id)?.definition)
 
+/**
+ * F106 (REQ-03): the base of a recipe - the ranking source it reads and its priority, the top or the bottom of it - by its blocks, or by
+ * the fixed definition of a «Top N» of the code. `byDuration`: the recipe does not fit in blocks (the balanced playlists): it reads the
+ * combined ranking from the top and takes what fits in the duration of each playlist.
+ * @param {{ id: string, definition?: { source: string, direction: string }|null }} recipe
+ * @returns {{ source: string, direction: string, byDuration: boolean }}
+ */
+export function baseOf(recipe) {
+    const blocks = recipe?.definition ?? codeBlocksOf(recipe?.id)
+    return { source: blocks?.source ?? 'combined', direction: blocks?.direction ?? 'top', byDuration: !blocks }
+}
+
 /** The most played on Spotify, from the top: what the words of the slider of «Deep cuts» say. Any other order is said in plain words. */
 const skipsTheMostPlayed = (blocks) => blocks?.source === 'spotify' && blocks?.direction === 'top'
 

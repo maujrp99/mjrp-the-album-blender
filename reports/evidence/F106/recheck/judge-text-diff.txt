@@ -1,0 +1,182 @@
+blend-chromium-1280 · top — same lines
+blend-chromium-1280 · bottom — same lines
+blend-chromium-1280 · bottom5 — same lines
+blend-chromium-1280 · deep — same lines
+blend-chromium-1280 · bea — same lines
+blend-chromium-1280 · user — same lines
+blend-chromium-1280 · ze — same lines
+blend-chromium-1280 · fixed — same lines
+blend-chromium-1280 · noseason — same lines
+blend-chromium-1280 · adjusted — same lines
+panel-chromium-1280 · list
+  proto only ["Sem «Duplicar»: esta receita não cabe em blocos."]
+  product only ["Não dá para duplicar: esta receita não é feita de blocos."]
+panel-chromium-1280 · code
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-1280 · least
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-1280 · least5
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-1280 · blocks
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-1280 · ze
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-1280 · builder-least
+  proto only ["Ingredientes e temperos · os blocos","0"]
+  product only ["Ingredientes · os blocos","segundos","segundos"]
+panel-chromium-1280 · builder-edit
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Receitas da Mistura › Deep cuts · os blocos","Ingredientes · os blocos","segundos","segundos"]
+panel-chromium-1280 · builder-new
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Uma cópia de Deep cuts","Ingredientes · os blocos","segundos","segundos"]
+panel-chromium-1280 · builder-length
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Uma cópia de Deep cuts","Ingredientes · os blocos","segundos","segundos"]
+blend-chromium-390 · top
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-chromium-390 · bottom
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-chromium-390 · bottom5
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-chromium-390 · deep
+  go: proto only [] · product only ["Misture!","Passo 5"]
+  bar: {"onlyProto":[],"onlyProd":["Deep cuts · pula 3 · 60 min"]}
+blend-chromium-390 · bea
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-chromium-390 · user
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-chromium-390 · ze
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-chromium-390 · fixed
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-chromium-390 · noseason
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-chromium-390 · adjusted
+  go: proto only [] · product only ["Misture!","Passo 5"]
+panel-chromium-390 · list
+  proto only ["Sem «Duplicar»: esta receita não cabe em blocos."]
+  product only ["Não dá para duplicar: esta receita não é feita de blocos."]
+panel-chromium-390 · code
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-390 · least
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-390 · least5
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-390 · blocks
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-390 · ze
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-chromium-390 · builder-least
+  proto only ["Ingredientes e temperos · os blocos","0"]
+  product only ["Ingredientes · os blocos","segundos","segundos"]
+panel-chromium-390 · builder-edit
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Receitas da Mistura › Deep cuts · os blocos","Ingredientes · os blocos","segundos","segundos"]
+panel-chromium-390 · builder-new
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Uma cópia de Deep cuts","Ingredientes · os blocos","segundos","segundos"]
+panel-chromium-390 · builder-length
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Uma cópia de Deep cuts","Ingredientes · os blocos","segundos","segundos"]
+blend-webkit-1280 · top — same lines
+blend-webkit-1280 · bottom — same lines
+blend-webkit-1280 · bottom5 — same lines
+blend-webkit-1280 · deep — same lines
+blend-webkit-1280 · bea — same lines
+blend-webkit-1280 · user — same lines
+blend-webkit-1280 · ze — same lines
+blend-webkit-1280 · fixed — same lines
+blend-webkit-1280 · noseason — same lines
+blend-webkit-1280 · adjusted — same lines
+panel-webkit-1280 · list
+  proto only ["Sem «Duplicar»: esta receita não cabe em blocos."]
+  product only ["Não dá para duplicar: esta receita não é feita de blocos."]
+panel-webkit-1280 · code
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-1280 · least
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-1280 · least5
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-1280 · blocks
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-1280 · ze
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-1280 · builder-least
+  proto only ["Ingredientes e temperos · os blocos","0"]
+  product only ["Ingredientes · os blocos","segundos","segundos"]
+panel-webkit-1280 · builder-edit
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Receitas da Mistura › Deep cuts · os blocos","Ingredientes · os blocos","segundos","segundos"]
+panel-webkit-1280 · builder-new
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Uma cópia de Deep cuts","Ingredientes · os blocos","segundos","segundos"]
+panel-webkit-1280 · builder-length
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Uma cópia de Deep cuts","Ingredientes · os blocos","segundos","segundos"]
+blend-webkit-390 · top
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-webkit-390 · bottom
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-webkit-390 · bottom5
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-webkit-390 · deep
+  go: proto only [] · product only ["Misture!","Passo 5"]
+  bar: {"onlyProto":[],"onlyProd":["Deep cuts · pula 3 · 60 min"]}
+blend-webkit-390 · bea
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-webkit-390 · user
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-webkit-390 · ze
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-webkit-390 · fixed
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-webkit-390 · noseason
+  go: proto only [] · product only ["Misture!","Passo 5"]
+blend-webkit-390 · adjusted
+  go: proto only [] · product only ["Misture!","Passo 5"]
+panel-webkit-390 · list
+  proto only ["Sem «Duplicar»: esta receita não cabe em blocos."]
+  product only ["Não dá para duplicar: esta receita não é feita de blocos."]
+panel-webkit-390 · code
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-390 · least
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-390 · least5
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-390 · blocks
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-390 · ze
+  proto only ["Ingredientes e temperos"]
+  product only []
+panel-webkit-390 · builder-least
+  proto only ["Ingredientes e temperos · os blocos","0"]
+  product only ["Ingredientes · os blocos","segundos","segundos"]
+panel-webkit-390 · builder-edit
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Receitas da Mistura › Deep cuts · os blocos","Ingredientes · os blocos","segundos","segundos"]
+panel-webkit-390 · builder-new
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Uma cópia de Deep cuts","Ingredientes · os blocos","segundos","segundos"]
+panel-webkit-390 · builder-length
+  proto only ["Ingredientes e temperos · os blocos"]
+  product only ["Uma cópia de Deep cuts","Ingredientes · os blocos","segundos","segundos"]

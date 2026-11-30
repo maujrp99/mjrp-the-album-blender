@@ -1,6 +1,6 @@
 /**
- * The Blend screen (/blend) in React (F83 wave 7b; the old BlendingMenuView and the four pieces under it): «The Blending Menu», four steps in
- * the metaphor of a bar: 1. choose the mix (a series of albums), 2. the recipe, 3. the ingredients, 4. «Blend it!», which asks the controller to generate
+ * The Blend screen (/blend) in React (F83 wave 7b; the old BlendingMenuView and the four pieces under it): «The Blending Menu», the steps in
+ * the metaphor of a bar: 1. choose the mix (a series of albums), 2. the recipe, 3. the ingredients, 4. the seasonings (F106), 5. «Blend it!», which asks the controller to generate
  * and takes the person to the playlists screen. One screen, drawn for the computer (the list of series in a box, the button) or for the phone (a row and
  * a sheet, an action bar).
  *
@@ -22,16 +22,23 @@
  * F92 (REQ-02, REQ-03, REQ-10): the recipes are the CATALOG's (algorithms/recipeCatalog.js, read by the route: services/content/recipeCatalog.js), never
  * the registry's: the visible ones, in the owner's order, the «★ RECOMENDADA» on the one he recommended; each brings what it shows, where its ingredients
  * start, and its blocks, which the generation runs (REQ-07: today's definition). The summary and the bar say «pula K» for a recipe with the skip.
+ *
+ * F106 (REQ-02, REQ-03; the approved prototype, design/proposals/f106-ingredients-and-seasonings/blend-option-a-v2-fewer-words-chips.html): FIVE
+ * steps. The rule «base e ajuste» splits what was step 3: step 3, «Ingredientes», is the base every recipe needs (the source, the priority,
+ * how many to skip and to select); step 4, «Tempere!», open, is the optional adjustments (the grouping, the playlist setup, the total
+ * duration); «Misture!» is step 5. Each question is in the owner's words and the words of the recipe live in the controls (ui/recipe/RecipeSteps.tsx).
+ * The faixa has five marks; from 2 it still goes to the last one. What is above about «step 3» and «step 4» was written when there were four.
  */
 import { Fragment, useMemo, useState, useSyncExternalStore } from 'react'
 import { Icon } from '../../ui/Icon'
 import { RecipeCards, recipeWord, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
-import { Ingredients, type Choices } from '../../ui/recipe/Ingredients'
+import type { Choices } from '../../ui/recipe/Ingredients'
+import { BaseIngredients, Seasonings, type RecipeBase, type RecipeOfSteps } from '../../ui/recipe/RecipeSteps'
 import { broken } from '../../ui/recipe/broken'
 import { getLocale, t } from '../../i18n/t.js'
-import { runOf, visibleRecipes } from '../../algorithms/recipeCatalog.js'
+import { baseOf, runOf, visibleRecipes } from '../../algorithms/recipeCatalog.js'
 import { cardsOf } from '../../models/recipeLooks.js'
-import { DEFAULT_CHOICES, skipRangeFor, startsOf } from '../../models/recipeIngredients.js'
+import { DEFAULT_CHOICES, RANKING_TYPES, skipRangeFor, startsOf } from '../../models/recipeIngredients.js'
 import { recipeCatalog as siteCatalog } from '../../services/content/recipeCatalog.js'
 import { useFocusLikeAfterAnewDraw } from '../../react-bridge/useFocusLikeAfterAnewDraw'
 import { useLocale } from '../../react-bridge/useLocale'
@@ -46,22 +53,25 @@ const STEPS = [
     { num: 1, key: 'mix', icon: 'Disc' },
     { num: 2, key: 'recipe', icon: 'FileText' },
     { num: 3, key: 'ingredients', icon: 'List' },
-    { num: 4, key: 'blend', icon: 'Sparkles' }
+    { num: 4, key: 'seasonings', icon: 'Layers' },
+    { num: 5, key: 'blend', icon: 'Sparkles' }
 ]
+/** «Misture!» is the last step. */
+const LAST = STEPS.length
 
 const BADGE = 'text-xs text-muted px-2 py-1 bg-white/5 rounded-full'
 
 /** The state of a mark: what its `key` carries, so a mark whose state changes is made anew. */
 const markState = (isDone: boolean, isActive: boolean): string => (isDone ? 'done' : isActive ? 'current' : 'waiting')
 
-/** The faixa of the four steps: the current one in orange, the done ones in green with a check. The step 3 is never the current one (a defect kept). */
+/** The faixa of the five steps: the current one in orange, the done ones in green with a check. The steps 3 and 4 are never the current one (from 2 it goes to the last: a defect kept). */
 function Stepper({ hasSeries, hasRecipe }: { hasSeries: boolean; hasRecipe: boolean }) {
     let current = 1
     if (hasSeries) current = 2
     if (hasRecipe) current = 3
-    if (hasSeries && hasRecipe) current = 4
+    if (hasSeries && hasRecipe) current = LAST
     return (
-        <div className="inline-flex items-center gap-2 md:gap-4 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 blend-stepper">
+        <div className="inline-flex items-center gap-2 md:gap-4 px-4 py-3 rounded-2xl bg-white/5 border border-white/10 blend-stepper blend-stepper--five">
             {STEPS.map((step, index) => {
                 const isActive = step.num === current
                 const isDone = step.num < current
@@ -117,19 +127,34 @@ export interface CatalogRecipe extends RecipeOfCard {
     unavailable?: string
 }
 
+/** F106: a recipe as the steps 3 and 4 take it, with what the words of its questions follow. */
+interface BlendRecipe extends CatalogRecipe {
+    /** The source the recipe reads and its priority. */
+    base: RecipeBase
+    /** The blocks of a recipe made of blocks; null for a recipe of the code with none. */
+    definition: RecipeOfSteps['definition']
+}
+
 /** The catalog the screen draws from (the site's by default; a test hands its own). */
 export interface CatalogPort {
     get: () => unknown
     subscribe: (listener: () => void) => () => void
 }
 
-interface Entry { id: string; shown: CatalogRecipe['shown']; skipRange: CatalogRecipe['skipRange']; start: Partial<Choices>; definition?: { take: number; source: string } | null; unavailable?: string }
+interface Entry { id: string; shown: CatalogRecipe['shown']; skipRange: CatalogRecipe['skipRange']; start: Partial<Choices>; definition?: (NonNullable<RecipeOfSteps['definition']> & { source: string; direction: string }) | null; unavailable?: string }
+
+/** F106 (REQ-03): a recipe that lets the source be chosen starts at its own source, when the screen offers it (a «Top N» of the code has no blocks to say it). */
+const ownSourceStart = (shown: CatalogRecipe['shown'], base: RecipeBase): Partial<Choices> => (shown.rankingType && RANKING_TYPES.some(({ value }) => value === base.source) ? { rankingType: base.source } : {})
 
 /** The visible recipes of the catalog, as this screen draws them. */
-function recipesOfCatalog(catalog: unknown): CatalogRecipe[] {
+function recipesOfCatalog(catalog: unknown): BlendRecipe[] {
     const entries = visibleRecipes(catalog as Parameters<typeof visibleRecipes>[0]) as Entry[]
     const cards = cardsOf(entries as Parameters<typeof cardsOf>[0]) as RecipeOfCard[]
-    return cards.map((card, index) => ({ ...card, shown: entries[index].shown, skipRange: entries[index].skipRange, start: startsOf(entries[index]) as Partial<Choices>, run: runOf(entries[index], getLocale()), ...(entries[index].unavailable ? { unavailable: entries[index].unavailable } : {}) }))
+    return cards.map((card, index) => {
+        const entry = entries[index]
+        const base = baseOf(entry)
+        return { ...card, shown: entry.shown, skipRange: entry.skipRange, start: { ...ownSourceStart(entry.shown, base), ...startsOf(entry) } as Partial<Choices>, base, definition: entry.definition ?? null, run: runOf(entry, getLocale()), ...(entry.unavailable ? { unavailable: entry.unavailable } : {}) }
+    })
 }
 
 /** The words that name a recipe on this screen: the owner's, else the dictionary's (what a generation writes into a batch name stays the metadata's). */
@@ -168,13 +193,29 @@ function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series
     )
 }
 
-function IngredientsSection({ recipe, choices, onChange, draws }: { recipe: CatalogRecipe | null; choices: Choices; onChange: (next: Choices) => void; draws: number }) {
+interface StepsProps { recipe: BlendRecipe | null; choices: Choices; onChange: (next: Choices) => void; draws: number }
+
+/** Step 3, the base: what the recipe already decides, and the ingredients the owner lets the person adjust. */
+function IngredientsSection({ recipe, choices, onChange, draws }: StepsProps) {
     if (!recipe) return null
     return (
-        <section className="glass-panel rounded-2xl p-6 mb-6 animate-fadeIn">
+        <section className="glass-panel rounded-2xl p-6 mb-6 animate-fadeIn" data-step="ingredients">
             <Heading icon="List" title={t('blend.step3.title')} step={3} />
             <div id="blend-ingredients-panel">
-                <Ingredients recipeId={recipe.id} shown={recipe.shown} skipRange={recipe.skipRange} choices={choices} onChange={onChange} recipeChosen={draws} />
+                <BaseIngredients recipe={recipe} choices={choices} onChange={onChange} recipeChosen={draws} />
+            </div>
+        </section>
+    )
+}
+
+/** Step 4, «Tempere!»: the optional adjustments, open (F106: the option A of the prototype). */
+function SeasoningsSection({ recipe, choices, onChange, draws }: StepsProps) {
+    if (!recipe) return null
+    return (
+        <section className="glass-panel rounded-2xl p-6 mb-6 animate-fadeIn" data-step="seasonings">
+            <Heading icon="Layers" title={t('blend.seasonings.title')} step={4} />
+            <div id="blend-seasonings-panel">
+                <Seasonings recipe={recipe} choices={choices} onChange={onChange} recipeChosen={draws} />
             </div>
         </section>
     )
@@ -229,7 +270,7 @@ function Summary({ recipe, chosen, choices }: { recipe: CatalogRecipe; chosen: S
 }
 
 /**
- * The section of step 4. The section itself stays on the page: only its contents are made anew at each draw (a `key` on the contents), as the hand-made
+ * The section of the last step, «Misture!». The section itself stays on the page: only its contents are made anew at each draw (a `key` on the contents), as the hand-made
  * screen did. A section taken out and put back in the same update, with the focused button of the ingredients taken out in between, makes Chromium lay the
  * page out without it and clamp the scroll (the page jumped up): the outer element never leaves.
  */
@@ -238,14 +279,14 @@ function GenerateSection({ chosen, recipe, choices, generating, onGenerate, draw
     if (!recipe) {
         return (
             <section key="locked" className="glass-panel rounded-2xl p-6 opacity-40">
-                <Locked title={t('blend.step4.title')} step={4} about={t('blend.step4.locked')} />
+                <Locked title={t('blend.step4.title')} step={LAST} about={t('blend.step4.locked')} />
             </section>
         )
     }
     return (
         <section key="ready" className="glass-panel rounded-2xl p-6 border-2 border-orange-400/30 animate-fadeIn">
             <Fragment key={draws}>
-                <Heading icon="Sparkles" title={t('blend.step4.title')} step={4} />
+                <Heading icon="Sparkles" title={t('blend.step4.title')} step={LAST} />
                 <div id="blend-generate-section" className="text-center py-4">
                     <div className="space-y-4">
                         <GenerateButton choices={choices} generating={generating} onGenerate={onGenerate} />
@@ -359,6 +400,7 @@ export function Blend({ visit, catalog = siteCatalog }: Props) {
             </section>
             <RecipeSection chosen={chosen} recipes={recipes} recipeId={recipeId} onSelect={chooseRecipe} />
             <IngredientsSection recipe={recipe} choices={choices} onChange={change} draws={ingredientDraws} />
+            <SeasoningsSection recipe={recipe} choices={choices} onChange={change} draws={ingredientDraws} />
             <GenerateSection draws={draws} chosen={chosen} recipe={recipe} choices={choices} generating={generating} onGenerate={start} />
             <ResultsArea results={results} />
             {phone ? <PhoneBar drawn={draws} note={barNoteOf(chosen, recipe, choices)} ready={Boolean(chosen && recipe)} generating={generating} onGenerate={start} /> : null}

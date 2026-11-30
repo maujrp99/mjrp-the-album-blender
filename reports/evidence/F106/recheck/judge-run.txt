@@ -1,0 +1,22 @@
+PASS chromium-1280 Painel: no console error; Apple and Spotify never reached —  aborted: 
+PASS chromium-1280 Blend (code recipes): no console error —  aborted: 
+PASS chromium-1280 Blend «bottom»: no console error
+PASS chromium-1280 Blend «bottom5»: no console error
+PASS chromium-1280 Blend «noseason»: no console error
+PASS chromium-390 Painel: no console error; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 Blend (code recipes): no console error —  aborted: 
+PASS chromium-390 Blend «bottom»: no console error
+PASS chromium-390 Blend «bottom5»: no console error
+PASS chromium-390 Blend «noseason»: no console error
+PASS webkit-1280 Painel: no console error; Apple and Spotify never reached —  aborted: apis.google.com
+PASS webkit-1280 Blend (code recipes): no console error —  aborted: apis.google.com
+PASS webkit-1280 Blend «bottom»: no console error
+PASS webkit-1280 Blend «bottom5»: no console error
+PASS webkit-1280 Blend «noseason»: no console error
+PASS webkit-390 Painel: no console error; Apple and Spotify never reached —  aborted: apis.google.com
+PASS webkit-390 Blend (code recipes): no console error —  aborted: apis.google.com
+PASS webkit-390 Blend «bottom»: no console error
+PASS webkit-390 Blend «bottom5»: no console error
+PASS webkit-390 Blend «noseason»: no console error
+
+20 of 20 passed

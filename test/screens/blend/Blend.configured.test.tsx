@@ -82,13 +82,13 @@ describe('the Blend screen with the recipes the owner configured (F102)', () => 
         expect(asked()).toMatchObject({ algorithmId: 'top-n-popular', trackCount: 10, skip: 9 })
     })
 
-    it('REQ-02: a «Top N» of another source says the skip in plain words, and one with the skip off is handed none', async () => {
+    it('REQ-02: a «Top N» of another source says the skip in the words of its source (F106), and one with the skip off is handed none', async () => {
         await open({ 'top-n-acclaimed': entryOf({ shown: ['trackCount', 'skip'], start: { skip: 2 } }) })
         await click('[data-recipe-id="top-n-acclaimed"]')
         expect($<HTMLInputElement>('#blend-skip-slider')!.value).toBe('2')
-        expect($('#blend-ingredients-panel')!.textContent).toContain('How many to skip')
+        expect($('#blend-ingredients-panel')!.textContent).toContain('How many tracks to skip?')
         expect($('#blend-ingredients-panel')!.textContent).not.toContain('Spotify')
-        expect($('#blend-skip-says')!.textContent).toContain('Skips the first 2 tracks of each album')
+        expect($('#blend-skip-says')!.textContent).toBe('Skips the 2 best rated tracks of each album and takes the next 3 (from the 3th to the 5th).')
         await click('[data-recipe-id="top-n-user"]')
         expect($('#blend-skip-slider')).toBeNull()
         await generateNow()

@@ -6,19 +6,20 @@
  * saved, «1 erro», «falta o nome». The tabs follow the ARIA tabs pattern (the arrows, Home and End move between them, and the focus goes along).
  *
  * The same pieces serve «Configurar», in the open row of the list (RecipesPanel.tsx), and the builder of a recipe of blocks (RecipeBuilder.tsx).
+ *
+ * F106: the inside of «Ingredientes» is the two groups of the rule «base e ajuste», Ingredientes and Temperos (RecipeQuestions.tsx); the tab keeps its name.
  */
 import { useRef, type KeyboardEvent, type ReactNode } from 'react'
 import { RECIPE_COLORS, RECIPE_ICONS } from '@shared/content/recipes.js'
-import { ownSourceIdOf } from '@shared/content/recipeDefinition.js'
 import { getLocale, t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
 import { RecipeCards, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
-import { DEFAULT_CHOICES, GROUPING_STRATEGIES, OUTPUT_MODES, RANKING_TYPES, skipTopOf } from '../../models/recipeIngredients.js'
 import { ICON_NAMES, cardsOf, looksOf } from '../../models/recipeLooks.js'
 import {
-    GROUPS, INGREDIENTS, LOCALES, TEXT_FIELDS, groupChanged, groupErrors, ingredientBlocked, textLimit,
-    type Group, type Ingredient, type Locale, type RecipeDraft, type StartValue, type TextField,
+    GROUPS, INGREDIENTS, LOCALES, TEXT_FIELDS, groupChanged, groupErrors, textLimit,
+    type Group, type Locale, type RecipeDraft, type TextField,
 } from './recipesModel'
+import { Ingredients, shownCount } from './RecipeQuestions'
 import { nameOf, type Recipes } from './useRecipes'
 
 /** The gradient of a colour of the closed list, as the site's card draws it. */
@@ -48,13 +49,6 @@ export function WhereItShows({ id, recipe, isRecommended }: { id: string; recipe
         </div>
     )
 }
-
-/** The padlock of a locked ingredient (the site's icon set has none; this one is drawn here, in the Painel's own code). */
-const Padlock = () => (
-    <svg className="rcp-lock-i" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </svg>
-)
 
 /* ---------- the tabs ---------- */
 
@@ -213,97 +207,6 @@ export function TextAndLook({ id, recipe, missingName, onChange, side }: { id: s
                 <LookPicker recipe={recipe} onChange={(look) => onChange({ look })} />
             </div>
             <div className="rcp-g-side">{side}</div>
-        </>
-    )
-}
-
-/* ---------- «Ingredientes» ---------- */
-
-const camel = (value: string): string => value.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase())
-const range = (from: number, to: number): number[] => Array.from({ length: Math.max(0, to - from + 1) }, (_, index) => from + index)
-const DURATIONS = [30, 45, 60, 75, 90, 120, 150, 180]
-
-/** The options of an ingredient where it may start, as the Blend screen offers them. */
-function optionsOf(ingredient: Ingredient, recipe: RecipeDraft): Array<[StartValue, string]> {
-    switch (ingredient) {
-        case 'trackCount': return range(1, 10).map((n) => [n, t('admin.recipes.option.top', { n })])
-        case 'skip': { const from = recipe.definition?.skip ?? 0; return range(from, skipTopOf(from)).map((n) => [n, t('admin.recipes.option.skip', { n })]) }
-        case 'groupingStrategy': return GROUPING_STRATEGIES.filter(({ value }) => !(recipe.definition && value === 'shuffle')).map(({ value }) => [value, t(`ui.recipe.grouping.${camel(value)}.label`)])
-        case 'outputMode': return OUTPUT_MODES.map(({ value }) => [value, t(`ui.recipe.structure.${value}.label`)])
-        case 'duration': return DURATIONS.map((n) => [n, t('admin.recipes.option.minutes', { n })])
-        default: return RANKING_TYPES.map(({ value }) => [value, t(`ui.recipe.source.${value}.label`)])
-    }
-}
-
-/** Where an ingredient starts: the owner's, else the screen's own start (the skip: the recipe's). */
-const startOf = (ingredient: Ingredient, recipe: RecipeDraft): StartValue => recipe.start[ingredient]
-    ?? (ingredient === 'skip' ? recipe.definition?.skip ?? 0 : (DEFAULT_CHOICES as Record<string, StartValue>)[ingredient])
-
-/** F102 REQ-03: the two ingredients that, turned on in a recipe made of blocks, count over a block of it. */
-const OVER_BLOCK: readonly Ingredient[] = ['trackCount', 'rankingType']
-
-function IngredientRow({ id, ingredient, recipe, onChange }: { id: string; ingredient: Ingredient; recipe: RecipeDraft; onChange: (change: Partial<RecipeDraft>) => void }) {
-    const blocked = ingredientBlocked(ingredient, id)
-    const on = !blocked && recipe.shown.includes(ingredient)
-    // the order of the ingredients is the screen's, whatever the order they were turned on in: on, off and on again is no change
-    const toggle = (checked: boolean) => onChange({ shown: INGREDIENTS.filter((one) => (one === ingredient ? checked : recipe.shown.includes(one))) })
-    const pick = (value: string) => onChange({ start: { ...recipe.start, [ingredient]: Number.isNaN(Number(value)) ? value : Number(value) } })
-    const selectId = ['recipe', id, 'start', ingredient].join('-')
-    return (
-        <div className={['rcp-igr', blocked ? 'locked' : on ? '' : 'is-off'].filter(Boolean).join(' ')} data-ingredient={ingredient}>
-            <label className="rcp-ck">
-                <input type="checkbox" checked={on} disabled={Boolean(blocked)} onChange={(event) => toggle(event.target.checked)} />
-                <span>
-                    {t(`admin.recipes.ingredient.${ingredient}`)}
-                    {blocked ? <small className="lock"><Padlock />{t(`admin.recipes.ingredient.blocked.${blocked}`)}</small>
-                        : recipe.definition && OVER_BLOCK.includes(ingredient) ? <small data-over-block>{t(`admin.recipes.ingredient.over.${ingredient}`)}</small> : null}
-                </span>
-            </label>
-            <label className="ak-vh" htmlFor={selectId}>{t('admin.recipes.ingredient.startsAt', { name: t(`admin.recipes.ingredient.${ingredient}`) })}</label>
-            <select id={selectId} className="ak-input" disabled={!on} value={String(startOf(ingredient, recipe))} onChange={(event) => pick(event.target.value)}>
-                {optionsOf(ingredient, recipe).map(([value, label]) => <option key={String(value)} value={String(value)}>{label}</option>)}
-            </select>
-        </div>
-    )
-}
-
-/** The blocks of a recipe, in words. */
-function BlockSummary({ recipe }: { recipe: RecipeDraft }) {
-    const blocks = recipe.definition!
-    const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-    const minutes = blocks.minSeconds ? t('admin.recipes.builder.shortUnder', { time: clock(blocks.minSeconds) }) : t('admin.recipes.builder.shortNone')
-    const words = [
-        t(`admin.recipes.builder.sources.${ownSourceIdOf(blocks.source) === null ? blocks.source : 'own'}`), t(`admin.recipes.builder.${blocks.direction}`), t('admin.recipes.option.skip', { n: blocks.skip }),
-        `${t('admin.recipes.builder.take')}: ${blocks.take}`, `${t('admin.recipes.builder.shortLabel')}: ${minutes}`,
-        `${t('admin.recipes.builder.longLabel')}: ${blocks.maxSeconds ? t('admin.recipes.builder.longOver', { time: clock(blocks.maxSeconds) }) : t('admin.recipes.builder.shortNone')}`,
-        t(`ui.recipe.grouping.${camel(blocks.grouping)}.label`),
-    ]
-    return <div className="rcp-blocksum">{words.map((word) => <span key={word} className="ak-badge">{word}</span>)}</div>
-}
-
-/** How many ingredients the person sees: the ones turned on that the recipe does not lock. */
-const shownCount = (id: string, recipe: RecipeDraft): number => recipe.shown.filter((ingredient) => !ingredientBlocked(ingredient, id)).length
-
-/** The inside of «Ingredientes» for a recipe of the list: how to read it, the six ingredients, and the blocks (or why there are none). */
-function Ingredients({ recipes, id }: { recipes: Recipes; id: string }) {
-    const recipe = recipes.draft.recipes[id]
-    const locks = INGREDIENTS.some((ingredient) => ingredientBlocked(ingredient, id))
-    return (
-        <>
-            <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.config.how')}</p>
-            {locks && <p className="rcp-lockn" data-lock-note><Padlock /><span>{t('admin.recipes.config.lockNote')}</span></p>}
-            <div className="rcp-ig two" role="group" aria-label={t('admin.recipes.config.ingredients')}>
-                {INGREDIENTS.map((ingredient) => <IngredientRow key={ingredient} id={id} ingredient={ingredient} recipe={recipe} onChange={(change) => recipes.change(id, change)} />)}
-            </div>
-            {recipe.definition
-                ? (
-                    <div className="rcp-blocks">
-                        <h4 className="rcp-sub">{t('admin.recipes.config.blocks')}</h4>
-                        <BlockSummary recipe={recipe} />
-                        <div><button type="button" className="ak-btn" data-act="edit-blocks" onClick={() => recipes.build({ from: 'edit', id })}>{t('admin.recipes.config.editBlocks')}</button></div>
-                    </div>
-                )
-                : <p className="ak-hint">{t('admin.recipes.config.codeRecipe')}</p>}
         </>
     )
 }

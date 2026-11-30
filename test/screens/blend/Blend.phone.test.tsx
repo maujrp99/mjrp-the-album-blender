@@ -120,12 +120,12 @@ describe('Blend on the phone (F76, REQ-10)', () => {
 
         expect($('#blend-phone-bar')!.classList.contains('md:hidden')).toBe(true)
         expect($<HTMLButtonElement>('#blend-bar-btn')!.disabled).toBe(true)
-        expect($('#blend-phone-bar')!.textContent).toContain('Step 1 of 4: choose a series')
+        expect($('#blend-phone-bar')!.textContent).toContain('Step 1 of 5: choose a series')
 
         await click($('#blend-series-pick')!)
         await click(rows()[3])
         expect($<HTMLButtonElement>('#blend-bar-btn')!.disabled).toBe(true)
-        expect($('#blend-phone-bar')!.textContent).toContain('Step 2 of 4: choose a recipe')
+        expect($('#blend-phone-bar')!.textContent).toContain('Step 2 of 5: choose a recipe')
 
         await click(document.querySelector<HTMLElement>('.blend-recipe-card')!)
         expect($<HTMLButtonElement>('#blend-bar-btn')!.disabled).toBe(false)

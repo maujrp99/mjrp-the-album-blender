@@ -1,5 +1,5 @@
 /*
- * The phone · Blend (TASK-06, REQ-10): the four steps of the blending menu.
+ * The phone · Blend (TASK-06, REQ-10): the steps of the blending menu (five since F106: the seasonings have a step of their own).
  *
  * Every rule goes INSIDE the media query below and nowhere else (REQ-12;
  * test/architecture/phoneStylesStayOnThePhone.test.js). The base all screens share is
@@ -97,6 +97,21 @@
     min-width: 4px;
     width: auto;
     margin-top: 15px;
+  }
+
+  /* F106: five marks in the row (the approved prototype, `.stp.five`): narrower marks, 11 px labels in up to two lines */
+  .blend-stepper--five {
+    padding: 10px 8px;
+  }
+
+  .blend-stepper--five .blend-stepper__mark {
+    width: 62px;
+  }
+
+  #app .blend-stepper--five .blend-stepper__label {
+    max-width: 62px;
+    font-size: 11px;
+    line-height: 1.2;
   }
 
   /* ── 3. The steps ────────────────────────────────────────────────────────────────────────── */
@@ -385,13 +400,15 @@
     font-size: 15px;
   }
 
-  /* ── 6. Step 3: the ingredients ──────────────────────────────────────────────────────────── */
-  #blend-ingredients-panel select {
+  /* ── 6. Steps 3 and 4: the ingredients and the seasonings (F106) ─────────────────────────── */
+  #blend-ingredients-panel select,
+  #blend-seasonings-panel select {
     min-height: 48px;
     font-size: 16px;
   }
 
-  #blend-ingredients-panel button {
+  #blend-ingredients-panel button,
+  #blend-seasonings-panel button {
     min-height: 44px;
   }
 
@@ -411,9 +428,45 @@
   }
 
   #blend-ingredients-panel label,
-  #blend-ingredients-panel p {
+  #blend-ingredients-panel p,
+  #blend-seasonings-panel label,
+  #blend-seasonings-panel p {
     font-size: 14px;
     line-height: 20px;
+  }
+
+  /* F106: the owner's question as the label of a control keeps its weight (15 px); its unit stays beside it */
+  #blend-ingredients-panel .blend-ask,
+  #blend-seasonings-panel .blend-ask {
+    font-size: 15px;
+  }
+
+  /* F106: «Ingredientes já prontos:»: the title above, one chip per line that fits, 32 px tall */
+  .blend-ready {
+    gap: 8px;
+  }
+
+  .blend-ready__title,
+  .blend-ready__list {
+    flex: 1 0 100%;
+  }
+
+  .blend-ready__chip {
+    max-width: 100%;
+    min-height: 32px;
+    font-size: 14px;
+  }
+
+  @media (max-width: 359px) {
+    .blend-ready__chip {
+      white-space: normal;
+      border-radius: 14px;
+    }
+  }
+
+  #blend-skip-slider {
+    height: 44px;
+    background: linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)) center / 100% 8px no-repeat;
   }
 
   /* ── 7. Step 4 and the action bar: «Blend it!» always in view ────────────────────────────── */

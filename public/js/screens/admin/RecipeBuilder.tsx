@@ -14,12 +14,20 @@
  * os blocos» holds the six blocks, the rule that is always the same and the preview; «Texto e aparência» holds the names, the look and the
  * card (the old block 7 is gone). The name is in the tab that is not the first: before any try its tab says «falta o nome»; refused, the
  * builder goes to that tab with the keyboard on the name, and the line by the button says where the name is.
+ *
+ * F106 (REQ-02, REQ-03; the approved prototype, design/proposals/f106-ingredients-and-seasonings/panel-ingredients-and-seasonings-v2-his-questions.html):
+ * the blocks stand in the two groups of the rule «base e ajuste»: 1 to 4 under «Ingredientes» (the source, the priority, skip, select), 5 and
+ * 6 under «Temperos» (the length of the tracks, the grouping). The title of each block is one of the owner's six questions, as he wrote
+ * them; the priority is «Top» or «Bottom» with the words of the source; the line of blocks 3 and 4 says the tracks of THIS recipe («das
+ * menos ouvidas»); block 5 says what is in use now in his three words («Qualquer», «Curtas», «Longas») over its two sliders. The playlist
+ * setup and the total duration are not blocks: a note says where they are.
  */
 import { useEffect, useRef, useState } from 'react'
 import { RECIPE_GROUPINGS, RECIPE_MINIMUMS, RECIPE_SOURCES, ownSourceIdOf, ownSourceRef, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 import { t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
 import { GroupPanel, GroupTabs, TextAndLook, WhereItShows, marksOf, textFieldId } from './RecipeGroups'
+import { SubHead, lengthWords, priorityWords, wordsOf } from './RecipeQuestions'
 import { FATES, SAMPLE_SERIES, clockOf, lengthOf, previewOf, type AlbumPreview, type Fate, type SeriesPreview } from './recipePreview'
 import { LOCALES, builderProblem, hasNoName, type Definition, type Group, type RecipeDraft } from './recipesModel'
 import { nameOf, type Builder, type Recipes } from './useRecipes'
@@ -190,44 +198,74 @@ function OwnSourceNotes({ own, source }: { own: OwnSources; source: string }) {
     return list.length ? null : <p className="ak-hint" data-own-hint>{t('admin.recipes.builder.ownHint')}</p>
 }
 
-function Blocks({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
-    const builder = recipes.builder!
-    const definition = builder.recipe.definition!
-    const set = (change: Partial<Definition>) => recipes.shape({ recipe: { ...builder.recipe, definition: { ...definition, ...change } } })
-    const crossed = lengthsCrossed(definition)
+/** Blocks 1 to 4, the base: the ranking source, the priority, how many tracks to skip and how many to select. */
+function BaseBlocks({ definition, set, own }: { definition: Definition; set: (change: Partial<Definition>) => void; own?: OwnSources }) {
+    const priority = t('admin.recipes.ask.priority')
+    const skip = t('ui.recipe.ask.skip')
+    const take = t('ui.recipe.ask.take')
+    const words = wordsOf(definition)
     return (
         <>
-            <Block n={1} title={t('admin.recipes.builder.source')} hint={t('admin.recipes.builder.sourceHint')}>
+            <Block n={1} title={t('ui.recipe.ask.source')} hint={t('admin.recipes.builder.sourceHint')}>
                 <div className="rcp-chips">
                     {RECIPE_SOURCES.map((source: string) => <Chip key={source} pressed={definition.source === source} onPress={() => set({ source })}>{t(`admin.recipes.builder.sources.${source}`)}</Chip>)}
                     {own && <OwnSourceChips own={own} source={definition.source} onChoose={(source) => set({ source })} />}
                 </div>
                 {own && <OwnSourceNotes own={own} source={definition.source} />}
             </Block>
-            <Block n={2} title={t('admin.recipes.builder.direction')} hint={t('admin.recipes.builder.directionHint')}>
-                <span className="rcp-seg" role="group" aria-label={t('admin.recipes.builder.direction')}>
-                    {(['top', 'bottom'] as const).map((direction) => <button key={direction} type="button" aria-pressed={definition.direction === direction} onClick={() => set({ direction })}>{t(`admin.recipes.builder.${direction}`)}</button>)}
+            <Block n={2} title={priority} hint={t('admin.recipes.ask.priorityHint')}>
+                <span className="rcp-seg" role="group" aria-label={priority}>
+                    {(['top', 'bottom'] as const).map((direction) => <button key={direction} type="button" data-direction={direction} aria-pressed={definition.direction === direction} onClick={() => set({ direction })}>{priorityWords({ source: definition.source, direction })}</button>)}
                 </span>
             </Block>
-            <Block n={3} title={t('admin.recipes.builder.skip')} hint={t('admin.recipes.builder.skipHint')}>
-                <Stepper name="skip" label={t('admin.recipes.builder.skip')} value={definition.skip} min={RECIPE_MINIMUMS.skip} onChange={(skip) => set({ skip })} />
+            <Block n={3} title={skip} hint={t('admin.recipes.builder.mine.skip', { words })}>
+                <Stepper name="skip" label={skip} value={definition.skip} min={RECIPE_MINIMUMS.skip} onChange={(value) => set({ skip: value })} />
             </Block>
-            <Block n={4} title={t('admin.recipes.builder.take')} hint={t('admin.recipes.builder.takeHint')}>
-                <Stepper name="take" label={t('admin.recipes.builder.take')} value={definition.take} min={RECIPE_MINIMUMS.take} onChange={(take) => set({ take })} />
+            <Block n={4} title={take} hint={t('admin.recipes.builder.mine.take', { words })}>
+                <Stepper name="take" label={take} value={definition.take} min={RECIPE_MINIMUMS.take} onChange={(value) => set({ take: value })} />
             </Block>
-            <Block n={5} title={t('admin.recipes.builder.short')} hint={t('admin.recipes.builder.shortHint')} bad={crossed}>
-                <Length block="minSeconds" id="rcp-short" secondsId="rcp-short-seconds" label={t('admin.recipes.builder.shortLabel')} value={definition.minSeconds} onChange={(minSeconds) => set({ minSeconds })}
-                    says={definition.minSeconds ? t('admin.recipes.builder.shortUnder', { time: clockOf(definition.minSeconds) }) : t('admin.recipes.builder.shortNone')} />
-                <Length block="maxSeconds" id="rcp-long" secondsId="rcp-long-seconds" label={t('admin.recipes.builder.long')} value={definition.maxSeconds} onChange={(maxSeconds) => set({ maxSeconds })}
-                    says={definition.maxSeconds ? t('admin.recipes.builder.longOver', { time: clockOf(definition.maxSeconds) }) : t('admin.recipes.builder.shortNone')} />
+        </>
+    )
+}
+
+/** Blocks 5 and 6, the seasonings: the length of the tracks (any, short, long) and the grouping. */
+function SeasoningBlocks({ definition, set }: { definition: Definition; set: (change: Partial<Definition>) => void }) {
+    const crossed = lengthsCrossed(definition)
+    const off = t('admin.recipes.builder.off')
+    return (
+        <>
+            <Block n={5} title={t('admin.recipes.ask.length')} hint={t('admin.recipes.builder.lengthHint')} bad={crossed}>
+                <p className="rcp-len" aria-live="polite" data-length-now>{t('admin.recipes.builder.now')} <b>{lengthWords(definition)}</b></p>
+                <Length block="maxSeconds" id="rcp-long" secondsId="rcp-long-seconds" label={t('admin.recipes.builder.shortTracks')} value={definition.maxSeconds} onChange={(maxSeconds) => set({ maxSeconds })}
+                    says={definition.maxSeconds ? t('admin.recipes.builder.upTo', { time: clockOf(definition.maxSeconds) }) : off} />
+                <Length block="minSeconds" id="rcp-short" secondsId="rcp-short-seconds" label={t('admin.recipes.builder.longTracks')} value={definition.minSeconds} onChange={(minSeconds) => set({ minSeconds })}
+                    says={definition.minSeconds ? t('admin.recipes.builder.from', { time: clockOf(definition.minSeconds) }) : off} />
                 {crossed && <p className="ak-err-t" role="alert" data-crossed>{t('admin.recipes.builder.crossed', { min: clockOf(definition.minSeconds), max: clockOf(definition.maxSeconds) })}</p>}
             </Block>
-            <Block n={6} title={t('admin.recipes.builder.grouping')} hint={t('admin.recipes.builder.groupingHint')}>
+            <Block n={6} title={t('ui.recipe.ask.grouping')} hint={t('admin.recipes.builder.groupingHint')}>
                 <div className="rcp-chips">
                     {RECIPE_GROUPINGS.map((grouping: string) => <Chip key={grouping} pressed={definition.grouping === grouping} onPress={() => set({ grouping })}>{t(`ui.recipe.grouping.${camel(grouping)}.label`)}</Chip>)}
                 </div>
                 <p className="ak-hint">{t('admin.recipes.builder.noShuffle')}</p>
             </Block>
+        </>
+    )
+}
+
+/** The six blocks in the two groups, and where the two seasonings that are not blocks are adjusted. */
+function Blocks({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
+    const builder = recipes.builder!
+    const definition = builder.recipe.definition!
+    const set = (change: Partial<Definition>) => recipes.shape({ recipe: { ...builder.recipe, definition: { ...definition, ...change } } })
+    return (
+        <>
+            <SubHead kind="ing" inBuilder />
+            <BaseBlocks definition={definition} set={set} own={own} />
+            <SubHead kind="sea" inBuilder />
+            <SeasoningBlocks definition={definition} set={set} />
+            <p className="rcp-later-s" data-not-blocks>
+                {t('admin.recipes.builder.others.lead')} <b>{t('admin.recipes.builder.others.setup')}</b> {t('admin.recipes.builder.others.and')} <b>{t('admin.recipes.builder.others.duration')}</b>{t('admin.recipes.builder.others.where')}
+            </p>
         </>
     )
 }
