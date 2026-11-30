@@ -1,0 +1,42 @@
+PASS chromium-1280 · two groups, named «Ingredientes» and «Temperos», in that order — ingredients: Ingredientes (16px 700 Syne) · seasonings: Temperos (16px 700 Syne)
+PASS chromium-1280 · «As menos ouvidas» as it is born: the four chips, «Bottom», no «Top» among the ingredients — Popularidade no Spotify (197) | Bottom · menos ouvidas (197) | Pula nenhuma (134) | Seleciona 3 por álbum (184)
+PASS chromium-1280 · the four chips on one line (28 px) — rows 1, 28 px, chips 13px 600, padding 4px 10px 4px 8px, gap 6px
+PASS chromium-1280 · the seasonings: «Faixas de qualquer duração» ready, the grouping and the setup to adjust — Qual o agrupamento utilizar | 15px 600 · Qual a configuração de playlists? Uma ou mais. | 15px 600
+PASS chromium-1280 · the Syne is loaded in 600 — 400,600,700,800
+PASS chromium-1280 · a recipe from the top: «Quantas faixas selecionar?» with «Top 1» to «Top 10» among the ingredients — Quantas faixas selecionar? por álbum | 15px 600 · Top 1 Top 2 Top 3 Top 4 Top 5 Top 6 Top 7 Top 8 Top 9 Top 10 || Qual o agrupamento utilizar | 15px 600 · Qual a configuração de playlists? Uma ou mais. | 15px 600
+PASS chromium-1280 · the recommended recipe: the source is an ingredient, the duration a seasoning — Qual fonte de ranqueamento utilizar? | 15px 600 || Duração total de cada playlist (minutos) | 15px 600
+PASS chromium-1280 · no label of before beside the owner's questions
+PASS chromium-1280 · nothing spills sideways — 0  · 0  · 0 
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 · two groups, named «Ingredientes» and «Temperos», in that order — ingredients: Ingredientes (16px 700 Syne) · seasonings: Temperos (16px 700 Syne)
+PASS chromium-390 · «As menos ouvidas» as it is born: the four chips, «Bottom», no «Top» among the ingredients — Popularidade no Spotify (209) | Bottom · menos ouvidas (210) | Pula nenhuma (142) | Seleciona 3 por álbum (195)
+PASS chromium-390 · the seasonings: «Faixas de qualquer duração» ready, the grouping and the setup to adjust — Qual o agrupamento utilizar | 15px 600 · Qual a configuração de playlists? Uma ou mais. | 15px 600
+PASS chromium-390 · the Syne is loaded in 600 — 400,600,700,800
+PASS chromium-390 · a recipe from the top: «Quantas faixas selecionar?» with «Top 1» to «Top 10» among the ingredients — Quantas faixas selecionar? por álbum | 15px 600 · Top 1 Top 2 Top 3 Top 4 Top 5 Top 6 Top 7 Top 8 Top 9 Top 10 || Qual o agrupamento utilizar | 15px 600 · Qual a configuração de playlists? Uma ou mais. | 15px 600
+PASS chromium-390 · the recommended recipe: the source is an ingredient, the duration a seasoning — Qual fonte de ranqueamento utilizar? | 15px 600 || Duração total de cada playlist (minutos) | 15px 600
+PASS chromium-390 · no label of before beside the owner's questions
+PASS chromium-390 · nothing spills sideways — 0  · 0  · 0 
+PASS chromium-390 · on the phone every control of the panel is at least 44 px
+PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS webkit-1280 · two groups, named «Ingredientes» and «Temperos», in that order — ingredients: Ingredientes (16px 700 Syne) · seasonings: Temperos (16px 700 Syne)
+PASS webkit-1280 · «As menos ouvidas» as it is born: the four chips, «Bottom», no «Top» among the ingredients — Popularidade no Spotify (197) | Bottom · menos ouvidas (197) | Pula nenhuma (134) | Seleciona 3 por álbum (184)
+PASS webkit-1280 · the four chips on one line (28 px) — rows 1, 28 px, chips 13px 600, padding 4px 10px 4px 8px, gap 6px
+PASS webkit-1280 · the seasonings: «Faixas de qualquer duração» ready, the grouping and the setup to adjust — Qual o agrupamento utilizar | 15px 600 · Qual a configuração de playlists? Uma ou mais. | 15px 600
+PASS webkit-1280 · the Syne is loaded in 600 — 400,600,700,800
+PASS webkit-1280 · a recipe from the top: «Quantas faixas selecionar?» with «Top 1» to «Top 10» among the ingredients — Quantas faixas selecionar? por álbum | 15px 600 · Top 1 Top 2 Top 3 Top 4 Top 5 Top 6 Top 7 Top 8 Top 9 Top 10 || Qual o agrupamento utilizar | 15px 600 · Qual a configuração de playlists? Uma ou mais. | 15px 600
+PASS webkit-1280 · the recommended recipe: the source is an ingredient, the duration a seasoning — Qual fonte de ranqueamento utilizar? | 15px 600 || Duração total de cada playlist (minutos) | 15px 600
+PASS webkit-1280 · no label of before beside the owner's questions
+PASS webkit-1280 · nothing spills sideways — 0  · 0  · 0 
+PASS webkit-1280 · no error of the page; Apple and Spotify never reached —  aborted: apis.google.com
+PASS webkit-390 · two groups, named «Ingredientes» and «Temperos», in that order — ingredients: Ingredientes (16px 700 Syne) · seasonings: Temperos (16px 700 Syne)
+PASS webkit-390 · «As menos ouvidas» as it is born: the four chips, «Bottom», no «Top» among the ingredients — Popularidade no Spotify (209) | Bottom · menos ouvidas (210) | Pula nenhuma (142) | Seleciona 3 por álbum (195)
+PASS webkit-390 · the seasonings: «Faixas de qualquer duração» ready, the grouping and the setup to adjust — Qual o agrupamento utilizar | 15px 600 · Qual a configuração de playlists? Uma ou mais. | 15px 600
+PASS webkit-390 · the Syne is loaded in 600 — 400,600,700,800
+PASS webkit-390 · a recipe from the top: «Quantas faixas selecionar?» with «Top 1» to «Top 10» among the ingredients — Quantas faixas selecionar? por álbum | 15px 600 · Top 1 Top 2 Top 3 Top 4 Top 5 Top 6 Top 7 Top 8 Top 9 Top 10 || Qual o agrupamento utilizar | 15px 600 · Qual a configuração de playlists? Uma ou mais. | 15px 600
+PASS webkit-390 · the recommended recipe: the source is an ingredient, the duration a seasoning — Qual fonte de ranqueamento utilizar? | 15px 600 || Duração total de cada playlist (minutos) | 15px 600
+PASS webkit-390 · no label of before beside the owner's questions
+PASS webkit-390 · nothing spills sideways — 0  · 0  · 0 
+PASS webkit-390 · on the phone every control of the panel is at least 44 px
+PASS webkit-390 · no error of the page; Apple and Spotify never reached —  aborted: apis.google.com
+
+40 of 40 passed

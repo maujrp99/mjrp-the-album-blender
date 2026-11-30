@@ -24,7 +24,7 @@ Via padrão, com protótipo aprovado: constrói-se o que a v2 mostra.
 | Os textos | `public/js/i18n/{pt,en}/ui.js` (`ui.recipe.ask.*`, `words.*`, `ready.*`, `says.*`), `blend.js`, `admin.js` | todos |
 
 ## Decisões de construção
-- **O painel de gerar de novo (tela de playlists) fica como estava.** Ele usa a lista antiga de `Ingredients.tsx`, com os rótulos de antes; o REQ-02 nomeia a tela de Mistura, «Configurar» e o construtor. Levar as seis perguntas para lá é uma decisão do MJRP.
+- **O painel de gerar de novo (tela de playlists) ficou como estava na primeira entrega.** Ele usava a lista antiga de `Ingredients.tsx`, com os rótulos de antes; o REQ-02 nomeia a tela de Mistura, «Configurar» e o construtor. Levar as seis perguntas para lá era uma decisão do MJRP: ele respondeu «Sim, levar» (2026-11-30), e o REQ-04 leva. O painel desenha `BaseIngredients` e `Seasonings` de `RecipeSteps.tsx` dentro de dois grupos com nome; o valor de partida continua o das playlists na tela (o painel não aplica o início do bloco, como antes).
 - **Chaves novas, nenhuma reaproveitada.** «Tempere!» é `blend.seasonings.title`; `blend.step4.title` continua «Misture!» (agora no passo 5), para um texto que o dono já tenha mudado em «Textos» não trocar de lugar.
 - **Quando a pessoa escolhe a fonte, as palavras seguem a fonte escolhida** (a ficha da prioridade da receita do Zé passa de «Top · melhores» a «Top · mais populares» ao escolher o Spotify).
 - **A ficha da duração das faixas diz o que os blocos guardam** («Faixas de até 4:00», «Faixas de 1:30 a 8:00»), não só «qualquer»: o protótipo só tinha receitas sem limite.

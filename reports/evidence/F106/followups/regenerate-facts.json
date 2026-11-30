@@ -1,0 +1,758 @@
+{
+ "chromium-1280": {
+  "least-played": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 902,
+     "w": 1118,
+     "h": 64,
+     "asks": [],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Popularidade no Spotify (197)",
+        "Bottom · menos ouvidas (197)",
+        "Pula nenhuma (134)",
+        "Seleciona 3 por álbum (184)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 986,
+     "w": 1118,
+     "h": 355,
+     "asks": [
+      "Qual o agrupamento utilizar | 15px 600",
+      "Qual a configuração de playlists? Uma ou mais. | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (223)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  },
+  "top-n-popular": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 902,
+     "w": 1118,
+     "h": 213,
+     "asks": [
+      "Quantas faixas selecionar? por álbum | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Popularidade no Spotify (197)",
+        "Top · mais populares (173)",
+        "Pula nenhuma (134)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": "Top 1 Top 2 Top 3 Top 4 Top 5 Top 6 Top 7 Top 8 Top 9 Top 10"
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 1134,
+     "w": 1118,
+     "h": 405,
+     "asks": [
+      "Qual o agrupamento utilizar | 15px 600",
+      "Qual a configuração de playlists? Uma ou mais. | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (223)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  },
+  "balanced": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 902,
+     "w": 1118,
+     "h": 199,
+     "asks": [
+      "Qual fonte de ranqueamento utilizar? | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Top · melhores (134)",
+        "Seleciona pela duração da playlist (264)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 1120,
+     "w": 1118,
+     "h": 166,
+     "asks": [
+      "Duração total de cada playlist (minutos) | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (223)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [
+    "input#blend-duration-slider.w-full «» 1054x8"
+   ],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  }
+ },
+ "chromium-390": {
+  "least-played": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1304,
+     "w": 332,
+     "h": 210,
+     "asks": [],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 174,
+       "rows": 4,
+       "chips": [
+        "Popularidade no Spotify (209)",
+        "Bottom · menos ouvidas (210)",
+        "Pula nenhuma (142)",
+        "Seleciona 3 por álbum (195)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1534,
+     "w": 332,
+     "h": 835,
+     "asks": [
+      "Qual o agrupamento utilizar | 15px 600",
+      "Qual a configuração de playlists? Uma ou mais. | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 60,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (237)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  },
+  "top-n-popular": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1304,
+     "w": 332,
+     "h": 327,
+     "asks": [
+      "Quantas faixas selecionar? por álbum | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 98,
+       "rows": 2,
+       "chips": [
+        "Popularidade no Spotify (209)",
+        "Top · mais populares (183)",
+        "Pula nenhuma (142)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": "Top 1 Top 2 Top 3 Top 4 Top 5 Top 6 Top 7 Top 8 Top 9 Top 10"
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1651,
+     "w": 332,
+     "h": 889,
+     "asks": [
+      "Qual o agrupamento utilizar | 15px 600",
+      "Qual a configuração de playlists? Uma ou mais. | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 60,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (237)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  },
+  "balanced": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1304,
+     "w": 332,
+     "h": 481,
+     "asks": [
+      "Qual fonte de ranqueamento utilizar? | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 98,
+       "rows": 2,
+       "chips": [
+        "Top · melhores (141)",
+        "Seleciona pela duração da playlist (282)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1805,
+     "w": 332,
+     "h": 210,
+     "asks": [
+      "Duração total de cada playlist (minutos) | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 60,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (237)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  }
+ },
+ "webkit-1280": {
+  "least-played": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 900,
+     "w": 1118,
+     "h": 64,
+     "asks": [],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Popularidade no Spotify (197)",
+        "Bottom · menos ouvidas (197)",
+        "Pula nenhuma (134)",
+        "Seleciona 3 por álbum (184)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 984,
+     "w": 1118,
+     "h": 355,
+     "asks": [
+      "Qual o agrupamento utilizar | 15px 600",
+      "Qual a configuração de playlists? Uma ou mais. | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (223)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  },
+  "top-n-popular": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 900,
+     "w": 1118,
+     "h": 213,
+     "asks": [
+      "Quantas faixas selecionar? por álbum | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Popularidade no Spotify (197)",
+        "Top · mais populares (173)",
+        "Pula nenhuma (134)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": "Top 1 Top 2 Top 3 Top 4 Top 5 Top 6 Top 7 Top 8 Top 9 Top 10"
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 1133,
+     "w": 1118,
+     "h": 405,
+     "asks": [
+      "Qual o agrupamento utilizar | 15px 600",
+      "Qual a configuração de playlists? Uma ou mais. | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (223)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700"
+  },
+  "balanced": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 900,
+     "w": 1118,
+     "h": 199,
+     "asks": [
+      "Qual fonte de ranqueamento utilizar? | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Top · melhores (134)",
+        "Seleciona pela duração da playlist (264)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 81,
+     "y": 1119,
+     "w": 1118,
+     "h": 166,
+     "asks": [
+      "Duração total de cada playlist (minutos) | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 28,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (223)"
+       ],
+       "font": "13px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [
+    "input#blend-duration-slider.w-full «» 1054x8"
+   ],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700"
+  }
+ },
+ "webkit-390": {
+  "least-played": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1304,
+     "w": 332,
+     "h": 210,
+     "asks": [],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 174,
+       "rows": 4,
+       "chips": [
+        "Popularidade no Spotify (209)",
+        "Bottom · menos ouvidas (210)",
+        "Pula nenhuma (142)",
+        "Seleciona 3 por álbum (195)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1534,
+     "w": 332,
+     "h": 835,
+     "asks": [
+      "Qual o agrupamento utilizar | 15px 600",
+      "Qual a configuração de playlists? Uma ou mais. | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 60,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (237)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  },
+  "top-n-popular": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1304,
+     "w": 332,
+     "h": 327,
+     "asks": [
+      "Quantas faixas selecionar? por álbum | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 98,
+       "rows": 2,
+       "chips": [
+        "Popularidade no Spotify (209)",
+        "Top · mais populares (183)",
+        "Pula nenhuma (142)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": "Top 1 Top 2 Top 3 Top 4 Top 5 Top 6 Top 7 Top 8 Top 9 Top 10"
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1651,
+     "w": 332,
+     "h": 889,
+     "asks": [
+      "Qual o agrupamento utilizar | 15px 600",
+      "Qual a configuração de playlists? Uma ou mais. | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 60,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (237)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  },
+  "balanced": {
+   "groups": [
+    {
+     "kind": "ingredients",
+     "title": "Ingredientes",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1304,
+     "w": 332,
+     "h": 481,
+     "asks": [
+      "Qual fonte de ranqueamento utilizar? | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Ingredientes já prontos:",
+       "h": 98,
+       "rows": 2,
+       "chips": [
+        "Top · melhores (141)",
+        "Seleciona pela duração da playlist (282)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    },
+    {
+     "kind": "seasonings",
+     "title": "Temperos",
+     "titleFont": "16px 700 Syne",
+     "x": 29,
+     "y": 1805,
+     "w": 332,
+     "h": 210,
+     "asks": [
+      "Duração total de cada playlist (minutos) | 15px 600"
+     ],
+     "ready": [
+      {
+       "title": "Temperos já prontos:",
+       "h": 60,
+       "rows": 1,
+       "chips": [
+        "Faixas de qualquer duração (237)"
+       ],
+       "font": "14px 600",
+       "pad": "4px 10px 4px 8px",
+       "listGap": "6px"
+      }
+     ],
+     "options": ""
+    }
+   ],
+   "small": [],
+   "spill": [],
+   "sideways": 0,
+   "syne": "400,600,700,800"
+  }
+ }
+}

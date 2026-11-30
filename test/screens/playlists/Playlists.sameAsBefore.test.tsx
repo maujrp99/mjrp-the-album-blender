@@ -12,6 +12,10 @@
  * (reports/evidence/F83/wave-2/capture-before.test.js), compared element by element, attribute by attribute (as in wave 1; the time
  * in the foot and the moment of light of a moved row are not compared). What the screen asked of the world outside (the service,
  * the exports, the Spotify window, the question before deleting) is compared too.
+ *
+ * F106 (REQ-04) changes the panel to generate again on purpose (the owner's questions, «Ingredients» and «Seasonings»), and the page holds the
+ * panel: the pages that changed are in test/fixtures/playlistsAfterF106.json (reports/evidence/F106/playlists-after.mjs) and are compared with
+ * THAT file. A test below holds that it has nothing but pages in it, and that outside the questions of the panel each of them is the page of before.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
@@ -33,12 +37,17 @@ import { renderScreen } from '../../support/renderScreen'
 import { registerTexts } from '../../../public/js/i18n/t.js'
 import { SCENARIOS, generated, keyOf, normalize, asPhone, quiet, fakeService, outside } from '../../support/playlistsScenarios.js'
 import before from '../../fixtures/playlistsFromMain.json'
+import afterF106 from '../../fixtures/playlistsAfterF106.json'
 import { WORDS_OF_BEFORE, asBefore } from '../../support/registryOfBefore.js'
 
 // the badge of the balanced recipe as the pictures have it, and the colour of the badge «USER» (F92 changed them on purpose: test/support/registryOfBefore.js)
 registerTexts('en', WORDS_OF_BEFORE)
 
-const captured = before as Record<string, Record<string, string | null>>
+const fromMain = before as Record<string, Record<string, string | null>>
+/** The pages F106 changed on purpose (the panel to generate again inside them), as the screen draws them now. */
+const changedByF106 = afterF106 as Record<string, Record<string, string | null>>
+/** What each step is compared with: the page of F106 where F106 changed it, the one of `main` everywhere else. */
+const captured: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(fromMain).map(([key, labels]) => [key, { ...labels, ...(changedByF106[key] ?? {}) }]))
 const flush = () => new Promise(resolve => setTimeout(resolve, 30))
 
 type Field = HTMLInputElement | HTMLElement
@@ -106,6 +115,33 @@ describe('the playlists screen in React draws what the hand-made one drew', () =
             }
         })
     }
+})
+
+describe('what F106 changed on purpose is the panel to generate again inside the page, and nothing else', () => {
+    const entries = Object.entries(changedByF106).flatMap(([key, labels]) => Object.entries(labels).map(([label, page]) => ({ key, label, page })))
+    /** A page without the questions of the panel (what stands between the recipes and «Regenerate Playlists»). */
+    const outsideTheQuestions = (page: string | null) => {
+        const text = String(page)
+        const from = text.search(/<div (class="space-y-5" )?id="regenerate-ingredients-container">/)
+        const to = text.indexOf('data-action="regenerate-playlists"')
+        return from >= 0 && to > from ? text.slice(0, from) + text.slice(to) : text
+    }
+
+    it('every entry of the F106 file takes the place of a PAGE: nothing the screen asked of the world outside', () => {
+        expect(entries.length).toBeGreaterThan(0)
+        for (const { key, label, page } of entries) {
+            expect(String(fromMain[key]?.[label]).startsWith('<'), `${key} · ${label} is a page in the old file`).toBe(true)
+            expect(String(page).startsWith('<'), `${key} · ${label} is a page in the new file`).toBe(true)
+            expect(page, `${key} · ${label} did change`).not.toBe(fromMain[key][label])
+        }
+    })
+
+    it('outside the questions of the panel, each of those pages is the page of before', () => {
+        for (const { key, label, page } of entries) {
+            expect(String(page), `${key} · ${label} holds the panel`).toContain('regenerate-ingredients-container')
+            expect(outsideTheQuestions(page) === outsideTheQuestions(fromMain[key][label]), `${key} · ${label}`).toBe(true)
+        }
+    })
 })
 
 describe('the proof catches a difference', () => {

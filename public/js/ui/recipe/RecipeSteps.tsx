@@ -62,11 +62,11 @@ export interface ReadyChip { key: string; icon: string; name?: string; text: str
 function Ready({ title, chips, kind }: { title: string; chips: ReadyChip[]; kind: string }) {
     const id = useId()
     return (
-        <div className="blend-ready flex flex-wrap items-center gap-x-2 gap-y-2" data-ready={kind}>
+        <div className="blend-ready flex flex-wrap items-center gap-x-3 gap-y-2" data-ready={kind}>
             <b id={id} className="blend-ready__title text-sm font-semibold leading-5 text-white">{title}</b>
-            <ul aria-labelledby={id} className="blend-ready__list flex-1 min-w-0 flex flex-wrap gap-1 m-0 p-0 list-none">
+            <ul aria-labelledby={id} className="blend-ready__list flex-1 min-w-0 flex flex-wrap gap-1.5 m-0 p-0 list-none">
                 {chips.map(chip => (
-                    <li key={chip.key} data-chip={chip.key} className="blend-ready__chip inline-flex items-center gap-1 min-h-[28px] py-1 pl-1.5 pr-2 whitespace-nowrap rounded-full bg-white/[0.07] text-white text-[13px] font-semibold leading-5">
+                    <li key={chip.key} data-chip={chip.key} className="blend-ready__chip inline-flex items-center gap-1.5 min-h-[28px] py-1 pl-2 pr-2.5 whitespace-nowrap rounded-full bg-white/[0.07] text-white text-[13px] font-semibold leading-5">
                         <ChipIcon name={chip.icon} />{chip.name ? <span className="sr-only">{chip.name}: </span> : null}{chip.text}
                     </li>
                 ))}

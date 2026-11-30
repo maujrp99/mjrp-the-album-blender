@@ -65,6 +65,8 @@ export const playlists = {
     'playlists.leave': 'Você tem alterações nestas playlists que não foram salvas. Sair sem salvar?',
     'playlists.regenerate.hidden': 'A receita destas playlists, «{recipe}», está escondida agora: abrimos na recomendada. As faixas guardadas não mudam.',
     'playlists.regenerate.title': 'Reconfigure a sua mistura de playlists',
+    'playlists.regenerate.ingredients': 'Ingredientes',
+    'playlists.regenerate.seasonings': 'Temperos',
     'playlists.regenerate.count.one': '({count} playlist)',
     'playlists.regenerate.count.other': '({count} playlists)',
     'playlists.regenerate.button': 'Gerar as playlists de novo'
