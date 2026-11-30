@@ -11,4 +11,4 @@
 
 ## Verification
 - [x] lint, tipos e a suíte inteira (488 arquivos, 6736 testes) · o orçamento de peso medido de novo (`scripts/bundle-budget.json`, nota `//f106`)
-- [ ] reconferência visual independente (juiz separado) da tela de Mistura e do Painel contra os dois arquivos v2, a 1280 e a 390
+- [x] reconferência visual independente (juiz separado) da tela de Mistura e do Painel contra os dois arquivos v2, a 1280 e a 390 · evidência: reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106.md (segunda passada em 15cb5f3: pass, p0 0, p1 0, p2 1)

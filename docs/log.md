@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 17:43] review — F106 visual recheck: pass, p0 0 (second pass on 15cb5f3)
+**Branch:** claude/f106-ingredients-and-seasonings
+
+The independent judge's first pass on 6fa34e5 (fail: p0 0, p1 2, p2 4) and its second pass on the fix 15cb5f3: pass, p0 0, p1 0, p2 1 (Syne 600 not loaded, so weight-600 text renders at 700 — the owner's call). Report and evidence committed after the last screen commit; the recheck task ticked.
+
 ## [2026-11-30 17:38] fix — F106: the findings of the independent visual recheck (0 P0 · 2 P1 · 4 P2 on 6fa34e5)
 **Branch:** claude/f106-ingredients-and-seasonings
 
