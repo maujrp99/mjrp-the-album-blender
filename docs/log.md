@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 18:13] decision — F106 to production; the regenerate panel gets his questions; Syne 600 loads site-wide
+**Branch:** main
+
+MJRP, on three questions asked in the app's question card (2026-11-30 18:12): «Publicar agora» (F106, main d9e1f6b, site publish running); «Sim, levar» (the «gerar de novo» panel of the playlists screen takes the six questions and the Ingredientes/Temperos grouping); «Sim, carregar» (Syne 600 loaded on the whole site, so weight-600 text matches the prototype; about 20 KB more). The two follow-ups build on `claude/f106-followups`, small, no judge.
+
 ## [2026-11-30 17:43] review — F106 visual recheck: pass, p0 0 (second pass on 15cb5f3)
 **Branch:** claude/f106-ingredients-and-seasonings
 
