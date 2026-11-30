@@ -12,8 +12,9 @@ p1: 2
 p2: 3
 hygiene_notes: 4
 human_decisions: 0
-status: open
+status: closed
 supersedes: "none"
+closed_by: "ADR-0024 aceita pelo MJRP, 2026-11-30 20:18"
 ---
 
 # Architecture audit — ADR-0024 · o conteúdo publicado do CMS no Firestore · 2026-11-25 10:48

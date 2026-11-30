@@ -4,6 +4,7 @@
 **Date**: 2026-11-25
 **Acceptance**: MJRP — it widens what the CMS may publish (product), brings a paid AI call into the Painel (money) and amends ADR-0024, whose acceptance is his (security)
 **Deciders**: drafted by the Claude agent, pending acceptance. The product choices are the MJRP's (`docs/log.md`, 2026-11-25): 10:07, «Sim, sim, sim para a fonte com IA» (data, not code; only the signals the app has; the first slice with no screen); 10:42, `ownRank` is the ranking of who generates. The rules on versions, publication and quota are the agent's answer to the critiques
+**Emendada por**: ADR-0024 (Accepted, 2026-11-30 20:18)
 **Supersedes / Superseded by**: amends ADR-0024 (still Proposed): what the CMS publishes grows by one document; «never code that the CMS switches on» stays. Supersedes none
 **Critique**: in `reports/audits/`, `2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md` (the proposal: 0 P0, 8 P1, answered in slice 1), `…-critique-adr-0024.md` (findings 2, 3, 5 here, 1 in code) and `…-critique-adr-0025.md` (this record: can go, 0 P0, 4 P1, answered here and in code)
 **Related work**: F99 (S-81), F92, F82; the proposal `design/proposals/f92-own-algorithms/architecture-proposal.md` (branch `wip/f92-own-algorithms-proposal`, § 11)

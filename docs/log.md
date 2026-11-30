@@ -3,6 +3,15 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 20:18] acceptance — ADR-0024 aceita pelo MJRP
+
+> Participantes: MJRP (pela tela do Control Center) · Branch: main
+
+- ADR aceita: ADR-0024 (docs/decisions/0024-cms-published-content-in-firestore.md)
+- Críticas fechadas: reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-f99.md, reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0024.md, reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0025.md
+- Ponteiro no cabeçalho de: ADR-0025 (Emendada por), ADR-0016 (Emendada por), ADR-0017 (Emendada por), ADR-0022 (Emendada por), ADR-0023 (Emendada por)
+- Commit feito pelo comando da tela, lote 20261130-201823-54c5a29e, carimbo `Human-accepted: adr:ADR-0024`.
+
 ## [2026-11-30 20:12] review — F108 visual recheck: no screen changed (pass, p0 0)
 **Branch:** claude/f108-spotify-black-rose
 

@@ -12,8 +12,9 @@ p1: 4
 p2: 5
 hygiene_notes: 6
 human_decisions: 2
-status: open
+status: closed
 supersedes: "none"
+closed_by: "ADR-0024 aceita pelo MJRP, 2026-11-30 20:18"
 ---
 
 # Architecture audit — ADR-0025 · fontes de ranking próprias como dados numa linguagem fechada · 2026-11-25 11:39
