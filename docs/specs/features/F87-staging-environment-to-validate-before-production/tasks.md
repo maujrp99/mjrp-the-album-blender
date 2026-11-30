@@ -2,7 +2,7 @@
 **Approved**: pendente
 
 ## Pre-Implementation
-- [ ] confirmar no plano a fatia A, que o MJRP escolheu em 2026-11-21 («A)»)
+- [x] confirmar no plano a fatia A, que o MJRP escolheu em 2026-11-21 («A)») · feito: o `plan.md` abre com «Fatia A (escolhida pelo MJRP em 2026-11-21)» e descreve só ela; a fatia B consta como não escolhida
 - [x] o MJRP põe a F87 na «Priorizada» · feito: a F87 está em `docs/specs/priority.md` (commits `71a9f6b` e `965c5ea`)
 
 ## Implementation
@@ -16,4 +16,4 @@
 - [x] TASK-03 o MJRP abre o endereço da prévia e vê a versão nova · implements:: REQ-01, REQ-03 · model:: sonnet · rounds:: 1 · evidência: `docs/log.md` de 2026-11-22 00:11 (o MJRP testou na prévia `home-menu` antes de mandar publicar) e de 2026-11-23 01:08 (a migração inteira na prévia `staging`)
 
 ## Documentation
-- [ ] `arch.md` § Delivery strategy em dia
+- [x] `arch.md` § Delivery strategy em dia · feito: `docs/specs/arch.md` § Delivery strategy diz como nasce uma prévia (`npm run deploy:preview`), quem publica, o que se confere e que a prévia usa os dados de produção; a seção está marcada como proposta do agente de 2026-11-23, à espera da confirmação do MJRP

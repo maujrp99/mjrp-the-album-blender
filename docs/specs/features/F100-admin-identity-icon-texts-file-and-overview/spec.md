@@ -6,7 +6,7 @@ imports: ["[[S-82-manage-the-app-identity-from-the-admin]]"]
 planned_for: "[[ROADMAP#^REL-41]]"
 ---
 # Feature F100: O admin do The Album Blender com identidade e marca, ícone e aba, texto em arquivo e visão geral
-**Approved**: pendente. Em esboço, esperando o MJRP (a ordem e o protótipo).
+**Approved**: o protótipo v1, pelo MJRP em 2026-11-24 21:40 («2. aprovado»; `docs/specs/info-arch.md` § Protótipos aprovados); a ordem, por ele, em 2026-11-24 (commit `0050f3f`). Construída e na `main`, ainda sem o aceite dele.
 
 ## Summary
 **A feature:** O Painel (`/admin`) passa ao casco do kit do admin (o menu lateral, como no admin do site profissional) e ganha as telas que ele tem lá: **Visão geral**, **Identidade e marca** (o nome do app, onde ele aparece, o logo), **Ícone e aba** (o ícone e o título da aba do navegador, com a prévia), **Texto em arquivo (.md)** (baixar e subir todos os textos) e, talvez, **Topo e menu** (os nomes e a ordem dos itens do menu do app). As seções de hoje (Textos, Caixa, Receitas da Mistura, Funções) entram no mesmo menu.

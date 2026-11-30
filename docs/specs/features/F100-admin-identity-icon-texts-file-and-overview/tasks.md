@@ -1,9 +1,9 @@
 # Tasks — Feature F100: O admin com identidade, ícone e aba, texto em arquivo e visão geral · Plan: [[plan]]
-**Approved**: pendente (em esboço)
+**Approved**: o protótipo v1, pelo MJRP em 2026-11-24 21:40 («2. aprovado»)
 
 ## Pre-Implementation
-- [ ] o MJRP põe a F100 na ordem
-- [ ] o kit do admin com o padrão de menu e o README (harness, pedido em 2026-11-24)
+- [x] o MJRP põe a F100 na ordem · evidência: commits carimbados `0050f3f` (2026-11-24, «Ordem: F100») e `0821571` («Ordem: F99, F100»)
+- [x] o kit do admin com o padrão de menu e o README (harness, pedido em 2026-11-24) · evidência: no harness, `kits/admin-kit/README.md` (§ The default menu) e `kits/admin-kit/CHANGELOG.md` (2026-11-25, F342 do harness: o menu padrão e o README); conferido na arrumação de 2026-11-30
 - [x] o protótipo do Painel no casco do kit, com as telas novas, num comparador, aprovado pelo MJRP · evidência: design/proposals/f100-admin/prototype-v1.html; info-arch.md § Protótipos aprovados; «2. aprovado» (2026-11-24 21:40)
 
 ## Implementation
@@ -12,3 +12,9 @@
 - [x] TASK-03 Ícone e aba · implements:: REQ-03 · commit: «feat(F100): Ícone e aba no Painel» · evidência: test/screens/admin/TabSection.test.tsx, test/architecture/oneTabTitle.test.js, reports/evidence/F100/shell/browser-proof.txt · falta: «Enviar outro ícone» e as abas da página de entrada e do Painel
 - [x] TASK-04 Texto em arquivo (.md) · implements:: REQ-04 · commit: «feat(F100): Texto em arquivo (.md) no Painel» · evidência: test/screens/admin/FileSection.test.tsx, reports/evidence/F100/shell/browser-proof.txt · diferença: «Trazer para o Painel» e depois «Salvar», em vez de «Pôr no ar»
 - [x] TASK-05 Topo e menu (fica: o MJRP, 2026-11-24) · implements:: REQ-05 · em parte: os nomes das paradas e «Como fica» entregues (commit «feat(F100): Topo e menu no Painel, os nomes»; test/screens/admin/MenuSection.test.tsx) · falta, e por isso continua aberta: a ordem do menu (lugar publicado próprio, regra do banco, o casco do app lendo a ordem) · a ordem do menu entrou (commit «feat(F100): a ordem do menu»; `test/screens/admin/MenuSection.test.tsx`, `test/shared/content/identity.test.js`, `test/services/content/publishedIdentity.test.js`, `test/security/firestoreRules.emulator.js`); a regra do banco é rascunho até o MJRP publicar
+
+## Verification
+- [x] TASK-07 a reconferência visual independente do Painel no casco do kit, por juiz separado · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05 · rounds:: 3 · evidência: três passadas em 2026-11-25 — `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f100.md` (reprova, 6 P1), `…-f100-2.md` (reprova, 1 P1 · 2 P2) e `…-f100-3.md` (passa, 0 P0 · 0 P1, sobre o conserto da UAT-337)
+
+## Documentation
+- [ ] TASK-06 fechar os documentos antes do `Done` (aberta na arrumação de 2026-11-30; trabalho de agente, menos a decisão da UAT-339): a spec sem `## Observable States` e `## Success Criteria`; o plano ainda em esboço, sem `## Technical Design`, `## Dependencies`, `## Documents Consulted` e `## Risks & Considerations` (é o que o `sdd_shape_check.py` cobra no fecho); e as duas issues ainda em `fixing (F100)`: a UAT-338 (diferenças pequenas de forma, P2) e a UAT-339 (cinco partes do protótipo que ficaram de fora: o MJRP decide se cada uma entra depois ou fica como está) · implements:: REQ-01 · model:: sonnet

@@ -13,6 +13,6 @@
 ## Depois da construção (não feito nesta sessão)
 - [ ] TASK-04 conferir num navegador real: Painel › Receitas da Mistura › «Configurar» (nenhuma caixa desligada fora o pular das Playlists Equilibradas) e a tela de Mistura com uma receita de cada tipo configurada · implements:: REQ-01, REQ-02, REQ-03
   - Por que ficou: pede a conta de super admin e o documento publicado; os testes desta sessão não tocam o Firebase de produção.
-- [ ] TASK-05 passo retroativo da via rápida: PRD, o texto da tela no inventário de copy e o que mais a cascata de documentação pedir. Do REQ-04: o `info-arch.md` do construtor (BLD-04 a BLD-06 e o estado «fora dos limites») já foi acertado; faltam o REQ-06 da F92 (cita os tetos) e o PRD
+- [ ] TASK-05 passo retroativo da via rápida: PRD, o texto da tela no inventário de copy e o que mais a cascata de documentação pedir. Do REQ-04: o `info-arch.md` do construtor (BLD-04 a BLD-06 e o estado «fora dos limites») já foi acertado; faltam o REQ-06 da F92 (cita os tetos) e o PRD · implements:: REQ-01, REQ-04
 - [ ] TASK-07 conferir num navegador real o construtor sem tetos (escrever pular 12 e pegar 25, uma duração de 1 hora, a recusa da máxima abaixo da mínima) e, na tela de Mistura, o deslizador de uma receita que pula 12 · implements:: REQ-04
   - Por que ficou: mesma razão da TASK-04 (pede a conta de super admin e o documento publicado).

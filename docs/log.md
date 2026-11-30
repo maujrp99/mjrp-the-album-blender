@@ -3,6 +3,19 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:40] step — arrumação das features já na main: tarefas marcadas com evidência, e o que segue aberto com o motivo
+**Branch:** wip/close-merged-features-2026-11-30
+
+Arrumação pedida pelo MJRP (2026-11-30: «sim, começa a arrumação»), sobre as 31 features da `main` com a spec fora de `Done` ou com tarefa aberta (a F106 ficou de fora: outro ramo a edita). Nenhum aceite foi escrito; nenhum código, teste ou protótipo foi tocado.
+
+**Marcadas, cada uma com a evidência na própria linha:** F69 TASK-14 (a reconferência do lote cobre a F52 e a F69, passa); F82 TASK-16 (a chave da tradução ligada por ele, log de 2026-11-23 18:12) e TASK-03 (a chave da medição, feita pela F93); F87 (a fatia A no plano; `arch.md` § Delivery strategy); F92 TASK-11 (a fonte com IA foi construída como F99); F93 (a ordem dele, commit `51856f8`; a proposta e o protótipo na `main`); F95 TASK-06 («funcionou, ficou muito top!!!») e F96 TASK-09 («perfeito home do cle approvada»), como validação da tela, não aceite; F99 TASK-03e (a ADR-0025 está na `main`, em `Proposed`); F100 (a ordem dele, commit `0050f3f`; o kit do admin tem o menu padrão e o README no harness).
+
+**Status:** F102 e F105 de `Draft` para `In Progress` (construídas e na `main`, com tarefas abertas). A F100 ficou com todas as tarefas antigas marcadas, mas não fecha: a spec e o plano estão fora do molde e há duas issues em `fixing (F100)` (UAT-338 e UAT-339); isso virou a TASK-06, aberta.
+
+**Seguem abertas, com uma nota datada na linha:** F64 TASK-09 (a automação do GitHub já rodou quatro vezes e o job `unit-tests` falhou em todas; a última parou em `test/ui/albumWindow/AlbumWindow.sameAsBefore.test.tsx`); F101 TASK-04 (a reconferência reprovou por dois P2, UAT-347 e UAT-348, ainda em `fixing`); F51, F57, F59 e F64 (a trava do passo retroativo já só cobra a issue de cada uma como `fixed`, que é de quem conserta); F83 TASK-32 (a reconferência final passou e o site está em produção; as tarefas esperam a ADR-0023).
+
+**Não feito, por não ser barato nem certo:** os nós de requisito (as stories S-54, S-56, S-66, S-67, S-74, S-77 a S-80) seguem sem `delivered_by`, `points_to` e critérios de aceite; os planos em esboço da F95 à F98; os wireframes que a trava cobra da F74, F85, F95, F96, F102, F104 e F105; `data-model.md` sem `published/recipes` (F92). A F102 TASK-05 ganhou `implements::`, que o grafo cobrava.
+
 ## [2026-11-30 19:38] step — F103 fechada: a tela de uma receita em duas abas, com os documentos no molde
 **Branch:** wip/close-merged-features-2026-11-30
 
