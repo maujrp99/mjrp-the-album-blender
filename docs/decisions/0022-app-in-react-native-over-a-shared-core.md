@@ -1,8 +1,8 @@
 # ADR-0022: The App Is React Native With Expo Over a Shared JavaScript Core
 
 **Date**: 2026-11-20
-**Status**: Proposed
-**Deciders**: Claude agent (drafter). The MJRP accepted it in conversation on 2026-11-20, for this iteration: to «1. Ler e aceitar a constituição v2.0.0 e o ADR-0022» he answered «1.aceito pra essa iteração» (`docs/log.md`, 2026-11-20 15:16); revisable in the next iteration. The status turns Accepted in his stamped commit (CC-ADR-0028), not the agent's
+**Status**: Accepted
+**Deciders**: MJRP, 2026-11-30 19:41
 **Acceptance**: MJRP
 **Related work**: release v6.0, feature F78, story S-60
 

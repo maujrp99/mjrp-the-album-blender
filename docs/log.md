@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:41] acceptance — ADR-0022 aceita pelo MJRP
+
+> Participantes: MJRP (pela tela do Control Center) · Branch: main
+
+- ADR aceita: ADR-0022 (docs/decisions/0022-app-in-react-native-over-a-shared-core.md)
+- Críticas fechadas: reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0022.md
+- Commit feito pelo comando da tela, lote 20261130-194139-7295cee1, carimbo `Human-accepted: adr:ADR-0022`.
+
 ## [2026-11-30 19:40] step — arrumação das features já na main: tarefas marcadas com evidência, e o que segue aberto com o motivo
 **Branch:** wip/close-merged-features-2026-11-30
 

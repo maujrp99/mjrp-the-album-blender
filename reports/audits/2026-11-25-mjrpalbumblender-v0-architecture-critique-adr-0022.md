@@ -12,8 +12,9 @@ p1: 2
 p2: 2
 hygiene_notes: 3
 human_decisions: 1
-status: open
+status: closed
 supersedes: "none"
+closed_by: "ADR-0022 aceita pelo MJRP, 2026-11-30 19:41"
 ---
 
 # Architecture audit — ADR-0022 · o app em React Native com Expo sobre um núcleo compartilhado · 2026-11-25 10:48
