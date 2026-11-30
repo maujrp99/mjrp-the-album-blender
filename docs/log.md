@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:05] docs — F105 born on main: Save publishes without a confirm step, in every Panel section
+**Branch:** main
+
+MJRP: «1. aprovado» (the builder-without-limits merge, done: bd6c8c3) «2. em todas» → F105, fast lane: the confirm step leaves every Panel section; a short «Salvo e no ar» with the summary stays. Recipes go in the F103 build (same files); the other sections on their own branch.
+
 ## [2026-11-30 14:02] approval — F103 option C (tabs) approved for this iteration
 **Branch:** main
 
