@@ -1,8 +1,8 @@
 # ADR-0021: Tailwind Is Built With the Site
 
 **Date**: 2026-11-19
-**Status**: Proposed
-**Deciders**: Claude agent (drafter); owner's acceptance pending
+**Status**: Accepted
+**Deciders**: MJRP, 2026-11-30 19:39
 **Acceptance**: MJRP
 **Related work**: release v5.0, feature F59 (slice E), issue UAT-25
 

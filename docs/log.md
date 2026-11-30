@@ -3,6 +3,13 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:39] acceptance — ADR-0021 aceita pelo MJRP
+
+> Participantes: MJRP (pela tela do Control Center) · Branch: main
+
+- ADR aceita: ADR-0021 (docs/decisions/0021-tailwind-built-with-the-site.md)
+- Commit feito pelo comando da tela, lote 20261130-193944-36a30056, carimbo `Human-accepted: adr:ADR-0021`.
+
 ## [2026-11-30 19:38] step — kernel refreshed from the harness main: the Touch ID waiver (F385) is in
 **Branch:** main
 
