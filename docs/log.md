@@ -3,6 +3,18 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 20:26] acceptance — F54, F63, F73 aceitas pelo MJRP
+
+> Participantes: MJRP (pela tela do Control Center) · Branch: main
+
+- F54 — Nenhum requisito a promover.
+- F54 — Issues da trilha do MJRP com o OK dele: UAT-195
+- F63 — Nenhum requisito a promover.
+- F63 — Issues da trilha do MJRP com o OK dele: UAT-211
+- F73 — Nenhum requisito a promover.
+- F73 — Issues da trilha do MJRP com o OK dele: UAT-212, UAT-213, UAT-214, UAT-219
+- Commit feito pelo comando da tela, lote 20261130-202600-10699c3b, carimbo `Human-accepted: F54`, carimbo `Human-accepted: F63`, carimbo `Human-accepted: F73`.
+
 ## [2026-11-30 20:24] acceptance — ADR-0025 aceita pelo MJRP
 
 > Participantes: MJRP (pela tela do Control Center) · Branch: main

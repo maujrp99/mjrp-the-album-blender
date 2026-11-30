@@ -1,10 +1,11 @@
 ---
-status: Done
+status: Accepted
 lane: fast
 solution_type: fix
 imports: []
 fixes: ["UAT-212", "UAT-213", "UAT-214", "UAT-215", "UAT-219"]
 planned_for: "[[ROADMAP#^REL-40]]"
+accepted_in: "log 2026-11-30 20:26"
 ---
 # Feature F73: As telas mantêm o campo em uso e largam o que deixaram
 **Approved**: not a gate (via rápida; o MJRP julga)

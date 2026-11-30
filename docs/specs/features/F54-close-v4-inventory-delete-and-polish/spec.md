@@ -1,10 +1,11 @@
 ---
-status: Done
+status: Accepted
 lane: fast
 solution_type: fix
 imports: []
 fixes: ["UAT-01", "UAT-188", "UAT-195"]
 planned_for: "[[ROADMAP#^REL-39]]"
+accepted_in: "log 2026-11-30 20:26"
 ---
 <!-- docs/specs/features/Fxx-slug/spec.md — the folder is the feature (Fxx, two digits).
      status: In progress while the cycle runs; Done when every task is closed and every REQ has verified_by.

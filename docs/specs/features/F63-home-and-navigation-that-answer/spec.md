@@ -1,11 +1,12 @@
 ---
-status: Done
+status: Accepted
 lane: fast
 solution_type: fix
 needs_human: "ver: a Home em «Bulk Paste» com as linhas puladas, o menu da conta que abre no clique, os itens «Soon» do menu"
 imports: []
 fixes: ["UAT-201", "UAT-13", "UAT-26", "UAT-27", "UAT-192", "UAT-07", "UAT-211", "UAT-218"]
 planned_for: "[[ROADMAP#^REL-40]]"
+accepted_in: "log 2026-11-30 20:26"
 ---
 <!-- docs/specs/features/Fxx-slug/spec.md — the folder is the feature (Fxx, two digits).
      status: In progress while the cycle runs; Done when every task is closed and every REQ has verified_by.
