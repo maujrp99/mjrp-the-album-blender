@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:20] docs — F107 born on main: the album (and year) under each track of a playlist
+**Branch:** main
+
+MJRP asked to see the album under each track «com fonte menor e de repente em itálico»; four variations shown in chat; «vamos com B» (italic, with the year). Fast lane, built now.
+
 ## [2026-11-30 18:29] step — F106 follow-ups: the panel to generate again asks the owner's questions (REQ-04), and Syne 600 is loaded (REQ-05)
 **Branch:** claude/f106-followups
 
