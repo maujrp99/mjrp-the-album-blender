@@ -151,7 +151,6 @@ export const admin = {
     'admin.recipes.add': "New recipe, of blocks",
     'admin.recipes.addHint': "A new recipe is born hidden. A recipe is never deleted: only hidden.",
     'admin.recipes.later.title': "Create your own algorithm with AI",
-    'admin.recipes.later.tag': "later: does not exist yet",
     'admin.recipes.later.body': "You create, with the help of AI, the ranking source of a recipe, like your balanced one, without depending on Spotify or BestEverAlbums. It goes through tests and the preview before you turn it on.",
     'admin.recipes.later.button': "Create a ranking source",
     'admin.recipes.bar.unsaved.one': "{count} change not saved",

@@ -67,6 +67,21 @@ describe('the way in, from the builder (REQ-04)', () => {
     })
 })
 
+describe('the way in, from the list of recipes (REQ-04)', () => {
+    it('the card «Create your own algorithm with AI» has no «later» badge and its button opens the screen over a new recipe', async () => {
+        const props = panelProps({ section: 'recipes' })
+        open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
+        const { app, act } = open
+        const button = app.querySelector('[data-act="list-to-own-source"]') as HTMLButtonElement
+        expect(button.disabled).toBe(false)
+        expect(app.querySelector('.rcp-later .ak-badge')).toBeNull()
+        await act(() => { button.click() })
+        expect(app.querySelector('[data-source-screen]')).not.toBeNull()
+        await act(() => { (app.querySelector('[data-act="source-to-builder"]') as HTMLElement).click() })
+        expect(app.querySelector('[data-builder]')).not.toBeNull()
+    })
+})
+
 describe('the first visit', () => {
     it('the AI says what it does and lists the seven signals of the language; four examples; the preview has no rule and nothing to save', async () => {
         const { app, click, text } = await show()

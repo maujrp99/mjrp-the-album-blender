@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 12:50] fix — the AI card of the Recipes section opens the chat (F99)
+**Branch:** main
+
+MJRP (screenshot of /admin/recipes, «depois: ainda não existe»): the card at the foot of the list still carried the «later: does not exist yet» badge and a disabled button, though the chat that makes a ranking source with AI is live (F99, reached only from block 1 of the builder). The badge goes; the button opens the chat over a new recipe, and the source saved there comes back chosen in its block 1. A test covers the way in from the list.
+
 ## [2026-11-28 14:37] step — o projeto passa a se chamar mjrp-the-album-blender (as menções vivas)
 **Branch:** main
 

@@ -150,7 +150,6 @@ export const admin = {
     'admin.recipes.add': "Nova receita, de blocos",
     'admin.recipes.addHint': "Uma receita nova nasce escondida. Receita não se apaga: só se esconde.",
     'admin.recipes.later.title': "Criar algoritmo próprio com IA",
-    'admin.recipes.later.tag': "depois: ainda não existe",
     'admin.recipes.later.body': "Você cria, com ajuda de IA, a fonte do ranking de uma receita, como a sua equilibrada, sem depender do Spotify nem do BestEverAlbums. Ela passa por testes e pela prévia antes de você ligá-la.",
     'admin.recipes.later.button': "Criar uma fonte do ranking",
     'admin.recipes.bar.unsaved.one': "{count} mudança não salva",

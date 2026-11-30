@@ -417,9 +417,10 @@ export function RecipesSection({ recipes, own }: { recipes: Recipes; own?: OwnSo
                 <span className="ak-hint">{t('admin.recipes.addHint')}</span>
             </div>
             <section className="rcp-later" aria-label={t('admin.recipes.later.title')}>
-                <h3><Icon name="Wand" className="w-4 h-4" />{t('admin.recipes.later.title')} <span className="ak-badge">{t('admin.recipes.later.tag')}</span></h3>
+                <h3><Icon name="Wand" className="w-4 h-4" />{t('admin.recipes.later.title')}</h3>
                 <p>{t('admin.recipes.later.body')}</p>
-                <div><button type="button" className="ak-btn" disabled>{t('admin.recipes.later.button')}</button></div>
+                {/* the chat lives over the builder (F99): a new recipe opens under it, and the source saved there comes back chosen in its block 1 */}
+                <div><button type="button" className="ak-btn" data-act="list-to-own-source" disabled={!own} onClick={() => { recipes.build({ from: 'blank' }); own?.show() }}>{t('admin.recipes.later.button')}</button></div>
             </section>
         </>
     )
