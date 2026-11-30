@@ -1,0 +1,11 @@
+F106 REQ-05 - the Blend screen, «Ingredientes já prontos:» with FOUR chips («As menos ouvidas» as born in the code), the built site of the branch
+with the Syne asked for in 600 and the chips at the prototype's spacing (padding 4 10 4 8, gaps 6). Measured by reports/evidence/F106/recheck/judge.mjs.
+
+blend-chromium-1280 · proto: rows 1, height 28 px, chips [197, 207, 144, 194] px, font 13px 600 20px, padding 4px 10px 4px 8px, gap in the chip 6px, between chips 6px 6px, title to list 8px 12px, Syne loaded 400,500,600,700,800
+blend-chromium-1280 · prod: rows 1, height 28 px, chips [197, 197, 134, 184] px, font 13px 600 20px, padding 4px 10px 4px 8px, gap in the chip 6px, between chips 6px 6px, title to list 8px 12px, Syne loaded 400,600,700,800
+blend-webkit-1280 · proto: rows 1, height 28 px, chips [197, 207, 144, 194] px, font 13px 600 20px, padding 4px 10px 4px 8px, gap in the chip 6px, between chips 6px 6px, title to list 8px 12px, Syne loaded 400,500,600,700,800
+blend-webkit-1280 · prod: rows 1, height 28 px, chips [197, 197, 134, 184] px, font 13px 600 20px, padding 4px 10px 4px 8px, gap in the chip 6px, between chips 6px 6px, title to list 8px 12px, Syne loaded 400,600,700
+blend-chromium-390 · proto: rows 4, height 174 px, chips [209, 220, 152, 205] px, font 14px 600 20px, padding 4px 10px 4px 8px, gap in the chip 6px, between chips 6px 6px, title to list 8px 8px, Syne loaded 400,500,600,700
+blend-chromium-390 · prod: rows 4, height 174 px, chips [209, 210, 142, 195] px, font 14px 600 20px, padding 4px 10px 4px 8px, gap in the chip 6px, between chips 6px 6px, title to list 8px 8px, Syne loaded 400,600,700,800
+blend-webkit-390 · proto: rows 4, height 174 px, chips [209, 220, 152, 205] px, font 14px 600 20px, padding 4px 10px 4px 8px, gap in the chip 6px, between chips 6px 6px, title to list 8px 8px, Syne loaded 400,500,600,700,800
+blend-webkit-390 · prod: rows 4, height 174 px, chips [209, 210, 142, 195] px, font 14px 600 20px, padding 4px 10px 4px 8px, gap in the chip 6px, between chips 6px 6px, title to list 8px 8px, Syne loaded 400,600,700,800

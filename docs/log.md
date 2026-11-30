@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 18:29] step — F106 follow-ups: the panel to generate again asks the owner's questions (REQ-04), and Syne 600 is loaded (REQ-05)
+**Branch:** claude/f106-followups
+
+The two choices F106 left to the owner, answered by MJRP on 2026-11-30: «Sim, levar» and «Sim, carregar». **REQ-04:** the panel to generate again (playlists screen) draws the two groups of the Blend screen, «Ingredientes» and «Temperos», with his questions and the words of the recipe (no «Top» on a recipe from the bottom), reusing `BaseIngredients` and `Seasonings`; only labels and grouping changed. The focus after each step and every configuration handed to the controller are still compared with the hand-made panel's file; the pages that changed are in `test/fixtures/regenerateAfterF106.json` and `playlistsAfterF106.json`. **REQ-05:** `public/index.html` and `public/splash.html` ask for Syne 600; the chips of «Ingredientes já prontos:» are back at the prototype's spacing (padding 8 and 10 px, gaps 6 px), measured on the built site: four chips on one line of 28 px at 1280, Chromium and WebKit.
+Checks: typecheck, eslint, the whole suite (489 files, 6748 tests), the rules test, the publication weight budget (inside, ceilings unchanged); in a browser, `reports/evidence/F106/followups/` (the panel 40 of 40; the recheck script 20 of 20). Small change, no judge (the owner's standing word). Not pushed, not deployed, not merged.
+
 ## [2026-11-30 17:43] review — F106 visual recheck: pass, p0 0 (second pass on 15cb5f3)
 **Branch:** claude/f106-ingredients-and-seasonings
 

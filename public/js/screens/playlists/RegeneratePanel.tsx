@@ -1,7 +1,7 @@
 /**
  * RegeneratePanel - the panel «Reconfigure your Music Playlist Blend» of the playlists screen (F83 wave 7a; it was components/playlists/RegeneratePanel.js
  * behind a wrapper that no longer exists): a header that folds, the cards to choose the recipe, the ingredients, and «Regenerate Playlists».
- * The same HTML and the same behaviour as the hand-made panel. The cards and the ingredients are ui/recipe/, shared with the Blend screen.
+ * The same behaviour as the hand-made panel. The cards and the ingredients are ui/recipe/, shared with the Blend screen.
  *
  * What it does as the hand-made panel did:
  *   - it is made again (a new `key`) whenever what it is made from changes: the playlists on screen, the series, the batch name. It is NOT made again
@@ -14,15 +14,20 @@
  *
  * F92 (REQ-03, REQ-07): the recipes are the CATALOG's (the visible ones, in the owner's order), never the registry's; the recipe runs with its blocks
  * of TODAY. When the recipe of these playlists is hidden now, the panel opens on the recommended one and says why; the saved tracks never change.
+ *
+ * F106 (REQ-04; MJRP, 2026-11-30: «Sim, levar»): the questions are the ones of the Blend screen, in the owner's words and in its two groups - «Ingredientes»,
+ * the base (ui/recipe/RecipeSteps.tsx BaseIngredients), and «Temperos», the adjustments (Seasonings) - with the words of the recipe (no «Top» on a
+ * recipe that reads from the bottom). Only the labels and the grouping changed: what a press hands to the controller is what it was.
  */
-import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Icon } from '../../ui/Icon'
 import { RecipeCards, recipeWord, type RecipeOfCard } from '../../ui/recipe/RecipeCards'
-import { Ingredients, type Choices } from '../../ui/recipe/Ingredients'
+import type { Choices } from '../../ui/recipe/Ingredients'
+import { BaseIngredients, Seasonings, type RecipeOfSteps } from '../../ui/recipe/RecipeSteps'
 import { getLocale, t, tPlural } from '../../i18n/t.js'
-import { runOf, visibleRecipes } from '../../algorithms/recipeCatalog.js'
+import { baseOf, runOf, visibleRecipes } from '../../algorithms/recipeCatalog.js'
 import { cardsOf } from '../../models/recipeLooks.js'
-import { choicesOf, configOf } from '../../models/recipeIngredients.js'
+import { choicesOf, configOf, ingredientsOf } from '../../models/recipeIngredients.js'
 import { recipeCatalog as siteCatalog } from '../../services/content/recipeCatalog.js'
 import type { CatalogPort, CatalogRecipe } from '../blend/Blend'
 import { recipeToShow, remember, type GeneratedRecipe } from './regenerateMemory'
@@ -44,11 +49,15 @@ export interface RegeneratePanelProps {
 
 interface CatalogShape { source?: string; rev?: number; recommended?: string | null; recipes: Array<{ id: string; visible: boolean } & Record<string, unknown>> }
 
+/** F106: a recipe as the two groups take it, with what the words of its questions follow (its source and its priority) and its blocks. */
+type PanelRecipe = CatalogRecipe & Pick<RecipeOfSteps, 'base' | 'definition'>
+
 /** The recipes of the catalog as the panel draws them: the visible ones, and every one (a hidden recipe is still named). */
-function recipesOfCatalog(catalog: CatalogShape): { visible: CatalogRecipe[]; all: CatalogRecipe[] } {
-    const toRecipe = (entries: CatalogShape['recipes']): CatalogRecipe[] => (cardsOf(entries as never) as RecipeOfCard[]).map((card, index) => ({
+function recipesOfCatalog(catalog: CatalogShape): { visible: PanelRecipe[]; all: PanelRecipe[] } {
+    const toRecipe = (entries: CatalogShape['recipes']): PanelRecipe[] => (cardsOf(entries as never) as RecipeOfCard[]).map((card, index) => ({
         ...card, isRecommended: card.isRecommended, shown: entries[index].shown as CatalogRecipe['shown'], skipRange: entries[index].skipRange as CatalogRecipe['skipRange'],
         start: entries[index].start as CatalogRecipe['start'], run: runOf(entries[index], getLocale()),
+        base: baseOf(entries[index] as never), definition: (entries[index].definition ?? null) as RecipeOfSteps['definition'],
     }))
     return { visible: toRecipe(visibleRecipes(catalog as never) as CatalogShape['recipes']), all: toRecipe(catalog.recipes) }
 }
@@ -77,8 +86,8 @@ export function RegeneratePanel({ seriesId, batchName, ids, count, generatedWith
 }
 
 interface BodyProps {
-    recipes: CatalogRecipe[]
-    every: CatalogRecipe[]
+    recipes: PanelRecipe[]
+    every: PanelRecipe[]
     recommended: string | null
     seriesId: string
     batchName: string
@@ -107,6 +116,10 @@ function PanelBody({ recipes, every, recommended, seriesId, batchName, playlistC
         return from.skip === undefined && recipe?.shown.skip && recipe.skipRange ? { ...made, skip: recipe.skipRange.min } : made
     })
     const [recipeChosen, setRecipeChosen] = useState(0)
+    // the recipe as the two groups take it; one the catalog does not offer shows what its id says, as the list did
+    const steps: RecipeOfSteps = recipe
+        ? { id: recipe.id, shown: recipe.shown as RecipeOfSteps['shown'], skipRange: recipe.skipRange, base: recipe.base, definition: recipe.definition }
+        : { id: recipeId, shown: ingredientsOf(recipeId), skipRange: null, base: baseOf({ id: recipeId } as never), definition: null }
 
     const chooseRecipe = (recipe: RecipeOfCard) => {
         setRecipeId(recipe.id)
@@ -135,8 +148,13 @@ function PanelBody({ recipes, every, recommended, seriesId, batchName, playlistC
                 <div id="regenerate-recipe-container">
                     <RecipeCards recipes={recipes} selectedId={recipeId} onSelect={chooseRecipe} />
                 </div>
-                <div id="regenerate-ingredients-container">
-                    <Ingredients recipeId={recipeId} shown={recipe?.shown} skipRange={recipe?.skipRange} choices={choices} onChange={change} recipeChosen={recipeChosen} />
+                <div id="regenerate-ingredients-container" className="space-y-5">
+                    <Group kind="ingredients" icon="List" title={t('playlists.regenerate.ingredients')}>
+                        <BaseIngredients recipe={steps} choices={choices} onChange={change} recipeChosen={recipeChosen} />
+                    </Group>
+                    <Group kind="seasonings" icon="Layers" title={t('playlists.regenerate.seasonings')}>
+                        <Seasonings recipe={steps} choices={choices} onChange={change} recipeChosen={recipeChosen} />
+                    </Group>
                 </div>
                 <button className="btn btn-primary w-full flex items-center justify-center gap-2" data-action="regenerate-playlists" onClick={() => onRegenerate(config(recipeId, choices))}>
                     <Icon name="RefreshCw" className="w-5 h-5" />
@@ -144,5 +162,18 @@ function PanelBody({ recipes, every, recommended, seriesId, batchName, playlistC
                 </button>
             </div>
         </div>
+    )
+}
+
+/** «Ingredientes», the base, and «Temperos», the adjustments: a group of the questions with its name (F106, the rule «base e ajuste»). */
+function Group({ kind, icon, title, children }: { kind: string; icon: string; title: string; children: ReactNode }) {
+    const id = useId()
+    return (
+        <section className="regenerate-group border-t border-white/10 pt-4 first:border-t-0 first:pt-0" data-group={kind} aria-labelledby={id}>
+            <h4 id={id} className="regenerate-group__title flex items-center gap-2 text-base font-bold text-white mb-3">
+                <Icon name={icon} className="w-4 h-4 text-brand-orange" />{title}
+            </h4>
+            {children}
+        </section>
     )
 }

@@ -27,7 +27,8 @@
  *
  * F106: the Blend screen draws the base (step 3) and the seasonings (step 4) apart, each question in the owner's words (RecipeSteps.tsx). It
  * uses the two sliders of this file, which take what changes there: the label (`head`), and for the skip the sentence a screen reader
- * hears (`says`) and what position 1 is (`first`). The panel to generate again keeps this list as it was.
+ * hears (`says`) and what position 1 is (`first`). Since REQ-04 the panel to generate again draws those two steps too (MJRP: «Sim, levar»); the list
+ * `Ingredients` below is drawn by no screen now, and stays as the record the pictures of before F106 were taken from.
  */
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '../Icon'

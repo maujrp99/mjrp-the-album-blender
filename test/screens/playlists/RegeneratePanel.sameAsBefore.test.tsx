@@ -8,6 +8,12 @@
  * equal what the hand-made panel gave at the same step. Those are kept in test/fixtures/regenerateBeforeF83.json: written once by the hand-made panel
  * before it was touched (reports/evidence/F83/wave-7a/capture-before.test.tsx), compared element by element, attribute by attribute.
  * The comparison is the proof's `normalize` (test/support/regenerateScenarios.js): it does not hide a changed word, a changed class or a text split in two nodes.
+ *
+ * F106 (REQ-04; MJRP, 2026-11-30: «Sim, levar») changes the PAGE on purpose: the questions of the panel are the owner's, in the two groups of the Blend
+ * screen («Ingredients», «Seasonings»). The pages that changed are in test/fixtures/regenerateAfterF106.json, written once by the panel as REQ-04 leaves it
+ * (reports/evidence/F106/capture-after-regenerate.test.tsx); they are compared with THAT file. Every other label - the focus after each step, the
+ * configuration handed to the controller, where the phone scrolled - is still compared with the hand-made panel's file: the behaviour is the same, and
+ * a test below holds that the F106 file has nothing but pages in it.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
@@ -23,12 +29,17 @@ import { play } from '../../support/regenerateHost'
 import { SCENARIOS, keyOf } from '../../support/regenerateScenarios.js'
 import { registerTexts } from '../../../public/js/i18n/t.js'
 import before from '../../fixtures/regenerateBeforeF83.json'
+import afterF106 from '../../fixtures/regenerateAfterF106.json'
 import { WORDS_OF_BEFORE, asBefore } from '../../support/registryOfBefore.js'
 
 // the badge of the balanced recipe as the pictures have it, and the colour of the badge «USER» (F92 changed them on purpose: test/support/registryOfBefore.js)
 registerTexts('en', WORDS_OF_BEFORE)
 
-const captured = before as Record<string, Record<string, string | null>>
+const handMade = before as Record<string, Record<string, string | null>>
+/** The pages F106 changed on purpose, as the panel draws them now. */
+const changedByF106 = afterF106 as Record<string, Record<string, string | null>>
+/** What each step is compared with: the page of F106 where F106 changed it, the hand-made panel's everywhere else. */
+const captured: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(handMade).map(([key, labels]) => [key, { ...labels, ...(changedByF106[key] ?? {}) }]))
 
 describe('the panel to generate again in React does what the hand-made one did', () => {
     afterEach(() => { document.body.innerHTML = '' })
@@ -47,6 +58,38 @@ describe('the panel to generate again in React does what the hand-made one did',
             }
         })
     }
+})
+
+describe('what F106 changed on purpose is the page, and nothing else', () => {
+    const entries = Object.entries(changedByF106).flatMap(([key, labels]) => Object.entries(labels).map(([label, page]) => ({ key, label, page })))
+
+    it('every entry of the F106 file takes the place of a PAGE of the hand-made panel: no focus, no configuration, no scroll', () => {
+        expect(entries.length).toBeGreaterThan(0)
+        for (const { key, label, page } of entries) {
+            expect(handMade[key], key).toBeDefined()
+            expect(String(handMade[key][label]).startsWith('<'), `${key} · ${label} is a page in the old file`).toBe(true)
+            expect(String(page).startsWith('<'), `${key} · ${label} is a page in the new file`).toBe(true)
+            expect(page, `${key} · ${label} did change`).not.toBe(handMade[key][label])
+        }
+    })
+
+    it('what the panel hands to the controller and where the focus is are still compared with the hand-made panel, in every scenario', () => {
+        const kept = Object.entries(handMade).flatMap(([key, labels]) => Object.entries(labels).filter(([, value]) => !String(value).startsWith('<')).map(([label]) => `${key} · ${label}`))
+        expect(kept.length).toBeGreaterThanOrEqual(40)
+        for (const { key, label } of entries) expect(kept).not.toContain(`${key} · ${label}`)
+        // the configuration of every press of «Regenerate Playlists» is among them
+        expect(kept.filter((name) => name.includes('what a press of Regenerate hands over')).length).toBeGreaterThan(10)
+    })
+
+    it('a page F106 changed has the two groups and the owner\'s questions, and the same page of before had the labels of then', () => {
+        const key = 'computer · opened on the recipe of the own ranking playlists'
+        expect(handMade[key].open).toContain('Choose your Top #')
+        expect(handMade[key].open).not.toContain('data-group=')
+        expect(changedByF106[key].open).toContain('data-group="ingredients"')
+        expect(changedByF106[key].open).toContain('data-group="seasonings"')
+        expect(changedByF106[key].open).toContain('How many tracks to select?')
+        expect(changedByF106[key].open).not.toContain('Choose your Top #')
+    })
 })
 
 describe('the proof catches a difference (it is not a rubber stamp)', () => {
@@ -69,7 +112,7 @@ describe('the proof catches a difference (it is not a rubber stamp)', () => {
         for (const [key, was, now] of [
             ['blend.recipes.topNPopular.badge', 'SPOTIFY', 'SPOTIFAI'],
             ['blend.recipes.topNUser.description', 'Create playlists from your personal track rankings.', 'Create playlists from your own track rankings.'],
-            ['ui.recipe.duration.hint', 'How long should each volume be?', 'How long should each tome be?']
+            ['ui.recipe.ask.duration', 'Total duration of each playlist (minutes)', 'Whole duration of each playlist (minutes)']
         ]) {
             registerTexts('en', { [key]: now })
             try {

@@ -65,6 +65,8 @@ export const playlists = {
     'playlists.leave': 'You have changes to these playlists that are not saved. Leave without saving?',
     'playlists.regenerate.hidden': 'The recipe of these playlists, «{recipe}», is hidden now: we opened the recommended one. The saved tracks do not change.',
     'playlists.regenerate.title': 'Reconfigure your Music Playlist Blend',
+    'playlists.regenerate.ingredients': 'Ingredients',
+    'playlists.regenerate.seasonings': 'Seasonings',
     'playlists.regenerate.count.one': '({count} playlist)',
     'playlists.regenerate.count.other': '({count} playlists)',
     'playlists.regenerate.button': 'Regenerate Playlists'

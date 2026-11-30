@@ -27,7 +27,8 @@ const FILES = [
     'public/js/screens/playlists/RegeneratePanel.tsx',
     'public/js/screens/playlists/regenerateMemory.ts',
     'public/js/ui/recipe/RecipeCards.tsx',
-    'public/js/ui/recipe/Ingredients.tsx'
+    'public/js/ui/recipe/Ingredients.tsx',
+    'public/js/ui/recipe/RecipeSteps.tsx'
 ]
 
 const BADGE_OF_F92: Record<string, string> = { 'mjrp-balanced-cascade': 'BALANCED' }
@@ -102,8 +103,12 @@ describe('in Portuguese the panel speaks Portuguese, and draws again when the la
         expect(text).toContain('(3 playlists)')
         expect(text).toContain('RECOMENDADA')
         expect(text).toContain('Top Faixas por Popularidade no Spotify')
-        expect(text).toContain('Duração alvo (minutos)')
-        expect(text).toContain('Fonte do ranking')
+        // F106 REQ-04: the owner's questions, in the two groups
+        expect(text).toContain('Ingredientes')
+        expect(text).toContain('Temperos')
+        expect(text).toContain('Duração total de cada playlist (minutos)')
+        expect(text).toContain('Qual fonte de ranqueamento utilizar?')
+        expect(text).not.toContain('Fonte do ranking')
         expect(text).toContain('Gerar as playlists de novo')
         expect(text).not.toContain('Reconfigure your')
         await screen.leave()
@@ -113,10 +118,11 @@ describe('in Portuguese the panel speaks Portuguese, and draws again when the la
         const screen = await open()
         await screen.act(async () => { document.querySelector<HTMLElement>('[data-recipe-id="top-n-user"]')!.click() })
         const text = screen.panel()
-        expect(text).toContain('Escolha o seu Top nº')
+        expect(text).toContain('Quantas faixas selecionar?')
         expect(text).toContain('Top 10')
-        expect(text).toContain('Agrupamento das faixas')
-        expect(text).toContain('Estrutura da playlist')
+        expect(text).toContain('Qual o agrupamento utilizar')
+        expect(text).toContain('Qual a configuração de playlists? Uma ou mais.')
+        expect(text).not.toContain('Escolha o seu Top nº')
         expect(text).toContain('Uma playlist com todas as faixas')
         await screen.leave()
     })
@@ -128,7 +134,8 @@ describe('in Portuguese the panel speaks Portuguese, and draws again when the la
         const text = screen.panel()
         expect(text).toContain('Reconfigure your Music Playlist Blend')
         expect(text).toContain('Regenerate Playlists')
-        expect(text).toContain('Choose your Top #')
+        expect(text).toContain('How many tracks to select?')
+        expect(text).toContain('Seasonings')
         await screen.leave()
     })
 })
