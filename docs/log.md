@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 16:07] approval — F106 v2 approved (Blend option A v2 and the Panel v2)
+**Branch:** main
+
+MJRP: «v2 da tela aprovado! pode implementar pls». Recorded in info-arch § Protótipos aprovados with 14 F106 states; read as the whole v2 (Blend A v2 and the Panel v2), neutral chips (the recommendation), the tab stays «Ingredientes». Build starts from main.
+
 ## [2026-11-30 15:49] step — F106: design round 2, the Blend screen with fewer words and chips (option A), the Panel with his six questions on every label, with the UX critique
 **Branch:** claude/f106-prototype-v2
 

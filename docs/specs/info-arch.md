@@ -484,6 +484,18 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - shows:: [[#^f103-recipe-open]], [[#^f103-recipe-text-look]], [[#^f103-recipe-unsaved]], [[#^f103-recipe-confirm]], [[#^f103-recipe-saved]], [[#^f103-recipe-text-invalid]], [[#^f103-recipe-ze-locks]], [[#^f103-recipe-blocks]], [[#^f103-builder-edit]], [[#^f103-builder-new]], [[#^f103-builder-no-name]], [[#^f103-builder-out-of-bounds]], [[#^f103-list-duplicated]]
 - Mudou em relação à versão anterior: primeira versão aprovada; A e B ficam como registro, não aprovadas
 
+### Ingredientes e temperos, a regra «base e ajuste» (F106) · v2
+- reference_kind:: live
+- reference_path:: design/proposals/f106-ingredients-and-seasonings/blend-option-a-v2-fewer-words-chips.html · design/proposals/f106-ingredients-and-seasonings/panel-ingredients-and-seasonings-v2-his-questions.html
+- Níveis propostos (MP-01): eixo "como o passo dos Temperos se apresenta na tela de Mistura" · A (aberto) / B (dobrado em «Ajustar temperos») · escolhido: A; rodada 2 (v2) só sobre a A, com menos palavras e as fichas
+- Auditoria: reports/audits/2026-11-30-f106-ingredients-and-seasonings-ux-audit.md (rodada 1: passa, P0 0) e reports/audits/2026-11-30-f106-ingredients-and-seasonings-v2-ux-audit.md (rodada 2: passa, P0 0, P1 3 tratados depois do relatório)
+- Aprovado por: MJRP em 2026-11-30 16:07
+- Palavras do humano: «2 é seguir a opcao A do prototipo»; depois, ao ver a v2, «v2 da tela aprovado! pode implementar pls»
+- Como foi entendido: aprova a v2 do protótipo (a tela de Mistura na opção A v2 e o Painel v2 com as seis perguntas dele), nas larguras 1280 e 390, com os estados em `shows::`; o passo 4 é «Tempere!» e fica aberto; as fichas de «Ingredientes já prontos:» são neutras com o ícone laranja (a recomendação; a prévia na cor da receita fica como registro); a aba de «Configurar» segue «Ingredientes». Pede a construção.
+- Ressalvas: o nome da aba e a cor das fichas foram decididos pela recomendação, revisáveis; as palavras dele valem literais: as seis perguntas, «Tempere!», «Ingredientes já prontos:», «Qual a configuração de playlists? Uma ou mais.»; os P2 abertos da rodada 2 seguem na lista do info-arch.
+- shows:: [[#^f106-panel-rule]], [[#^f106-blend-top]], [[#^f106-blend-bottom]], [[#^f106-blend-base-fixed]], [[#^f106-blend-skip-top]], [[#^f106-blend-start-follows-block]], [[#^f106-blend-seasonings-adjusted]], [[#^f106-blend-no-seasonings]], [[#^f106-blend-ze]], [[#^f106-panel-config-top]], [[#^f106-panel-config-bottom]], [[#^f106-panel-config-ze]], [[#^f106-builder-bottom]], [[#^f106-builder-length]]
+- Mudou em relação à versão anterior: primeira versão aprovada; a v1 (A e B) fica como registro, não aprovada
+
 ## Inventário do protótipo
 
 Fonte: `design/inception/inventory-value-v5.1.html`, escolhida pelo MJRP em 2026-11-20 01:20 entre ela e a v5 (a v5, com borda no lugar do fundo, fica como registro) (a tela real do inventário, capturada como o app a desenha, com o que a F75 propõe; as versões anteriores ficam para comparar) · wireframes: `design/wireframes/inventory-value-v5.1-inventory.png`, `design/wireframes/inventory-value-v5.1-album-window.png` · prévia de como o cartão se segura: `design/proposals/inventory-card-border-proposal.html` · prévia do cartão em três níveis: `design/proposals/inventory-card-proposal.html` · comparador: https://claude.ai/artifact/R6r5dLJ48JXJZDSRy6T5Ck (Artifact do Claude, privado; a cópia local é `design/proposals/inventory/comparator.html`).
