@@ -191,7 +191,7 @@
   }
 
   // ----- NEW (F106): the base is step 3, the adjustments are step 4 (MJRP, 2026-11-30: «não devem ser o mesmo passo») -----
-  var decLine = function (out) { return '<p class="dec"><b>' + P('A receita já decide:') + '</b>' + out.map(function (o) { return '<span><small>' + P(esc(o[0])) + '</small>' + P(esc(o[1])) + '</span>' }).join('') + '</p>' }
+  var decLine = function (out, head) { return '<p class="dec"><b>' + (head || 'Ingredientes já prontos:') + '</b>' + out.map(function (o) { return '<span><small>' + P(esc(o[0])) + '</small>' + P(esc(o[1])) + '</span>' }).join('') + '</p>' }
   /** What of the base the recipe decides alone: one quiet line, so the four questions of the base are always answered on the screen. */
   function decided(recipe) {
     var sh = recipe.shown, base = baseOf(recipe), w = wordsOf(recipe), def = recipe.definition, out = []
@@ -227,7 +227,7 @@
   function stepSeasonings(recipe) {
     var seas = seasonings(recipe), sw = seasoningWords(recipe)
     var say = '<p class="say">' + P('Opcionais: começam no padrão da receita. Se você não mexer, nada muda.') + '</p>'
-    var fixed = decLine([['Duração das faixas', 'Qualquer']])
+    var fixed = decLine([['Duração das faixas', 'Qualquer']], P('Temperos já prontos:'))
     if (!seas.length) return say + '<div class="igs">' + fixed + '<p class="none">' + P('Esta receita não tem outros temperos para ajustar.') + '</p></div>'
     // option A, and a step with one seasoning only (folding one control saves nothing): open
     if (MODE === 'a' || seas.length === 1) return say + '<div class="igs">' + fixed + seas.join('') + '</div>'
