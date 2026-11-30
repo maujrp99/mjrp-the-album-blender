@@ -47,10 +47,11 @@ describe('«Configure»: the two tabs of a recipe of the list', () => {
         const panel = app.querySelector('[role="tabpanel"]')!
         expect(panel.getAttribute('aria-labelledby')).toBe(tab('ing').id)
         expect(tab('ing').getAttribute('aria-controls')).toBe(panel.id)
-        expect(text('.rcp-tabsay')).toBe('What the person adjusts on the Blend screen, and where each one starts.')
-        expect(text('.rcp-pvguide')).toContain('How to read: checked, the person sees the ingredient')
-        expect(panel.querySelectorAll('.rcp-ig.two [data-ingredient]')).toHaveLength(6)
-        expect(panel.querySelector('.rcp-ig')?.getAttribute('role')).toBe('group')
+        expect(text('.rcp-tabsay')).toBe('The base and the adjustments: what the person sees on the Blend screen, and where each one starts.')
+        expect(text('.rcp-pvguide')).toContain('How to read: checked, the person sees the question')
+        // F106: the six ingredients stand in the two groups of the rule «base e ajuste»
+        expect(panel.querySelectorAll('.rcp-sgs.two [data-ingredient]')).toHaveLength(6)
+        expect(panel.querySelector('.rcp-sgs')?.getAttribute('role')).toBe('group')
         expect(panel.querySelectorAll('[data-ingredient] input[type="checkbox"]:disabled')).toHaveLength(0)
         const on = panel.querySelectorAll('[data-ingredient] input[type="checkbox"]:checked').length
         expect(text('[data-mark="shown"]')).toBe(`${on} of 6 on view`)
@@ -212,12 +213,13 @@ describe('«Configure»: the two tabs of a recipe of the list', () => {
     it('^f103-recipe-blocks: a recipe of blocks - the Top # and the source say they count over their block, and «The blocks» has the summary and «Change the blocks»', async () => {
         const { app, configure, text } = await show()
         await configure('deep-cuts')
-        expect(text('[data-ingredient="trackCount"] [data-over-block]')).toBe('turned on, what the person picks counts over the block «Take»')
-        expect(text('[data-ingredient="rankingType"] [data-over-block]')).toBe('turned on, what the person picks counts over the block «Ranking source»')
+        expect(text('[data-ingredient="trackCount"] [data-over-block]')).toBe('turned on, what the person picks counts over block 4')
+        expect(text('[data-ingredient="rankingType"] [data-over-block]')).toBe('turned on, what the person picks counts over block 1')
         expect(app.querySelectorAll('[data-over-block]')).toHaveLength(2)
         expect(app.querySelectorAll('[data-ingredient] input[type="checkbox"]:disabled')).toHaveLength(0)
         expect(text('.rcp-blocks .rcp-sub')).toBe('The blocks')
-        expect(app.querySelectorAll('.rcp-blocks .rcp-blocksum .ak-badge').length).toBe(7)
+        // F106: four of the base and two of the seasonings
+        expect(app.querySelectorAll('.rcp-blocks .rcp-blocksum .ak-badge').length).toBe(6)
         expect(app.querySelector('.rcp-blocks [data-act="edit-blocks"]')).not.toBeNull()
     })
 
@@ -240,7 +242,7 @@ describe('the builder of a recipe of blocks, in the two tabs', () => {
         expect(document.activeElement).toBe(builder.querySelector('h1'))
         expect([...builder.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent)).toEqual(['Ingredients · the blocks', 'Text and look'])
         expect(selected()).toBe('ing')
-        expect(text('.rcp-tabsay')).toBe('The blocks: what the recipe reads, skips and takes on each album.')
+        expect(text('.rcp-tabsay')).toBe('The blocks of the recipe: the base first, the adjustments after.')
         expect([...builder.querySelectorAll('[data-block]')].map((block) => block.getAttribute('data-block'))).toEqual(['1', '2', '3', '4', '5', '6'])
         expect(builder.querySelector('.rcp-fixed')).not.toBeNull()
         expect(builder.querySelector('.rcp-bcols [data-preview="series"] .rcp-pvlist')).not.toBeNull()
@@ -331,7 +333,7 @@ describe('in Portuguese', () => {
         expect([...app.querySelectorAll('[role="tab"]')].map((one) => one.textContent)).toEqual(['Ingredientes', 'Texto e aparência'])
         expect(app.querySelector('[role="tablist"]')?.getAttribute('aria-label')).toBe('Grupos da receita')
         expect(text('[data-mark="shown"]')).toMatch(/^\d de 6 à vista$/)
-        expect(text('.rcp-pvguide')).toBe('Como ler: marcado, a pessoa vê o ingrediente no passo «Ingredientes» da tela de Mistura e ajusta; a caixa ao lado é onde ele começa. Desmarcado, a receita decide sozinha.')
+        expect(text('.rcp-pvguide')).toBe('Como ler: marcado, a pessoa vê a pergunta na tela de Mistura (os Ingredientes no passo 3, os Temperos no passo 4) e ajusta; a caixa ao lado é onde ela começa. Desmarcado, a receita decide sozinha. «A receita decide» marca o que só muda nos blocos.')
         expect(text('[data-lock-note]')).toBe('Só esta receita mantém travas: o ingrediente travado, ela decide sozinha. Nas outras, tudo se liga.')
         expect(text('small.lock')).toBe('travado nesta receita: ela não pula faixas')
         await click('[data-tab="txt"]')

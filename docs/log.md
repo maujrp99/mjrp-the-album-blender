@@ -3,6 +3,13 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 16:41] step — F106 built: ingredientes e temperos on the Blend screen and in the Painel, as the approved v2 shows
+**Branch:** claude/f106-ingredients-and-seasonings
+
+REQ-01, REQ-02, REQ-03, from the two approved v2 files. **Blend screen:** five steps — «Ingredientes» is step 3 (the row «Ingredientes já prontos:» in neutral chips with an orange icon, then the source, the skip and the select the owner turned on), «Tempere!» is step 4, open («Temperos já prontos:», the grouping, «Qual a configuração de playlists? Uma ou mais.», the total duration), «Misture!» is step 5. The questions are his words, letter by letter; the words of the recipe live in the controls (1 to 10 on a recipe from the bottom, never «Top»; «1 = a menos ouvida»; «Bottom · menos ouvidas»), by `models/recipeWords.js` and `baseOf`. A shown ingredient starts at the recipe's own value; a «Top N» of the code now starts at its 3 too. **Painel:** the rule «base e ajuste» in bold under the bar of «Receitas da Mistura»; inside the tab «Ingredientes» the two groups of four questions (two of them «a receita decide»); the builder's blocks 1–4 under Ingredientes and 5–6 under Temperos; no label of before left (the summary of the blocks and the options of the skip included). Texts in `i18n/{pt,en}`.
+Tests: one per state, `test/screens/blend/Blend.ingredientsAndSeasonings.test.tsx` and `test/screens/admin/RecipeBaseAndAdjustment.test.tsx`; the suite 488 files, 6736 tests. `Blend.sameAsBefore` compares the pages F106 changed with a new picture (`test/fixtures/blendAfterF106.json`), and the focus and what the screen asks of the world still with the hand-made screen's. Weight budget re-measured (note `//f106`: main 208,414 B, background 120,305 B).
+Choices to tell the owner (plan.md): the panel to generate again keeps the labels of before; `.is-fixed` instead of the prototype's `.fixed`; the chip of the track length says the blocks' limits. Audit P2 closed: 5, 6, 12 (4 does not show). The independent visual recheck comes next.
+
 ## [2026-11-30 16:07] approval — F106 v2 approved (Blend option A v2 and the Panel v2)
 **Branch:** main
 

@@ -24,8 +24,12 @@
  *
  * F102: any recipe the owner turned the skip on for shows the slider (REQ-02, a «Top N» from 0; REQ-03, a recipe made of blocks from its own skip); when the recipe
  * takes the Top # chosen, the slider goes as far as that Top # lets it (a Top # button draws the sections anew, the slider with them).
+ *
+ * F106: the Blend screen draws the base (step 3) and the seasonings (step 4) apart, each question in the owner's words (RecipeSteps.tsx). It
+ * uses the two sliders of this file, which take what changes there: the label (`head`), and for the skip the sentence a screen reader
+ * hears (`says`) and what position 1 is (`first`). The panel to generate again keeps this list as it was.
  */
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from '../Icon'
 import { t } from '../../i18n/t.js'
 import { broken } from './broken'
@@ -55,12 +59,12 @@ export interface IngredientsProps {
     recipeChosen?: number
 }
 
-const CHOSEN = 'border-orange-400 bg-orange-400/20 ring-1 ring-orange-400'
-const PLAIN = 'border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10'
+export const CHOSEN = 'border-orange-400 bg-orange-400/20 ring-1 ring-orange-400'
+export const PLAIN = 'border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10'
 const LABEL = 'block text-sm font-medium mb-3 text-muted'
 
 /** `by_album` is `byAlbum`: the part of a dictionary key that names the option (a key has no underscore). */
-const camel = (value: string): string => value.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase())
+export const camel = (value: string): string => value.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase())
 
 export function Ingredients({ recipeId, shown: given, skipRange, choices, onChange, recipeChosen = 0 }: IngredientsProps) {
     // a button draws the sections anew; the slider does not
@@ -103,7 +107,7 @@ function TopNumber({ chosen, onChoose }: { chosen: number; onChoose: (count: num
     )
 }
 
-function Duration({ choices, onChange }: { choices: Choices; onChange: (next: Choices) => void }) {
+export function Duration({ choices, onChange, head }: { choices: Choices; onChange: (next: Choices) => void; head?: ReactNode }) {
     const slider = useRef<HTMLInputElement>(null)
     // the number beside the slider is written with the space at its ends the hand-made HTML had, until the slider moves: then the hand-made panel wrote «90m» in its place
     const [moved, setMoved] = useState(false)
@@ -130,9 +134,11 @@ function Duration({ choices, onChange }: { choices: Choices; onChange: (next: Ch
     }, [])
     return (
         <div>
-            <label className={LABEL}>
-                <Icon name="Clock" className="w-4 h-4 inline mr-2" />{broken(t('ui.recipe.duration.label'), 0, 16)}
-            </label>
+            {head ?? (
+                <label className={LABEL}>
+                    <Icon name="Clock" className="w-4 h-4 inline mr-2" />{broken(t('ui.recipe.duration.label'), 0, 16)}
+                </label>
+            )}
             <div className="flex items-center gap-4">
                 <input
                     ref={slider}
@@ -146,7 +152,7 @@ function Duration({ choices, onChange }: { choices: Choices; onChange: (next: Ch
                 />
                 <span id="blend-duration-display" className="text-2xl font-bold text-orange-400 w-12 text-center">{moved ? t('ui.recipe.duration.value', { minutes: duration }) : broken(t('ui.recipe.duration.value', { minutes: duration }), 24, 20)}</span>
             </div>
-            <p className="text-xs text-muted mt-2">{t('ui.recipe.duration.hint')}</p>
+            {head ? null : <p className="text-xs text-muted mt-2">{t('ui.recipe.duration.hint')}</p>}
         </div>
     )
 }
@@ -161,11 +167,23 @@ const CELL: Record<Cell, string> = {
     rest: 'border border-dashed border-white/25 text-muted',
 }
 
+interface SkipProps {
+    range: SkipRange
+    choices: Choices
+    onChange: (next: Choices) => void
+    /** F106: the label of the Blend screen, in the place of this file's. */
+    head?: ReactNode
+    /** F106: what the skip does, in the words of the recipe: for a screen reader only (the strip shows it), and the value of the slider. */
+    says?: (skip: number, take: number) => string
+    /** F106: what position 1 of the strip is («1 = a menos ouvida»). */
+    first?: string
+}
+
 /**
  * The skip of «Deep cuts» (F92, REQ-10): a slider from the recipe's own skip to the limit; beside it the skip chosen, big, and «as 3 + X»; under it
  * what it takes, and the strip of the positions 1 to 13. It keeps the focus while it moves.
  */
-function Skip({ range, choices, onChange }: { range: SkipRange; choices: Choices; onChange: (next: Choices) => void }) {
+export function Skip({ range, choices, onChange, head, says, first }: SkipProps) {
     const slider = useRef<HTMLInputElement>(null)
     const skip = Math.min(Math.max(choices.skip ?? range.min, range.min), range.max)
     const [drawnWith] = useState(skip)
@@ -191,9 +209,11 @@ function Skip({ range, choices, onChange }: { range: SkipRange; choices: Choices
     const words = range.plain ? 'Plain' : ''
     return (
         <div>
-            <label className={LABEL} htmlFor="blend-skip-slider">
-                <Icon name="Compass" className="w-4 h-4 inline mr-2" />{t(`ui.recipe.skip.label${words}`)}
-            </label>
+            {head ?? (
+                <label className={LABEL} htmlFor="blend-skip-slider">
+                    <Icon name="Compass" className="w-4 h-4 inline mr-2" />{t(`ui.recipe.skip.label${words}`)}
+                </label>
+            )}
             <div className="flex items-center gap-4">
                 <input
                     ref={slider}
@@ -203,7 +223,7 @@ function Skip({ range, choices, onChange }: { range: SkipRange; choices: Choices
                     step="1"
                     id="blend-skip-slider"
                     defaultValue={drawnWith}
-                    aria-valuetext={t(`ui.recipe.skip.valueText${words}`, { n: value })}
+                    aria-valuetext={says ? says(value, range.take) : t(`ui.recipe.skip.valueText${words}`, { n: value })}
                     aria-describedby="blend-skip-says"
                     className="w-full h-2 bg-white/10 rounded-lg appearance-none cursor-pointer accent-orange-400"
                 />
@@ -212,17 +232,20 @@ function Skip({ range, choices, onChange }: { range: SkipRange; choices: Choices
                     {range.min > 0 ? <small id="blend-skip-extra" className="text-[11px] text-muted mt-1 whitespace-nowrap">{extra ? t('ui.recipe.skip.plus', { base: range.min, x: extra }) : t('ui.recipe.skip.base', { base: range.min })}</small> : null}
                 </span>
             </div>
-            <p id="blend-skip-says" className="text-xs text-muted mt-2">{t(`ui.recipe.skip.says${words}`, { skip: value, take: range.take, first: value + 1, last: value + range.take })}</p>
+            {says
+                ? <p id="blend-skip-says" className="sr-only" aria-live="polite">{says(value, range.take)}</p>
+                : <p id="blend-skip-says" className="text-xs text-muted mt-2">{t(`ui.recipe.skip.says${words}`, { skip: value, take: range.take, first: value + 1, last: value + range.take })}</p>}
             <div className="grid grid-cols-[repeat(13,minmax(0,1fr))] gap-1 mt-3" id="blend-skip-strip" aria-hidden="true">
                 {STRIP.map((position) => {
                     const kind = cellOf(position, value, range.take)
                     return <span key={position} data-cell={kind} className={`h-7 rounded-md grid place-items-center text-[11px] font-bold ${CELL[kind]}`}>{position}</span>
                 })}
             </div>
-            <div className="flex flex-wrap gap-x-3.5 gap-y-1 mt-1.5 text-[11px] text-muted" aria-hidden="true">
+            <div className={`flex flex-wrap gap-x-3.5 gap-y-1 mt-1.5 text-muted ${first ? 'blend-skip-legend text-xs' : 'text-[11px]'}`} aria-hidden="true">
                 <span><i className="inline-block w-2.5 h-2.5 rounded-sm mr-1 align-[-1px] bg-white/10"></i>{t('ui.recipe.skip.skipped')}</span>
                 <span><i className="inline-block w-2.5 h-2.5 rounded-sm mr-1 align-[-1px] bg-orange-400"></i>{t('ui.recipe.skip.taken')}</span>
                 <span><i className="inline-block w-2.5 h-2.5 rounded-sm mr-1 align-[-1px] border border-dashed border-white/35"></i>{t('ui.recipe.skip.rest')}</span>
+                {first ? <span className="text-[13px] leading-4" data-skip-first>{first}</span> : null}
             </div>
             <p className="text-xs text-muted mt-2">{t('ui.recipe.skip.fewer')}</p>
         </div>
@@ -260,6 +283,8 @@ function Source({ chosen, onChoose }: { chosen: string; onChoose: (value: string
 }
 
 interface WideOptionProps {
+    /** F106: the option says whether it is the chosen one (`aria-pressed`); the panel to generate again leaves it out, as it was. */
+    pressed?: boolean
     cls: string
     attribute: Record<string, string>
     icon: string
@@ -270,9 +295,9 @@ interface WideOptionProps {
 }
 
 /** The option of the structure and of the ranking source: an icon in a square, the label and, under it, what it does. */
-function WideOption({ cls, attribute, icon, isChosen, label, description, onPress }: WideOptionProps) {
+export function WideOption({ cls, attribute, icon, isChosen, label, description, onPress, pressed }: WideOptionProps) {
     return (
-        <button type="button" className={`${cls} p-4 rounded-lg border text-left transition-all duration-200 ${isChosen ? CHOSEN : PLAIN}`} {...attribute} onClick={onPress}>
+        <button type="button" className={`${cls} p-4 rounded-lg border text-left transition-all duration-200 ${isChosen ? CHOSEN : PLAIN}`} {...attribute} aria-pressed={pressed} onClick={onPress}>
             <div className="flex items-center gap-3">
                 <div className={`w-10 h-10 rounded-lg bg-surface/60 flex items-center justify-center ${isChosen ? 'text-orange-400' : 'text-muted'}`}>
                     <Icon name={icon} className="w-5 h-5" />

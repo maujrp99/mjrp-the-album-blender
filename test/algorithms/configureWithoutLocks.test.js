@@ -91,9 +91,9 @@ describe('REQ-02: «Quantas pular» on the recipes of the code', () => {
         expect(recipeOf(catalog, 'top-n-user').skipRange).toBeNull()
         expect(skipRangeFor(popular.skipRange, { trackCount: 10 })).toMatchObject({ min: 0, max: 10, take: 10 })
         expect(skipRangeFor(popular.skipRange, { trackCount: 5 })).toMatchObject({ min: 0, max: 10, take: 5 })
-        // nobody touched the slider: it starts at 0 (never at the 3 of «Deep cuts»), or where the owner said
-        expect(startsOf(popular)).toEqual({ skip: 0 })
-        expect(startsOf(recipeOf(catalog, 'top-n-acclaimed'))).toEqual({ skip: 2 })
+        // nobody touched the slider: it starts at 0 (never at the 3 of «Deep cuts»), or where the owner said; F106 (REQ-03): the Top # starts at the recipe's own 3, never at what was chosen for another recipe
+        expect(startsOf(popular)).toEqual({ skip: 0, trackCount: 3 })
+        expect(startsOf(recipeOf(catalog, 'top-n-acclaimed'))).toEqual({ skip: 2, trackCount: 3 })
         expect(titlesOf([album()], configFor(popular))).toEqual(['At2', 'At5', 'At3'])
         expect(titlesOf([album()], configFor(popular, { skip: 2 }))).toEqual(['At3', 'At7', 'At1'])
         expect(titlesOf([album()], configFor(recipeOf(catalog, 'top-n-acclaimed'), { trackCount: 2 }))).toEqual(['At3', 'At4'])

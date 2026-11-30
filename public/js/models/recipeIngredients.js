@@ -158,7 +158,8 @@ const RANKING_TYPE_OF_SOURCE = Object.freeze({ spotify: 'spotify', bea: 'bea', c
 /** The recipe's own value of each ingredient that stands over its blocks; undefined when it has none to give. */
 const OWN_START = Object.freeze({
     skip: (recipe) => recipe.skipRange?.min,
-    trackCount: (recipe) => recipe.definition?.take,
+    // F106 (REQ-03): a «Top N» of the code has no blocks to change and starts at its own take too, never at what was chosen for another recipe
+    trackCount: (recipe) => recipe.definition?.take ?? (recipe.fromCode ? TOP_N_TAKE : undefined),
     rankingType: (recipe) => RANKING_TYPE_OF_SOURCE[recipe.definition?.source]
 })
 

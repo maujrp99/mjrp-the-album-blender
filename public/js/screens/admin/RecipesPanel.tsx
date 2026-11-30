@@ -9,6 +9,7 @@
  * F103 (REQ-01): the open recipe is two tabs, «Ingredientes» and «Texto e aparência» (RecipeGroups.tsx); a text past its limit holds
  * «Salvar», the bar says so and, with that recipe closed, a notice over the list leads to the field. F105 (REQ-01, REQ-02): «Salvar»
  * publishes at once, with no step that confirms; «Salvo e no ar» then says what is live - what shows, in which order, the recommended.
+ * F106 (REQ-01): the head of the section carries the rule «base e ajuste» in bold (`RecipesRule`), over the list.
  *
  * It is drawn with the admin kit's pieces (`ak-*`) and the Painel's own (`cms-*`, `rcp-*`), under the same skin; the card of the
  * Blend screen («Como fica na tela de Blend») is the site's own (ui/recipe/RecipeCards).
@@ -235,6 +236,20 @@ function InvalidNotice({ recipes, open, onGo }: { recipes: Recipes; open: string
 }
 
 /* ---------- the head and the section ---------- */
+
+/**
+ * F106 (REQ-01): the rule «base e ajuste», in bold, in the head of the section: what the ingredients are and what the seasonings are. A band
+ * under the bar of the top, of the same panel; it is said once, here, and the groups of a recipe carry one short line each. It scrolls with the page.
+ */
+export function RecipesRule() {
+    return (
+        <div className="rcp-rule" role="note" aria-label={t('admin.recipes.rule.label')} data-rule="base-and-adjustment">
+            <p className="rcp-rule-k">{t('admin.recipes.rule.name')}</p>
+            <p><strong><em>{t('admin.recipes.sub.ing')}</em> {t('admin.recipes.rule.ing')}</strong></p>
+            <p><strong><em>{t('admin.recipes.sub.sea')}</em> {t('admin.recipes.rule.sea')}</strong></p>
+        </div>
+    )
+}
 
 /** What the Blend screen shows now: the list published here, or the recipes of the code and why. */
 export function RecipesSource({ recipes }: { recipes: Recipes }) {

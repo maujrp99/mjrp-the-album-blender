@@ -18,7 +18,7 @@ import { CrateSection, CrateSource } from './CratePanel'
 import { FileDownload, FileUpload } from './FileSection'
 import { IdentityMark, IdentityName, IdentityPlaces } from './IdentitySection'
 import { MenuNames, MenuOrder, MenuPreview } from './MenuSection'
-import { RecipesSection, RecipesSource } from './RecipesPanel'
+import { RecipesRule, RecipesSection, RecipesSource } from './RecipesPanel'
 import { SwitchesSection, switchesOn } from './SwitchesSection'
 import { TabIcon, TabTitle, TabWhen } from './TabSection'
 import { SaveBar } from './SaveBar'
@@ -294,6 +294,8 @@ export function PanelShell(props: PanelProps) {
         recipes: () => (
             <>
                 {/* the builder has its own way back and its own title (RecipeBuilder.tsx), as the prototype draws it */}
+                {/* F106: the rule «base e ajuste» is the first thing of the section, right under the bar of its title */}
+                {!recipes.builder && <RecipesRule />}
                 {!recipes.builder && <Lead>{recipes.phase === 'ready' && <RecipesSource recipes={recipes} />}</Lead>}
                 {/* the «own source» screen is reached from the builder and takes its place while it is open (F99) */}
                 {recipes.phase !== 'ready' ? <Gate panel={{ phase: recipes.phase, read: recipes.reread }} />

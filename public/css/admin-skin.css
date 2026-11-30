@@ -358,6 +358,45 @@ small.lock .rcp-lock-i { width: 12px; height: 12px; }
     .rcp-sws { grid-template-columns: repeat(7, minmax(0, 44px)); gap: 4px; }
     .rcp-sw-c, .rcp-sw-i { width: 100%; height: auto; aspect-ratio: 1; }
 }
+/* «Base e ajuste» (F106; design/proposals/f106-ingredients-and-seasonings/panel-ingredients-and-seasonings-v2-his-questions.html,
+   docs/specs/design-system.md). The rule in the head of the section: a band of the bar's own panel right under it, from edge to edge of
+   the page's column (the band's ground is drawn past the padding of the page and cut at the column), in bold; it scrolls with the page. */
+.cms[data-section="recipes"] .ak-main { overflow-x: clip; }
+.rcp-rule { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 6px 20px; align-items: start; margin: -16px 0 0; padding: 12px 0 14px; }
+.rcp-rule::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: var(--ak-panel); border-bottom: 1px solid var(--ak-line); }
+.rcp-rule p { margin: 0; max-width: 60ch; font-size: 14px; line-height: 1.5; }
+.rcp-rule strong { font-weight: 700; color: var(--ak-fg); }
+.rcp-rule em { font-style: normal; color: var(--ak-new); }
+.rcp-rule .rcp-rule-k { font: 700 12px/21px var(--ak-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ak-soft); white-space: nowrap; }
+/* The two groups inside the tab «Ingredientes», four questions each, in the order of the rule; in the builder, the title of each group of blocks. */
+.rcp-sgs { display: grid; gap: 14px; min-width: 0; }
+.rcp-sgs.two { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.rcp-sg { display: grid; gap: 8px; min-width: 0; padding: 12px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-bg); }
+.rcp-sgh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.rcp-sgh h2 { margin: 0; font: 700 16px/1.3 var(--ak-display); }
+.rcp-sgh p { flex: 1 1 100%; margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--ak-soft); }
+.rcp-sgh.blk { padding: 6px 2px 0; }
+.rcp-sgh.blk:not(:first-child) { margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--ak-line); }
+/* A question the person never adjusts: no box to tick and no select, the value in words. */
+/* (`is-fixed`, not the prototype's `fixed`: that name is a utility of the site's own stylesheet, which pins an element to the window) */
+.rcp-igr.is-fixed { background: transparent; border-style: dashed; }
+.rcp-fx { display: flex; align-items: center; min-height: 44px; font-size: 13.5px; }
+.rcp-fx small { display: block; color: var(--ak-soft); font-size: 12px; }
+.rcp-fxv { font-weight: 600; font-size: 13.5px; text-align: right; }
+.rcp-blocksum.two { display: grid; gap: 8px; }
+.rcp-blocksum.two > div { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rcp-blocksum.two b { min-width: 96px; font: 600 12.5px var(--ak-display); }
+.rcp-len { margin: 0; font-size: 13.5px; }
+.rcp-len b { font-weight: 700; }
+.rcp-later-s { margin: 0; padding: 0 2px; font-size: 12.5px; line-height: 1.5; color: var(--ak-soft); }
+.rcp-later-s b { color: var(--ak-fg); font-weight: 600; }
+@media (min-width: 861px) { .rcp-sgs .rcp-igr { grid-template-columns: minmax(0, 1fr) 224px; } }
+@media (max-width: 960px) { .rcp-rule { grid-template-columns: minmax(0, 1fr); padding: 10px 0 12px; } }
+@media (max-width: 860px) {
+    .rcp-sgs.two { grid-template-columns: minmax(0, 1fr); }
+    .rcp-fxv { text-align: left; }
+    .rcp-tab { min-height: 52px; line-height: 1.2; }
+}
 
 /* The Painel on the kit's shell (F100): the kit draws the side menu and the top bar; the root no longer lays out a rail. */
 .cms { display: block; }
