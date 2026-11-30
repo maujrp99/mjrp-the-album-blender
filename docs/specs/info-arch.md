@@ -16,6 +16,7 @@
 > Os Textos do Painel organizados (F101), rodada 2 de desenho, 2026-11-25: a direção escolhida pelo MJRP, A2 — design/proposals/f101-texts/option-a2-side-list-b-index.html (a opção A com a lista ao lado no formato do índice «Nesta área» da B); a mais nova no comparador design/proposals/f101-texts/compare.html, ao lado da A e da B que ele viu; aprovada pelo MJRP em 2026-11-25 20:41 («1. sim»; § Protótipos aprovados); § Os Textos do Painel organizados (F101) › Rodada 2; **construída em 2026-11-25** (ramo `claude/f101-texts-organized`, ainda fora da `main`): § Os Textos do Painel organizados (F101) › Construído
 > A tela de uma receita, com os ingredientes separados do texto (F103), rodada 1 de desenho, 2026-11-30: três opções num eixo, «o quanto os dois grupos ficam separados» — design/proposals/f103-recipe-screen/option-a-stacked-sections.html, option-b-side-by-side.html e option-c-tabs.html, com a tela de hoje em reference-today.html e o comparador em design/proposals/f103-recipe-screen/compare.html; nenhuma aprovada
 > Ingredientes e temperos, a regra «base e ajuste» (F106), rodada 1 de desenho, 2026-11-30: a tela de Mistura com Ingredientes no passo 3 e Temperos num passo próprio, o 4, em duas opções num eixo, «como o passo dos Temperos se apresenta» — design/proposals/f106-ingredients-and-seasonings/blend-option-a-seasonings-step-open.html e blend-option-b-seasonings-step-folded.html, com a tela de hoje em blend-reference-today.html; o Painel (a regra no cabeçalho, «Configurar» e o construtor de blocos nos dois grupos) em panel-ingredients-and-seasonings.html, sobre a opção C aprovada da F103; comparador design/proposals/f106-ingredients-and-seasonings/compare.html; nenhuma aprovada (à espera do MJRP); § Ingredientes e temperos, a regra «base e ajuste» (F106)
+> Ingredientes e temperos (F106), rodada 2 de desenho, 2026-11-30: o MJRP escolheu a opção A («2 é seguir a opção A do protótipo») e pediu menos texto («clutter:, excesso de infor:») — a tela de Mistura em design/proposals/f106-ingredients-and-seasonings/blend-option-a-v2-fewer-words-chips.html (sem as frases explicativas, «Ingredientes já prontos:» em fichas) e o Painel em panel-ingredients-and-seasonings-v2-his-questions.html (nenhum rótulo de hoje ao lado das seis perguntas dele); a opção B fica como registro recusado; mesmo comparador, que abre na v2 ao lado da v1; nenhuma aprovada (à espera do MJRP); § Ingredientes e temperos (F106) · rodada 2
 > Página de leitura: design/proposals/info-arch/info-arch.html, gerada deste arquivo (`build_info_arch_page.py`)
 
 ## Como este documento está organizado
@@ -1439,3 +1440,85 @@ Fonte: `design/proposals/f106-ingredients-and-seasonings/` (2026-11-30; nenhuma 
 **Auditoria:** `reports/audits/2026-11-30-f106-ingredients-and-seasonings-ux-audit.md` (passa: P0 0; P1 9 na primeira passada, antes das duas instruções do MJRP; depois do redesenho e da reconferência, 8 fechados e 1 aberto, que era esta descrição faltando no `info-arch.md` e fecha com esta seção; P2 10 abertos, anotados no relatório: entre eles, sem «voltar ao padrão» na B, a ordem dos deslizadores do bloco 5, e 1 px de sobra lateral a 320 px).
 
 **Não visto:** um celular de verdade e o toque; o Safari; um leitor de tela falando; o computador em tamanho real (o painel do navegador desta sessão é estreito: no computador as medidas vieram do DOM e a crítica olhou com outro navegador); o comparador publicado (nada foi publicado nesta rodada).
+
+### Ingredientes e temperos (F106) · rodada 2 de desenho
+
+Fonte: `design/proposals/f106-ingredients-and-seasonings/` (2026-11-30; nenhuma aprovada) — a tela de Mistura em `blend-option-a-v2-fewer-words-chips.html` e o Painel em `panel-ingredients-and-seasonings-v2-his-questions.html`, arquivos novos ao lado dos que o MJRP viu (os da rodada 1 ficam intactos; o gerador `build/build.mjs` os guarda na lista `SEEN`). O comparador `compare.html` abre na v2 ao lado da v1; a opção B e a tela de hoje ficam em «Todas».
+
+**O retorno do MJRP** (2026-11-30), com as palavras dele:
+- Sobre a tela de Mistura: «clutter:, excesso de infor:», citando «A base da receita: de onde vêm as faixas e quantas entram.», «Quantas das mais populares por álbum» e «Opcionais: começam no padrão da receita. Se você não mexer, nada muda.»; «e tá bem feio o que está no print» (a linha «Ingredientes já prontos:» em pares de rótulo e valor, cinza, com sublinhado tracejado em tudo).
+- A escolha do eixo: «2 é seguir a opção A do protótipo». O passo «Tempere!» fica aberto. A opção B (dobrado em «Ajustar temperos») é a recusada e fica como registro; os estados `^f106-blend-seasonings-folded` e `^f106-blend-seasonings-adjusted` descrevem só ela.
+- Sobre o Painel: «vi que os labels dos blocos não estão seguindo minha nomenclatura definida, gostaria que arrumasse isso».
+- A pergunta da estrutura: «Uma ou várias Playlists?» => «Qual a configuração de playlists? Uma ou mais.»
+- O nome da aba de «Configurar» continua em aberto; a v2 do Painel a mantém como na v1.
+
+**O diagnóstico do «tá bem feio»** (antes de redesenhar): a linha tinha quatro pares com o mesmo peso, o rótulo e o valor no mesmo cinza e branco sem ícone, e o sublinhado tracejado de «proposta» embaixo de cada palavra, que lia como defeito; e três frases explicavam o que os controles já mostram.
+
+#### Inventário · o que a rodada 2 muda
+
+| ID | Rodada 1 | Rodada 2 | Função | Requisito |
+|---|---|---|---|---|
+| IGT-03 | Passo 3: a frase «A base da receita…» e a linha «Ingredientes já prontos:» em pares de rótulo e valor | Sem a frase. «Ingredientes já prontos:» é uma linha de fichas neutras: um ícone laranja e o valor em branco («Popularidade no Spotify» · «Bottom · menos ouvidas» · «Pula nenhuma» · «Seleciona 3 por álbum»); o nome da pergunta («Fonte», «Prioridade») fica só para o leitor de tela, e só onde o valor não o diz. Uma linha no computador, também com quatro fichas; no celular, o título em cima e uma ficha por linha | informar | F106 REQ-02 |
+| IGT-05 | «Quantas faixas pular?» com a linha da receita embaixo e a frase «Não pula nenhuma: pega as 3…» | A pergunta com «por álbum» ao lado, na mesma linha; o deslizador, a faixa das posições 1 a 13 e a legenda, que leva a palavra da receita («1 = a menos ouvida»). A frase continua para o leitor de tela. Ação: arrastar muda o número e a faixa das posições | agir | F106 REQ-03 |
+| IGT-06 | «Quantas faixas selecionar?» com a linha «Quantas das menos ouvidas por álbum» embaixo | A pergunta com «por álbum» ao lado, na mesma linha. A palavra da receita está nos botões: 1 a 10 numa receita do fim, «Top 1» a «Top 10» numa do topo. Ação: tocar um número o escolhe e refaz a faixa do «pular» | agir | F106 REQ-03 |
+| IGT-07 | Passo 4: a frase «Opcionais: começam no padrão da receita…» e a linha «Temperos já prontos: Duração das faixas · Qualquer» | Sem a frase. «Temperos já prontos:» com uma ficha, «Faixas de qualquer duração» | informar | F106 REQ-02 |
+| IGT-08 | «Uma ou várias Playlists?»; a dica «Quanto tempo cada volume deve ter?» embaixo da duração | «Qual a configuração de playlists? Uma ou mais.» (palavra do MJRP); a duração sem a dica | agir | F106 REQ-02 |
+| IGT-09 | (B) O passo 4 dobrado | Recusada pelo MJRP; fica só na versão de registro | — | — |
+| IGT-11 | As opções do «pular» em «Configurar»: «pular 0» a «pular 10» | Números: 0 a 10 | agir | F106 REQ-02 |
+| IGT-12 | A linha da prioridade sem a explicação dele | A linha da prioridade leva o parêntese dele, «(melhores ou piores, mais populares ou menos populares, mais bem avaliadas ou pior avaliadas.)» | informar | F106 REQ-02 |
+| IGT-13 | «Os blocos»: «pular 0», «Pegar, em cada álbum: 3» | «Pula nenhuma» (ou «Pula 2»), «Seleciona 3» | informar | F106 REQ-02 |
+| IGT-15 | Bloco 5: «Curtas: duração máxima» / «sem máxima», «Longas: duração mínima» / «sem mínima» | Bloco 5: «Curtas» / «até 4:00» ou «desligado», «Longas» / «a partir de 6:00» ou «desligado» | agir | F106 REQ-02 |
+
+Os itens que a tabela não cita (IGT-01, 02, 04, 10, 14, 16) ficam como na rodada 1.
+
+#### Content Map · o que a rodada 2 muda
+
+**Textos retirados da tela de Mistura** (pedido do MJRP):
+
+| Texto | Onde estava | O que fica no lugar |
+|---|---|---|
+| «A base da receita: de onde vêm as faixas e quantas entram.» | embaixo do título do passo 3 | nada |
+| «Opcionais: começam no padrão da receita. Se você não mexer, nada muda.» | embaixo do título do passo 4 | nada |
+| A linha da receita embaixo de cada pergunta («Quantas das mais populares por álbum», «Quantas das menos ouvidas pular») | embaixo de «Quantas faixas selecionar?» e «Quantas faixas pular?» | os próprios controles: os botões 1 a 10 ou «Top 1» a «Top 10»; a legenda «1 = a menos ouvida»; e «por álbum» ao lado da pergunta (proposta, marcada) |
+| «Não pula nenhuma: pega as 3 menos ouvidas de cada álbum no Spotify.» e as variantes | embaixo do deslizador do «pular» | a faixa das posições 1 a 13; a frase segue no leitor de tela |
+| «Quanto tempo cada volume deve ter?» (texto de hoje) | embaixo do deslizador da duração | nada: o rótulo já diz |
+| «Fonte», «Prioridade», «Pula», «Seleciona», «Duração das faixas» como rótulos visíveis | a linha «Ingredientes já prontos:» | o ícone da ficha; o nome segue no leitor de tela |
+
+Ficam, por avisarem de uma exceção: «Num álbum com menos faixas com dado, entram menos.» e «Sem «Aleatório»: esta receita dá sempre as mesmas faixas.» (textos de hoje).
+
+**As fichas** (texto do agente, marcado com um ponto depois do texto, à espera do MJRP; o nome da fonte vem do dicionário e não leva marca):
+
+| Ficha | Ícone | Texto |
+|---|---|---|
+| Fonte | o da fonte | «Popularidade no Spotify» · «Escolha da crítica» · «Combinada» · «A sua classificação» |
+| Prioridade | seta para cima ou para baixo | «Top · mais populares» · «Bottom · menos ouvidas» · «Top · mais bem avaliadas» · «Top · melhores» · «Top · primeiras do seu ranking» |
+| Pular | avançar | «Pula nenhuma» · «Pula 3 por álbum» |
+| Selecionar | nota | «Seleciona 3 por álbum» · «Seleciona pela duração da playlist» (a receita do Zé; era «o que couber na duração de cada playlist») |
+| Duração das faixas (passo 4) | relógio | «Faixas de qualquer duração» (era «Duração das faixas · Qualquer») |
+
+**Texto do MJRP novo nesta rodada** (sem marca): «Qual a configuração de playlists? Uma ou mais.», o rótulo da estrutura na tela de Mistura e em «Configurar», no lugar de «Uma ou várias Playlists?».
+
+**A marca de proposta** na v2 da tela de Mistura é um ponto pequeno depois do texto, no lugar do sublinhado tracejado; a faixa do protótipo explica. No Painel a marca continua o sublinhado.
+
+**Painel, textos trocados para seguir a nomenclatura dele:** «pular N» → o número · «pular 0» → «Pula nenhuma» · «Pegar, em cada álbum: 3» → «Seleciona 3» · «Curtas: duração máxima» → «Curtas» · «Longas: duração mínima» → «Longas» · «sem máxima» / «sem mínima» → «desligado» · «começa em «Qualquer»; curtas tem uma duração máxima, longas tem uma mínima» → «começa em «Qualquer»; curtas vão até um tempo, longas começam num tempo». Conferido no navegador nos onze cenários: nenhum de «Fonte do ranking», «De onde começar», «Do topo (as mais)», «Do fim (as menos)», «Pular, em cada álbum», «Pegar, em cada álbum», «Tirar…», «Duração máxima», «Agrupamento das faixas», «Estrutura da playlist» aparece na v2, nem em rótulo de leitor de tela.
+
+#### Estados · o que a rodada 2 muda no que cada um mostra
+
+Os IDs não mudam. Na v2: `^f106-blend-top` mostra as fichas «Popularidade no Spotify», «Top · mais populares», «Pula nenhuma»; `^f106-blend-bottom`, «Bottom · menos ouvidas», sem a frase embaixo do «pular»; `^f106-blend-skip-top`, a ficha «Seleciona 3 por álbum» e o deslizador sem a frase; `^f106-blend-ze`, «Seleciona pela duração da playlist»; `^f106-blend-base-fixed`, as quatro fichas; `^f106-blend-no-seasonings` fica igual. Os dois estados da B não têm v2.
+
+#### Medidas da v2 (1 tela = 900 px no computador, 844 no celular)
+
+Passos 3 e 4 juntos, receita do topo: 0,97 / 1,74 (v1: 1,14 / 1,92). Receita do fim com «quantas» e «pular» ligados: 1,13 / 1,87 (v1: 1,36 / 2,18). A linha «Ingredientes já prontos:» mede 28 px no computador, também com quatro fichas (a receita sem nada para ajustar: 0,75 / 1,54); no celular, 98 a 174 px, uma ficha por linha. Nenhum controle dos passos 3 e 4 com menos de 44 px; sem rolagem lateral a 1280 e a 390 (a 320 sobra 1 px, como na rodada 1). Fontes carregadas: Syne 400 a 800.
+
+#### Decisões do agente na rodada 2 (revisáveis)
+
+- **As fichas não levam o nome da pergunta.** O ícone e o valor dizem qual é («Bottom · menos ouvidas», «Pula nenhuma»); o nome fica para o leitor de tela. Custa: quem não ligar o ícone à pergunta lê só o valor.
+- **A frase do «pular» sai da vista e a dica da duração também.** A faixa das posições 1 a 13 mostra o mesmo; a dica repetia o rótulo.
+- **A ficha é neutra, a mesma em toda receita** (fundo branco a 7 %, texto branco, ícone laranja). A primeira forma usava a cor da receita; a auditoria apontou que rosa e âmbar são as cores de erro e de «escolhido» no resto do app (P1). A cor da receita ficou como prévia.
+- **A forma da linha é uma dúvida de gosto, do MJRP** (MP-01): o comparador traz «As fichas · 3 prévias» num eixo, quanta cor e forma: 1 · ícone e texto, sem ficha (`blend-preview-ready-line-plain.html`) / 2 · ficha neutra, a da v2, recomendada / 3 · ficha na cor da receita (`blend-preview-ready-line-recipe-colour.html`). Ele escolhe.
+- **«por álbum» ao lado da pergunta**, em cinza, na mesma linha: sem ela a unidade do número saía da tela (P1 da auditoria).
+- **O Painel mantém as linhas «nesta receita: …»** embaixo das perguntas: o pedido de menos texto foi sobre a tela de Mistura; em «Configurar» a linha diz ao dono o que a pergunta vale naquela receita.
+- **«desligado»** nos deslizadores do bloco 5 quando não há limite: «Qualquer» já é a palavra da frase «Agora».
+
+**Auditoria da rodada 2:** `reports/audits/2026-11-30-f106-ingredients-and-seasonings-v2-ux-audit.md`, por um agente separado (passa: P0 0 · P1 3 · P2 9). Os três P1 foram tratados pelo autor depois do relatório, sem nova passada do juiz: a cor da ficha (agora neutra), «por álbum» de volta ao lado da pergunta, e a forma da linha oferecida em três prévias num eixo. Dos P2, três fechados (as quatro fichas numa linha a 1280; a ficha não repete «Pula: Pula…» no leitor de tela e a lista se liga ao título; a legenda do «pular» a 12 px) e seis abertos, anotados no relatório: «Temperos já prontos:» só mostra a duração das faixas; nomes de hoje em texto corrido do Painel («estrutura da playlist», «duração total», «fonte do ranking» no cartão da IA); «menos ouvidas» na Mistura e «menos populares» no Painel; a linha da prioridade em «Configurar» cresce com o parêntese dele; o Painel ainda marca proposta com sublinhado; os títulos do Painel pulam de h1 para h3.
+

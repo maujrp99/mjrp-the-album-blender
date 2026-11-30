@@ -74,7 +74,8 @@ if (from < 0 || media < 0) throw new Error('the recipes block of admin-skin.css 
 const panelCss = fs.readFileSync(path.join(HERE, 'panel.css'), 'utf8').replace('/*@@TODAY@@*/', skin.slice(from, end))
 const own = (file) => fs.readFileSync(path.join(HERE, file), 'utf8')
 // The owner's own words over today's texts, in the prototype (MJRP, 2026-11-30: «Estrutura da playlist => Uma ou várias Playlists?»)
-const OWNER_WORDS = { 'admin.recipes.ingredient.outputMode': 'Uma ou várias Playlists?' } // on the Blend screen it is drawn as his question in blend.js
+// Round 2: «Uma ou várias Playlists?» => «Qual a configuração de playlists? Uma ou mais.» (MJRP, 2026-11-30); the files he saw keep the earlier words (SEEN)
+const OWNER_WORDS = { 'admin.recipes.ingredient.outputMode': 'Qual a configuração de playlists? Uma ou mais.' } // on the Blend screen it is drawn as his question in blend.js
 const owned = (text) => Object.entries(OWNER_WORDS).reduce((out, [key, word]) => out.split(`"${key}":"Estrutura da playlist"`).join(`"${key}":"${word}"`), text)
 const json = (data) => owned(JSON.stringify(data)).replace(/</g, '\\u003c')
 
@@ -84,14 +85,20 @@ const FILES = [
     [BLEND, 'ref', 'blend-reference-today.html', 'Mistura de hoje', 'Referência: o passo 3 da tela de Mistura como está hoje, uma lista só, com «Top nº» também numa receita do fim; quatro passos.'],
     [BLEND, 'a', 'blend-option-a-seasonings-step-open.html', 'Mistura · temperos abertos', 'Opção A: Ingredientes no passo 3 e Temperos num passo próprio, o 4, aberto com o padrão da receita.'],
     [BLEND, 'b', 'blend-option-b-seasonings-step-folded.html', 'Mistura · temperos dobrados', 'Opção B: Ingredientes no passo 3 e Temperos num passo próprio, o 4, dobrado em «Ajustar temperos» com o que está valendo à vista.'],
+    // round 2 (MJRP, 2026-11-30: «clutter:, excesso de infor:», «e tá bem feio o que está no print»; «2 é seguir a opção A do protótipo»): a new file beside the ones he saw
+    [BLEND, 'a2', 'blend-option-a-v2-fewer-words-chips.html', 'Mistura · A v2 · menos texto', 'Opção A, v2: sem as frases explicativas e sem a linha embaixo de cada pergunta; «Ingredientes já prontos:» em fichas; Temperos abertos no passo 4.'],
+    // two previews of «Ingredientes já prontos:», for the comparator (the critique's MP-01: his «tá bem feio» is a visual doubt, so he chooses among forms on one axis)
+    [BLEND, 'a2', 'blend-preview-ready-line-plain.html', 'Prévia · sem ficha', 'Prévia de «Ingredientes já prontos:»: ícone e texto, sem ficha.', 'plain'],
+    [BLEND, 'a2', 'blend-preview-ready-line-recipe-colour.html', 'Prévia · ficha na cor da receita', 'Prévia de «Ingredientes já prontos:»: fichas na cor da receita.', 'color'],
+    [PANEL, 'c', 'panel-ingredients-and-seasonings-v2-his-questions.html', 'Painel · v2 · as seis perguntas', 'O Painel, v2: nenhum rótulo de hoje ao lado das seis perguntas do MJRP (o resumo dos blocos, as opções do «pular», o bloco 5).', '2'],
     [PANEL, 'c', 'panel-ingredients-and-seasonings.html', 'Painel · base e ajuste', 'O Painel: a regra «base e ajuste» em negrito no cabeçalho de Receitas da Mistura, e «Configurar» e o construtor de blocos nos dois grupos, sobre as abas aprovadas da F103.'],
 ]
-const SEEN = []
+const SEEN = ['blend-reference-today.html', 'blend-option-a-seasonings-step-open.html', 'blend-option-b-seasonings-step-folded.html', 'panel-ingredients-and-seasonings.html']
 const all = process.argv.includes('--all')
-for (const [kind, mode, file, title, description] of FILES) {
+for (const [kind, mode, file, title, description, version] of FILES) {
     if (!all && SEEN.includes(file) && fs.existsSync(path.join(OUT, file))) { console.log(file, 'kept as seen'); continue }
     const html = `<!doctype html>
-<html lang="pt-BR" data-mode="${mode}">
+<html lang="pt-BR" data-mode="${mode}"${version ? ` data-v="${version}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
