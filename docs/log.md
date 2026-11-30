@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:38] step — kernel refreshed from the harness main: the Touch ID waiver (F385) is in
+**Branch:** main
+
+MJRP, asked whether to apply the harness's kernel update with the Touch ID waiver (relayed by the harness orchestrator): «1.sim». Kernel refreshed (45d9660): waiver.py, waiver_gate.py, _p256.py, waiver_selftest.py. CM-0170 and CM-0171 pass and are recorded in `conformance.applied`; CM-0172 is not in this project's catalog. `waiver_selftest.py`: 27 checks pass, then stops because `mjrp-scripts/hooks/archive_guard.py` is not shipped to this child (a gap reported to the harness).
+
 ## [2026-11-30 19:36] step — F108 born on main: Spotify finds Thin Lizzy «Black Rose: A Rock Legend»
 **Branch:** main
 
