@@ -1344,6 +1344,19 @@ Texto **proposto pelo agente** (sublinhado tracejado no protótipo), à espera d
 
 **Não visto:** um celular de verdade e o toque; o Safari; um leitor de tela falando; o comparador publicado (nada foi publicado nesta rodada).
 
+### Construído · o que foi ao código (F103)
+
+**Construído em 2026-11-30** no ramo `claude/f103-recipe-screen-tabs` (commit `fab4f7d`), como a opção C. Código: `public/js/screens/admin/RecipeGroups.tsx` (as abas, o painel da aba, os campos de texto com a contagem, a cor e o ícone, o cartão), `RecipesPanel.tsx`, `RecipeBuilder.tsx`, `recipesModel.ts`, `useRecipes.ts`; o visual em `public/css/admin-skin.css` (`.rcp-tabs` e as regras vizinhas). Testes: `test/screens/admin/RecipeTabs.test.tsx`. Reconferência independente: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f103.md` (passa: 0 P0 · 0 P1 · 7 P2).
+
+**O que difere do protótipo aprovado** (o porquê de cada item em `docs/specs/features/F103-recipe-screen-settings-apart-from-texts/plan.md` § Escolhas feitas):
+
+- [[#^f103-recipe-confirm]] não foi construído: a F105 tirou o passo de confirmar, e o resumo passou para a mensagem «Salvo e no ar».
+- [[#^f103-list-duplicated]] é da F104, construída em outro ramo.
+- [[#^f103-builder-out-of-bounds]]: os tetos de pular e pegar saíram na F102; o caso que resta é a duração máxima abaixo da mínima.
+- A barra do topo aparece também no construtor, com «Descartar» e «Salvar» em espera.
+- Depois de «Guardar os blocos» ou «Pôr na lista, escondida», a lista volta com a receita aberta em «Ingredientes».
+- As 14 cores ficam em 7 por linha também no celular (pedido do MJRP de 2026-11-30).
+
 ## Ingredientes e temperos, a regra «base e ajuste» (F106) · rodada 1 de desenho
 
 Fonte: `design/proposals/f106-ingredients-and-seasonings/` (2026-11-30; nenhuma aprovada) — a tela de Mistura em `blend-reference-today.html` («Referência», a tela de hoje redesenhada com os textos e as regras do código), `blend-option-a-seasonings-step-open.html` e `blend-option-b-seasonings-step-folded.html`; o Painel em `panel-ingredients-and-seasonings.html`, desenhado por cima da opção C aprovada da F103 (`design/proposals/f103-recipe-screen/option-c-tabs.html`, que é a «Referência» do Painel); o comparador em `compare.html`. Gerador: `build/build.mjs`, que lê do código os textos (`i18n/pt/admin.js`, `ui.recipe.*`, `blend.*`), as seis receitas (aparência, o que cada uma mostra, os blocos), onde cada escolha começa e a série de exemplo. Largura: 1280 e 390.

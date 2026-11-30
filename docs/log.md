@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:38] step — F103 fechada: a tela de uma receita em duas abas, com os documentos no molde
+**Branch:** wip/close-merged-features-2026-11-30
+
+Arrumação pedida pelo MJRP (2026-11-30: «sim, começa a arrumação»). A F103 já estava na `main`, com todas as tarefas marcadas e a reconferência visual independente passando (`reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f103.md`: 0 P0 · 0 P1 · 7 P2), mas a spec dizia `Draft`. Passa a `Done`. Para o fecho caber no molde (`sdd_shape_check.py`), escritos a partir do que já estava registrado (o `plan.md` § Escolhas feitas, o commit `fab4f7d`, o protótipo aprovado): na spec, a linha de aprovação, o problema, os estados, a paridade, os critérios, o fora de escopo e o `verified_by` do REQ-01; no plano, dependências, documentos consultados e riscos; nas tarefas, as seções de verificação e de documentação. Em `docs/specs/info-arch.md`, a seção «Construído · o que foi ao código (F103)», com o que difere do protótipo; em `docs/specs/design-system.md`, o que está em uso desde a construção. Não é aceite: o aceite é do MJRP. Fica de fora: a S-74 segue sem `delivered_by`, `points_to` e critérios de aceite (é a mesma story da F92, F102, F104 e F105, ainda abertas).
+
 ## [2026-11-30 18:24] fix — «Configurar» loses three explanatory texts
 **Branch:** main
 

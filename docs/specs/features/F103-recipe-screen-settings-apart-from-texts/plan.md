@@ -32,3 +32,20 @@ Nada de novo na arquitetura: a seção «Receitas da Mistura» continua uma tela
 9. **Peso:** a tela da F103 fica toda no arquivo do Painel, baixado à parte. Depois de juntar a `main` (a tesoura e as seis cores novas, que entram no script principal), o medido passou a 207.652 B no script principal e 281.740 B depois da primeira tela; os tetos de `scripts/bundle-budget.json` foram refeitos pela regra do arquivo (medido + 150 B), com a nota `//f103`.
 10. **As 14 cores ficam em 7 por linha também no celular** (pedido do MJRP de 2026-11-30, vindo da `main`): a 390 px as casas estreitam para caber na coluna (cerca de 40 px, abaixo dos 44 px do alvo de toque), em vez de sair da tela.
 11. **Da reconferência visual (2 P1, a 390 px), consertados:** a marca da aba («1 erro», «falta o nome») não quebra mais em duas linhas, e as caixas «Começa em» têm 44 px de altura. Dos P2: a contagem fica logo depois do rótulo, a caixa desligada esmaece a 55% e os campos de texto têm 44 px. Ficam abertos, por serem do casco do Painel e não desta tela: a barra do topo alta no celular e a margem lateral de 32 px.
+
+## Dependencies
+Nenhuma dependência nova: o commit da construção (`fab4f7d`) não toca `package.json`. A tela usa o casco do kit do admin e as peças da F92; conviveu no mesmo dia com a F102 (o construtor sem tetos), a F104 («Duplicar») e a F105 (salvar sem confirmar), juntadas pela `main`.
+
+## Documents Consulted
+- `info-arch.md` — atualizado: o protótipo aprovado, o inventário RCS-01 a RCS-19, os estados `^f103-*` e § «Construído · o que foi ao código (F103)»
+- `design-system.md` — atualizado: § «A tela de uma receita (F103)», com o que está em uso desde a construção
+- `arch.md` — sem mudança
+- `data-model.md` — sem mudança
+- `behavior.md` — sem mudança
+- `tech-stack.md` — sem mudança
+- `constitution.md` — sem mudança
+
+## Risks & Considerations
+- A 390 px as casas de cor e ícone ficam com cerca de 40 px, abaixo dos 44 px do alvo de toque (item 10 das escolhas; P2 da reconferência).
+- Os textos novos da tela seguem propostos pelo agente até a palavra do MJRP (`docs/specs/info-arch.md` § Content Map da F103).
+- O peso: os tetos de `scripts/bundle-budget.json` foram refeitos depois de juntar a `main` (item 9 das escolhas).

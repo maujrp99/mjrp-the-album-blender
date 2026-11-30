@@ -546,6 +546,8 @@ Dos protótipos em `design/proposals/f101-texts/` (2026-11-25). *(proposto pelo 
 
 ## A tela de uma receita (F103) · padrões propostos, pendentes de aprovação do MJRP
 
+**Em uso desde 2026-11-30** (construídos no ramo `claude/f103-recipe-screen-tabs`, commit `fab4f7d`, com a opção C aprovada pelo MJRP; `public/css/admin-skin.css`): as abas de uma receita (`.rcp-tabs`, `.rcp-tab`, `.rcp-tabp`), o corpo do grupo (`.rcp-grp-b`), os ingredientes em duas colunas (`.rcp-ig.two`), o ingrediente desligado e o travado (`.rcp-igr.is-off`, `.rcp-igr.locked`, `.rcp-lockn`) e o campo de texto com contagem (`.rcp-cnt`). Das opções A e B, não escolhidas, «Nesta receita» (`.rcp-jump`) e o total da prévia preso (`.rcp-pvkeep`) não foram ao código.
+
 Dos protótipos em `design/proposals/f103-recipe-screen/` (2026-11-30). *(proposto pelo agente — pendente de aprovação do MJRP)* Reusados sem mudança: o casco do kit e a pele do Painel (o menu lateral, a barra do topo com o estado de salvar, `.ak-btn`, `.ak-input`, `.ak-badge`, `.ak-notice`, `.ak-where`, `.ak-num`), tudo da F92 (`.rcp-row`, `.rcp-igr`, `.rcp-two`, `.rcp-sws`, `.rcp-blk`, `.rcp-chip`, `.rcp-seg`, `.rcp-stp`, `.rcp-pv`, a guia de leitura `.rcp-pvguide`, `.rcp-bact`) e o cartão do site. Novos; os de uma opção só ficam se ela for a escolhida:
 
 - **O grupo de uma receita** (`.rcp-grp`, opções A e B): um painel com borda de 1 px e cantos de 12 px sobre `#0a0a0c`; o cabeçalho em `#1c1c22` com o nome em Syne 17 px, uma linha do que ele guarda em 12,5 px `#a0a0a8` e, à direita, as marcas. Com erro, a borda do painel fica `#f87171`.
