@@ -40,7 +40,7 @@ describe('«Funções» in the Painel (F93, REQ-01)', () => {
         const { click, card, app, props } = await show({ switches: { start: { discogsValues: true }, rev: 3, lock: 'on' } })
         await click('[data-switch="discogsValues"] [data-act="switch-toggle"]')
         expect(app.querySelector('[data-switch-ask], [data-act="switch-confirm"], [data-act="switch-cancel"]')).toBeNull()
-        expect(card('discogsValues').querySelector('[data-switch-save="saved"]')?.textContent).toBe('Saved and live: «Discogs values» is off. It leaves for everybody at the next opening of the site (the server, within 1 minute). You can turn it back on here.')
+        expect(card('discogsValues').querySelector('[data-switch-save="saved"]')?.textContent).toBe('✓ Saved and live: «Discogs values» is off. It leaves for everybody at the next opening of the site (the server, within 1 minute). You can turn it back on here.')
         expect(props.switches.store.saves).toEqual([{ loadedRev: 3, id: 'discogsValues', on: false }])
         expect(card('discogsValues').getAttribute('data-state')).toBe('off')
         expect(card('discogsValues').querySelector('[data-switch-save]')?.getAttribute('data-switch-save')).toBe('saved')

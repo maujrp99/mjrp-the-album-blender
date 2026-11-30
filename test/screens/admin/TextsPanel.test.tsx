@@ -198,6 +198,23 @@ describe('the save bar', () => {
         expect(text('.cms-bar-info b')).toBe('All saved')
     })
 
+    it('what the save said is brought to where the person is: «saved and live», and the refusal too (F105, the judge\'s P1)', async () => {
+        const brought: Array<string | null> = []
+        const proto = Element.prototype as unknown as { scrollIntoView?: () => void }
+        const before = proto.scrollIntoView
+        proto.scrollIntoView = function (this: Element) { brought.push(this.getAttribute('data-state')) }
+        try {
+            const { edit, click } = await show()
+            await edit('albums.count', 'pt', 'muitos álbuns')
+            await click('[data-act="save"]')
+            await edit('albums.count', 'pt', '{count} álbuns seus')
+            await click('[data-act="save"]')
+            expect(brought.filter(Boolean)).toEqual(['invalid', 'saved'])
+        } finally {
+            proto.scrollIntoView = before
+        }
+    })
+
     it('says «saving» while the save runs, then «saved and live», on the revision that was read', async () => {
         let finish: (answer: SaveAnswer) => void = () => {}
         const { edit, click, text, act, props } = await show({ answer: () => new Promise<SaveAnswer>((resolve) => { finish = resolve }) })

@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:37] step — F105: o que o salvar disse vem para a janela (achados do juiz)
+**Branch:** claude/f105-save-without-confirm
+
+A reconferência visual independente (1ª passada, sobre `f254ec3`): 0 P0, 1 P1, 2 P2. Consertados aqui, antes da 2ª passada:
+- **P1:** quem salvava com a página rolada não via «Salvo e no ar» (a mensagem nasce no topo do conteúdo e o «Salvar» fica na barra que acompanha a página). Agora o que o salvar disse (salvo, recusado, falhou, conflito) é trazido para a janela, em Textos, Caixa e nas telas da identidade (`Said`, em `SaveBar.tsx`).
+- **P2, Funções:** a mensagem do cartão ficou verde com «✓», como nas outras seções, e é trazida para a janela no celular.
+- Portão rodado de novo sem publicar: tipos e lint sem erro; 484 arquivos, 6672 testes verdes (1 pulado); peso dentro dos tetos (script principal 207.604 B, depois da primeira tela 281.537 B; tetos intocados).
+
 ## [2026-11-30 14:18] step — F105: o Salvar do Painel põe no ar direto, sem o passo de confirmar (menos Receitas)
 **Branch:** claude/f105-save-without-confirm
 

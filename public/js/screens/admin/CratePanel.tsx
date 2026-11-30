@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { coverUrl } from '@shared/content/crate.js'
 import { t, tPlural } from '../../i18n/t.js'
-import { FailedMessage, SavingMessage } from './SaveBar'
+import { FailedMessage, Said, SavingMessage } from './SaveBar'
 import { TopKeys } from './TopKeys'
 import { canTake, holds, limitsOf, otherSide, SIDES, type Album, type Side } from './crateModel'
 import type { Crate } from './useCrate'
@@ -173,6 +173,10 @@ function Conflict({ crate, a, b }: { crate: Crate; a: number; b: number }) {
 }
 
 function Message({ crate }: { crate: Crate }) {
+    return <Said step={crate.save.step}><Told crate={crate} /></Said>
+}
+
+function Told({ crate }: { crate: Crate }) {
     const state = crate.save
     switch (state.step) {
         case 'saving': return <SavingMessage />

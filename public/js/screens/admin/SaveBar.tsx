@@ -3,6 +3,7 @@
  * at once. Then: saving, «saved and live» with what changed, refused by the check, failed with the reason, and the conflict
  * between two devices (as it was, the other, yours).
  */
+import { useEffect, useRef, type ReactNode } from 'react'
 import { t, tPlural } from '../../i18n/t.js'
 import type { Locale } from './model'
 import { TopKeys } from './TopKeys'
@@ -63,7 +64,24 @@ export function FailedMessage({ reason, detail, onRetry }: { reason: string; det
     )
 }
 
+/**
+ * What a save said, brought to where the person is (F105, the judge's P1): «Salvar» is in the top bar, which follows the page, and the
+ * message opens at the top of the content; with no step in between, an end the person does not see is an end not said. The wrapper
+ * draws no box of its own.
+ */
+export function Said({ step, children }: { step: string; children: ReactNode }) {
+    const ref = useRef<HTMLDivElement>(null)
+    useEffect(() => {
+        if (step !== 'idle' && step !== 'saving') ref.current?.firstElementChild?.scrollIntoView?.({ block: 'center' })
+    }, [step])
+    return <div ref={ref} style={{ display: 'contents' }}>{children}</div>
+}
+
 function Message({ panel }: { panel: Panel }) {
+    return <Said step={panel.save.step}><Told panel={panel} /></Said>
+}
+
+function Told({ panel }: { panel: Panel }) {
     const state = panel.save
     switch (state.step) {
         case 'saving': return <SavingMessage />
@@ -85,6 +103,10 @@ export const extraOf = (identity: Identity): ExtraSave => ({
 
 /** What the save of the identity is doing or how it ended, at the top of the content. */
 export function IdentityMessage({ identity }: { identity: Identity }) {
+    return <Said step={identity.save.step}><IdentityTold identity={identity} /></Said>
+}
+
+function IdentityTold({ identity }: { identity: Identity }) {
     const state = identity.save
     switch (state.step) {
         case 'saving': return <SavingMessage />

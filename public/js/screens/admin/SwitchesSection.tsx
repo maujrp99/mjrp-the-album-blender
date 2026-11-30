@@ -18,7 +18,8 @@ function Outcome({ id, switches }: { id: SwitchId; switches: Switches }) {
     const save = switches.save
     if (save.step === 'idle' || save.id !== id) return null
     if (save.step === 'saving') return <div className="ak-notice" role="status" data-switch-save="saving">{t('admin.switches.saving')}</div>
-    if (save.step === 'saved') return <div className="ak-notice" role="status" data-switch-save="saved">{t(`admin.switches.saved.${save.on ? 'on' : 'off'}`, { name: t(`admin.switches.${id}.name`) })}</div>
+    // green and brought into the window, as the other sections' «saved and live» (F105, the judge's P2s)
+    if (save.step === 'saved') return <div className="ak-notice cms-ok" role="status" data-switch-save="saved" ref={(shown) => shown?.scrollIntoView?.({ block: 'nearest' })}>✓ {t(`admin.switches.saved.${save.on ? 'on' : 'off'}`, { name: t(`admin.switches.${id}.name`) })}</div>
     return <div className="ak-notice err" role="alert" data-switch-save={save.step}>{t(`admin.switches.${save.step}`)}</div>
 }
 

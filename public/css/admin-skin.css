@@ -401,6 +401,7 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms-feat-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 12px; text-align: right; }
 .cms-feat-side .ak-switch { min-height: 44px; }
 .cms-feat-lock, .cms-feat > .ak-notice { grid-column: 1 / -1; }
+.cms-feat > .ak-notice.cms-ok { border-color: transparent; background: var(--ak-ok-soft); color: var(--ak-ok); }
 .cms-feat-lock { padding: 8px 12px; border-radius: var(--ak-radius); background: var(--ak-panel-2); font-size: 13px; }
 .cms-feat-lock.warn { background: var(--ak-warn-soft); color: var(--ak-warn); }
 .cms-feat-later { margin: 0; color: var(--ak-soft); font-size: 12.5px; }
