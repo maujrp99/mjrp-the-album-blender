@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:02] approval — F103 option C (tabs) approved for this iteration
+**Branch:** main
+
+MJRP: «opcao C aprovada para essa iteração, pode implementar pls». Recorded in info-arch § Protótipos aprovados with the 13 F103 states; the build starts on top of the builder-without-limits branch (same files).
+
 ## [2026-11-30 14:00] step — o construtor de receitas sem tetos para o super admin (F102, REQ-04)
 **Branch:** claude/f102-builder-without-limits
 

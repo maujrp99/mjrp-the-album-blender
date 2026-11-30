@@ -470,6 +470,18 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - shows:: [[#^f101-texts-screen]], [[#^f101-texts-waiting]], [[#^f101-texts-only-pending]], [[#^f101-texts-only-pending-empty]], [[#^f101-texts-search]], [[#^f101-texts-search-empty]], [[#^f101-texts-owned-elsewhere]], [[#^f101-texts-panel-own]], [[#^f101-texts-editing]], [[#^f101-texts-confirm]], [[#^f101-texts-conflict]], [[#^f101-texts-reading]], [[#^f101-texts-read-failed]], [[#^f101-texts-a-phone-sheet]]
 - Mudou em relação à versão anterior: primeira versão aprovada; A, B e C da rodada 1 ficam como registro, não aprovadas
 
+### A tela de uma receita, ingredientes separados de texto e aparência (F103)
+- reference_kind:: live
+- reference_path:: design/proposals/f103-recipe-screen/option-c-tabs.html
+- Níveis propostos (MP-01): eixo "o quanto os dois grupos ficam separados" · A (duas seções empilhadas) / B (duas colunas lado a lado) / C (duas abas, um grupo de cada vez) · escolhido: C
+- Auditoria: reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md (passa, P0 0; P1 #22 do «Duplicar» vai à construção da F104)
+- Aprovado por: MJRP em 2026-11-30 14:02
+- Palavras do humano: «opcao C aprovada para essa iteração, pode implementar pls»
+- Como foi entendido: aprova a C (`option-c-tabs.html`) como a referência julgada da F103, nas larguras 1280 e 390, em «Configurar» e no construtor de blocos, com os estados listados em `shows::`; «para essa iteração»: a forma pode mudar numa próxima rodada. Pede a construção.
+- Ressalvas: os textos novos seguem propostos (sublinhado tracejado) até a palavra dele; o aviso de texto fora do limite antes de salvar é decisão do agente, revisável; «Configurar» e o construtor seguem dois lugares.
+- shows:: [[#^f103-recipe-open]], [[#^f103-recipe-text-look]], [[#^f103-recipe-unsaved]], [[#^f103-recipe-confirm]], [[#^f103-recipe-saved]], [[#^f103-recipe-text-invalid]], [[#^f103-recipe-ze-locks]], [[#^f103-recipe-blocks]], [[#^f103-builder-edit]], [[#^f103-builder-new]], [[#^f103-builder-no-name]], [[#^f103-builder-out-of-bounds]], [[#^f103-list-duplicated]]
+- Mudou em relação à versão anterior: primeira versão aprovada; A e B ficam como registro, não aprovadas
+
 ## Inventário do protótipo
 
 Fonte: `design/inception/inventory-value-v5.1.html`, escolhida pelo MJRP em 2026-11-20 01:20 entre ela e a v5 (a v5, com borda no lugar do fundo, fica como registro) (a tela real do inventário, capturada como o app a desenha, com o que a F75 propõe; as versões anteriores ficam para comparar) · wireframes: `design/wireframes/inventory-value-v5.1-inventory.png`, `design/wireframes/inventory-value-v5.1-album-window.png` · prévia de como o cartão se segura: `design/proposals/inventory-card-border-proposal.html` · prévia do cartão em três níveis: `design/proposals/inventory-card-proposal.html` · comparador: https://claude.ai/artifact/R6r5dLJ48JXJZDSRy6T5Ck (Artifact do Claude, privado; a cópia local é `design/proposals/inventory/comparator.html`).
