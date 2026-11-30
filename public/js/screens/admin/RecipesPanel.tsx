@@ -131,7 +131,7 @@ const startOf = (ingredient: Ingredient, recipe: RecipeDraft): StartValue => rec
     ?? (ingredient === 'skip' ? recipe.definition?.skip ?? 0 : (DEFAULT_CHOICES as Record<string, StartValue>)[ingredient])
 
 function IngredientRow({ id, ingredient, recipe, onChange }: { id: string; ingredient: Ingredient; recipe: RecipeDraft; onChange: (change: Partial<RecipeDraft>) => void }) {
-    const blocked = ingredientBlocked(ingredient, recipe)
+    const blocked = ingredientBlocked(ingredient, id)
     const on = !blocked && recipe.shown.includes(ingredient)
     const toggle = (checked: boolean) => onChange({ shown: checked ? [...recipe.shown, ingredient] : recipe.shown.filter((one) => one !== ingredient) })
     const pick = (value: string) => onChange({ start: { ...recipe.start, [ingredient]: Number.isNaN(Number(value)) ? value : Number(value) } })

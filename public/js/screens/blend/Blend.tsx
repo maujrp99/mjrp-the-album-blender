@@ -31,7 +31,7 @@ import { broken } from '../../ui/recipe/broken'
 import { getLocale, t } from '../../i18n/t.js'
 import { runOf, visibleRecipes } from '../../algorithms/recipeCatalog.js'
 import { cardsOf } from '../../models/recipeLooks.js'
-import { DEFAULT_CHOICES } from '../../models/recipeIngredients.js'
+import { DEFAULT_CHOICES, skipRangeFor, startsOf } from '../../models/recipeIngredients.js'
 import { recipeCatalog as siteCatalog } from '../../services/content/recipeCatalog.js'
 import { useFocusLikeAfterAnewDraw } from '../../react-bridge/useFocusLikeAfterAnewDraw'
 import { useLocale } from '../../react-bridge/useLocale'
@@ -110,7 +110,7 @@ function Locked({ title, step, about }: { title: string; step: number; about: st
 /** A recipe of the catalog as this screen uses it: its card, what it shows, and how the generation runs it. */
 export interface CatalogRecipe extends RecipeOfCard {
     shown: Record<string, boolean | undefined>
-    skipRange: { min: number; max: number; take: number } | null
+    skipRange: { min: number; max: number; take: number; byTopNumber?: boolean; plain?: boolean } | null
     start: Partial<Choices>
     run: Record<string, unknown>
     /** F99: why the recipe cannot be generated in this visit (its own ranking source is missing, refused or was not read), when it cannot. */
@@ -123,22 +123,23 @@ export interface CatalogPort {
     subscribe: (listener: () => void) => () => void
 }
 
-interface Entry { id: string; shown: CatalogRecipe['shown']; skipRange: CatalogRecipe['skipRange']; start: Partial<Choices>; unavailable?: string }
+interface Entry { id: string; shown: CatalogRecipe['shown']; skipRange: CatalogRecipe['skipRange']; start: Partial<Choices>; definition?: { take: number; source: string } | null; unavailable?: string }
 
 /** The visible recipes of the catalog, as this screen draws them. */
 function recipesOfCatalog(catalog: unknown): CatalogRecipe[] {
     const entries = visibleRecipes(catalog as Parameters<typeof visibleRecipes>[0]) as Entry[]
     const cards = cardsOf(entries as Parameters<typeof cardsOf>[0]) as RecipeOfCard[]
-    return cards.map((card, index) => ({ ...card, shown: entries[index].shown, skipRange: entries[index].skipRange, start: entries[index].start, run: runOf(entries[index], getLocale()), ...(entries[index].unavailable ? { unavailable: entries[index].unavailable } : {}) }))
+    return cards.map((card, index) => ({ ...card, shown: entries[index].shown, skipRange: entries[index].skipRange, start: startsOf(entries[index]) as Partial<Choices>, run: runOf(entries[index], getLocale()), ...(entries[index].unavailable ? { unavailable: entries[index].unavailable } : {}) }))
 }
 
 /** The words that name a recipe on this screen: the owner's, else the dictionary's (what a generation writes into a batch name stays the metadata's). */
 const recipeName = (recipe: RecipeOfCard): string => recipeWord(recipe, 'name')
 
 /** The skip the recipe will use, when it shows the slider. */
-const skipOf = (recipe: CatalogRecipe, choices: Choices): number | null => (recipe.shown.skip && recipe.skipRange
-    ? Math.min(Math.max(choices.skip ?? recipe.skipRange.min, recipe.skipRange.min), recipe.skipRange.max)
-    : null)
+const skipOf = (recipe: CatalogRecipe, choices: Choices): number | null => {
+    const range = recipe.shown.skip ? skipRangeFor(recipe.skipRange, choices) : null
+    return range ? Math.min(Math.max(choices.skip ?? range.min, range.min), range.max) : null
+}
 
 /** What the bar of the phone says: the step that is missing, or what will be blended («pula K» for a recipe with the skip). */
 function barNoteOf(chosen: Series | null, recipe: CatalogRecipe | null, choices: Choices): string {
@@ -318,7 +319,7 @@ export function Blend({ visit, catalog = siteCatalog }: Props) {
     const recipe = recipes.find(candidate => candidate.id === recipeId) ?? null
     const choose = (series: Series) => { setPicked(series); startOver() }
     const chooseEntity = (entity: string) => { setPicked(null); startOver(); visit.setEntity(entity) }
-    // a recipe brings where its ingredients start (the owner's, in the Painel); a recipe of the code brings none: the choices stay as they were
+    // a recipe brings where its ingredients start (the owner's, in the Painel; else, for what stands over its blocks, the recipe's own value - F102); a recipe of the code brings none: the choices stay as they were
     const chooseRecipe = (next: RecipeOfCard) => {
         setRecipeId(next.id)
         const start = recipes.find(candidate => candidate.id === next.id)?.start

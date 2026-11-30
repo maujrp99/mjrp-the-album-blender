@@ -7,7 +7,7 @@
 import { describe, it, expect } from 'vitest'
 import {
     RECIPE_COLORS, RECIPE_ICONS, RECIPE_INGREDIENTS, RECIPES_LIMITS,
-    readRecipesDocument, buildRecipesSave, sameRecipes, nextRecipeId, keepsEveryRecipe
+    readRecipesDocument, buildRecipesSave, sameRecipes, nextRecipeId, keepsEveryRecipe, LOCKED_INGREDIENTS, shownFits
 } from '../../../shared/content/recipes.js'
 
 const CODE = { 'mjrp-balanced-cascade': { blocks: false }, 'top-n-popular': { blocks: false }, 'deep-cuts': { blocks: true } }
@@ -91,10 +91,27 @@ describe('reading the published document', () => {
         expect(read(unknown)).toMatchObject({ ok: false, reason: 'shown' })
     })
 
-    it('a recipe made of blocks never shows the Top # nor the source (its blocks decide)', () => {
+    it('F102 REQ-01: any recipe may show any ingredient - a recipe made of blocks the Top #, the source and the skip, a «Top N» the skip', () => {
+        const free = doc()
+        free.recipes['deep-cuts'].shown = [...RECIPE_INGREDIENTS]
+        free.recipes['top-n-popular'].shown = [...RECIPE_INGREDIENTS]
+        const result = read(free)
+        expect(result).toMatchObject({ ok: true, rejected: [] })
+        expect(result.recipes['deep-cuts'].shown).toEqual(RECIPE_INGREDIENTS)
+        // a recipe made of blocks that does not skip from the top may show the skip too
+        const bottom = doc()
+        bottom.recipes['deep-cuts'].definition = { source: 'bea', direction: 'bottom', skip: 0, take: 3 }
+        expect(read(bottom)).toMatchObject({ ok: true, rejected: [] })
+    })
+
+    it('F102 REQ-01: the balanced playlists keep their lock - they never show the skip, on reading and on saving', () => {
+        expect(LOCKED_INGREDIENTS).toEqual({ 'mjrp-balanced-cascade': ['skip'] })
+        expect(shownFits(['duration', 'rankingType', 'trackCount'], 'mjrp-balanced-cascade')).toBe(true)
+        expect(shownFits(['skip'], 'mjrp-balanced-cascade')).toBe(false)
+        expect(shownFits(['skip'], 'top-n-user')).toBe(true)
         const bad = doc()
-        bad.recipes['deep-cuts'].shown = ['trackCount']
-        expect(read(bad)).toMatchObject({ ok: false, reason: 'shown', id: 'deep-cuts' })
+        bad.recipes['mjrp-balanced-cascade'].shown = ['duration', 'skip']
+        expect(readRecipesDocument(bad, { code: CODE, whole: true })).toMatchObject({ ok: false, reason: 'shown', id: 'mjrp-balanced-cascade' })
     })
 
     it('a definition out of the limits of REQ-06 refuses the WHOLE document (the code goes on)', () => {

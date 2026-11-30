@@ -26,12 +26,23 @@ const LOCKED_BY_ID = Object.freeze({ 'deep-cuts': 'spotify', 'least-played': 'sp
 /** F92: the ranking of each source of a recipe made of blocks (shared/content/recipeDefinition.js RECIPE_SOURCES). */
 const RANKING_OF_SOURCE = Object.freeze({ spotify: 'spotify', bea: 'bea', combined: BALANCED, user: 'user' })
 
+/** The rankings the Blend screen offers (models/recipeIngredients.js `configOf`). */
+const CHOSEN_ON_SCREEN = Object.freeze(['spotify', 'bea', BALANCED])
+
 /**
  * The ranking a recipe is generated with.
  * @param {{ algorithmId: string, rankingId?: string, definition?: { source?: string } }} config
  * @returns {string} 'spotify' | 'bea' | 'user' | 'balanced' | whatever was chosen
  */
 export function resolveRankingId(config) {
+    return chosenOnScreen(config) ?? rankingOfRecipe(config)
+}
+
+/** F102 (REQ-03): a recipe made of blocks that shows the source on the Blend screen is generated with the one chosen there; null for any other. */
+const chosenOnScreen = (config) => (config.definition && config.adjustableSource === true && CHOSEN_ON_SCREEN.includes(config.rankingId) ? config.rankingId : null)
+
+/** The ranking a recipe has of its own: its source, or the one its name locks, or - a recipe with neither - the one chosen. */
+function rankingOfRecipe(config) {
     // F99: a source the owner made is its own ranking, named as the recipe names it (`own:<id>`); never one of the fixed ones
     if (isOwnSource(config.definition?.source)) return config.definition.source
     // a recipe made of blocks, of the code or the owner's, is generated with the ranking of its own source
@@ -49,8 +60,9 @@ export function resolveRankingId(config) {
  */
 export function sourcesForRecipe(config) {
     // F99: an own source says itself which enrichments it reads; one that is not available waits for none (the generation refuses it)
-    if (isOwnSource(config.definition?.source)) return [...(ownSourceOf(config.definition.source)?.waitsFor ?? [])]
-    return [...(SOURCES_BY_RANKING[resolveRankingId(config)] || SOURCES_BY_RANKING[BALANCED])]
+    const ranking = resolveRankingId(config)
+    if (isOwnSource(ranking)) return [...(ownSourceOf(ranking)?.waitsFor ?? [])]
+    return [...(SOURCES_BY_RANKING[ranking] || SOURCES_BY_RANKING[BALANCED])]
 }
 
 /**

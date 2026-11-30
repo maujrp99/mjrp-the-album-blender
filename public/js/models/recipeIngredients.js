@@ -8,8 +8,13 @@
  *
  * F92: the recipes made of blocks («Deep cuts», «Least played») show no Top # and no source (their blocks decide) and are not offered the
  * shuffle (a recipe gives the same tracks every time); «Deep cuts» shows the slider of its skip (REQ-10).
+ *
+ * F102: that is how the recipes of the CODE are born (the table below). In the Painel the owner may show any ingredient of any recipe (but the
+ * skip of the balanced playlists), and the engine obeys: the skip on a «Top N», the Top # and the source over the blocks of a recipe made of
+ * blocks. What that takes is here: how far the skip goes (`skipRangeOf`, `skipRangeFor`), what is held to the limits (`takeFor`, `skipFor`)
+ * and where each such ingredient starts (`startsOf`: at the recipe's own value, never at the choice made for another recipe).
  */
-import { maxSkipFor } from '@shared/content/recipeDefinition.js'
+import { RECIPE_LIMITS, maxSkipFor } from '@shared/content/recipeDefinition.js'
 
 /** What each recipe shows: `true` is shown, a missing key is not. A recipe the table does not know shows all but the Top #. */
 const SHOWN = Object.freeze({
@@ -90,15 +95,75 @@ export const shownOf = (list, madeOfBlocks) => ({
     ...(madeOfBlocks ? { noShuffle: true } : {})
 })
 
+/** The Top # a «Top N» recipe of the code starts with (algorithms/TopNAlgorithm.js). */
+const TOP_N_TAKE = 3
+
 /**
- * How far the slider of the skip goes for a recipe made of blocks that skips from the top (REQ-10): from its own skip (X = 0) to the limit
- * of REQ-06 for its take; null for a recipe that has no such slider.
- * @param {{ direction: string, skip: number, take: number }|null} definition
- * @returns {{ min: number, max: number, take: number }|null}
+ * How far the slider of the skip goes for a recipe that shows it (F92 REQ-10; F102 REQ-02, REQ-03): from the recipe's own skip (X = 0) to the
+ * limit of REQ-06 for its take. A recipe of the code with no blocks (a «Top N») skips none of its own and takes the Top # chosen;
+ * a recipe made of blocks takes its own take, or the Top # chosen when it shows it (`byTopNumber`).
+ * @param {{ skip: number, take: number }|null} definition - the blocks; null for a recipe of the code with none
+ * @param {{ trackCount?: boolean }} [shown] - what the recipe shows
+ * @returns {{ min: number, max: number, take: number, byTopNumber: boolean }}
  */
-export const skipRangeOf = (definition) => (definition && definition.direction === 'top' && definition.skip > 0
-    ? { min: definition.skip, max: maxSkipFor(definition.take), take: definition.take }
-    : null)
+export const skipRangeOf = (definition, shown = {}) => (definition
+    ? { min: definition.skip, max: maxSkipFor(definition.take), take: definition.take, byTopNumber: Boolean(shown.trackCount) }
+    : { min: 0, max: maxSkipFor(TOP_N_TAKE), take: TOP_N_TAKE, byTopNumber: true })
+
+/**
+ * How many tracks of each album a recipe takes when the Top # was chosen on the screen: what was asked, held so that the recipe's own
+ * skip still fits the limit of REQ-06 (skip + take). The take of the recipe when nothing valid was asked.
+ * @param {number} asked - the Top # chosen
+ * @param {{ skip: number, take: number }} own - the recipe's own skip and take
+ */
+export const takeFor = (asked, own) => (Number.isInteger(asked) && asked >= RECIPE_LIMITS.take.min
+    ? Math.min(asked, RECIPE_LIMITS.take.max, RECIPE_LIMITS.skipPlusTake - own.skip)
+    : own.take)
+
+/**
+ * The skip a recipe uses: what was asked, held between the recipe's own skip and the limit for its take; its own when nothing valid was asked.
+ * @param {number} asked
+ * @param {{ skip: number }} own - the recipe's own skip
+ * @param {number} take - how many it takes
+ */
+export const skipFor = (asked, own, take) => (Number.isInteger(asked) ? Math.max(own.skip, Math.min(asked, maxSkipFor(take))) : own.skip)
+
+/**
+ * The range of the slider for the choices of now: the same, or, for a recipe that takes the Top # chosen, the limit for that Top #.
+ * @param {{ min: number, max: number, take: number, byTopNumber?: boolean }|null} range
+ * @param {{ trackCount?: number }} choices
+ */
+export function skipRangeFor(range, choices) {
+    if (!range || !range.byTopNumber) return range
+    const take = takeFor(choices.trackCount, { skip: range.min, take: range.take })
+    return { ...range, take, max: Math.max(range.min, maxSkipFor(take)) }
+}
+
+/** The source of a recipe made of blocks as the screen names it; undefined for a source the screen does not offer (the person's own ranking, a source the owner made). */
+const RANKING_TYPE_OF_SOURCE = Object.freeze({ spotify: 'spotify', bea: 'bea', combined: 'combined' })
+
+/** The recipe's own value of each ingredient that stands over its blocks; undefined when it has none to give. */
+const OWN_START = Object.freeze({
+    skip: (recipe) => recipe.skipRange?.min,
+    trackCount: (recipe) => recipe.definition?.take,
+    rankingType: (recipe) => RANKING_TYPE_OF_SOURCE[recipe.definition?.source]
+})
+
+/**
+ * Where the ingredients of a recipe start on the screen when the person chooses it (F102): the owner's start, else - for an ingredient the
+ * recipe shows and that stands over its blocks - the value of the recipe itself (its skip, its take, its source), so that a recipe nobody
+ * adjusted runs as its blocks say.
+ * @param {{ shown: Object, start?: Object, definition?: { take: number, source: string }|null, skipRange?: { min: number }|null }} recipe - of the catalog
+ * @returns {Partial<Choices>}
+ */
+export function startsOf(recipe) {
+    const shown = recipe.shown ?? {}
+    const own = Object.entries(OWN_START)
+        .filter(([ingredient]) => shown[ingredient])
+        .map(([ingredient, valueOf]) => [ingredient, valueOf(recipe)])
+        .filter(([, value]) => value !== undefined)
+    return { ...Object.fromEntries(own), ...(recipe.start ?? {}) }
+}
 
 /**
  * The groupings a recipe is offered: all of them, but the shuffle for a recipe made of blocks.

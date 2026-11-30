@@ -8,7 +8,7 @@ import { describe, it, expect } from 'vitest'
 import { catalogOf, codeCatalog, codeRecipesShape } from '../../../public/js/algorithms/recipeCatalog.js'
 import { readRecipesDocument } from '../../../shared/content/recipes.js'
 import {
-    addRecipe, changesOf, documentOf, draftOf, moveRecipe, recommend, setVisible, withRecipe, blankRecipe, copyOf, builderProblem, type Dictionary,
+    addRecipe, changesOf, documentOf, draftOf, moveRecipe, recommend, setVisible, withRecipe, blankRecipe, copyOf, builderProblem, ingredientBlocked, INGREDIENTS, type Dictionary,
 } from '../../../public/js/screens/admin/recipesModel'
 
 const dictionary: Dictionary = (id, field, locale) => `${id}.${field}.${locale}`
@@ -114,5 +114,33 @@ describe('what is saved: the published document (F82: saving publishes)', () => 
         expect(document.recipes['top-n-popular'].definition).toBeUndefined()
         expect(document.recipes['blocks-1'].definition).toBeDefined()
         expect(document.recipes['blocks-1'].texts.pt).toEqual({ name: 'Minha' })
+    })
+})
+
+describe('F102 REQ-01: to configure is to configure - no ingredient is locked, but the skip of the balanced playlists', () => {
+    it('every ingredient of every recipe of the code can be shown; only the skip of «mjrp-balanced-cascade» cannot', () => {
+        const locked = fromCode().order.flatMap((id) => INGREDIENTS.filter((ingredient) => ingredientBlocked(ingredient, id)).map((ingredient) => `${id}:${ingredient}`))
+        expect(locked).toEqual(['mjrp-balanced-cascade:skip'])
+        expect(ingredientBlocked('skip', 'blocks-1')).toBeNull()
+    })
+
+    it('what the owner turned on is saved as it is, and the document passes the validator of the save', () => {
+        let draft = fromCode()
+        draft = withRecipe(draft, 'deep-cuts', { shown: [...INGREDIENTS], start: { trackCount: 5, rankingType: 'bea', skip: 4 } })
+        draft = withRecipe(draft, 'least-played', { shown: ['skip', 'trackCount', 'rankingType'] })
+        draft = withRecipe(draft, 'top-n-user', { shown: ['trackCount', 'skip'], start: { skip: 2 } })
+        const document = documentOf(draft, dictionary)
+        expect(document.recipes['deep-cuts'].shown).toEqual([...INGREDIENTS])
+        expect(document.recipes['deep-cuts'].start).toEqual({ trackCount: 5, skip: 4, rankingType: 'bea' })
+        expect(document.recipes['least-played'].shown).toEqual(['skip', 'trackCount', 'rankingType'])
+        expect(document.recipes['top-n-user']).toMatchObject({ shown: ['trackCount', 'skip'], start: { skip: 2 } })
+        expect(readRecipesDocument({ _schemaVersion: 1, rev: 1, ...document }, { code: codeRecipesShape(), whole: true })).toMatchObject({ ok: true, rejected: [] })
+    })
+
+    it('the balanced playlists: a skip put in the draft is never saved (its lock stays as it was)', () => {
+        const draft = withRecipe(fromCode(), 'mjrp-balanced-cascade', { shown: ['duration', 'rankingType', 'skip'], start: { skip: 2 } })
+        const document = documentOf(draft, dictionary)
+        expect(document.recipes['mjrp-balanced-cascade'].shown).toEqual(['duration', 'rankingType'])
+        expect(document.recipes['mjrp-balanced-cascade'].start).toEqual({})
     })
 })

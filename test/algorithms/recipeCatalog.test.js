@@ -46,7 +46,7 @@ describe('without a published document the catalog is the code (today\'s Blend s
         const deep = codeCatalog().recipes.find(recipe => recipe.id === 'deep-cuts')
         expect(deep.origin).toBe('blocks')
         expect(deep.definition).toEqual(DeepCutsAlgorithm.definition)
-        expect(deep.skipRange).toEqual({ min: 3, max: 10, take: 3 })
+        expect(deep.skipRange).toEqual({ min: 3, max: 10, take: 3, byTopNumber: false })
     })
 
     it('null, a document out of shape, or one that cannot be read, all give the code, and say why', () => {

@@ -100,7 +100,12 @@ function PanelBody({ recipes, every, recommended, seriesId, batchName, playlistC
         const entry = recipes.find(candidate => candidate.id === id)
         return { algorithmId: id, ...configOf(chosen, entry ? entry.shown : id), ...(entry?.run ?? {}) }
     }
-    const [choices, setChoices] = useState<Choices>(() => choicesOf(recipeToShow(generatedWith)))
+    const [choices, setChoices] = useState<Choices>(() => {
+        const from = recipeToShow(generatedWith) as GeneratedRecipe & { skip?: number }
+        const made = choicesOf(from)
+        // playlists made before their recipe had the skip (F102): the slider opens on the recipe's own skip, not on another recipe's
+        return from.skip === undefined && recipe?.shown.skip && recipe.skipRange ? { ...made, skip: recipe.skipRange.min } : made
+    })
     const [recipeChosen, setRecipeChosen] = useState(0)
 
     const chooseRecipe = (recipe: RecipeOfCard) => {

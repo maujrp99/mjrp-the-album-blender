@@ -15,6 +15,7 @@
 import { BaseAlgorithm } from './BaseAlgorithm.js'
 import { BalancedRankingStrategy } from '../ranking/BalancedRankingStrategy.js'
 import { selectByBlocks } from './selectByBlocks.js'
+import { skipFor } from '../models/recipeIngredients.js'
 
 const DEFAULT_TARGET_SECONDS = 45 * 60 // 45 minutes
 
@@ -156,24 +157,28 @@ export class TopNAlgorithm extends BaseAlgorithm {
      * The blocks this recipe chooses the tracks of each album by. A «Top N» recipe: its source, from the top, skip 0, take N, under the ONE
      * rule of REQ-12 (a track with no data never counts, a tie by the other source, then the album order). The base class run on its own
      * has no source, and «Top N by my own ranking» keeps its fallback: the order of the ranking strategy, every track counting.
-     * @param {{ trackCount: number }} opts
+     * F102 (REQ-02): «Quantas pular» - the skip asked on the screen (only a recipe that shows it is handed one) skips the N best placed of
+     * each album before taking, held to the limit for the Top # (skip + take); none asked, none skipped.
+     * @param {{ trackCount: number, skip?: number }} opts
      * @returns {{ source?: string, direction: string, skip: number, take: number, minSeconds: number, maxSeconds?: number, countsTracksWithoutData: boolean }}
      */
-    blocksFor({ trackCount }) {
+    blocksFor({ trackCount, skip }) {
         const source = this.constructor.definition?.source
         // «Top N by my own ranking» keeps today's order for an album the person did not rank (the album order): the spec names only the
         // «Top N» by popularity and by acclaim as changed by REQ-12 (a question for the owner, in the log)
         const countsTracksWithoutData = !source || source === 'user'
-        return { ...(source ? { source } : {}), direction: 'top', skip: 0, take: trackCount, minSeconds: 0, countsTracksWithoutData }
+        return { ...(source ? { source } : {}), direction: 'top', skip: skipFor(skip, { skip: 0 }, trackCount), take: trackCount, minSeconds: 0, countsTracksWithoutData }
     }
 
     /** The label of the i-th track chosen in an album. */
     rankLabel(i, blocks) {
-        return `Top ${i + 1} of ${blocks.take}`
+        return blocks.skip > 0 ? `Top ${blocks.skip + i + 1}` : `Top ${i + 1} of ${blocks.take}`
     }
 
     /** The line under the title of a playlist. */
     getPlaylistSubtitle() {
+        const { skip = 0, take } = this._currentBlocks || {}
+        if (skip > 0) return `Tracks ${skip + 1} to ${skip + take} of each album`
         return `Top ${this._currentTrackCount || this.trackCount} from each album`
     }
 
