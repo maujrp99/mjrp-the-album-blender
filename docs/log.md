@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:45] review — F103: a reconferência visual independente passa (0 P0 · 0 P1 · 7 P2)
+**Branch:** claude/f103-recipe-screen-tabs
+
+Juiz separado, build local do commit fcd524b contra `design/proposals/f103-recipe-screen/option-c-tabs.html`, Chromium e WebKit, 1280 e 390: a tela construída é a opção C aprovada; os dois P1 da primeira passada (a marca da aba em duas linhas e «Começa em» com 38 px, ambos a 390) fecharam, medidos; 7 por linha nas cores e nos ícones, sem rolagem lateral. Ficam 7 P2, listados na TASK-02 da F103. Relatório: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f103.md`; evidência em `reports/evidence/F103/recheck/`.
+
 ## [2026-11-30 15:40] fix — o ícone «tesoura» das receitas ganha nome no Painel (achado da reconferência da F103)
 **Branch:** claude/f103-recipe-screen-tabs
 
