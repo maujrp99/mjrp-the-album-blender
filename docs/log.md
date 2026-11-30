@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 19:36] step — F108 born on main: Spotify finds Thin Lizzy «Black Rose: A Rock Legend»
+**Branch:** main
+
+MJRP: «verifique por que o algoritmo do Spotify não encontrou o álbum Black Rose do Thin Lizzy». Root cause found by a debug pass: Spotify lists it as «Black Rose» and «Black Rose (Deluxe Edition)» beside the long title, our identity rule refuses a short album for a long title (on purpose), and the search sent the title's colon inside `album:` and never asked for «Black Rose». The fix is built on `claude/f108-spotify-black-rose`.
+
 ## [2026-11-30 19:29] acceptance — ADR-0018 aceita pelo MJRP
 
 > Participantes: MJRP (pela tela do Control Center) · Branch: main
