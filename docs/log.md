@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:17] design — F106: the structure seasoning asks «Uma ou Várias Playlists?»
+**Branch:** main
+
+MJRP: «Estrutura da playlist => Uma ou Várias Playlists?». In the prototype the Blend control and the «Configurar» row use his question (unmarked); today's reference keeps «Estrutura da playlist». The generator carries the override, so a rebuild keeps it.
+
 ## [2026-11-30 15:16] design — F106: the seasonings step is «Tempere!»
 **Branch:** main
 

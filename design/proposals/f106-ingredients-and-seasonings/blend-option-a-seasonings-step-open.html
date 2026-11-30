@@ -385,7 +385,7 @@ html:not([data-mode="ref"]) .ig-l{color:#fff;font-weight:600;font-size:15px}
       return '<button type="button" class="wb" id="' + kind + '-' + o[0] + '" aria-pressed="' + (chosen === o[0]) + '" data-do="' + kind + '" data-v="' + o[0] + '"><span class="sq">' + icon(o[1]) + '</span><span><b>' + esc(T(key + '.' + o[0] + '.label')) + '</b><small>' + esc(T(key + '.' + o[0] + '.description')) + '</small></span></button>'
     }).join('') + '</div></div>'
   }
-  var structure = function () { return wide('outputMode', STRUCTURES, 'ui.recipe.structure', 'grid', S.choices.outputMode) }
+  var structure = function () { return wide('outputMode', STRUCTURES, 'ui.recipe.structure', 'grid', S.choices.outputMode, NEW ? 'Uma ou Várias Playlists?' : undefined) } // the owner's question (MJRP, 2026-11-30); today keeps «Estrutura da playlist»
   var source = function () { return wide('rankingType', SOURCES, 'ui.recipe.source', 'trending-up', S.choices.rankingType, NEW ? Q.source : null) }
   function duration() {
     var text = NEW ? P('Duração total de cada playlist (minutos)') : esc(T('ui.recipe.duration.label'))
