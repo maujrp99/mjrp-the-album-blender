@@ -15,6 +15,7 @@ Prova no navegador das três tasks (REQ-01, REQ-02, REQ-03), no site construído
 
 ## Verification
 - [ ] TASK-04 a reconferência visual independente contra o protótipo aprovado · implements:: REQ-01, REQ-02, REQ-03
+  - 2026-11-30: a reconferência foi feita por um juiz separado em 2026-11-25 21:37 (`reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f101.md`): 0 P0, 0 P1, veredito `fail` por dois P2, a UAT-347 (caixas de marcar) e a UAT-348 (respiro na folha do celular), as duas ainda em `fixing (F101)`. Segue aberta até o conserto das duas e a segunda passada (trabalho de agente).
 
 ## Documentation
 - [x] TASK-05 `docs/specs/info-arch.md` e `behavior.md` com a nova organização de Textos · implements:: REQ-01 · evidência: docs/specs/info-arch.md § «Construído · o que foi ao código (F101)», docs/specs/behavior.md § «Os Textos do Painel (F101)», docs/specs/design-system.md § Textos organizados (F101)
