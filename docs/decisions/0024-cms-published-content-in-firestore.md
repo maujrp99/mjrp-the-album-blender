@@ -4,6 +4,7 @@
 **Date**: 2026-11-22
 **Acceptance**: MJRP — it decides who may change what the site shows (security), that saving publishes with no undo (product) and what the guests may write; the technical parts (the emulator, the server reading one public document) ride on the same acceptance
 **Deciders**: MJRP, 2026-11-30 20:18
+**Emendada por**: ADR-0025 (Accepted, 2026-11-30 20:24)
 **Supersedes / Superseded by**: none; **amended by ADR-0025** (Proposed, 2026-11-25): own ranking sources as data in a closed language, what a reader does with a newer version, the order of publication of a new document, the quota counted again. It changes one line of `tech-stack.md` («o servidor não acessa o Firestore») and keeps ADR-0016, ADR-0017, ADR-0022 and ADR-0023
 **Critique**: `reports/audits/2026-11-22-mjrpalbumblender-v0-cms-published-content-architecture-audit.md` (can go: 0 P0, 9 P1, 9 P2; answered in the proposal's revision)
 **Related work**: features F82, F92, F93; stories S-64, S-74, S-75; the CMS kit (harness F332)
