@@ -74,6 +74,7 @@ export const blend = {
     'blend.sheet.empty': 'Nenhuma série com esse nome.',
     'blend.bar.step1': 'Passo 1 de 5: escolha uma série',
     'blend.bar.step2': 'Passo 2 de 5: escolha uma receita',
+    'blend.bar.step3': 'Passo 3 de 5: conclua os ingredientes',
     'blend.bar.ready': '{recipe} · {duration} min',
     'blend.bar.readySkip': '{recipe} · pula {skip} · {duration} min',
     'blend.bar.button': 'Misturar!',

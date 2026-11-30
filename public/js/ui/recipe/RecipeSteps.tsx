@@ -123,6 +123,17 @@ export function skipSaysOf(base: RecipeBase, skip: number, take: number): string
     return t(saysKeyOf(skip, take), { skip, take, first: skip + 1, last: skip + take, word: t(wordsKeyOf(base, true)), words: t(wordsKeyOf(base)), where })
 }
 
+/* ---------- what a step leaves to the person (F106, REQ-06) ---------- */
+
+/** The skip the person sets, when the recipe shows it and has a range for it. */
+const skipRangeOf = (recipe: RecipeOfSteps, choices: Choices): SkipRange | null => (recipe.shown.skip ? skipRangeFor(recipe.skipRange, choices) as SkipRange | null : null)
+
+/** Step 3 has something for the person to adjust (the source, the skip or how many to select); false when every ingredient is «já pronto». */
+export const adjustsBase = (recipe: RecipeOfSteps, choices: Choices): boolean => Boolean(recipe.shown.rankingType || recipe.shown.trackCount || skipRangeOf(recipe, choices))
+
+/** Step 4 has something for the person to adjust (the grouping, the playlist setup or the total duration). */
+export const adjustsSeasonings = (recipe: RecipeOfSteps, choices: Choices): boolean => Boolean(recipe.shown.groupingStrategy || recipe.shown.outputMode || showsDuration(recipe.shown, choices.outputMode))
+
 /* ---------- step 3: the base ---------- */
 
 const OPTION = 'px-3 py-2 min-h-[44px] rounded-lg border transition-all duration-200 text-center'
@@ -165,7 +176,7 @@ export function BaseIngredients({ recipe, choices, onChange, recipeChosen = 0 }:
     const choose = (change: Partial<Choices>) => { onChange({ ...choices, ...change }); setPressed(count => count + 1) }
     const { shown } = recipe
     const base = wordedBase(recipe, choices)
-    const range = shown.skip ? skipRangeFor(recipe.skipRange, choices) as SkipRange | null : null
+    const range = skipRangeOf(recipe, choices)
     return (
         <div key={`${recipeChosen}.${pressed}`} className="space-y-5">
             <Ready kind="ingredients" title={t('ui.recipe.ready.ingredients')} chips={baseChips(recipe, choices)} />
@@ -223,7 +234,7 @@ export function Seasonings({ recipe, choices, onChange, recipeChosen = 0 }: Step
     const choose = (change: Partial<Choices>) => { onChange({ ...choices, ...change }); setPressed(count => count + 1) }
     const { shown } = recipe
     const duration = showsDuration(shown, choices.outputMode)
-    const none = !shown.groupingStrategy && !shown.outputMode && !duration
+    const none = !adjustsSeasonings(recipe, choices)
     return (
         <div key={`${recipeChosen}.${pressed}`} className="space-y-5">
             <Ready kind="seasonings" title={t('ui.recipe.ready.seasonings')} chips={[lengthChip(recipe)]} />

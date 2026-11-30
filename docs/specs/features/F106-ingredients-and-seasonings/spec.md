@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: In Progress
 lane: standard
 solution_type: feature
 imports: ["[[S-74-grow-and-manage-the-blend-algorithms-from-the-cms]]"]
@@ -18,6 +18,7 @@ planned_for: "[[ROADMAP#^REL-41]]"
 - [REQ-03] O texto de cada pergunta segue a fonte e a prioridade da receita (as mais ou as menos populares, as mais ou as pior avaliadas, as do seu ranking), sem «Top» numa receita do fim; o valor de partida de um ingrediente segue o bloco da receita · fixes S-74
 - [REQ-04] O painel de gerar de novo, na tela de playlists, faz as mesmas perguntas da tela de Mistura, com as palavras do MJRP e nos mesmos dois grupos (Ingredientes e Temperos), sem «Top» numa receita do fim; o que ele faz não muda, só os rótulos e o agrupamento · fixes S-74
 - [REQ-05] O site carrega a fonte Syne no peso 600, para o texto pedido em 600 sair em 600 (antes saía em 700); com ele, as fichas de «Ingredientes já prontos:» voltam ao respiro do protótipo aprovado, desde que as quatro caibam numa linha a 1280 · fixes S-74
+- [REQ-06] Na tela de Mistura, o passo 4 «Tempere!» fica travado (como os passos anteriores ficam até o anterior ser concluído) até a pessoa terminar o passo 3: no fim do passo 3, o botão «Tempere!» libera o passo 4 e leva o foco ao título dele. Numa receita sem nada para ajustar no passo 3 (todos os ingredientes «já prontos»), o passo 4 abre sozinho, sem botão. «Misture!» abre junto com o passo 4. Trocar de receita trava o passo 4 de novo. A faixa de progresso conta os cinco passos e avança conforme eles abrem · fixes S-74
 
 ## Notas da rodada de protótipo (2026-11-30)
 Protótipo e comparador em `design/proposals/f106-ingredients-and-seasonings/` (`compare.html`); a descrição está em `docs/specs/info-arch.md` § Ingredientes e temperos, a regra «base e ajuste» (F106). Duas instruções do MJRP no meio da rodada mudam o que os requisitos pedem; ficam aqui com as palavras dele, para a escrita dos requisitos:
@@ -36,3 +37,4 @@ A v2 está no mesmo comparador; a descrição, em `docs/specs/info-arch.md` § I
 Duas escolhas que a construção e a reconferência visual deixaram para o MJRP, e o que ele respondeu:
 - **O painel de gerar de novo (REQ-04).** A pergunta: levar as seis perguntas e os dois grupos também para o painel de gerar de novo, na tela de playlists? Ele: «Sim, levar».
 - **O peso 600 da Syne (REQ-05).** A pergunta: carregar o peso 600 da fonte Syne no site, para as fichas e as perguntas ficarem como no protótipo aprovado? Ele: «Sim, carregar».
+- **O passo 4 só depois dos ingredientes (REQ-06).** O relato dele: «os passos só são liberados quando você completa o passo anterior, e o progresso não está seguindo isso, e o Tempere está aparecendo junto com o ingrediente; só liberar quando terminar os ingredientes». A solução proposta, um botão com o nome do passo seguinte no fim do passo 3; ele: «sim, segue com o botão Tempere!». Uma leitura feita na construção, para ele confirmar: «Misture!» abre junto com o passo 4, sem um segundo botão (os temperos são opcionais); na faixa, o passo 4 é o atual enquanto há tempero para ajustar, e «Misture!» passa a ser o atual quando não há ou enquanto a mistura roda.

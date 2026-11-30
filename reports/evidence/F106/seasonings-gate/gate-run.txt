@@ -1,0 +1,49 @@
+PASS chromium-1280 a series and no recipe: five marks, the faixa at 2, no button — {"marks":5,"current":2,"currentLabel":"Receita","button":null,"seasoningsLo
+PASS chromium-1280 step 3 to adjust: a real button «Tempere!» at the foot of step 3, 44 px tall or more — {"tag":"BUTTON","type":"button","text":"Tempere!",
+PASS chromium-1280 step 4 and «Misture!» locked, no control of step 4, no «Misture!» button — {"marks":5,"current":3,"currentLabel":"Ingredientes","button
+PASS chromium-1280 the faixa at 3 («Ingredientes») — 3 Ingredientes
+PASS chromium-1280 «Tempere!» by Enter: the button leaves, step 4 open with its controls, «Misture!» open — {"marks":5,"current":4,"currentLabel":"Tempero
+PASS chromium-1280 the focus is on the title of step 4, and the title is on the screen — the title of step 4 inView true
+PASS chromium-1280 the faixa at 4 («Temperos») — 4 Temperos
+PASS chromium-1280 another recipe: step 4 locked again, the button back, the faixa at 3 — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag"
+PASS chromium-1280 every ingredient ready («As menos ouvidas»): no button, step 4 open by itself, the faixa at 4 — {"marks":5,"current":4,"currentLabel":"Te
+PASS chromium-1280 no sideways scroll — 0,0,0,0
+PASS chromium-1280 no console error
+PASS chromium-390 a series and no recipe: five marks, the faixa at 2, no button — {"marks":5,"current":2,"currentLabel":"Receita","button":null,"seasoningsLoc
+PASS chromium-390 step 3 to adjust: a real button «Tempere!» at the foot of step 3, 44 px tall or more — {"tag":"BUTTON","type":"button","text":"Tempere!","
+PASS chromium-390 step 4 and «Misture!» locked, no control of step 4, no «Misture!» button — {"marks":5,"current":3,"currentLabel":"Ingredientes","button"
+PASS chromium-390 the faixa at 3 («Ingredientes») — 3 Ingredientes
+PASS chromium-390 the bar of the phone waits: off, «Passo 3 de 5» — {"note":"Passo 3 de 5: conclua os ingredientes","off":true}
+PASS chromium-390 «Tempere!» by Enter: the button leaves, step 4 open with its controls, «Misture!» open — {"marks":5,"current":4,"currentLabel":"Temperos
+PASS chromium-390 the focus is on the title of step 4, and the title is on the screen — the title of step 4 inView true
+PASS chromium-390 the faixa at 4 («Temperos») — 4 Temperos
+PASS chromium-390 the bar of the phone is ready — {"note":"Top Faixas por Popularidade no Spotify · 60 min","off":false}
+PASS chromium-390 another recipe: step 4 locked again, the button back, the faixa at 3 — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":
+PASS chromium-390 every ingredient ready («As menos ouvidas»): no button, step 4 open by itself, the faixa at 4 — {"marks":5,"current":4,"currentLabel":"Tem
+PASS chromium-390 no sideways scroll — 0,0,0,0
+PASS chromium-390 no console error
+PASS webkit-1280 a series and no recipe: five marks, the faixa at 2, no button — {"marks":5,"current":2,"currentLabel":"Receita","button":null,"seasoningsLock
+PASS webkit-1280 step 3 to adjust: a real button «Tempere!» at the foot of step 3, 44 px tall or more — {"tag":"BUTTON","type":"button","text":"Tempere!","w
+PASS webkit-1280 step 4 and «Misture!» locked, no control of step 4, no «Misture!» button — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":
+PASS webkit-1280 the faixa at 3 («Ingredientes») — 3 Ingredientes
+PASS webkit-1280 «Tempere!» by Enter: the button leaves, step 4 open with its controls, «Misture!» open — {"marks":5,"current":4,"currentLabel":"Temperos"
+PASS webkit-1280 the focus is on the title of step 4, and the title is on the screen — the title of step 4 inView true
+PASS webkit-1280 the faixa at 4 («Temperos») — 4 Temperos
+PASS webkit-1280 another recipe: step 4 locked again, the button back, the faixa at 3 — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"
+PASS webkit-1280 every ingredient ready («As menos ouvidas»): no button, step 4 open by itself, the faixa at 4 — {"marks":5,"current":4,"currentLabel":"Temp
+PASS webkit-1280 no sideways scroll — 0,0,0,0
+PASS webkit-1280 no console error
+PASS webkit-390 a series and no recipe: five marks, the faixa at 2, no button — {"marks":5,"current":2,"currentLabel":"Receita","button":null,"seasoningsLocke
+PASS webkit-390 step 3 to adjust: a real button «Tempere!» at the foot of step 3, 44 px tall or more — {"tag":"BUTTON","type":"button","text":"Tempere!","w"
+PASS webkit-390 step 4 and «Misture!» locked, no control of step 4, no «Misture!» button — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{
+PASS webkit-390 the faixa at 3 («Ingredientes») — 3 Ingredientes
+PASS webkit-390 the bar of the phone waits: off, «Passo 3 de 5» — {"note":"Passo 3 de 5: conclua os ingredientes","off":true}
+PASS webkit-390 «Tempere!» by Enter: the button leaves, step 4 open with its controls, «Misture!» open — {"marks":5,"current":4,"currentLabel":"Temperos",
+PASS webkit-390 the focus is on the title of step 4, and the title is on the screen — the title of step 4 inView true
+PASS webkit-390 the faixa at 4 («Temperos») — 4 Temperos
+PASS webkit-390 the bar of the phone is ready — {"note":"Top Faixas por Popularidade no Spotify · 60 min","off":false}
+PASS webkit-390 another recipe: step 4 locked again, the button back, the faixa at 3 — {"marks":5,"current":3,"currentLabel":"Ingredientes","button":{"tag":"B
+PASS webkit-390 every ingredient ready («As menos ouvidas»): no button, step 4 open by itself, the faixa at 4 — {"marks":5,"current":4,"currentLabel":"Tempe
+PASS webkit-390 no sideways scroll — 0,0,0,0
+PASS webkit-390 no console error
+48 of 48

@@ -127,7 +127,12 @@ describe('Blend on the phone (F76, REQ-10)', () => {
         expect($<HTMLButtonElement>('#blend-bar-btn')!.disabled).toBe(true)
         expect($('#blend-phone-bar')!.textContent).toContain('Step 2 of 5: choose a recipe')
 
+        // F106 (REQ-06): the bar waits with the last step until step 3 is ended with the button at its foot
         await click(document.querySelector<HTMLElement>('.blend-recipe-card')!)
+        expect($<HTMLButtonElement>('#blend-bar-btn')!.disabled).toBe(true)
+        expect($('#blend-phone-bar')!.textContent).toContain('Step 3 of 5: finish the ingredients')
+
+        await click($('#blend-season-btn')!)
         expect($<HTMLButtonElement>('#blend-bar-btn')!.disabled).toBe(false)
         expect($('#blend-phone-bar')!.textContent).toContain('60 min')
     })
@@ -135,6 +140,7 @@ describe('Blend on the phone (F76, REQ-10)', () => {
     it('the bar\'s button takes the same path as the computer\'s', async () => {
         await open(true, { seriesId: 's2' })
         await click(document.querySelector<HTMLElement>('.blend-recipe-card')!)
+        await click($('#blend-season-btn')!)
 
         await click($('#blend-bar-btn')!)
         await act(async () => { await flush() })

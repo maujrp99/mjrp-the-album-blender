@@ -1,0 +1,376 @@
+{
+ "chromium-1280": {
+  "series": {
+   "marks": 5,
+   "current": 2,
+   "currentLabel": "Receita",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "h1#",
+   "titleInView": false,
+   "bar": null,
+   "sideways": 0
+  },
+  "waiting": {
+   "marks": 5,
+   "current": 3,
+   "currentLabel": "Ingredientes",
+   "button": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "Tempere!",
+    "w": 160,
+    "h": 50,
+    "inStep3": true
+   },
+   "seasoningsLocked": true,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "h1#",
+   "titleInView": false,
+   "bar": null,
+   "sideways": 0
+  },
+  "open": {
+   "marks": 5,
+   "current": 4,
+   "currentLabel": "Temperos",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 3,
+   "blendLocked": false,
+   "generate": true,
+   "focus": "the title of step 4",
+   "titleInView": true,
+   "bar": null,
+   "sideways": 0
+  },
+  "anotherRecipe": {
+   "marks": 5,
+   "current": 3,
+   "currentLabel": "Ingredientes",
+   "button": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "Tempere!",
+    "w": 160,
+    "h": 50,
+    "inStep3": true
+   },
+   "seasoningsLocked": true,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "body#",
+   "titleInView": false,
+   "bar": null,
+   "sideways": 0
+  },
+  "allReady": {
+   "marks": 5,
+   "current": 4,
+   "currentLabel": "Temperos",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 3,
+   "blendLocked": false,
+   "generate": true,
+   "focus": "body#",
+   "titleInView": false,
+   "bar": null,
+   "sideways": 0
+  }
+ },
+ "chromium-390": {
+  "series": {
+   "marks": 5,
+   "current": 2,
+   "currentLabel": "Receita",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "h1#",
+   "titleInView": false,
+   "bar": {
+    "note": "Passo 2 de 5: escolha uma receita",
+    "off": true
+   },
+   "sideways": 0
+  },
+  "waiting": {
+   "marks": 5,
+   "current": 3,
+   "currentLabel": "Ingredientes",
+   "button": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "Tempere!",
+    "w": 160,
+    "h": 50,
+    "inStep3": true
+   },
+   "seasoningsLocked": true,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "h1#",
+   "titleInView": false,
+   "bar": {
+    "note": "Passo 3 de 5: conclua os ingredientes",
+    "off": true
+   },
+   "sideways": 0
+  },
+  "open": {
+   "marks": 5,
+   "current": 4,
+   "currentLabel": "Temperos",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 3,
+   "blendLocked": false,
+   "generate": false,
+   "focus": "the title of step 4",
+   "titleInView": true,
+   "bar": {
+    "note": "Top Faixas por Popularidade no Spotify · 60 min",
+    "off": false
+   },
+   "sideways": 0
+  },
+  "anotherRecipe": {
+   "marks": 5,
+   "current": 3,
+   "currentLabel": "Ingredientes",
+   "button": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "Tempere!",
+    "w": 160,
+    "h": 50,
+    "inStep3": true
+   },
+   "seasoningsLocked": true,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "body#",
+   "titleInView": false,
+   "bar": {
+    "note": "Passo 3 de 5: conclua os ingredientes",
+    "off": true
+   },
+   "sideways": 0
+  },
+  "allReady": {
+   "marks": 5,
+   "current": 4,
+   "currentLabel": "Temperos",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 3,
+   "blendLocked": false,
+   "generate": false,
+   "focus": "body#",
+   "titleInView": false,
+   "bar": {
+    "note": "As menos ouvidas · 60 min",
+    "off": false
+   },
+   "sideways": 0
+  }
+ },
+ "webkit-1280": {
+  "series": {
+   "marks": 5,
+   "current": 2,
+   "currentLabel": "Receita",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "h1#",
+   "titleInView": false,
+   "bar": null,
+   "sideways": 0
+  },
+  "waiting": {
+   "marks": 5,
+   "current": 3,
+   "currentLabel": "Ingredientes",
+   "button": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "Tempere!",
+    "w": 160,
+    "h": 50,
+    "inStep3": true
+   },
+   "seasoningsLocked": true,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "h1#",
+   "titleInView": false,
+   "bar": null,
+   "sideways": 0
+  },
+  "open": {
+   "marks": 5,
+   "current": 4,
+   "currentLabel": "Temperos",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 3,
+   "blendLocked": false,
+   "generate": true,
+   "focus": "the title of step 4",
+   "titleInView": true,
+   "bar": null,
+   "sideways": 0
+  },
+  "anotherRecipe": {
+   "marks": 5,
+   "current": 3,
+   "currentLabel": "Ingredientes",
+   "button": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "Tempere!",
+    "w": 160,
+    "h": 50,
+    "inStep3": true
+   },
+   "seasoningsLocked": true,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "body#",
+   "titleInView": false,
+   "bar": null,
+   "sideways": 0
+  },
+  "allReady": {
+   "marks": 5,
+   "current": 4,
+   "currentLabel": "Temperos",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 3,
+   "blendLocked": false,
+   "generate": true,
+   "focus": "body#",
+   "titleInView": false,
+   "bar": null,
+   "sideways": 0
+  }
+ },
+ "webkit-390": {
+  "series": {
+   "marks": 5,
+   "current": 2,
+   "currentLabel": "Receita",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "h1#",
+   "titleInView": false,
+   "bar": {
+    "note": "Passo 2 de 5: escolha uma receita",
+    "off": true
+   },
+   "sideways": 0
+  },
+  "waiting": {
+   "marks": 5,
+   "current": 3,
+   "currentLabel": "Ingredientes",
+   "button": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "Tempere!",
+    "w": 160,
+    "h": 50,
+    "inStep3": true
+   },
+   "seasoningsLocked": true,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "h1#",
+   "titleInView": false,
+   "bar": {
+    "note": "Passo 3 de 5: conclua os ingredientes",
+    "off": true
+   },
+   "sideways": 0
+  },
+  "open": {
+   "marks": 5,
+   "current": 4,
+   "currentLabel": "Temperos",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 3,
+   "blendLocked": false,
+   "generate": false,
+   "focus": "the title of step 4",
+   "titleInView": true,
+   "bar": {
+    "note": "Top Faixas por Popularidade no Spotify · 60 min",
+    "off": false
+   },
+   "sideways": 0
+  },
+  "anotherRecipe": {
+   "marks": 5,
+   "current": 3,
+   "currentLabel": "Ingredientes",
+   "button": {
+    "tag": "BUTTON",
+    "type": "button",
+    "text": "Tempere!",
+    "w": 160,
+    "h": 50,
+    "inStep3": true
+   },
+   "seasoningsLocked": true,
+   "seasoningControls": 0,
+   "blendLocked": true,
+   "generate": false,
+   "focus": "body#",
+   "titleInView": false,
+   "bar": {
+    "note": "Passo 3 de 5: conclua os ingredientes",
+    "off": true
+   },
+   "sideways": 0
+  },
+  "allReady": {
+   "marks": 5,
+   "current": 4,
+   "currentLabel": "Temperos",
+   "button": null,
+   "seasoningsLocked": false,
+   "seasoningControls": 3,
+   "blendLocked": false,
+   "generate": false,
+   "focus": "body#",
+   "titleInView": false,
+   "bar": {
+    "note": "As menos ouvidas · 60 min",
+    "off": false
+   },
+   "sideways": 0
+  }
+ }
+}
