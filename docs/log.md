@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 18:24] fix — «Configurar» loses three explanatory texts
+**Branch:** main
+
+MJRP, with prints of «A base e os ajustes: o que a pessoa vê…», the «Como ler: marcado…» box and «Receita do código: o que ela escolhe não muda aqui…»: «remove do código, clutter de info». The sentence under the recipe tabs (every tab), the reading guide of «Configurar» and the code-recipe hint leave the screen; tests follow. Small change, straight on main, no judge.
+
 ## [2026-11-30 18:13] decision — F106 to production; the regenerate panel gets his questions; Syne 600 loads site-wide
 **Branch:** main
 

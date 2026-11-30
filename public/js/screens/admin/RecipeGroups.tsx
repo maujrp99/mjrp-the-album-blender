@@ -108,7 +108,6 @@ export function GroupPanel({ id, tab, changed, shown, inBuilder = false, childre
     return (
         <div className="rcp-tabp" role="tabpanel" id={panelId(id)} aria-labelledby={tabId(id, tab)} data-group={tab}>
             <div className="rcp-tabh">
-                <p className="rcp-tabsay">{t(`admin.recipes.group.${tab === 'ing' && inBuilder ? 'ingBuilderSay' : `${tab}Say`}`)}</p>
                 <div className="rcp-marks">
                     {shown !== undefined && <span className="ak-badge" data-mark="shown">{t('admin.recipes.mark.shown', { count: shown, total: INGREDIENTS.length })}</span>}
                     {changed && <span className="ak-badge accent" data-mark="changed">{t('admin.recipes.mark.changed')}</span>}

@@ -175,7 +175,7 @@ export const shownCount = (id: string, recipe: RecipeDraft, of: readonly Ingredi
 const OF_BASE: readonly Ingredient[] = ['rankingType', 'skip', 'trackCount']
 const OF_SEASONINGS: readonly Ingredient[] = ['groupingStrategy', 'outputMode', 'duration']
 
-/** The inside of «Ingredientes» for a recipe of the list: how to read it, the two groups of four questions, and the blocks (or why there are none). */
+/** The inside of «Ingredientes» for a recipe of the list (no reading guide: MJRP, 2026-11-30, «clutter de info»): the two groups of four questions, and the blocks (or why there are none). */
 export function Ingredients({ recipes, id }: { recipes: Recipes; id: string }) {
     const recipe = recipes.draft.recipes[id]
     const locks = INGREDIENTS.some((ingredient) => ingredientBlocked(ingredient, id))
@@ -183,7 +183,6 @@ export function Ingredients({ recipes, id }: { recipes: Recipes; id: string }) {
     const row = (ingredient: Ingredient) => <IngredientRow key={ingredient} id={id} ingredient={ingredient} recipe={recipe} onChange={(change) => recipes.change(id, change)} />
     return (
         <>
-            <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.config.how')}</p>
             {locks && <p className="rcp-lockn" data-lock-note><Padlock /><span>{t('admin.recipes.config.lockNote')}</span></p>}
             <div className="rcp-sgs two" role="group" aria-label={t('admin.recipes.config.ingredients')}>
                 <Subgroup id={id} kind="ing" seen={shownCount(id, recipe, OF_BASE)}>
@@ -207,7 +206,7 @@ export function Ingredients({ recipes, id }: { recipes: Recipes; id: string }) {
                         <div><button type="button" className="ak-btn" data-act="edit-blocks" onClick={() => recipes.build({ from: 'edit', id })}>{t('admin.recipes.config.editBlocks')}</button></div>
                     </div>
                 )
-                : <p className="ak-hint">{t('admin.recipes.config.codeRecipe')}</p>}
+                : null}
         </>
     )
 }

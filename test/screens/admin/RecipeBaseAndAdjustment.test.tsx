@@ -76,7 +76,7 @@ describe('REQ-02, REQ-03: «Configurar», the two groups inside the tab «Ingred
         await configure('top-n-popular')
         // the tab keeps its name
         expect(all('[data-config] [role="tab"]').map((tab) => tab.textContent)).toEqual(['Ingredientes', 'Texto e aparência'])
-        expect(text('.rcp-tabsay')).toBe('A base e os ajustes: o que a pessoa vê na tela de Mistura, e onde cada um começa.')
+        expect(text('.rcp-tabsay')).toBe('') // the sentence under the tabs is gone (MJRP, 2026-11-30: «clutter de info»)
         expect(all('[data-subgroup] h2').map((title) => title.textContent)).toEqual(['Ingredientes', 'Temperos'])
         expect(all('[data-subgroup] .rcp-sgh p').map((line) => line.textContent)).toEqual(['A base: as quatro perguntas que toda receita responde.', 'Os ajustes opcionais: quatro, e nenhum é obrigatório.'])
         expect(all('[data-subgroup]').map((group) => document.getElementById(group.getAttribute('aria-labelledby')!)?.textContent)).toEqual(['Ingredientes', 'Temperos'])

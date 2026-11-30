@@ -47,8 +47,8 @@ describe('«Configure»: the two tabs of a recipe of the list', () => {
         const panel = app.querySelector('[role="tabpanel"]')!
         expect(panel.getAttribute('aria-labelledby')).toBe(tab('ing').id)
         expect(tab('ing').getAttribute('aria-controls')).toBe(panel.id)
-        expect(text('.rcp-tabsay')).toBe('The base and the adjustments: what the person sees on the Blend screen, and where each one starts.')
-        expect(text('.rcp-pvguide')).toContain('How to read: checked, the person sees the question')
+        expect(text('.rcp-tabsay')).toBe('') // the sentence under the tabs is gone (MJRP, 2026-11-30: «clutter de info»)
+        expect(text('.rcp-pvguide')).not.toContain('checked, the person sees the question') // no reading guide in «Configurar» (MJRP: «clutter de info»)
         // F106: the six ingredients stand in the two groups of the rule «base e ajuste»
         expect(panel.querySelectorAll('.rcp-sgs.two [data-ingredient]')).toHaveLength(6)
         expect(panel.querySelector('.rcp-sgs')?.getAttribute('role')).toBe('group')
@@ -58,7 +58,7 @@ describe('«Configure»: the two tabs of a recipe of the list', () => {
         expect(panel.querySelector('[data-lock-note]')).toBeNull()
         expect(panel.querySelector('[data-over-block]')).toBeNull()
         expect(panel.querySelector('[data-act="edit-blocks"]')).toBeNull()
-        expect(panel.textContent).toContain('A recipe of the code')
+        expect(panel.textContent).not.toContain('A recipe of the code') // the code-recipe hint is gone (MJRP, 2026-11-30: «clutter de info»)
         // nothing of the other group is on the page, and nothing is marked
         expect(panel.querySelector('[data-field]')).toBeNull()
         expect(app.querySelector('[data-mark="changed"], [data-mark="errors"]')).toBeNull()
@@ -72,7 +72,7 @@ describe('«Configure»: the two tabs of a recipe of the list', () => {
         expect([tab('ing').tabIndex, tab('txt').tabIndex]).toEqual([-1, 0])
         const panel = app.querySelector('[role="tabpanel"]')!
         expect(panel.getAttribute('aria-labelledby')).toBe(tab('txt').id)
-        expect(text('.rcp-tabsay')).toBe('What the recipe is called and looks like, in Portuguese and in English.')
+        expect(text('.rcp-tabsay')).toBe('') // the sentence under the tabs is gone (MJRP, 2026-11-30: «clutter de info»)
         expect([...panel.querySelectorAll('[data-field]')].map((field) => field.getAttribute('data-field'))).toEqual(['name.pt', 'description.pt', 'badge.pt', 'name.en', 'description.en', 'badge.en'])
         expect(panel.querySelectorAll('[data-color]')).toHaveLength(14)
         expect(panel.querySelectorAll('[data-icon]')).toHaveLength(11)
@@ -242,7 +242,7 @@ describe('the builder of a recipe of blocks, in the two tabs', () => {
         expect(document.activeElement).toBe(builder.querySelector('h1'))
         expect([...builder.querySelectorAll('[role="tab"]')].map((tab) => tab.textContent)).toEqual(['Ingredients · the blocks', 'Text and look'])
         expect(selected()).toBe('ing')
-        expect(text('.rcp-tabsay')).toBe('The blocks of the recipe: the base first, the adjustments after.')
+        expect(text('.rcp-tabsay')).toBe('') // the sentence under the tabs is gone (MJRP, 2026-11-30: «clutter de info»)
         expect([...builder.querySelectorAll('[data-block]')].map((block) => block.getAttribute('data-block'))).toEqual(['1', '2', '3', '4', '5', '6'])
         expect(builder.querySelector('.rcp-fixed')).not.toBeNull()
         expect(builder.querySelector('.rcp-bcols [data-preview="series"] .rcp-pvlist')).not.toBeNull()
@@ -333,7 +333,7 @@ describe('in Portuguese', () => {
         expect([...app.querySelectorAll('[role="tab"]')].map((one) => one.textContent)).toEqual(['Ingredientes', 'Texto e aparência'])
         expect(app.querySelector('[role="tablist"]')?.getAttribute('aria-label')).toBe('Grupos da receita')
         expect(text('[data-mark="shown"]')).toMatch(/^\d de 6 à vista$/)
-        expect(text('.rcp-pvguide')).toBe('Como ler: marcado, a pessoa vê a pergunta na tela de Mistura (os Ingredientes no passo 3, os Temperos no passo 4) e ajusta; a caixa ao lado é onde ela começa. Desmarcado, a receita decide sozinha. «A receita decide» marca o que só muda nos blocos.')
+        expect(text('.rcp-pvguide')).not.toContain('marcado, a pessoa vê a pergunta') // no reading guide in «Configurar» (MJRP: «clutter de info»)
         expect(text('[data-lock-note]')).toBe('Só esta receita mantém travas: o ingrediente travado, ela decide sozinha. Nas outras, tudo se liga.')
         expect(text('small.lock')).toBe('travado nesta receita: ela não pula faixas')
         await click('[data-tab="txt"]')
