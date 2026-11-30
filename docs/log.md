@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:16] design — F106: the seasonings step is «Tempere!»
+**Branch:** main
+
+MJRP: «"Ajuste os Seus Temperos". => "Tempere!"». The title of step 4 on the Blend screen is his word (unmarked) in the three Blend files, the generator and info-arch; a small text fix, same version.
+
 ## [2026-11-30 15:03] step — F106: design round 1, ingredients and seasonings on the Blend screen and in the Panel, with the UX critique
 **Branch:** claude/f106-ingredients-and-seasonings-prototype
 

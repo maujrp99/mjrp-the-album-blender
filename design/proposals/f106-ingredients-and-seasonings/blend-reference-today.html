@@ -477,7 +477,7 @@ html:not([data-mode="ref"]) .ig-l{color:#fff;font-weight:600;font-size:15px}
       '<section class="glass">' + heading('disc', esc(T('blend.step1.title')), 1) + '<div class="srs">' + icon('disc') + '<span><b>' + SERIES + '</b><small>' + D.series.length + ' álbuns · série de exemplo</small></span></div></section>' +
       '<section class="glass">' + heading('file', esc(T('blend.step2.title')), 2) + cards() + '</section>' +
       '<section class="glass" id="step3">' + heading('list', esc(T('blend.step3.title')), 3) + (NEW ? stepIngredients(recipe) : ingredientsToday(recipe)) + '</section>' +
-      (NEW ? '<section class="glass" id="step4">' + heading('layers', P('Ajuste os Seus Temperos'), 4) + stepSeasonings(recipe) + '</section>' : '') +
+      (NEW ? '<section class="glass" id="step4">' + heading('layers', 'Tempere!', 4) + stepSeasonings(recipe) + '</section>' : '') +
       '<section class="glass go">' + heading('sparkles', esc(T('blend.step4.title')), NEW ? 5 : 4) + '<p class="sum">' + esc(T('blend.summary.using')) + ' <b>' + esc(recipe.name) + '</b> ' + esc(T('blend.summary.on')) + ' <b>' + SERIES + '</b> ' + esc(settings) + '</p>' +
       '<button type="button" class="go-btn" data-do="go">' + esc(T(mode === 'multiple' ? 'blend.generate.multiple' : 'blend.generate.one')) + '</button></section></main>' +
       '<div class="bar"><p>' + esc(note) + '</p><button type="button" data-do="go">' + esc(T('blend.bar.button')) + '</button></div>'
