@@ -7,7 +7,7 @@ status: firme
 atualizado: 2026-11-01
 fontes: []
 ---
-<!-- kernel do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 # Termos — o glossário
 
@@ -242,6 +242,7 @@ está na última seção, separado de propósito.
 | **[O doctor](doctor.md)** | O **doctor** é o sensor do harness: um script que lê a instância e devolve verde, amarelo ou vermelho por critério nomeado. |
 | **O mapa de artefatos do PDLC** | O **mapa de artefatos** diz, para cada arquivo que o PDLC gera, **onde mora**, **quem o cria**, **em que etapa**, **quando a via padrão e a via rápida o atualizam** e **se o passo retroativo da via rápida o cobra** ([[pdlc-loops]] § 2.1): **■ entra**, **◩ só se** a feature mexeu no que ele descreve, ou **□ não entra**. |
 | **Opções para construir agentes — as quatro abordagens** | Existem **quatro caminhos** para construir um agente de IA hoje, e eles variam num único eixo central: quanto de infraestrutura, loop de execução e orquestração você **possui** versus quanto o provedor **cuida para você**. |
+| **Os cenários de atualização do board** | O **mapa dos cenários de atualização do board** é a lista de todos os eventos que devem mudar um card: o MJRP arrasta, a sessão começa, some ou entrega, a etapa avança, o juiz avalia, o trem junta, a issue é aberta ou consertada, o serviço relê. |
 | **Os grafos do harness** | Os **grafos do harness** são as estruturas de nós e arestas que o harness usa para ligar o que faz: requisitos, páginas, skills, artefatos, sensores, checagens, estados do board e papéis. |
 | **[PDLC em loops — Intake, Discovery, Design, Delivery, Release, Learn](pdlc-loops.md)** | O **PDLC do MJRP** é uma **fundação** e **cinco loops** — **Discovery** (o que construir), **Design** (como a tela e a descrição dela ficam), **Delivery** (construir certo), **Release** (a versão chega a quem usa) e **Learn** (deu certo?) — alimentados por uma porta de entrada única, o **Intake**, que põe cada demanda numa de duas **vias** (a **padrão** e a **rápida**, que comprime a Discovery e o Design, não os pula). |
 | **[Perfis de projeto](project-profiles.md)** | **Perfil** é o que o projeto **entrega**, e é o que o campo `profile:` do contrato declara: `code-app` (software), `content` (vault, dossiê, pipeline editorial) ou `meta` (o próprio harness). |

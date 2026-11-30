@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 board_move.py - the one way a work item changes state on the board (F275, UAT-592): it checks the passage on the single graph
 (`board_states.json`) and records it; the board draws only what this recorded (the Jira principle: the state changes by an
@@ -14,7 +14,8 @@ explicit move, never by a guess from the spec, the tasks, the branch or the cloc
   python3 mjrp-scripts/board_move.py stage <item> <etapa> [--evidence <commit|caminho>] [--order "..."]
                                                          the stage of the cycle (lote 1b): Backlog → Explorar → Enquadrar → Desenhar →
                                                          Pronto para construir for a story; especificar → … → deploy for a feature
-  python3 mjrp-scripts/board_move.py committed [<commit>] the post-commit: the MJRP's stamp, and the stage the commit closed
+  python3 mjrp-scripts/board_move.py committed [<commit>] the post-commit: the MJRP's stamp, the stage the commit closed, and the
+                                                         closing it put on `main` («Pronto para UAT» → «Encerrado»)
   python3 mjrp-scripts/board_move.py seed-moves <lista> [--dry-run]
                                                          once, after the seed: the moves the MJRP checked for the items whose Discovery
                                                          already moved (`- S-164 → draw — o porquê`)
@@ -285,17 +286,23 @@ class Board:
         append(self.path, event, expect=frm)
         return event
 
-    def closes(self, item):
-        """Whether the feature closes without the MJRP's acceptance, by the kernel's own rule, read from its spec on this checkout."""
+    def closes(self, item, ref=None):
+        """Whether the feature closes without the MJRP's acceptance, by the kernel's own rule, read from its spec on this checkout,
+        or, with `ref`, from the Done spec and the issue register that commit holds (an edit nobody committed closes nothing)."""
         folder = features_of(self.top, self.rel).get(item)
         if folder is None:
             return False
+        spec = f"{'' if self.rel == '.' else self.rel + '/'}{FEATURES}/{folder}/spec.md"
         try:
-            fields = _fm.parse((Path(self.top) / self.rel / FEATURES / folder / "spec.md").read_text(encoding="utf-8")) or {}
+            text = show_at(self.top, ref, spec) if ref else (Path(self.top) / spec).read_text(encoding="utf-8")
         except OSError:
             return False
+        fields = _fm.parse(text) or {}
+        if ref and str(fields.get("status") or "").strip().casefold() != "done":
+            return False
         story_statuses(self.top, self.rel)  # reads the stories' points_to the closure rule needs
-        return closed_by_machine(fields, issue_oks(self.top, self.rel), str(Path(self.top) / self.rel / "docs/specs/requirements"))
+        return closed_by_machine(fields, issue_oks(self.top, self.rel, ref),
+                                 str(Path(self.top) / self.rel / "docs/specs/requirements"))
 
 
 def project_at(top, root):
@@ -564,6 +571,52 @@ def on_merged(root, branch):
         out += step(root, fid, at_work_first(root, fid, ["awaiting_merge", target]), f"o trem juntou {branch} na `main`",
                     by="merge_train")
         out += stage_walk(root, fid, [*FEATURE_STAGES, "homologation"], f"o trem juntou {branch} na `main`", by="merge_train")
+    try:
+        out += on_closure(top)
+    except Exception as exc:  # noqa: BLE001 - the passages already recorded are still reported
+        out.append(f"[board_move] o fecho não foi registrado ({type(exc).__name__}: {exc})")
+    return out
+
+
+def on_main(top):
+    got = subprocess.run(["git", "-C", str(top), "symbolic-ref", "--short", "-q", "HEAD"], capture_output=True, text=True, timeout=30)
+    return got.stdout.strip() == "main"
+
+
+def on_closure(root, commit="HEAD"):
+    """UAT-610: the commit that puts on `main` the closing of a feature already in «Pronto para UAT» (the spec's `closed_by:`, or the
+    machine's OK on its issue) records the passage to «Encerrado». Only what the commit touched is judged (against its first parent,
+    so a merge counts for all it brought), and only as the commit holds it."""
+    top = top_of(root)
+    if not on_main(top):
+        return []
+    try:
+        changed = git(top, "diff", "--name-only", f"{commit}^1", commit).split()
+    except NotEvaluable:
+        return []  # the first commit of a repository closes nothing
+    out = []
+    for rel in projects(top):
+        prefix = "" if rel == "." else f"{rel}/"
+        feats = features_of(top, rel)
+        touched = {fid for fid, folder in feats.items() if f"{prefix}{FEATURES}/{folder}/spec.md" in changed}
+        if f"{prefix}docs/specs/uat.md" in changed:
+            before, after = issue_oks(top, rel, f"{commit}^1"), issue_oks(top, rel, commit)
+            moved = {u for u, row in after.items() if before.get(u) != row}
+            for fid, folder in feats.items():
+                fields = _fm.parse(show_at(top, commit, f"{prefix}{FEATURES}/{folder}/spec.md")) or {}
+                if moved & set(listed(fields.get("fixes"))):
+                    touched.add(fid)
+        for fid in sorted(touched):
+            try:
+                board = Board(top, rel)
+                if board.state(fid) != "ready" or not board.closes(fid, ref=commit):
+                    continue
+                got = board.move(fid, "closed", why="o commit pôs o fecho na `main`")
+            except (Refused, NotEvaluable) as exc:
+                out.append(f"[board_move] {fid}: o board não registrou o fecho: {str(exc).splitlines()[0]}")
+                continue
+            if got:
+                out.append(f"[board_move] {fid}: «{label(board.graph, 'ready')}» → «{label(board.graph, 'closed')}»")
     return out
 
 
@@ -792,11 +845,12 @@ def listed_raw(value):
     return [t for t in re.split(r"[,\s]+", str(value or "").strip().strip("[]")) if t]
 
 
-def issue_oks(top, rel):
-    """{UAT-nn: (status, the MJRP's OK cell)} of a project's issue register."""
+def issue_oks(top, rel, ref=None):
+    """{UAT-nn: (status, the MJRP's OK cell)} of a project's issue register, on this checkout or as the commit `ref` holds it."""
     out, cols, by = {}, None, None
+    path = f"{'' if rel == '.' else rel + '/'}docs/specs/uat.md"
     try:
-        text = (Path(top) / rel / "docs/specs/uat.md").read_text(encoding="utf-8")
+        text = show_at(top, ref, path) if ref else (Path(top) / path).read_text(encoding="utf-8")
     except OSError:
         return out
     for line in text.splitlines():
@@ -824,7 +878,7 @@ def accepted_by_others(fields, stories, issues):
 def closed_by_machine(fields, issues, stories_dir=None):
     """A Done feature that closed without the MJRP's acceptance: its `closed_by:` stands by the kernel's own rule of who closes
     (`feature_closure.py`, the reader the board and the requirements graph use), or a fix whose issues all closed, at least one by
-    the machine's OK (the Agent track)."""
+    the machine's OK (the Agent track) and no `needs_human:` mark."""
     try:
         import feature_closure
         stories = [(sid, TARGETS.get((stories_dir, sid))) for sid in listed(fields.get("imports"))]
@@ -835,8 +889,8 @@ def closed_by_machine(fields, issues, stories_dir=None):
     except Exception as exc:  # noqa: BLE001 - no closure rule: only the Agent track's machine OK below, and it is said
         print(f"[board_move] a regra de fecho do kernel não respondeu ({type(exc).__name__}: {exc}); só o OK da máquina conta",
               file=sys.stderr)
-    if str(fields.get("solution_type") or "").strip() != "fix":
-        return False
+    if str(fields.get("solution_type") or "").strip() != "fix" or str(fields.get("needs_human") or "").strip():
+        return False  # a spec marked `needs_human` waits for his eye: the machine's OK never closes it (UAT-610)
     rows = [issues.get(u) for u in listed(fields.get("fixes"))]
     return bool(rows) and all(r is not None and OK_DATE.search(r[1] or "") for r in rows) and any(
         MACHINE_OK.match(r[1] or "") for r in rows)
@@ -1199,7 +1253,7 @@ def merge_commit_branch(top, commit="HEAD"):
 
 
 def cmd_committed(args):
-    """The post-commit: the MJRP's stamp, the stage the commit closed, and the merge the integrator closed by hand (UAT-606: `git commit`
+    """The post-commit: the MJRP's stamp, the stage the commit closed, the closing it put on `main` (UAT-610), and the merge the integrator closed by hand (UAT-606: `git commit`
     after a conflict runs no `post-merge`; the train's own merge runs `on_merged` itself, and both are idempotent)."""
     try:
         merged = merge_commit_branch(top_of(args.root), args.commit)
@@ -1215,6 +1269,11 @@ def cmd_committed(args):
         print(f"[board_move] {e['item']}: «{e.get('from')}» → «{e['to']}» pelo commit carimbado do MJRP")
     for line in on_commit(args.root, args.commit):
         print(line)
+    try:
+        for line in on_closure(args.root, args.commit):
+            print(line)
+    except Exception as exc:  # noqa: BLE001 - the commit is made: the board never undoes it
+        print(f"[board_move] o fecho não foi registrado ({type(exc).__name__}: {exc})")
     return 0
 
 

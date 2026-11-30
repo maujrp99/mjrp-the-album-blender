@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
  "version": 1,
  "about": "O mapa dos hooks (F291, S-245): por hook, o que recusa, avisa, informa ou grava, e a regra do orquestrador que ele garante. O que é verdade sobre o hook (evento, matcher, script, onde roda) é lido do disco por hooks_map.py; aqui só entra o que o disco não diz. Chave: `agent:<script> <arg>` ou `git:<hook>`. O filho pode somar `hooks-catalog.local.json`.",
  "rule_guards": {
@@ -193,7 +193,7 @@
   },
   "git:post-merge": {
    "kind": "records",
-   "does": "Depois de um merge na `main`, lista a feature mesclada que segue aberta (task sem marca, spec fora de `Done`); no filho, sem trem, é o único aviso; nunca falha.",
+   "does": "Depois de um merge na `main`, lista a feature mesclada que segue aberta (task sem marca, spec fora de `Done`; no filho, sem trem, é o único aviso) e grava no board a passagem do merge e o fecho que ele trouxe; nunca falha.",
    "rules": [
     48
    ]
@@ -209,6 +209,13 @@
    "kind": "refuses",
    "does": "Do filho: o envio de código ao `main` passa pela trava do merge; só conteúdo ou outro branch não roda checagem de código.",
    "rules": []
+  },
+  "agent:preview_guard.py": {
+   "kind": "refuses",
+   "does": "Antes de um preview_start: recusa a prévia da sessão de página (worktree com feature no branch ou na reserva), cujo pedido de permissão só a janela dela mostra, e dá a saída; o orquestrador e o Designer passam.",
+   "rules": [
+    31
+   ]
   },
   "agent:machine_load_guard.py": {
    "kind": "refuses",

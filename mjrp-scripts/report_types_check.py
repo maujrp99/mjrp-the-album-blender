@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 report_types_check.py - does every report under `reports/` declare a `type:` from the harness's list? The judge of the
 type half of the `report-names` catalog item (report-names@2, CM-0043).

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 stop_gate.py - the only point in the harness where it can PREVENT, not just warn.
 
@@ -62,7 +62,7 @@ CONFORM_CRITERION = "python3 mjrp-scripts/conformance_check.py . --gaps --pendin
 CONFORM_FILE = ROOT_DIR / ".mjrp" / "conform.json"
 
 # The same areas W4 watches: where an edit matters. Everything else is scratch.
-WATCHED = ("VISION.md", "README.md", "AGENTS.md", "CLAUDE.md", "MEMORY.md", "ROADMAP.md",
+WATCHED = ("VISION.md", "README.md", "AGENTS.md", "MEMORY.md", "ROADMAP.md",
            "PRINCIPLES.md", "HOWTO.md", "docs/", "mjrp-skills/", "mjrp-scripts/",
            ".mjrp-project.yml")
 

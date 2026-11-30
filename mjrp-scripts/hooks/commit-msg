@@ -1,5 +1,5 @@
 #!/bin/sh
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 # commit-msg - every commit brings a new entry in the project log (S-61). Born 2026-10-03/04: commits
 # without a log entry, and decisions that survived a context compaction only in the AI Platform's summary.
 # It runs wherever git runs, so it guards local and cloud sessions alike.
@@ -10,6 +10,12 @@
 # 2026-10-25 (F72, R25): as in pre-commit, a sensor's exit 1 is REPROVOU and anything else (2, or a traceback) is NÃO AVALIOU, with
 # the message that says which; and a missing python3 or sensor is a warning on stderr, never a silent pass.
 ROOT=$(git rev-parse --show-toplevel) || exit 0
+# F385 (CC-ADR-0070): the MJRP's waiver, proven by his Touch ID, for this gate in this repository at this HEAD: passes, spent, said.
+WAIVER="$ROOT/mjrp-scripts/waiver.py"
+if [ -d "$HOME/.mjrp/waivers/granted" ] && [ -f "$WAIVER" ] && command -v python3 >/dev/null 2>&1 \
+   && python3 "$WAIVER" check --gate commit-msg --root "$ROOT"; then
+  exit 0
+fi
 
 # 2026-11-17 (F278, UAT-594): when this hook ends in success the commit is about to be made - leave the one-use ticket that the
 # reference-transaction hook asks for before it lets the `main` move (the tree this commit has, the HEAD and the branch it sits on, the time). Only a commit that

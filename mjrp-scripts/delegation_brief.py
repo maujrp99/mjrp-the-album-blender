@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """delegation_brief.py - the brief of a delegated session, generated (F295, S-245, orchestrator rule 40).
 
 Born from an incident (ADR-0002 asks for one): the orchestrator wrote each brief by hand and each time left something out - the move on the board as the
@@ -98,6 +98,7 @@ def build(item, rel, folder, fields, spec, task="", done="", model="sonnet", eff
         "- A entrada de fechamento no `docs/log.md` (e no do app, se a feature é dele) **depois** do último commit de trabalho, com a hora de Brasília real; o `## Now` do `MEMORY.md` carimbado com ela.",
         f"- `python3 mjrp-scripts/session_lease.py release`, e `python3 mjrp-scripts/merge_train.py session-check .` com 0 pendência.",
         "- Nada de `--no-verify`, nada de contornar trava que recusa: a recusa vai ao orquestrador. Não junta na `main` (é do integrador) e não dá push (é do MJRP).",
+        "- Não abra prévia (`preview_start`) nem pergunte ao MJRP na sua janela: ele não a olha. A tela se confere num navegador sem janela; o que ele precisa ver ou decidir vai ao orquestrador (regra 31).",
         "- A ponta do branch, em **uma linha**, ao orquestrador (`SendMessage`); o resto está nos arquivos.",
     ]
     if kernel:

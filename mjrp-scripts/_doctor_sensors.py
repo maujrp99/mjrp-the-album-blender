@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _doctor_sensors.py - the doctor's checks that RUN the sensors the contract declares, and the visual sensor's
 declaration (A1, A2), with the cache of their results and the fingerprint that says which state of the repository a result
@@ -10,8 +10,12 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import sys
+import tempfile
+import time
 from datetime import datetime
+from pathlib import Path
 
 import _git
 from _run import ShellNeeded, sh
@@ -134,6 +138,52 @@ def _sensor_map_problem(name, spec):
     return None
 
 
+# F341 (S-257): the sensor that runs every selftest and the sensors that declare one of those selftests alone ran the same file twice
+# (~700 s of ~1450 s on 2026-11-29). The aggregate runs first and says, in a file only it is told about, which files it ran and each exit;
+# a lone declaration of one of THOSE files takes that verdict. A file not listed there runs alone: no proof, no verdict (recheck P1-1).
+AGGREGATE = re.compile(r"(?P<py>python3?) (?P<dir>(?:[\w.-]+/)*)run_selftests\.py(?: -j ?\d+)?")
+LONE = re.compile(r"(?P<py>python3?) (?P<path>(?:[\w.-]+/)*[\w-]+_selftest\.py)")
+RESULTS_ENV = "MJRP_SELFTEST_RESULTS"
+
+
+def _command(spec):
+    return str(spec.get("cmd") or "").strip() if isinstance(spec, dict) else str(spec or "").strip()
+
+
+def _ran_as(path):
+    """A selftest's identity in the results: its folder resolved, its own name kept (a link is another file - recheck P2-3)."""
+    return str(path.parent.resolve() / path.name)
+
+
+def covered_sensors(root, sensors):
+    """(the aggregate's name, {sensor: the selftest's identity}) - the lone selftests the aggregate MAY cover: same interpreter, no
+    argument. Only an unfiltered `run_selftests.py` covers; with words, or a command written any other way, everything runs alone."""
+    plain = {name: _command(spec) for name, spec in sensors.items() if not isinstance(spec, dict)}
+    for agg, cmd in plain.items():
+        m = AGGREGATE.fullmatch(cmd)
+        if not m or not (root / m.group("dir") / "run_selftests.py").is_file():
+            continue
+        covered = {}
+        for name, other in plain.items():
+            o = LONE.fullmatch(other)
+            if o and o.group("py") == m.group("py") and (root / o.group("path")).is_file():
+                covered[name] = _ran_as(root / o.group("path"))
+        return agg, covered
+    return None, {}
+
+
+def aggregate_verdicts(code, report):
+    """{resolved path: exit} of a run that reached its end, or None when it does not prove it did (timeout, crash, no report file, a report
+    that disagrees with the exit): then nothing is taken from it and each covered sensor runs alone."""
+    try:
+        ran = json.loads(Path(report).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if code not in (0, 1) or not isinstance(ran, dict) or any(type(c) is not int for c in ran.values()):
+        return None
+    return ran if any(ran.values()) == (code == 1) else None
+
+
 def a1_sensors(root, cfg, rep, skip):
     inc = "o contrato declara {lint, test, build} e nada verifica que rodam; o Albums v0 tem 310 arquivos em produção sem que se saiba se o teste dele roda"
     inc_cache = ("09/09: o `.mjrp/sensors.json` guardava `code: 1` para o sensor do loop enquanto "
@@ -185,7 +235,10 @@ def a1_sensors(root, cfg, rep, skip):
             rep.note("A1", f"{lidos} sensor(es) lidos do registro, no estado atual (--skip-sensors)")
         return
     stage = {}
-    for name, cmd in list(sensors.items()):
+    aggregate, covered = covered_sensors(root, sensors)
+    verdicts, shared, durations = None, 0, {}
+    ordered = sorted(sensors.items(), key=lambda kv: kv[0] != aggregate)   # stable: only the aggregate moves, to the front
+    for name, cmd in ordered:
         if isinstance(cmd, dict):
             if _is_station(name, cmd):
                 stage[name] = cmd
@@ -195,16 +248,37 @@ def a1_sensors(root, cfg, rep, skip):
                 rep.fail("A1", bad, inc_map)
                 continue
             cmd = str(cmd.get("cmd")).strip()
+        limit = sensor_timeout()
+        if verdicts is not None and covered.get(name) in verdicts:
+            code = verdicts[covered[name]]
+            cache[name] = {"code": code, "when": datetime.now().isoformat(timespec="seconds"), "fingerprint": agora,
+                           "v": SENSOR_CACHE_VERSION, "ran_in": aggregate, **({"limit": limit} if code == TIMED_OUT else {})}
+            shared += 1
+            if code == TIMED_OUT:
+                _timed_out(rep, name, limit, inc)
+            elif code != 0:
+                rep.fail("A1", f"sensor '{name}' reprovou (exit {code}) dentro de '{aggregate}': {Path(covered[name]).name}", inc)
+            continue
+        report = None
+        if name == aggregate:
+            report = Path(tempfile.mkdtemp(prefix="doctor-selftests-")) / "results.json"
+            os.environ[RESULTS_ENV] = str(report)
         try:
-            limit = sensor_timeout()
+            started = time.monotonic()
             code, out = sh(cmd, root, limit)
+            durations[name] = time.monotonic() - started
         except ShellNeeded as e:
             # F71 R8: not run, not green. Red (not a quiet «não avaliável»): until R3 is decided that level exits 0, and a
             # sensor that used to run must not turn into one that is silently skipped.
             rep.fail("A1", f"sensor '{name}' não avaliável: o doctor não executa shell do contrato e o comando {e} "
                            f"— vire um script (`python3 mjrp-scripts/x.py`) e declare o script", inc)
             continue
-        cache[name] = {"code": code, "when": datetime.now().isoformat(timespec="seconds"),
+        finally:
+            if report:
+                os.environ.pop(RESULTS_ENV, None)
+                verdicts = aggregate_verdicts(code, report) if name in durations else None
+                shutil.rmtree(report.parent, ignore_errors=True)
+        cache[name] = {"code": code, "when": datetime.now().isoformat(timespec="seconds"), "seconds": round(durations[name], 1),
                        "fingerprint": agora, "v": SENSOR_CACHE_VERSION, **({"limit": limit} if code == TIMED_OUT else {})}
         if code != 0:
             _ci_dump(name, code, out)
@@ -216,7 +290,11 @@ def a1_sensors(root, cfg, rep, skip):
             rep.fail("A1", f"sensor '{name}' reprovou (exit {code}): {out.splitlines()[-1][:120] if out else ''}", inc)
     cache_file.parent.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(json.dumps(cache, indent=2, ensure_ascii=False))
+    slow = sorted(durations.items(), key=lambda kv: -kv[1])[:5]
+    if slow:
+        rep.note("A1", "mais demorados: " + " · ".join(f"{n} {t:.0f} s" for n, t in slow) + f" (o tempo de cada um em {SENSOR_CACHE})")
     rep.note("A1", f"{len(sensors) - len(stage)} sensor(es) executados"
+                   + (f" · {shared} deles dentro de '{aggregate}', uma vez só" if shared else "")
                    + (f" · {len(stage)} de etapa, fora desta passada ({', '.join(sorted(stage))}: when: pre-merge)"
                       if stage else ""))
 

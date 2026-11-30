@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """visual_gate.py -- a screen feature is merged with the independent visual recheck's report: evaluated, with no P0.
 
 Born 2026-10-12 (ADR-0017 of the harness, revised after its architecture audit; decision of the MJRP): the Control
@@ -24,7 +24,7 @@ The rule, per project touched by the merged branch (the root, or a nested projec
   - if the branch changed a screen file, the branch must hold a recheck report committed AFTER the last commit that
     changed a screen file (that commit is an ancestor of the report's commit); the NEWEST such report decides;
   - the report is `reports/audits/<YYYY-MM-DD>-<product>-visual-parity-recheck[-n].md` in that project, and it is read
-    from its FRONTMATTER only, in English (what the machine reads is English - CLAUDE.md, "Nomes"):
+    from its FRONTMATTER only, in English (what the machine reads is English - AGENTS.md, "Nomes"):
         verdict: pass | fail | incomplete | not-checked
         p0: <n>
         duration_s: <n>      # S-248 R6: how long the judge took; recorded to measure, not read by the gate

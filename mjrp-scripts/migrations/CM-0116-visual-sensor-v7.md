@@ -4,7 +4,7 @@ item: visual-sensor
 from: 6
 to: 7
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0116 · visual-sensor@6 → visual-sensor@7
 
 ## Por que

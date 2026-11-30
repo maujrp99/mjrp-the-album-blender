@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 orchestrator_wait.py - the one wait command of a project's orchestrator: it ends the moment the MJRP acts (F240, S-237).
 
@@ -18,7 +18,8 @@ It ends (exit 0) with what happened as soon as ANY of these is new since the las
   - a push the iPhone ordered for this project and the service sent (`approvals/pushed/*.json` with `result: ok`; F244, CC-ADR-0045 § 7): it
     wakes with the SHA that went, to check production,
   - an alert the supervisor outside the agent opened for this project or for all (`supervisor_state.py`, written by `supervisor.py`; F294): a session that died mid-turn, the
-    Control Center stuck, the orchestrator without its wait, or the supervisor itself stopped.
+    Control Center stuck, the orchestrator without its wait, or the supervisor itself stopped,
+  - a page session stopped on a request only its own window shows (`stuck_session.py`; F351, UAT-587) - this one also on the first wait.
 Nothing in `--seconds`: exit 3, saying to run it again. Another wait already up for this folder: exit 4. Not the orchestrator: exit 2.
 
 It only READS (git and the account's approval folders) and writes two small files of its own in `<root>/.mjrp/`: the marker «a wait is up» (the
@@ -177,14 +178,20 @@ def _supervisor(root, now):
     return found
 
 
+def _stuck(root, now):
+    import stuck_session
+    return {stuck_session.describe(item) for item in stuck_session.stuck(root, now)}
+
+
 def snapshot(root, now=None):
     """What depends on the MJRP in this project right now: {answers, returned, signed, pushed: sorted lists, priority: {folder: hash}}.
     A reader that is not there (an older kernel) or does not answer contributes nothing, and says so under `unread`."""
     now = int(time.time() if now is None else now)
-    out, unread = {"answers": [], "returned": [], "signed": [], "pushed": [], "priority": {}, "supervisor": []}, []
+    out, unread = {"answers": [], "returned": [], "signed": [], "pushed": [], "priority": {}, "supervisor": [], "stuck": []}, []
     for key, reader in (("answers", lambda: _answers(root)), ("returned", lambda: _returned(root, now)),
                         ("signed", lambda: _signed(root, now)), ("pushed", lambda: _pushed(root)),
-                        ("priority", lambda: _priority(root)), ("supervisor", lambda: _supervisor(root, now))):
+                        ("priority", lambda: _priority(root)), ("supervisor", lambda: _supervisor(root, now)),
+                        ("stuck", lambda: _stuck(root, now))):
         try:
             value = reader()
         except Exception:  # noqa: BLE001 - a reader that cannot answer leaves its part out; the others still wake the session
@@ -219,6 +226,9 @@ def news(before, after):
     if "supervisor" in before:                   # same as `pushed`: a record from before this reader has no baseline
         for item in sorted(set(after.get("supervisor", [])) - set(before["supervisor"])):
             out.append(("supervisor", f"o supervisor avisa: {item}  -> python3 mjrp-scripts/supervisor.py status"))
+    for item in sorted(set(after.get("stuck", [])) - set(before.get("stuck", []))):
+        out.append(("stuck", f"sessão parada num pedido: {item}  -> diga ao MJRP o que é e onde clicar; sem destrave, sessão nova a partir "
+                             "do branch dela (regra 31)"))
     was = before.get("priority", {})
     for where, digest in sorted(after.get("priority", {}).items()):
         if where in was and was[where] != digest:
@@ -282,7 +292,8 @@ def unread_note(snap):
 
 
 def describe(events):
-    lines = [f"orchestrator_wait: o MJRP agiu — {len(events)} novidade(s):"]
+    who = "sessão parada" if all(kind == "stuck" for kind, _text in events) else "o MJRP agiu"
+    lines = [f"orchestrator_wait: {who} — {len(events)} novidade(s):"]
     lines += [f"  - {text}" for _kind, text in events]
     lines.append("Aplique, marque o que aplicou e relance a espera em background: " + command())
     return lines
@@ -310,7 +321,7 @@ def run(root, seconds, interval=INTERVAL, out=print):
         current = snapshot(root)
         before = _read_json(state_dir / SEEN)
         if before is None:                          # the first wait of this folder: what is there now is the baseline, not news
-            before = current
+            before = dict(current, stuck=[])        # except a session stopped now: it is waiting, not history
         while True:
             current = carry(before, current)
             events = news(before, current)

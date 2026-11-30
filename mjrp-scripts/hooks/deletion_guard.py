@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 deletion_guard.py - the PreToolUse(Bash) hook that refuses an AGENT's command that would delete what cannot come back
 (ADR-0023 section 5; F74 TASK-07). Until now "before `rm`, move it" was a request, and "a request is not a rule" (T4). It is the
@@ -46,6 +46,12 @@ import json
 import os
 import re
 import sys
+
+try:                                                # F385: the MJRP's waiver, asked before any refusal (mjrp-scripts/waiver_gate.py)
+    __import__("sys").path.insert(1, str(__import__("pathlib").Path(__file__).resolve().parent.parent))   # mjrp-scripts/: the gate lives beside waiver.py
+    import waiver_gate as _waiver_gate
+except ImportError:                                 # a copy of the guard alone: no waiver, the gate refuses as before
+    _waiver_gate = None
 import tempfile
 from pathlib import Path
 
@@ -433,6 +439,8 @@ def main():
             refusal = crude(command)
     except Exception as exc:                        # noqa: BLE001
         print(f"deletion-guard: nao avaliou ({exc})", file=sys.stderr)
+        return 0
+    if refusal and _waiver_gate and _waiver_gate.waived("deletion", data):
         return 0
     if refusal:
         print(refusal, file=sys.stderr)

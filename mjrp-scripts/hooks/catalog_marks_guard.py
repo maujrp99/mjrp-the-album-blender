@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 catalog_marks_guard.py - the PreToolUse hook that refuses an AGENT's command that would produce the human's valve on
 the canonical catalog (CC-ADR-0014 section 10, accepted by the MJRP on 2026-10-14 15:09; CC-ADR-0016 section 1) and on the acceptance of a
@@ -75,6 +75,12 @@ import os
 import re
 import shlex
 import sys
+
+try:                                                # F385: the MJRP's waiver, asked before any refusal (mjrp-scripts/waiver_gate.py)
+    __import__("sys").path.insert(1, str(__import__("pathlib").Path(__file__).resolve().parent.parent))   # mjrp-scripts/: the gate lives beside waiver.py
+    import waiver_gate as _waiver_gate
+except ImportError:                                 # a copy of the guard alone: no waiver, the gate refuses as before
+    _waiver_gate = None
 from pathlib import Path
 
 sys.dont_write_bytecode = True                      # runs inside every project: leave no __pycache__
@@ -564,6 +570,8 @@ def main():
             refuse = crude(command)
     except Exception as exc:
         print(f"catalog-marks-guard: não avaliou ({exc})", file=sys.stderr)
+        return 0
+    if refuse and _waiver_gate and _waiver_gate.waived("catalog-marks", data):
         return 0
     if refuse:
         print(REFUSAL_PASSKEY if "passkey" in SEEN else REFUSAL_ROUTE if "route" in SEEN else REFUSAL_ACCEPTANCE if ACCEPTANCE_SIGNAL.search(command) or any(k.startswith("human-") for k in SEEN) else REFUSAL, file=sys.stderr)

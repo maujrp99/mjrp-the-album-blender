@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _doctor_docs.py - the doctor's checks of the documents: paths that exist, links that resolve, the identity files,
 the folder indexes, the scripts catalog and the shape of the features (I2, I3, I4, I5 inheritance, W6 charter, W17, W19, W20).
@@ -17,7 +17,7 @@ from _skills import frontmatter
 
 
 # F103 (CC-ADR-0033): MEMORY.md too — it is read first in every session and cites the wiki as [[page]]; docs/log.md is in docs/**
-IDENTITY_DOCS = ["AGENTS.md", "CLAUDE.md", "GEMINI.md", "README.md", "VISION.md", "MEMORY.md"]
+IDENTITY_DOCS = ["AGENTS.md", "GEMINI.md", "README.md", "VISION.md", "MEMORY.md"]
 
 
 ABS_PATH = re.compile(r"[`'\"( ](~?/Users/[A-Za-z0-9._-]+/[^\s`'\")\]]+)")
@@ -169,7 +169,9 @@ def i4_agents(root, rep):
     if not (root / "AGENTS.md").exists():
         rep.fail("I4", "AGENTS.md não existe — é o canônico (ADR-0001)", inc)
         return
-    for name in ("CLAUDE.md", "GEMINI.md"):
+    if (root / "CLAUDE.md").exists():  # F384: AGENTS.md is the only instructions file (MJRP, 2026-11-28)
+        rep.fail("I4", "CLAUDE.md local existe — o AGENTS.md é o único arquivo de instruções: leve o conteúdo dele ao AGENTS.md e apague-o", inc)
+    for name in ("GEMINI.md",):
         f = root / name
         if f.exists() and "AGENTS.md" not in f.read_text(encoding="utf-8", errors="replace"):
             rep.fail("I4", f"{name} não aponta para AGENTS.md — vira segunda fonte de instruções", inc)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 session_close.py - the close of a page session, in the harness and in every child (F206, S-218).
 
@@ -16,7 +16,8 @@ A page session works in a linked worktree and declares it is done with its closi
                      In the main checkout: the orchestrator is told once which work branches reached the trunk, with the `session-check` run
                      on each session - only the green one is ordered to archive, the red one comes with what is missing (F245, F290) - and
                      the upkeep it must still do: features merged with open tasks or a spec short of `Done`, and the page sessions that
-                     delivered and stopped with no closing entry (F290). Those stay listed until they close.
+                     delivered and stopped with no closing entry (F290; one with a live lease or a recent commit of work still works and
+                     is left out, F353). Those stay listed until they close.
   session-start      the `SessionStart` hook. In the main checkout only: the marks whose worktree is still there are listed (the session
                      did not archive itself), the others removed; then the merged, clean worktrees are torn down (`clean-worktrees --apply`).
   check WORKTREE     the close check (F101): exit 0 may archive, 1 not yet (each item said), 2 not evaluable. `merge_train.py session-check`
@@ -624,7 +625,8 @@ def _merged_order(root, payload):
     if gone:
         parts.append("Sem worktree no disco (nada a conferir; arquive só se a sessão ainda aparece no app e não tem trabalho): "
                      + ", ".join(f"`{b}`" for b in gone))
-    up = upkeep_lines(root)
+    spared = []
+    up = upkeep_lines(root, spared)
     if up:
         parts.append("\n".join(up))
     text = ("Entraram na `main` estes ramos de trabalho: " + ", ".join(f"`{b}`" for b in fresh) + ".\n" if fresh else "") + "\n\n".join(parts) if parts else ""
@@ -633,7 +635,7 @@ def _merged_order(root, payload):
     # the same text and is not told again; only a change in what is still open tells it anew
     keep = "\n\n".join(x for x in parts if not x.startswith("Arquive agora"))
     stamp = hashlib.sha1(keep.encode("utf-8")).hexdigest() if keep else ""
-    _write_mark(path, {"v": MERGED_VERSION, "branches": sorted(known | ordered), "at": _now(), "told": stamp, **({} if red else {"sig": sig})})   # a red close is judged again every turn: what clears it may leave no commit (recheck-2 P2-1)
+    _write_mark(path, {"v": MERGED_VERSION, "branches": sorted(known | ordered), "at": _now(), "told": stamp, **({} if red or spared else {"sig": sig})})   # a red close, and a session spared as still working (F353), are judged again every turn: what changes them may leave no commit (recheck-2 P2-1)
     if not text or (not green and stamp == told):
         return "", 0
     return _block(text), 0
@@ -729,17 +731,69 @@ def _delivered_ahead(wt, trunk):
                for x in r.out.splitlines() if not x.startswith("@"))
 
 
-def delivered_without_entry(root, trunk, merged):
+RECENT_WORK_HOURS = 1     # a commit of work this fresh: the session is still at it, even with no lease to say so (a child whose hook did not run)
+
+
+def _own_work_time(wt):
+    """Epoch of the newest commit of work on the branch's own line (first parent, no merges: what a merge of the trunk brings is somebody
+    else's work), or None."""
+    r = _git.run(wt, "log", "-50", "--first-parent", "--no-merges", "--format=@%ct", "--name-only", "HEAD")
+    when = None
+    for line in r.out.splitlines() if r.code == 0 else []:
+        if line.startswith("@"):
+            when = int(line[1:])
+        elif line.strip() and when and not CLOSE_ONLY.search(line.strip()):
+            return when
+    return None
+
+
+def _leases(wt):
+    """The worktree's leases; [] when one is not readable as a lease (the worktree is then judged by its commits, and the hook never falls)."""
+    import session_lease
+    try:
+        return session_lease.leases(wt)
+    except (AttributeError, TypeError, ValueError, OSError):
+        return []
+
+
+def still_working(wt, now=None):
+    """F353 (UAT-607): is the session of the worktree still working? Yes with a live lease (`session_lease`: the hook renews it at each turn,
+    a released or expired one does not count - so a session that stopped and stayed open is spared for up to `LEASE_HOURS`; its own end of
+    turn still asks it for the entry) or with a commit of work of the last `RECENT_WORK_HOURS` hours. A commit that only writes the log or
+    MEMORY.md is not work."""
+    if any(state == "active" for _lease, state in _leases(wt)):
+        return True
+    when = _own_work_time(wt)
+    return when is not None and (now or time.time()) - when < RECENT_WORK_HOURS * 3600
+
+
+def last_session(wt, branch):
+    """The id of the session that last signalled in the worktree for the branch's feature, or None. A reused folder holds the leases of
+    earlier work: only one that names this feature counts, and a `claim-<folder>` reservation names no session."""
+    import session_lease
+    mine = f"F{int(feature_number(branch)):02d}"
+    found = [x for x, _state in _leases(wt)
+             if not str(x.get("session", "claim-")).startswith("claim-") and session_lease.feature_id(x.get("feature")) == mine]
+    newest = max(found, key=lambda x: str(x.get("heartbeat") or x.get("started") or ""), default=None)
+    return newest["session"] if newest else None
+
+
+def delivered_without_entry(root, trunk, merged, spared=None):
     """UAT-600 hole 2: [(worktree, branch, "merged"|"ahead")] - the page sessions of a feature whose branch carries delivered work (merged
     into the trunk with a commit of its own, or a commit of work ahead of it) and that wrote no closing entry (`closing_state` None). A
-    session that wrote an entry and went back to work is `stale`, working: not listed."""
+    session that wrote an entry and went back to work is `stale`, working: not listed. Nor is one `still_working` (F353): its branch goes
+    to `spared`, when the caller gives a list."""
     out = []
     for wt, br in linked_worktrees(root):
         if not br or feature_number(br) is None:
             continue
         kind = "merged" if br in merged else ("ahead" if _delivered_ahead(wt, trunk) else None)
         if kind and closing_state(wt, br) is None:
-            out.append((wt, br, kind))
+            if still_working(wt):
+                if spared is not None:
+                    spared.append(br)
+            else:
+                out.append((wt, br, kind))
     return out
 
 
@@ -764,7 +818,7 @@ def post_merge_lines(root):
              "(passo retroativo, tasks marcadas, spec em `Done`):"] + [f"  - {x}" for x in found]) if found else []
 
 
-def upkeep_lines(root):
+def upkeep_lines(root, spared=None):
     """What the orchestrator still owes, as lines (state read from git each time): the merged features short of `Done` or with open tasks,
     and the page sessions that delivered and stopped with no closing entry. Empty when there is nothing."""
     found = _merged_branches(root)
@@ -776,11 +830,14 @@ def upkeep_lines(root):
     if pend:
         out.append("Features mescladas ainda abertas (o `Done` da via rápida vem depois do merge: passo retroativo, tasks marcadas, spec em `Done`):")
         out += [f"  - {x}" for x in pend]
-    silent = delivered_without_entry(root, trunk, merged)
+    silent = delivered_without_entry(root, trunk, merged, spared)
     if silent:
         out.append("Sessões que entregaram o ramo e pararam sem a entrada de fechamento (`mjrp-saving-context`, com `Branch:` no cabeçalho):")
-        out += [f"  - {wt.name} (ramo `{br}`, {'já na main' if kind == 'merged' else 'commits de trabalho à frente da main'}): mande o pedido ao dono "
-                "(`list_sessions` acha a sessão pelo ramo)" for wt, br, kind in silent]
+        for wt, br, kind in silent:   # the branch and the session name it; the path is only the key the app resolves (a reused folder keeps an old name, F353)
+            sid = last_session(wt, br)
+            out.append(f"  - ramo `{br}`" + (f", sessão `{sid}` (id da transcrição)" if sid else "")
+                       + f" ({'já na main' if kind == 'merged' else 'commits de trabalho à frente da main'}): mande o pedido ao dono "
+                       f"(no `list_sessions`, procure pelo ramo ou pelo cwd `{wt}`)")
     return out
 
 
@@ -797,7 +854,8 @@ def _uncollected_order(wt, branch, main, payload):
     if kind is None:
         return "", 0
     record = Path(main) / REDS / f"{wt.name}.noentry.json"
-    if (_read_mark(record) or {}).get("kind") == kind:
+    asked = _read_mark(record) or {}
+    if asked.get("kind") == kind and asked.get("branch") == branch:   # the branch too: a reused folder's old notice never silences it (F353)
         return "", 0
     _write_mark(record, {"worktree": str(wt), "branch": branch, "kind": kind, "at": _now()})
     where = "já está na `main`" if kind == "merged" else "tem commits de trabalho à frente da `main`"

@@ -1,5 +1,5 @@
 #!/bin/sh
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 # pre-commit - structure by nature (EP-09) and the coherence of the requirements graph (S-67). Blocks a commit that ADDS something outside its nature
 # (docs/ only memory; reports/, design/, data/ with their declared subfolders). Only what this commit
 # adds is judged - an old misplacement is the doctor's W9 warning, not a blocked commit.
@@ -16,6 +16,12 @@
 # And a missing python3 or a missing sensor is a WARNING on stderr, never a silent pass: the commit goes through unchecked, and the
 # person reading the terminal knows it.
 ROOT=$(git rev-parse --show-toplevel) || exit 0
+# F385 (CC-ADR-0070): the MJRP's waiver, proven by his Touch ID, for this gate in this repository at this HEAD: passes, spent, said.
+WAIVER="$ROOT/mjrp-scripts/waiver.py"
+if [ -d "$HOME/.mjrp/waivers/granted" ] && [ -f "$WAIVER" ] && command -v python3 >/dev/null 2>&1 \
+   && python3 "$WAIVER" check --gate pre-commit --root "$ROOT"; then
+  exit 0
+fi
 
 # F57 (CC-ADR-0027 § 1): the Control Center's built screen is derived, never versioned - the service builds it from the sources. Any index
 # entry under it is refused, the whole index and not only what this commit adds: that also catches the `git add` that settles the

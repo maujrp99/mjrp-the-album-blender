@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
  "version": 1,
  "about": "O manifesto único dos sensores do processo (F182, UAT-489). Todo mjrp-scripts/*_check.py está em `sensors` (vai ao filho, e `runs` diz onde roda) ou em `harness_only` (com o motivo). Quem confere: o autoteste do kernel (new_project_selftest) no harness, e o I5 do doctor no filho. Para um sensor novo: ponha-o aqui E em VENDORED_FILES (new_project_kernel.py). Toda trava que um hook git do kernel capaz de recusar (pre-commit, commit-msg, pre-merge-commit) executa está em `taught_by` (F306, UAT-618): a skill que ensina o passo que ela cobra, e que a nomeia no próprio texto, ou `none: <motivo>`; o autoteste do kernel (`untaught_gates`) reprova o que falta, o que sobra e a skill que não a nomeia. Para uma trava nova: a linha aqui e o nome dela na skill, no mesmo commit. Os sensores que viajam com um kit (não com o kernel) estão em `kit_sensors`: chegam só ao filho que declara o kit, na pasta que o contrato dele diz, e o I5 do doctor cobra que o contrato os rode (F332).",
  "runs_values": {
@@ -216,6 +216,7 @@
  },
  "harness_only": {
   "board_served_check.py": "julga o board que o servidor do Control Center serve; o filho não tem o servidor",
+  "board_scenarios_check.py": "cobra o mapa dos cenários do board (docs/wiki/board-update-scenarios.md) e os testes do board servido (apps/control-center/tests/board_scenarios/), que são do harness; o filho não tem o servidor nem a página",
   "code_name_check.py": "cobra o nome ao lado dos códigos que a página «Regras e códigos» do harness define (docs/wiki/rules-and-codes.md, gerada por gen_rules_codes.py); o filho não tem a página, e o harness a declara em sensors:",
   "cowork_sync_check.py": "sincronia entre o repositório e as sessões Cowork do MJRP; só existe na máquina dele",
   "entry_check.py": "a porta de entrada do harness: clona o repositório para provar o primeiro uso; vale para o harness, não para o filho",
@@ -249,7 +250,8 @@
   "structure_check.py": "mjrp-syncing-docs",
   "template_catalog_check.py": "mjrp-crafting-skills",
   "uat_readable_check.py": "mjrp-integrating-branches",
-  "visual_gate.py": "mjrp-ensuring-quality"
+  "visual_gate.py": "mjrp-ensuring-quality",
+  "waiver.py": "none: não é trava, é a dispensa do MJRP que toda trava consulta antes de recusar (F385, CC-ADR-0070); o agente só a pede"
  },
  "kit_sensors": {
   "admin-kit/check.mjs": {

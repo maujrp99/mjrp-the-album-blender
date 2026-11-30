@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """machine_load_selftest.py - proves the one-heavy-suite-at-a-time semaphore (machine_load.py, hooks/machine_load_guard.py, the doctor's turn; F293).
 
 Incident behind it (2026-11-18): 40+ doctors ran together and the load went past 50. Each case fails if the trava is removed: the second
@@ -150,6 +150,17 @@ case("MJRP_HEAVY_WORKERS=4 muda o teto; off deixa os runners em paz; o valor do 
      ml.worker_env({"MJRP_HEAVY_WORKERS": "4"})["VITEST_MAX_WORKERS"] == "4" and "VITEST_MAX_WORKERS" not in ml.worker_env({"MJRP_HEAVY_WORKERS": "off"})
      and ml.worker_env({"VITEST_MAX_WORKERS": "7"})["VITEST_MAX_WORKERS"] == "7")
 BASE_NICE = os.getpriority(os.PRIO_PROCESS, 0)
+
+
+def lowered_by(argv_prefix, body="pass"):
+    """The nice level a child of this process reaches by one of the two mechanisms of `machine_load`, measured and not computed: the doctor
+    runs its sensors already lowered, and macOS stops `nice -n` at 20 and `os.nice` at 19, so a fixed ceiling failed inside every doctor (F383)."""
+    probe_code = "import os\ntry:\n    %s\nexcept OSError:\n    pass\nprint(os.getpriority(os.PRIO_PROCESS, 0))" % body
+    return int(subprocess.run([*argv_prefix, sys.executable, "-c", probe_code], capture_output=True, text=True, check=True).stdout)
+
+
+BY_COMMAND = lowered_by(["nice", "-n", "10"])                       # what `run` does to the child
+BY_PROCESS = lowered_by([], "os.nice(10)")                          # what `heavy()` does to itself
 case("F337 · o teto traz o mínimo do vitest (UAT-638), e sem teto não há mínimo",
      we["VITEST_MIN_THREADS"] == "1" and we["VITEST_MIN_FORKS"] == "1"
      and ml.worker_env({"VITEST_MIN_THREADS": "2"})["VITEST_MIN_THREADS"] == "2"
@@ -157,11 +168,11 @@ case("F337 · o teto traz o mínimo do vitest (UAT-638), e sem teto não há mí
 probe = "import os;print(os.getpriority(os.PRIO_PROCESS, 0), os.environ.get('VITEST_MAX_WORKERS'))"
 r_run = subprocess.run([sys.executable, str(HERE / "machine_load.py"), "run", "--", sys.executable, "-c", probe],
                    capture_output=True, text=True, env=dict(os.environ, MJRP_MACHINE_HOME=GUARD_HOME_EARLY, MJRP_HEAVY_NICE="10"))
-case("`run` de verdade: o filho roda com nice 10 e teto de trabalhadores", r_run.stdout.split() == [str(min(19, BASE_NICE + 10)), "2"], r_run)   # relative to this process
+case("`run` de verdade: o filho roda com nice 10 e teto de trabalhadores", r_run.stdout.split() == [str(BY_COMMAND), "2"], r_run)   # relative to this process
 code = ("import os,sys;sys.path.insert(0,%r);import machine_load as m;b=os.getpriority(os.PRIO_PROCESS,0)\n"
         "with m.heavy('doctor','x',wait=1): print(os.getpriority(os.PRIO_PROCESS,0)-b, os.environ.get('JEST_WORKERS'))" % str(HERE))
 r = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=dict(os.environ, MJRP_MACHINE_HOME=GUARD_HOME_EARLY, MJRP_HEAVY_NICE="10"))
-case("o doctor (`heavy()`) baixa a própria prioridade e limita os trabalhadores", r.stdout.split() == ["10", "2"], r)
+case("o doctor (`heavy()`) baixa a própria prioridade e limita os trabalhadores", r.stdout.split() == [str(BY_PROCESS - BASE_NICE), "2"], r)
 
 
 def guard(command):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """state_first_guard.py - the PreToolUse(Write|Edit|MultiEdit|NotebookEdit) hook behind «o estado primeiro» (F295, S-245, orchestrator rule 39).
 
 It refuses (exit 2, one line on stderr that goes back to the agent) a write inside a feature's linked worktree while the feature's card is not
@@ -9,6 +9,12 @@ check`) still holds for the agent that has no hooks.
 """
 import json
 import sys
+
+try:                                                # F385: the MJRP's waiver, asked before any refusal (mjrp-scripts/waiver_gate.py)
+    __import__("sys").path.insert(1, str(__import__("pathlib").Path(__file__).resolve().parent.parent))   # mjrp-scripts/: the gate lives beside waiver.py
+    import waiver_gate as _waiver_gate
+except ImportError:                                 # a copy of the guard alone: no waiver, the gate refuses as before
+    _waiver_gate = None
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -34,6 +40,8 @@ def main():
         line = state_first_check.judge(path)
     except Exception as exc:  # noqa: BLE001
         print(f"state-first-guard: nao avaliou ({exc})", file=sys.stderr)
+        return 0
+    if line and _waiver_gate and _waiver_gate.waived("state-first", data):
         return 0
     if line:
         print(line, file=sys.stderr)

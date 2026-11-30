@@ -70,6 +70,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "mcp__Claude_Browser__preview_start|mcp__Claude_Preview__preview_start",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "G=\"${CLAUDE_PROJECT_DIR:-.}/mjrp-scripts/hooks/preview_guard.py\"; [ -f \"$G\" ] || exit 0; python3 \"$G\"",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreCompact": [

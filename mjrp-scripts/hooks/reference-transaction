@@ -1,5 +1,5 @@
 #!/bin/sh
-# cópia carimbada do MJRP Harness · versão 2026-11-24 · fonte ea9bb8495 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 # reference-transaction - F278 (UAT-594): the `main` only moves by the doors that ran the commit hooks. The pre-commit, commit-msg and
 # pre-merge-commit judge a COMMIT; a fast-forward, a rebase, a cherry-pick, a `reset` or an `update-ref` move the ref and no hook ran (tested by
 # the F275 session). This hook looks at the one thing every door shares - the ref update - in the `prepared` phase, before it is written.
@@ -32,6 +32,12 @@ printf '%s\n' "$REFS" | while read -r old new ref; do
   [ "$old" = "$ZERO" ] && old=$(git rev-parse -q --verify refs/heads/main 2>/dev/null || echo "$ZERO")
   [ "$old" = "$new" ] && continue
   [ "$old" = "$ZERO" ] && continue
+  # F385 (CC-ADR-0070): the MJRP's waiver, proven by his Touch ID, for the main at this old value: passes, spent, said
+  W="$(git rev-parse --show-toplevel 2>/dev/null)/mjrp-scripts/waiver.py"
+  if [ -d "$HOME/.mjrp/waivers/granted" ] && [ -f "$W" ] && command -v python3 >/dev/null 2>&1 \
+     && python3 "$W" check --gate reference-transaction --root "$(git rev-parse --show-toplevel)" --ref refs/heads/main --old "$old" --new "$new" </dev/null; then
+    continue
+  fi
   if [ -n "$MAIN_REF_OVERRIDE" ]; then
     echo "  reference-transaction: quebrado por ordem do MJRP (MAIN_REF_OVERRIDE): $MAIN_REF_OVERRIDE" >&2
     continue
