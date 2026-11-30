@@ -1,7 +1,8 @@
 /**
  * The Painel's state (F82, REQ-06, REQ-08, REQ-09; TASK-01 and the panel's side of TASK-14): what was read, what the owner
- * changed, and every state a save can be in: the confirmation of what goes live, saving, saved, refused by the check,
- * failed with the reason, and the conflict between two devices (as it was, the other, yours).
+ * changed, and every state a save can be in: saving, saved (with the keys that went live), refused by the check, failed
+ * with the reason, and the conflict between two devices (as it was, the other, yours). «Salvar» publishes at once, with
+ * no step in between (F105).
  *
  * The storage is given (`ContentStore`); the save itself, its `rev` and its `previous` are the content repository's.
  */
@@ -16,9 +17,9 @@ type Conflict = Extract<SaveAnswer, { status: 'conflict' }>
 
 export type SaveState =
     | { step: 'idle' }
-    | { step: 'confirm' }
     | { step: 'saving' }
-    | { step: 'saved'; count: number; approved: boolean }
+    /** `keys` are the texts that went live, for the summary under «Saved and live». */
+    | { step: 'saved'; count: number; approved: boolean; keys: string[] }
     | { step: 'invalid'; count: number }
     | { step: 'failed'; reason: 'network' | 'rules' | 'session' | 'other'; detail: string }
     | { step: 'conflict'; locale: Locale; conflict: Conflict; edits: Edits; approving: string[] }
@@ -62,7 +63,8 @@ export function forSave(stored: Stored, saved: KitValues, values: KitValues, onl
     return edits
 }
 
-export const countOf = (edits: Edits): number => new Set(LOCALES.flatMap((locale) => Object.keys(edits[locale]))).size
+export const keysOf = (edits: Edits): string[] => [...new Set(LOCALES.flatMap((locale) => Object.keys(edits[locale])))]
+export const countOf = (edits: Edits): number => keysOf(edits).length
 
 export type SaveRun = { stored: Stored; saved: number } | { stored: Stored; locale: Locale; conflict: Conflict }
 
@@ -114,11 +116,10 @@ export interface Panel {
     read: () => void
     edit: (key: string, locale: Locale, text: string) => void
     discard: () => void
-    askSave: () => void
-    back: () => void
-    confirm: () => void
+    /** Saves what changed and puts it live at once: the check and the conflict of versions are what can stop it. */
+    saveNow: () => void
     approve: (keys: readonly string[]) => void
-    /** Puts these texts on the screen and saves them at once, through the same check and the same conflict as a save (the file of texts, whose review is the confirmation). */
+    /** Puts these texts on the screen and saves them at once, through the same check and the same conflict as a save (the file of texts). */
     publish: (changes: ReadonlyArray<{ key: string; locale: Locale; text: string }>) => void
     resolve: (choice: 'mine' | 'theirs') => void
 }
@@ -168,7 +169,7 @@ export function usePanel(deps: PanelDeps): Panel {
             const after = approving.length ? Object.fromEntries(Object.keys(now).map((key) => [key, approving.includes(key) ? pairs[key] : now[key]])) : pairs
             setStored(next); setSaved(pairs); setValues(after)
             const count = approving.length || result.saved
-            setSave(count ? { step: 'saved', count, approved: approving.length > 0 } : { step: 'idle' })
+            setSave(count ? { step: 'saved', count, approved: approving.length > 0, keys: approving.length ? approving : keysOf(edits) } : { step: 'idle' })
         } catch (error) {
             setSave(failedState(error))
         }
@@ -187,9 +188,7 @@ export function usePanel(deps: PanelDeps): Panel {
         read,
         edit: (key, locale, text) => { setValues((now) => withEdit(now, key, locale, text)); if (save.step !== 'saving') setSave({ step: 'idle' }) },
         discard: () => { setValues(saved); setSave({ step: 'idle' }) },
-        askSave: () => setSave({ step: 'confirm' }),
-        back: () => setSave({ step: 'idle' }),
-        confirm: () => { if (stored) checked(forSave(stored, saved, values), []) },
+        saveNow: () => { if (stored) checked(forSave(stored, saved, values), []) },
         publish: (changes) => {
             if (!stored || !changes.length) return
             const next = changes.reduce((now, change) => withEdit(now, change.key, change.locale, change.text), values)

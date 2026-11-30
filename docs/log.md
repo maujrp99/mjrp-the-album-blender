@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:18] step — F105: o Salvar do Painel põe no ar direto, sem o passo de confirmar (menos Receitas)
+**Branch:** claude/f105-save-without-confirm
+
+MJRP: «precisamos remover esse step da UX […] no máximo com uma mensagem de confirmacao»; «em todas».
+- **Um clique em «Salvar» publica**, sem o quadro «… vão ao ar agora» («Pôr no ar» / «Voltar»), em Textos, Caixa de Álbuns, Identidade e marca, Ícone e aba, Topo e menu, Texto em arquivo e Funções (aqui o clique no interruptor grava, sem «Desligar agora · Cancelar»). Receitas da Mistura fica para o ramo da F103 (TASK-02): `useRecipes.ts`, `RecipesPanel.tsx` e `RecipeBuilder.tsx` não foram tocados.
+- **Continua parando o salvar:** o texto que não passa na conferência, o conflito com outro aparelho e a pergunta ao sair com mudanças não salvas (`leaveGuard.ts` intocado).
+- **«Salvo e no ar» com o resumo** que o quadro dava: os textos (as chaves, «Todos veem em até 1 minuto…»), a caixa (quantos em cada lado, quem entrou, quem saiu, a ordem), a identidade (os campos, por nome), a função («nome» ligada ou desligada, quando some, que dá para religar).
+- Textos: saem `admin.confirm.title.*`, `admin.confirm.go`, `admin.crate.confirm.*`, `admin.switches.ask.*`, `admin.switches.confirm.*`, `admin.switches.cancel`; ficam os que Receitas ainda usa (`admin.confirm.label`, `admin.confirm.back`, `admin.recipes.confirm.*`). Escolhas em `docs/specs/features/F105-save-publishes-without-a-confirm-step/plan.md`.
+- Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6671 testes verdes (1 pulado); peso dentro dos tetos com a margem (script principal 207.607 B, depois da primeira tela 281.589 B; tetos intocados).
+- Falta: a reconferência visual independente (em seguida, neste ramo), o passo retroativo dos documentos (TASK-04) e a conferência em produção (TASK-05).
+
 ## [2026-11-30 14:05] docs — F105 born on main: Save publishes without a confirm step, in every Panel section
 **Branch:** main
 

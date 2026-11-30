@@ -119,7 +119,9 @@ describe('«Texto em arquivo (.md)» in the Painel (F100, REQ-04)', () => {
         expect(app.querySelector('[data-act="file-apply"]')?.textContent).toBe('Put 1 change live')
         await click('[data-act="file-apply"]')
         expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'albums.title': 'Os álbuns' } }])
-        expect(app.querySelector('[data-state="confirm"]')).toBeNull() // no second confirmation: the review was it
+        expect(app.querySelector('[data-state="confirm"]')).toBeNull() // nothing is asked after the review
+        expect(app.querySelector('[data-state="saved"] b')?.textContent).toBe('✓ Saved and live: 1 text.') // F105: the same «saved and live», with what went
+        expect(app.querySelector('[data-state="saved"] .cms-keys')?.textContent).toBe('albums.title')
         expect(app.querySelector('[data-file="done"]')?.textContent).toContain('1 text live. The file you downloaded before is old now')
         expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('0')
         expect(app.querySelector('[data-block="file-review"]')).toBeNull()

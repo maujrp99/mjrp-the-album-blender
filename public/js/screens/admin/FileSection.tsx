@@ -4,7 +4,7 @@
  * text is checked by the site's own rule (the one «Textos» uses); a key the site does not have, or a line that cannot be
  * read, stays out and says why; a text that changed in the file AND on the site since the download asks which one stays.
  *
- * «Pôr no ar N mudanças» saves what the owner accepted in ONE step (the review is the confirmation), through the Painel's own
+ * «Pôr no ar N mudanças» saves what the owner accepted in ONE step (nothing is asked after the review), through the Painel's own
  * save: the same check, and the same conflict of versions when another device saved in between. Nothing else reaches the site.
  */
 import { useMemo, useState } from 'react'
@@ -114,7 +114,7 @@ export function FileUpload({ panel, deps }: { panel: Panel; deps: FileDeps }) {
     const apply = () => {
         if (sent.step !== 'review') return
         const going = sent.review.changes.filter((change) => !change.both || picks[idOf(change)] === 'file')
-        // one step, as approved (MDF-03): the review above is the confirmation; the save is the Painel's own (the check, the conflict of versions)
+        // one step, as approved (MDF-03): nothing is asked after the review above; the save is the Painel's own (the check, the conflict of versions)
         panel.publish(going.map((change) => ({ key: change.key, locale: change.locale, text: change.file })))
         setSent({ step: 'sent', count: going.length })
     }

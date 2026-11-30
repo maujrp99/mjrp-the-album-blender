@@ -36,18 +36,11 @@ describe('«Funções» in the Painel (F93, REQ-01)', () => {
         expect(card('discogsValues').querySelector('[role="switch"]')?.getAttribute('aria-checked')).toBe('true')
     })
 
-    it('turning a switch off asks first; «Cancel» changes nothing; «Turn off now» saves that one key and it is live', async () => {
-        const { click, card, props } = await show({ switches: { start: { discogsValues: true }, rev: 3, lock: 'on' } })
+    it('one click turns a switch off, with no question before: it saves that one key, it is live, and the card says «saved and live» (F105, REQ-01, REQ-02)', async () => {
+        const { click, card, app, props } = await show({ switches: { start: { discogsValues: true }, rev: 3, lock: 'on' } })
         await click('[data-switch="discogsValues"] [data-act="switch-toggle"]')
-        expect(card('discogsValues').querySelector('[data-switch-ask]')?.getAttribute('data-switch-ask')).toBe('off')
-        expect(card('discogsValues').querySelector('[data-switch-ask] span')?.textContent).toContain('Turn «Discogs values» off in production?')
-        expect(props.switches.store.saves).toEqual([])
-        await click('[data-act="switch-cancel"]')
-        expect(card('discogsValues').querySelector('[data-switch-ask]')).toBeNull()
-        expect(props.switches.store.saves).toEqual([])
-
-        await click('[data-switch="discogsValues"] [data-act="switch-toggle"]')
-        await click('[data-act="switch-confirm"]')
+        expect(app.querySelector('[data-switch-ask], [data-act="switch-confirm"], [data-act="switch-cancel"]')).toBeNull()
+        expect(card('discogsValues').querySelector('[data-switch-save="saved"]')?.textContent).toBe('Saved and live: «Discogs values» is off. It leaves for everybody at the next opening of the site (the server, within 1 minute). You can turn it back on here.')
         expect(props.switches.store.saves).toEqual([{ loadedRev: 3, id: 'discogsValues', on: false }])
         expect(card('discogsValues').getAttribute('data-state')).toBe('off')
         expect(card('discogsValues').querySelector('[data-switch-save]')?.getAttribute('data-switch-save')).toBe('saved')
@@ -56,13 +49,11 @@ describe('«Funções» in the Painel (F93, REQ-01)', () => {
         expect(props.switches.store.asked).toBe(2)
     })
 
-    it('turning one on asks too, and the next save follows the rev of the one before', async () => {
+    it('one click turns one on too, and the next save follows the rev of the one before', async () => {
         const { click, card, props } = await show()
         await click('[data-switch="discogsValues"] [data-act="switch-toggle"]')
-        expect(card('discogsValues').querySelector('[data-switch-ask]')?.getAttribute('data-switch-ask')).toBe('on')
-        await click('[data-act="switch-confirm"]')
+        expect(card('discogsValues').querySelector('[data-switch-save="saved"]')?.textContent).toContain('Saved and live: «Discogs values» is on.')
         await click('[data-switch="usageMeasurement"] [data-act="switch-toggle"]')
-        await click('[data-act="switch-confirm"]')
         expect(props.switches.store.saves).toEqual([{ loadedRev: 0, id: 'discogsValues', on: true }, { loadedRev: 1, id: 'usageMeasurement', on: false }])
     })
 
@@ -95,14 +86,12 @@ describe('«Funções» in the Painel (F93, REQ-01)', () => {
     it('a save that fails, or that finds another save in between, changes nothing and says so', async () => {
         const failing = await show({ switches: { start: { discogsValues: true }, answer: async () => { throw new Error('unavailable') } } })
         await failing.click('[data-switch="discogsValues"] [data-act="switch-toggle"]')
-        await failing.click('[data-act="switch-confirm"]')
         expect(failing.card('discogsValues').querySelector('[data-switch-save]')?.getAttribute('data-switch-save')).toBe('failed')
         expect(failing.card('discogsValues').getAttribute('data-state')).toBe('on')
         await open?.leave(); open = null
 
         const other = await show({ switches: { start: { discogsValues: true }, rev: 2, answer: async () => ({ status: 'conflict', rev: 3, switches: { discogsValues: true, usageMeasurement: false } }) } })
         await other.click('[data-switch="discogsValues"] [data-act="switch-toggle"]')
-        await other.click('[data-act="switch-confirm"]')
         expect(other.card('discogsValues').querySelector('[data-switch-save]')?.getAttribute('data-switch-save')).toBe('conflict')
         expect(other.card('usageMeasurement').getAttribute('data-state')).toBe('off') // what is live now
     })

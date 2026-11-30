@@ -67,7 +67,7 @@ describe('the order of the stops (F100, REQ-05)', () => {
         expect(app.querySelector('.ak-top > .cms-bar')?.getAttribute('data-unsaved')).toBe('1')
         await click('.ak-top [data-act="save"]')
         expect(props.identity.store.saves.map((save) => [save.loadedRev, save.value.order.join(' ')])).toEqual([[0, 'home albums blend inventory playlists']])
-        expect(app.querySelector('[data-identity-state="saved"]')).not.toBeNull()
+        expect(app.querySelector('[data-identity-state="saved"]')?.textContent).toBe('✓ Saved and live: the order of the menu.')
         expect(app.querySelectorAll('.cms-order-row[data-moved]')).toHaveLength(0)
         expect(app.querySelector('.ak-top > .cms-bar')?.getAttribute('data-unsaved')).toBe('0')
     })
@@ -97,13 +97,13 @@ describe('the names of the stops (F100, REQ-05)', () => {
         expect(app.querySelectorAll('.cms-bar')).toHaveLength(1)
     })
 
-    it('a new name shows on the bar sample at once and is saved as the published text it is, after the confirmation', async () => {
+    it('a new name shows on the bar sample at once and is saved as the published text it is by one click on «Save», which says «saved and live» (F105)', async () => {
         const { app, act, click, bar, props } = await show()
         await act(() => type(app.querySelector('[data-field="shell.phone.tabInventory"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'Coleção'))
         expect(bar('pt')).toEqual(['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Coleção'])
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'shell.phone.tabInventory': 'Coleção' } }])
+        expect(app.querySelector('[data-state="saved"] b')?.textContent).toBe('✓ Saved and live: 1 text.')
         expect(props.identity.store.saves).toEqual([])
     })
 })
