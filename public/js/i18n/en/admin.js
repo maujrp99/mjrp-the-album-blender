@@ -150,6 +150,7 @@ export const admin = {
     'admin.recipes.icons.music': "Note",
     'admin.recipes.icons.headphones': "Headphones",
     'admin.recipes.icons.flame': "Flame",
+    'admin.recipes.icons.scissors': "Scissors",
     'admin.recipes.ingredient.trackCount': "How many per album (Top #)",
     'admin.recipes.ingredient.skip': "How many of the most popular to skip (slider)",
     'admin.recipes.ingredient.groupingStrategy': "Track grouping",

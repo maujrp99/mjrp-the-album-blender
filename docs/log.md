@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:40] fix — o ícone «tesoura» das receitas ganha nome no Painel (achado da reconferência da F103)
+**Branch:** claude/f103-recipe-screen-tabs
+
+A reconferência visual da F103 achou, fora dela: a tesoura (vinda da `main`) aparecia com a chave crua `admin.recipes.icons.scissors` no leitor de tela e na dica do mouse. Entraram «Tesoura» e «Scissors» nos dois dicionários do Painel. Não muda o desenho da tela.
+
 ## [2026-11-30 15:20] step — F103: a main junta ao ramo (F104, F105, as 14 cores, a tesoura) e os consertos da reconferência visual
 **Branch:** claude/f103-recipe-screen-tabs
 

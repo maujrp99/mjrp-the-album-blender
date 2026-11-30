@@ -149,6 +149,7 @@ export const admin = {
     'admin.recipes.icons.music': "Nota",
     'admin.recipes.icons.headphones': "Fones",
     'admin.recipes.icons.flame': "Chama",
+    'admin.recipes.icons.scissors': "Tesoura",
     'admin.recipes.ingredient.trackCount': "Quantas por álbum (Top nº)",
     'admin.recipes.ingredient.skip': "Quantas das mais populares pular (deslizador)",
     'admin.recipes.ingredient.groupingStrategy': "Agrupamento das faixas",
