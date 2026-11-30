@@ -559,6 +559,21 @@ Dos protótipos em `design/proposals/f103-recipe-screen/` (2026-11-30). *(propos
 - **O total da prévia preso** (`.rcp-pvkeep`, opção B, no construtor): a faixa «A playlist que sai» com borda laranja, presa abaixo da barra do topo.
 - **Texto proposto no protótipo:** sublinhado tracejado, como nos outros protótipos.
 
+## Ingredientes e temperos (F106) · padrões propostos, pendentes de aprovação do MJRP
+
+Dos protótipos em `design/proposals/f106-ingredients-and-seasonings/` (2026-11-30). *(proposto pelo agente — pendente de aprovação do MJRP)* Reusados sem mudança: na tela de Mistura, o painel de vidro do passo, o título do passo com o selo «Passo n», a faixa dos passos, os cartões de receita, os botões de opção (o escolhido com borda e anel laranja), os deslizadores e a faixa das posições 1 a 13; no Painel, tudo da F103 (as abas, `.rcp-igr`, `.rcp-blk`, `.rcp-chip`, `.rcp-seg`, `.rcp-stp`, `.ak-badge`, a guia `.rcp-pvguide`).
+
+- **A pergunta como rótulo de um controle** (`.ig-l.own`, tela de Mistura): a pergunta em Syne 15 px, peso 600, branca, com o ícone de 16 px; embaixo, a linha da receita (`.ig-s`) em 13 px `#a0a0a8` (14 px no celular). Nas opções novas, todo rótulo de controle do passo usa este peso.
+- **A frase do passo** (`.say`): uma linha de 14 px `#a0a0a8` logo abaixo do título do passo.
+- **«A receita já decide»** (`.dec`): uma linha sem borda de controle, fundo branco a 4 %, cantos de 10 px, 13 px (14 no celular); o rótulo em `#a0a0a8` e o valor em branco. É leitura, por isso não tem a borda dos botões.
+- **O passo dobrado** (`.fold`, opção B): um botão da largura do passo, 56 px ou mais, borda branca a 18 %, cantos de 12 px; o nome da ação em Syne 16 px peso 700, o que está valendo em 13 px (os valores em branco), a marca redonda de 12 px («no padrão da receita» neutra; «N ajustados» laranja suave `rgba(251,146,60,.2)` com texto `#fdba74`) e a seta, que vira ao abrir. No celular: a ação e a seta na primeira linha, os valores e a marca embaixo.
+- **A faixa dos passos com cinco marcas** (`.stp.five`): no celular, as marcas de 32 px com 8 px de fio entre elas e o rótulo de 11 px em até duas linhas.
+- **A regra no cabeçalho de uma seção do Painel** (`.rcp-rule`): uma faixa da cor do painel embaixo da barra do topo, com fio embaixo; o nome da regra em mono 12 px caixa alta `#a0a0a8` e as frases em 14 px peso 700, o nome de cada grupo em laranja `#fb923c`. Três colunas no computador, uma no celular. Rola com a página.
+- **O grupo dentro da aba** (`.rcp-sg`): um painel com borda de 1 px e cantos de 12 px sobre `#0a0a0c`; o título em Syne 16 px peso 700, a contagem num `.ak-badge` e uma linha de 12,5 px. Dois lado a lado no computador, um embaixo do outro abaixo de 860 px.
+- **A linha «a receita decide»** (`.rcp-igr.fixed`): a linha de um ingrediente sem caixa de marcar e sem caixa de escolha, borda tracejada e sem fundo; o valor em peso 600 à direita (embaixo, no celular).
+- **O título de um grupo de blocos** (`.rcp-sgh.blk`, no construtor): o título do grupo e a sua linha acima dos blocos; o segundo grupo com um fio em cima.
+- **O resumo dos blocos em duas linhas** (`.rcp-blocksum.two`) e **a frase «Agora»** do bloco 5 (`.rcp-len`): 13,5 px, o valor em peso 700.
+
 ## Arquivo
 
 Texto substituído na F86 (2026-11-21), guardado palavra por palavra para as referências antigas (UAT, log). O que vale está nas seções acima.

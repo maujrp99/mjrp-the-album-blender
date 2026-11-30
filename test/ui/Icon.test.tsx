@@ -22,7 +22,8 @@ const BEFORE = before as Record<string, string>
 const NAMES = Object.keys(BEFORE)
 
 /** F92: the icons added since the fixture was taken (the closed list of the recipes, the Painel's arrow up and wand). */
-const ADDED_BY_F92 = ['TrendingDown', 'Headphones', 'Flame', 'UpChevron', 'Wand']
+// F92 added the first five; the scissors of «cut» came on the recipes' closed list later (MJRP, 2026-11-30)
+const ADDED_BY_F92 = ['TrendingDown', 'Headphones', 'Flame', 'UpChevron', 'Wand', 'Scissors']
 
 /** The one icon whose text is not byte for byte the one of before, and why. */
 const EXCEPTION = { name: 'MJRPLogo', why: 'no screen uses it; its comments and the white space between its elements are not drawn' }
@@ -52,7 +53,7 @@ describe('getIcon: the text the hand-made screens have always had', () => {
 
     it('the icons F92 added (the closed list of the recipes, the Painel\'s arrow up and wand) each draw a line drawing', async () => {
         for (const name of ADDED_BY_F92) {
-            expect(getIcon(name), name).toMatch(/^<svg [^>]*stroke="currentColor"[^>]*>.*<(path|polyline)/)
+            expect(getIcon(name), name).toMatch(/^<svg [^>]*stroke="currentColor"[^>]*>.*<(path|polyline|circle|line)/)
             expect(await domOfReact(name), name).toBe(domOfString(getIcon(name)))
         }
     })

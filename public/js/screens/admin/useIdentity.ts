@@ -13,7 +13,8 @@ import { failedState } from './usePanel'
 export type IdentitySave =
     | { step: 'idle' }
     | { step: 'saving' }
-    | { step: 'saved' }
+    /** `fields` are the ones that went live (order, entryTitle, panelTitle, icon, mark). */
+    | { step: 'saved'; fields: string[] }
     | { step: 'conflict' }
     | { step: 'failed'; reason: 'network' | 'rules' | 'session' | 'other'; detail: string }
 
@@ -55,6 +56,7 @@ export function useIdentity(deps: IdentityDeps): Identity {
     }, [read, turn])
 
     const publish = async (): Promise<boolean> => {
+        const fields = changedFields(saved, value) as string[]
         setSave({ step: 'saving' })
         try {
             const answer = await deps.store.save({ loadedRev: rev, value })
@@ -65,7 +67,7 @@ export function useIdentity(deps: IdentityDeps): Identity {
                 return false
             }
             const now = answer.value ?? value
-            setSaved(now); setValue(now); setSave({ step: 'saved' })
+            setSaved(now); setValue(now); setSave({ step: 'saved', fields })
             return true
         } catch (error) {
             const failed = failedState(error)

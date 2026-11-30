@@ -197,7 +197,7 @@ async function open(context, path) {
     return { page, got }
 }
 
-/** The Painel: turn the Discogs switch the other way, through the question. */
+/** The Painel: turn the Discogs switch the other way, in one click (F105: no question before); `asked` is whether a question showed. */
 async function turn(said) {
     world.server = said
     const context = await profile()
@@ -205,14 +205,13 @@ async function turn(said) {
     await page.waitForSelector('[data-switch="discogsValues"]', { timeout: 30000 })
     const before = await page.getAttribute('[data-switch="discogsValues"]', 'data-state')
     await page.click('[data-switch="discogsValues"] [data-act="switch-toggle"]')
-    const question = await page.getAttribute('[data-switch="discogsValues"] [data-switch-ask]', 'data-switch-ask')
-    await page.click('[data-act="switch-confirm"]')
+    const asked = await page.locator('[data-switch-ask], [data-act="switch-confirm"]').count()
     await page.waitForSelector('[data-switch="discogsValues"] [data-switch-save="saved"]', { timeout: 15000 })
     const after = await page.getAttribute('[data-switch="discogsValues"]', 'data-state')
     await page.waitForFunction(() => document.querySelector('[data-switch-lock]')?.getAttribute('data-switch-lock') !== 'asking', null, { timeout: 15000 })
     const lock = await page.getAttribute('[data-switch-lock]', 'data-switch-lock')
     await context.close()
-    return { before, question, after, lock }
+    return { before, asked, after, lock }
 }
 
 /** Every distinct word of the texts that holds «discogs», with the file it is in. */
@@ -251,7 +250,7 @@ const STILL_THERE = [
 
 // 1. on, in the Painel
 const on = await turn('on')
-check('the Painel, signed in as the administrator: Discogs was off, the switch asks, and then it is on', [on.before, on.question, on.after], ['off', 'on', 'on'])
+check('the Painel, signed in as the administrator: Discogs was off, one click with no question, and then it is on', [on.before, on.asked, on.after], ['off', 0, 'on'])
 check('the Painel: the second lock shows what the server answers', on.lock, 'on')
 const siteOn = await read('published/site')
 check('the database: published/site says on, rev 1', [siteOn?.switches, siteOn?.rev], [{ discogsValues: true }, 1])
@@ -265,7 +264,7 @@ check('ON: Discogs is among the stores of «Where to buy»', shown.stores, ['ama
 
 // 3. off, in the Painel
 const off = await turn('off')
-check('the Painel: Discogs was on, the switch asks, and then it is off', [off.before, off.question, off.after], ['on', 'off', 'off'])
+check('the Painel: Discogs was on, one click with no question, and then it is off', [off.before, off.asked, off.after], ['on', 0, 'off'])
 const siteOff = await read('published/site')
 check('the database: published/site says off, rev 2', [siteOff?.switches, siteOff?.rev], [{ discogsValues: false }, 2])
 

@@ -60,6 +60,8 @@
 .cms-msg.conf { display: grid; border: 1px solid var(--ak-accent); }
 .cms-msg.conf ul { margin: 0; padding-left: 18px; list-style: disc; }
 .cms-msg.ok { background: var(--ak-ok-soft); color: var(--ak-ok); }
+/* «Saved and live» with what changed under it (F105): one line each. */
+.cms-msg.ok.sum { display: grid; gap: 4px; }
 .cms-msg.fail { background: var(--ak-err-soft); color: var(--ak-err); }
 .cms-keys { font: 500 12px var(--ak-mono); }
 .cms-conflict { display: grid; gap: 6px; }
@@ -205,7 +207,7 @@
 .rcp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .rcp-fld { display: grid; gap: 5px; min-width: 0; }
 .rcp-fld textarea.ak-input { min-height: 68px; resize: vertical; line-height: 1.45; }
-.rcp-sws { display: flex; flex-wrap: wrap; gap: 6px; }
+.rcp-sws { display: grid; grid-template-columns: repeat(7, 44px); gap: 6px; } /* two rows of seven tones (MJRP, 2026-11-30) */
 .rcp-sw-c { width: 44px; height: 44px; padding: 0; border: 2px solid transparent; border-radius: 10px; box-shadow: inset 0 0 0 1px var(--ak-swatch-line); }
 .rcp-sw-c[aria-checked="true"] { border-color: #fff; box-shadow: 0 0 0 2px var(--ak-accent); }
 .rcp-sw-i { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--ak-line); border-radius: 10px; background: var(--ak-panel-2); }
@@ -352,6 +354,9 @@ small.lock .rcp-lock-i { width: 12px; height: 12px; }
     .rcp-pv.in-grp { position: static; }
     .rcp-grp-b.split > .rcp-g-side { order: -1; }
     .rcp-cnt { font-size: 12px; }
+    /* seven tones per row also on a phone: the cells narrow to fit the column instead of running off it */
+    .rcp-sws { grid-template-columns: repeat(7, minmax(0, 44px)); gap: 4px; }
+    .rcp-sw-c, .rcp-sw-i { width: 100%; height: auto; aspect-ratio: 1; }
 }
 
 /* The Painel on the kit's shell (F100): the kit draws the side menu and the top bar; the root no longer lays out a rail. */
@@ -457,11 +462,10 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms-feat-body > p { margin: 0; font-size: 12.5px; }
 .cms-feat-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 12px; text-align: right; }
 .cms-feat-side .ak-switch { min-height: 44px; }
-.cms-feat-lock, .cms-feat-ask, .cms-feat > .ak-notice { grid-column: 1 / -1; }
+.cms-feat-lock, .cms-feat > .ak-notice { grid-column: 1 / -1; }
+.cms-feat > .ak-notice.cms-ok { border-color: transparent; background: var(--ak-ok-soft); color: var(--ak-ok); }
 .cms-feat-lock { padding: 8px 12px; border-radius: var(--ak-radius); background: var(--ak-panel-2); font-size: 13px; }
 .cms-feat-lock.warn { background: var(--ak-warn-soft); color: var(--ak-warn); }
-.cms-feat-ask { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 14px; border-left: 3px solid var(--ak-accent); border-radius: var(--ak-radius); background: var(--ak-panel-2); font-size: 13.5px; }
-.cms-feat-ask > span { flex: 1 1 320px; }
 .cms-feat-later { margin: 0; color: var(--ak-soft); font-size: 12.5px; }
 @media (max-width: 720px) {
     .cms-feat { grid-template-columns: minmax(0, 1fr); }

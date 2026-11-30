@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparador · base e ajuste</title>
+<meta name="description" content="F106: Ingredientes e Temperos na tela de Mistura (duas opções) e no Painel (a regra no cabeçalho, «Configurar» e o construtor de blocos), ao lado das telas de hoje.">
+<style>
+  /* the comparator's contract: mjrp-designing-ui, reference/versions-and-previews.md (CURRENT, VERSIONS newest first, the filter, the widths).
+     Round 1 of F106. Two screens: the Blend screen has two OPTIONS on one axis (how the step of the seasonings reads: open, or folded under «Ajustar temperos»); the Painel has one
+     version, drawn on top of F103's approved option C. The frames load only when they come into view (loading=lazy), three at most. */
+  :root { --bg:#0b0b0d; --panel:#16161a; --line:#2a2a30; --text:#f2f2f3; --muted:#a0a0a8; --amber:#fbbf24; --orange:#f97316; --on:#0b0b0b; --link:#93c5fd; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif; }
+  :focus-visible { outline:2px solid var(--amber); outline-offset:2px; }
+  header { padding:16px 16px 10px; border-bottom:1px solid var(--line); }
+  h1 { font-size:20px; margin:0 0 6px; }
+  header p { margin:0 0 6px; color:var(--muted); font-size:13.5px; max-width:100ch; }
+  header p b { color:var(--text); }
+  .bar { display:flex; gap:10px 14px; flex-wrap:wrap; align-items:center; padding:10px 16px; border-bottom:1px solid var(--line); }
+  .grp { display:inline-flex; flex-wrap:wrap; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  .grp button { min-height:44px; background:transparent; color:var(--muted); border:0; padding:0 12px; cursor:pointer; font:inherit; font-weight:600; }
+  .grp button[aria-pressed="true"] { background:var(--orange); color:var(--on); }
+  .bar label { color:var(--muted); font-size:13px; display:flex; gap:8px; align-items:center; min-height:44px; max-width:100%; }
+  .bar select { min-height:44px; max-width:min(100%,520px); background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:10px; padding:0 10px; font:inherit; }
+  .cols { display:flex; gap:18px; padding:16px; overflow-x:auto; align-items:flex-start; }
+  .col { flex:none; max-width:100%; }
+  .col h2 { font-size:15px; margin:0; }
+  .col h2 .mark { color:var(--amber); }
+  .col .say { color:var(--muted); font-size:12.5px; margin:2px 0 4px; max-width:640px; }
+  .col .ruler { color:var(--muted); font-size:12px; margin:0 0 8px; max-width:640px; }
+  .col .ruler b { color:var(--text); font-weight:600; }
+  .col a { color:var(--link); font-size:13px; display:inline-flex; align-items:center; min-height:44px; }
+  .frame { border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#000; }
+  .frame iframe { border:0; display:block; transform-origin:0 0; }
+  .hint { margin:0 16px 14px; color:var(--muted); font-size:12.5px; max-width:100ch; }
+  details { margin:0 16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--panel); max-width:980px; }
+  summary { min-height:44px; display:flex; align-items:center; padding:0 14px; cursor:pointer; font-weight:600; }
+  .tw { overflow-x:auto; padding:0 14px 14px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th,td { text-align:left; padding:6px 10px 6px 0; border-top:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; border-top:0; }
+  details p { margin:0 14px 12px; color:var(--muted); font-size:12.5px; max-width:90ch; }
+  @media (max-width:700px) { .cols { flex-direction:column; } .bar label { flex-wrap:wrap; } .bar select { width:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Comparador · Ingredientes e Temperos, a regra «base e ajuste» (F106)</h1>
+  <p><b>A regra, a mesma nas três telas:</b> Ingredientes são a base que toda receita precisa (fonte, prioridade, quantas pular, quantas selecionar); Temperos são os ajustes opcionais (duração das faixas, agrupamento, estrutura, duração total). <b>Os rótulos das seis perguntas são as suas palavras</b>, sem sublinhado; embaixo de cada uma, a linha da receita segue a fonte e a prioridade: numa receita do fim, «Quantas das menos ouvidas por álbum», de 1 a 10, nunca «Top».</p>
+  <p id="decision"></p>
+</header>
+<div class="bar">
+  <div class="grp" id="screen" role="group" aria-label="Tela"></div>
+  <div class="grp" id="width" role="group" aria-label="Largura"></div>
+  <div class="grp" id="show" role="group" aria-label="Colunas à vista"></div>
+  <label>Cenário <select id="scenario"></select></label>
+</div>
+<div class="cols" id="cols"></div>
+<p class="hint">As seis receitas, os textos de hoje, as cores, os ícones e as regras (o que cada receita mostra, onde cada escolha começa) são os de verdade, lidos do código do app; a série da tela de Mistura é de exemplo. O que o dono ligou no Painel é do cenário. Sublinhado tracejado: texto proposto, à espera da sua palavra. Cada coluna se usa como a tela de verdade; «abrir sozinha» abre no tamanho real. Uma versão nova entra aqui com um nome que diz o que mudou; a que você viu nunca é sobrescrita.</p>
+<details>
+  <summary>As palavras por fonte e prioridade (propostas)</summary>
+  <p>A linha embaixo de cada pergunta usa a palavra da receita. Exemplo, crítica do fim: «Quantas das pior avaliadas por álbum», «Quantas das pior avaliadas pular», «Bottom (pior avaliadas)». «Top 1» a «Top 10» só aparecem numa receita do topo. Os pares das três primeiras linhas são os seus; «menos ouvidas» vem do nome da receita, e a linha da classificação da pessoa é proposta.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Fonte</th><th>Top</th><th>Bottom</th></tr></thead>
+    <tbody>
+      <tr><td>Popularidade no Spotify</td><td>mais populares</td><td>menos populares (na linha da receita: «menos ouvidas»)</td></tr>
+      <tr><td>Escolha da crítica (BestEverAlbums)</td><td>mais bem avaliadas</td><td>pior avaliadas</td></tr>
+      <tr><td>Combinada</td><td>melhores</td><td>piores</td></tr>
+      <tr><td>A classificação da pessoa</td><td>primeiras do seu ranking</td><td>últimas do seu ranking</td></tr>
+    </tbody>
+  </table></div>
+</details>
+<script>
+// Two screens. On each: CURRENT is the screen of today («Referência»), VERSIONS are newest first.
+const SCREENS = {
+  blend: {
+    label: 'Tela de Mistura',
+    decision: '<b>Na tela de Mistura, Ingredientes e Temperos são dois passos</b> (o seu pedido: «não devem ser o mesmo passo»): o passo 3 é a base, o passo 4 são os temperos e «Misture!» vira o passo 5. <b>A decisão:</b> como o passo dos Temperos se apresenta. <b>Recomendo a B, dobrado em «Ajustar temperos»:</b> o tempero é opcional, então o passo mostra numa linha o que está valendo e abre com um toque; no celular a tela fica mais curta que a de hoje. O que ela custa: quem sempre troca o agrupamento ou a estrutura ganha um toque. A A deixa tudo aberto e é a mais comprida.',
+    current: { id: 'ref', name: 'Referência · a tela de hoje', say: 'Quatro passos. O passo 3, «Escolha os Seus Ingredientes», é uma lista só, na ordem de hoje. Numa receita do fim com «quantas» ligado, o rótulo é «Escolha o seu Top nº», os botões são «Top 1» a «Top 10» e a dica fala das «melhores faixas».', file: 'blend-reference-today.html' },
+    versions: [
+      { id: 'b', name: 'B · Recomendada', title: 'Temperos num passo próprio, dobrado', say: 'O passo 4, «Ajuste os Seus Temperos», abre fechado: uma linha com o que está valendo («Por álbum · Automático · 60 min») e a marca «no padrão da receita» ou «2 ajustados»; um toque em «Ajustar temperos» abre os controles. Com um tempero só (a receita do Zé), o passo já vem aberto.', ruler: '<b>Mexe:</b> os temperos saem da vista até a pessoa pedir. <b>Mantém:</b> o que vale continua escrito na linha. <b>Arrisca:</b> um toque a mais para quem sempre ajusta. <b>Altura dos passos 3 e 4 juntos</b> (receita do topo; hoje o passo 3 mede 0,85 tela no computador e 1,45 no celular): 0,59 tela no computador, 0,85 no celular.', file: 'blend-option-b-seasonings-step-folded.html' },
+      { id: 'a', name: 'A · Nova', title: 'Temperos num passo próprio, aberto', say: 'O passo 4, «Ajuste os Seus Temperos», mostra todos os controles já no padrão da receita, com a frase «Opcionais: começam no padrão da receita. Se você não mexer, nada muda.»', ruler: '<b>Mexe:</b> a tela ganha um passo. <b>Mantém:</b> todo controle de hoje à vista. <b>Arrisca:</b> a tela mais comprida das três. <b>Altura dos passos 3 e 4 juntos</b> (receita do topo; hoje o passo 3 mede 0,85 tela no computador e 1,45 no celular): 1,14 tela no computador, 1,92 no celular.', file: 'blend-option-a-seasonings-step-open.html' },
+    ],
+    scenarios: [
+      ['top', 'Do topo · Top Faixas por Popularidade no Spotify'], ['bottom', 'Do fim · As menos ouvidas, com «quantas» e «pular» ligados'], ['bottom5', 'Do fim · As menos ouvidas, o bloco pega 5 (começa em 5)'],
+      ['deep', 'Do topo, pulando · Deep cuts Spotify'], ['bea', 'Do topo, pela crítica · Top Faixas Aclamadas'], ['user', 'Do topo, pelo ranking da pessoa'], ['ze', 'A recomendada · Playlists Equilibradas do Zé'],
+      ['adjusted', 'Temperos ajustados · dois fora do padrão'], ['fixed', 'Nada da base para ajustar · As menos ouvidas do código'], ['noseason', 'Sem temperos · o dono desligou os três'],
+    ],
+    shows: [['both', 'A, B e hoje'], ['a', 'A e hoje'], ['b', 'B e hoje'], ['ab', 'A e B']],
+    refScenario: (s) => s,
+    at: '&at=step3',
+  },
+  panel: {
+    label: 'Painel · Receitas da Mistura',
+    decision: '<b>No Painel há uma versão só</b>, desenhada por cima das abas aprovadas da F103: a regra em negrito no cabeçalho da seção, a aba «Ingredientes e temperos» (nome proposto) com os dois grupos de quatro perguntas, e os blocos do construtor nos mesmos dois grupos, cada bloco com a sua pergunta como título. <b>O que espera a sua palavra:</b> o nome da aba; «começam em «qualquer»», porque três temperos começam num padrão (Por álbum, Automático, 60 min); e «duração total», que hoje vale para cada playlist.',
+    current: { id: 'ref', name: 'Referência · a F103 aprovada (abas)', say: 'A opção C da F103, que está sendo construída: a aba «Ingredientes» com as seis linhas numa lista só, e os blocos 1 a 6 em sequência. Onde a F103 não tem o cenário, mostra o mais próximo.', file: '../f103-recipe-screen/option-c-tabs.html' },
+    today: { id: 'today', name: 'Hoje · antes da F103', say: 'A tela que está no ar: «Configurar» numa coluna só, e o construtor com o bloco 7.', file: '../f103-recipe-screen/reference-today.html' },
+    versions: [
+      { id: 'p', name: 'F106 · Nova', title: 'A regra no cabeçalho e os dois grupos', say: 'O cabeçalho de «Receitas da Mistura» traz a regra em negrito. A aba vira «Ingredientes e temperos», com dois grupos: quatro perguntas cada, na ordem da regra. As suas seis perguntas são os nomes das linhas e os títulos dos blocos. A prioridade e a duração das faixas aparecem como «a receita decide», porque só mudam nos blocos. No construtor, os blocos 1 a 4 ficam em Ingredientes e os 5 e 6 em Temperos.', ruler: '<b>Mexe:</b> a ordem das linhas, os nomes que seguem a fonte e a prioridade, o início que segue o bloco. <b>Mantém:</b> as abas, as travas, o salvar e a prévia da F103. <b>Arrisca:</b> a regra ocupa parte da primeira tela do celular (0,27 tela), só na lista.', file: 'panel-ingredients-and-seasonings.html' },
+    ],
+    scenarios: [
+      ['list', 'A lista · a regra no cabeçalho'], ['code', 'Configurar · do topo · Top Faixas por Popularidade no Spotify'], ['least', 'Configurar · do fim · As menos ouvidas'], ['least5', 'Configurar · do fim · As menos ouvidas, o bloco pega 5'],
+      ['blocks', 'Configurar · Deep cuts Spotify'], ['ze', 'Configurar · a receita do Zé, com as travas'], ['unsaved', 'Configurar · mudanças não salvas'],
+      ['builder-least', 'Mudar os blocos · do fim · As menos ouvidas'], ['builder-edit', 'Mudar os blocos · do topo · Deep cuts Spotify'], ['builder-new', 'Nova receita · da crítica, do topo'],
+      ['builder-length', 'Nova receita · com o tempero da duração das faixas'],
+    ],
+    shows: [['both', 'F106 e a F103'], ['today', 'F106 e hoje'], ['all', 'Todas']],
+    // F103's files have no scenario of a recipe from the bottom: the nearest one is shown
+    refScenario: (s) => ({ least: 'blocks', least5: 'blocks', 'builder-least': 'builder-edit', 'builder-length': 'builder-new' }[s] || s),
+  },
+};
+const WIDTHS = [1280, 390];
+const q = new URLSearchParams(location.hash.slice(1));
+let screen = q.get('t') === 'panel' ? 'panel' : 'blend';
+let width = q.get('w') === '390' ? 390 : 1280;
+let show = q.get('o') || 'both', scenario = q.get('s') || '';
+
+const group = (id, items, current) => { document.getElementById(id).innerHTML = items.map(([value, label]) => `<button type="button" data-v="${value}" aria-pressed="${String(value) === String(current)}">${label}</button>`).join(''); };
+function draw() {
+  const sc = SCREENS[screen];
+  if (!sc.shows.some((s) => s[0] === show)) show = 'both';
+  if (!sc.scenarios.some((s) => s[0] === scenario)) scenario = sc.scenarios[0][0];
+  group('screen', Object.entries(SCREENS).map(([id, s]) => [id, s.label]), screen);
+  group('width', WIDTHS.map((w) => [w, w === 390 ? 'Celular · 390' : 'Computador · 1280']), width);
+  group('show', sc.shows, show);
+  document.getElementById('decision').innerHTML = sc.decision;
+  document.getElementById('scenario').innerHTML = sc.scenarios.map(([id, label]) => `<option value="${id}" ${id === scenario ? 'selected' : ''}>${label}</option>`).join('');
+  // the options in the order of the axis (the most in sight first), then the screen of today
+  const byAxis = [...sc.versions].reverse();
+  const items = screen === 'blend'
+    ? (show === 'both' ? [...byAxis, sc.current] : show === 'ab' ? byAxis : [sc.versions.find((v) => v.id === show), sc.current])
+    : (show === 'both' ? [...byAxis, sc.current] : show === 'today' ? [...byAxis, sc.today] : [...byAxis, sc.current, sc.today]);
+  const columns = items.length;
+  const vw = document.documentElement.clientWidth;
+  const room = vw <= 700 ? vw - 32 : (vw - 32 - 18 * (columns - 1)) / columns;
+  const fitScale = width === 390 ? Math.min(1, Math.max(0.8, room / width)) : Math.min(1, Math.max(vw <= 700 ? 0.28 : columns === 3 ? 0.3 : 0.5, room / width));
+  const height = width === 390 ? 844 : 900;
+  const column = (item) => {
+    const isRef = item.id === 'ref' || item.id === 'today';
+    const src = `${item.file}#s=${isRef ? sc.refScenario(scenario) : scenario}${sc.at || ''}&bare=1`;
+    const [title, mark] = item.name.split(' · ');
+    return `<section class="col" style="width:${Math.max(240, Math.round(width * fitScale))}px"><h2>${item.title ? `${title} · ${item.title}` : `${title} · ${mark}`}${item.title && mark ? ` <span class="mark">· ${mark}</span>` : ''}</h2><p class="say">${item.say}</p>${item.ruler ? `<p class="ruler">${item.ruler}</p>` : ''}
+      <div class="frame" style="width:${Math.round(width * fitScale)}px;height:${Math.round(height * fitScale)}px"><iframe title="${item.name}" loading="lazy" src="${src}" style="width:${width}px;height:${height}px;transform:scale(${fitScale})"></iframe></div>
+      <a href="${src.replace('&bare=1', '')}" target="_blank" rel="noopener">abrir sozinha ↗</a></section>`;
+  };
+  document.getElementById('cols').innerHTML = items.map(column).join('');
+  history.replaceState(null, '', `#t=${screen}&s=${scenario}&w=${width}${show === 'both' ? '' : `&o=${show}`}`);
+}
+document.getElementById('screen').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { screen = b.dataset.v; scenario = ''; show = 'both'; draw(); } });
+document.getElementById('width').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { width = Number(b.dataset.v); draw(); } });
+document.getElementById('show').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { show = b.dataset.v; draw(); } });
+document.getElementById('scenario').addEventListener('change', (e) => { scenario = e.target.value; draw(); });
+let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(draw, 200); });
+draw();
+</script>
+</body>
+</html>

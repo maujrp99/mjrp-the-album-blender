@@ -295,7 +295,6 @@ describe('the texts of the Painel itself, in «Texts» (REQ-02; TXT-08)', () => 
         await act(() => type(app.querySelector('[data-key="admin.bar.save"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'Salvar agora'))
         expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('1')
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'admin.bar.save': 'Salvar agora' } }])
         expect(text('[data-state="saved"]')).toContain('Saved and live')
     })

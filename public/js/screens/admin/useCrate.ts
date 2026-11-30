@@ -1,7 +1,7 @@
 /**
  * The state of the Painel's crate section (F82, REQ-03, REQ-09): the crate read (published, or the fixed set), what the
- * owner changed, the search of an album to add, and every state a save can be in: the confirmation of what goes live,
- * saving, saved, failed with the reason, and the conflict when the crate changed on another device.
+ * owner changed, the search of an album to add, and every state a save can be in: saving, saved (with what changed),
+ * failed with the reason, and the conflict when the crate changed on another device. «Salvar» publishes at once (F105).
  *
  * The storage and the search are given (`CrateStore`, `search`); the save itself, its `rev` and its `previous` are the
  * content repository's.
@@ -9,15 +9,15 @@
 import { useCallback, useEffect, useState } from 'react'
 import { sameCrate } from '@shared/content/crate.js'
 import type { SearchAnswer, SearchReason } from './appleAlbums'
-import { added, countState, moved, removed, sentAcross, type Album, type CountState, type Side, type Sides } from './crateModel'
+import { added, changesOf, countState, moved, removed, sentAcross, type Album, type Changes, type CountState, type Side, type Sides } from './crateModel'
 import type { CrateRead, CrateStore } from './crateStore'
 import { failedState, type Phase } from './usePanel'
 
 export type CrateSave =
     | { step: 'idle' }
-    | { step: 'confirm' }
     | { step: 'saving' }
-    | { step: 'saved' }
+    /** What went live: how many on each side, and what the save changed. */
+    | { step: 'saved'; a: number; b: number; changes: Changes }
     | { step: 'failed'; reason: 'network' | 'rules' | 'session' | 'other'; detail: string }
     | { step: 'conflict'; rev: number; theirs: Sides }
 
@@ -51,9 +51,8 @@ export interface Crate {
     remove: (side: Side, index: number) => void
     add: (side: Side, album: Album) => void
     discard: () => void
-    askSave: () => void
-    back: () => void
-    confirm: () => void
+    /** Saves the crate on the screen and puts it live at once, when there is something to save and both sides are within the limits. */
+    saveNow: () => void
     resolve: (choice: 'mine' | 'theirs') => void
     seek: (query: string) => void
 }
@@ -109,7 +108,7 @@ export function useCrate(deps: CrateDeps): Crate {
             if (answer.status === 'conflict') { setSave({ step: 'conflict', rev: answer.rev, theirs: answer.sides }); return }
             setRead({ ...read, sides: answer.sides, rev: answer.rev, source: 'published', rejected: 0 })
             setSides(answer.sides)
-            setSave({ step: 'saved' })
+            setSave({ step: 'saved', a: answer.sides.a.length, b: answer.sides.b.length, changes: changesOf(read.sides, answer.sides) })
         } catch (error) {
             setSave(failedSave(error))
         }
@@ -122,9 +121,7 @@ export function useCrate(deps: CrateDeps): Crate {
         remove: (side, index) => change((now) => removed(now, side, index)),
         add: (side, album) => change((now) => added(now, side, album)),
         discard: () => { setSides(saved); setSave({ step: 'idle' }) },
-        askSave: () => { if (unsaved && valid) setSave({ step: 'confirm' }) },
-        back: () => setSave({ step: 'idle' }),
-        confirm: () => { if (read && valid) void run(read.rev) },
+        saveNow: () => { if (read && unsaved && valid) void run(read.rev) },
         resolve: (choice) => {
             if (save.step !== 'conflict') return
             if (choice === 'mine') void run(save.rev)

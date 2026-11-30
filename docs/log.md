@@ -3,10 +3,76 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 15:20] step — F103: a main junta ao ramo (F104, F105, as 14 cores, a tesoura) e os consertos da reconferência visual
+**Branch:** claude/f103-recipe-screen-tabs
+
+Juntei a `main` no ramo: «Duplicar» e «Tirar a cópia» (F104) seguem na linha da lista, ao lado das abas; os três testes da F104 que apertavam «Pôr no ar» passaram a salvar num toque (F105). As 14 cores ficam em 7 por linha na aba «Texto e aparência», também no celular. Da reconferência visual independente (0 P0, 2 P1 a 390 px): a marca da aba não quebra mais em duas linhas e «Começa em» tem 44 px. Peso medido de novo no ramo junto (207.652 B e 281.740 B) e os tetos refeitos pela regra, nota `//f103`. Suíte: 486 arquivos, 6.712 verdes; tipos e lint verdes.
+
+## [2026-11-30 15:03] step — F106: design round 1, ingredients and seasonings on the Blend screen and in the Panel, with the UX critique
+**Branch:** claude/f106-ingredients-and-seasonings-prototype
+
+Prototype in `design/proposals/f106-ingredients-and-seasonings/` (comparator `compare.html`; nothing published, no app opened). Blend screen: Ingredientes in step 3 and Temperos in a step of their own, step 4 (MJRP, mid-round: «ingredientes e temperos deveriam estar separados na tela do blend, não devem ser o mesmo passo»), in two options on one axis, how the Temperos step reads: A open (`blend-option-a-seasonings-step-open.html`), B folded under «Ajustar temperos» (`blend-option-b-seasonings-step-folded.html`, recommended), with today's screen as «Referência» (`blend-reference-today.html`). Panel (`panel-ingredients-and-seasonings.html`), on top of F103's approved option C: the rule «base e ajuste» in bold in the head of «Receitas da Mistura», the tab «Ingredientes e temperos» in two groups of four questions, the builder's blocks in the same two groups. The labels of the six questions are the MJRP's own words (his second mid-round instruction), unmarked; under each, the recipe's line follows source and priority (bottom recipe: «Quantas das menos ouvidas por álbum», 1 to 10, never «Top») and the start follows the block. Described in the same round: `docs/specs/info-arch.md` § Ingredientes e temperos (16 inventory items, 15 states with block IDs, Content Map with his texts apart from the proposals), reading page rebuilt, pending patterns in `docs/specs/design-system.md`, his words in the spec notes. Critique by a separate agent (`reports/audits/2026-11-30-f106-ingredients-and-seasonings-ux-audit.md`): P0 0; P1 9 on the first pass, all closed after the rework and the recheck (the last one was this description); P2 10 open, in the report. The board card went to «Em andamento» because the write hook asked for it. Waiting for the MJRP: A or B, the tab name, «começam em «qualquer»», «duração total» of each playlist, «menos ouvidas» vs «menos populares».
+
+## [2026-11-30 14:52] feat — six more tones for the recipes' look, in two rows of seven
+**Branch:** main
+
+MJRP: «pode colocar mais opções de tons de cores, vermelho, laranja, amarelo, verde, azul e roxo? ter duas linhas de cores pra escolher para os ícones das receitas?». `RECIPE_COLORS` gains red, orange, yellow, lime, blue, purple (Vermelho, Laranja, Amarelo, Verde-limão, Azul-escuro, Roxo; names are the agent's, editable in Textos); gradients in recipeLooks.js; the picker is a grid of seven per row (14 tones, fits 390). Straight on main, no judge (small change).
+
+## [2026-11-30 14:49] decision — F105: Funções switches save in one click, for now
+**Branch:** main
+
+MJRP, asked whether Funções keeps one click or gets its «Desligar agora · Cancelar» question back: «pode ficar por ora». F105 merged (c0e33c5); UAT-349/350 checked unused elsewhere (`uat-check --no-reservations`). Site publish with the scissors and F105 under his «sim publica a tesoura agora pls».
+
+## [2026-11-30 14:43] review — F105: reconferência visual independente, passa (0 P0, 0 P1, 2 P2)
+**Branch:** claude/f105-save-without-confirm
+
+Segunda passada do juiz independente, sobre `076588c` (build local, Chromium e WebKit, 1280 e 390; Textos, Caixa de Álbuns e Funções): **passa, 0 P0 · 0 P1 · 2 P2**. Os três achados da primeira passada (1 P1, 2 P2) estão consertados. Relatório: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f105.md`; prova em `reports/evidence/F105/recheck/`.
+- Abertos, P2, `fixing (F105)`: UAT-349 (a segunda recusa seguida não é trazida para a janela) e UAT-350 (depois de salvar a página sobe ao topo e a pessoa perde o lugar na lista: uma troca que o MJRP decide).
+- Não conferido pelo juiz: Identidade e marca, Ícone e aba, Topo e menu e Texto em arquivo (cobertos pelos testes); o inglês; «Tentar de novo»; a pergunta ao sair.
+
+## [2026-11-30 14:38] feat — a scissors icon («cut») on the recipes' look list
+**Branch:** main
+
+MJRP: «inclua um ícone de tesoura para cut na parte de aparencia de receitas». `scissors` joins `RECIPE_ICONS` (shared/content/recipes.js), the site's name map (recipeLooks.js) and the line drawings (iconShapes.js); the tests that pin the list follow. Small change, straight on main, no judge (his standing word for small changes).
+
+## [2026-11-30 14:37] step — F105: o que o salvar disse vem para a janela (achados do juiz)
+**Branch:** claude/f105-save-without-confirm
+
+A reconferência visual independente (1ª passada, sobre `f254ec3`): 0 P0, 1 P1, 2 P2. Consertados aqui, antes da 2ª passada:
+- **P1:** quem salvava com a página rolada não via «Salvo e no ar» (a mensagem nasce no topo do conteúdo e o «Salvar» fica na barra que acompanha a página). Agora o que o salvar disse (salvo, recusado, falhou, conflito) é trazido para a janela, em Textos, Caixa e nas telas da identidade (`Said`, em `SaveBar.tsx`).
+- **P2, Funções:** a mensagem do cartão ficou verde com «✓», como nas outras seções, e é trazida para a janela no celular.
+- Portão rodado de novo sem publicar: tipos e lint sem erro; 484 arquivos, 6672 testes verdes (1 pulado); peso dentro dos tetos (script principal 207.604 B, depois da primeira tela 281.537 B; tetos intocados).
+
 ## [2026-11-30 14:28] step — a tela de uma receita em duas abas (F103) e o Salvar de Receitas sem o passo de confirmar (F105)
 **Branch:** claude/f103-recipe-screen-tabs
 
 Construída a opção C aprovada (`design/proposals/f103-recipe-screen/option-c-tabs.html`): em «Configurar» e no construtor de blocos, «Ingredientes» e «Texto e aparência» são duas abas (padrão ARIA; setas, Home e End), com o ponto de mudança não salva, «1 erro» e «falta o nome» na aba. Texto fora do limite: a contagem, o campo vermelho, a barra «1 texto fora do limite», o Salvar em espera e o aviso «Ir para o campo». Peças novas em `RecipeGroups.tsx`; a linha da lista não foi tocada (a F104 mexe nela). F105 (TASK-02): em Receitas, «Salvar» publica na hora, e «Salvo e no ar» traz o resumo que o quadro dava; por isso o estado `^f103-recipe-confirm` do protótipo não foi construído. Testes: 485 arquivos, 6.688 verdes; tipos, lint e peso verdes (nenhum teto mudou). Falta a reconferência visual independente (TASK-02 da F103).
+
+## [2026-11-30 14:25] decision — F104: the copy of «As Melhores (Meu Ranking)» keeps the block rule
+**Branch:** main
+
+MJRP: «aceito a diferença». A copy of `top-n-user` is a block recipe: on an album he did not rank it leaves the tracks out (no data never counts), while the original falls back to album order. «Duplicar» stays on that recipe.
+
+## [2026-11-30 14:23] decision — the «base e ajuste» rule: ingredients and seasonings (F106)
+**Branch:** main
+
+MJRP set the six questions of a recipe and split them as ingredients and seasonings; asked «duração das faixas pra mim poderia ser tempero?», he took the agent's «base e ajuste» rule: «gosto da regra "«base e ajuste»:" e ela deveria estar escrita em negrito no Header da seção Receitas da mistura». Ingredients (the base): source, priority (top or bottom), skip, select. Seasonings (optional adjustments, starting at «any»): track duration, grouping, structure, total duration. F106 born on main, standard lane, prototype first; it carries the open ask that the texts follow source and priority (no «Top» on a bottom recipe) and the start follows the block.
+
+## [2026-11-30 14:18] step — F105: o Salvar do Painel põe no ar direto, sem o passo de confirmar (menos Receitas)
+**Branch:** claude/f105-save-without-confirm
+
+MJRP: «precisamos remover esse step da UX […] no máximo com uma mensagem de confirmacao»; «em todas».
+- **Um clique em «Salvar» publica**, sem o quadro «… vão ao ar agora» («Pôr no ar» / «Voltar»), em Textos, Caixa de Álbuns, Identidade e marca, Ícone e aba, Topo e menu, Texto em arquivo e Funções (aqui o clique no interruptor grava, sem «Desligar agora · Cancelar»). Receitas da Mistura fica para o ramo da F103 (TASK-02): `useRecipes.ts`, `RecipesPanel.tsx` e `RecipeBuilder.tsx` não foram tocados.
+- **Continua parando o salvar:** o texto que não passa na conferência, o conflito com outro aparelho e a pergunta ao sair com mudanças não salvas (`leaveGuard.ts` intocado).
+- **«Salvo e no ar» com o resumo** que o quadro dava: os textos (as chaves, «Todos veem em até 1 minuto…»), a caixa (quantos em cada lado, quem entrou, quem saiu, a ordem), a identidade (os campos, por nome), a função («nome» ligada ou desligada, quando some, que dá para religar).
+- Textos: saem `admin.confirm.title.*`, `admin.confirm.go`, `admin.crate.confirm.*`, `admin.switches.ask.*`, `admin.switches.confirm.*`, `admin.switches.cancel`; ficam os que Receitas ainda usa (`admin.confirm.label`, `admin.confirm.back`, `admin.recipes.confirm.*`). Escolhas em `docs/specs/features/F105-save-publishes-without-a-confirm-step/plan.md`.
+- Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6671 testes verdes (1 pulado); peso dentro dos tetos com a margem (script principal 207.607 B, depois da primeira tela 281.589 B; tetos intocados).
+- Falta: a reconferência visual independente (em seguida, neste ramo), o passo retroativo dos documentos (TASK-04) e a conferência em produção (TASK-05).
+
+## [2026-11-30 14:14] step — F104 junta a main (o construtor sem limites, F102 REQ-04)
+**Branch:** claude/f104-duplicate-a-recipe
+
+A `main` andou com o construtor sem limites; conflito em `RecipesPanel.tsx` e `recipesModel.ts`, resolvido ficando com os dois: sem os tetos da `main`, com «Duplicar» e «Tirar a cópia» deste ramo. Suíte inteira: 485 arquivos, 6690 passaram, 1 pulado; tipos e lint limpos. Orçamento de peso medido de novo no molde da publicação: principal 207.609 B, depois da primeira tela 281.563 B; tetos pela regra (207.759 B; limite da soma 489.322 B), nota `//f104`.
 
 ## [2026-11-30 14:05] docs — F105 born on main: Save publishes without a confirm step, in every Panel section
 **Branch:** main
@@ -28,6 +94,19 @@ MJRP, sobre os limites numéricos do construtor (pular até 10, pegar até 10, o
 - Escolhas e risco (sites abertos com a versão antiga recusam uma receita acima dos tetos antigos até recarregar) em `docs/specs/features/F102-recipe-configure-without-locks/plan.md` § REQ-04; `info-arch.md` do construtor acertado (BLD-04 a BLD-06, o estado «fora dos limites»).
 - Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6669 testes verdes (1 pulado); regras no emulador, 78 verdes; peso dentro do teto com a margem (script principal 207.604 B, depois da primeira tela 281.536 B: menor que o medido antes, tetos intocados).
 - Falta: conferir num navegador real com a conta de super admin (TASK-07) e o passo retroativo (o REQ-06 da F92 e o PRD ainda citam os tetos, TASK-05).
+
+## [2026-11-30 14:00] step — «Duplicar» na lista de Receitas da Mistura (F104)
+**Branch:** claude/f104-duplicate-a-recipe
+
+MJRP: «ah seria legal na lista de receitas pode duplicar uma receita!». Via rápida, construída numa sessão (REQ-01, REQ-02), mais dois achados da crítica de UX do protótipo.
+
+- Cada linha da lista ganha «Duplicar»: a cópia nasce logo abaixo da original, escondida, «nova · não salva», com «(cópia)» / «(copy)» no nome, a mesma aparência, os mesmos ingredientes, começos e blocos; vai ao ar só com o «Salvar» que já existe.
+- As «Top N» do código duplicam como receita de blocos, com os blocos que a própria classe declara (`codeBlocksOf`, `public/js/algorithms/recipeCatalog.js`); a «Playlists Equilibradas do Zé» não tem «Duplicar» e a linha diz por quê.
+- Crítica de UX: «Tirar a cópia» numa cópia ainda não salva (as outras mudanças ficam; salva, a receita nunca é apagada); duplicar duas vezes numera o nome («(cópia 2)»).
+- Fora do pedido, pequenos: nome no limite de 80 caracteres é cortado para a marca caber; a lista cheia (40) desliga «Duplicar»; um começo em «embaralhar» não passa para a cópia.
+- Não tocado: o construtor, os limites dos blocos e as dicas (o ramo `claude/f102-builder-without-limits`).
+- Verificação: `test/screens/admin/recipesDuplicate.test.tsx` 21 testes; suíte inteira 485 arquivos, 6683 passaram, 1 pulado; tipos e lint limpos; orçamento de peso no molde da publicação dentro, com a margem (principal 207.610 B, +3; depois da primeira tela 281.689 B, +34; tetos pela regra, nota `//f104`).
+- Para o MJRP decidir: a cópia da «Top N pelo meu ranking» não cai na ordem do álbum quando o álbum não foi ranqueado (regra fixa dos blocos), diferente da original. Falta: a prova num navegador real, na prévia (do juiz), e o passo retroativo.
 
 ## [2026-11-30 13:49] review — F103 prototype recheck and «Duplicar»: P0 0, P1 1
 **Branch:** main

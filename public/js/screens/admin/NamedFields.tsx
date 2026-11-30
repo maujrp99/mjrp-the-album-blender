@@ -2,8 +2,8 @@
  * A few texts of the site edited as FIELDS WITH A NAME (F100, UAT-332; the prototype's IDN-01, TAB-03, TOP-03): the name
  * of the app, the title of the tab, the name of each stop of the menu. Each one says what it is in the owner's words, never
  * its key, with English and Portuguese side by side in the kit's own fields (the check of the site and «translate» as in
- * «Textos»). They are the same published texts on the same state as «Textos», so the top bar's «Descartar · Salvar», the
- * confirmation and the conflict of versions are the same; approving a Portuguese text stays in «Textos».
+ * «Textos»). They are the same published texts on the same state as «Textos», so the top bar's «Descartar · Salvar»
+ * (live at once) and the conflict of versions are the same; approving a Portuguese text stays in «Textos».
  */
 import type { ReactNode } from 'react'
 import { textOf } from '../../ui/admin-kit/index'

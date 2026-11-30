@@ -14,6 +14,7 @@
  * Blend screen («Como fica na tela de Blend») is the site's own (ui/recipe/RecipeCards).
  */
 import { useEffect, useRef, useState, type DragEvent } from 'react'
+import { RECIPES_LIMITS } from '@shared/content/recipes.js'
 import { getLocale, t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
 import { looksOf } from '../../models/recipeLooks.js'
@@ -22,7 +23,7 @@ import { TopKeys } from './TopKeys'
 import { RecipeBuilder } from './RecipeBuilder'
 import { RecipeConfig, badgeOf, shownName, textFieldId } from './RecipeGroups'
 import type { OwnSources } from './useSources'
-import { textErrors, type Draft, type Group, type RecipeDraft } from './recipesModel'
+import { isUnsavedCopy, textErrors, type Draft, type Group, type RecipeDraft } from './recipesModel'
 import type { Recipes } from './useRecipes'
 
 /* ---------- a recipe of the list ---------- */
@@ -39,6 +40,26 @@ function Tags({ recipe, isRecommended }: { recipe: RecipeDraft; isRecommended: b
             {!recipe.visible && <span className="ak-badge rcp-hid" data-tag="hidden">{t('admin.recipes.tag.hidden')}</span>}
             {recipe.isNew && <span className="ak-badge rcp-new" data-tag="new">{t('admin.recipes.tag.new')}</span>}
         </div>
+    )
+}
+
+/** F104: «Duplicar» - on every recipe that has blocks to copy (the one that has none says why on its row); off when the list is full. */
+function Duplicate({ recipes, id, name }: { recipes: Recipes; id: string; name: string }) {
+    if (!recipes.duplicable(id)) return null
+    const full = recipes.draft.order.length >= RECIPES_LIMITS.recipes
+    return (
+        <button type="button" className="ak-btn" data-act="duplicate" aria-label={t('admin.recipes.duplicateOf', { name })} disabled={full}
+            title={full ? t('admin.recipes.duplicateFull', { max: RECIPES_LIMITS.recipes }) : undefined} onClick={() => recipes.duplicate(id)}>{t('admin.recipes.duplicate')}</button>
+    )
+}
+
+/** F104: «Tirar a cópia» - only on a copy not saved yet; it leaves alone, the other changes stay. The recommended one stays until another is. */
+function RemoveCopy({ recipes, id, name, onGone }: { recipes: Recipes; id: string; name: string; onGone: () => void }) {
+    if (!isUnsavedCopy(recipes.draft.recipes[id])) return null
+    const held = recipes.draft.recommended === id
+    return (
+        <button type="button" className="ak-btn" data-act="remove-copy" aria-label={t('admin.recipes.removeCopyOf', { name })} disabled={held}
+            title={held ? t('admin.recipes.removeCopyHeld') : undefined} onClick={() => { recipes.removeCopy(id); onGone() }}>{t('admin.recipes.removeCopy')}</button>
     )
 }
 
@@ -65,6 +86,7 @@ function RowHead({ recipes, id, index, open, onOpen }: Omit<RowProps, 'drag' | '
                 <b>{name}</b>
                 <small>{recipe.texts[getLocale() === 'pt' ? 'en' : 'pt'].name || '—'} · {t(`admin.recipes.kind.${recipe.definition ? 'blocks' : 'code'}`)}</small>
                 <Tags recipe={recipe} isRecommended={isRecommended} />
+                {!recipes.duplicable(id) && <small data-no-duplicate>{t('admin.recipes.duplicateNo')}</small>}
             </div>
             <div className="rcp-acts">
                 <button type="button" className="ak-switch" role="switch" aria-checked={recipe.visible} aria-label={t('admin.recipes.shows', { name })} data-act="visible" onClick={() => recipes.show(id, !recipe.visible)}>
@@ -73,6 +95,9 @@ function RowHead({ recipes, id, index, open, onOpen }: Omit<RowProps, 'drag' | '
                 <button type="button" className="rcp-star" aria-pressed={isRecommended} data-act="recommend" disabled={!recipe.visible} title={recipe.visible ? undefined : t('admin.recipes.recommendHidden')} onClick={() => recipes.recommend(id)}>
                     <Icon name="Star" className="w-4 h-4" />{t(isRecommended ? 'admin.recipes.recommended' : 'admin.recipes.recommend')}
                 </button>
+                <Duplicate recipes={recipes} id={id} name={name} />
+                {/* its «Configurar» closes with it: the next copy may take the same id */}
+                <RemoveCopy recipes={recipes} id={id} name={name} onGone={() => onOpen(null)} />
                 <button type="button" className="ak-btn" data-act="configure" aria-expanded={open} onClick={() => onOpen(open ? null : id)}>{t(open ? 'admin.recipes.close' : 'admin.recipes.configure')}</button>
             </div>
         </div>
@@ -131,7 +156,7 @@ function Saved({ draft }: { draft: Draft }) {
     const visible = draft.order.filter((id) => draft.recipes[id].visible)
     const hidden = draft.order.filter((id) => !draft.recipes[id].visible)
     return (
-        <div className="cms-msg ok" role="status" data-state="saved">
+        <div className="cms-msg ok sum" role="status" data-state="saved">
             <b>✓ {t('admin.recipes.saved')}</b>
             <ul>
                 <li>{tPlural('admin.recipes.confirm.visible', visible.length, { count: visible.length, names: names(visible) })}</li>

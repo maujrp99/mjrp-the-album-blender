@@ -27,8 +27,8 @@ import { RECIPE_GROUPINGS, validateRecipeDefinition } from './recipeDefinition.j
 export const RECIPES_SCHEMA_VERSION = 1
 
 /** The closed lists of the look (docs/specs/design-system.md, «Receitas da mistura»). */
-export const RECIPE_COLORS = Object.freeze(['amber', 'green', 'rose', 'sky', 'violet', 'teal', 'fire', 'gray'])
-export const RECIPE_ICONS = Object.freeze(['sparkles', 'trending-up', 'award', 'user', 'compass', 'trending-down', 'disc', 'music', 'headphones', 'flame'])
+export const RECIPE_COLORS = Object.freeze(['amber', 'green', 'rose', 'sky', 'violet', 'teal', 'fire', 'gray', 'red', 'orange', 'yellow', 'lime', 'blue', 'purple'])
+export const RECIPE_ICONS = Object.freeze(['sparkles', 'trending-up', 'award', 'user', 'compass', 'trending-down', 'disc', 'music', 'headphones', 'flame', 'scissors'])
 /** The ingredients the Blend screen may show, and the language of the texts. */
 export const RECIPE_INGREDIENTS = Object.freeze(['trackCount', 'skip', 'groupingStrategy', 'outputMode', 'duration', 'rankingType'])
 export const RECIPE_LANGUAGES = Object.freeze(['pt', 'en'])

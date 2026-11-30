@@ -37,6 +37,12 @@ const madeOfBlocks = (id) => getAlgorithm(id)?.prototype instanceof BlockRecipeA
 /** The recipes of the code, as the validator of the document takes them: which are made of blocks. */
 export const codeRecipesShape = () => Object.fromEntries(getAllAlgorithms().map(({ id }) => [id, { blocks: madeOfBlocks(id) }]))
 
+/**
+ * F104 (REQ-02): the blocks a recipe of the code is written in - a recipe made of blocks, or a «Top N» by its fixed definition (F92 REQ-05:
+ * its source, from the top, skip 0, take N) -, or null for one that does not fit in blocks (the balanced playlists). What a copy starts from.
+ */
+export const codeBlocksOf = (id) => checkedDefinition(getAlgorithm(id)?.definition)
+
 /** The most played on Spotify, from the top: what the words of the slider of «Deep cuts» say. Any other order is said in plain words. */
 const skipsTheMostPlayed = (blocks) => blocks?.source === 'spotify' && blocks?.direction === 'top'
 

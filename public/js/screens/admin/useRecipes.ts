@@ -8,8 +8,8 @@
  */
 import { useCallback, useEffect, useState } from 'react'
 import {
-    addRecipe, blankRecipe, builderProblem, changesOf, copyOf, documentOf, draftOf, invalidRecipes, moveRecipe, recommend, setVisible, skipsFromTheTop, withRecipe,
-    type Catalog, type Dictionary, type Draft, type Locale, type RecipeDraft,
+    addRecipe, blankRecipe, blocksToCopy, builderProblem, changesOf, copyOf, documentOf, draftOf, duplicateRecipe, invalidRecipes, moveRecipe, recommend, removeCopy, setVisible, skipsFromTheTop, withRecipe,
+    type Catalog, type CodeBlocks, type Dictionary, type Draft, type Locale, type RecipeDraft,
 } from './recipesModel'
 import type { RecipesRead, RecipesStore } from './recipesStore'
 import { failedState, type Phase } from './usePanel'
@@ -42,6 +42,8 @@ export interface RecipesDeps {
     dictionary: Dictionary
     /** The words that mark a copy, in each language: « (cópia)», « (copy)». */
     copyMark: Record<Locale, string>
+    /** The blocks a recipe of the code is written in, or null (F104: what a copy of a «Top N» starts from). */
+    codeBlocks: CodeBlocks
 }
 
 export interface Recipes {
@@ -64,6 +66,12 @@ export interface Recipes {
     show: (id: string, visible: boolean) => void
     recommend: (id: string) => void
     change: (id: string, change: Partial<RecipeDraft>) => void
+    /** F104: whether a recipe has blocks to copy (the balanced playlists have none). */
+    duplicable: (id: string) => boolean
+    /** F104: the copy of a recipe, right below it, hidden, not saved. */
+    duplicate: (id: string) => void
+    /** F104: an unsaved copy leaves the list by itself; the other changes stay. */
+    removeCopy: (id: string) => void
     discard: () => void
     askSave: () => void
     confirm: () => void
@@ -166,6 +174,18 @@ export function useRecipes(deps: RecipesDeps): Recipes {
             edit(answer.draft); setSaid({ key: 'recommended', name: name(id) })
         },
         change: (id, change) => edit(withRecipe(draft, id, change)),
+        duplicable: (id) => blocksToCopy(draft, id, deps.codeBlocks) !== null,
+        duplicate: (id) => {
+            const answer = duplicateRecipe(draft, id, deps.copyMark, deps.codeBlocks)
+            if (!answer) return
+            edit(answer.draft); setMoved(answer.id); setSaid({ key: 'duplicated', name: name(id) })
+        },
+        removeCopy: (id) => {
+            const next = removeCopy(draft, id)
+            if (!next) return
+            const gone = name(id)
+            edit(next); setMoved(null); setSaid({ key: 'removed', name: gone })
+        },
         discard: () => { setDraft(saved); setSave({ step: 'idle' }); setGuard(false); setMoved(null); setSaid({ key: 'discarded', name: '' }) },
         // F105 (REQ-01): «Salvar» publishes at once; a text past its limit (not publishable) and the conflict still stop it
         askSave: () => { if (publishable && read && save.step !== 'saving') void run(read.rev) },

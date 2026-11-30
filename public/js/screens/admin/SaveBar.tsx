@@ -1,8 +1,9 @@
 /**
- * The Painel's save bar (F82, REQ-09): the changes not saved with «Salvar» and «Descartar», the confirmation of what goes
- * live, saving, saved and live, refused by the check, failed with the reason, and the conflict between two devices
- * (as it was, the other, yours). The approved prototype is the reference (design/proposals/f82-cms/).
+ * The Painel's save bar (F82, REQ-09; F105): the changes not saved with «Salvar» and «Descartar»; «Salvar» puts them live
+ * at once. Then: saving, «saved and live» with what changed, refused by the check, failed with the reason, and the conflict
+ * between two devices (as it was, the other, yours).
  */
+import { useEffect, useRef, type ReactNode } from 'react'
 import { t, tPlural } from '../../i18n/t.js'
 import type { Locale } from './model'
 import { TopKeys } from './TopKeys'
@@ -13,17 +14,14 @@ type Conflict = Extract<SaveState, { step: 'conflict' }>
 
 const SHOWN = 4
 
-function Confirm({ panel }: { panel: Panel }) {
-    const keys = panel.unsaved
+/** «Saved and live», with what went: the keys (the first ones) and when everybody sees it. */
+function Saved({ state }: { state: Extract<SaveState, { step: 'saved' }> }) {
+    const keys = state.keys
     return (
-        <div className="cms-msg conf" role="alertdialog" aria-label={t('admin.confirm.label')} data-state="confirm">
-            <b>{tPlural('admin.confirm.title', keys.length, { count: keys.length })}</b>
-            <span className="cms-keys">{keys.slice(0, SHOWN).join(' · ')}{keys.length > SHOWN ? ` ${t('admin.confirm.more', { count: keys.length - SHOWN })}` : ''}</span>
-            <span className="cms-soft">{t('admin.confirm.note')}</span>
-            <div className="cms-acts">
-                <button type="button" className="ak-btn pri" data-act="save-confirm" onClick={panel.confirm}>{t('admin.confirm.go')}</button>
-                <button type="button" className="ak-btn" data-act="save-back" onClick={panel.back}>{t('admin.confirm.back')}</button>
-            </div>
+        <div className="cms-msg ok sum" role="status" data-state="saved">
+            <b>✓ {tPlural(state.approved ? 'admin.save.approved' : 'admin.save.saved', state.count, { count: state.count })}</b>
+            {keys.length > 0 && <span className="cms-keys">{keys.slice(0, SHOWN).join(' · ')}{keys.length > SHOWN ? ` ${t('admin.confirm.more', { count: keys.length - SHOWN })}` : ''}</span>}
+            <span>{t('admin.confirm.note')}</span>
         </div>
     )
 }
@@ -66,14 +64,30 @@ export function FailedMessage({ reason, detail, onRetry }: { reason: string; det
     )
 }
 
+/**
+ * What a save said, brought to where the person is (F105, the judge's P1): «Salvar» is in the top bar, which follows the page, and the
+ * message opens at the top of the content; with no step in between, an end the person does not see is an end not said. The wrapper
+ * draws no box of its own.
+ */
+export function Said({ step, children }: { step: string; children: ReactNode }) {
+    const ref = useRef<HTMLDivElement>(null)
+    useEffect(() => {
+        if (step !== 'idle' && step !== 'saving') ref.current?.firstElementChild?.scrollIntoView?.({ block: 'center' })
+    }, [step])
+    return <div ref={ref} style={{ display: 'contents' }}>{children}</div>
+}
+
 function Message({ panel }: { panel: Panel }) {
+    return <Said step={panel.save.step}><Told panel={panel} /></Said>
+}
+
+function Told({ panel }: { panel: Panel }) {
     const state = panel.save
     switch (state.step) {
-        case 'confirm': return panel.unsaved.length ? <Confirm panel={panel} /> : null
         case 'saving': return <SavingMessage />
-        case 'saved': return <div className="cms-msg ok" role="status" data-state="saved">✓ {tPlural(state.approved ? 'admin.save.approved' : 'admin.save.saved', state.count, { count: state.count })}</div>
+        case 'saved': return <Saved state={state} />
         case 'invalid': return <div className="cms-msg fail" role="alert" data-state="invalid">{tPlural('admin.save.invalid', state.count, { count: state.count })}</div>
-        case 'failed': return <FailedMessage reason={state.reason} detail={state.detail} onRetry={panel.confirm} />
+        case 'failed': return <FailedMessage reason={state.reason} detail={state.detail} onRetry={panel.saveNow} />
         case 'conflict': return <ConflictNotice state={state} panel={panel} />
         default: return null
     }
@@ -89,10 +103,14 @@ export const extraOf = (identity: Identity): ExtraSave => ({
 
 /** What the save of the identity is doing or how it ended, at the top of the content. */
 export function IdentityMessage({ identity }: { identity: Identity }) {
+    return <Said step={identity.save.step}><IdentityTold identity={identity} /></Said>
+}
+
+function IdentityTold({ identity }: { identity: Identity }) {
     const state = identity.save
     switch (state.step) {
         case 'saving': return <SavingMessage />
-        case 'saved': return <div className="cms-msg ok" role="status" data-identity-state="saved">✓ {t('admin.identity.saved')}</div>
+        case 'saved': return <div className="cms-msg ok" role="status" data-identity-state="saved">✓ {t('admin.identity.saved', { what: state.fields.map((field) => t(`admin.identity.field.${field}`)).join(' · ') })}</div>
         case 'conflict': return <div className="cms-msg conf" role="alert" data-identity-state="conflict">{t('admin.identity.conflict')}</div>
         case 'failed': return <FailedMessage reason={state.reason} detail={state.detail} onRetry={() => { void identity.publish() }} />
         default: return null
@@ -107,10 +125,10 @@ function keysOf(panel: Panel, extra: ExtraSave | undefined) {
     return {
         count: texts + more,
         busy,
-        held: busy || panel.save.step === 'confirm' || panel.save.step === 'conflict',
+        held: busy || panel.save.step === 'conflict',
         discard: () => { if (texts) panel.discard(); if (more) extra?.discard() },
-        // the identity goes live at once; the texts ask their confirmation, as in «Textos»
-        save: () => { if (more) extra?.save(); if (texts) panel.askSave() },
+        // both go live at once (F105): the identity by its own save, the texts by the Painel's
+        save: () => { if (more) extra?.save(); if (texts) panel.saveNow() },
     }
 }
 

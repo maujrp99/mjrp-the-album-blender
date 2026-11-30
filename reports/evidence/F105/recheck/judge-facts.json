@@ -1,0 +1,2970 @@
+{
+ "textos chromium 1280 saved (2 texts), where the person was when clicking (scrollY 3495)": {
+  "text": "✓ Salvo e no ar: 2 textos. admin.conflict.loaded · admin.save.retry Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 83,
+   "right": 1264,
+   "bottom": 213
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 2 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.conflict.loaded · admin.save.retry",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 14,
+     "right": 1252,
+     "bottom": 179
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 183,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 203
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "textos chromium 1280 the jump": {
+  "from": 3495,
+  "to": 0,
+  "editedRowInWindow": false
+ },
+ "textos chromium 1280 saved (2 texts), at the top of the page": {
+  "text": "✓ Salvo e no ar: 2 textos. admin.conflict.loaded · admin.save.retry Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 83,
+   "right": 1264,
+   "bottom": 213
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 2 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.conflict.loaded · admin.save.retry",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 14,
+     "right": 1252,
+     "bottom": 179
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 183,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 203
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "textos chromium 1280 saved (6 texts)": {
+  "text": "✓ Salvo e no ar: 6 textos. admin.save.reason.network · admin.save.reason.session · admin.conflict.title · admin.conflict.other e mais 2 Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 83,
+   "right": 1264,
+   "bottom": 213
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 6 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.save.reason.network · admin.save.reason.session · admin.conflict.title · admin.conflict.other e mais 2",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 14,
+     "right": 1252,
+     "bottom": 179
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 183,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 203
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "textos chromium 1280 refused (invalid), where the person was when clicking": {
+  "text": "Não salvou: 1 texto não passa na conferência. Conserte e salve de novo.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 40,
+   "right": 1264,
+   "bottom": 171
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(220, 38, 38, 0.16)",
+  "color": "rgb(248, 113, 113)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   43,
+   14,
+   16
+  ],
+  "lines": [],
+  "ownContrast": 6.47
+ },
+ "textos chromium 1280 refused twice": {
+  "text": "Não salvou: 1 texto não passa na conferência. Conserte e salve de novo.",
+  "box": {
+   "x": 264,
+   "y": -3208,
+   "w": 1000,
+   "h": 40,
+   "right": 1264,
+   "bottom": -3167
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 3338,
+   "pageW": 1280
+  },
+  "inWindow": false,
+  "partlyInWindow": false,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(220, 38, 38, 0.16)",
+  "color": "rgb(248, 113, 113)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   43,
+   14,
+   16
+  ],
+  "lines": [],
+  "ownContrast": 6.47
+ },
+ "caixa chromium 1280 saved, where the person was when clicking (scrollY 385)": {
+  "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B. 1 álbum entrou: Rumours 1 álbum saiu: Harvest A ordem ou o lado dos álbuns que ficaram mudou. Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 137,
+   "right": 1264,
+   "bottom": 268
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum entrou: Rumours",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 185
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum saiu: Harvest",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 189,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "A ordem ou o lado dos álbuns que ficaram mudou.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 213,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 233
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 237,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 258
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "caixa chromium 1280 saved, at the top of the page": {
+  "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B. 1 álbum entrou: Rumours 1 álbum saiu: Harvest A ordem ou o lado dos álbuns que ficaram mudou. Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 137,
+   "right": 1264,
+   "bottom": 268
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum entrou: Rumours",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 185
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum saiu: Harvest",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 189,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "A ordem ou o lado dos álbuns que ficaram mudou.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 213,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 233
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 276,
+     "y": 237,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 258
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "funções chromium 1280 saved off, where the person was": {
+  "toggleAt": 114,
+  "text": "✓ Salvo e no ar: «Valores do Discogs» desligada. Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.",
+  "box": {
+   "x": 283,
+   "y": 404,
+   "w": 962,
+   "h": 40,
+   "right": 1245,
+   "bottom": 444
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 14px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   23,
+   44,
+   35
+  ],
+  "lines": [],
+  "ownContrast": 8.48
+ },
+ "funções chromium 1280 saved off": {
+  "text": "✓ Salvo e no ar: «Valores do Discogs» desligada. Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.",
+  "box": [
+   283,
+   404,
+   962,
+   40
+  ],
+  "card": [
+   264,
+   97,
+   1000,
+   365
+  ],
+  "insideCard": true,
+  "insideWindow": true,
+  "seen": true,
+  "color": "rgb(74, 222, 128)",
+  "background": "rgba(74, 222, 128, 0.14)",
+  "font": "400 13.5px",
+  "pageW": 1280,
+  "w": 1280,
+  "overflow": false
+ },
+ "funções chromium 1280 conflict": {
+  "step": "conflict",
+  "text": "Outro salvamento chegou no meio. Isto é o que está no ar agora; nada foi mudado.",
+  "doc": {
+   "_schemaVersion": 1,
+   "rev": 4,
+   "switches": {
+    "discogsValues": true,
+    "usageMeasurement": true
+   },
+   "previous": {
+    "discogsValues": false
+   }
+  },
+  "revBefore": 3
+ },
+ "textos chromium 390 saved (2 texts), where the person was when clicking (scrollY 6087)": {
+  "text": "✓ Salvo e no ar: 2 textos. admin.conflict.loaded · admin.save.retry Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 179,
+   "w": 326,
+   "h": 103,
+   "right": 358,
+   "bottom": 281
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 129,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 2 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 189,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.conflict.loaded · admin.save.retry",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 213,
+     "w": 302,
+     "h": 14,
+     "right": 346,
+     "bottom": 227
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 231,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 271
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "textos chromium 390 the jump": {
+  "from": 6087,
+  "to": 0,
+  "editedRowInWindow": false
+ },
+ "textos chromium 390 saved (2 texts), at the top of the page": {
+  "text": "✓ Salvo e no ar: 2 textos. admin.conflict.loaded · admin.save.retry Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 179,
+   "w": 326,
+   "h": 103,
+   "right": 358,
+   "bottom": 281
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 129,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 2 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 189,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.conflict.loaded · admin.save.retry",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 213,
+     "w": 302,
+     "h": 14,
+     "right": 346,
+     "bottom": 227
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 231,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 271
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "textos chromium 390 saved (6 texts)": {
+  "text": "✓ Salvo e no ar: 6 textos. admin.save.reason.network · admin.save.reason.session · admin.conflict.title · admin.conflict.other e mais 2 Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 179,
+   "w": 326,
+   "h": 145,
+   "right": 358,
+   "bottom": 323
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 129,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 6 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 189,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.save.reason.network · admin.save.reason.session · admin.conflict.title · admin.conflict.other e mais 2",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 213,
+     "w": 302,
+     "h": 56,
+     "right": 346,
+     "bottom": 269
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 273,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 313
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "textos chromium 390 refused (invalid), where the person was when clicking": {
+  "text": "Não salvou: 1 texto não passa na conferência. Conserte e salve de novo.",
+  "box": {
+   "x": 32,
+   "y": 179,
+   "w": 326,
+   "h": 61,
+   "right": 358,
+   "bottom": 239
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 129,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(220, 38, 38, 0.16)",
+  "color": "rgb(248, 113, 113)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   43,
+   14,
+   16
+  ],
+  "lines": [],
+  "ownContrast": 6.47
+ },
+ "textos chromium 390 refused twice": {
+  "text": "Não salvou: 1 texto não passa na conferência. Conserte e salve de novo.",
+  "box": {
+   "x": 32,
+   "y": -5561,
+   "w": 326,
+   "h": 61,
+   "right": 358,
+   "bottom": -5501
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 5740,
+   "pageW": 390
+  },
+  "inWindow": false,
+  "partlyInWindow": false,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 0,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 117,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(220, 38, 38, 0.16)",
+  "color": "rgb(248, 113, 113)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   43,
+   14,
+   16
+  ],
+  "lines": [],
+  "ownContrast": 6.47
+ },
+ "caixa chromium 390 saved, where the person was when clicking (scrollY 1908)": {
+  "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B. 1 álbum entrou: Rumours 1 álbum saiu: Harvest A ordem ou o lado dos álbuns que ficaram mudou. Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 289,
+   "w": 326,
+   "h": 259,
+   "right": 358,
+   "bottom": 547
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 202,
+   "right": 374,
+   "bottom": 214,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 299,
+     "w": 302,
+     "h": 61,
+     "right": 346,
+     "bottom": 359
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum entrou: Rumours",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 363,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 384
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum saiu: Harvest",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 388,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 408
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "A ordem ou o lado dos álbuns que ficaram mudou.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 412,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 452
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 456,
+     "w": 302,
+     "h": 81,
+     "right": 346,
+     "bottom": 537
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "caixa chromium 390 saved, at the top of the page": {
+  "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B. 1 álbum entrou: Rumours 1 álbum saiu: Harvest A ordem ou o lado dos álbuns que ficaram mudou. Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 289,
+   "w": 326,
+   "h": 259,
+   "right": 358,
+   "bottom": 547
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 202,
+   "right": 374,
+   "bottom": 214,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   18,
+   39,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 299,
+     "w": 302,
+     "h": 61,
+     "right": 346,
+     "bottom": 359
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum entrou: Rumours",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 363,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 384
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum saiu: Harvest",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 388,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 408
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "A ordem ou o lado dos álbuns que ficaram mudou.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 412,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 452
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 9.04,
+    "box": {
+     "x": 44,
+     "y": 456,
+     "w": 302,
+     "h": 81,
+     "right": 346,
+     "bottom": 537
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 9.04
+ },
+ "funções chromium 390 saved off, where the person was": {
+  "toggleAt": 735,
+  "text": "✓ Salvo e no ar: «Valores do Discogs» desligada. Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.",
+  "box": {
+   "x": 51,
+   "y": 743,
+   "w": 288,
+   "h": 101,
+   "right": 339,
+   "bottom": 844
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 156,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 0,
+   "w": 358,
+   "h": 150,
+   "right": 374,
+   "bottom": 150,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 14px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   23,
+   44,
+   35
+  ],
+  "lines": [],
+  "ownContrast": 8.48
+ },
+ "funções chromium 390 saved off": {
+  "text": "✓ Salvo e no ar: «Valores do Discogs» desligada. Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.",
+  "box": [
+   51,
+   371,
+   288,
+   101
+  ],
+  "card": [
+   32,
+   -350,
+   326,
+   840
+  ],
+  "insideCard": true,
+  "insideWindow": true,
+  "seen": true,
+  "color": "rgb(74, 222, 128)",
+  "background": "rgba(74, 222, 128, 0.14)",
+  "font": "400 13.5px",
+  "pageW": 390,
+  "w": 390,
+  "overflow": false
+ },
+ "funções chromium 390 conflict": {
+  "step": "conflict",
+  "text": "Outro salvamento chegou no meio. Isto é o que está no ar agora; nada foi mudado.",
+  "doc": {
+   "_schemaVersion": 1,
+   "rev": 4,
+   "switches": {
+    "discogsValues": true,
+    "usageMeasurement": true
+   },
+   "previous": {
+    "discogsValues": false
+   }
+  },
+  "revBefore": 3
+ },
+ "textos webkit 1280 saved (2 texts), where the person was when clicking (scrollY 3639)": {
+  "text": "✓ Salvo e no ar: 2 textos. admin.conflict.loaded · admin.save.retry Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 84,
+   "right": 1264,
+   "bottom": 214
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 2 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.conflict.loaded · admin.save.retry",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 15,
+     "right": 1252,
+     "bottom": 180
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 184,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 204
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "textos webkit 1280 the jump": {
+  "from": 3639,
+  "to": 0,
+  "editedRowInWindow": false
+ },
+ "textos webkit 1280 saved (2 texts), at the top of the page": {
+  "text": "✓ Salvo e no ar: 2 textos. admin.conflict.loaded · admin.save.retry Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 84,
+   "right": 1264,
+   "bottom": 214
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 2 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.conflict.loaded · admin.save.retry",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 15,
+     "right": 1252,
+     "bottom": 180
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 184,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 204
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "textos webkit 1280 saved (6 texts)": {
+  "text": "✓ Salvo e no ar: 6 textos. admin.save.reason.network · admin.save.reason.session · admin.conflict.title · admin.conflict.other e mais 2 Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 84,
+   "right": 1264,
+   "bottom": 214
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 6 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.save.reason.network · admin.save.reason.session · admin.conflict.title · admin.conflict.other e mais 2",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 15,
+     "right": 1252,
+     "bottom": 180
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 184,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 204
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "textos webkit 1280 refused (invalid), where the person was when clicking": {
+  "text": "Não salvou: 1 texto não passa na conferência. Conserte e salve de novo.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 40,
+   "right": 1264,
+   "bottom": 171
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(220, 38, 38, 0.16)",
+  "color": "rgb(248, 113, 113)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   43,
+   14,
+   16
+  ],
+  "lines": [],
+  "ownContrast": 6.47
+ },
+ "textos webkit 1280 refused twice": {
+  "text": "Não salvou: 1 texto não passa na conferência. Conserte e salve de novo.",
+  "box": {
+   "x": 264,
+   "y": -3207,
+   "w": 1000,
+   "h": 40,
+   "right": 1264,
+   "bottom": -3166
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 3337,
+   "pageW": 1280
+  },
+  "inWindow": false,
+  "partlyInWindow": false,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(220, 38, 38, 0.16)",
+  "color": "rgb(248, 113, 113)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   43,
+   14,
+   16
+  ],
+  "lines": [],
+  "ownContrast": 6.47
+ },
+ "caixa webkit 1280 saved, where the person was when clicking (scrollY 385)": {
+  "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B. 1 álbum entrou: Rumours 1 álbum saiu: Harvest A ordem ou o lado dos álbuns que ficaram mudou. Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 137,
+   "right": 1264,
+   "bottom": 268
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum entrou: Rumours",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 185
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum saiu: Harvest",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 189,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "A ordem ou o lado dos álbuns que ficaram mudou.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 213,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 233
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 237,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 258
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "caixa webkit 1280 saved, at the top of the page": {
+  "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B. 1 álbum entrou: Rumours 1 álbum saiu: Harvest A ordem ou o lado dos álbuns que ficaram mudou. Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+  "box": {
+   "x": 264,
+   "y": 130,
+   "w": 1000,
+   "h": 137,
+   "right": 1264,
+   "bottom": 268
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 140,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 161
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum entrou: Rumours",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 165,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 185
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum saiu: Harvest",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 189,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "A ordem ou o lado dos álbuns que ficaram mudou.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 213,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 233
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 276,
+     "y": 237,
+     "w": 976,
+     "h": 20,
+     "right": 1252,
+     "bottom": 258
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "funções webkit 1280 saved off, where the person was": {
+  "toggleAt": 114,
+  "text": "✓ Salvo e no ar: «Valores do Discogs» desligada. Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.",
+  "box": {
+   "x": 283,
+   "y": 404,
+   "w": 962,
+   "h": 40,
+   "right": 1245,
+   "bottom": 444
+  },
+  "window": {
+   "w": 1280,
+   "h": 800,
+   "scrollY": 0,
+   "pageW": 1280
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 248,
+   "y": 0,
+   "w": 1032,
+   "h": 81,
+   "right": 1280,
+   "bottom": 81,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 14px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   24,
+   45,
+   35
+  ],
+  "lines": [],
+  "ownContrast": 8.38
+ },
+ "funções webkit 1280 saved off": {
+  "text": "✓ Salvo e no ar: «Valores do Discogs» desligada. Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.",
+  "box": [
+   283,
+   404,
+   962,
+   40
+  ],
+  "card": [
+   264,
+   97,
+   1000,
+   364
+  ],
+  "insideCard": true,
+  "insideWindow": true,
+  "seen": true,
+  "color": "rgb(74, 222, 128)",
+  "background": "rgba(74, 222, 128, 0.14)",
+  "font": "400 13.5px",
+  "pageW": 1280,
+  "w": 1280,
+  "overflow": false
+ },
+ "funções webkit 1280 conflict": {
+  "step": "conflict",
+  "text": "Outro salvamento chegou no meio. Isto é o que está no ar agora; nada foi mudado.",
+  "doc": {
+   "_schemaVersion": 1,
+   "rev": 4,
+   "switches": {
+    "discogsValues": true,
+    "usageMeasurement": true
+   },
+   "previous": {
+    "discogsValues": false
+   }
+  },
+  "revBefore": 3
+ },
+ "textos webkit 390 saved (2 texts), where the person was when clicking (scrollY 6395)": {
+  "text": "✓ Salvo e no ar: 2 textos. admin.conflict.loaded · admin.save.retry Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 179,
+   "w": 326,
+   "h": 104,
+   "right": 358,
+   "bottom": 282
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 129,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 2 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 189,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.conflict.loaded · admin.save.retry",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 213,
+     "w": 302,
+     "h": 15,
+     "right": 346,
+     "bottom": 228
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 232,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 272
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "textos webkit 390 the jump": {
+  "from": 6395,
+  "to": 0,
+  "editedRowInWindow": false
+ },
+ "textos webkit 390 saved (2 texts), at the top of the page": {
+  "text": "✓ Salvo e no ar: 2 textos. admin.conflict.loaded · admin.save.retry Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 179,
+   "w": 326,
+   "h": 104,
+   "right": 358,
+   "bottom": 282
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 129,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 2 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 189,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.conflict.loaded · admin.save.retry",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 213,
+     "w": 302,
+     "h": 15,
+     "right": 346,
+     "bottom": 228
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 232,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 272
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "textos webkit 390 saved (6 texts)": {
+  "text": "✓ Salvo e no ar: 6 textos. admin.save.reason.network · admin.save.reason.session · admin.conflict.title · admin.conflict.other e mais 2 Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 179,
+   "w": 326,
+   "h": 149,
+   "right": 358,
+   "bottom": 327
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 129,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: 6 textos.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 189,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 209
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span.cms-keys",
+    "text": "admin.save.reason.network · admin.save.reason.session · admin.conflict.title · admin.conflict.other e mais 2",
+    "font": "500 12px ui-monospace",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 213,
+     "w": 302,
+     "h": 60,
+     "right": 346,
+     "bottom": 273
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Todos veem em até 1 minuto. Para voltar atrás, você edita de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 277,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 317
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "textos webkit 390 refused (invalid), where the person was when clicking": {
+  "text": "Não salvou: 1 texto não passa na conferência. Conserte e salve de novo.",
+  "box": {
+   "x": 32,
+   "y": 179,
+   "w": 326,
+   "h": 61,
+   "right": 358,
+   "bottom": 239
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 129,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(220, 38, 38, 0.16)",
+  "color": "rgb(248, 113, 113)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   43,
+   14,
+   16
+  ],
+  "lines": [],
+  "ownContrast": 6.47
+ },
+ "textos webkit 390 refused twice": {
+  "text": "Não salvou: 1 texto não passa na conferência. Conserte e salve de novo.",
+  "box": {
+   "x": 32,
+   "y": -5561,
+   "w": 326,
+   "h": 61,
+   "right": 358,
+   "bottom": -5501
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 5740,
+   "pageW": 390
+  },
+  "inWindow": false,
+  "partlyInWindow": false,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 0,
+   "w": 358,
+   "h": 117,
+   "right": 374,
+   "bottom": 117,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(220, 38, 38, 0.16)",
+  "color": "rgb(248, 113, 113)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   43,
+   14,
+   16
+  ],
+  "lines": [],
+  "ownContrast": 6.47
+ },
+ "caixa webkit 390 saved, where the person was when clicking (scrollY 1908)": {
+  "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B. 1 álbum entrou: Rumours 1 álbum saiu: Harvest A ordem ou o lado dos álbuns que ficaram mudou. Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 289,
+   "w": 326,
+   "h": 259,
+   "right": 358,
+   "bottom": 547
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 202,
+   "right": 374,
+   "bottom": 214,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 299,
+     "w": 302,
+     "h": 61,
+     "right": 346,
+     "bottom": 359
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum entrou: Rumours",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 363,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 384
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum saiu: Harvest",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 388,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 408
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "A ordem ou o lado dos álbuns que ficaram mudou.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 412,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 452
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 456,
+     "w": 302,
+     "h": 81,
+     "right": 346,
+     "bottom": 537
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "caixa webkit 390 saved, at the top of the page": {
+  "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B. 1 álbum entrou: Rumours 1 álbum saiu: Harvest A ordem ou o lado dos álbuns que ficaram mudou. Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+  "box": {
+   "x": 32,
+   "y": 289,
+   "w": 326,
+   "h": 259,
+   "right": 358,
+   "bottom": 547
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 0,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 12,
+   "w": 358,
+   "h": 202,
+   "right": 374,
+   "bottom": 214,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "grid",
+  "gap": "4px",
+  "padding": "10px 12px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   19,
+   40,
+   28
+  ],
+  "lines": [
+   {
+    "tag": "b",
+    "text": "✓ Salvo e no ar: a caixa da página de entrada, com 7 álbuns no lado A e 8 álbuns no lado B.",
+    "font": "700 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 299,
+     "w": 302,
+     "h": 61,
+     "right": 346,
+     "bottom": 359
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum entrou: Rumours",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 363,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 384
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "1 álbum saiu: Harvest",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 388,
+     "w": 302,
+     "h": 20,
+     "right": 346,
+     "bottom": 408
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "A ordem ou o lado dos álbuns que ficaram mudou.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 412,
+     "w": 302,
+     "h": 41,
+     "right": 346,
+     "bottom": 452
+    },
+    "clippedX": false,
+    "pastBox": false
+   },
+   {
+    "tag": "span",
+    "text": "Quem abrir a página de entrada a partir de agora vê esta caixa (a página lê a caixa cada vez que abre). Para voltar atrás, você muda a caixa de novo e salva.",
+    "font": "400 13.5px -apple-system",
+    "color": "rgb(74, 222, 128)",
+    "contrast": 8.94,
+    "box": {
+     "x": 44,
+     "y": 456,
+     "w": 302,
+     "h": 81,
+     "right": 346,
+     "bottom": 537
+    },
+    "clippedX": false,
+    "pastBox": false
+   }
+  ],
+  "ownContrast": 8.94
+ },
+ "funções webkit 390 saved off, where the person was": {
+  "toggleAt": 735,
+  "text": "✓ Salvo e no ar: «Valores do Discogs» desligada. Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.",
+  "box": {
+   "x": 51,
+   "y": 743,
+   "w": 288,
+   "h": 101,
+   "right": 339,
+   "bottom": 844
+  },
+  "window": {
+   "w": 390,
+   "h": 844,
+   "scrollY": 156,
+   "pageW": 390
+  },
+  "inWindow": true,
+  "partlyInWindow": true,
+  "insideWidth": true,
+  "topBar": {
+   "x": 16,
+   "y": 0,
+   "w": 358,
+   "h": 150,
+   "right": 374,
+   "bottom": 150,
+   "position": "sticky"
+  },
+  "underTopBar": false,
+  "fixedBottom": [],
+  "covered": [],
+  "background": "rgba(74, 222, 128, 0.14)",
+  "color": "rgb(74, 222, 128)",
+  "display": "flex",
+  "gap": "8px",
+  "padding": "10px 14px",
+  "radius": "12px",
+  "overflowX": false,
+  "bgOnPage": [
+   24,
+   45,
+   35
+  ],
+  "lines": [],
+  "ownContrast": 8.38
+ },
+ "funções webkit 390 saved off": {
+  "text": "✓ Salvo e no ar: «Valores do Discogs» desligada. Some para todos na próxima abertura do site (o servidor, em até 1 minuto). Dá para religar aqui.",
+  "box": [
+   51,
+   371,
+   288,
+   101
+  ],
+  "card": [
+   32,
+   -350,
+   326,
+   840
+  ],
+  "insideCard": true,
+  "insideWindow": true,
+  "seen": true,
+  "color": "rgb(74, 222, 128)",
+  "background": "rgba(74, 222, 128, 0.14)",
+  "font": "400 13.5px",
+  "pageW": 390,
+  "w": 390,
+  "overflow": false
+ },
+ "funções webkit 390 conflict": {
+  "step": "conflict",
+  "text": "Outro salvamento chegou no meio. Isto é o que está no ar agora; nada foi mudado.",
+  "doc": {
+   "_schemaVersion": 1,
+   "rev": 4,
+   "switches": {
+    "discogsValues": true,
+    "usageMeasurement": true
+   },
+   "previous": {
+    "discogsValues": false
+   }
+  },
+  "revBefore": 3
+ }
+}
