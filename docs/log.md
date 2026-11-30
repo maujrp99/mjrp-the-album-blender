@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 13:04] docs — two recipe features born on main: no locks in Configurar (F102), the recipe screen with settings apart from texts (F103)
+**Branch:** main
+
+MJRP: «configurar é configurar, para o superadmin, tudo»; «Pra já tire as travas dos algoritmos para o super admin, com excecao do MJRP PZé'w Balanced playist» → F102, fast lane, built now. «vamos separar o que é configuracao de feature do que é ajuste de texto? consegue desenhar um novo prototipo» → F103, standard lane, a prototype round with the UX critique before it reaches him. Both under S-74. Open with him: whether the builder's limits (skip up to 10, at most 15 together) also go.
+
 ## [2026-11-30 12:50] fix — the AI card of the Recipes section opens the chat (F99)
 **Branch:** main
 
