@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 20:46] step — budget re-measured after the «Tempere!» gate and the Black Rose fix met on main
+**Branch:** main
+
+The site publish (MJRP: «sim, definitivamente!») stopped on the weight budget, 36 B over: each branch had set the ceilings on its own measure. Ceilings by the file's rule on the deploy's build: main 208,574 B, background 120,242 B.
+
 ## [2026-11-30 20:26] acceptance — F54, F63, F73 aceitas pelo MJRP
 
 > Participantes: MJRP (pela tela do Control Center) · Branch: main
