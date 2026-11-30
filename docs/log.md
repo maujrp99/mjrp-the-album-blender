@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:38] feat — a scissors icon («cut») on the recipes' look list
+**Branch:** main
+
+MJRP: «inclua um ícone de tesoura para cut na parte de aparencia de receitas». `scissors` joins `RECIPE_ICONS` (shared/content/recipes.js), the site's name map (recipeLooks.js) and the line drawings (iconShapes.js); the tests that pin the list follow. Small change, straight on main, no judge (his standing word for small changes).
+
 ## [2026-11-30 14:25] decision — F104: the copy of «As Melhores (Meu Ranking)» keeps the block rule
 **Branch:** main
 

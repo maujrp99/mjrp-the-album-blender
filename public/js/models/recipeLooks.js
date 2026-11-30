@@ -23,7 +23,7 @@ const COLORS = Object.freeze({
 /** icon of the closed list -> the name the Icon of the site draws it by. */
 export const ICON_NAMES = Object.freeze({
     sparkles: 'Sparkles', 'trending-up': 'TrendingUp', award: 'Award', user: 'User', compass: 'Compass',
-    'trending-down': 'TrendingDown', disc: 'Disc', music: 'Music', headphones: 'Headphones', flame: 'Flame'
+    'trending-down': 'TrendingDown', disc: 'Disc', music: 'Music', headphones: 'Headphones', flame: 'Flame', scissors: 'Scissors'
 })
 
 /** The look of each recipe of the code (the owner may change it in the Painel). */

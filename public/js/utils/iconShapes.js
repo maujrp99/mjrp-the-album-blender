@@ -96,6 +96,8 @@ export const ICON_SHAPES = {
     SignOut: {"a":LINE,"n":[{"t":"path","a":{"d":"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"}},{"t":"polyline","a":{"points":"16 17 21 12 16 7"}},{"t":"line","a":{"x1":"21","x2":"9","y1":"12","y2":"12"}}]},
     // F92: the icons of the closed list of the recipes that the site did not have (trending-down, headphones, flame), and the Painel's arrow up (not «ChevronUp»: the tracks table names that one and draws nothing for it today) and wand
     TrendingDown: {"a":LINE,"n":[{"t":"polyline","a":{"points":"23 18 13.5 8.5 8.5 13.5 1 6"}},{"t":"polyline","a":{"points":"17 18 23 18 23 12"}}]},
+    // the scissors of «cut», on the closed list of the recipes' icons (MJRP, 2026-11-30)
+    Scissors: {"a":LINE,"n":[{"t":"circle","a":{"cx":"6","cy":"6","r":"3"}},{"t":"circle","a":{"cx":"6","cy":"18","r":"3"}},{"t":"line","a":{"x1":"20","x2":"8.12","y1":"4","y2":"15.88"}},{"t":"line","a":{"x1":"14.47","x2":"20","y1":"14.48","y2":"20"}},{"t":"line","a":{"x1":"8.12","x2":"12","y1":"8.12","y2":"12"}}]},
     Headphones: {"a":LINE,"n":[{"t":"path","a":{"d":"M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"}}]},
     Flame: {"a":LINE,"n":[{"t":"path","a":{"d":"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"}}]},
     UpChevron: {"a":LINE,"n":[{"t":"path","a":{"d":"m18 15-6-6-6 6"}}]},
