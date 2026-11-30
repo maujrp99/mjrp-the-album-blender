@@ -2,17 +2,17 @@
  * The Painel's «Caixa» section (F82, REQ-03, REQ-09; F95): the crate of albums of the entry page, «Caixa do The Album
  * Blender». The crate as it is published (or the fixed set of the code when nothing is), in its two sides with the front
  * record first; each album moves up and down, goes to the other side or out, by buttons a keyboard reaches; a new one comes
- * in by a search of Apple Music's catalogue (album or artist) or by an album's link. One «Save» that confirms what goes and
- * publishes at once, as the texts': the save bar, its confirmation, saving, saved, failed with the reason, and the conflict.
+ * in by a search of Apple Music's catalogue (album or artist) or by an album's link. One «Save» that publishes at once, as the
+ * texts' (F105): the save bar, saving, saved with what changed, failed with the reason, and the conflict.
  *
  * It is drawn with the admin kit's pieces (`ak-*`) and the Painel's own (`cms-*`), under the same skin.
  */
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { coverUrl } from '@shared/content/crate.js'
 import { t, tPlural } from '../../i18n/t.js'
-import { FailedMessage, SavingMessage } from './SaveBar'
+import { FailedMessage, Said, SavingMessage } from './SaveBar'
 import { TopKeys } from './TopKeys'
-import { canTake, changesOf, holds, limitsOf, otherSide, SIDES, type Album, type Side } from './crateModel'
+import { canTake, holds, limitsOf, otherSide, SIDES, type Album, type Side } from './crateModel'
 import type { Crate } from './useCrate'
 
 const LINE = { fill: 'none', stroke: 'currentColor', strokeLinecap: 'round', strokeLinejoin: 'round', strokeWidth: 2, 'aria-hidden': true } as const
@@ -143,21 +143,18 @@ function Add({ crate }: { crate: Crate }) {
 
 const named = (key: string, names: string[]) => tPlural(key, names.length, { count: names.length, names: names.join(' · ') })
 
-function Confirm({ crate }: { crate: Crate }) {
-    const changes = changesOf(crate.saved, crate.sides)
+/** «Saved and live», with what the save changed: how many on each side, who came in, who went out, the order. */
+function Saved({ state }: { state: Extract<Crate['save'], { step: 'saved' }> }) {
+    const { changes } = state
     const same = !changes.added.length && !changes.removed.length && !changes.moved
     return (
-        <div className="cms-msg conf" role="alertdialog" aria-label={t('admin.confirm.label')} data-state="confirm">
-            <b>{t('admin.crate.confirm.title', { a: counted(crate.sides.a.length), b: counted(crate.sides.b.length) })}</b>
-            {changes.added.length > 0 && <span data-change="added">{named('admin.crate.confirm.added', changes.added)}</span>}
-            {changes.removed.length > 0 && <span data-change="removed">{named('admin.crate.confirm.removed', changes.removed)}</span>}
-            {changes.moved && <span data-change="moved">{t('admin.crate.confirm.moved')}</span>}
-            {same && <span data-change="same">{t('admin.crate.confirm.same')}</span>}
-            <span className="cms-soft">{t('admin.crate.confirm.note')}</span>
-            <div className="cms-acts">
-                <button type="button" className="ak-btn pri" data-act="save-confirm" onClick={crate.confirm}>{t('admin.confirm.go')}</button>
-                <button type="button" className="ak-btn" data-act="save-back" onClick={crate.back}>{t('admin.confirm.back')}</button>
-            </div>
+        <div className="cms-msg ok sum" role="status" data-state="saved">
+            <b>✓ {t('admin.crate.saved', { a: counted(state.a), b: counted(state.b) })}</b>
+            {changes.added.length > 0 && <span data-change="added">{named('admin.crate.changed.added', changes.added)}</span>}
+            {changes.removed.length > 0 && <span data-change="removed">{named('admin.crate.changed.removed', changes.removed)}</span>}
+            {changes.moved && <span data-change="moved">{t('admin.crate.changed.moved')}</span>}
+            {same && <span data-change="same">{t('admin.crate.changed.same')}</span>}
+            <span>{t('admin.crate.changed.note')}</span>
         </div>
     )
 }
@@ -176,12 +173,15 @@ function Conflict({ crate, a, b }: { crate: Crate; a: number; b: number }) {
 }
 
 function Message({ crate }: { crate: Crate }) {
+    return <Said step={crate.save.step}><Told crate={crate} /></Said>
+}
+
+function Told({ crate }: { crate: Crate }) {
     const state = crate.save
     switch (state.step) {
-        case 'confirm': return <Confirm crate={crate} />
         case 'saving': return <SavingMessage />
-        case 'saved': return <div className="cms-msg ok" role="status" data-state="saved">✓ {t('admin.crate.saved')}</div>
-        case 'failed': return <FailedMessage reason={state.reason} detail={state.detail} onRetry={crate.confirm} />
+        case 'saved': return <Saved state={state} />
+        case 'failed': return <FailedMessage reason={state.reason} detail={state.detail} onRetry={crate.saveNow} />
         case 'conflict': return <Conflict crate={crate} a={state.theirs.a.length} b={state.theirs.b.length} />
         default: return null
     }
@@ -201,7 +201,7 @@ function BarInfo({ crate }: { crate: Crate }) {
 /** The save bar of the crate: the same bar as the texts', saying the crate. */
 function CrateBar({ crate }: { crate: Crate }) {
     const busy = crate.save.step === 'saving'
-    const held = busy || crate.save.step === 'confirm' || crate.save.step === 'conflict'
+    const held = busy || crate.save.step === 'conflict'
     const canSave = crate.unsaved && crate.valid && !held
     return (
         <>
@@ -210,7 +210,7 @@ function CrateBar({ crate }: { crate: Crate }) {
                     <BarInfo crate={crate} />
                     <div className="cms-acts">
                         <button type="button" className="ak-btn" data-act="discard" disabled={!crate.unsaved || busy} onClick={crate.discard}>{t('admin.bar.discard')}</button>
-                        <button type="button" className="ak-btn pri" data-act="save" disabled={!canSave} onClick={crate.askSave}>{t('admin.bar.save')}</button>
+                        <button type="button" className="ak-btn pri" data-act="save" disabled={!canSave} onClick={crate.saveNow}>{t('admin.bar.save')}</button>
                     </div>
                 </div>
             </TopKeys>

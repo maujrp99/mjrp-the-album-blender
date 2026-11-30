@@ -47,14 +47,14 @@ describe('«Ícone e aba» (F100, REQ-03)', () => {
         expect(app.querySelector('[data-block="tab-title"]')?.textContent).not.toContain('shell.tab.title')
     })
 
-    it('the title of the app\'s tab: the sample follows what is typed, and the save sends it as the published text it is', async () => {
+    it('the title of the app\'s tab: the sample follows what is typed, and one click on «Save» sends it as the published text it is and says «saved and live» (F105)', async () => {
         const { app, act, click, sample, props } = await show()
         await act(() => type(app.querySelector('[data-field="shell.tab.title"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'The Album Blender · playlists'))
         expect(sample('app', 'pt')).toBe('The Album Blender · playlists')
         expect(sample('app', 'en')).toBe('MJRP The Album Blender - Playlist Generator')
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'shell.tab.title': 'The Album Blender · playlists' } }])
+        expect(app.querySelector('[data-state="saved"] b')?.textContent).toBe('✓ Saved and live: 1 text.')
     })
 
     it('the titles of the tabs of the entry page and of the Painel are saved in the published identity, from the top bar (UAT-335)', async () => {
@@ -67,7 +67,7 @@ describe('«Ícone e aba» (F100, REQ-03)', () => {
         await click('.ak-top [data-act="save"]')
         expect(props.identity.store.saves.map((save) => [save.value.entryTitle, save.value.panelTitle])).toEqual([[{ en: '', pt: 'The Album Blender — álbuns inteiros' }, { en: 'Panel · The Album Blender', pt: '' }]])
         expect(props.store.saves).toEqual([])
-        expect(app.querySelector('[data-identity-state="saved"]')).not.toBeNull()
+        expect(app.querySelector('[data-identity-state="saved"]')?.textContent).toBe("✓ Saved and live: the tab's title on the entry page · the tab's title in the Panel.")
         expect((app.querySelector('[data-title="entryTitle"] input') as HTMLInputElement).maxLength).toBe(120)
     })
 

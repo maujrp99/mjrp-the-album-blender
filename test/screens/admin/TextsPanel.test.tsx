@@ -182,16 +182,37 @@ describe('the save bar', () => {
         expect(text('[data-key="albums.title"] [data-cell="en"] .cms-text')).toBe('Albums')
     })
 
-    it('asks to confirm what goes live, and «Back» saves nothing', async () => {
+    it('one click on «Save» publishes, with no step in between, and «saved and live» says what went (F105, REQ-01, REQ-02)', async () => {
         const { edit, click, text, app, props } = await show()
         await edit('albums.title', 'en', 'Records')
         await edit('albums.count', 'pt', '{count} álbuns seus')
         await click('[data-act="save"]')
-        expect(text('[data-state="confirm"] b')).toBe('2 texts go live now.')
-        expect(text('[data-state="confirm"] .cms-keys')).toBe('albums.title · albums.count')
-        await click('[data-act="save-back"]')
-        expect(app.querySelector('[data-state="confirm"]')).toBeNull()
-        expect(props.store.saves).toEqual([])
+        expect(app.querySelector('[data-state="confirm"], [data-act="save-confirm"], [data-act="save-back"]')).toBeNull()
+        expect(props.store.saves).toEqual([
+            { locale: 'en', loadedRev: 3, edits: { 'albums.title': 'Records' } },
+            { locale: 'pt', loadedRev: 5, edits: { 'albums.count': '{count} álbuns seus' } },
+        ])
+        expect(text('[data-state="saved"] b')).toBe('✓ Saved and live: 2 texts.')
+        expect(text('[data-state="saved"] .cms-keys')).toBe('albums.title · albums.count')
+        expect(text('[data-state="saved"]')).toContain('Everybody sees it within a minute. To go back, you edit again and save.')
+        expect(text('.cms-bar-info b')).toBe('All saved')
+    })
+
+    it('what the save said is brought to where the person is: «saved and live», and the refusal too (F105, the judge\'s P1)', async () => {
+        const brought: Array<string | null> = []
+        const proto = Element.prototype as unknown as { scrollIntoView?: () => void }
+        const before = proto.scrollIntoView
+        proto.scrollIntoView = function (this: Element) { brought.push(this.getAttribute('data-state')) }
+        try {
+            const { edit, click } = await show()
+            await edit('albums.count', 'pt', 'muitos álbuns')
+            await click('[data-act="save"]')
+            await edit('albums.count', 'pt', '{count} álbuns seus')
+            await click('[data-act="save"]')
+            expect(brought.filter(Boolean)).toEqual(['invalid', 'saved'])
+        } finally {
+            proto.scrollIntoView = before
+        }
     })
 
     it('says «saving» while the save runs, then «saved and live», on the revision that was read', async () => {
@@ -199,10 +220,9 @@ describe('the save bar', () => {
         const { edit, click, text, act, props } = await show({ answer: () => new Promise<SaveAnswer>((resolve) => { finish = resolve }) })
         await edit('albums.title', 'en', 'Records')
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(text('[data-state="saving"]')).toBe('Saving… the site stays live with the version of now.')
         await act(() => finish({ status: 'saved', rev: 4, texts: { 'albums.title': 'Records' }, changed: ['albums.title'] }))
-        expect(text('[data-state="saved"]')).toBe('✓ Saved and live: 1 text.')
+        expect(text('[data-state="saved"] b')).toBe('✓ Saved and live: 1 text.')
         expect(text('.cms-bar-info b')).toBe('All saved')
         expect(props.store.saves).toEqual([{ locale: 'en', loadedRev: 3, edits: { 'albums.title': 'Records' } }])
     })
@@ -213,7 +233,6 @@ describe('the save bar', () => {
         const { edit, click, props } = await show({ start })
         await edit('albums.title', 'en', CODE.en['albums.title']!)
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(props.store.saves[0]?.edits).toEqual({ 'albums.title': null })
     })
 
@@ -222,7 +241,6 @@ describe('the save bar', () => {
         await edit('albums.count', 'pt', 'muitos álbuns')
         expect(text('[data-key="albums.count"] [data-invalid="placeholders"]')).toBe('It must keep the same {markers} as the English.')
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(text('[data-state="invalid"]')).toBe('Not saved: 1 text does not pass the check. Fix it and save again.')
         expect(props.store.saves).toEqual([])
     })
@@ -237,7 +255,6 @@ describe('the save bar', () => {
         const { edit, click, text } = await show({ answer: async () => { throw Object.assign(new Error('denied'), { code: 'permission-denied' }) } })
         await edit('albums.title', 'en', 'Records')
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(text('[data-state="failed"] span')).toBe('Not saved: the database refused it: its rules do not accept this save yet (a new field, or a text outside the format). Nothing changed on the site, and your changes are still here.')
         expect(text('.cms-bar-info b')).toBe('1 change not saved')
     })
@@ -246,10 +263,9 @@ describe('the save bar', () => {
         const { edit, click, text } = await show({ answer: async () => { throw Object.assign(new Error('down'), { code: 'unavailable' }) } })
         await edit('albums.title', 'en', 'Records')
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(text('[data-state="failed"] span')).toContain('the database did not answer.')
         await click('[data-act="save-retry"]')
-        expect(text('[data-state="saved"]')).toBe('✓ Saved and live: 1 text.')
+        expect(text('[data-state="saved"] b')).toBe('✓ Saved and live: 1 text.')
     })
 })
 
@@ -278,7 +294,6 @@ describe('the conflict between two devices', () => {
         const screen = await show({ answer: conflict })
         await screen.edit('albums.title', 'en', 'Records')
         await screen.click('[data-act="save"]')
-        await screen.click('[data-act="save-confirm"]')
         return screen
     }
 
@@ -292,7 +307,7 @@ describe('the conflict between two devices', () => {
         const { click, text, props } = await reach()
         await click('[data-act="conflict-mine"]')
         expect(props.store.saves[1]).toEqual({ locale: 'en', loadedRev: 9, edits: { 'albums.title': 'Records' } })
-        expect(text('[data-state="saved"]')).toBe('✓ Saved and live: 1 text.')
+        expect(text('[data-state="saved"] b')).toBe('✓ Saved and live: 1 text.')
     })
 
     it('«Keep the other» gives up the change and shows what is live', async () => {
@@ -310,7 +325,7 @@ describe('approving the Portuguese saves', () => {
         await click('[data-key="albums.title"] [data-act="approve"]')
         expect(props.store.approved).toEqual([['blend.title', 'start.lead', 'albums.title']])
         expect(app.querySelector('[data-key="albums.title"] [data-tag="pending"]')).toBeNull()
-        expect(text('[data-state="saved"]')).toBe('✓ Approved and live: 1 Portuguese text.')
+        expect(text('[data-state="saved"] b')).toBe('✓ Approved and live: 1 Portuguese text.')
     })
 
     it('the selected ones, with the change typed in one of them saved along', async () => {
@@ -397,7 +412,6 @@ describe('«Última publicação» on the overview (F100, UAT-334; OVW-02)', () 
         const before = reads
         await edit('albums.title', 'en', 'Records')
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(reads).toBeGreaterThan(before)
     })
 })
@@ -415,7 +429,7 @@ describe('«Descartar · Salvar» in the top bar, at the same place on every scr
         expect(text('.ak-top > .cms-bar .cms-bar-info b')).toBe('1 change not saved')
     })
 
-    it('the same place on the overview, on a new screen, on the crate and on the recipes; the confirmation opens in the content', async () => {
+    it('the same place on the overview, on a new screen, on the crate and on the recipes; what the save says opens in the content', async () => {
         for (const section of ['', 'identity', 'tab', 'menu', 'file', 'crate', 'recipes'] as const) {
             const { app } = await show({ section })
             expect(keys(app), section).toEqual(['discard', 'save'])
@@ -425,8 +439,8 @@ describe('«Descartar · Salvar» in the top bar, at the same place on every scr
         const { app, click, edit } = await show()
         await edit('albums.title', 'en', 'Records')
         await click('.ak-top [data-act="save"]')
-        expect(app.querySelector('.ak-pad [data-state="confirm"]')).not.toBeNull()
-        expect(app.querySelector('.ak-top [data-state="confirm"]')).toBeNull()
+        expect(app.querySelector('.ak-pad [data-state="saved"]')).not.toBeNull()
+        expect(app.querySelector('.ak-top [data-state="saved"]')).toBeNull()
     })
 })
 

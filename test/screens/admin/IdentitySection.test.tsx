@@ -42,14 +42,16 @@ describe('«Identidade e marca» (F100, REQ-02)', () => {
         expect(app.querySelector('[data-block="app-name"] .cms-row, [data-block="app-name"] input[type="checkbox"], [data-block="app-name"] [data-act="approve"]')).toBeNull()
     })
 
-    it('a new name is saved as the published text it is, after the confirmation, and «Discard» is there', async () => {
+    it('a new name is saved as the published text it is by one click on «Save», which says «saved and live», and «Discard» is there (F105)', async () => {
         const { app, act, click, props } = await show()
         await act(() => type(app.querySelector('[data-field="shell.logo.title"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'O Misturador de Álbuns'))
         expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('1')
         expect((app.querySelector('[data-act="discard"]') as HTMLButtonElement).disabled).toBe(false)
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'shell.logo.title': 'O Misturador de Álbuns' } }])
+        expect(app.querySelector('[data-state="confirm"]')).toBeNull()
+        expect(app.querySelector('[data-state="saved"] b')?.textContent).toBe('✓ Saved and live: 1 text.')
+        expect(app.querySelector('[data-state="saved"] .cms-keys')?.textContent).toBe('shell.logo.title')
     })
 
     it('lists where the name shows: the two that follow it, the texts that write it by hand, and the places of the code', async () => {
@@ -82,7 +84,6 @@ describe('«Identidade e marca» (F100, REQ-02)', () => {
         expect(app.querySelector('[data-place="start.welcome"] span')?.textContent).toBe('Welcome to Blendy')
         expect(swap().disabled).toBe(true)
         await click('[data-act="save"]')
-        await click('[data-act="save-confirm"]')
         expect(props.store.saves).toEqual([
             { locale: 'en', loadedRev: 3, edits: { 'shell.logo.title': 'Blendy', 'start.welcome': 'Welcome to Blendy' } },
             { locale: 'pt', loadedRev: 5, edits: { 'shell.logo.title': 'Blendy', 'start.welcome': 'Boas-vindas ao Blendy' } },

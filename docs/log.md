@@ -3,10 +3,25 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:43] review — F105: reconferência visual independente, passa (0 P0, 0 P1, 2 P2)
+**Branch:** claude/f105-save-without-confirm
+
+Segunda passada do juiz independente, sobre `076588c` (build local, Chromium e WebKit, 1280 e 390; Textos, Caixa de Álbuns e Funções): **passa, 0 P0 · 0 P1 · 2 P2**. Os três achados da primeira passada (1 P1, 2 P2) estão consertados. Relatório: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f105.md`; prova em `reports/evidence/F105/recheck/`.
+- Abertos, P2, `fixing (F105)`: UAT-349 (a segunda recusa seguida não é trazida para a janela) e UAT-350 (depois de salvar a página sobe ao topo e a pessoa perde o lugar na lista: uma troca que o MJRP decide).
+- Não conferido pelo juiz: Identidade e marca, Ícone e aba, Topo e menu e Texto em arquivo (cobertos pelos testes); o inglês; «Tentar de novo»; a pergunta ao sair.
+
 ## [2026-11-30 14:38] feat — a scissors icon («cut») on the recipes' look list
 **Branch:** main
 
 MJRP: «inclua um ícone de tesoura para cut na parte de aparencia de receitas». `scissors` joins `RECIPE_ICONS` (shared/content/recipes.js), the site's name map (recipeLooks.js) and the line drawings (iconShapes.js); the tests that pin the list follow. Small change, straight on main, no judge (his standing word for small changes).
+
+## [2026-11-30 14:37] step — F105: o que o salvar disse vem para a janela (achados do juiz)
+**Branch:** claude/f105-save-without-confirm
+
+A reconferência visual independente (1ª passada, sobre `f254ec3`): 0 P0, 1 P1, 2 P2. Consertados aqui, antes da 2ª passada:
+- **P1:** quem salvava com a página rolada não via «Salvo e no ar» (a mensagem nasce no topo do conteúdo e o «Salvar» fica na barra que acompanha a página). Agora o que o salvar disse (salvo, recusado, falhou, conflito) é trazido para a janela, em Textos, Caixa e nas telas da identidade (`Said`, em `SaveBar.tsx`).
+- **P2, Funções:** a mensagem do cartão ficou verde com «✓», como nas outras seções, e é trazida para a janela no celular.
+- Portão rodado de novo sem publicar: tipos e lint sem erro; 484 arquivos, 6672 testes verdes (1 pulado); peso dentro dos tetos (script principal 207.604 B, depois da primeira tela 281.537 B; tetos intocados).
 
 ## [2026-11-30 14:25] decision — F104: the copy of «As Melhores (Meu Ranking)» keeps the block rule
 **Branch:** main
@@ -17,6 +32,17 @@ MJRP: «aceito a diferença». A copy of `top-n-user` is a block recipe: on an a
 **Branch:** main
 
 MJRP set the six questions of a recipe and split them as ingredients and seasonings; asked «duração das faixas pra mim poderia ser tempero?», he took the agent's «base e ajuste» rule: «gosto da regra "«base e ajuste»:" e ela deveria estar escrita em negrito no Header da seção Receitas da mistura». Ingredients (the base): source, priority (top or bottom), skip, select. Seasonings (optional adjustments, starting at «any»): track duration, grouping, structure, total duration. F106 born on main, standard lane, prototype first; it carries the open ask that the texts follow source and priority (no «Top» on a bottom recipe) and the start follows the block.
+
+## [2026-11-30 14:18] step — F105: o Salvar do Painel põe no ar direto, sem o passo de confirmar (menos Receitas)
+**Branch:** claude/f105-save-without-confirm
+
+MJRP: «precisamos remover esse step da UX […] no máximo com uma mensagem de confirmacao»; «em todas».
+- **Um clique em «Salvar» publica**, sem o quadro «… vão ao ar agora» («Pôr no ar» / «Voltar»), em Textos, Caixa de Álbuns, Identidade e marca, Ícone e aba, Topo e menu, Texto em arquivo e Funções (aqui o clique no interruptor grava, sem «Desligar agora · Cancelar»). Receitas da Mistura fica para o ramo da F103 (TASK-02): `useRecipes.ts`, `RecipesPanel.tsx` e `RecipeBuilder.tsx` não foram tocados.
+- **Continua parando o salvar:** o texto que não passa na conferência, o conflito com outro aparelho e a pergunta ao sair com mudanças não salvas (`leaveGuard.ts` intocado).
+- **«Salvo e no ar» com o resumo** que o quadro dava: os textos (as chaves, «Todos veem em até 1 minuto…»), a caixa (quantos em cada lado, quem entrou, quem saiu, a ordem), a identidade (os campos, por nome), a função («nome» ligada ou desligada, quando some, que dá para religar).
+- Textos: saem `admin.confirm.title.*`, `admin.confirm.go`, `admin.crate.confirm.*`, `admin.switches.ask.*`, `admin.switches.confirm.*`, `admin.switches.cancel`; ficam os que Receitas ainda usa (`admin.confirm.label`, `admin.confirm.back`, `admin.recipes.confirm.*`). Escolhas em `docs/specs/features/F105-save-publishes-without-a-confirm-step/plan.md`.
+- Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6671 testes verdes (1 pulado); peso dentro dos tetos com a margem (script principal 207.607 B, depois da primeira tela 281.589 B; tetos intocados).
+- Falta: a reconferência visual independente (em seguida, neste ramo), o passo retroativo dos documentos (TASK-04) e a conferência em produção (TASK-05).
 
 ## [2026-11-30 14:14] step — F104 junta a main (o construtor sem limites, F102 REQ-04)
 **Branch:** claude/f104-duplicate-a-recipe
