@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:49] decision — F105: Funções switches save in one click, for now
+**Branch:** main
+
+MJRP, asked whether Funções keeps one click or gets its «Desligar agora · Cancelar» question back: «pode ficar por ora». F105 merged (c0e33c5); UAT-349/350 checked unused elsewhere (`uat-check --no-reservations`). Site publish with the scissors and F105 under his «sim publica a tesoura agora pls».
+
 ## [2026-11-30 14:43] review — F105: reconferência visual independente, passa (0 P0, 0 P1, 2 P2)
 **Branch:** claude/f105-save-without-confirm
 
