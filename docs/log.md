@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 13:40] docs — duplicate a recipe from the list (F104) born on main; F102 published
+**Branch:** main
+
+MJRP: «1. tira 2. publica» → the builder's limits go except max duration > min (in construction, `claude/f102-builder-without-limits`); F102 site published from main 8bc4e53. Then «ah seria legal na lista de receitas pode duplicar uma receita!» → F104, fast lane, built after the limits branch merges (same files); the F103 prototype gets «Duplicar» in the list.
+
 ## [2026-11-30 13:25] step — Configurar sem travas para o super admin, e o motor obedece (F102)
 **Branch:** claude/f102-configure-without-locks
 
