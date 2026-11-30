@@ -3,6 +3,13 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 14:43] review — F105: reconferência visual independente, passa (0 P0, 0 P1, 2 P2)
+**Branch:** claude/f105-save-without-confirm
+
+Segunda passada do juiz independente, sobre `076588c` (build local, Chromium e WebKit, 1280 e 390; Textos, Caixa de Álbuns e Funções): **passa, 0 P0 · 0 P1 · 2 P2**. Os três achados da primeira passada (1 P1, 2 P2) estão consertados. Relatório: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f105.md`; prova em `reports/evidence/F105/recheck/`.
+- Abertos, P2, `fixing (F105)`: UAT-349 (a segunda recusa seguida não é trazida para a janela) e UAT-350 (depois de salvar a página sobe ao topo e a pessoa perde o lugar na lista: uma troca que o MJRP decide).
+- Não conferido pelo juiz: Identidade e marca, Ícone e aba, Topo e menu e Texto em arquivo (cobertos pelos testes); o inglês; «Tentar de novo»; a pergunta ao sair.
+
 ## [2026-11-30 14:37] step — F105: o que o salvar disse vem para a janela (achados do juiz)
 **Branch:** claude/f105-save-without-confirm
 
