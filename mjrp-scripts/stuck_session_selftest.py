@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """stuck_session_selftest.py - proves F351 (UAT-587) on throwaway repositories: the REAL preview guard refuses a page session's preview and lets the
 orchestrator and a session with no feature pass; the detector reports a page session stopped on a request, not one answered, busy for a short
 while, running a subagent or released; and the orchestrator's wait wakes on it. Without the fix every refusal and report case fails. Exit 0 / 1."""

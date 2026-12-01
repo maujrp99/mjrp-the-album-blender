@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 waiver_selftest.py - the MJRP's waiver (F385, CC-ADR-0070), gate by gate: no waiver refuses as before; a valid one passes once and is
 logged; expired, spent, of another gate, of another command, of another HEAD, or with a signature that does not check, refuses.
@@ -139,6 +139,10 @@ def main():
         ("archive_guard", "archive", None),
     ]
     for module, gate, data in cases:
+        if not (HERE / "hooks" / f"{module}.py").is_file():
+            # UAT-652: a harness-only hook (not in VENDORED_FILES, e.g. archive_guard) is absent in a child: check what exists, say what was skipped
+            print(f"  (pulado: o hook {module} não existe neste projeto)")
+            continue
         if data is None:
             # their refusal needs a live state (load, board, sessions): the wiring is checked in the source
             src = (HERE / "hooks" / f"{module}.py").read_text(encoding="utf-8")

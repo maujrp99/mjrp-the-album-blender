@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
   "_about": "The single declaration of structure by nature (ADR-0014). Vendored to every project with the kernel; structure_check.py, the doctor (W9), the pre-commit and the PreToolUse hook all read THIS file. Edit here, in the harness, never in a copy.",
   "version": "2026-10-09",
   "rule_of_thumb": "agente precisa ler para saber o que é verdade → docs/ · resultado de olhar o projeto → reports/ · ainda sendo decidido ou mostrado → design/ · não é texto para gente → data/",
@@ -587,6 +587,13 @@
         "max_gb": 0.03,
         "owner": "apps/control-center `adapters/git_cli/memo_runner.py` (git.json, cap 8 MB, oldest immutable answers dropped) and `change_index.py` (git-changes.json, cap 12 MB, oldest repository dropped) (F163)",
         "when": "30 MB for the two files together; they are disposable (deleted, they are rebuilt from git) and each one prunes itself when it is written"
+      },
+      {
+        "id": "cc-quality-cache",
+        "glob": "~/.mjrp/control-center/cache/quality/",
+        "max_gb": 0.1,
+        "owner": "apps/control-center `adapters/git_cli/quality_store.py` (F329, CC-ADR-0069 D4): one file per project, replaced whole and atomic; a file of another format or path is read as absent and written again",
+        "when": "100 MB for every project together: 29 MB on 2026-11-30 for 10 projects (the largest 9.5 MB), growing with the distinct rows of each uat.md, about 12 MB a month; above it the owner slims the format (raises quality-history@N), never the ceiling without a measurement"
       },
       {
         "id": "cc-reading-jobs",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """state_first_check_selftest.py - proves «o estado primeiro» (F295, orchestrator rule 39) on throwaway repositories in $TMPDIR, with the REAL PreToolUse hook and
 the REAL pre-commit: a write in a feature's linked worktree is refused while the card is not «Em andamento» (with the command that moves it) and passes
 once it is; an «Esperando…» card passes; the main checkout, a branch that carries no feature, a file outside a repository, a project with no board record and
@@ -39,8 +39,8 @@ def record(main, state):
         fh.write(json.dumps({"v": 1, "at": "2026-11-19T09:00:00-03:00", "item": "F77", "project": ".", "from": None, "to": state, "actor": "agent", "by": "t", "why": "t"}) + "\n")
 
 
-def write_hook(tool, path, cwd):
-    data = {"tool_name": tool, "tool_input": {"file_path": str(path)}, "cwd": str(cwd)}
+def write_hook(tool, path, cwd, **extra):
+    data = {"tool_name": tool, "tool_input": {"file_path": str(path), **extra}, "cwd": str(cwd)}
     return subprocess.run([sys.executable, str(HOOK)], input=json.dumps(data), capture_output=True, text=True, env=ENV)
 
 
@@ -73,6 +73,36 @@ def main():
         outside.mkdir()
         check("a file outside any repository passes", write_hook("Write", outside / "x.md", outside).returncode == 0)
         check("a file in a folder not created yet is judged by its nearest existing folder", write_hook("Write", wt / "new/deep/x.md", wt).returncode == 2)
+
+        # UAT-653: the sketch of a feature is written before it starts (card «Priorizada»); real work stays refused
+        fdir = wt / "docs/specs/features/F77-demo"
+        sk = lambda tool, name, **kw: write_hook(tool, fdir / name, wt, **kw).returncode
+        check("sketch: the plan of a Draft feature passes while the card is «Priorizada»", sk("Write", "plan.md", content="# Plan\n«a escrever: x»\n") == 0)
+        check("sketch: the tasks (open) and an Edit of the story pass", sk("Write", "tasks.md", content="- [ ] TASK-01 x\n") == 0 and sk("Edit", "spec.md", old_string="# F77", new_string="# F77\n**A feature:** «a escrever»") == 0)
+        check("sketch: a MultiEdit of the spec text passes", sk("MultiEdit", "spec.md", edits=[{"old_string": "# F77", "new_string": "# F77 b"}]) == 0)
+        check("sketch refused: a closed task", sk("Write", "tasks.md", content="- [x] TASK-01 x\n") == 2)
+        check("sketch refused: the spec moving to In progress", sk("Edit", "spec.md", old_string="status: Draft", new_string="status: In progress") == 2)
+        check("sketch refused: a Write whose text sets another status", sk("Write", "spec.md", content="---\nstatus: Ready\n---\n") == 2)
+        (fdir / "tasks.md").write_text("- [ ] TASK-01 x\n- [x] TASK-00 done\n")
+        (fdir / "plan.md").write_text("# Plan\n")
+        check("recheck: a partial Edit turning «Draft» into «In progress» is refused", sk("Edit", "spec.md", old_string="Draft", new_string="In progress") == 2)
+        check("recheck: a partial Edit closing a task («[ ]» to «[x]») is refused", sk("Edit", "tasks.md", old_string="[ ]", new_string="[x]") == 2)
+        check("recheck: a MultiEdit that closes a task on its second edit is refused", sk("MultiEdit", "tasks.md", edits=[{"old_string": "TASK-01 x", "new_string": "TASK-01 y"}, {"old_string": "[ ]", "new_string": "[X]"}]) == 2)
+        check("recheck: an Edit that leaves the closed tasks as they were passes", sk("Edit", "tasks.md", old_string="TASK-01 x", new_string="TASK-01 renamed") == 0)
+        check("recheck: an Edit whose old_string is not in the file is refused (not conferred)", sk("Edit", "plan.md", old_string="nowhere", new_string="x") == 2)
+        check("recheck: an Edit with an old_string found twice and no replace_all is refused", sk("Edit", "tasks.md", old_string="TASK", new_string="T") == 2)
+        check("recheck: «Status:» and an indented «  status:» are read like «status:»", sk("Write", "spec.md", content="Status: Ready\n") == 2 and sk("Write", "spec.md", content="---\n  status: In progress\n---\n") == 2)
+        check("recheck: a closed task with other markers («* [x]», «1. [X]», «[x]») is refused", all(sk("Write", "plan.md", content=c) == 2 for c in ("* [x] a\n", "1. [X] a\n", "  - [x] a\n", "[x] a\n")))
+        deep = wt / "src/docs/specs/features/F77-demo"
+        deep.mkdir(parents=True)
+        check("recheck: the same folder name at another depth (src/docs/...) is refused", write_hook("Write", deep / "a.md", wt, content="# a\n").returncode == 2)
+        check("sketch refused: code in the feature's folder is not markdown", sk("Write", "impl.py", content="x=1\n") == 2)
+        check("sketch refused: the text is not known (not conferred is not approval)", sk("Write", "plan.md") == 2)
+        check("sketch refused: another feature's folder", write_hook("Write", wt / "docs/specs/features/F99-other/plan.md", wt, content="x").returncode == 2)
+        check("sketch refused: code outside the folder", write_hook("Write", wt / "src/app.py", wt, content="x=1\n").returncode == 2)
+        (fdir / "spec.md").write_text("---\nstatus: In progress\n---\n# F77\n")
+        check("sketch refused: the spec on disk is already In progress", sk("Write", "plan.md", content="# Plan\n") == 2)
+        (fdir / "spec.md").write_text("---\nstatus: Draft\n---\n# F77\n")
 
         # the pre-commit net: the real hook, the judge copied beside it
         shutil.copytree(HERE, wt / "mjrp-scripts", ignore=shutil.ignore_patterns("__pycache__", "*_selftest.py", "hooks", "migrations"))   # the judge and what board_move imports

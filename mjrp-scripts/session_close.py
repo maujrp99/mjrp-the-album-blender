@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 session_close.py - the close of a page session, in the harness and in every child (F206, S-218).
 
@@ -495,9 +495,11 @@ def _block(reason):
     return json.dumps({"decision": "block", "reason": reason}, ensure_ascii=False)
 
 
-ARCHIVE_ORDER = ("Fecho verde ({wt}, ramo {branch}): a conferência passou e a sessão declarou o fim. Arquive esta sessão agora: escreva "
-                 "na mesma mensagem o relatório ao orquestrador (uma linha: o que fez, o ramo, o último commit) e chame a ferramenta do app "
-                 "`archive_session` com `session_id: \"self\"` e `reason: \"fecho verde\"`; o app tira o worktree junto. Sem essa ferramenta "
+ARCHIVE_ORDER = ("Fecho verde ({wt}, ramo {branch}): a conferência passou e a sessão declarou o fim. Arquive esta sessão agora: ANTES, "
+                 "mande ao orquestrador, pela ferramenta de mensagem entre sessões (`SendMessage`), uma linha que comece com «Arquivamento "
+                 "automático:» e diga o que fez, o ramo e o último commit — o app avisa o arquivamento como «pelo usuário», e só essa linha "
+                 "diz ao orquestrador e ao MJRP que foi a própria sessão; então chame a ferramenta do app "
+                 "`archive_session` com `session_id: \"self\"` e `reason: \"arquivamento automático: fecho verde\"`; o app tira o worktree junto. Sem essa ferramenta "
                  "(fora do app), pare: a marca ficou em {mark} e o início de sessão do checkout principal a mostra.{moved}")
 REWRITE_ENTRY = ("Se a correção for um commit, escreva de novo a entrada de fechamento depois dele (`mjrp-saving-context`): uma entrada mais "
                  "velha que o último commit de trabalho vale como volta ao trabalho, e o fecho não é conferido.")
