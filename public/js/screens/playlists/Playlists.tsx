@@ -36,7 +36,7 @@ import { getPlaylistsService } from '../../services/playlists/playlistsWiring.js
 import type { PlaylistsController } from '../../controllers/PlaylistsController.js'
 import { PlaylistCards } from './PlaylistCards'
 import { PhoneActionBar, PhoneNameRow, PhonePlaylists, useRevealChip, useUndoNotice, usePhoneSheets } from './PhoneParts'
-import { generatedWithOf, activeIndexOf } from './text'
+import { generatedWithOf, activeIndexOf, type TrackAlbum } from './text'
 import { installUnsavedChangesGuard } from './unsavedChangesGuard'
 import type { Playlist, PlaylistActions } from './types'
 
@@ -325,15 +325,22 @@ interface ListsProps {
     phone: boolean
     playlists: Playlist[]
     batchName: string
+    albums: readonly TrackAlbum[]
     actions: PlaylistActions
     opening: ReturnType<typeof usePhoneOpening>
     sheets: ReturnType<typeof usePhoneSheets>
 }
 
+/** The albums of the series, as the store holds them now (already loaded: nothing is asked of the network): where the year of a track's album is read (F107). */
+const albumsOf = (seriesId: string | undefined): readonly TrackAlbum[] => {
+    const ofSeries = seriesId ? albumsStore.getAlbumsForSeries(seriesId) : []
+    return (ofSeries.length > 0 ? ofSeries : albumsStore.getAlbums()) as TrackAlbum[]
+}
+
 /** The playlists: all side by side on the computer, one at a time on the phone (F76). */
-function TheLists({ phone, playlists, batchName, actions, opening, sheets }: ListsProps) {
-    if (!phone) return <PlaylistCards playlists={playlists} batchName={batchName} actions={actions} />
-    return <PhonePlaylists playlists={playlists} active={opening.open} lit={opening.lit} actions={actions} onShow={opening.show} onTrackOptions={sheets.openTrack} onPlaylistOptions={sheets.openPlaylist} />
+function TheLists({ phone, playlists, batchName, albums, actions, opening, sheets }: ListsProps) {
+    if (!phone) return <PlaylistCards playlists={playlists} batchName={batchName} albums={albums} actions={actions} />
+    return <PhonePlaylists playlists={playlists} albums={albums} active={opening.open} lit={opening.lit} actions={actions} onShow={opening.show} onTrackOptions={sheets.openTrack} onPlaylistOptions={sheets.openPlaylist} />
 }
 
 /** The page of the screen: the header, the controls, the playlists (all side by side, or one at a time on the phone), the foot. */
@@ -346,7 +353,7 @@ function Layout({ box, state, playlists, editing, phone, isGenerating, activeSer
             <div id="mainContent" className="fade-in" style={{ animationDelay: '0.1s' }}>
                 {nothingHere ? <EmptyState /> : null}
                 <div id="playlistsGrid">
-                    <TheLists phone={phone} playlists={playlists} batchName={name.value} actions={todo.actions} opening={opening} sheets={sheets} />
+                    <TheLists phone={phone} playlists={playlists} batchName={name.value} albums={albumsOf(activeSeriesId)} actions={todo.actions} opening={opening} sheets={sheets} />
                 </div>
             </div>
             {phone && playlists.length > 0 ? <PhoneActionBar isSaving={state.isSaving} onExport={sheets.openExport} onSave={todo.save} /> : null}

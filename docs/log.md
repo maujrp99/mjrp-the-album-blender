@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 21:05] step — F107: the album and its year under each track of a playlist
+**Branch:** claude/f107-album-under-each-track
+
+Built by a helper on the older branch `claude/f107-album-under-track` (tests: albumUnderTrack 12 cases, Playlists.sameAsBefore with the new fixture, browser proof 42 of 42 in Chromium and WebKit at 1280 and 390, full suite 6763), carried to a fresh branch from main; playlists and ui suites re-run here: 539 passed; typecheck clean. The priority gate refuses F107 (it is «Em andamento», so MJRP cannot drag it into «Priorizada»); MJRP: «use a f385 pra destravar isso» — the commit goes with his Touch ID waiver.
+
 ## [2026-11-30 21:01] step — F109 born on main: reorder the albums when editing a series
 **Branch:** main
 

@@ -11,7 +11,7 @@ import { Icon } from '../../ui/Icon'
 import { formatTrackDuration, type RowTrack } from '../../ui/TrackRow'
 import { useSheetWindow } from '../../ui/SheetWindow'
 import { EditableTitle } from './PlaylistCards'
-import { playlistNameOf, playlistSummary } from './text'
+import { albumLineOf, playlistNameOf, playlistSummary, type TrackAlbum } from './text'
 import { t } from '../../i18n/t.js'
 import { dialogService } from '../../ui/dialogs/dialogs'
 import { getPlaylistsService } from '../../services/playlists/playlistsWiring.js'
@@ -34,8 +34,13 @@ function Dots() {
     )
 }
 
-/** The artist and the album of a track, as one line; empty when neither is known. */
-const subLineOf = (track: RowTrack): string => [track?.artist, track?.album].filter(Boolean).join(' · ')
+/** Under the title of a track: its artist, then the album it came from and its year in italic (F107); nothing when none is known. */
+function SubLine({ track, albums }: { track: RowTrack; albums: readonly TrackAlbum[] }) {
+    const artist = typeof track?.artist === 'string' ? track.artist : ''
+    const album = albumLineOf(track, albums)
+    if (!artist && !album) return null
+    return <span className="phone-track__sub">{artist}{artist && album ? ' · ' : ''}{album ? <em className="phone-track__album">{album}</em> : null}</span>
+}
 
 /** The strip of chips scrolled so the open chip is in view: moved only as far as needed (a playlist opened from elsewhere, a draw). */
 export function revealCurrentChip(root: HTMLElement | null): void {
@@ -49,6 +54,8 @@ export function revealCurrentChip(root: HTMLElement | null): void {
 
 export interface PhoneListProps {
     playlists: Playlist[]
+    /** The albums of the series, already loaded: where the year of a track's album is read (F107). */
+    albums?: readonly TrackAlbum[]
     active: number
     /** The row a track landed on, lit for a moment. */
     lit: { playlist: number; track: number } | null
@@ -73,15 +80,14 @@ function Chips({ playlists, active, onShow }: Pick<PhoneListProps, 'playlists' |
     )
 }
 
-function PhoneTrack({ track, playlistIndex, trackIndex, lit, onOptions }: { track: Playlist['tracks'] extends (infer R)[] | undefined ? R : never; playlistIndex: number; trackIndex: number; lit: boolean; onOptions: () => void }) {
+function PhoneTrack({ track, albums, playlistIndex, trackIndex, lit, onOptions }: { track: Playlist['tracks'] extends (infer R)[] | undefined ? R : never; albums: readonly TrackAlbum[]; playlistIndex: number; trackIndex: number; lit: boolean; onOptions: () => void }) {
     const title = track?.title || t('playlists.phone.untitled')
-    const sub = subLineOf(track)
     return (
         <li className={`track-row phone-track${lit ? ' is-moved' : ''}`} data-playlist-index={playlistIndex} data-track-index={trackIndex}>
             <span className="phone-track__pos" aria-hidden="true">{trackIndex + 1}<Icon name="GripVertical" className="phone-track__grip" /></span>
             <span className="phone-track__text">
                 <span className="phone-track__title">{title}</span>
-                {sub ? <span className="phone-track__sub">{sub}</span> : null}
+                <SubLine track={track} albums={albums} />
             </span>
             <span className="phone-track__time">{formatTrackDuration(track?.duration)}</span>
             <button type="button" className="phone-more" data-phone-action="track-options" data-playlist-index={playlistIndex} data-track-index={trackIndex} aria-label={t('playlists.phone.trackActions', { title })} onClick={onOptions}><Dots /></button>
@@ -90,7 +96,7 @@ function PhoneTrack({ track, playlistIndex, trackIndex, lit, onOptions }: { trac
 }
 
 /** The open playlist: its title (typed over in place), its totals, its options and its tracks. */
-function PhonePlaylist({ playlist, index, lit, actions, onTrackOptions, onPlaylistOptions }: { playlist: Playlist; index: number } & Pick<PhoneListProps, 'lit' | 'actions' | 'onTrackOptions' | 'onPlaylistOptions'>) {
+function PhonePlaylist({ playlist, index, albums, lit, actions, onTrackOptions, onPlaylistOptions }: { playlist: Playlist; index: number; albums: readonly TrackAlbum[] } & Pick<PhoneListProps, 'lit' | 'actions' | 'onTrackOptions' | 'onPlaylistOptions'>) {
     const name = playlistNameOf(playlist, index)
     const tracks = playlist?.tracks || []
     return (
@@ -106,7 +112,7 @@ function PhonePlaylist({ playlist, index, lit, actions, onTrackOptions, onPlayli
                 {tracks.length === 0
                     ? <li className="phone-tracks__empty">{t('playlists.phone.noTracks')}</li>
                     : tracks.map((track, trackIndex) => (
-                        <PhoneTrack key={trackIndex} track={track} playlistIndex={index} trackIndex={trackIndex} lit={lit?.playlist === index && lit.track === trackIndex} onOptions={() => onTrackOptions(index, trackIndex)} />
+                        <PhoneTrack key={trackIndex} track={track} albums={albums} playlistIndex={index} trackIndex={trackIndex} lit={lit?.playlist === index && lit.track === trackIndex} onOptions={() => onTrackOptions(index, trackIndex)} />
                     ))}
             </ol>
         </section>
@@ -118,7 +124,7 @@ export function PhonePlaylists(props: PhoneListProps) {
     return (
         <div className="phone-playlists md:hidden" data-phone-playlists="">
             <Chips playlists={props.playlists} active={props.active} onShow={props.onShow} />
-            <PhonePlaylist playlist={props.playlists[props.active]} index={props.active} lit={props.lit} actions={props.actions} onTrackOptions={props.onTrackOptions} onPlaylistOptions={props.onPlaylistOptions} />
+            <PhonePlaylist playlist={props.playlists[props.active]} index={props.active} albums={props.albums ?? []} lit={props.lit} actions={props.actions} onTrackOptions={props.onTrackOptions} onPlaylistOptions={props.onPlaylistOptions} />
         </div>
     )
 }

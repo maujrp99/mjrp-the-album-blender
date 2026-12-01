@@ -1,0 +1,44 @@
+PASS chromium-1280 · without the albums loaded every track says only its album — Jailbreak | Nightlife | Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition) | Jailbreak | Jailbreak
+PASS chromium-1280 · «Jailbreak · 1976» under the title of the first track — Jailbreak · 1976 · title y 819+17, line y 843
+PASS chromium-1280 · an album without a year says only its name — Nightlife
+PASS chromium-1280 · the line is italic and grey, 12 px — 12px italic rgb(160, 160, 168)
+PASS chromium-1280 · the line is in the column of the title — 141/141 141/141 141/141 141/141 533/533
+PASS chromium-1280 · the badges are on the second line, at the right of the album, none squeezed — #1@307,841 20w #1@335,841 20w ★94@359,843 24w #2@391,841 20w · line 141-299,843 · long: line ends 302, badges from 310
+PASS chromium-1280 · a long album name stays on one line, cut with an ellipsis, inside its row — 161x16, ends 302 of 419, the duration at 374
+PASS chromium-1280 · the duration stays on the row, at the right — 374,819 374,897 374,975 374,1053 766,819
+PASS chromium-1280 · nothing spills sideways — 0  · 0 
+PASS chromium-1280 · the line asked nothing of the network
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 · without the albums loaded every track says only its album — Jailbreak | Nightlife | Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition) | Jailbreak
+PASS chromium-390 · «Jailbreak · 1976» under the title of the first track — Jailbreak · 1976 · title y 290+20, line y 312
+PASS chromium-390 · an album without a year says only its name — Nightlife
+PASS chromium-390 · the line is italic and grey — 14px italic rgb(168, 168, 176)
+PASS chromium-390 · the line is in the column of the title — 52/129 52/129 52/129 52/129
+PASS chromium-390 · a long album name stays on one line, cut with an ellipsis, inside its row — 246x18, ends 298 of 374, the duration at 306
+PASS chromium-390 · the duration stays on the row, at the right — 306,301 306,366 306,431 306,496
+PASS chromium-390 · nothing spills sideways — 0  · 0 
+PASS chromium-390 · the line asked nothing of the network
+PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS webkit-1280 · without the albums loaded every track says only its album — Jailbreak | Nightlife | Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition) | Jailbreak | Jailbreak
+PASS webkit-1280 · «Jailbreak · 1976» under the title of the first track — Jailbreak · 1976 · title y 819+17, line y 843
+PASS webkit-1280 · an album without a year says only its name — Nightlife
+PASS webkit-1280 · the line is italic and grey, 12 px — 12px italic rgb(160, 160, 168)
+PASS webkit-1280 · the line is in the column of the title — 141/141 141/141 141/141 141/141 533/533
+PASS webkit-1280 · the badges are on the second line, at the right of the album, none squeezed — #1@307,841 20w #1@335,841 20w ★94@359,843 24w #2@391,841 20w · line 141-299,843 · long: line ends 302, badges from 310
+PASS webkit-1280 · a long album name stays on one line, cut with an ellipsis, inside its row — 161x16, ends 302 of 419, the duration at 373
+PASS webkit-1280 · the duration stays on the row, at the right — 373,819 373,897 373,975 373,1053 765,819
+PASS webkit-1280 · nothing spills sideways — 0  · 0 
+PASS webkit-1280 · the line asked nothing of the network
+PASS webkit-1280 · no error of the page; Apple and Spotify never reached —  aborted: apis.google.com
+PASS webkit-390 · without the albums loaded every track says only its album — Jailbreak | Nightlife | Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition) | Jailbreak
+PASS webkit-390 · «Jailbreak · 1976» under the title of the first track — Jailbreak · 1976 · title y 290+20, line y 313
+PASS webkit-390 · an album without a year says only its name — Nightlife
+PASS webkit-390 · the line is italic and grey — 14px italic rgb(168, 168, 176)
+PASS webkit-390 · the line is in the column of the title — 52/129 52/129 52/129 52/129
+PASS webkit-390 · a long album name stays on one line, cut with an ellipsis, inside its row — 246x18, ends 298 of 374, the duration at 306
+PASS webkit-390 · the duration stays on the row, at the right — 306,301 306,366 306,431 306,496
+PASS webkit-390 · nothing spills sideways — 0  · 0 
+PASS webkit-390 · the line asked nothing of the network
+PASS webkit-390 · no error of the page; Apple and Spotify never reached —  aborted: apis.google.com
+
+42 of 42 passed

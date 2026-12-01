@@ -5,6 +5,7 @@
  */
 import { t, tPlural } from '../../i18n/t.js'
 import { minutes } from '../saved-playlists/listText'
+import type { RowTrack } from '../../ui/TrackRow'
 import type { Playlist } from './types'
 
 /** The name a playlist is shown by. */
@@ -25,4 +26,37 @@ export const activeIndexOf = (count: number, asked: number): number => Math.min(
 export function generatedWithOf(playlists: Playlist[]): Playlist['_meta'] | null {
     const meta = playlists.find(playlist => playlist?._meta?.algorithmId)?._meta
     return meta ? { ...meta } : null
+}
+
+/** What the screen reads of an album of the series to say where a track came from (F107). */
+export interface TrackAlbum { id?: string; title?: string; year?: number | string | null }
+
+const sameText = (a: unknown, b: unknown): boolean => typeof a === 'string' && typeof b === 'string' && a.trim().toLowerCase() === b.trim().toLowerCase()
+
+/** The album a track names when it knows none («Unknown Album», models/Track.js): not a name to show. */
+const nameOf = (value: unknown): string => (typeof value === 'string' && value.trim() && value.trim() !== 'Unknown Album' ? value.trim() : '')
+
+/** The album of the series a track came from: by the id the blend marked the track with, else by the title. */
+function albumOf(track: RowTrack, albums: readonly TrackAlbum[]): TrackAlbum | undefined {
+    const origin = track.originAlbumId ?? track._originAlbumId
+    const marked = origin ? albums.find(one => one?.id === origin) : undefined
+    return marked ?? albums.find(one => sameText(one?.title, track.album))
+}
+
+/** The year of an album, when it is known (a number above zero). */
+function yearOf(album: TrackAlbum | undefined): number {
+    const year = Number(album?.year)
+    return Number.isFinite(year) && year > 0 ? year : 0
+}
+
+/**
+ * «Jailbreak · 1976»: the album a track came from and its year (F107, REQ-01). The album is the one the track carries, the year the
+ * one of that album among the albums already loaded for the series (by the id the blend marked the track with, else by the title);
+ * without a known year only the album, without a known album nothing.
+ */
+export function albumLineOf(track: RowTrack | undefined, albums: readonly TrackAlbum[] = []): string {
+    const album = albumOf(track ?? {}, albums)
+    const title = nameOf(track?.album) || nameOf(album?.title)
+    const year = yearOf(album)
+    return title && year ? `${title} · ${year}` : title
 }

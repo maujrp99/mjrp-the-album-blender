@@ -16,6 +16,10 @@
  * F106 (REQ-04) changes the panel to generate again on purpose (the owner's questions, «Ingredients» and «Seasonings»), and the page holds the
  * panel: the pages that changed are in test/fixtures/playlistsAfterF106.json (reports/evidence/F106/playlists-after.mjs) and are compared with
  * THAT file. A test below holds that it has nothing but pages in it, and that outside the questions of the panel each of them is the page of before.
+ *
+ * F107 (REQ-01) changes the row of a track on purpose (under its title, the album it came from), so every page that holds tracks changed: those
+ * pages are in test/fixtures/playlistsAfterF107.json (reports/evidence/F107/playlists-after.mjs) and are compared with THAT file. A test below holds
+ * that it has nothing but pages in it, and that with the line of the album taken out each of them is the page of before (of `main`, or of F106).
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
@@ -38,6 +42,7 @@ import { registerTexts } from '../../../public/js/i18n/t.js'
 import { SCENARIOS, generated, keyOf, normalize, asPhone, quiet, fakeService, outside } from '../../support/playlistsScenarios.js'
 import before from '../../fixtures/playlistsFromMain.json'
 import afterF106 from '../../fixtures/playlistsAfterF106.json'
+import afterF107 from '../../fixtures/playlistsAfterF107.json'
 import { WORDS_OF_BEFORE, asBefore } from '../../support/registryOfBefore.js'
 
 // the badge of the balanced recipe as the pictures have it, and the colour of the badge «USER» (F92 changed them on purpose: test/support/registryOfBefore.js)
@@ -46,8 +51,12 @@ registerTexts('en', WORDS_OF_BEFORE)
 const fromMain = before as Record<string, Record<string, string | null>>
 /** The pages F106 changed on purpose (the panel to generate again inside them), as the screen draws them now. */
 const changedByF106 = afterF106 as Record<string, Record<string, string | null>>
-/** What each step is compared with: the page of F106 where F106 changed it, the one of `main` everywhere else. */
-const captured: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(fromMain).map(([key, labels]) => [key, { ...labels, ...(changedByF106[key] ?? {}) }]))
+/** The pages F107 changed on purpose (the album under the title of each track), as the screen draws them now. */
+const changedByF107 = afterF107 as Record<string, Record<string, string | null>>
+/** The pages before F107: the page of F106 where F106 changed it, the one of `main` everywhere else. */
+const beforeF107: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(fromMain).map(([key, labels]) => [key, { ...labels, ...(changedByF106[key] ?? {}) }]))
+/** What each step is compared with: the page of F107 where F107 changed it, the page of before everywhere else. */
+const captured: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(beforeF107).map(([key, labels]) => [key, { ...labels, ...(changedByF107[key] ?? {}) }]))
 const flush = () => new Promise(resolve => setTimeout(resolve, 30))
 
 type Field = HTMLInputElement | HTMLElement
@@ -140,6 +149,40 @@ describe('what F106 changed on purpose is the panel to generate again inside the
         for (const { key, label, page } of entries) {
             expect(String(page), `${key} · ${label} holds the panel`).toContain('regenerate-ingredients-container')
             expect(outsideTheQuestions(page) === outsideTheQuestions(fromMain[key][label]), `${key} · ${label}`).toBe(true)
+        }
+    })
+})
+
+describe('what F107 changed on purpose is the album under the title of each track, and nothing else', () => {
+    const entries = Object.entries(changedByF107).flatMap(([key, labels]) => Object.entries(labels).map(([label, page]) => ({ key, label, page })))
+    const SECOND_LINE = /<div class="flex gap-2 items-center mt-0\.5 text-xs w-full"><span class="flex-1 italic min-w-0 ml-8 text-\[#a0a0a8\] track-album truncate" title="[^"]*">[^<]*<\/span><span class="flex gap-2 items-center shrink-0">(.*?)<\/span><\/div>/g
+    /** A page with the line of the album taken out: the second line of a row holds the badges alone (the computer), the album is plain text after the artist (the phone). */
+    const withoutTheAlbum = (page: string | null) => String(page)
+        .replace(SECOND_LINE, (_line, badges: string) => `<div class="flex gap-2 items-center justify-end mt-0.5 text-xs w-full">${badges}</div>`)
+        .replace(/<em class="phone-track__album">([^<]*)<\/em>/g, '$1')
+
+    it('every entry of the F107 file takes the place of a PAGE: nothing the screen asked of the world outside', () => {
+        expect(entries.length).toBeGreaterThan(0)
+        for (const { key, label, page } of entries) {
+            expect(String(beforeF107[key]?.[label]).startsWith('<'), `${key} · ${label} is a page in the files of before`).toBe(true)
+            expect(String(page).startsWith('<'), `${key} · ${label} is a page in the new file`).toBe(true)
+            expect(page, `${key} · ${label} did change`).not.toBe(beforeF107[key][label])
+        }
+    })
+
+    it('with the line of the album taken out, each of those pages is the page of before', () => {
+        for (const { key, label, page } of entries) {
+            expect(String(page), `${key} · ${label} holds the album of a track`).toMatch(/track-album|phone-track__album/)
+            expect(withoutTheAlbum(page) === beforeF107[key][label], `${key} · ${label}`).toBe(true)
+        }
+    })
+
+    it('every page of before that holds a track with an album is in the F107 file (no row was left as it was)', () => {
+        for (const [key, labels] of Object.entries(captured)) {
+            for (const [label, page] of Object.entries(labels)) {
+                if (!String(page).startsWith('<') || !/class="[^"]*\btrack-row\b/.test(String(page))) continue
+                expect(String(page), `${key} · ${label}`).toMatch(/track-album|phone-track__album/)
+            }
         }
     })
 })
