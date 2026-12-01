@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 00:28] decision — F80: os consertos da caixa da página de entrada, até o ar, com a autorização prévia do MJRP
+**Branch:** main
+
+No ar a versão deccb7e (a capa na caixa, UAT-352, e a ordem dos álbuns em «Editar série», F109); o aceite devolvido da F80 (5dc1492783b7845e) marcado como lido. Perguntado «Começo agora os dois consertos da caixa da página de entrada?» (UAT-289, marcada `fixing` embora o conserto ceb1fdd já esteja na main, e UAT-353), o MJRP respondeu: «comece e termine publicando com minha autorizacao previa pq vou dormir agora, pode usar meu touch id pra garantir isso». A publicação ao fim fica autorizada sem nova pergunta. A dispensa por Touch ID vale 10 minutos e para um só passo, então não pode ser pedida antes; se uma trava pedir o dedo ou o iPhone durante a noite, o passo espera a volta dele.
+
 ## [2026-11-30 23:22] step — F109: a main trazida ao ramo da ordem dos álbuns
 **Branch:** claude/f109-reorder-albums-when-editing-a-series
 
