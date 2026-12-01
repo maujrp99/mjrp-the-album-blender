@@ -1,0 +1,40 @@
+nogl-1280 a1 SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 a1 MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 a1: track=a1 live3d=false yaw=-15deg shown=8 board=366px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1280 start SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 start MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 start: track=start live3d=false yaw=-15deg shown=8 board=366px leaning-beside-board=0px² under=0px² overhang-above-rim L6/R0px band=0 | LIFTED hidden-area=33.6% by={"lean":33054,"board":0,"stand":21,"other":74} height-below-first-cover=40.8% rows-mostly-hidden=37% cut-by-scene-top=0px top-to-scene-top=49.3px hscroll=false
+nogl-1280 albums SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 albums MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 albums: track=albums live3d=false yaw=-15deg shown=8 board=366px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=55.9px hscroll=false
+nogl-1280 blend SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 blend MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 blend: track=blend live3d=false yaw=-15deg shown=8 board=366px leaning-beside-board=0px² under=0px² overhang-above-rim L6/R0px band=0 | LIFTED hidden-area=26.8% by={"lean":22385,"board":0,"stand":18,"other":83} height-below-first-cover=34.6% rows-mostly-hidden=30.8% cut-by-scene-top=0px top-to-scene-top=40.7px hscroll=false
+nogl-1280 flip SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 flip MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at 90ms) band-in-lifted=1058 {"0":1058}
+nogl-1280 flip: track=playlists live3d=false yaw=-15deg shown=7 board=366px leaning-beside-board=0px² under=0px² overhang-above-rim L6/R0px band=0 | LIFTED hidden-area=31.3% by={"lean":29077,"board":0,"stand":22,"other":71} height-below-first-cover=38.7% rows-mostly-hidden=34.7% cut-by-scene-top=0px top-to-scene-top=46.3px hscroll=false
+nogl-1280 playlists SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 playlists MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 playlists: track=playlists live3d=false yaw=-15deg shown=7 board=366px leaning-beside-board=0px² under=0px² overhang-above-rim L6/R0px band=0 | LIFTED hidden-area=31.3% by={"lean":29077,"board":0,"stand":22,"other":71} height-below-first-cover=38.7% rows-mostly-hidden=34.7% cut-by-scene-top=0px top-to-scene-top=46.3px hscroll=false
+nogl-1280 inventory SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 inventory MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 inventory: track=inventory live3d=false yaw=-15deg shown=7 board=366px leaning-beside-board=0px² under=0px² overhang-above-rim L6/R0px band=0 | LIFTED hidden-area=36% by={"lean":37505,"board":0,"stand":20,"other":81} height-below-first-cover=42.9% rows-mostly-hidden=38.9% cut-by-scene-top=0px top-to-scene-top=52.5px hscroll=false
+nogl-1280 end SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 end MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 end: track=end live3d=false yaw=-15deg shown=7 board=366px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1280 inventory<back SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 inventory<back MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 playlists<back SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 playlists<back MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 flip<back SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 flip<back MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 blend<back SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 blend<back MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at 180ms) band-in-lifted=25662 {"0":25662}
+nogl-1280 albums<back SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 albums<back MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 start<back SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 start<back MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 a1<back SERIES (ms: px of a standing record between two parts of the lifted cover): 30ms:0 60ms:0 90ms:0 120ms:0 150ms:0 180ms:0 210ms:0 240ms:0 280ms:0 320ms:0 360ms:0 400ms:0 450ms:0 500ms:0 560ms:0 620ms:0 690ms:0
+nogl-1280 a1<back MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 page errors: none
+aborted (hosts and schemes): firestore.googleapis.com

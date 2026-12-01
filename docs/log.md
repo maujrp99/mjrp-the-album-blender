@@ -8,6 +8,28 @@
 
 The harness orchestrator asked for another refresh: the draft of a feature outside «Priorizada» now writes its story, PRD embed and log entry (UAT-655); a status-only change on an out-of-template story no longer fails the commit (UAT-656). The refresh staged its files but its commit was held by an orphan `.git/index.lock` from 22:51 (no git writer alive; renamed to `*.orphan-20261130`, not deleted).
 
+## [2026-11-30 23:05] review — F80 · independent recheck of the fix of UAT-352 (the CSS crate's lifted cover): pass, UAT-352 closed, UAT-353 opened
+
+**Branch:** claude/f80-fix-uat-352
+
+- **Report:** `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-uat352.md` — verdict `pass`, 0 P0 · 0 P1 · 1 P2; evidence and the judge's own script in `reports/evidence/F80/recheck-uat352/` (`judge352.mjs` counts what the browser paints; `measures.txt`).
+- **UAT-352 closed** (`recheck independente` in `docs/specs/uat.md`): at 1280 x 800 the records in front hide 0.3% to 2.6% of the lifted cover (33.6% to 36% on main at 098dfa6), «DUMMY» reads whole; 5.5% or less at 900, 1024, 1100, 1366, 1440 and 1920, with `?nogl` and with «reduce motion».
+- **UAT-237 and UAT-351 hold:** nothing of a leaning record beside or under the front board at any width, still or moving (the detector checked against the old pose); no record over the lifted cover on the still screen. The phone at 390 is the same as main, record by record; the 3D crate is untouched; no sideways scroll, no page error; `test/splash/splash.test.js` 32 of 32.
+- **UAT-353 opened** (P2, `fixing (F80)`, agent track): with motion on (`?nogl` without «reduce motion»), arriving at «Álbuns» and at «Inventário» the neighbouring record crosses the rising cover for about 0.1 s (up to 44% of the cover at 90 ms of the 700 ms move); 0 on main. New with this fix (the 38 degrees of `CSS_LEAN`).
+- **Caveats, no issue opened (the MJRP's eye):** on a short window (1280 x 640) the scene cuts 85 to 90 px off the lifted cover's top (73 to 77 px on main) and the records in front hide up to 16.6% of what is left; at 1280 x 800 and 1366 x 768 the tag «Na caixa do The Album Blender» sits on the cover's top-left corner (at 1366 x 768 it already did on main); at 900 and at 1920 the leaning records are almost wholly behind the wider board, so the lifted cover floats over a crate that looks empty in front. The fix's unit test measures the hidden share by area on a model; it does not see the scene's cut, the tag, nor the move.
+- **Not checked:** Safari, Firefox and a Chrome with a real video card; English; a crate published with another number of records; the project's visual sensor (the approved prototype's CSS crate is the one before the diagonal turn). The pass took about 30 minutes, over the skill's ceiling: the request covered eight widths, two modes, the move and the 3D crate.
+
+## [2026-11-30 22:33] step — F80 · UAT-352 set fixed, with the browser proof on the built site
+
+**Branch:** claude/f80-fix-uat-352
+
+- **Closes:** UAT-352 `fixed (F80: c68cb7b · …)` in `docs/specs/uat.md`, with its test and its evidence. It is on the agent track (the judge of UAT-237 opened it): an independent recheck closes it, not this session.
+- **Proof:** `reports/evidence/F80/css-crate-covered/` — `proof.mjs` (Playwright on the publication-shaped build, `?nogl` and «reduce motion», 900, 1100, 1280, 1440, 1920, 1280 × 640 and the phone at 390; Apple's and Spotify's hosts and every other scheme aborted, production Firebase aborted, nothing clicked), `results-main.txt` (43 failing checks: at 1280 the records in front cover 36% to 44% of the lifted cover's height), `results-branch.txt` (none: 5% to 14% of its height at 1280, 0% to 3% of its area; nothing beside the board nor under it), ten before/after sheets, the red unit run.
+- **The phone and the standing row:** the phone's crate at 390 is the same on main and on the branch, measured (`phone-main.json`, `phone-branch.json`: identical); the standing row keeps its numbers. What changes to the eye on the stories that pull nothing: the front board is 47 px wider on each side of the row.
+- **What the owner should know:** the lift is small (46% to 50% of the sleeve) on purpose. At 1280 × 800 the lifted cover now ends 30 to 40 px under the scene's top, where the tag «Na caixa do The Album Blender» is: the tag's right end sits over a corner of the cover by up to some 12 px. On a window shorter than about 780 px the scene already cut the top of the lifted cover before this fix (73 to 77 px at 1280 × 640); it cuts 12 px more now.
+- **The deploy's checks, without deploying** (`checks-branch.txt`): typecheck and lint clean, 6775 unit tests green, the build made, inside the weight budget after the re-measure (86ad43c).
+- **Docs:** F80's `tasks.md` gained TASK-17. The approved prototype (`design/inception/splash-crate-v2.html`) still draws the board at 378 px, front on: the retroactive step, after the judge. `doctor.py` is red on this branch as on main (8 errors, none about these files: the local CLAUDE.md, the admin kit sensor, `MEMORY.md` `## Now`, older log titles, `board_states`, three conform items).
+
 ## [2026-11-30 22:25] step — main ceiling to 208,575 B (measured 208,425 + 150)
 **Branch:** main
 
@@ -17,6 +39,27 @@ The publish stopped on the budget test: the main ceiling had 149 B of margin ove
 **Branch:** main
 
 The site publish (MJRP: «publica») stopped on the weight budget, 337 B over after the first screen: F107 adds the album line to the playlists screen. Background ceiling by the rule: 120,690 B.
+
+## [2026-11-30 22:14] step — the weight ceilings re-measured on the branch of UAT-352: main's own build was 82 B under its ceiling
+
+**Branch:** claude/f80-fix-uat-352
+
+- **What was seen:** `node scripts/publication-budget.mjs` says OVER on main as it is (098dfa6) and on this branch, the same way: main script 208,492 B against a ceiling of 208,574 B (82 B of margin, the rule asks 150), the sum with what comes after the first screen 493,625 B against a cap of 493,679 B (54 B). The fix of UAT-352 adds 0 B: the entry page's script is in neither count.
+- **By the rule (measured + 150 B):** `scripts/bundle-budget.json` now says main 208,642 B and background 120,338 B, so the cap is 493,775 B; `publication.measured` is main 208,492 B and after the first screen 285,133 B. The same script then answers «inside the budget, with the margin».
+- **Not looked for:** which commit on main added the 68 B since the last measure (23d8e13 measured 208,424 B on the deploy's own build, with the real `.env`; this folder builds with the stand-ins).
+
+## [2026-11-30 22:03] step — F80 · UAT-352: in the CSS crate the records in front no longer hide the foot of the lifted cover
+
+**Branch:** claude/f80-fix-uat-352
+
+- **Symptom:** on the entry page's CSS crate (no WebGL, `?nogl`, or «reduce motion») on a computer, the records leaning in front of the pulled one stand over 36% to 44% of the lifted cover's height (3% to 15% before the fix of UAT-237); in «Blend» the title «DUMMY» is cut in half (UAT-352, opened by the judge of UAT-237).
+- **Root cause:** `CSS_LEAN` in `public/splash/splash.js`: leaning only 12 degrees, with their feet at the front wall, the records in front stood almost upright, their tops 160 px over the board. They could not lean more because the board was only 24 px wider than the records on each side: what leans forward of the board lands to its left once the crate is turned.
+- **The owner's decision** (MJRP, 2026-11-30, asked «lift the pulled record higher, or widen the board?»): «pode ser um pouco dos 2?». A bit of both.
+- **Fix:** (1) the front board is wider: 472 px instead of 378 (80% of a narrow scene instead of 64%), in `public/splash.html`, `.crate-css .front`; (2) with that room the records in front lean 38 degrees again, the angle of the first drawing, their feet 60 px behind the wall (`CSS_LEAN.deg`, `CSS_LEAN.back`); (3) the pulled record is lifted 50% of the sleeve instead of 46% (`CSS_LIFT`). The 12 degrees and the feet at the wall were replaced; the standing row, the lifted record's step forward (UAT-351) and the phone's crate are untouched.
+- **Why the lift is small:** at 1280 × 800 the lifted cover already ends 41 px under the scene's top, level with the tag «Na caixa do The Album Blender»; on a shorter window the scene cuts its top (73 to 77 px at 1280 × 640 before, 85 to 90 px now). Each point of lift is taken from the top there, so most of the gain comes from the lean and the board.
+- **Files modified:** `public/splash/splash.js`, `public/splash.html`, `test/splash/splash.test.js`.
+- **Reproduction:** `test/splash/splash.test.js` › «the records leaning in front hide at most 15% of the lifted cover and none shows beside the front board on the screen (UAT-352)» draws the crate as the browser does, across and down the screen through the perspective: red on main («start: share of the lifted cover behind the leaning records at 440px: expected 39 to be less than or equal to 15», `reports/evidence/F80/css-crate-covered/red-unit-uat352-before-the-fix.txt`), green with the fix. The tests of UAT-237 and UAT-351 stay green.
+- **Neighbour noticed:** the test of UAT-237 measures «above the board's top edge» in the crate's own space; on the screen, on a scene taller than about 1100 px, main's leaning records showed up to 5 px beside the board (computed, not seen in a browser: no window that tall was opened). The new test measures on the screen and covers it; no separate issue.
 
 ## [2026-11-30 21:41] decision — dispensa ab45d273488c do MJRP (F385)
 **Branch:** claude/f107-album-under-each-track
