@@ -44,10 +44,15 @@ Fatos conferidos no código da `main` (2026-11-23; só leitura):
 - [REQ-04] A indicação não quebra o que a página de entrada já garante (S-62): lê-se inteira sem script, nada se move com «reduzir movimento», e as capas reais seguem com o seu crédito · fixes S-77
 
 ## Observable States
-A escrever no passo retroativo, do que for construído.
+Construídos e escritos em `info-arch.md` § A página de entrada no celular (F96) e a curadoria (F95) · construído: o selo no computador (`^f95-crate-seal`), a caixa publicada no Painel (`^f95-published-crate`) e, no celular, a fileira da F96 (`^f96-phone-crate-row`); o comportamento da leitura em `behavior.md` (`^entry-published-crate`, `^entry-crate-first-load`). Wireframe: `design/wireframes/f95-curation-v1-crate-desk.png`.
 
 ## Success Criteria
-A escrever no passo retroativo.
+- **REQ-01** · Dada a página com os álbuns reais, Então o computador mostra o selo junto da caixa e o celular a fileira com o mesmo nome.
+- **REQ-02** · Dado todo lugar da página e as duas línguas, Então o nome é um só, «Na caixa do The Album Blender» («In The Album Blender's crate»), sem prazo de troca.
+- **REQ-03** · Dado um álbum indicado, Então «Ouça no Apple Music» leva à página dele no Apple Music.
+- **REQ-04** · Dada a página sem script ou com «reduzir movimento», Então lê-se inteira, nada se move e as capas reais seguem com o crédito.
+
+Prova: `reports/evidence/F95/browser-proof.txt` (272 de 272, Chromium e WebKit a 1280 e 390 px); reconferência `reports/audits/2026-11-23-mjrpalbumblender-v0-f95-crate-in-the-panel-visual-parity-recheck.md`.
 
 ## Out of Scope
 Redesenhar a página de entrada (F80); a página de entrada no celular e o seu deslize (F96); o Painel do CMS e a escolha dos álbuns nele (F82 REQ-03 e REQ-11: esta feature só usa o que o CMS entregar); indicação dentro do app (só a página de entrada foi pedida).
@@ -57,8 +62,7 @@ Redesenhar a página de entrada (F80); a página de entrada no celular e o seu d
 - **O nome.** «Na caixa do The Album Blender», com o nome inteiro do produto (o MJRP, depois de ver o protótipo).
 - **O celular.** A curadoria é o deslize único da F96, no fim da página, com o mesmo nome.
 
-**Abertas com o MJRP** (o que é só desta feature):
-- **O computador.** Onde o nome aparece: um selo no canto da caixa (a forma leve do protótipo), ou também uma faixa própria com todos os álbuns, como a do celular.
+**Respondidas pela construção e pela tela que ele validou** (2026-11-23 e 2026-11-24): no computador, só o selo; quem troca é o dono, no Painel («Caixa»), sem prazo; a indicação vale para a caixa inteira, os dois lados.
+
+**Aberta com o MJRP** (o que segura o fecho, a TASK-03):
 - **Datas ou notas.** A caixa mostra «desde tal dia»? Cada álbum ganha uma frase? As duas coisas criam trabalho de manter; sem o CMS, trocar é uma publicação.
-- **Quem troca e de quanto em quanto tempo**, e se a troca começa no arquivo fixo do código ou espera a escolha dos álbuns no CMS (F82 REQ-03).
-- A indicação vale para os dois lados da caixa (todos os álbuns) ou só para uma parte deles?

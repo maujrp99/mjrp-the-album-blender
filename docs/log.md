@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:57] step — F95: o passo retroativo feito; segue aberta pela escolha do MJRP (datas ou notas)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+O passo retroativo da F95 (a curadoria «Na caixa do The Album Blender»), na `main` e em produção desde 2026-11-24 (`f435580`), validada pelo MJRP na tela («funcionou, ficou muito top!!!»). **Trazido do ramo `wip/f95-blender-curation-prototype`:** o protótipo (`design/proposals/f95-blender-curation/`). **Escrito:** `data-model.md` § Crate (`published/crate`); a spec (estados, critérios, as perguntas que a construção respondeu), o plano como construído com a declaração de cada documento, `rounds::` nas tarefas; a S-77 com `delivered_by`, `points_to` e os critérios de aceite (status segue `In progress`). Os estados, o wireframe e o selo no design system entraram no commit da F96. **Segue aberta, e a F95 segue `In Progress`:** a TASK-03 (datas ou notas na caixa), escolha do MJRP ainda sem resposta (`waiting:: human`), e a TASK-08, o fecho, que espera essa resposta.
+
 ## [2026-12-01 10:54] step — F96 fechada: o passo retroativo (protótipo, wireframes, info-arch, design-system, spec, plano, S-78)
 **Branch:** wip/close-features-batch-2-2026-12-01
 

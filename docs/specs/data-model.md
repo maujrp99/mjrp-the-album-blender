@@ -132,6 +132,13 @@ Um documento só, lido por todos sem login (o site ao abrir, o servidor a cada 6
 
 Quem salvou e quando fica em `cmsWork/save_site` (`_schemaVersion`, `doc`, `rev`, `keys`, `updatedBy`, `updatedAt`), que só o administrador lê. O validador único é `shared/content/switches.js` (o Painel, o site e o servidor); o caminho e a gravação, `shared/data/PublishedSiteRepository.js`. No navegador, o site guarda uma cópia das chaves em `localStorage` (`mjrp.cms.site`, até 30 dias), da qual uma chave só pode **desligar**.
 
+### Crate (a caixa de álbuns da página de entrada) - `published/crate` (F82 REQ-03, F95; ADR-0024)
+Um documento só, lido por qualquer pessoa sem login (a página de entrada, pelo endereço REST público do banco) e escrito só pelo administrador, pela seção «Caixa» do Painel: `{ _schemaVersion, rev, sideA: [linha], sideB: [linha] }`, cada lado na ordem que o dono vê, o disco da frente primeiro.
+- Uma linha é um álbum em texto, os seis valores juntos por «<»: `title<artist<year<id<caminho da capa<endereço do Apple Music`. Linha, e não mapa, porque as regras do banco não fazem laço e conferem até 1000 expressões por gravação: uma linha se confere inteira com um `match` (`firestore.rules`, `validCrateRecord`).
+- Limites (`CRATE_LIMITS`): o lado A de 6 a 10 álbuns, o lado B de 4 a 10. `id` de 1 a 64 de `A-Z a-z 0-9 _ -`; título e artista sem `<` nem `>`, até 200 caracteres; ano de quatro dígitos; a capa é só o CAMINHO no servidor de imagens da Apple (a página escreve o servidor); o endereço é uma página `https://music.apple.com/…`.
+- Quem lê: `shared/content/crate.js` (`validateCrate`, `readCrateDocument`), no Painel antes de salvar e na página ao ler; um álbum ruim sai sozinho, o mesmo álbum duas vezes fica uma; um lado fora dos limites recusa a caixa inteira, e a página fica com o conjunto fixo.
+- Quem salvou, quando e o valor anterior: `cmsWork/save_crate`, que só o administrador lê (`shared/data/PublishedCrateRepository.js`).
+
 ### Recipes (as receitas da mistura) - `published/recipes` (F92; ADR-0024; com a F102, a F104, a F105 e a F106)
 Um documento só, até 64 KB, lido por qualquer pessoa e escrito só pelo administrador, pela seção «Receitas da Mistura» do Painel (`firestore.rules`: a moldura; o resto o validador único confere): `{ _schemaVersion, rev, order: [id], recommended: id, recipes: { <id>: recipe } }`, até 40 receitas.
 - `order`: todas as receitas, as escondidas também, na ordem da tela de Blend; `recipes` tem exatamente esses ids. Uma receita nunca é apagada, só escondida, e o id nunca é reaproveitado (uma playlist guardada nomeia a sua receita e nunca muda de faixas).
