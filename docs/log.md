@@ -3,6 +3,20 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 08:22] step — F80: UAT-358 published to production from main (8660732)
+
+**Branch:** main
+
+The MJRP: «publica». `./scripts/deploy-site.sh` built committed main 8660732 and published it; exit 0. Checked on production with the built-in browser: at 375 × 812 the crate stays hidden while the fixed set is on the page and appears once on «Surrender (20th Anniversary Edition)» at ≈1.0 s; at 1280 × 800 at ≈0.56 s. Not checked: a real phone, a slow network.
+
+## [2026-12-01 08:22] session — F80: closing of `claude/f80-fix-crate-first-load` (UAT-358), merged and published
+
+**Branch:** claude/f80-fix-crate-first-load
+
+The branch's work ended at 94e8e38 (independent visual recheck, pass, 0 P0), merged into main as 4af5c33 and published at 8660732. Nothing left on the branch.
+
+Session: claude-code:claude/f80-fix-crate-first-load (agent-a7e67e77afb7396e5, subagente do orquestrador do V0)
+
 ## [2026-12-01 08:17] step — F80: UAT-358 (crate first load) merged into main (4af5c33); production waits for the MJRP's word
 
 **Branch:** main
