@@ -577,6 +577,7 @@ export const SCENARIOS = [
         }
     },
     {
+        // the name is the one the file of before knows it by; since F109 the computer has the arrows too (test/fixtures/albumWindowsAfterF109.json has the count)
         name: 'edit: the computer has no move buttons', run: async (h) => {
             await h.open('edit', 's3')
             h.count('move buttons', `${WINDOW} [data-action="move-up"], ${WINDOW} [data-action="move-down"]`)

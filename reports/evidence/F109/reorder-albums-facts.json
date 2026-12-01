@@ -1,0 +1,5378 @@
+{
+ "chromium-1280": {
+  "opened": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": true,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 828,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 866,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 828,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 866,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 828,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 866,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 828,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 866,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "edit-series ·  · row -1",
+   "spill": [],
+   "sideways": 0
+  },
+  "moved-down": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 828,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 866,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "2",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 828,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 866,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 828,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 866,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 828,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 866,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "Jailbreak: posição 2 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-down · Descer Jailbreak · row 1",
+   "spill": [],
+   "sideways": 0
+  },
+  "keyboard-to-the-end": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 270,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 280,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 828,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 866,
+      "y": 278,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 326,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 336,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 828,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 866,
+      "y": 334,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 382,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 392,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 828,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 866,
+      "y": 390,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "4",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 438,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 448,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 828,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": true,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 866,
+      "y": 446,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Jailbreak"
+   ],
+   "said": {
+    "text": "Jailbreak: posição 4 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Jailbreak · row 3",
+   "spill": [],
+   "sideways": 0
+  },
+  "moved-up": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 828,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 866,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 828,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 866,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "3",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 828,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 866,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 828,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 866,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "Nightlife: posição 3 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Nightlife · row 2",
+   "spill": [],
+   "sideways": 0
+  },
+  "dragged": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "1",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 270,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 280,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": true,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 828,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 866,
+      "y": 278,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 326,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 336,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 828,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 866,
+      "y": 334,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 382,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 392,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 828,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 866,
+      "y": 390,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 438,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 448,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 828,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 866,
+      "y": 446,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition): posição 1 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "the page",
+   "spill": [],
+   "sideways": 0
+  },
+  "after-cancel": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": true,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 828,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 866,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 828,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 866,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 828,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 866,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 828,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 866,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "edit-series ·  · row -1",
+   "spill": [],
+   "sideways": 0
+  },
+  "before-save": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 828,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 866,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 828,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 866,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "3",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 828,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 866,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 828,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 866,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "Nightlife: posição 3 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Nightlife · row 2",
+   "spill": [],
+   "sideways": 0
+  },
+  "after-save": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 828,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 866,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 828,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 866,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 828,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 866,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 550,
+      "h": 52,
+      "right": 915
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 790,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 822,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 828,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 860,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 866,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 907
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "edit-series ·  · row -1",
+   "spill": [],
+   "sideways": 0
+  }
+ },
+ "chromium-390": {
+  "opened": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": true,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 278,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 326,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 278,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 326,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 278,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 326,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 278,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 326,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "series-more · Ações da série Thin Lizzy · row -1",
+   "spill": [],
+   "sideways": 0
+  },
+  "moved-down": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 278,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 326,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": "true",
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 278,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 326,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 278,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 326,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 278,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 326,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "Jailbreak: posição 2 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-down · Descer Jailbreak · row 1",
+   "spill": [],
+   "sideways": 0
+  },
+  "moved-up": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 278,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 326,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 278,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 326,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": "true",
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 278,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 326,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 278,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 326,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "Nightlife: posição 3 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Nightlife · row 2",
+   "spill": [],
+   "sideways": 0
+  },
+  "after-cancel": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": true,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 278,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 326,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 278,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 326,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 278,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 326,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 278,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 326,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "series-more · Ações da série Thin Lizzy · row -1",
+   "spill": [],
+   "sideways": 0
+  },
+  "before-save": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 278,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 326,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 278,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 326,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": "true",
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 278,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 326,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 278,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 326,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "Nightlife: posição 3 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Nightlife · row 2",
+   "spill": [],
+   "sideways": 0
+  },
+  "after-save": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 278,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 326,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 278,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 326,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 278,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 326,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 358,
+      "h": 56,
+      "right": 374
+     },
+     "grip": null,
+     "up": {
+      "x": 230,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 274,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 278,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 322,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 326,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 370
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "series-more · Ações da série Thin Lizzy · row -1",
+   "spill": [],
+   "sideways": 0
+  }
+ },
+ "webkit-1280": {
+  "opened": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": true,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 816,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 854,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 816,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 854,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 816,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 854,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 816,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 854,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "the page",
+   "spill": [],
+   "sideways": 0
+  },
+  "moved-down": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 816,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 854,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "2",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 816,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 854,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 816,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 854,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 816,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 854,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "Jailbreak: posição 2 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-down · Descer Jailbreak · row 1",
+   "spill": [],
+   "sideways": 0
+  },
+  "keyboard-to-the-end": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 270,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 280,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 816,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 854,
+      "y": 278,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 326,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 336,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 816,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 854,
+      "y": 334,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 382,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 392,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 816,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 854,
+      "y": 390,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "4",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 438,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 448,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 816,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": true,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 854,
+      "y": 446,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Jailbreak"
+   ],
+   "said": {
+    "text": "Jailbreak: posição 4 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Jailbreak · row 3",
+   "spill": [],
+   "sideways": 0
+  },
+  "moved-up": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 270,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 280,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 816,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 854,
+      "y": 278,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 326,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 336,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 816,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 854,
+      "y": 334,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "3",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 382,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 392,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 816,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 854,
+      "y": 390,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 438,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 448,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 816,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 854,
+      "y": 446,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "Nightlife: posição 3 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Nightlife · row 2",
+   "spill": [],
+   "sideways": 0
+  },
+  "dragged": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "1",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 270,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 280,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": true,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 816,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 854,
+      "y": 278,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 326,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 336,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 816,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 854,
+      "y": 334,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 382,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 392,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 816,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 854,
+      "y": 390,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 438,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 448,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 816,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 854,
+      "y": 446,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition): posição 1 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "the page",
+   "spill": [],
+   "sideways": 0
+  },
+  "after-cancel": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": true,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 816,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 854,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 816,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 854,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 816,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 854,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 816,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 854,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "the page",
+   "spill": [],
+   "sideways": 0
+  },
+  "before-save": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 270,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 280,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 816,
+      "y": 280,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 854,
+      "y": 278,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 326,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 336,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 816,
+      "y": 336,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 854,
+      "y": 334,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "3",
+     "draggable": "true",
+     "moved": "true",
+     "row": {
+      "x": 365,
+      "y": 382,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 392,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 816,
+      "y": 392,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 854,
+      "y": 390,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 438,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 448,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 816,
+      "y": 448,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 854,
+      "y": 446,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "Nightlife: posição 3 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Nightlife · row 2",
+   "spill": [],
+   "sideways": 0
+  },
+  "after-save": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": "1",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 292,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 302,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 816,
+      "y": 302,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 854,
+      "y": 300,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": "2",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 348,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 358,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 816,
+      "y": 358,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 854,
+      "y": 356,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": "3",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 404,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 414,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 816,
+      "y": 414,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 854,
+      "y": 412,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": "4",
+     "draggable": "true",
+     "moved": null,
+     "row": {
+      "x": 365,
+      "y": 460,
+      "w": 538,
+      "h": 52,
+      "right": 903
+     },
+     "grip": {
+      "x": 373,
+      "y": 470,
+      "w": 20,
+      "h": 32,
+      "right": 393
+     },
+     "up": {
+      "x": 778,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 810,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 816,
+      "y": 470,
+      "w": 32,
+      "h": 32,
+      "right": 848,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 854,
+      "y": 468,
+      "w": 41,
+      "h": 36,
+      "right": 895
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "the page",
+   "spill": [],
+   "sideways": 0
+  }
+ },
+ "webkit-390": {
+  "opened": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": true,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 272,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 320,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 272,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 320,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 272,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 320,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 272,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 320,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "the page",
+   "spill": [],
+   "sideways": 0
+  },
+  "moved-down": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 272,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 320,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": "true",
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 272,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 320,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 272,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 320,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 272,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 320,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "Jailbreak: posição 2 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-down · Descer Jailbreak · row 1",
+   "spill": [],
+   "sideways": 0
+  },
+  "moved-up": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 272,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 320,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 272,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 320,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": "true",
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 272,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 320,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 272,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 320,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "Nightlife: posição 3 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Nightlife · row 2",
+   "spill": [],
+   "sideways": 0
+  },
+  "after-cancel": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": true,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 272,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 320,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 272,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 320,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 272,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 320,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 272,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": true,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 320,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+    "Thin Lizzy - Nightlife"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "the page",
+   "spill": [],
+   "sideways": 0
+  },
+  "before-save": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 272,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 320,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 272,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 320,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": "true",
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 272,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 320,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 272,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 320,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "Nightlife: posição 3 de 4",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "move-up · Subir Nightlife · row 2",
+   "spill": [],
+   "sideways": 0
+  },
+  "after-save": {
+   "rows": [
+    {
+     "text": "Thin Lizzy - Black Rose: A Rock Legend",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 205,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": true,
+      "name": "Subir Black Rose: A Rock Legend"
+     },
+     "down": {
+      "x": 272,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Black Rose: A Rock Legend"
+     },
+     "remove": {
+      "x": 320,
+      "y": 211,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Jailbreak",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 267,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Jailbreak"
+     },
+     "down": {
+      "x": 272,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Jailbreak"
+     },
+     "remove": {
+      "x": 320,
+      "y": 273,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Nightlife",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 329,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Nightlife"
+     },
+     "down": {
+      "x": 272,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": false,
+      "name": "Descer Nightlife"
+     },
+     "remove": {
+      "x": 320,
+      "y": 335,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    },
+    {
+     "text": "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "pos": null,
+     "draggable": null,
+     "moved": null,
+     "row": {
+      "x": 16,
+      "y": 391,
+      "w": 352,
+      "h": 56,
+      "right": 368
+     },
+     "grip": null,
+     "up": {
+      "x": 224,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 268,
+      "off": false,
+      "name": "Subir Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "down": {
+      "x": 272,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 316,
+      "off": true,
+      "name": "Descer Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+     },
+     "remove": {
+      "x": 320,
+      "y": 397,
+      "w": 44,
+      "h": 44,
+      "right": 364
+     },
+     "downTurned": true
+    }
+   ],
+   "order": [
+    "Thin Lizzy - Black Rose: A Rock Legend",
+    "Thin Lizzy - Jailbreak",
+    "Thin Lizzy - Nightlife",
+    "Thin Lizzy - Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)"
+   ],
+   "said": {
+    "text": "",
+    "live": "polite",
+    "seen": false
+   },
+   "focus": "the page",
+   "spill": [],
+   "sideways": 0
+  }
+ }
+}

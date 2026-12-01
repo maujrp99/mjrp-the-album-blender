@@ -1,0 +1,90 @@
+PASS chromium-1280 · the window opens with the albums in the order of the series — Thin Lizzy - Jailbreak | Thin Lizzy - Black Rose: A Roc | Thin Lizzy - Live and Dangerou | Thin Lizzy - Nightlife
+PASS chromium-1280 · every album has its two arrows, each with a name — Subir Jailbreak / Descer Jailbreak · Subir Black Rose: A Ro / Descer Black Rose: A R · Subir Live and Dangero / Descer Live and Danger · Subir Nightlife / Descer Nightlife
+PASS chromium-1280 · the first cannot go up and the last cannot go down — true/false false/false false/false false/true
+PASS chromium-1280 · the arrow that goes down points down
+PASS chromium-1280 · on the computer every row has a grip, its place and can be dragged — 1:20x32 2:20x32 3:20x32 4:20x32
+PASS chromium-1280 · on the computer the arrows are 32 by 32 px, side by side, before the × — 790,828,866 790,828,866 790,828,866 790,828,866
+PASS chromium-1280 · the buttons do not sit one on another and stay inside their row — row 550x52 row 550x52 row 550x52 row 550x52
+PASS chromium-1280 · nothing spills sideways — 0 
+PASS chromium-1280 · the region a screen reader hears is on the page, silent and out of sight — {"text":"","live":"polite","seen":false}
+PASS chromium-1280 · Enter on the arrow moves the first album one place down — Black Rose: A Roc | Jailbreak | Live and Dangerou | Nightlife
+PASS chromium-1280 · the focus stays on the album that moved, on the same arrow — move-down · Descer Jailbreak · row 1
+PASS chromium-1280 · a screen reader hears the album and its new place — Jailbreak: posição 2 de 4
+PASS chromium-1280 · the album that moved is marked — ,true,,
+PASS chromium-1280 · the keyboard alone takes the album to the end; there the focus goes to its other arrow — Black Rose: | Live and Da | Nightlife | Jailbreak · move-up · Subir Jailbreak · row 3
+PASS chromium-1280 · and back up with the same key — Black Rose: | Jailbreak | Live and Da | Nightlife · move-up · Subir Jailbreak · row 1
+PASS chromium-1280 · the arrow up moves the last album one place up — Black Rose: | Jailbreak | Nightlife | Live and Da · Nightlife: posição 3 de 4
+PASS chromium-1280 · a drag by the grip puts the last album at the top, the others keep their order — Live and Da | Black Rose: | Jailbreak | Nightlife · : posição 1 de 4
+PASS chromium-1280 · the places are counted again after the drag — 1234
+PASS chromium-1280 · the window wrote nothing while the order changed — 0
+PASS chromium-1280 · «Cancelar» discards: nothing written, and the window opens again in the order of the series — 0 writes · Jailbreak | Black Rose: | Live and Da | Nightlife
+PASS chromium-1280 · «Salvar alterações» makes ONE write of the series, with the albums in the new order — 1 write(s) · Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS chromium-1280 · the series in the app has the new order — Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS chromium-1280 · the window opens again in the saved order — Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 · the window opens with the albums in the order of the series — Thin Lizzy - Jailbreak | Thin Lizzy - Black Rose: A Roc | Thin Lizzy - Live and Dangerou | Thin Lizzy - Nightlife
+PASS chromium-390 · every album has its two arrows, each with a name — Subir Jailbreak / Descer Jailbreak · Subir Black Rose: A Ro / Descer Black Rose: A R · Subir Live and Dangero / Descer Live and Danger · Subir Nightlife / Descer Nightlife
+PASS chromium-390 · the first cannot go up and the last cannot go down — true/false false/false false/false false/true
+PASS chromium-390 · the arrow that goes down points down
+PASS chromium-390 · on the phone every button of a row is at least 44 by 44 px — 44x44,44x44,44x44 · 44x44,44x44,44x44 · 44x44,44x44,44x44 · 44x44,44x44,44x44
+PASS chromium-390 · on the phone the row has no grip and is not dragged
+PASS chromium-390 · the buttons do not sit one on another and stay inside their row — row 358x56 row 358x56 row 358x56 row 358x56
+PASS chromium-390 · nothing spills sideways — 0 
+PASS chromium-390 · the region a screen reader hears is on the page, silent and out of sight — {"text":"","live":"polite","seen":false}
+PASS chromium-390 · a tap on the arrow moves the first album one place down — Black Rose: A Roc | Jailbreak | Live and Dangerou | Nightlife
+PASS chromium-390 · the focus stays on the album that moved, on the same arrow — move-down · Descer Jailbreak · row 1
+PASS chromium-390 · a screen reader hears the album and its new place — Jailbreak: posição 2 de 4
+PASS chromium-390 · the album that moved is marked — ,true,,
+PASS chromium-390 · the arrow up moves the last album one place up — Black Rose: | Jailbreak | Nightlife | Live and Da · Nightlife: posição 3 de 4
+PASS chromium-390 · the window wrote nothing while the order changed — 0
+PASS chromium-390 · «Cancelar» discards: nothing written, and the window opens again in the order of the series — 0 writes · Jailbreak | Black Rose: | Live and Da | Nightlife
+PASS chromium-390 · «Salvar alterações» makes ONE write of the series, with the albums in the new order — 1 write(s) · Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS chromium-390 · the series in the app has the new order — Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS chromium-390 · the window opens again in the saved order — Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS webkit-1280 · the window opens with the albums in the order of the series — Thin Lizzy - Jailbreak | Thin Lizzy - Black Rose: A Roc | Thin Lizzy - Live and Dangerou | Thin Lizzy - Nightlife
+PASS webkit-1280 · every album has its two arrows, each with a name — Subir Jailbreak / Descer Jailbreak · Subir Black Rose: A Ro / Descer Black Rose: A R · Subir Live and Dangero / Descer Live and Danger · Subir Nightlife / Descer Nightlife
+PASS webkit-1280 · the first cannot go up and the last cannot go down — true/false false/false false/false false/true
+PASS webkit-1280 · the arrow that goes down points down
+PASS webkit-1280 · on the computer every row has a grip, its place and can be dragged — 1:20x32 2:20x32 3:20x32 4:20x32
+PASS webkit-1280 · on the computer the arrows are 32 by 32 px, side by side, before the × — 778,816,854 778,816,854 778,816,854 778,816,854
+PASS webkit-1280 · the buttons do not sit one on another and stay inside their row — row 538x52 row 538x52 row 538x52 row 538x52
+PASS webkit-1280 · nothing spills sideways — 0 
+PASS webkit-1280 · the region a screen reader hears is on the page, silent and out of sight — {"text":"","live":"polite","seen":false}
+PASS webkit-1280 · Enter on the arrow moves the first album one place down — Black Rose: A Roc | Jailbreak | Live and Dangerou | Nightlife
+PASS webkit-1280 · the focus stays on the album that moved, on the same arrow — move-down · Descer Jailbreak · row 1
+PASS webkit-1280 · a screen reader hears the album and its new place — Jailbreak: posição 2 de 4
+PASS webkit-1280 · the album that moved is marked — ,true,,
+PASS webkit-1280 · the keyboard alone takes the album to the end; there the focus goes to its other arrow — Black Rose: | Live and Da | Nightlife | Jailbreak · move-up · Subir Jailbreak · row 3
+PASS webkit-1280 · and back up with the same key — Black Rose: | Jailbreak | Live and Da | Nightlife · move-up · Subir Jailbreak · row 1
+PASS webkit-1280 · the arrow up moves the last album one place up — Black Rose: | Jailbreak | Nightlife | Live and Da · Nightlife: posição 3 de 4
+PASS webkit-1280 · a drag by the grip puts the last album at the top, the others keep their order — Live and Da | Black Rose: | Jailbreak | Nightlife · : posição 1 de 4
+PASS webkit-1280 · the places are counted again after the drag — 1234
+PASS webkit-1280 · the window wrote nothing while the order changed — 0
+PASS webkit-1280 · «Cancelar» discards: nothing written, and the window opens again in the order of the series — 0 writes · Jailbreak | Black Rose: | Live and Da | Nightlife
+PASS webkit-1280 · «Salvar alterações» makes ONE write of the series, with the albums in the new order — 1 write(s) · Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS webkit-1280 · the series in the app has the new order — Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS webkit-1280 · the window opens again in the saved order — Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS webkit-1280 · no error of the page; Apple and Spotify never reached —  aborted: apis.google.com
+PASS webkit-390 · the window opens with the albums in the order of the series — Thin Lizzy - Jailbreak | Thin Lizzy - Black Rose: A Roc | Thin Lizzy - Live and Dangerou | Thin Lizzy - Nightlife
+PASS webkit-390 · every album has its two arrows, each with a name — Subir Jailbreak / Descer Jailbreak · Subir Black Rose: A Ro / Descer Black Rose: A R · Subir Live and Dangero / Descer Live and Danger · Subir Nightlife / Descer Nightlife
+PASS webkit-390 · the first cannot go up and the last cannot go down — true/false false/false false/false false/true
+PASS webkit-390 · the arrow that goes down points down
+PASS webkit-390 · on the phone every button of a row is at least 44 by 44 px — 44x44,44x44,44x44 · 44x44,44x44,44x44 · 44x44,44x44,44x44 · 44x44,44x44,44x44
+PASS webkit-390 · on the phone the row has no grip and is not dragged
+PASS webkit-390 · the buttons do not sit one on another and stay inside their row — row 352x56 row 352x56 row 352x56 row 352x56
+PASS webkit-390 · nothing spills sideways — 0 
+PASS webkit-390 · the region a screen reader hears is on the page, silent and out of sight — {"text":"","live":"polite","seen":false}
+PASS webkit-390 · a tap on the arrow moves the first album one place down — Black Rose: A Roc | Jailbreak | Live and Dangerou | Nightlife
+PASS webkit-390 · the focus stays on the album that moved, on the same arrow — move-down · Descer Jailbreak · row 1
+PASS webkit-390 · a screen reader hears the album and its new place — Jailbreak: posição 2 de 4
+PASS webkit-390 · the album that moved is marked — ,true,,
+PASS webkit-390 · the arrow up moves the last album one place up — Black Rose: | Jailbreak | Nightlife | Live and Da · Nightlife: posição 3 de 4
+PASS webkit-390 · the window wrote nothing while the order changed — 0
+PASS webkit-390 · «Cancelar» discards: nothing written, and the window opens again in the order of the series — 0 writes · Jailbreak | Black Rose: | Live and Da | Nightlife
+PASS webkit-390 · «Salvar alterações» makes ONE write of the series, with the albums in the new order — 1 write(s) · Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS webkit-390 · the series in the app has the new order — Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS webkit-390 · the window opens again in the saved order — Black Rose: | Jailbreak | Nightlife | Live and Da
+PASS webkit-390 · no error of the page; Apple and Spotify never reached —  aborted: apis.google.com
+
+88 of 88 passed

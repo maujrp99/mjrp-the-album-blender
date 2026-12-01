@@ -10,6 +10,12 @@
  * series service, the same ranking handed to `onSubmit` and to `onSave` at the same moments, the same catalog and drag-library calls, the
  * same notices. The old pages and calls are kept in test/fixtures/albumWindowsBeforeF83.json: written once by the hand-made windows
  * before they were deleted (reports/evidence/F83/wave-5b/capture-before.test.js).
+ *
+ * F109 (REQ-01) changes the window to edit a series on purpose: each album of its list moves up and down (the two arrows on the computer too,
+ * with a grip to drag the row and its place in the list; the focus stays on the album that moved; a region a screen reader hears). The pages
+ * that changed are in test/fixtures/albumWindowsAfterF109.json (reports/evidence/F109/album-windows-after.mjs) and are compared with THAT
+ * file. A test below holds that, with what F109 added taken out, each of them is the page of before, and that nothing asked of the world
+ * outside the window changed.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
@@ -27,10 +33,16 @@ import { useAlbumWindows, type AlbumWindows } from '../../../public/js/screens/a
 import type { RankAlbum } from '../../../public/js/screens/albums/rankSession'
 import { SCENARIOS, keyOf, asPhone, prepare, harness, callbacks } from '../../support/albumWindowsScenarios.js'
 import before from '../../fixtures/albumWindowsBeforeF83.json'
+import afterF109 from '../../fixtures/albumWindowsAfterF109.json'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
-const captured = before as Record<string, Record<string, string | null>>
+/** The pages and the calls of the hand-made windows. */
+const beforeF109 = before as Record<string, Record<string, string | null>>
+/** What F109 changed on purpose in the window to edit a series, as the window draws it now. */
+const changedByF109 = afterF109 as Record<string, Record<string, string | null>>
+/** What each step is compared with: the page of F109 where F109 changed it, the one of before everywhere else. */
+const captured: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(beforeF109).map(([key, labels]) => [key, { ...labels, ...(changedByF109[key] ?? {}) }]))
 
 type Scenario = (typeof SCENARIOS)[number]
 
@@ -117,6 +129,75 @@ describe('the windows in the strict mode of React do the same (the notes without
             }
         })
     }
+})
+
+describe('what F109 changed on purpose is the way the albums of a series move in the window to edit it, and nothing else', () => {
+    const entries = Object.entries(changedByF109).flatMap(([key, labels]) => Object.entries(labels).map(([label, page]) => ({ key, label, page })))
+    const SAID = /<p aria-live="polite" class="sr-only" data-series-said="true">[^<]*<\/p>/g
+    const GRIP = /<i aria-hidden="true" class="series-grip" title="Drag to change the order"><svg class="w-4 h-4" shape="[^"]*"\/><\/i><i aria-hidden="true" class="series-pos">\d+<\/i>/g
+    const ARROWS = /<button aria-label="Move (?:up|down) [^"]*" class="series-move-btn(?: series-move-btn--down)?" data-action="move-(?:up|down)"(?: disabled="")? type="button"><svg class="w-5 h-5 pointer-events-none" shape="[^"]*"\/><\/button>/g
+    /**
+     * A page with what F109 added taken out: the region a screen reader hears and the mark of the album that moved, everywhere; on the
+     * computer the grip, the place, the two arrows and the row that can be dragged (the phone had its arrows since F76).
+     */
+    const withoutF109 = (key: string, page: string | null): string => {
+        const everywhere = String(page).replace(SAID, '').replaceAll(' data-album-row="true" data-moved="true"', ' data-album-row="true"')
+        if (key.startsWith('phone')) return everywhere
+        return everywhere.replace(GRIP, '').replace(ARROWS, '').replaceAll(' data-album-row="true" draggable="true"', ' data-album-row="true"')
+    }
+    /** What is not a page and changed: where the focus is after an arrow on the phone, and how many arrows the computer has. */
+    const NOT_PAGES: Record<string, [string | null, string | null]> = {
+        'phone · edit: the albums move up and down · focus · after a move': ['the page', 'button.series-move-btn.series-move-btn--down[action=move-down]'],
+        'computer · edit: the computer has no move buttons · count · move buttons': ['0', '6'] // the name of the scenario is the one of the file of before; three albums, two arrows each
+    }
+
+    it('every entry of the F109 file is a page of the window to edit a series, but the focus after an arrow and the count of the arrows', () => {
+        expect(entries.length).toBeGreaterThan(0)
+        const others: string[] = []
+        for (const { key, label, page } of entries) {
+            expect(key, `${key} is a scenario of the window to edit a series`).toMatch(/^(computer|phone) · edit: /)
+            expect(page, `${key} · ${label} did change`).not.toBe(beforeF109[key][label])
+            if (String(page).startsWith('<')) {
+                expect(String(beforeF109[key][label]).startsWith('<'), `${key} · ${label} is a page in the file of before`).toBe(true)
+                continue
+            }
+            others.push(`${key} · ${label}`)
+            expect([beforeF109[key][label], page], `${key} · ${label}`).toEqual(NOT_PAGES[`${key} · ${label}`])
+        }
+        expect(others.sort()).toEqual(Object.keys(NOT_PAGES).sort())
+    })
+
+    it('with what F109 added taken out, each of those pages is the page of before', () => {
+        for (const { key, label, page } of entries.filter(entry => String(entry.page).startsWith('<'))) {
+            expect(String(page), `${key} · ${label} holds the region a screen reader hears`).toMatch(new RegExp(SAID.source))
+            expect(withoutF109(key, page) === beforeF109[key][label], `${key} · ${label}`).toBe(true)
+        }
+    })
+
+    it('taking out what F109 added leaves a page of before as it was (the tool that takes out changes nothing else)', () => {
+        for (const [key, labels] of Object.entries(beforeF109)) {
+            for (const [label, page] of Object.entries(labels)) {
+                if (String(page).startsWith('<')) expect(withoutF109(key, page) === page, `${key} · ${label}`).toBe(true)
+            }
+        }
+    })
+
+    it('every page that shows the window to edit a series is in the F109 file (none was left as it was)', () => {
+        for (const [key, labels] of Object.entries(captured)) {
+            for (const [label, page] of Object.entries(labels)) {
+                if (!String(page).includes('data-series-albums="true"')) continue
+                expect(changedByF109[key]?.[label], `${key} · ${label}`).toBe(page)
+                if (key.startsWith('computer')) expect((String(page).match(GRIP) ?? []).length * 2, `${key} · ${label}: two arrows by each grip`).toBe((String(page).match(ARROWS) ?? []).length)
+                else expect(String(page), `${key} · ${label}: the phone has no grip`).not.toMatch(/series-grip|draggable/)
+            }
+        }
+    })
+
+    it('nothing asked of the world outside changed: the write of the save is the one of before', () => {
+        const save = SCENARIOS.find(s => s.name === 'edit: the albums move up and down')!
+        expect(changedByF109[keyOf(save)]['saved in the new order']).toBeUndefined()
+        expect(captured[keyOf(save)]['saved in the new order']).toContain('updateSeries')
+    })
 })
 
 describe('the proof catches a difference', () => {

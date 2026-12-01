@@ -1,7 +1,9 @@
 /**
  * F76 (REQ-09) - «Edit Series» on the phone (carried over in F83 wave 5b from test/components/series/SeriesEditModal.phone.test.js): each album of
- * the series moves up and down by a tap (no drag), every button has a name, and nothing is written until «Save Changes». On the computer the rows
- * are the ones of today (no move buttons).
+ * the series moves up and down by a tap (no drag), every button has a name, and nothing is written until «Save Changes».
+ *
+ * F109 (REQ-01): the computer has the arrows too, and a drag (test/screens/albums/SeriesEdit.reorder.test.tsx); what the phone alone has is
+ * the row without a grip, which cannot be dragged.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 
@@ -71,12 +73,21 @@ describe('Edit Series on the phone (F76)', () => {
         expect($$('[data-album-row] button').filter(b => !b.getAttribute('aria-label'))).toEqual([])
     })
 
-    it('on the computer the rows have no move buttons, as today', async () => {
+    it('on the computer the rows have the move buttons too (F109), and can be dragged', async () => {
         screenIs(false)
         await act(async () => { mounted.windows().openEdit('s1') })
 
-        expect($$('[data-action="move-up"], [data-action="move-down"]')).toEqual([])
+        expect($$('[data-action="move-up"], [data-action="move-down"]')).toHaveLength(6)
         expect($$('[data-action="remove-album"]')).toHaveLength(3)
+        expect($$('[data-album-row][draggable="true"]')).toHaveLength(3)
+    })
+
+    it('the row of the phone cannot be dragged and has no grip', async () => {
+        screenIs(true)
+        await act(async () => { mounted.windows().openEdit('s1') })
+
+        expect($$('[data-album-row][draggable]')).toEqual([])
+        expect($$('[data-album-row] .series-grip')).toEqual([])
     })
 
     it('a pressed button is gone when the list is drawn again, so the focus goes back to the page (as the hand-made list did)', async () => {

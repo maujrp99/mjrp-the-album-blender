@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 23:22] step — F109: a main trazida ao ramo da ordem dos álbuns
+**Branch:** claude/f109-reorder-albums-when-editing-a-series
+
+A main (o conserto da capa na caixa, UAT-352, e o kernel novo) entrou no ramo. Único conflito: `scripts/bundle-budget.json`; ficaram os tetos do ramo (main 208,675 B, background 121,349 B), medidos sobre o código da F109, e a nota da UAT-352, que não muda os scripts do app.
+
 ## [2026-11-30 23:13] step — kernel refreshed again from the harness main (UAT-655, UAT-656)
 **Branch:** main
 
@@ -18,6 +23,16 @@ The harness orchestrator asked for another refresh: the draft of a feature outsi
 - **UAT-353 opened** (P2, `fixing (F80)`, agent track): with motion on (`?nogl` without «reduce motion»), arriving at «Álbuns» and at «Inventário» the neighbouring record crosses the rising cover for about 0.1 s (up to 44% of the cover at 90 ms of the 700 ms move); 0 on main. New with this fix (the 38 degrees of `CSS_LEAN`).
 - **Caveats, no issue opened (the MJRP's eye):** on a short window (1280 x 640) the scene cuts 85 to 90 px off the lifted cover's top (73 to 77 px on main) and the records in front hide up to 16.6% of what is left; at 1280 x 800 and 1366 x 768 the tag «Na caixa do The Album Blender» sits on the cover's top-left corner (at 1366 x 768 it already did on main); at 900 and at 1920 the leaning records are almost wholly behind the wider board, so the lifted cover floats over a crate that looks empty in front. The fix's unit test measures the hidden share by area on a model; it does not see the scene's cut, the tag, nor the move.
 - **Not checked:** Safari, Firefox and a Chrome with a real video card; English; a crate published with another number of records; the project's visual sensor (the approved prototype's CSS crate is the one before the diagonal turn). The pass took about 30 minutes, over the skill's ceiling: the request covered eight widths, two modes, the move and the 3D crate.
+
+## [2026-11-30 22:58] step — F109: the albums of a series change their order in «Editar série» (arrows and drag)
+**Branch:** claude/f109-reorder-albums-when-editing-a-series
+
+- **What (REQ-01; MJRP, 2026-11-30: «na tela de editar série não consigo alterar a ordem, deveria poder alterar a ordem dos álbuns também»):** in «Editar série» each album of «Álbuns da série» moves up and down, as the recipes of the Painel do: two arrows on every screen (44 px on the phone, 32 px on the computer, the keyboard too) and, on the computer, a drag by the row, which has a grip and its place in the list. The first cannot go up, the last cannot go down. After an arrow the focus stays on the album that moved (the same arrow, or the other one at an end) and a screen reader hears «<álbum>: posição 2 de 4». The order is the series' only after «Salvar alterações», by the write the window always made (`updateSeries` with `{ name, albumQueries }`, once, no new call to the network); «Cancelar» writes nothing.
+- **Where:** `public/js/screens/albums/seriesEditSession.ts` (`moveAlbumTo`, `moved`, `said`), `public/js/screens/albums/SeriesEdit.tsx`, `public/css/modals.css` (the computer, from 900 px), `public/css/mobile/home.css` (the album that moved, on the phone), two sentences in `public/js/i18n/pt/albums.js` and `public/js/i18n/en/albums.js`.
+- **Tests:** `test/screens/albums/SeriesEdit.reorder.test.tsx` (15 cases); the pages of the window that changed are in `test/fixtures/albumWindowsAfterF109.json` (`reports/evidence/F109/album-windows-after.mjs`), with guard tests in `test/screens/albums/AlbumWindows.sameAsBefore.test.tsx`: with what F109 added taken out, each is the page of before, and what the window asks of the world outside did not change. Types and lint 0 errors; the whole suite 494 files, 6810 passed, 1 skipped (a second run on a busy machine failed 2 timing tests of the inventory, which passed when run again alone).
+- **Browser (built site, Chromium and WebKit, 1280 and 390; Apple, Spotify and production Firebase never reached):** `reports/evidence/F109/reorder-albums-run.txt`, 88 of 88. The proof has its own copy of the Firestore stand-in (`reports/evidence/F109/firestoreStub.mjs`): the F92 one lost the handshake of the write stream when the browser asked again for an answer it took as buffered, and the save of the window (a plain `updateDoc`) never left the page.
+- **Weight (`node scripts/publication-budget.mjs`):** main script 208,525 B (+28 over main), after the first screen 286,111 B (+645); ceilings by the rule, measured + 150: main 208,675 B and background 121,349 B (note `//f109` in `scripts/bundle-budget.json`).
+- **Open:** the retroactive step of the fast lane (TASK-03: the window described in `docs/specs/info-arch.md`), after MJRP's OK on the screen. Not pushed, not merged, not deployed.
 
 ## [2026-11-30 22:33] step — F80 · UAT-352 set fixed, with the browser proof on the built site
 
