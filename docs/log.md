@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:38] step — F51 fechada: filtros, busca e paginação da tela de álbuns em `Done`
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+Arrumação das features já na `main` e em produção, pedida pelo orquestrador do V0. Nenhum código, nenhum aceite.
+
+- **TASK-18 (passo retroativo):** a trava só cobrava a UAT-180 como `fixed (F51: …)`. O conserto é o commit `510a840` (`fix(F46, F51)`), das duas features; a F46 o tinha registrado. O Status da UAT-180 passa a `fixed (F51: 510a840 · …)`, com a mesma evidência; o OK do MJRP de 2026-11-24 10:30 fica como estava. `retro_step_check.py --staged` passa.
+- **TASK-19 sai da feature** (`tasks.md` § Fora desta feature): o protótipo `albums-paging-v1.html` segue fora do git, na pasta do checkout principal; a tela foi reescrita em React (F83) e o `info-arch.md` § Albums descreve a paginação no ar. O REQ-01 segue entregue pelas TASK-01 e TASK-06.
+- **TASK-20:** `sdd_shape_check.py` sem erro com a F51 em `Done`; o grafo sem achado novo na F51 (fica o aviso antigo `uat_fixes_cited` da UAT-101).
+- **Documentos:** a spec e o plano perderam o que tinha ficado velho («a atualizar», «o projeto não tem info-arch»); `behavior.md` já tinha `^library-paging` e `^library-search-and-filters`.
+- **Status:** a spec passa a `Done`. A UAT-179 espera o OK do MJRP.
+
 ## [2026-11-30 21:22] review — F80 · reconferência visual independente do conserto da caixa em CSS (UAT-237, UAT-351): passa, 0 P0 · 0 P1 · 1 P2
 
 **Branch:** claude/f80-fix-uat-237

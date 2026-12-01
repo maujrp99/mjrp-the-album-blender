@@ -49,13 +49,13 @@ Captura: `reports/evidence/F51-album-filters-search-and-paging/F51-desktop-searc
 Nenhuma dependência de pacote. A feature depende do código da F45 (o serviço e a store de carga) e da F47 (a lista de séries inteira); o ramo foi empilhado sobre os dois.
 
 ## Documents Consulted
-- `docs/specs/arch.md` — «a atualizar»: a seção 16 foi escrita antes do código; os quatro pontos da seção «Architecture Approach» acima ainda não estão nela.
+- `docs/specs/arch.md` — atualizado depois do código: a seção 17 diz o que mudou ao construir e a seção 18 o fecho (commit `c6af8e0`).
 - `docs/specs/data-model.md` — «atualizado» no commit `12713e2` (2026-11-19 12:34): `albumQueries` com `appleMusicId` e `facts`.
-- `docs/specs/behavior.md` — «a atualizar»: `^library-search-and-filters` descreve os filtros antigos e não há estado de paginação.
+- `docs/specs/behavior.md` — tem os estados de hoje, `^library-paging` e `^library-search-and-filters`, escritos fora dos commits que citam a F51 (por isso a declaração abaixo diz «sem mudança»).
 - `docs/specs/constitution.md` — «sem mudança»; lido pelos padrões que o desenho cita (`DP-01`, `DP-12`, `DP-20`).
-- `docs/specs/uat.md` — «sem mudança» por esta feature: a UAT-179 e a UAT-180 seguem `open`.
+- `docs/specs/uat.md` — atualizado: a UAT-179 em `fixed (F51: 6fddc6a …)`, esperando o OK do MJRP, e a UAT-180 em `fixed (F51: 510a840 …)`, com o OK dele de 2026-11-24.
 - `docs/manual/` — «atualizado» no commit `12713e2`: 08, 09, 12, 17 e 32 (o paginador, os filtros que leem a série, o campo de busca, `SeriesFactsService`, o documento da série com `facts`).
-- `info-arch.md`, `design-system.md` e wireframes — o projeto não tem; é o que impede o commit do protótipo.
+- `info-arch.md` e `design-system.md` — existem hoje (vieram depois, com a F83); o protótipo da paginação ficou fora do git (`tasks.md` § Fora desta feature).
 
 Declarações do passo retroativo da via rápida (conferidas nos commits que citam a F51, em 2026-11-21):
 - `docs/specs/arch.md` — atualizado (commits que citam a F51 e tocam o arquivo: `c6af8e0`, `d4164e8`, `7de148a`)
