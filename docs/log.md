@@ -38,6 +38,12 @@ The owner (2026-12-01): «conserte tudo e coloque em staging, verifique na versa
 - **Not covered:** a move interrupted by the next one (a fast scroll through several stories): the waits are those of the last story change.
 - **Checks:** `test/splash/` 17 files green; typecheck 0; eslint 0. The whole suite and the weight are in the closing entry.
 
+## [2026-12-01 01:53] review — F80 · independent visual recheck of the fix of UAT-353: pass, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** claude/f80-fix-uat-353
+
+The judge that did not write the fix measured the built site of the branch against the base d65b241 (Chromium, `?nogl`, 1280 and 1440, the 14 passes between stories held at 31 instants, and the animation clock slowed 20 times). On the base a record of the row behind covers up to 57.8% of the rising cover from 30 to 240 ms; on the branch 0% and no band at every instant. Settled, the crate is the base's pixel for pixel (UAT-352, UAT-351, UAT-237 hold); «reduce motion», the phone at 390 and the 3D crate are unchanged; the 90 ms wait reads as an order, not a stall. No new issue. UAT-353 got `recheck independente`; UAT-354 confirmed, equal on both sides, still open. Report: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat353.md`; evidence: `reports/evidence/F80/recheck-uat353/`.
+
 ## [2026-12-01 01:23] review — F80 · the independent visual recheck of the fix of UAT-353 started
 
 **Branch:** claude/f80-fix-uat-353
