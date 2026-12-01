@@ -1,0 +1,29 @@
+{
+ "chromium-1280 main": {
+  "states": 91,
+  "moving": {
+   "deep": 0,
+   "where": "",
+   "jump": 0.2576951124006003,
+   "jumpOf": 11
+  }
+ },
+ "chromium-1440 main": {
+  "states": 40,
+  "moving": {
+   "deep": 0,
+   "where": "",
+   "jump": 0.25626893884225627,
+   "jumpOf": 11
+  }
+ },
+ "webkit-1280 main": {
+  "states": 36,
+  "moving": {
+   "deep": 0,
+   "where": "",
+   "jump": 0.43888579832151614,
+   "jumpOf": 11
+  }
+ }
+}
