@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: In Progress
 lane: fast
 solution_type: feature
 imports: ["[[S-74-grow-and-manage-the-blend-algorithms-from-the-cms]]"]
@@ -16,3 +16,4 @@ planned_for: "[[ROADMAP#^REL-41]]"
 
 ## Requirements
 - [REQ-01] Cada faixa da playlist mostra embaixo do nome o álbum e o ano («<álbum> · <ano>»), menor, itálico e cinza; sem o ano conhecido, só o álbum · fixes S-74
+  verified_by:: `test/screens/playlists/albumUnderTrack.test.tsx`; `test/screens/playlists/Playlists.sameAsBefore.test.tsx`; `reports/evidence/F107/album-under-track-run.txt` (42 de 42, Chromium e WebKit, a 1280 e a 390 px)

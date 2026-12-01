@@ -7,7 +7,7 @@ import { useLayoutEffect, useRef, type KeyboardEvent } from 'react'
 import { Icon } from '../../ui/Icon'
 import { TrackRow, formatTrackDuration, type RowAction } from '../../ui/TrackRow'
 import { t } from '../../i18n/t.js'
-import { playlistNameOf } from './text'
+import { albumLineOf, playlistNameOf, type TrackAlbum } from './text'
 import type { Playlist, PlaylistActions } from './types'
 
 /** The scrollbar of the list of tracks of a card, one set of rules per card (the class carries the number of the card). */
@@ -83,7 +83,7 @@ export function EditableTitle({ index, title, className, onRename }: { index: nu
     )
 }
 
-function PlaylistCard({ playlist, index, batchName, actions }: { playlist: Playlist; index: number; batchName: string; actions: PlaylistActions }) {
+function PlaylistCard({ playlist, index, batchName, albums, actions }: { playlist: Playlist; index: number; batchName: string; albums: readonly TrackAlbum[]; actions: PlaylistActions }) {
     const tracks = playlist.tracks || []
     const title = playlistNameOf(playlist, index)
     // the ranking this playlist is read by: its own recipe says, else the grid's (the blend of acclaim and the artists' own)
@@ -120,18 +120,18 @@ function PlaylistCard({ playlist, index, batchName, actions }: { playlist: Playl
             <div className={`playlist-tracks custom-scrollbar-${index} p-3 space-y-2 max-h-[260px] overflow-y-auto md:max-h-none md:overflow-visible`} data-playlist-index={index}>
                 {tracks.length === 0 ? <div className="text-center text-muted py-8">{t('playlists.card.noTracks')}</div> : tracks.map((track, trackIndex) => {
                     const remove: RowAction = { icon: 'X', label: t('playlists.card.removeTrack'), action: 'remove-track', class: 'text-muted hover:text-red-400 p-1', onSelect: () => actions.removeTrack(index, trackIndex) }
-                    return <TrackRow key={trackIndex} track={track} index={trackIndex + 1} playlistIndex={index} trackIndex={trackIndex} primaryRanking={primaryRanking} draggable variant="compact" actions={[remove]} />
+                    return <TrackRow key={trackIndex} track={track} index={trackIndex + 1} playlistIndex={index} trackIndex={trackIndex} primaryRanking={primaryRanking} draggable variant="compact" actions={[remove]} albumLine={albumLineOf(track, albums)} />
                 })}
             </div>
         </div>
     )
 }
 
-export function PlaylistCards({ playlists, batchName, actions }: { playlists: Playlist[]; batchName: string; actions: PlaylistActions }) {
+export function PlaylistCards({ playlists, batchName, albums = [], actions }: { playlists: Playlist[]; batchName: string; albums?: readonly TrackAlbum[]; actions: PlaylistActions }) {
     if (playlists.length === 0) return null
     return (
         <div className="playlist-grid grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-            {playlists.map((playlist, index) => <PlaylistCard key={index} playlist={playlist} index={index} batchName={batchName} actions={actions} />)}
+            {playlists.map((playlist, index) => <PlaylistCard key={index} playlist={playlist} index={index} batchName={batchName} albums={albums} actions={actions} />)}
         </div>
     )
 }

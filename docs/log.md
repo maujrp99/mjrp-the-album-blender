@@ -38,6 +38,11 @@
 - **Not seen yet:** the job passing on GitHub (the push is MJRP's). The steps after «Unit tests» (Java, `firebase-tools` install, «Rules test») have never run there. F64 TASK-09 stays open.
 - **Files:** `vitest.config.js`, `test/architecture/suiteClockZone.test.js`, `test/controllers/BlendingController.batchName.test.js`, `docs/specs/features/F64-one-tested-way-to-production/tasks.md`.
 
+## [2026-11-30 21:05] step — F107: the album and its year under each track of a playlist
+**Branch:** claude/f107-album-under-each-track
+
+Built by a helper on the older branch `claude/f107-album-under-track` (tests: albumUnderTrack 12 cases, Playlists.sameAsBefore with the new fixture, browser proof 42 of 42 in Chromium and WebKit at 1280 and 390, full suite 6763), carried to a fresh branch from main; playlists and ui suites re-run here: 539 passed; typecheck clean. The priority gate refuses F107 (it is «Em andamento», so MJRP cannot drag it into «Priorizada»); MJRP: «use a f385 pra destravar isso» — the commit goes with his Touch ID waiver.
+
 ## [2026-11-30 21:01] step — F109 born on main: reorder the albums when editing a series
 **Branch:** main
 

@@ -441,6 +441,11 @@
     text-overflow: ellipsis;
   }
 
+  /* F107: the album a track came from and its year, in italic */
+  .phone-track__album {
+    font-style: italic;
+  }
+
   .phone-track__time {
     flex: none;
     font-size: 14px;

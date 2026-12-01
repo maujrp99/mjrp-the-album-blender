@@ -40,6 +40,8 @@ export interface TrackRowProps {
     actions?: RowAction[]
     playlistIndex?: number
     trackIndex?: number
+    /** «Jailbreak · 1976»: the album the track came from, under its title, in the grey of the design system (F107: the playlists screen gives it; without it the row is the one of before). */
+    albumLine?: string
 }
 
 /** 3:45 (how the old row writes a length; the lists that total tracks say it the same way). */
@@ -103,7 +105,7 @@ function badgesOf(track: RowTrack, primaryRanking: 'spotify' | 'acclaim'): React
     return [isRank(track.userRank) ? <UserBadge key="user" track={track} /> : null, ...ordered].filter(Boolean)
 }
 
-export function TrackRow({ track, index, variant = 'compact', primaryRanking = 'spotify', draggable = false, actions = [], playlistIndex, trackIndex }: TrackRowProps) {
+export function TrackRow({ track, index, variant = 'compact', primaryRanking = 'spotify', draggable = false, actions = [], playlistIndex, trackIndex, albumLine }: TrackRowProps) {
     const shown = badgesOf(track, primaryRanking)
     return (
         <div
@@ -123,7 +125,14 @@ export function TrackRow({ track, index, variant = 'compact', primaryRanking = '
                     <div className="ml-2 flex-1"><span className="font-medium text-sm text-white" title={track.title}>{track.title}</span></div>
                     <div className="text-xs text-muted font-mono ml-auto pl-2 shrink-0">{formatTrackDuration(track.duration)}</div>
                 </div>
-                <div className="flex items-center gap-2 mt-0.5 justify-end text-xs w-full">{shown}</div>
+                {albumLine
+                    ? (
+                        <div className="flex items-center gap-2 mt-0.5 text-xs w-full">
+                            <span className="track-album ml-8 flex-1 min-w-0 truncate italic text-[#a0a0a8]" title={albumLine}>{albumLine}</span>
+                            <span className="flex items-center gap-2 shrink-0">{shown}</span>
+                        </div>
+                    )
+                    : <div className="flex items-center gap-2 mt-0.5 justify-end text-xs w-full">{shown}</div>}
             </div>
             <div className={`absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 ${ACTIONS_VISIBILITY} transition-opacity bg-black/50 rounded px-1`}>
                 {actions.map(action => (

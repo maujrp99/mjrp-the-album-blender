@@ -1,0 +1,1942 @@
+{
+ "chromium-1280": {
+  "no-year": {
+   "rows": [
+    {
+     "title": "The Boys Are Back in Town",
+     "line": "Jailbreak",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 803,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 819,
+      "w": 161,
+      "h": 17,
+      "right": 302
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 843,
+      "w": 158,
+      "h": 16,
+      "right": 299
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 843,
+      "w": 158,
+      "h": 16,
+      "right": 299
+     },
+     "timeBox": {
+      "x": 374,
+      "y": 819,
+      "w": 37,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#1",
+       "x": 307,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 327
+      },
+      {
+       "text": "#1",
+       "x": 335,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 355
+      },
+      {
+       "text": "★94",
+       "x": 359,
+       "y": 843,
+       "w": 24,
+       "h": 16,
+       "right": 383
+      },
+      {
+       "text": "#2",
+       "x": 391,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "She Knows",
+     "line": "Nightlife",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 881,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 897,
+      "w": 67,
+      "h": 17,
+      "right": 208
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 921,
+      "w": 242,
+      "h": 16,
+      "right": 383
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 921,
+      "w": 242,
+      "h": 16,
+      "right": 383
+     },
+     "timeBox": {
+      "x": 374,
+      "y": 897,
+      "w": 37,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#4",
+       "x": 391,
+       "y": 919,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "Still in Love with You",
+     "line": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 959,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 975,
+      "w": 124,
+      "h": 17,
+      "right": 265
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 999,
+      "w": 161,
+      "h": 16,
+      "right": 302
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 999,
+      "w": 161,
+      "h": 16,
+      "right": 302
+     },
+     "timeBox": {
+      "x": 374,
+      "y": 975,
+      "w": 37,
+      "h": 16,
+      "right": 411
+     },
+     "cut": true,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#3",
+       "x": 310,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 330
+      },
+      {
+       "text": "#2",
+       "x": 338,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 358
+      },
+      {
+       "text": "★91",
+       "x": 362,
+       "y": 999,
+       "w": 21,
+       "h": 16,
+       "right": 383
+      },
+      {
+       "text": "#5",
+       "x": 391,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "Cowboy Song",
+     "line": "Jailbreak",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 1037,
+      "w": 342,
+      "h": 66,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 1053,
+      "w": 85,
+      "h": 17,
+      "right": 226
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 1075,
+      "w": 262,
+      "h": 16,
+      "right": 403
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 1075,
+      "w": 262,
+      "h": 16,
+      "right": 403
+     },
+     "timeBox": {
+      "x": 374,
+      "y": 1053,
+      "w": 37,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Emerald",
+     "line": "Jailbreak",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 469,
+      "y": 803,
+      "w": 342,
+      "h": 66,
+      "right": 811
+     },
+     "titleBox": {
+      "x": 533,
+      "y": 819,
+      "w": 52,
+      "h": 17,
+      "right": 585
+     },
+     "lineBox": {
+      "x": 533,
+      "y": 841,
+      "w": 242,
+      "h": 16,
+      "right": 775
+     },
+     "cutBox": {
+      "x": 533,
+      "y": 841,
+      "w": 242,
+      "h": 16,
+      "right": 775
+     },
+     "timeBox": {
+      "x": 766,
+      "y": 819,
+      "w": 37,
+      "h": 16,
+      "right": 803
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "61%",
+       "x": 783,
+       "y": 841,
+       "w": 20,
+       "h": 16,
+       "right": 803
+      }
+     ]
+    }
+   ],
+   "spill": [],
+   "sideways": 0
+  },
+  "with-year": {
+   "rows": [
+    {
+     "title": "The Boys Are Back in Town",
+     "line": "Jailbreak · 1976",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 803,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 819,
+      "w": 161,
+      "h": 17,
+      "right": 302
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 843,
+      "w": 158,
+      "h": 16,
+      "right": 299
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 843,
+      "w": 158,
+      "h": 16,
+      "right": 299
+     },
+     "timeBox": {
+      "x": 374,
+      "y": 819,
+      "w": 37,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#1",
+       "x": 307,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 327
+      },
+      {
+       "text": "#1",
+       "x": 335,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 355
+      },
+      {
+       "text": "★94",
+       "x": 359,
+       "y": 843,
+       "w": 24,
+       "h": 16,
+       "right": 383
+      },
+      {
+       "text": "#2",
+       "x": 391,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "She Knows",
+     "line": "Nightlife",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 881,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 897,
+      "w": 67,
+      "h": 17,
+      "right": 208
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 921,
+      "w": 242,
+      "h": 16,
+      "right": 383
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 921,
+      "w": 242,
+      "h": 16,
+      "right": 383
+     },
+     "timeBox": {
+      "x": 374,
+      "y": 897,
+      "w": 37,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#4",
+       "x": 391,
+       "y": 919,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "Still in Love with You",
+     "line": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition) · 1978",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 959,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 975,
+      "w": 124,
+      "h": 17,
+      "right": 265
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 999,
+      "w": 161,
+      "h": 16,
+      "right": 302
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 999,
+      "w": 161,
+      "h": 16,
+      "right": 302
+     },
+     "timeBox": {
+      "x": 374,
+      "y": 975,
+      "w": 37,
+      "h": 16,
+      "right": 411
+     },
+     "cut": true,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#3",
+       "x": 310,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 330
+      },
+      {
+       "text": "#2",
+       "x": 338,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 358
+      },
+      {
+       "text": "★91",
+       "x": 362,
+       "y": 999,
+       "w": 21,
+       "h": 16,
+       "right": 383
+      },
+      {
+       "text": "#5",
+       "x": 391,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "Cowboy Song",
+     "line": "Jailbreak · 1976",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 1037,
+      "w": 342,
+      "h": 66,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 1053,
+      "w": 85,
+      "h": 17,
+      "right": 226
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 1075,
+      "w": 262,
+      "h": 16,
+      "right": 403
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 1075,
+      "w": 262,
+      "h": 16,
+      "right": 403
+     },
+     "timeBox": {
+      "x": 374,
+      "y": 1053,
+      "w": 37,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Emerald",
+     "line": "Jailbreak · 1976",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 469,
+      "y": 803,
+      "w": 342,
+      "h": 66,
+      "right": 811
+     },
+     "titleBox": {
+      "x": 533,
+      "y": 819,
+      "w": 52,
+      "h": 17,
+      "right": 585
+     },
+     "lineBox": {
+      "x": 533,
+      "y": 841,
+      "w": 242,
+      "h": 16,
+      "right": 775
+     },
+     "cutBox": {
+      "x": 533,
+      "y": 841,
+      "w": 242,
+      "h": 16,
+      "right": 775
+     },
+     "timeBox": {
+      "x": 766,
+      "y": 819,
+      "w": 37,
+      "h": 16,
+      "right": 803
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "61%",
+       "x": 783,
+       "y": 841,
+       "w": 20,
+       "h": 16,
+       "right": 803
+      }
+     ]
+    }
+   ],
+   "spill": [],
+   "sideways": 0
+  }
+ },
+ "chromium-390": {
+  "no-year": {
+   "rows": [
+    {
+     "title": "The Boys Are Back in Town",
+     "line": "Jailbreak",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 278,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 290,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 312,
+      "w": 58,
+      "h": 17,
+      "right": 187
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 312,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 301,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "She Knows",
+     "line": "Nightlife",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 343,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 355,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 377,
+      "w": 54,
+      "h": 17,
+      "right": 183
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 377,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 366,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Still in Love with You",
+     "line": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 408,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 420,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 442,
+      "w": 762,
+      "h": 17,
+      "right": 891
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 442,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 431,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": true,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Cowboy Song",
+     "line": "Jailbreak",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 473,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 485,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 507,
+      "w": 58,
+      "h": 17,
+      "right": 187
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 507,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 496,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    }
+   ],
+   "spill": [],
+   "sideways": 0
+  },
+  "with-year": {
+   "rows": [
+    {
+     "title": "The Boys Are Back in Town",
+     "line": "Jailbreak · 1976",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 278,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 290,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 312,
+      "w": 101,
+      "h": 17,
+      "right": 230
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 312,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 301,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "She Knows",
+     "line": "Nightlife",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 343,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 355,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 377,
+      "w": 54,
+      "h": 17,
+      "right": 183
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 377,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 366,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Still in Love with You",
+     "line": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition) · 1978",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 408,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 420,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 442,
+      "w": 805,
+      "h": 17,
+      "right": 934
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 442,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 431,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": true,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Cowboy Song",
+     "line": "Jailbreak · 1976",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 473,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 485,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 507,
+      "w": 101,
+      "h": 17,
+      "right": 230
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 507,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 496,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    }
+   ],
+   "spill": [],
+   "sideways": 0
+  }
+ },
+ "webkit-1280": {
+  "no-year": {
+   "rows": [
+    {
+     "title": "The Boys Are Back in Town",
+     "line": "Jailbreak",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 803,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 819,
+      "w": 162,
+      "h": 17,
+      "right": 303
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 843,
+      "w": 158,
+      "h": 16,
+      "right": 299
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 843,
+      "w": 158,
+      "h": 16,
+      "right": 299
+     },
+     "timeBox": {
+      "x": 373,
+      "y": 819,
+      "w": 38,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#1",
+       "x": 307,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 327
+      },
+      {
+       "text": "#1",
+       "x": 335,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 355
+      },
+      {
+       "text": "★94",
+       "x": 359,
+       "y": 843,
+       "w": 24,
+       "h": 16,
+       "right": 383
+      },
+      {
+       "text": "#2",
+       "x": 391,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "She Knows",
+     "line": "Nightlife",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 881,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 897,
+      "w": 67,
+      "h": 17,
+      "right": 208
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 921,
+      "w": 242,
+      "h": 16,
+      "right": 383
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 921,
+      "w": 242,
+      "h": 16,
+      "right": 383
+     },
+     "timeBox": {
+      "x": 373,
+      "y": 897,
+      "w": 38,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#4",
+       "x": 391,
+       "y": 919,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "Still in Love with You",
+     "line": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 959,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 975,
+      "w": 124,
+      "h": 17,
+      "right": 265
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 999,
+      "w": 161,
+      "h": 16,
+      "right": 302
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 999,
+      "w": 161,
+      "h": 16,
+      "right": 302
+     },
+     "timeBox": {
+      "x": 373,
+      "y": 975,
+      "w": 38,
+      "h": 16,
+      "right": 411
+     },
+     "cut": true,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#3",
+       "x": 310,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 330
+      },
+      {
+       "text": "#2",
+       "x": 338,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 358
+      },
+      {
+       "text": "★91",
+       "x": 362,
+       "y": 999,
+       "w": 21,
+       "h": 16,
+       "right": 383
+      },
+      {
+       "text": "#5",
+       "x": 391,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "Cowboy Song",
+     "line": "Jailbreak",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 1037,
+      "w": 342,
+      "h": 66,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 1053,
+      "w": 85,
+      "h": 17,
+      "right": 226
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 1075,
+      "w": 262,
+      "h": 16,
+      "right": 403
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 1075,
+      "w": 262,
+      "h": 16,
+      "right": 403
+     },
+     "timeBox": {
+      "x": 373,
+      "y": 1053,
+      "w": 38,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Emerald",
+     "line": "Jailbreak",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 469,
+      "y": 803,
+      "w": 342,
+      "h": 66,
+      "right": 811
+     },
+     "titleBox": {
+      "x": 533,
+      "y": 819,
+      "w": 52,
+      "h": 17,
+      "right": 585
+     },
+     "lineBox": {
+      "x": 533,
+      "y": 841,
+      "w": 242,
+      "h": 16,
+      "right": 775
+     },
+     "cutBox": {
+      "x": 533,
+      "y": 841,
+      "w": 242,
+      "h": 16,
+      "right": 775
+     },
+     "timeBox": {
+      "x": 765,
+      "y": 819,
+      "w": 38,
+      "h": 16,
+      "right": 803
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "61%",
+       "x": 783,
+       "y": 841,
+       "w": 20,
+       "h": 16,
+       "right": 803
+      }
+     ]
+    }
+   ],
+   "spill": [],
+   "sideways": 0
+  },
+  "with-year": {
+   "rows": [
+    {
+     "title": "The Boys Are Back in Town",
+     "line": "Jailbreak · 1976",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 803,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 819,
+      "w": 162,
+      "h": 17,
+      "right": 303
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 843,
+      "w": 158,
+      "h": 16,
+      "right": 299
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 843,
+      "w": 158,
+      "h": 16,
+      "right": 299
+     },
+     "timeBox": {
+      "x": 373,
+      "y": 819,
+      "w": 38,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#1",
+       "x": 307,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 327
+      },
+      {
+       "text": "#1",
+       "x": 335,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 355
+      },
+      {
+       "text": "★94",
+       "x": 359,
+       "y": 843,
+       "w": 24,
+       "h": 16,
+       "right": 383
+      },
+      {
+       "text": "#2",
+       "x": 391,
+       "y": 841,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "She Knows",
+     "line": "Nightlife",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 881,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 897,
+      "w": 67,
+      "h": 17,
+      "right": 208
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 921,
+      "w": 242,
+      "h": 16,
+      "right": 383
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 921,
+      "w": 242,
+      "h": 16,
+      "right": 383
+     },
+     "timeBox": {
+      "x": 373,
+      "y": 897,
+      "w": 38,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#4",
+       "x": 391,
+       "y": 919,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "Still in Love with You",
+     "line": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition) · 1978",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 959,
+      "w": 342,
+      "h": 70,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 975,
+      "w": 124,
+      "h": 17,
+      "right": 265
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 999,
+      "w": 161,
+      "h": 16,
+      "right": 302
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 999,
+      "w": 161,
+      "h": 16,
+      "right": 302
+     },
+     "timeBox": {
+      "x": 373,
+      "y": 975,
+      "w": 38,
+      "h": 16,
+      "right": 411
+     },
+     "cut": true,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "#3",
+       "x": 310,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 330
+      },
+      {
+       "text": "#2",
+       "x": 338,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 358
+      },
+      {
+       "text": "★91",
+       "x": 362,
+       "y": 999,
+       "w": 21,
+       "h": 16,
+       "right": 383
+      },
+      {
+       "text": "#5",
+       "x": 391,
+       "y": 997,
+       "w": 20,
+       "h": 20,
+       "right": 411
+      }
+     ]
+    },
+    {
+     "title": "Cowboy Song",
+     "line": "Jailbreak · 1976",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 77,
+      "y": 1037,
+      "w": 342,
+      "h": 66,
+      "right": 419
+     },
+     "titleBox": {
+      "x": 141,
+      "y": 1053,
+      "w": 85,
+      "h": 17,
+      "right": 226
+     },
+     "lineBox": {
+      "x": 141,
+      "y": 1075,
+      "w": 262,
+      "h": 16,
+      "right": 403
+     },
+     "cutBox": {
+      "x": 141,
+      "y": 1075,
+      "w": 262,
+      "h": 16,
+      "right": 403
+     },
+     "timeBox": {
+      "x": 373,
+      "y": 1053,
+      "w": 38,
+      "h": 16,
+      "right": 411
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Emerald",
+     "line": "Jailbreak · 1976",
+     "font": "12px italic rgb(160, 160, 168)",
+     "row": {
+      "x": 469,
+      "y": 803,
+      "w": 342,
+      "h": 66,
+      "right": 811
+     },
+     "titleBox": {
+      "x": 533,
+      "y": 819,
+      "w": 52,
+      "h": 17,
+      "right": 585
+     },
+     "lineBox": {
+      "x": 533,
+      "y": 841,
+      "w": 242,
+      "h": 16,
+      "right": 775
+     },
+     "cutBox": {
+      "x": 533,
+      "y": 841,
+      "w": 242,
+      "h": 16,
+      "right": 775
+     },
+     "timeBox": {
+      "x": 765,
+      "y": 819,
+      "w": 38,
+      "h": 16,
+      "right": 803
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": [
+      {
+       "text": "61%",
+       "x": 783,
+       "y": 841,
+       "w": 20,
+       "h": 16,
+       "right": 803
+      }
+     ]
+    }
+   ],
+   "spill": [],
+   "sideways": 0
+  }
+ },
+ "webkit-390": {
+  "no-year": {
+   "rows": [
+    {
+     "title": "The Boys Are Back in Town",
+     "line": "Jailbreak",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 278,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 290,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 313,
+      "w": 58,
+      "h": 16,
+      "right": 187
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 312,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 301,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "She Knows",
+     "line": "Nightlife",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 343,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 355,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 378,
+      "w": 54,
+      "h": 16,
+      "right": 183
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 377,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 366,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Still in Love with You",
+     "line": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition)",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 408,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 420,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 443,
+      "w": 762,
+      "h": 16,
+      "right": 891
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 442,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 431,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": true,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Cowboy Song",
+     "line": "Jailbreak",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 473,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 485,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 508,
+      "w": 58,
+      "h": 16,
+      "right": 187
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 507,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 496,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    }
+   ],
+   "spill": [],
+   "sideways": 0
+  },
+  "with-year": {
+   "rows": [
+    {
+     "title": "The Boys Are Back in Town",
+     "line": "Jailbreak · 1976",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 278,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 290,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 313,
+      "w": 101,
+      "h": 16,
+      "right": 230
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 312,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 301,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "She Knows",
+     "line": "Nightlife",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 343,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 355,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 378,
+      "w": 54,
+      "h": 16,
+      "right": 183
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 377,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 366,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Still in Love with You",
+     "line": "Live and Dangerous: The Complete Recordings of the Hammersmith Odeon and Toronto Nights (Super Deluxe Edition) · 1978",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 408,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 420,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 443,
+      "w": 805,
+      "h": 16,
+      "right": 934
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 442,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 431,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": true,
+     "ellipsis": "ellipsis",
+     "badges": []
+    },
+    {
+     "title": "Cowboy Song",
+     "line": "Jailbreak · 1976",
+     "font": "14px italic rgb(168, 168, 176)",
+     "row": {
+      "x": 16,
+      "y": 473,
+      "w": 358,
+      "h": 65,
+      "right": 374
+     },
+     "titleBox": {
+      "x": 52,
+      "y": 485,
+      "w": 246,
+      "h": 20,
+      "right": 298
+     },
+     "lineBox": {
+      "x": 129,
+      "y": 508,
+      "w": 101,
+      "h": 16,
+      "right": 230
+     },
+     "cutBox": {
+      "x": 52,
+      "y": 507,
+      "w": 246,
+      "h": 18,
+      "right": 298
+     },
+     "timeBox": {
+      "x": 306,
+      "y": 496,
+      "w": 30,
+      "h": 18,
+      "right": 336
+     },
+     "cut": false,
+     "ellipsis": "ellipsis",
+     "badges": []
+    }
+   ],
+   "spill": [],
+   "sideways": 0
+  }
+ }
+}
