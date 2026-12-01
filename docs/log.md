@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:38] review — F101: independent visual recheck of the UAT-347/348 fix — pass, 0 P0 · 0 P1 · 0 P2
+Branch: claude/f101-fix-uat-347-348
+
+- The branch's site rebuilt as published and the implementer's proof re-run by a separate agent: 12 of 12 in Chromium and WebKit. The boxes of «Textos» are 18 × 18 and orange as prototype A2 (1280); the «Escolha a tela» sheet's list has 10px 10px 12px and the open row sits 20 px from each edge, as A2 (375). The two CSS lines reach only the Textos components; nothing else in the Painel moved.
+- Report: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-f101-uat347-348.md`.
+
 ## [2026-12-01 11:35] session — F101: closing of `claude/f101-fix-uat-347-348` (UAT-347, UAT-348), ready for the independent recheck
 
 **Branch:** claude/f101-fix-uat-347-348
