@@ -3,6 +3,18 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:22] step — F101: UAT-347 and UAT-348, the boxes to tick and the room of the phone sheet in «Textos» as the prototype A2
+
+**Branch:** claude/f101-fix-uat-347-348
+
+Symptom (the F101 judge, `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f101.md`): in Painel · Textos the box of «Só os que aguardam você» and the box of each waiting text were the browser's (13 px, blue when ticked), not the prototype's 18 px orange ones (UAT-347); on the phone, in the sheet «Escolha a tela», the list of screens sat 10 px closer to the edges than in the prototype (UAT-348).
+
+Root cause: UAT-347, `public/css/admin-skin.css` never carried the prototype's `.cms-only input,.cms-chk input{width:18px;height:18px;accent-color:var(--ak-accent)}` (already so in the F100 Textos). UAT-348, in the prototype `.tx-list.ix{padding:10px 10px 12px}` comes after `.tx-sheet .tx-list{padding:0}` and wins; on the site the index padding lives on `.tx-list` itself, so `.tx-sheet .tx-list { padding: 0 }` (more specific) took it away inside the sheet.
+
+Fix (`public/css/admin-skin.css`, two lines): the rule of the boxes added beside `.cms-only`; `padding: 0` removed from `.tx-sheet .tx-list` (the sheet still takes off the frame and the stickiness). Nothing else changed; the other boxes of the Painel (`.rcp-ck`, `.ak-check`, `.ak-sg-opt`) already had theirs.
+
+Test: `test/screens/admin/textsSkin.test.ts` (2 tests, reads the stylesheet as `shellSkin.test.ts` does): both red against main's `admin-skin.css`, green after. Suite: 496 files, 6864 passed, 1 skipped. The browser check and the weight budget follow in their own commits.
+
 ## [2026-12-01 10:27] session — V0 orchestrator: the entry page fixed on the computer and the phone, three publishes on 01/12
 
 **Branch:** main
