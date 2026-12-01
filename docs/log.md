@@ -3,6 +3,13 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:41] step — F69 fechada: a popularidade do Spotify com três desfechos, em `Done`
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+- **TASK-13 sai da feature** (`tasks.md` § Fora desta feature): ler no registro de produção uma falha real do Spotify não é entrega, é esperar um acontecimento. O conserto do servidor está na `main` desde `8e47f3e` e no ar desde a publicação de 2026-11-23 11:21 (`mjrp-proxy-00216-cxd`), provado por `test/server/spotifyPopularityOutcome.test.js`. Uma falha real que apareça como «Album not found» vira issue nova no `uat.md`. O registro de produção não foi lido.
+- **TASK-15:** `sdd_shape_check.py` sem erro, `retro_step_check.py --staged` passa, o grafo sem achado na F69.
+- **Status:** a spec passa a `Done`. Nenhum aceite: as Open Questions da spec seguem para o MJRP no UAT.
+
 ## [2026-12-01 10:38] step — F51 fechada: filtros, busca e paginação da tela de álbuns em `Done`
 **Branch:** wip/close-features-batch-1-2026-12-01
 
