@@ -3,6 +3,16 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 21:22] review — F80 · reconferência visual independente do conserto da caixa em CSS (UAT-237, UAT-351): passa, 0 P0 · 0 P1 · 1 P2
+
+**Branch:** claude/f80-fix-uat-237
+
+- **Relatório:** `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-uat237.md` — veredito `pass`, `p0: 0`. Site montado do ramo × o da `main`, Chromium, 1280 e 390, `?nogl` e «reduzir movimento», as oito histórias, a transição e a caixa em 3D.
+- **Fechadas pelo juiz:** UAT-237 e UAT-351 (`recheck independente` na última coluna): nada ao lado nem embaixo da tábua, nenhuma faixa sobre a capa erguida.
+- **Aberta:** UAT-352 (P2, `fixing (F80)`): os discos da frente agora cobrem de 36% a 44% da altura da capa erguida.
+- **Ressalvas:** a passada levou 574 s, acima do teto de 5 minutos; a faixa da UAT-351 só se reproduz na `main` com a composição padrão do Chromium sem cabeça; o sensor visual não rodou.
+- **Evidência:** `reports/evidence/F80/recheck-uat237/` (o roteiro `judge.mjs`, os pares, as medidas).
+
 ## [2026-11-30 21:12] step — F80 · UAT-237 and UAT-351 set fixed, with the browser proof on the built site
 
 **Branch:** claude/f80-fix-uat-237
