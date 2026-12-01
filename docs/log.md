@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:34] step — F101: the weight budget re-measured after the UAT-347/348 fix (main 208,534 B, +9 B by a hash name)
+
+**Branch:** claude/f101-fix-uat-347-348
+
+The fix touches only `public/css/admin-skin.css`, which goes into the Painel's own stylesheet (`adminPanel-*.css`, outside the main script), but the main script names that file by its hash in Vite's preload map, and the new name gzips 9 B more. Measured with `node scripts/publication-budget.mjs` (through the machine queue) on both sides: main at 760ed1b, main script 208,525 B and after the first screen 286,112 B (inside, with the margin); this branch, 208,534 B and 286,095 B, 141 B under the main ceiling (less than the 150 B margin: OVER). By the rule (measured + 150), `scripts/bundle-budget.json`: `main` 208675 → 208684, `background` 121350 → 121342 (cap 494,779 B = 494,629 + 150), `publication.measured` updated, the note `//uat347-348`. `test/scripts/publicationBudget.test.js` green in the full suite.
+
 ## [2026-12-01 11:22] step — F101: UAT-347 and UAT-348, the boxes to tick and the room of the phone sheet in «Textos» as the prototype A2
 
 **Branch:** claude/f101-fix-uat-347-348
