@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:36] step — F80: o caixote do celular como o 3D e a caixa mostrada uma vez no primeiro carregamento, nos documentos (UAT-358, UAT-359)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Os dois consertos de hoje da página de entrada, já na `main` e publicados (`e3cdd9e`), descritos nos documentos da F80. **TASK-20** (UAT-358, `b804aab`): a caixa, a legenda e a fileira do celular aparecem uma vez no primeiro carregamento, já com a caixa publicada. **TASK-21** (UAT-359, `ab117c3`): no celular o caixote em CSS é uma caixa de madeira aberta com fundo, chão, laterais e frente, como o 3D do computador. `info-arch.md`: `^splash-v2-css-crate` reescrito para o caixote do celular e o estado novo `^splash-v2-crate-first-load`; a página de leitura gerada de novo. `behavior.md`: `^entry-published-crate` (a caixa publicada, F95), `^entry-crate-first-load` e `^entry-phone-crate`. A spec da F80 segue `Done`; o OK das duas issues é do MJRP.
+
 ## [2026-12-01 10:27] session — V0 orchestrator: the entry page fixed on the computer and the phone, three publishes on 01/12
 
 **Branch:** main
