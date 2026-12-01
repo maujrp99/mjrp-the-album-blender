@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:46] step — F98 fechada: o passo retroativo (behavior, plano, spec, S-80, UAT-307 e UAT-308)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+O passo retroativo da F98 (a exportação para o Apple Music diz por que falhou), na `main` e em produção desde 2026-11-24 (`bac4b91`). **O juiz:** o Touch ID do MJRP no merge (nota `mjrp-visual-ok` em `27e2ccf`, 2026-11-24 15:47), depois de ele dispensar o juiz agente. **Escrito:** `behavior.md` — `^apple-export-done` e `^apple-export-failed` reescritos para o relatório na janela (antes descreviam os avisos que sumiam), `^export-report-announced` novo, e os dois estados da F97 que a janela do Spotify já mostra em produção (`^spotify-export-refused`, `^spotify-export-unchecked`); o plano como construído, com a declaração de cada documento; a spec com os estados, os critérios e o `verified_by` de cada REQ; a S-80 `Done`, com `delivered_by` (`817cb01`, `5bedb07`, `6090bb5`), `points_to` e os critérios de aceite; a UAT-307 e a UAT-308 `fixed (F98: 817cb01 · …)` com os testes e a prova (o OK de fechar é da reconferência, não deste passo). TASK-10 a 12 marcadas; spec `Done`. O aceite é do MJRP.
+
 ## [2026-12-01 10:42] step — F100 e F101 seguem abertas: o que falta declarado (UAT-339 do MJRP; UAT-338, UAT-347 e UAT-348 sem conserto)
 **Branch:** wip/close-features-batch-2-2026-12-01
 
