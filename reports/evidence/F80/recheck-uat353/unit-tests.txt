@@ -1,0 +1,8 @@
+
+ ✓ test/splash/splash.test.js  (34 tests) 829ms
+
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  01:49:34
+   Duration  1.14s (transform 94ms, setup 95ms, collect 35ms, tests 829ms, environment 105ms, prepare 20ms)
+

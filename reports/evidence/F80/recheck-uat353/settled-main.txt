@@ -1,0 +1,79 @@
+nogl-1280 a1 SETTLED: track=a1 live3d=false lifted=#-1 board=457px beside=0px² under=0px² band=0 hscroll=false
+nogl-1280 start SETTLED: track=start live3d=false lifted=#2 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=3.46% (front 0% · behind 0% · board 0% · other 3.46%) hscroll=false
+nogl-1280 albums SETTLED: track=albums live3d=false lifted=#0 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+nogl-1280 blend SETTLED: track=blend live3d=false lifted=#5 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+nogl-1280 flip SETTLED: track=playlists live3d=false lifted=#10 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0.94% (front 0% · behind 0% · board 0% · other 0.94%) hscroll=false
+nogl-1280 playlists SETTLED: track=playlists live3d=false lifted=#10 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0.94% (front 0% · behind 0% · board 0% · other 0.94%) hscroll=false
+nogl-1280 inventory SETTLED: track=inventory live3d=false lifted=#12 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=2.63% (front 2.38% · behind 0% · board 0% · other 0.25%) hscroll=false
+nogl-1280 end SETTLED: track=end live3d=false lifted=#-1 board=457px beside=0px² under=0px² band=0 hscroll=false
+nogl-1280 page errors: none
+nogl-1440 a1 SETTLED: track=a1 live3d=false lifted=#-1 board=457px beside=0px² under=0px² band=0 hscroll=false
+nogl-1440 start SETTLED: track=start live3d=false lifted=#2 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+nogl-1440 albums SETTLED: track=albums live3d=false lifted=#0 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+nogl-1440 blend SETTLED: track=blend live3d=false lifted=#5 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+nogl-1440 flip SETTLED: track=playlists live3d=false lifted=#10 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+nogl-1440 playlists SETTLED: track=playlists live3d=false lifted=#10 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+nogl-1440 inventory SETTLED: track=inventory live3d=false lifted=#12 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+nogl-1440 end SETTLED: track=end live3d=false lifted=#-1 board=457px beside=0px² under=0px² band=0 hscroll=false
+nogl-1440 page errors: none
+reduce-1280 a1 REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-1280 a1 SETTLED: track=a1 live3d=false lifted=#-1 board=457px beside=0px² under=0px² band=0 hscroll=false
+reduce-1280 start REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1280 start SETTLED: track=start live3d=false lifted=#2 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=3.46% (front 0% · behind 0% · board 0% · other 3.46%) hscroll=false
+reduce-1280 albums REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1280 albums SETTLED: track=albums live3d=false lifted=#0 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+reduce-1280 blend REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1280 blend SETTLED: track=blend live3d=false lifted=#5 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+reduce-1280 flip REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1280 flip SETTLED: track=playlists live3d=false lifted=#10 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0.94% (front 0% · behind 0% · board 0% · other 0.94%) hscroll=false
+reduce-1280 playlists REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1280 playlists SETTLED: track=playlists live3d=false lifted=#10 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0.94% (front 0% · behind 0% · board 0% · other 0.94%) hscroll=false
+reduce-1280 inventory REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1280 inventory SETTLED: track=inventory live3d=false lifted=#12 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=2.63% (front 2.38% · behind 0% · board 0% · other 0.25%) hscroll=false
+reduce-1280 end REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-1280 end SETTLED: track=end live3d=false lifted=#-1 board=457px beside=0px² under=0px² band=0 hscroll=false
+reduce-1280 page errors: none
+reduce-1440 a1 REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-1440 a1 SETTLED: track=a1 live3d=false lifted=#-1 board=457px beside=0px² under=0px² band=0 hscroll=false
+reduce-1440 start REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1440 start SETTLED: track=start live3d=false lifted=#2 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+reduce-1440 albums REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1440 albums SETTLED: track=albums live3d=false lifted=#0 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+reduce-1440 blend REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1440 blend SETTLED: track=blend live3d=false lifted=#5 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+reduce-1440 flip REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1440 flip SETTLED: track=playlists live3d=false lifted=#10 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+reduce-1440 playlists REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1440 playlists SETTLED: track=playlists live3d=false lifted=#10 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+reduce-1440 inventory REDUCE: animations running two frames after the scroll=0 · lifted record there at once=true · its transition-delay as written="" as computed="0s"
+reduce-1440 inventory SETTLED: track=inventory live3d=false lifted=#12 board=457px beside=0px² under=0px² band=0 | lifted cover hidden=0% (front 0% · behind 0% · board 0% · other 0%) hscroll=false
+reduce-1440 end REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-1440 end SETTLED: track=end live3d=false lifted=#-1 board=457px beside=0px² under=0px² band=0 hscroll=false
+reduce-1440 page errors: none
+nogl-390 a1 SETTLED: track=a1 live3d=false lifted=#-1 board=221px beside=0px² under=0px² band=0 hscroll=false
+nogl-390 start SETTLED: track=start live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+nogl-390 albums SETTLED: track=albums live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+nogl-390 blend SETTLED: track=blend live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+nogl-390 flip SETTLED: track=playlists live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+nogl-390 playlists SETTLED: track=playlists live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+nogl-390 inventory SETTLED: track=inventory live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+nogl-390 end SETTLED: track=end live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+nogl-390 page errors: none
+reduce-390 a1 REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-390 a1 SETTLED: track=a1 live3d=false lifted=#-1 board=221px beside=0px² under=0px² band=0 hscroll=false
+reduce-390 start REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-390 start SETTLED: track=start live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+reduce-390 albums REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-390 albums SETTLED: track=albums live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+reduce-390 blend REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-390 blend SETTLED: track=blend live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+reduce-390 flip REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-390 flip SETTLED: track=playlists live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+reduce-390 playlists REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-390 playlists SETTLED: track=playlists live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+reduce-390 inventory REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-390 inventory SETTLED: track=inventory live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+reduce-390 end REDUCE: animations running two frames after the scroll=0 · lifted record there at once=no lifted record · its transition-delay as written="" as computed=""
+reduce-390 end SETTLED: track=end live3d=false lifted=#-1 board=-px beside=0px² under=0px² band=0 hscroll=false
+reduce-390 page errors: none
+aborted (hosts and schemes): none asked
