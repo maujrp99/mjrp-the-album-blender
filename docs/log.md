@@ -3,6 +3,21 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:07] session — fecho das features já na main, lote 2: F92, F96 e F98 fechadas; o que segue aberto declarado
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Fecho, nos documentos, das features já na `main` e em produção (lote 2: F80, F92, F93, F95 a F109, menos F94 e F103, que já estavam fechadas). Nenhum código de produto mudou; nenhum aceite foi escrito. O ramo nasceu `claude/close-features-batch-2-2026-12-01` e virou `wip/close-features-batch-2-2026-12-01`: a trava de nomes recusa `claude/` sem número de feature.
+
+**Fechadas (`Done`):** F92 (a prova e o aceite da ADR-0024 marcados, `verified_by` em cada REQ, `published/recipes` no `data-model.md`, o catálogo de receitas no `arch.md`); F96 (o passo retroativo inteiro: o protótipo e a crítica trazidos do ramo `wip/`, wireframes da tela construída, os estados no `info-arch.md`, o `design-system.md`, a S-78 `Done`); F98 (o passo retroativo inteiro: `behavior.md` com o relatório na janela, a S-80 `Done`, UAT-307 e UAT-308 `fixed`). A F80 segue `Done`, com as tarefas e os estados da UAT-358 e da UAT-359.
+
+**Prontas, sem fechar:** F108 — o passo retroativo feito, mas a spec está em `Draft` e a trava da «Priorizada» recusa começar uma feature da trilha Humano fora da lista; as caixas ficam desmarcadas até o MJRP arrastá-la.
+
+**Seguem abertas, com o motivo na tarefa:** pela decisão ou o julgamento do MJRP — F93 (a chave do Discogs no console), F95 (datas ou notas; o passo retroativo feito), F97 (o julgamento da tela), F100 (UAT-339), F105 (conferir em produção; UAT-350), F106 (o REQ-06), F104 (o OK da tela, depois da reconferência), F107 e F109 (o wireframe: dispensa ou captura); por trabalho de agente — F99 (a prova de ponta a ponta), F101 (UAT-347 e UAT-348 sem conserto), F102 (a prova e a reconferência). A S-74 ganhou `delivered_by`, `points_to` e os critérios de aceite, e fica `In progress`; a S-77 também ganhou as arestas e os critérios.
+
+**Sensores:** `requirements_graph_check.py` com 4 achados, todos de antes (eram 5; o `task_line_shape` da F104 saiu); `sdd_shape_check.py` sem erro; `status_sync.py --check` verde; cada commit passou o pre-commit (forma do SDD, passo retroativo, grafo). O `doctor.py` não rodou: ficou na fila da carga da máquina atrás de quatro suítes, com um doctor de outra sessão rodando havia mais de 28 minutos; cancelei a espera.
+
+Session: claude-code:wip/close-features-batch-2-2026-12-01 (agent-a2c94f94d3006bb89, subagente do orquestrador do V0)
+
 ## [2026-12-01 11:06] step — F106: o passo retroativo espera o julgamento do MJRP no REQ-06
 **Branch:** wip/close-features-batch-2-2026-12-01
 
