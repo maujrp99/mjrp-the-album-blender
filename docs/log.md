@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 22:33] step — F80 · UAT-352 set fixed, with the browser proof on the built site
+
+**Branch:** claude/f80-fix-uat-352
+
+- **Closes:** UAT-352 `fixed (F80: c68cb7b · …)` in `docs/specs/uat.md`, with its test and its evidence. It is on the agent track (the judge of UAT-237 opened it): an independent recheck closes it, not this session.
+- **Proof:** `reports/evidence/F80/css-crate-covered/` — `proof.mjs` (Playwright on the publication-shaped build, `?nogl` and «reduce motion», 900, 1100, 1280, 1440, 1920, 1280 × 640 and the phone at 390; Apple's and Spotify's hosts and every other scheme aborted, production Firebase aborted, nothing clicked), `results-main.txt` (43 failing checks: at 1280 the records in front cover 36% to 44% of the lifted cover's height), `results-branch.txt` (none: 5% to 14% of its height at 1280, 0% to 3% of its area; nothing beside the board nor under it), ten before/after sheets, the red unit run.
+- **The phone and the standing row:** the phone's crate at 390 is the same on main and on the branch, measured (`phone-main.json`, `phone-branch.json`: identical); the standing row keeps its numbers. What changes to the eye on the stories that pull nothing: the front board is 47 px wider on each side of the row.
+- **What the owner should know:** the lift is small (46% to 50% of the sleeve) on purpose. At 1280 × 800 the lifted cover now ends 30 to 40 px under the scene's top, where the tag «Na caixa do The Album Blender» is: the tag's right end sits over a corner of the cover by up to some 12 px. On a window shorter than about 780 px the scene already cut the top of the lifted cover before this fix (73 to 77 px at 1280 × 640); it cuts 12 px more now.
+- **The deploy's checks, without deploying** (`checks-branch.txt`): typecheck and lint clean, 6775 unit tests green, the build made, inside the weight budget after the re-measure (86ad43c).
+- **Docs:** F80's `tasks.md` gained TASK-17. The approved prototype (`design/inception/splash-crate-v2.html`) still draws the board at 378 px, front on: the retroactive step, after the judge. `doctor.py` is red on this branch as on main (8 errors, none about these files: the local CLAUDE.md, the admin kit sensor, `MEMORY.md` `## Now`, older log titles, `board_states`, three conform items).
+
 ## [2026-11-30 22:14] step — the weight ceilings re-measured on the branch of UAT-352: main's own build was 82 B under its ceiling
 
 **Branch:** claude/f80-fix-uat-352

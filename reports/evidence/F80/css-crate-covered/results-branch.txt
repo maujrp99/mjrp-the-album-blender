@@ -1,0 +1,101 @@
+PASS  nogl-1280 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 713x644
+PASS  nogl-1280 start (track start, yaw -15deg)  hidden 0% of the lifted cover (height measure 11.6%); leaning 2, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  nogl-1280 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  nogl-1280 blend (track blend, yaw -15deg)  hidden 0% of the lifted cover (height measure 4.6%); leaning 5, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  nogl-1280 flip (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 9.2%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  nogl-1280 playlists (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 9.2%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  nogl-1280 inventory (track inventory, yaw -15deg)  hidden 3.2% of the lifted cover (height measure 14.1%); leaning 1, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  nogl-1280 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 713x644
+PASS  nogl-1280 no page error
+PASS  reduce-1280 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 713x644
+PASS  reduce-1280 start (track start, yaw -15deg)  hidden 0% of the lifted cover (height measure 11.6%); leaning 2, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  reduce-1280 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  reduce-1280 blend (track blend, yaw -15deg)  hidden 0% of the lifted cover (height measure 4.6%); leaning 5, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  reduce-1280 flip (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 9.2%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  reduce-1280 playlists (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 9.2%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  reduce-1280 inventory (track inventory, yaw -15deg)  hidden 3.2% of the lifted cover (height measure 14.1%); leaning 1, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 713x644
+PASS  reduce-1280 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 713x644
+PASS  reduce-1280 no page error
+PASS  nogl-1440 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 786x744
+PASS  nogl-1440 start (track start, yaw -15deg)  hidden 0% of the lifted cover (height measure 9.2%); leaning 2, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 786x744
+PASS  nogl-1440 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 786x744
+PASS  nogl-1440 blend (track blend, yaw -15deg)  hidden 0% of the lifted cover (height measure 0.6%); leaning 5, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 786x744
+PASS  nogl-1440 flip (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 6.3%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 786x744
+PASS  nogl-1440 playlists (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 6.3%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 786x744
+PASS  nogl-1440 inventory (track inventory, yaw -15deg)  hidden 0% of the lifted cover (height measure 12.2%); leaning 1, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 786x744
+PASS  nogl-1440 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 786x744
+PASS  nogl-1440 no page error
+PASS  nogl-1920 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 1020x924
+PASS  nogl-1920 start (track start, yaw -15deg)  hidden 0% of the lifted cover (height measure 5.2%); leaning 2, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  nogl-1920 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  nogl-1920 blend (track blend, yaw -15deg)  hidden 0% of the lifted cover (height measure -6.2%); leaning 5, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  nogl-1920 flip (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 1.3%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  nogl-1920 playlists (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 1.3%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  nogl-1920 inventory (track inventory, yaw -15deg)  hidden 0% of the lifted cover (height measure 9.1%); leaning 1, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  nogl-1920 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 1020x924
+PASS  nogl-1920 no page error
+PASS  reduce-1920 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 1020x924
+PASS  reduce-1920 start (track start, yaw -15deg)  hidden 0% of the lifted cover (height measure 5.2%); leaning 2, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  reduce-1920 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  reduce-1920 blend (track blend, yaw -15deg)  hidden 0% of the lifted cover (height measure -6.2%); leaning 5, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  reduce-1920 flip (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 1.3%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  reduce-1920 playlists (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 1.3%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  reduce-1920 inventory (track inventory, yaw -15deg)  hidden 0% of the lifted cover (height measure 9.1%); leaning 1, worst outside the crate 0px; cut by the scene's top 0px; board 472px, scene 1020x924
+PASS  reduce-1920 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 1020x924
+PASS  reduce-1920 no page error
+PASS  nogl-1280x640 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 713x484
+PASS  nogl-1280x640 start (track start, yaw -15deg)  hidden 7.8% of the lifted cover (height measure 15.6%); leaning 2, worst outside the crate 0px; cut by the scene's top 88px; board 472px, scene 713x484
+PASS  nogl-1280x640 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 90px; board 472px, scene 713x484
+PASS  nogl-1280x640 blend (track blend, yaw -15deg)  hidden 3.1% of the lifted cover (height measure 11.2%); leaning 5, worst outside the crate 0px; cut by the scene's top 85px; board 472px, scene 713x484
+PASS  nogl-1280x640 flip (track playlists, yaw -15deg)  hidden 6.2% of the lifted cover (height measure 14.1%); leaning 3, worst outside the crate 0px; cut by the scene's top 87px; board 472px, scene 713x484
+PASS  nogl-1280x640 playlists (track playlists, yaw -15deg)  hidden 6.2% of the lifted cover (height measure 14.1%); leaning 3, worst outside the crate 0px; cut by the scene's top 87px; board 472px, scene 713x484
+PASS  nogl-1280x640 inventory (track inventory, yaw -15deg)  hidden 9.5% of the lifted cover (height measure 17.1%); leaning 1, worst outside the crate 0px; cut by the scene's top 89px; board 472px, scene 713x484
+PASS  nogl-1280x640 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 472px, scene 713x484
+PASS  nogl-1280x640 no page error
+PASS  nogl-1100 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 432px, scene 540x604
+PASS  nogl-1100 start (track start, yaw -15deg)  hidden 1.6% of the lifted cover (height measure 12.4%); leaning 2, worst outside the crate 0px; cut by the scene's top 0px; board 432px, scene 540x604
+PASS  nogl-1100 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 0px; board 432px, scene 540x604
+PASS  nogl-1100 blend (track blend, yaw -15deg)  hidden 0% of the lifted cover (height measure 5.2%); leaning 5, worst outside the crate 0px; cut by the scene's top 0px; board 432px, scene 540x604
+PASS  nogl-1100 flip (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 10%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 432px, scene 540x604
+PASS  nogl-1100 playlists (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 10%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 432px, scene 540x604
+PASS  nogl-1100 inventory (track inventory, yaw -15deg)  hidden 4.7% of the lifted cover (height measure 14.9%); leaning 1, worst outside the crate 0px; cut by the scene's top 0px; board 432px, scene 540x604
+PASS  nogl-1100 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 432px, scene 540x604
+PASS  nogl-1100 no page error
+PASS  nogl-900 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 278px, scene 348x544
+PASS  nogl-900 start (track start, yaw -15deg)  hidden 3.1% of the lifted cover (height measure 13.9%); leaning 2, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  nogl-900 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  nogl-900 blend (track blend, yaw -15deg)  hidden 0% of the lifted cover (height measure 2.7%); leaning 5, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  nogl-900 flip (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 10.1%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  nogl-900 playlists (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 10.1%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  nogl-900 inventory (track inventory, yaw -15deg)  hidden 7.9% of the lifted cover (height measure 17.7%); leaning 1, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  nogl-900 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 278px, scene 348x544
+PASS  nogl-900 no page error
+PASS  reduce-900 a1 (track a1, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 278px, scene 348x544
+PASS  reduce-900 start (track start, yaw -15deg)  hidden 3.1% of the lifted cover (height measure 13.9%); leaning 2, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  reduce-900 albums (track albums, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  reduce-900 blend (track blend, yaw -15deg)  hidden 0% of the lifted cover (height measure 2.7%); leaning 5, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  reduce-900 flip (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 10.1%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  reduce-900 playlists (track playlists, yaw -15deg)  hidden 0% of the lifted cover (height measure 10.1%); leaning 3, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  reduce-900 inventory (track inventory, yaw -15deg)  hidden 7.9% of the lifted cover (height measure 17.7%); leaning 1, worst outside the crate 0px; cut by the scene's top 0px; board 278px, scene 348x544
+PASS  reduce-900 end (track end, yaw -15deg)  no record lifted over leaning ones; leaning 0, worst outside the crate 0px; board 278px, scene 348x544
+PASS  reduce-900 no page error
+PASS  nogl-390 a1 (track a1, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  nogl-390 start (track start, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  nogl-390 albums (track albums, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  nogl-390 blend (track blend, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  nogl-390 flip (track playlists, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  nogl-390 playlists (track playlists, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  nogl-390 inventory (track inventory, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  nogl-390 end (track end, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  nogl-390 no page error
+PASS  reduce-390 a1 (track a1, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  reduce-390 start (track start, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  reduce-390 albums (track albums, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  reduce-390 blend (track blend, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  reduce-390 flip (track playlists, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  reduce-390 playlists (track playlists, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  reduce-390 inventory (track inventory, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  reduce-390 end (track end, yaw -30deg)  the phone's crate: 8 shown, lifted none, leaning 0, board 260px wide
+PASS  reduce-390 no page error
+INFO  aborted (hosts and schemes): firestore.googleapis.com
+PASSED: 0 failing check(s)
