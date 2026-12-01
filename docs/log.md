@@ -3,6 +3,35 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 02:27] session — save: F80 and F96, the entry page's fixes ready for the integrator: UAT-354 and UAT-355 fixed, the phone checked, 16 phone rows set fixed
+
+**Branch:** claude/f80-fix-uat-354
+Branch: claude/f80-fix-uat-354
+Session: claude-code:claude/f80-fix-uat-354 (agent-ac4ca84645b2fdf0c, subagente do orquestrador do V0)
+
+### Executive Summary
+The branch `claude/f80-fix-uat-354`, cut from `claude/f80-fix-uat-353` and merged with it again (the judge's recheck of UAT-353, pass), fixes UAT-354 (in the CSS crate the record behind no longer passes over the cover that comes down) and UAT-355 (on the phone the row of albums no longer cuts «The Velvet Underground & Nico»), found in the phone check the owner asked for. The phone was checked on the built site: 22 cases, 704 checks, 0 fail. Sixteen phone rows that were `open` and already built are now `fixed`, each with its commit, its test and today's evidence. Nothing was merged into main, pushed or deployed.
+
+### Decisions
+- The owner (2026-12-01, before he slept): «conserte tudo e coloque em staging, verifique na versao mobile, pq tinha defeito tb».
+- Decided by the agent, revisable: a record that tips forward out of the row waits 100 ms, the middle of the range that works (40 to 160 ms) (02:14).
+- Decided by the agent, revisable: an album's name in the phone's row takes up to three lines instead of two, the buttons at the foot of the cards; the row is about 17 px higher (02:26).
+- Decided by the agent: the scene cutting the top of the back covers and the covers passing under the pause icon, on the phone's turned crate, are left as they are: they are in the opening he approved in F96 (02:26).
+
+### Next Session
+1. The integrator: an independent recheck of UAT-354 and UAT-355 (agent track), then this branch into main and onto the staging preview he asked for.
+2. The owner, on his iPhone: the crate's diagonal in a real Safari (UAT-293, UAT-297), the finger on the row and Safari's edge gesture (UAT-299), the tones of orange (UAT-298); his OK closes the 16 rows.
+3. Not covered by the fix of UAT-354: a move interrupted by the next one (a fast scroll through several stories).
+
+### Key Data
+- Commits: 7b9c751 (UAT-354: the fix, its tests, the proof), d168da0 (UAT-355: the fix and its tests), 4e870da (the issue rows, TASK-19, the phone check), ce423d8 (the merge of `claude/f80-fix-uat-353` at 26a3679; one conflict, in `docs/specs/uat.md`: the judge's row of UAT-353 kept, the judge's added line of evidence in UAT-354 kept with this branch's status), and this entry's.
+- A hook refused one commit, of d168da0, once: «commit bloqueado (raiz): a entrada `## [2026-12-01 02:44] step — F96 · on the phone the row of a` tem a hora 2026-12-01 02:44, depois de agora (2026-12-01 02:25, America/Sao_Paulo)». The entry's hour had been estimated; it was put at the clock's and the commit passed. Nothing was bypassed.
+- Tests: the whole suite 494 files, 6816 passed, 1 skipped (before the merge of the judge's documents; after it, `test/splash/` and `test/scripts/publicationBudget.test.js`, 18 files, 278 passed); typecheck 0; eslint 0.
+- Browser, built site: UAT-354, Chromium 1280 and 1440, 9 moves × 20 held instants: up to 54.9% of the descending cover behind a record before, 0.0% after; the rising covers of UAT-353 0.0% before and after. The phone: 22 cases, 704 pass, 0 fail (before: 8 fails, all UAT-355).
+- Weight (`node scripts/publication-budget.mjs`): main script 208,525 B (ceiling 208,675 B), after the first screen 286,111 B, sum 494,636 B (cap 494,786 B): inside the budget with the 150 B of margin, the same as before; `scripts/bundle-budget.json` not changed.
+- `MEMORY.md` `## Now` not written here: it is the integrator's. `doctor.py` red with the same 8 errors as on main, none about this branch's files.
+- No server left running; the built folders and the pictures taken on the way are in the session's scratch folder, not in the repository.
+
 ## [2026-12-01 02:26] step — F80, F96 · the entry page checked on the phone; UAT-354 and UAT-355 set fixed; 16 phone rows that were already built set fixed
 
 **Branch:** claude/f80-fix-uat-354
