@@ -3,6 +3,33 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 01:21] session — save: F80, the fix of UAT-353 (the CSS crate's rising cover) ready for the integrator; UAT-289 checked; UAT-354 open
+
+**Branch:** claude/f80-fix-uat-353
+Branch: claude/f80-fix-uat-353
+Session: claude-code:claude/f80-fix-uat-353 (agent-acd1916388c99ffc5, subagente do orquestrador do V0)
+
+### Executive Summary
+The branch `claude/f80-fix-uat-353`, cut from main at d65b241, fixes UAT-353: in the entry page's CSS crate the record being lifted waits 90 ms before it moves, so its neighbour no longer passes through the rising cover. UAT-289 (the 3D crate's covers through the wood) was checked again on today's main and holds; its row is now `fixed`. One mirror defect was seen and opened as UAT-354, not fixed. Nothing was merged, pushed or deployed.
+
+### Decisions
+- None by the owner in this session (he was asleep; the fix and its publication were authorized before, entry of 2026-12-01 00:28).
+- Decided by the agent, revisable: the wait is 90 ms, the middle of the range that works (30 to 150 ms); the lift now ends 790 ms after the story changes instead of 700 (01:18).
+- Decided by the agent: UAT-354 is not fixed on this branch (one defect per fix); its remedy is computed in `reports/evidence/F80/css-crate-crossing/coming-down-model.txt` (01:20).
+
+### Next Session
+1. The integrator: an independent recheck of UAT-353 (agent track), then the merge of this branch into main and the publication the owner authorized.
+2. UAT-354: fix it on its own branch (the records that tip forward out of the row wait 40 to 160 ms; the page must know which record was lifted before the move).
+3. UAT-289: the owner's OK on the screen closes it.
+
+### Key Data
+- Commits: fc3061e (the fix and its tests), f9ca6a8 (the issue rows, TASK-18, the evidence), and this entry's.
+- Tests: `test/splash/splash.test.js` › «while the crate moves, no record passes through the cover that is rising (UAT-353)», red before the fix; the whole suite 494 files, 6813 passed, 1 skipped; typecheck 0; eslint 0.
+- Browser, built site, Chromium 1280 and 1440, 15 passages × 20 held instants: a record from behind covers up to 54.3% of the rising cover on main, 0.0% on the branch; settled measures identical to main, the phone at 390 included. WebKit: the test build draws no CSS 3D, 0% on both sides. UAT-289 on main: 182 checks pass, 0 fail (Chromium 1280 and 1440, WebKit 1280).
+- Weight (`node scripts/publication-budget.mjs`): main script 208,525 B (ceiling 208,675 B), after the first screen 286,111 B, sum 494,636 B (cap 494,786 B): inside the budget with the 150 B of margin, the same as main; `scripts/bundle-budget.json` not changed.
+- `MEMORY.md` `## Now` not written here: it is the integrator's (the branch is a page session's). `doctor.py` red as on main, the same 8 errors, none about this branch's files.
+- No server left running; the built folders and the pictures taken on the way are in the session's scratch folder, not in the repository.
+
 ## [2026-12-01 01:20] step — F80 · UAT-353 and UAT-289 set fixed with the browser proof on the built site; UAT-354 opened
 
 **Branch:** claude/f80-fix-uat-353
