@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 01:23] review — F80 · the independent visual recheck of the fix of UAT-353 started
+
+**Branch:** claude/f80-fix-uat-353
+
+The judge that did not write the fix started the recheck of UAT-353 (the CSS crate of the entry page, the neighbour crossing the rising cover) on the built site. Report, `verdict: running` until the verdict: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat353.md`.
+
 ## [2026-12-01 01:21] session — save: F80, the fix of UAT-353 (the CSS crate's rising cover) ready for the integrator; UAT-289 checked; UAT-354 open
 
 **Branch:** claude/f80-fix-uat-353
