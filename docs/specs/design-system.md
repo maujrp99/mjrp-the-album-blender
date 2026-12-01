@@ -365,6 +365,17 @@ Da `design/inception/splash-crate-v2.html` (2026-11-20). **Aprovados pelo MJRP c
 | «Pause motion» no fio | no computador, no fim do fio preso; no celular, sob as chamadas da primeira tela | o canto de baixo cobria o link do Apple Music | **diverge** da posição do «Pausar o movimento» acima |
 | Celular até 899 px | uma coluna abaixo de 900 px (a página tem duas colunas, texto e palco, que não cabem em 768) | o palco preso precisa de ~700 px ao lado do texto | **diverge** do corte de 767 px; só nesta página |
 
+### Página de entrada no celular (F96) e a curadoria (F95) — em uso
+
+Construídos dos protótipos aprovados pelo MJRP (F96 em 2026-11-23 18:14, «perfeito home do cle approvada»; F95 em 2026-11-23 e, em produção, 2026-11-24 10:11); valem só na página de entrada (`public/splash.html`). Registro em `info-arch.md` § A página de entrada no celular (F96) e a curadoria (F95) · construído.
+
+| Padrão | Como é | Por quê | Onde |
+|---|---|---|---|
+| Título de seção da página (celular) | Syne 800 a 28 px, entrelinha 1,1, em laranja `--orange` para «Como funciona»; o da fileira em branco | a parte que ensina tem um título próprio (F96 REQ-03) | `.story > .edu-t`, `.shelf-t` |
+| Marca da troca de passo (celular) | rótulo e link do passo num laranja mais claro (`--orange-text` `#fb923c`), uma linha fina de ponta a ponta (`--line`) e faixas alternadas de fundo na superfície `#1c1c22`; uma chave só, `data-step-mark` no `<main>` (`line bands`) | escolha do MJRP na prévia («as duas juntas»; os rótulos em laranja) | `[data-step-mark]` |
+| Fileira de capas («Na caixa do The Album Blender») | colunas fixas de 150 px com 14 px de vão, rolada pelo próprio navegador, a ponta do álbum seguinte à vista; sob cada capa o nome inteiro e o botão «Ouça no Apple Music»; setas redondas de 44 px abaixo, à direita; nada anda sozinho | um deslize só, o da caixa (F96 REQ-05) | `.shelf-sec`, `.shelf`, `#shelf-prev`, `#shelf-next` |
+| Selo da curadoria (computador) | no canto de cima da caixa, no lugar do rótulo dos álbuns fictícios: o ícone de barras e «NA CAIXA DO THE ALBUM BLENDER» em caixa alta pequena, contorno laranja fino; só com o conjunto real | o nome único da indicação (F95 REQ-02) | `stageTagHtml` em `public/splash/covers.js` |
+
 ### Página de entrada · rodada 3 (a home com o menu na barra) — propostos, pendentes de aprovação do MJRP
 
 (As três linhas «v4» abaixo vêm de `design/inception/splash-menu-bar-v4.html`, 2026-11-21; pendentes de aprovação do MJRP como as outras.)

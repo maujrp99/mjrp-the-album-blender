@@ -1,0 +1,101 @@
+/* F96 prototype layer, inside the frame. html carries v-hoje | v-sua | v-esp, solo (sua, esp), mk-a | mk-b | mk-c (esp), in (account).
+   Only the page's own tokens and the design system's declared surfaces (#101014 painel, #1c1c22 superfície). */
+
+/* ---- the three fixes already decided, in every version ---- */
+.hero .kicker{display:none}
+@media (max-width:899px){
+  /* label, title and text before the illustrations (the computer's order) */
+  .v4-lead{order:9;margin:22px 0 60px}
+}
+.proto-toast{position:fixed;left:16px;right:16px;bottom:calc(var(--pbar-h) + 12px);z-index:60;padding:12px 14px;border-radius:12px;background:#1c1c22;border:1px solid rgba(255,255,255,.2);color:#fff;font:600 14px/1.3 var(--body);text-align:center}
+
+/* ---- solo: the illustrative panel alone, at the size the computer gives it (the albums left the steps) ---- */
+html.solo .v4-lead{display:block;order:9;margin:20px 0 0}
+html.solo .v4-lead .slot{display:none}
+html.solo #albums .v4-lead{display:none}
+html.solo .v4-motif{width:min(100%,420px);height:200px;margin:0}
+html.solo .m-albums{display:none}
+html.solo .m-start{padding:18px}
+html.solo .s-field{height:40px;gap:10px;padding:0 12px}
+html.solo .s-q{font-size:15px}
+html.solo .s-rows{margin-top:14px;gap:10px}
+html.solo .s-rows li{gap:12px}
+html.solo .s-rows b{width:46%}
+html.solo .s-rows s{width:18%}
+html.solo .v4-disc{width:24px;height:24px}
+html.solo .m-blend{height:200px;padding:16px 18px;grid-template-columns:28px minmax(0,1fr) 44%}
+html.solo .b-src .v4-disc{width:28px;height:28px}
+html.solo .b-list li{gap:8px}
+html.solo .m-pl{padding:16px 18px}
+html.solo .p-list{gap:10px}
+html.solo .p-list li{grid-template-columns:44px minmax(0,1fr) auto;column-gap:12px;row-gap:7px;padding:8px}
+html.solo .mos{width:44px;height:44px}
+html.solo .p-list b{width:70%}
+html.solo .p-list s{width:38%}
+html.solo .p-out{flex-direction:row;gap:14px}
+html.solo .ex{font-size:12px}
+html.solo .m-inv{padding:0 18px}
+html.solo .i-row{left:22px;right:18px;bottom:30px;gap:16px}
+html.solo .i-vinyl{width:104px;height:104px;margin-right:42px}
+html.solo .i-stack{flex-direction:row;align-items:flex-end;gap:16px}
+html.solo .i-cd{width:72px;height:64px}
+html.solo .i-cd::before{width:8px}
+html.solo .i-cdd{left:16px;top:6px;width:52px;height:52px}
+html.solo .i-tape{width:92px;height:58px;border-radius:5px}
+html.solo .i-tape::before{left:8px;right:8px;top:6px;height:10px}
+html.solo .i-tape::after{left:22px;right:22px;top:24px;height:22px}
+html.solo .i-reel{top:27px;width:16px;height:16px;border-width:2px}
+html.solo .i-reel:first-child{left:27px}
+html.solo .i-reel:last-child{right:27px}
+html.solo .i-plank{bottom:16px;height:14px}
+html.solo .ranked{margin-top:20px}
+
+/* ---- a swipe: the browser's own horizontal scroll, snapping; never moves by itself ---- */
+.sw{position:relative;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1 * var(--gutter));padding:0;list-style:none}
+.sw::-webkit-scrollbar{display:none}
+.sw:focus-visible{outline-offset:-3px}
+.sw-ctl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.sw-ctl button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,12,.6);color:#d6d6dc;font:700 22px/1 var(--body);cursor:pointer;padding:0 0 3px}
+.sw-ctl button:hover{color:#fff;border-color:rgba(255,255,255,.6)}
+.sw-ctl button:disabled{opacity:.35;cursor:default}
+.sw-count{font:700 13px/1 var(--body);letter-spacing:.08em;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* the shelf «Na caixa do The Album Blender»: covers side by side, the next one's edge in sight */
+.shelf-sec{order:2;align-self:stretch;min-width:0;padding:36px 0 28px;border-top:1px solid var(--line)}
+.shelf-t{font:800 26px/1.1 var(--display);letter-spacing:-.015em;margin:0 0 18px;text-wrap:balance}
+.shelf{gap:14px;padding:0 var(--gutter);scroll-padding:0 var(--gutter)}
+.al{flex:0 0 150px;display:flex;flex-direction:column;gap:8px;scroll-snap-align:start;min-width:0}
+.al img{display:block;width:150px;height:150px;border-radius:3px;box-shadow:0 12px 26px rgba(0,0,0,.6)}
+.al b{font:700 14px/1.25 var(--display);color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:35px}
+.al .am{box-sizing:border-box;width:100%;justify-content:center;gap:5px;padding:0 4px;font-size:12px;letter-spacing:-.02em}
+.al .am .mk{flex:none;width:16px;height:16px;border-radius:4px;font-size:10px}
+
+/* ---- A sua: hero without the button, the crate on the diagonal, swipe 1 (the steps), swipe 2 (the crate), footer ---- */
+html.v-sua .hero .ctas{display:none}
+html.v-sua #flip,html.v-sua #end{display:none}
+html.v-sua .crate-css{--yaw:-30deg}
+html.v-sua .crate-css .sl,html.v-sua .crate-css .box{transition:none}
+.steps-block{order:2;align-self:stretch;min-width:0;padding:8px 0 24px;border-top:1px solid var(--line)}
+.steps-block .sw > section{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:28px var(--gutter) 4px;position:relative}
+
+/* ---- A do especialista: vertical, the part's own title, one swipe (the shelf) ---- */
+html.v-esp.in .hero .ctas{display:none}
+.edu-head{order:2;align-self:stretch;min-width:0;padding:36px 0 0}
+.edu-t,html.v-esp .shelf-t{font:800 28px/1.1 var(--display);letter-spacing:-.015em;margin:0;text-wrap:balance}
+html.v-esp .shelf-t{margin-bottom:18px}
+html.v-esp .step h2.t{font-size:24px;margin-bottom:12px}
+html.v-esp .story > section.step{border-top:0;padding:48px 0 32px}
+html.v-esp .story > section.step::before,html.v-esp .story > section.flip-band::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(-1 * var(--gutter));right:calc(-1 * var(--gutter));border-top:1px solid var(--line)}
+html.v-esp .story > section.flip-band{border-top:0}
+html.v-esp .story > section#start{padding-top:22px}
+html.v-esp .story > section#start::before{border-top:0}
+/* A · rótulo e linha: the step's number grows inside its label, more air before the label */
+html.mk-a .step .kicker .n,html.mk-c .step .kicker .n{font:800 30px/1 var(--display);letter-spacing:0;margin:0 3px;vertical-align:-4px}
+html.mk-a .story > section.step,html.mk-c .story > section.step{padding-top:56px}
+html.mk-a .story > section#start,html.mk-c .story > section#start{padding-top:22px}
+/* B · faixas alternadas: even steps on the design system's «painel»; the panels' outline reinforced so they do not vanish */
+html.mk-b #albums::before,html.mk-b #playlists::before{background:#101014}
+html.mk-b .v4-motif,html.mk-b .ranked,html.mk-c .v4-motif{border-color:rgba(255,255,255,.24)}
+/* C · dois lados: side B on the design system's «superfície», the change at «Vire o lado» */
+html.mk-c #flip::before,html.mk-c #playlists::before,html.mk-c #inventory::before{background:#1c1c22}
+html.mk-c .story > section.flip-band{padding:14px 0}
