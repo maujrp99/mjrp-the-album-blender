@@ -3,6 +3,18 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 02:14] step — F80 · UAT-354 fixed: in the CSS crate the record behind no longer passes over the cover that comes down
+
+**Branch:** claude/f80-fix-uat-354
+
+- **The defect (UAT-354, the mirror of UAT-353):** in the entry page's CSS crate (`?nogl`, motion on), the cover a story had lifted comes down to lean in front of the row, and the record that stood behind it tips forward to lean behind it at the same instant: that record's plane passed through the descending cover («Álbuns» → «Criar», «Álbuns» → «Blend», «Inventário» → «Playlists»).
+- **The fix (`public/splash/splash.js`):** a record that tips forward out of the standing row waits 100 ms before it moves (`CSS_TIP_WAIT`); the cover that comes down does not wait, and the record being lifted keeps its 90 ms (`CSS_LIFT_WAIT`, UAT-353). The layout now knows where each record comes from: `cssCrateLayout(track, count, sideB, from)`, and the page keeps the track the crate shows. The poses themselves are the same, string for string, so the settled crate did not change (the tests of UAT-237, UAT-351 and UAT-352 are untouched and green). Decided by the agent, revisable: 100 ms, the middle of the range that works (40 to 160 ms, `reports/evidence/F80/css-crate-crossing/coming-down-model.txt`).
+- **Red first:** `test/splash/splash.test.js` › «while the crate moves, no two records pass through each other; the cover that comes down stays in front (UAT-354)» (every pair of records, every pair of stories, crates of 12, 14, 15 and 20) and › «when a lifted cover comes down, the records that tip forward behind it wait and the cover does not; standing again they wait no more (UAT-354)»: with no wait, 16 crossings (`reports/evidence/F80/css-crate-coming-down/red-unit-uat354-before-the-fix.txt`); green with the fix. The test of UAT-353 now gives the layout the story before, as the page does, and stays green.
+- **Browser, the built site** (`reports/evidence/F80/css-crate-coming-down/proof.mjs`, counted on what is painted, each move held at 20 instants from 30 to 840 ms; before = `claude/f80-fix-uat-353`): Chromium at 1280 and 1440, the three moves where a cover comes down: before, a record from behind covers up to 54.9% of the descending cover at 1280 and 50.3% at 1440 (60 to 300 ms); after, 0.0% at every instant. The six moves where a cover rises (UAT-353): 0.0% before and after. `held-instants-before-chromium.txt`, `held-instants-after-chromium.txt`, four sheets `before-after-chromium-*.jpg`. No page error; production Firestore asked and aborted.
+- **WebKit:** the test WebKit draws no CSS depth (checked again on a minimal page, headless and with a window): the crate is flat there, stacked by `z-index`, identical before and after (`held-instants-*-webkit.txt`). A real Safari was not opened.
+- **Not covered:** a move interrupted by the next one (a fast scroll through several stories): the waits are those of the last story change.
+- **Checks:** `test/splash/` 17 files green; typecheck 0; eslint 0. The whole suite and the weight are in the closing entry.
+
 ## [2026-12-01 01:23] review — F80 · the independent visual recheck of the fix of UAT-353 started
 
 **Branch:** claude/f80-fix-uat-353

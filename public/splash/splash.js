@@ -98,34 +98,43 @@ export const CSS_LIFT_FORWARD = 30
 export const CSS_LIFT_WAIT = 90
 
 /**
- * The CSS crate on a track: for each of the sleeves, whether it shows, its transform, its
- * stacking and how long it waits before it moves. The side facing you stands in a row going back; the
- * pulled record is lifted; the ones in front of it lean forward, inside the crate.
+ * How long a record that tips forward out of the standing row waits before it moves, in ms (UAT-354, the mirror of UAT-353). The cover that was
+ * lifted comes down to lean in front and the record that stood behind it leans after it: leaving at the same instant, that record's plane passed
+ * through the descending cover (44 to 312 ms into the move). The cover goes first: from 40 to 160 ms of wait no two records meet; under 40 they
+ * still cross, over 160 the next pair does.
  */
-export function cssCrateLayout(track, count = 14, sideB = FIXED_SIDE_B) {
+export const CSS_TIP_WAIT = 100
+
+/** Where each record of the CSS crate is on a track: '' (not shown), 'up' (lifted), 'lean' (in front of the lifted one) or 'row' (standing); with its place in the row. */
+function cssCratePoses(track, count, sideB) {
     const s = TRACKS[track]
     // side A is every record before the last `sideB`; side B those last ones, the last in front
     const sideA = Array.from({ length: count - sideB }, (_, i) => i)
     const order = s.side === 'A' ? sideA : Array.from({ length: sideB }, (_, i) => count - 1 - i)
     const pull = s.pull >= 0 ? recordAt(s.pull, count) : -1
     const pulledPos = order.indexOf(pull)
-    const out = Array.from({ length: count }, () => ({ visible: false, transform: '', zIndex: '', wait: 0 }))
-    order.forEach((idx, pos) => {
-        const z = -pos * 34
-        const y = -pos * 6.5
-        let transform
-        let zIndex = 20 - pos
-        if (idx === pull) {
-            transform = `translate3d(0,-${CSS_LIFT}%,${z + CSS_LIFT_FORWARD}px) rotateX(3deg)`
-            zIndex = 30
-        } else if (pulledPos > 0 && pos < pulledPos) {
-            transform = `translate3d(0,${CSS_LEAN.drop}%,${-CSS_LEAN.back - pos * CSS_LEAN.step}px) rotateX(-${CSS_LEAN.deg}deg)`
-        } else {
-            transform = `translate3d(0,${y}%,${z}px) rotateX(-6deg)`
-        }
-        out[idx] = { visible: true, transform, zIndex: String(zIndex), wait: idx === pull ? CSS_LIFT_WAIT : 0 }
-    })
+    const out = Array.from({ length: count }, () => ({ pose: '', pos: 0 }))
+    order.forEach((idx, pos) => { out[idx] = { pose: idx === pull ? 'up' : pos < pulledPos ? 'lean' : 'row', pos } })
     return out
+}
+
+/**
+ * The CSS crate on a track: for each of the sleeves, whether it shows, its transform, its
+ * stacking and how long it waits before it moves. The side facing you stands in a row going back; the
+ * pulled record is lifted; the ones in front of it lean forward, inside the crate. `from` is the track
+ * the crate shows before this one: the waits depend on where each record comes from.
+ */
+export function cssCrateLayout(track, count = 14, sideB = FIXED_SIDE_B, from = track) {
+    const was = cssCratePoses(from, count, sideB)
+    return cssCratePoses(track, count, sideB).map(({ pose, pos }, idx) => {
+        if (!pose) return { visible: false, transform: '', zIndex: '', wait: 0 }
+        const z = -pos * 34
+        if (pose === 'up') return { visible: true, transform: `translate3d(0,-${CSS_LIFT}%,${z + CSS_LIFT_FORWARD}px) rotateX(3deg)`, zIndex: '30', wait: CSS_LIFT_WAIT }
+        const transform = pose === 'lean'
+            ? `translate3d(0,${CSS_LEAN.drop}%,${-CSS_LEAN.back - pos * CSS_LEAN.step}px) rotateX(-${CSS_LEAN.deg}deg)`
+            : `translate3d(0,${-pos * 6.5}%,${z}px) rotateX(-6deg)`
+        return { visible: true, transform, zIndex: String(20 - pos), wait: pose === 'lean' && was[idx].pose === 'row' ? CSS_TIP_WAIT : 0 }
+    })
 }
 
 /** The 3D crate comes only to a computer, with WebGL, without a request for less motion. */
@@ -258,15 +267,17 @@ const listenLabel = (album, lang) => `${t('c.listen', lang)}: ${album.t}, ${albu
  */
 function crateView(win, crate, langOf) {
     const D = win.document
+    let shown // the track the crate shows now: the waits of the next move depend on it
     return {
         layoutCss(track) {
-            cssCrateLayout(track, crate.imgs.length, crate.sideB).forEach((place, i) => {
+            cssCrateLayout(track, crate.imgs.length, crate.sideB, shown).forEach((place, i) => {
                 const im = crate.imgs[i]
                 im.classList.toggle('vis', place.visible)
                 if (!place.visible) return
                 im.style.transitionDelay = place.wait ? `${place.wait}ms,0s` : '' // the wait is the move's; the fade has none
                 im.style.transform = place.transform; im.style.zIndex = place.zIndex
             })
+            shown = track
         },
         caption(track) {
             const album = crate.albums[captionIndex(track, crate.albums.length)]

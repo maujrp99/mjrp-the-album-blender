@@ -10,7 +10,7 @@ import { resolve } from 'node:path'
 import { COPY } from '../../public/splash/copy.js'
 import { USER_KEY_PREFIX } from '../../public/splash/gate.js'
 import {
-    FIRE, ORDER, TRACKS, MOTION_WINDOW_MS, CSS_LEAN, CSS_LIFT_WAIT, trackAt, flipProgress, captionIndex, cssCrateLayout, shouldLoad3d,
+    FIRE, ORDER, TRACKS, MOTION_WINDOW_MS, CSS_LEAN, CSS_LIFT_WAIT, CSS_TIP_WAIT, trackAt, flipProgress, captionIndex, cssCrateLayout, shouldLoad3d,
     threadBarStyle, captionLine, startSplash
 } from '../../public/splash/splash.js'
 import { coverImagesHtml, captionHtml, shelfHtml } from '../../public/splash/covers.js'
@@ -215,12 +215,8 @@ describe('the CSS crate', () => {
         expect(lifts).toBeGreaterThan(0)
     })
 
-    // UAT-353: a record lifted from among the leaning ones left their pose (38 degrees, since UAT-352) at the same instant as the neighbour that
-    // stands up again; the neighbour's plane passed through the rising cover (a wide band of another cover over it, 90 to 180 ms into the move).
-    // The move is drawn here as the browser runs it: each record's transform goes from the story before to the next one, part by part, on the
-    // page's own curve and time (public/splash.html, `.crate-css .sl`), each record after its own wait. Seen from the side every record is a line
-    // from its foot to its top: the rising cover's line never meets another record's, at any instant, between any two stories.
-    it('while the crate moves, no record passes through the cover that is rising (UAT-353)', () => {
+    // the crate's move seen from the side, as the browser runs it (UAT-353, UAT-354)
+    const sideModel = () => {
         const css = readFileSync(resolve(process.cwd(), 'public/splash.html'), 'utf8')
         const SIZE = Number(css.match(/\.crate-css \.box\{[^}]*width:min\(\d+%,(\d+)px\)/)[1])
         const move = css.match(/\.crate-css \.sl\{[^}]*transition:transform ([\d.]+)s cubic-bezier\(([\d.]+),([\d.]+),([\d.]+),([\d.]+)\)/).slice(1).map(Number)
@@ -242,12 +238,22 @@ describe('the CSS crate', () => {
         }
         const side = (a, b, p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
         const meet = (a, b) => side(a[0], a[1], b[0]) * side(a[0], a[1], b[1]) < 0 && side(b[0], b[1], a[0]) * side(b[0], b[1], a[1]) < 0
+        return { DURATION, ease, read, line, meet }
+    }
+
+    // UAT-353: a record lifted from among the leaning ones left their pose (38 degrees, since UAT-352) at the same instant as the neighbour that
+    // stands up again; the neighbour's plane passed through the rising cover (a wide band of another cover over it, 90 to 180 ms into the move).
+    // The move is drawn here as the browser runs it: each record's transform goes from the story before to the next one, part by part, on the
+    // page's own curve and time (public/splash.html, `.crate-css .sl`), each record after its own wait. Seen from the side every record is a line
+    // from its foot to its top: the rising cover's line never meets another record's, at any instant, between any two stories.
+    it('while the crate moves, no record passes through the cover that is rising (UAT-353)', () => {
+        const { DURATION, ease, read, line, meet } = sideModel()
         const met = []
         let lifts = 0, fromLeaning = 0
         for (const [count, sideB] of [[14, 7], [15, 7], [12, 5], [20, 10]]) {
             for (const before of ORDER) for (const after of ORDER) {
                 if (before === after) continue
-                const from = cssCrateLayout(before, count, sideB), to = cssCrateLayout(after, count, sideB)
+                const from = cssCrateLayout(before, count, sideB), to = cssCrateLayout(after, count, sideB, before)
                 const moving = to.map((place, i) => ({ place, was: from[i] })).filter(r => r.place.visible && r.was.visible)
                     .map(r => ({ a: read(r.was), b: read(r.place), wait: r.place.wait || 0, lifted: r.place.zIndex === '30', wasLeaning: r.was.transform.includes(`rotateX(-${CSS_LEAN.deg}deg)`) }))
                 const rising = moving.find(r => r.lifted)
@@ -267,6 +273,43 @@ describe('the CSS crate', () => {
         }
         expect(fromLeaning).toBeGreaterThan(0)
         expect(lifts).toBeGreaterThan(fromLeaning)
+        expect(met).toEqual([])
+    })
+
+    // UAT-354, the mirror of UAT-353: the cover that was lifted comes down to lean in front, and the record that stood behind it tips forward to
+    // lean behind it at the same instant; its plane passed through the descending cover (44 to 312 ms into the move). The record that tips forward
+    // out of the standing row waits; the cover that comes down does not. Every pair of records is compared here, between any two stories.
+    it('while the crate moves, no two records pass through each other; the cover that comes down stays in front (UAT-354)', () => {
+        const { DURATION, ease, read, line, meet } = sideModel()
+        const met = []
+        let comingDown = 0, tipping = 0
+        for (const [count, sideB] of [[14, 7], [15, 7], [12, 5], [20, 10]]) {
+            for (const before of ORDER) for (const after of ORDER) {
+                if (before === after) continue
+                const from = cssCrateLayout(before, count, sideB), to = cssCrateLayout(after, count, sideB, before)
+                const leans = (place) => place.transform.includes(`rotateX(-${CSS_LEAN.deg}deg)`)
+                const moving = to.map((place, i) => ({ place, was: from[i], i })).filter(r => r.place.visible && r.was.visible)
+                    .map(r => ({ i: r.i, a: read(r.was), b: read(r.place), wait: r.place.wait || 0, down: r.was.zIndex === '30' && leans(r.place), tips: r.was.transform.includes('rotateX(-6deg)') && leans(r.place) }))
+                for (const r of moving) {
+                    if (r.down) { comingDown++; expect(r.wait, `${before} -> ${after}: the cover that comes down does not wait`).toBe(0) }
+                    if (r.tips) { tipping++; expect(r.wait, `${before} -> ${after}: a record that tips forward waits`).toBe(CSS_TIP_WAIT) }
+                    expect(r.wait, `${before} -> ${after}: the move stays one gesture`).toBeLessThanOrEqual(150)
+                }
+                const end = DURATION + Math.max(0, ...moving.map(r => r.wait))
+                const pairs = new Map()
+                for (let ms = 0; ms <= end; ms += 4) {
+                    const now = moving.map(r => line(r.a.map((v, k) => v + (r.b[k] - v) * ease(Math.max(0, Math.min(1, (ms - r.wait) / DURATION))))))
+                    for (let x = 0; x < now.length; x++) for (let y = x + 1; y < now.length; y++) {
+                        if (!meet(now[x], now[y])) continue
+                        const key = `${moving[x].i} and ${moving[y].i}`
+                        pairs.set(key, [pairs.get(key)?.[0] ?? ms, ms])
+                    }
+                }
+                for (const [key, [first, last]] of pairs) met.push(`${before} -> ${after} (${count} records): records ${key} from ${first} to ${last} ms`)
+            }
+        }
+        expect(comingDown).toBeGreaterThan(0)
+        expect(tipping).toBeGreaterThan(0)
         expect(met).toEqual([])
     })
 
@@ -480,6 +523,27 @@ describe('the page wired', () => {
         read('a1')
         expect(lifted[0].style.zIndex).not.toBe('30')
         expect(lifted[0].style.transitionDelay).toBe('')
+    })
+
+    it('when a lifted cover comes down, the records that tip forward behind it wait and the cover does not; standing again they wait no more (UAT-354)', () => {
+        const win = fakeWindow()
+        win.innerHeight = 1000
+        const read = (track) => {
+            ORDER.forEach((id, i) => { document.getElementById(id).getBoundingClientRect = () => ({ top: i <= ORDER.indexOf(track) ? 0 : 2000, height: 800 }) })
+            win.listeners.scroll.forEach(fn => fn())
+        }
+        startSplash(win)
+        const imgs = [...document.querySelectorAll('#box .sl')]
+        const delay = (i) => imgs[i].style.transitionDelay.replace(/\s/g, '')
+        read('albums')
+        expect(imgs[0].style.zIndex).toBe('30')
+        read('blend') // record 5 is lifted; 0 comes down, 1 to 4 tip forward out of the row
+        expect(delay(0)).toBe('')
+        for (const i of [1, 2, 3, 4]) expect(delay(i), `record ${i}`).toBe(`${CSS_TIP_WAIT}ms,0s`)
+        expect(delay(5)).toBe(`${CSS_LIFT_WAIT}ms,0s`)
+        expect(delay(6)).toBe('')
+        read('flip') // all standing again
+        for (const i of [0, 1, 2, 3, 4, 5, 6]) expect(delay(i), `record ${i}`).toBe('')
     })
 
     it('fictional albums on the phone carry their tag and no link', () => {
