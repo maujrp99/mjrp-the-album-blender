@@ -29,7 +29,7 @@ updated: 2026-11-20
 | Back | AJV | 8.17.1 | valida o álbum contra `server/schema/album.schema.json` | — |
 | Back | Axios | 1.13.2 | chamadas HTTP do servidor (Gemini, raspador). A raiz também o declara, para os testes da raiz que carregam módulos do servidor; o cliente não o importa (a importação sem uso de `public/js/api/client.js` saiu na F65): as chamadas dele são `fetch` | — |
 | Back | jsonwebtoken | 9.0.3 | assina o token de desenvolvedor do Apple MusicKit (ES256) | — |
-| Dados | Firebase SDK (Firestore e Auth) pelo npm | 10.14.1 | persistência do usuário e login anônimo, direto do navegador; o servidor não acessa o Firestore | — |
+| Dados | Firebase SDK (Firestore e Auth) pelo npm | 10.14.1 | persistência do usuário e login anônimo, direto do navegador. O servidor lê um documento público do Firestore por REST, sem o SDK: `published/site`, a chave do Discogs, em cache de 60 s com prazo de 1,5 s (`server/lib/valueSources/cmsSwitches.js`, F93) | [[ADR-0024]] |
 | Dados | IndexedDB `mjrp-cache` e `localStorage` | — | cache em duas camadas no navegador (L1 memória, L2 IndexedDB) e preferências | — |
 | Integrações externas | Google Gemini, por REST (`generativelanguage.googleapis.com`), modelo padrão `gemini-2.5-flash` | — | enriquecimento de ranking e metadados pela IA (`server/lib/aiClient.js:7, 15`) | — |
 | Integrações externas | Apple MusicKit JS | v3 | busca no catálogo, biblioteca e exportação para o Apple Music; carregado de `js-cdn.music.apple.com` (`services/musickit/MusicKitAuth.js:124`) | — |
@@ -38,6 +38,7 @@ updated: 2026-11-20
 | Integrações externas | BestEverAlbums (raspagem) | — | a fonte das notas de faixa; não tem API | — |
 | Testes | Vitest com jsdom | 1.6.1 / 23.2.0 | testes unitários da raiz (`test/**/*.test.{js,ts,tsx}`, `vitest.config.js`); as telas em React são testadas com o próprio React (`createRoot` e `act`) por `test/support/renderScreen.tsx`, sem biblioteca de teste | [[ADR-0023]] |
 | Testes | @vitest/coverage-v8 | 1.6.1 | cobertura | — |
+| Testes | @firebase/rules-unit-testing, com o emulador do Firestore | 3.0.4 | as regras do banco (`firestore.rules`) provadas no emulador, um passo próprio da suíte (`test/security/firestoreRules.emulator.js`); dependência de desenvolvimento | [[ADR-0024]] |
 | Testes | espree e postcss | 10.4.0 / 8.5.6 | leem o código e o CSS nos testes de arquitetura (`test/architecture/`); declarados na raiz desde a F65 | — |
 | Testes | ESLint | 9.39.2 | lint do repositório inteiro, pela raiz (`eslint.config.mjs`, um bloco por tipo de código desde a F65); portão da publicação e do CI. Um bloco para `.ts`/`.tsx` (`typescript-eslint` 8.73.0, `eslint-plugin-react-hooks` 7.1.1): complexidade 10, regras dos hooks, sem `dangerouslySetInnerHTML`, sem `any` nem `as unknown as` em `screens/`, `ui/` e `shell/` | [[ADR-0023]] |
 | Build | Docker, imagem base `node:24-slim` | 24 | empacota o servidor (`server/Dockerfile`) | [[ADR-0020]] |

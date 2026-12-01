@@ -1,0 +1,246 @@
+<title>Home no celular</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap">
+<style>
+/* Layout: the one decision and the specialist's recommendation on top; one row of switches; the three versions as live
+   phone screens (side by side on a wide screen, one at a time on a narrow one), each with three plain lines under it;
+   the rest folded. The site's own world: near-black, the fire, the equalizer, Syne. One dark look on purpose, like the product. */
+:root {
+  --bg: #0a0a0c;
+  --panel: #121216;
+  --surface: #1c1c22;
+  --line: rgba(255, 255, 255, 0.12);
+  --edge: rgba(255, 255, 255, 0.28);
+  --fg: #ffffff;
+  --muted: #b9b9c2;
+  --orange: #f97316;
+  --orange-text: #fb923c;
+  --red: #dc2626;
+  --amber: #fbbf24;
+  --ink: #0b0b0b;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --flame: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+  --display: 'Syne', 'Arial Black', system-ui, sans-serif;
+  --text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { overflow-x: hidden; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.45 var(--text); margin: 0; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); -webkit-font-smoothing: antialiased; }
+.page { max-width: 1250px; margin: 0 auto; display: grid; gap: 18px; }
+.page > * { min-width: 0; }
+h1 { font: 800 clamp(24px, 3.4vw, 36px)/1.1 var(--display); letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
+.rec { margin: 10px 0 0; max-width: 68ch; }
+.rec b { color: var(--orange-text); }
+.eq { display: flex; gap: 3px; align-items: flex-end; height: 14px; margin-top: 14px; }
+.eq i { width: 4px; border-radius: 1px; background: linear-gradient(0deg, var(--red), var(--orange)); opacity: 0.85; }
+button:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+.seg button { min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 600 14px var(--text); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.seg.pick button { font: 700 15px var(--text); padding: 0 16px; }
+.seg.pick button[aria-pressed="true"] { background: var(--flame); color: var(--ink); box-shadow: none; }
+
+.cols { display: grid; gap: 28px 20px; justify-content: center; grid-template-columns: minmax(0, 390px); }
+.cols.side { grid-template-columns: repeat(3, minmax(0, 390px)); align-items: start; }
+.col { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.cols:not(.side) .col:not(.on) { display: none; }
+.name { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 800 20px/1.2 var(--display); margin: 0; }
+.tag { font: 700 12px/1 var(--text); padding: 5px 8px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap; }
+.tag.rec-tag { background: var(--flame); color: var(--ink); }
+.tag.plain { border: 1px solid var(--edge); color: var(--muted); }
+.say { margin: 0; color: var(--muted); font-size: 14px; }
+.cols.side .say { min-height: 4.4em; }
+.screen { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 20px 60px var(--shadow); max-width: 100%; }
+.screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--bg); }
+.sub { display: grid; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.sub .lbl { font: 700 12px/1.2 var(--text); letter-spacing: 0.1em; text-transform: uppercase; color: var(--orange-text); }
+.sub .seg { background: var(--bg); }
+.sub .seg button { min-height: 40px; font-size: 13px; padding: 0 10px; }
+.sub p { margin: 0; font-size: 14px; color: var(--muted); }
+.trade { display: grid; gap: 8px; margin: 4px 0 0; }
+.trade div { border-top: 2px solid var(--orange); padding-top: 8px; }
+.trade dt { font: 700 12px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 2px; }
+.trade dd { margin: 0; font-size: 15px; }
+.note { margin: 0; color: var(--muted); font-size: 14px; max-width: 80ch; }
+details { border-top: 1px solid var(--line); padding: 12px 0 0; }
+summary { cursor: pointer; font: 700 16px/1.3 var(--text); min-height: 44px; display: flex; align-items: center; }
+details ul { margin: 6px 0 8px; padding-left: 20px; color: var(--muted); max-width: 80ch; display: grid; gap: 6px; }
+@media (max-width: 1239px) { #layoutSeg { display: none; } }
+</style>
+
+<div class="page">
+  <header>
+    <h1>Qual home vai para o celular?</h1>
+    <p class="rec"><b>O especialista recomenda a página vertical, com um swipe só: o dos álbuns.</b> Os cinco passos são a explicação do app e não deveriam depender de um gesto; perder um álbum da caixa não custa nada. Escolha uma versão, ou diga que partes de cada uma você quer.</p>
+    <div class="eq" id="eq" aria-hidden="true"></div>
+  </header>
+
+  <div class="bar">
+    <div class="seg pick" id="verSeg" role="group" aria-label="Versão">
+      <button type="button" data-ver="hoje">Hoje</button><button type="button" data-ver="sua">A sua</button><button type="button" data-ver="esp">A do especialista</button>
+    </div>
+    <div class="seg" id="layoutSeg" role="group" aria-label="Como ver">
+      <button type="button" data-layout="side">Lado a lado</button><button type="button" data-layout="one">Uma por vez</button>
+    </div>
+    <div class="seg" role="group" aria-label="Conta">
+      <button type="button" data-acct="out">Sem conta</button><button type="button" data-acct="in">Com conta</button>
+    </div>
+    <div class="seg" role="group" aria-label="Tamanho da tela">
+      <button type="button" data-size="390">390 × 844</button><button type="button" data-size="375">375 × 667</button>
+    </div>
+    <div class="seg" role="group" aria-label="Idioma">
+      <button type="button" data-lg="pt">PT</button><button type="button" data-lg="en">EN</button>
+    </div>
+  </div>
+
+  <div class="cols" id="cols">
+    <section class="col" data-col="hoje" aria-labelledby="n-hoje">
+      <h2 class="name" id="n-hoje">Hoje <span class="tag plain">Referência</span></h2>
+      <p class="say">A página no ar, já com os três acertos em construção: sem a linha laranja do topo, legenda com álbum e ano, texto antes das ilustrações.</p>
+      <div class="screen"><iframe title="A página de hoje no celular" data-frame="hoje"></iframe></div>
+      <dl class="trade">
+        <div><dt>O visitante ganha</dt><dd>Nada novo: é o ponto de partida para comparar.</dd></div>
+        <div><dt>Custa</dt><dd data-cost="hoje"></dd></div>
+        <div><dt>Risco</dt><dd>Longa: Playlists e Inventário só aparecem depois da terceira tela, e cada passo ainda mistura álbum e ilustração.</dd></div>
+      </dl>
+    </section>
+
+    <section class="col" data-col="sua" aria-labelledby="n-sua">
+      <h2 class="name" id="n-sua">A sua <span class="tag plain">Como você descreveu</span></h2>
+      <p class="say">Caixa na diagonal e sem botão no topo da página, os cinco passos num carrossel, a caixa do The Album Blender em swipe, rodapé.</p>
+      <div class="screen"><iframe title="A sua versão no celular" data-frame="sua"></iframe></div>
+      <dl class="trade">
+        <div><dt>O visitante ganha</dt><dd>A página mais curta das três e uma tela limpa: um passo por vez, os álbuns todos num lugar só.</dd></div>
+        <div><dt>Custa</dt><dd data-cost="sua"></dd></div>
+        <div><dt>Risco</dt><dd>Quatro dos cinco passos ficam atrás de um gesto. E, sem conta, a página fica sem botão para abrir o app: no topo só há «Entrar».</dd></div>
+      </dl>
+    </section>
+
+    <section class="col" data-col="esp" aria-labelledby="n-esp">
+      <h2 class="name" id="n-esp">A do especialista <span class="tag rec-tag">Recomendada</span></h2>
+      <p class="say">Vertical, com título para a parte que ensina, cada passo com rótulo, título e texto antes do painel, e um swipe só: a caixa.</p>
+      <div class="screen"><iframe title="A versão do especialista no celular" data-frame="esp"></iframe></div>
+      <dl class="trade">
+        <div><dt>O visitante ganha</dt><dd>Ordem clara: sabe onde a explicação começa, lê os cinco passos só rolando, e acha os álbuns todos na caixa.</dd></div>
+        <div><dt>Custa</dt><dd data-cost="esp"></dd></div>
+        <div><dt>Risco</dt><dd>Não encurta: com a caixa em swipe no fim, fica do tamanho da de hoje, e os dois últimos passos continuam fundo na página.</dd></div>
+      </dl>
+      <div class="sub">
+        <span class="lbl">O título da parte que ensina</span>
+        <div class="seg" role="group" aria-label="O título da parte que ensina">
+          <button type="button" data-title="1">Como funciona o The Album Blender</button><button type="button" data-title="2">O que o app faz</button><button type="button" data-title="3">O que você faz no The Album Blender</button>
+        </div>
+      </div>
+      <div class="sub">
+        <span class="lbl">Quanto a troca de passo se marca</span>
+        <div class="seg" role="group" aria-label="Quanto a troca de passo se marca">
+          <button type="button" data-mark="a">A · Rótulo e linha</button><button type="button" data-mark="b">B · Faixas alternadas</button><button type="button" data-mark="c">C · Dois lados</button>
+        </div>
+        <p id="markSay"></p>
+      </div>
+    </section>
+  </div>
+
+  <p class="note">A caixa em diagonal da sua versão é a caixa parada da própria página, girada: não é a cena 3D viva. Se a cena viva roda bem no celular está sendo conferido à parte. Nenhum botão deste protótipo abre o Apple Music.</p>
+
+  <details>
+    <summary>Onde escolhi por você na sua versão</summary>
+    <ul>
+      <li>A legenda do Velvet e o botão do Apple Music continuam sob a caixa do topo: você não disse para tirar.</li>
+      <li>O carrossel dos passos não tem título acima dele: sua lista não tem um.</li>
+      <li>Cada passo ocupa a largura inteira da tela, sem a ponta do próximo à vista.</li>
+      <li>No passo «Álbuns», o elemento ilustrativo é o cartão do ranking, como no computador. Ele é mais alto que os outros painéis.</li>
+      <li>A caixa em swipe é a fileira de capas que você viu na rodada da curadoria: nome do álbum e botão do Apple Music em cada uma.</li>
+      <li>A faixa «Vire o lado» e o convite do fim da página saíram: não estão na sua lista.</li>
+      <li>Com conta, o link de cada passo («Começar uma série» etc.) continua.</li>
+      <li>Acrescentei setas e o contador «1 de 5» nos dois swipes: sem eles não há como passar por toque simples ou teclado.</li>
+      <li>A barra de baixo continua, e tocar num item leva ao passo dele no carrossel.</li>
+    </ul>
+  </details>
+  <details>
+    <summary>O que só o seu iPhone responde</summary>
+    <ul>
+      <li>O dedo perto da borda esquerda move o carrossel ou volta a página do Safari?</li>
+      <li>Dá para descer a página passando o polegar por cima de um swipe sem trocar de cartão?</li>
+      <li>Com as barras do Safari à vista, o que cabe na primeira tela de cada versão?</li>
+      <li>Os painéis sozinhos, sem a capa ao lado, dizem o passo?</li>
+      <li>Na sua versão, os dois swipes parecem coisas diferentes, ou você hesita em qual deslizar?</li>
+      <li>A caixa na diagonal: as capas se leem? Quanto giro agrada?</li>
+      <li>Faixas alternadas e dois lados: a diferença de fundo aparece com o brilho baixo e na rua?</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const VERS = ['hoje', 'sua', 'esp'];
+const SIZES = { 390: [390, 844], 375: [375, 667] };
+const MARK_SAY = {
+  a: 'O número do passo cresce no rótulo, com uma linha fina de borda a borda e mais respiro; o fundo não muda. É a que o especialista recomenda. Risco: pode parecer pouco para quem esperava cor.',
+  b: 'Passos pares sobre um tom um pouco mais claro, como você sugeriu. Risco: a diferença quase não se vê em alguns aparelhos, e o tom dos cartões passa a ter dois papéis.',
+  c: 'O lado B inteiro sobre um tom mais claro, a troca na faixa «Vire o lado». Risco: o mesmo das faixas, em menor grau, e pede um papel novo para esse tom no design system.'
+};
+const wide = () => window.innerWidth >= 1240;
+const ui = { ver: 'esp', layout: 'side', acct: 'out', size: '390', lang: 'pt', title: '1', mark: 'a' };
+const loaded = {};
+
+[5, 9, 6, 12, 8, 14, 7, 10, 5, 11, 6, 9, 13, 7].forEach((h) => { const i = document.createElement('i'); i.style.height = h + 'px'; $('eq').appendChild(i); });
+
+function frameDoc(v) {
+  const opt = { v, acct: ui.acct, lang: ui.lang, title: ui.title, mark: ui.mark };
+  const tail = '<style>' + DATA.css + '</style><scr' + 'ipt>window.__OPT=' + JSON.stringify(opt) + ';window.__F96_STRINGS=' + JSON.stringify(DATA.strings) + ';</scr' + 'ipt><scr' + 'ipt>' + DATA.js + '</scr' + 'ipt></body>';
+  return DATA.page.replace('</body>', () => tail);
+}
+const side = () => ui.layout === 'side' && wide();
+const shown = (v) => side() || v === ui.ver;
+function fit() {
+  const [w, h] = SIZES[ui.size];
+  document.querySelectorAll('.col').forEach((col) => {
+    const scr = col.querySelector('.screen'), f = scr.querySelector('iframe');
+    const s = Math.min(1, (col.clientWidth || w) / w);
+    scr.style.width = Math.floor(w * s) + 'px'; scr.style.height = Math.floor(h * s) + 'px';
+    f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + s + ')';
+  });
+}
+const telas = (px) => (px / SIZES[ui.size][1]).toFixed(1).replace('.', ',');
+function costs() {
+  VERS.forEach((v) => {
+    const m = DATA.measures && DATA.measures[v], dd = document.querySelector('[data-cost="' + v + '"]');
+    if (!m) { dd.textContent = 'A medir.'; return; }
+    const o = m.out[ui.size], i = m.in[ui.size];
+    dd.textContent = telas(o) + ' telas de altura sem conta, ' + telas(i) + ' com conta (' + o + ' e ' + i + ' px, medidos neste protótipo a ' + SIZES[ui.size].join(' × ') + ').';
+  });
+}
+function press(attr, value) { document.querySelectorAll('[data-' + attr + ']').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-' + attr) === value))); }
+function show(reload) {
+  press('ver', side() ? '' : ui.ver); press('layout', ui.layout); press('acct', ui.acct); press('size', ui.size); press('lg', ui.lang); press('title', ui.title); press('mark', ui.mark);
+  $('cols').classList.toggle('side', side());
+  $('verSeg').hidden = side();
+  document.querySelectorAll('.col').forEach((c) => c.classList.toggle('on', c.dataset.col === ui.ver));
+  $('markSay').textContent = MARK_SAY[ui.mark];
+  costs(); fit();
+  const key = [ui.acct, ui.lang, ui.size].join('|');
+  VERS.forEach((v) => {
+    const f = document.querySelector('[data-frame="' + v + '"]');
+    const want = shown(v) ? key + (v === 'esp' ? '|' + ui.title + ui.mark : '') : '';
+    if (!reload && loaded[v] === want) return;
+    if (loaded[v] === want) return;
+    loaded[v] = want;
+    if (want) f.srcdoc = frameDoc(v); else f.removeAttribute('srcdoc');
+  });
+}
+['ver', 'layout', 'acct', 'size', 'lg', 'title', 'mark'].forEach((attr) => {
+  const field = attr === 'lg' ? 'lang' : attr;
+  document.querySelectorAll('[data-' + attr + ']').forEach((b) => b.addEventListener('click', () => { ui[field] = b.getAttribute('data-' + attr); show(true); }));
+});
+let lastWide = wide();
+window.addEventListener('resize', () => { if (wide() !== lastWide) { lastWide = wide(); show(true); } else fit(); });
+show(true);
+</script>

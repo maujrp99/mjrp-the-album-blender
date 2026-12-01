@@ -3,6 +3,81 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:07] session — fecho das features já na main, lote 2: F92, F96 e F98 fechadas; o que segue aberto declarado
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Fecho, nos documentos, das features já na `main` e em produção (lote 2: F80, F92, F93, F95 a F109, menos F94 e F103, que já estavam fechadas). Nenhum código de produto mudou; nenhum aceite foi escrito. O ramo nasceu `claude/close-features-batch-2-2026-12-01` e virou `wip/close-features-batch-2-2026-12-01`: a trava de nomes recusa `claude/` sem número de feature.
+
+**Fechadas (`Done`):** F92 (a prova e o aceite da ADR-0024 marcados, `verified_by` em cada REQ, `published/recipes` no `data-model.md`, o catálogo de receitas no `arch.md`); F96 (o passo retroativo inteiro: o protótipo e a crítica trazidos do ramo `wip/`, wireframes da tela construída, os estados no `info-arch.md`, o `design-system.md`, a S-78 `Done`); F98 (o passo retroativo inteiro: `behavior.md` com o relatório na janela, a S-80 `Done`, UAT-307 e UAT-308 `fixed`). A F80 segue `Done`, com as tarefas e os estados da UAT-358 e da UAT-359.
+
+**Prontas, sem fechar:** F108 — o passo retroativo feito, mas a spec está em `Draft` e a trava da «Priorizada» recusa começar uma feature da trilha Humano fora da lista; as caixas ficam desmarcadas até o MJRP arrastá-la.
+
+**Seguem abertas, com o motivo na tarefa:** pela decisão ou o julgamento do MJRP — F93 (a chave do Discogs no console), F95 (datas ou notas; o passo retroativo feito), F97 (o julgamento da tela), F100 (UAT-339), F105 (conferir em produção; UAT-350), F106 (o REQ-06), F104 (o OK da tela, depois da reconferência), F107 e F109 (o wireframe: dispensa ou captura); por trabalho de agente — F99 (a prova de ponta a ponta), F101 (UAT-347 e UAT-348 sem conserto), F102 (a prova e a reconferência). A S-74 ganhou `delivered_by`, `points_to` e os critérios de aceite, e fica `In progress`; a S-77 também ganhou as arestas e os critérios.
+
+**Sensores:** `requirements_graph_check.py` com 4 achados, todos de antes (eram 5; o `task_line_shape` da F104 saiu); `sdd_shape_check.py` sem erro; `status_sync.py --check` verde; cada commit passou o pre-commit (forma do SDD, passo retroativo, grafo). O `doctor.py` não rodou: ficou na fila da carga da máquina atrás de quatro suítes, com um doctor de outra sessão rodando havia mais de 28 minutos; cancelei a espera.
+
+Session: claude-code:wip/close-features-batch-2-2026-12-01 (agent-a2c94f94d3006bb89, subagente do orquestrador do V0)
+
+## [2026-12-01 11:06] step — F106: o passo retroativo espera o julgamento do MJRP no REQ-06
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Na F106, a TASK-14 (o passo retroativo: spec, plano e tarefas no molde) ganhou `waiting:: human`: vem depois do julgamento do MJRP no REQ-06 (TASK-11), que pode mudar o passo 4 «Tempere!». A F106 segue `In Progress`.
+
+## [2026-12-01 11:05] step — F102, F104, F105, F107 e F109 seguem abertas: o que falta declarado em cada tarefa
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Conferidas na `main` as que seguem abertas, cada tarefa com o motivo na linha. **F102** (Configurar sem travas): TASK-04 e TASK-07, a prova no navegador e a reconferência visual independente, que a feature nunca teve (`waiting:: resource`); TASK-05, o passo retroativo, depois delas. **F104** (Duplicar uma receita): as três caixas sem id ganharam TASK-05 a 07 (o grafo cobrava `task_line_shape`); TASK-06, a reconferência que falta (`waiting:: resource`); TASK-07, o passo retroativo, depois do OK do MJRP (`waiting:: human`). **F105** (Salvar sem confirmar): TASK-05, a conferência no Painel de produção com a conta dele (`waiting:: human`); TASK-04, o passo retroativo, depois da decisão da UAT-350 (`waiting:: item`); UAT-349 e UAT-350 seguem em `fixing (F105)`. **F107 e F109** (o álbum sob cada faixa; a ordem dos álbuns em «Editar série»): o juiz foi o Touch ID do MJRP no merge, mas a tela mudou e não há wireframe nem protótipo; a TASK-03 de cada uma espera ele dizer se dispensa o wireframe ou pede a captura (`waiting:: human`).
+
+## [2026-12-01 10:59] step — F108: o passo retroativo, pronta para fechar quando o MJRP a priorizar; a S-74 com delivered_by, points_to e critérios de aceite
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+O passo retroativo da F108 (o Spotify acha «Black Rose: A Rock Legend» do Thin Lizzy), na `main` desde 2026-11-30 (`b056cfd`), com a reconferência independente passando: nenhuma tela mudou (`reports/audits/2026-11-30-…-visual-parity-recheck-f108.md`). **Escrito:** a spec no molde (o problema, `**Prototype**: none` — nenhuma tela mudou, decidido pelo agente com a reconferência, revisável —, os estados, o critério, o `verified_by`), o plano como construído com a declaração de cada documento, as tarefas com `rounds::`; `behavior.md` `^spotify-album-known-writing`. **A S-74** (as receitas no CMS, importada pela F92 e pela F102 à F109) ganhou `delivered_by` (`2677809`, `27420bc`, `7e59e0e`, `034827b`, `b056cfd`), `points_to` (os estados da F92 no `info-arch.md` e os dois do `behavior.md`) e os critérios de aceite do que o MJRP aprovou na tela; o status fica `In progress`, porque F102, F104, F105, F106, F107 e F109 seguem abertas. **A F108 não vai a `Done` neste ramo:** a spec ainda está em `Draft` e a trava do commit recusa levar a `Done` uma feature da trilha Humano que não está na «Priorizada» (a F108 não está); a spec fica em `Draft`, com todas as tarefas feitas, até o MJRP arrastá-la no board. O aceite é dele.
+
+## [2026-12-01 10:57] step — F95: o passo retroativo feito; segue aberta pela escolha do MJRP (datas ou notas)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+O passo retroativo da F95 (a curadoria «Na caixa do The Album Blender»), na `main` e em produção desde 2026-11-24 (`f435580`), validada pelo MJRP na tela («funcionou, ficou muito top!!!»). **Trazido do ramo `wip/f95-blender-curation-prototype`:** o protótipo (`design/proposals/f95-blender-curation/`). **Escrito:** `data-model.md` § Crate (`published/crate`); a spec (estados, critérios, as perguntas que a construção respondeu), o plano como construído com a declaração de cada documento, `rounds::` nas tarefas; a S-77 com `delivered_by`, `points_to` e os critérios de aceite (status segue `In progress`). Os estados, o wireframe e o selo no design system entraram no commit da F96. **Segue aberta, e a F95 segue `In Progress`:** a TASK-03 (datas ou notas na caixa), escolha do MJRP ainda sem resposta (`waiting:: human`), e a TASK-08, o fecho, que espera essa resposta.
+
+## [2026-12-01 10:54] step — F96 fechada: o passo retroativo (protótipo, wireframes, info-arch, design-system, spec, plano, S-78)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+O passo retroativo da F96 (a página de entrada no celular), na `main` e em produção desde 2026-11-23 (`74a9a87`), aprovada pelo MJRP na prévia no iPhone («perfeito home do cle approvada», 2026-11-23 18:14). **Trazidos do ramo `wip/f96-phone-home-prototype`:** o protótipo (`design/proposals/f96-phone-home/`) e a crítica de UX (`reports/audits/2026-11-23-…-f96-phone-home-swipe-ux-audit.md`). **Wireframes** da tela construída, capturados em produção a 390 px no Chromium (`design/wireframes/f96-phone-entry-v1-{opening,how-it-works,crate-row}-phone.png`) e, para a F95, a 1280 px (`f95-curation-v1-crate-desk.png`). O WebKit sem janela do Playwright não desenha o 3D em CSS (a caixa do celular sai achatada nele, também na prova da UAT-359); o Safari do Simulador do iOS desenha certo, então as capturas são do Chromium. **Escrito:** `info-arch.md` § A página de entrada no celular (F96) e a curadoria (F95) · construído (`^f96-phone-opening`, `^f96-phone-how-it-works`, `^f96-phone-crate-row`, `^f96-phone-create-opens-app`, `^f95-crate-seal`, `^f95-published-crate`), `^splash-v2-phone` reescrito, os dois protótipos aprovados registrados, a página de leitura gerada de novo; `design-system.md` § Página de entrada no celular (F96) e a curadoria (F95) — em uso; a spec (estados, critérios, `verified_by`, as duas perguntas respondidas), o plano como construído com a declaração de cada documento, `rounds::` em cada tarefa; a S-78 `Done` com `delivered_by`, `points_to` e os critérios de aceite. TASK-10 e TASK-11 marcadas; spec `Done`. O aceite é do MJRP.
+
+## [2026-12-01 10:47] step — F97 e F106 seguem abertas pelo julgamento do MJRP (F97 TASK-08, F106 TASK-11)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+A F97 (a exportação para o Spotify diz por que falhou) está na `main` e em produção desde 2026-11-23 (`1cd27a8`), com o juiz agente passando duas vezes (0 P0 · 0 P1). Não fecha: a TASK-08 é o julgamento do MJRP, que mandou publicar («3 pública») mas não disse se a tela passa; o Touch ID que ele deu na F98 cobriu a janela do Spotify revista, não esta. TASK-08 com `waiting:: human`; TASK-09 (o passo retroativo) e TASK-10 (o fecho) esperam o OK dele. Os estados da janela já foram escritos no `behavior.md` com a F98 (`^spotify-export-refused`, `^spotify-export-unchecked`), porque descrevem o que está no ar. Na F106, a TASK-11 também ganhou `waiting:: human`: só o MJRP julga o passo 4 «Tempere!» e decide se «Misture!» abre junto.
+
+## [2026-12-01 10:46] step — F98 fechada: o passo retroativo (behavior, plano, spec, S-80, UAT-307 e UAT-308)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+O passo retroativo da F98 (a exportação para o Apple Music diz por que falhou), na `main` e em produção desde 2026-11-24 (`bac4b91`). **O juiz:** o Touch ID do MJRP no merge (nota `mjrp-visual-ok` em `27e2ccf`, 2026-11-24 15:47), depois de ele dispensar o juiz agente. **Escrito:** `behavior.md` — `^apple-export-done` e `^apple-export-failed` reescritos para o relatório na janela (antes descreviam os avisos que sumiam), `^export-report-announced` novo, e os dois estados da F97 que a janela do Spotify já mostra em produção (`^spotify-export-refused`, `^spotify-export-unchecked`); o plano como construído, com a declaração de cada documento; a spec com os estados, os critérios e o `verified_by` de cada REQ; a S-80 `Done`, com `delivered_by` (`817cb01`, `5bedb07`, `6090bb5`), `points_to` e os critérios de aceite; a UAT-307 e a UAT-308 `fixed (F98: 817cb01 · …)` com os testes e a prova (o OK de fechar é da reconferência, não deste passo). TASK-10 a 12 marcadas; spec `Done`. O aceite é do MJRP.
+
+## [2026-12-01 10:42] step — F100 e F101 seguem abertas: o que falta declarado (UAT-339 do MJRP; UAT-338, UAT-347 e UAT-348 sem conserto)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Conferido na `main` (2026-12-01): as quatro issues que seguram as duas features seguem em `fixing`, sem commit de conserto. **F100** fica `In Progress`: a TASK-06 ganhou `waiting:: human` — a UAT-339 pede a decisão do MJRP sobre as cinco partes de fora do protótipo; a UAT-338 (P2 do juiz), a spec e o plano no molde são trabalho de agente que vem junto. **F101** fica `In Progress`: a TASK-04 ganhou `waiting:: item` (UAT-347) — a reconferência reprovou por dois P2, a UAT-347 e a UAT-348, que precisam do conserto e da segunda passada.
+
+## [2026-12-01 10:41] step — F99: o aceite da ADR-0025 marcado, a forma por pesos fora da feature; segue aberta pela prova de ponta a ponta
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+**Marcada com evidência:** a ADR-0025 (a emenda da ADR-0024) na `main` (`c194ce9`), criticada e aceita pelo MJRP (`61081bf`). **Fora desta feature:** a forma por pesos (`score`), a antiga TASK-05, que nunca teve uso (a linguagem entregue só ordena); a nota no `plan.md` diz que entra quando uma fonte pedir pesos. **Segue aberta, e a F99 segue `In Progress`:** a TASK-07, com `waiting:: resource` — a reconferência visual passou (`…-visual-parity-recheck-f99-chat.md`, 0 P0 · 0 P1), mas falta gerar uma playlist até o fim com a fonte própria no navegador (Chromium e WebKit) e ver que a guardada não muda ao redefinir a fonte.
+
+## [2026-12-01 10:40] step — F93: o aceite da ADR-0024 marcado e o tech-stack escrito; segue aberta pela chave do Discogs, que é do MJRP
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+**Marcadas com evidência:** o aceite da ADR-0024 pelo MJRP (`5303817`) e a linha dos documentos: com a ADR aceita, `tech-stack.md` diz que o servidor lê `published/site` por REST (a linha do Firebase, com [[ADR-0024]]) e ganha a linha do emulador das regras (`@firebase/rules-unit-testing` 3.0.4). **Segue aberta, e a F93 segue `In Progress`:** a chave `discogsValues` ligada pelo MJRP no console do Firebase (`waiting:: human`, D-02 do lote `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md`): o documento de conteúdo e a variável do serviço são dele.
+
+## [2026-12-01 10:37] step — F92 fechada: a prova e o aceite da ADR-0024 marcados, published/recipes no data-model, o catálogo no arch
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+A F92 (receitas da mistura no CMS) estava na `main` e em produção com três linhas abertas. **Marcadas com evidência:** o aceite da ADR-0024 pelo MJRP (`5303817`, 2026-11-30 20:18); TASK-03, a prova (`reports/evidence/F92/proof.md`, `reports/evidence/F92/panel/browser-proof.txt` 108 de 108, a reconferência do Painel passando com 0 P0 · 0 P1 · 0 P2); a linha dos documentos. **Escrito no fecho:** `data-model.md` § Recipes (`published/recipes`, o que faltava desde a arrumação de 2026-11-30), `arch.md` § As receitas da mistura: o catálogo e o motor único, `behavior.md` `^blend-published-recipes`; o `info-arch.md` já tinha os estados (`034827b`). Spec `Done`; a linha `**Approved**:` diz `not a gate` (o contrato tem `gates: []`). O aceite é do MJRP.
+
+## [2026-12-01 10:36] step — F80: o caixote do celular como o 3D e a caixa mostrada uma vez no primeiro carregamento, nos documentos (UAT-358, UAT-359)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Os dois consertos de hoje da página de entrada, já na `main` e publicados (`e3cdd9e`), descritos nos documentos da F80. **TASK-20** (UAT-358, `b804aab`): a caixa, a legenda e a fileira do celular aparecem uma vez no primeiro carregamento, já com a caixa publicada. **TASK-21** (UAT-359, `ab117c3`): no celular o caixote em CSS é uma caixa de madeira aberta com fundo, chão, laterais e frente, como o 3D do computador. `info-arch.md`: `^splash-v2-css-crate` reescrito para o caixote do celular e o estado novo `^splash-v2-crate-first-load`; a página de leitura gerada de novo. `behavior.md`: `^entry-published-crate` (a caixa publicada, F95), `^entry-crate-first-load` e `^entry-phone-crate`. A spec da F80 segue `Done`; o OK das duas issues é do MJRP.
+
 ## [2026-12-01 10:27] session — V0 orchestrator: the entry page fixed on the computer and the phone, three publishes on 01/12
 
 **Branch:** main

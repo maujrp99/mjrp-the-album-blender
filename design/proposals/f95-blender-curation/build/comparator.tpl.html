@@ -1,0 +1,235 @@
+<title>Curadoria do Blender</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap">
+<style>
+/* Layout: the one question and the recommendation on top, two choices (the name, the place), ONE live page under them,
+   two plain lines on what each choice gives and costs; the rest folded. The site's own world: near-black, the fire,
+   the equalizer, Syne. One dark look on purpose, like the product. */
+:root {
+  --bg: #0a0a0c;
+  --panel: #121216;
+  --surface: #1c1c22;
+  --line: rgba(255, 255, 255, 0.12);
+  --fg: #ffffff;
+  --muted: #b9b9c2;
+  --orange: #f97316;
+  --orange-text: #fb923c;
+  --red: #dc2626;
+  --amber: #fbbf24;
+  --ink: #0b0b0b;
+  --flame: linear-gradient(135deg, var(--orange) 0%, var(--red) 100%);
+  --display: 'Syne', 'Arial Black', system-ui, sans-serif;
+  --text: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: hidden; }
+body { background: var(--bg); color: var(--fg); font: 16px/1.45 var(--text); margin: 0; padding-block: 20px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); -webkit-font-smoothing: antialiased; }
+.page { max-width: 1280px; margin: 0 auto; display: grid; gap: 18px; }
+.page > * { min-width: 0; }
+h1 { font: 800 clamp(23px, 3.4vw, 36px)/1.1 var(--display); letter-spacing: -0.015em; margin: 0; text-wrap: balance; max-width: 26ch; }
+.rec { margin: 10px 0 0; max-width: 64ch; color: var(--fg); }
+.rec b { color: var(--orange-text); }
+.eq { display: flex; gap: 3px; align-items: flex-end; height: 14px; margin-top: 14px; }
+.eq i { width: 4px; border-radius: 1px; background: linear-gradient(0deg, var(--red), var(--orange)); opacity: 0.85; }
+
+.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; }
+.choice { display: grid; gap: 8px; align-content: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.choice legend, .lbl { padding: 0; font: 700 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-text); }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opt { min-height: 48px; padding: 6px 14px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.28); background: var(--panel); color: var(--fg); font: 700 15px/1.2 var(--text); cursor: pointer; text-align: left; display: grid; gap: 2px; align-content: center; }
+.opt small { font: 600 12px/1.2 var(--text); color: var(--muted); }
+.opt:hover { border-color: var(--fg); }
+.opt[aria-pressed="true"] { background: var(--flame); color: var(--ink); border-color: transparent; }
+.opt[aria-pressed="true"] small { color: var(--ink); }
+.opt:disabled { opacity: 0.4; cursor: default; }
+button:focus-visible, summary:focus-visible, a:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.segs { display: flex; flex-wrap: wrap; gap: 10px; }
+.seg { display: inline-flex; padding: 3px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+.seg button { min-height: 40px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: var(--muted); font: 600 14px var(--text); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--surface); color: var(--fg); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
+.now { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font: 800 18px/1.2 var(--display); }
+.tag { font: 700 12px/1 var(--text); padding: 5px 8px; border-radius: 999px; letter-spacing: 0.02em; white-space: nowrap; }
+.tag.rec-tag { background: var(--flame); color: var(--ink); }
+.tag.ref-tag, .tag.mine { border: 1px solid rgba(255, 255, 255, 0.28); color: var(--muted); }
+
+.stagebox { display: grid; justify-items: center; gap: 10px; }
+.screen { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); max-width: 100%; }
+.screen iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; background: var(--bg); }
+.jump { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.28); background: var(--panel); color: var(--fg); font: 700 15px var(--text); cursor: pointer; }
+.jump:hover { border-color: var(--fg); }
+
+.trade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.trade div { border-top: 2px solid var(--orange); padding-top: 10px; min-width: 0; }
+.trade dt { font: 700 13px/1.2 var(--text); letter-spacing: 0.12em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 4px; }
+.trade dd { margin: 0; color: var(--fg); }
+.answer { margin: 0; color: var(--muted); }
+
+.more { display: grid; gap: 8px; max-width: 860px; }
+details { border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+summary { min-height: 48px; display: flex; align-items: center; padding: 0 16px; cursor: pointer; font-weight: 700; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; margin-left: auto; padding-left: 12px; color: var(--orange-text); font-size: 20px; }
+details[open] summary::after { content: '−'; }
+.in { padding: 0 16px 16px; display: grid; gap: 10px; color: var(--muted); }
+.in ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.in b { color: var(--fg); }
+
+@media (max-width: 760px) {
+  .choices, .trade { grid-template-columns: minmax(0, 1fr); }
+  .opt { flex: 1 1 auto; min-height: 44px; padding: 6px 12px; }
+  .opt small { display: none; }
+}
+</style>
+
+<div class="page">
+  <header>
+    <h1>Como a página de entrada diz que os álbuns são uma escolha do Blender?</h1>
+    <p class="rec"><b>Recomendo:</b> «Seleção do Blender» como selo sobre a caixa. Aparece na primeira tela, não pesa na página e não cria prazo para você.</p>
+    <div class="eq" aria-hidden="true" id="eq"></div>
+  </header>
+
+  <div class="choices">
+    <fieldset class="choice">
+      <legend>1 · O nome</legend>
+      <div class="opts" id="names">
+        <button type="button" class="opt" data-name="week" aria-pressed="false">Curadoria da semana<small>com a data da semana</small></button>
+        <button type="button" class="opt" data-name="sel" aria-pressed="true">Seleção do Blender<small>sem prazo</small></button>
+        <button type="button" class="opt" data-name="crate" aria-pressed="false">Na caixa do Blender<small>ideia do agente · com «desde»</small></button>
+      </div>
+    </fieldset>
+    <fieldset class="choice">
+      <legend>2 · Onde aparece</legend>
+      <div class="opts" id="places">
+        <button type="button" class="opt" data-place="seal" aria-pressed="true">Selo sobre a caixa<small>Elevar · evolui o que existe</small></button>
+        <button type="button" class="opt" data-place="band" aria-pressed="false">Faixa própria<small>Transformar · seção nova</small></button>
+        <button type="button" class="opt" data-place="ref" aria-pressed="false">Hoje<small>Referência · sem indicação</small></button>
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="bar">
+    <div class="now" aria-live="polite"><span id="nowName"></span> <span class="tag rec-tag" id="recTag">Recomendada</span><span class="tag ref-tag" id="refTag" hidden>Referência</span><span class="tag mine" id="mineTag" hidden>nome proposto pelo agente</span></div>
+    <div class="segs">
+      <div class="seg" role="group" aria-label="Tamanho da tela">
+        <button type="button" data-dev="phone" aria-pressed="false">Celular</button>
+        <button type="button" data-dev="desk" aria-pressed="false">Computador</button>
+      </div>
+      <div class="seg" role="group" aria-label="Idioma da página">
+        <button type="button" data-lg="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lg="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="stagebox" id="stagebox">
+    <div class="screen" id="screen"><iframe id="frame" title="A página de entrada, viva, com a opção escolhida"></iframe></div>
+    <button type="button" class="jump" id="jump" hidden>Rolar até a faixa</button>
+  </main>
+
+  <dl class="trade" aria-live="polite">
+    <div><dt>O visitante ganha</dt><dd id="gain"></dd></div>
+    <div><dt>Você se compromete</dt><dd id="commit"></dd></div>
+    <div><dt>Custo na página</dt><dd id="cost"></dd></div>
+  </dl>
+  <p class="answer">Para decidir, responda com o nome e o lugar. Exemplo: «Seleção, selo».</p>
+
+  <section class="more" aria-label="Detalhes">
+    <details>
+      <summary>O que é real e o que é exemplo</summary>
+      <div class="in"><ul>
+        <li><b>Real:</b> a página de entrada de hoje, com o código, as capas e os textos dela. Só o selo e a faixa são novos.</li>
+        <li><b>Exemplo:</b> as datas (a semana de 23 a 29 de novembro) e as cinco notas de uma linha na faixa. As notas são opcionais: álbum sem nota aparece sem ela.</li>
+        <li><b>Palavras propostas pelo agente:</b> «Na caixa do Blender», «desde 23 nov», «ver todos», «The Album Blender indica», a frase da faixa e todo o inglês. «Curadoria da semana» é sua; «Seleção do Blender» veio da conversa.</li>
+        <li>Os botões «Ouça no Apple Music» aqui não abrem nada, de propósito.</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>O que conferi e o que não vi</summary>
+      <div class="in"><ul>
+        <li><b>Conferido</b> no Chrome, em 390 e em 1280 de largura, em português e em inglês: as sete telas (hoje, três nomes no selo, três nomes na faixa) abrem, sem erro e sem rolagem para o lado. No computador de teste a caixa apareceu na versão simples, sem o 3D.</li>
+        <li><b>Não vi:</b> um iPhone de verdade, o navegador da Apple, a página sem script e com «reduzir movimento» (o selo e a faixa são texto parado, sem animação).</li>
+      </ul></div>
+    </details>
+    <details>
+      <summary>Perguntas que ficam para depois da escolha</summary>
+      <div class="in"><ul>
+        <li>Quem troca os álbuns e como: hoje é um arquivo no código, trocado por publicação; depois, o painel de conteúdo.</li>
+        <li>Se a troca atrasa (só vale para «da semana»): a data some sozinha depois de sete dias, ou fica?</li>
+        <li>A indicação vale para os 15 álbuns da caixa ou só para uma parte?</li>
+        <li>Só Apple Music no botão, ou também outros serviços?</li>
+      </ul></div>
+    </details>
+  </section>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const $ = (id) => document.getElementById(id);
+const NAMES = { week: 'Curadoria da semana', sel: 'Seleção do Blender', crate: 'Na caixa do Blender' };
+const PLACES = { ref: 'Hoje', seal: 'Selo sobre a caixa', band: 'Faixa própria' };
+const GAIN = {
+  ref: 'Nada novo: a página mostra os álbuns sem dizer de quem é a escolha.',
+  seal: 'Lê na primeira tela, sobre a caixa, que os álbuns são uma escolha do Blender.',
+  band: 'Além do selo, vê os 15 álbuns de uma vez, cada um com o botão do Apple Music e, se houver, uma nota sua.'
+};
+const COMMIT = {
+  week: 'Trocar os álbuns toda semana. Se atrasar, a data fica velha na página.',
+  sel: 'Nenhum prazo: você troca quando quiser.',
+  crate: 'Nenhum prazo; a data só diz quando foi a última troca.'
+};
+const COMMIT_BAND = ' Na faixa, as notas de uma linha são opcionais.';
+const COST = {
+  ref: 'Nenhum.',
+  seal: 'Uma linha de texto sobre a caixa. A página não cresce e não carrega nada a mais.',
+  band: DATA.costBand
+};
+const SIZES = { phone: [390, 760], desk: [1280, 800] };
+const ui = { name: 'sel', place: 'seal', dev: window.innerWidth < 900 ? 'phone' : 'desk', lang: 'pt' };
+
+[5, 9, 6, 12, 8, 14, 7, 10, 5, 11, 6, 9, 13, 7].forEach((h) => { const i = document.createElement('i'); i.style.height = h + 'px'; $('eq').appendChild(i); });
+
+function frameDoc() {
+  const opt = { name: ui.name, place: ui.place, lang: ui.lang };
+  const tail = '<style>' + DATA.css + '</style><scr' + 'ipt>window.__OPT=' + JSON.stringify(opt) + ';window.__CUR_STRINGS=' + JSON.stringify(DATA.strings) + ';</scr' + 'ipt><scr' + 'ipt>' + DATA.js + '</scr' + 'ipt></body>';
+  return DATA.page.replace('</body>', () => tail);
+}
+function fit() {
+  const [w, h] = SIZES[ui.dev];
+  const s = Math.min(1, $('stagebox').clientWidth / w);
+  const scr = $('screen'), f = $('frame');
+  scr.style.width = Math.floor(w * s) + 'px'; scr.style.height = Math.floor(h * s) + 'px';
+  f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = 'scale(' + s + ')';
+}
+function press(sel, attr, value) { document.querySelectorAll(sel).forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute(attr) === value))); }
+function show(reload) {
+  press('[data-name]', 'data-name', ui.name); press('[data-place]', 'data-place', ui.place);
+  press('[data-dev]', 'data-dev', ui.dev); press('[data-lg]', 'data-lg', ui.lang);
+  const ref = ui.place === 'ref';
+  document.querySelectorAll('[data-name]').forEach((b) => { b.disabled = ref; });
+  $('nowName').textContent = ref ? 'A página de hoje' : '«' + NAMES[ui.name] + '» · ' + PLACES[ui.place].toLowerCase();
+  $('recTag').hidden = !(ui.name === 'sel' && ui.place === 'seal');
+  $('refTag').hidden = !ref;
+  $('mineTag').hidden = ref || ui.name !== 'crate';
+  $('jump').hidden = ui.place !== 'band';
+  $('gain').textContent = GAIN[ui.place];
+  $('commit').textContent = ref ? 'Nada.' : COMMIT[ui.name] + (ui.place === 'band' ? COMMIT_BAND : '');
+  $('cost').textContent = COST[ui.place];
+  fit();
+  if (reload) $('frame').srcdoc = frameDoc();
+}
+document.querySelectorAll('[data-name]').forEach((b) => b.addEventListener('click', () => { ui.name = b.dataset.name; show(true); }));
+document.querySelectorAll('[data-place]').forEach((b) => b.addEventListener('click', () => { ui.place = b.dataset.place; show(true); }));
+document.querySelectorAll('[data-dev]').forEach((b) => b.addEventListener('click', () => { ui.dev = b.dataset.dev; show(true); }));
+document.querySelectorAll('[data-lg]').forEach((b) => b.addEventListener('click', () => { ui.lang = b.dataset.lg; show(true); }));
+$('jump').addEventListener('click', () => {
+  const d = $('frame').contentDocument, t = d && d.getElementById('curadoria');
+  if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+window.addEventListener('resize', fit);
+show(true);
+</script>

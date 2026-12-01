@@ -1,0 +1,34 @@
+{
+  "pt": {
+    "name": { "week": "Curadoria da semana", "sel": "Seleção do Blender", "crate": "Na caixa do Blender" },
+    "sealDate": { "week": "23–29 nov", "sel": "", "crate": "desde 23 nov" },
+    "kicker": { "week": "The Album Blender · semana de 23 a 29 de novembro", "sel": "The Album Blender indica", "crate": "The Album Blender · desde 23 de novembro" },
+    "lead": "Os discos da caixa desta página, escolhidos pelo The Album Blender.",
+    "seeAll": "ver todos",
+    "listen": "Ouça no Apple Music",
+    "toast": "No protótipo, este botão não abre nada.",
+    "notes": {
+      "vu-nico": "A capa da banana. Comece por «Venus in Furs».",
+      "dsotm": "Para ouvir de ponta a ponta, sem pular faixa.",
+      "dummy": "Bristol, 1994. Fica melhor à noite.",
+      "mezzanine": "Grave fundo e clima denso do começo ao fim.",
+      "pitty": "Rock brasileiro de 2003 que não envelheceu."
+    }
+  },
+  "en": {
+    "name": { "week": "Picks of the week", "sel": "The Blender's Selection", "crate": "In the Blender's crate" },
+    "sealDate": { "week": "Nov 23–29", "sel": "", "crate": "since Nov 23" },
+    "kicker": { "week": "The Album Blender · week of November 23–29", "sel": "The Album Blender recommends", "crate": "The Album Blender · since November 23" },
+    "lead": "The records in this page's crate, picked by The Album Blender.",
+    "seeAll": "see all",
+    "listen": "Listen on Apple Music",
+    "toast": "In the prototype, this button opens nothing.",
+    "notes": {
+      "vu-nico": "The banana cover. Start with “Venus in Furs”.",
+      "dsotm": "To hear from end to end, no skipping.",
+      "dummy": "Bristol, 1994. Better at night.",
+      "mezzanine": "Deep bass and a dense mood from start to finish.",
+      "pitty": "Brazilian rock from 2003 that has not aged."
+    }
+  }
+}

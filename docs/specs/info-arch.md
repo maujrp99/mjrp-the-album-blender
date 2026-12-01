@@ -190,11 +190,12 @@ Os estados da rodada 1 acima ficam como estão (nenhum requisito aponta para ele
 - **Uma faixa do lado A tocando** (Series, Ranking, Blend, Your shelf). O disco da faixa sobe do caixote, os da frente se inclinam para a frente, dentro do caixote: o primeiro encosta na borda da parede e cada um no anterior, nenhum atravessa a madeira (UAT-289); a legenda troca para ele; o fio acende até essa faixa e o grupo dela respira; o fogo brando. ^splash-v2-track
 - **Virando o disco.** Na seção «Flip the record» o caixote gira com a rolagem, de um lado ao outro; nenhum disco puxado; a meio do giro a rolagem pode parar e o caixote fica onde está. ^splash-v2-flip
 - **Lado B.** O caixote mostra o outro lado (a capa da frente é «To Pimp a Butterfly»); B1 puxa «In the Aeroplane Over the Sea»; B2, o convite, com o fogo forte de novo e as duas chamadas. ^splash-v2-side-b
-- **Antes do 3D, sem WebGL ou no celular.** O caixote em CSS com as mesmas capas: a da faixa sobe, as da frente se inclinam; no FLIP ele troca para o lado B sem girar. O 3D aparece por cima quando desenha o primeiro quadro (computador, com WebGL, sem pedido de menos movimento). ^splash-v2-css-crate
+- **Antes do 3D, sem WebGL ou no celular.** O caixote em CSS com as mesmas capas: a da faixa sobe, as da frente se inclinam; no FLIP ele troca para o lado B sem girar. O 3D aparece por cima quando desenha o primeiro quadro (computador, com WebGL, sem pedido de menos movimento). No celular (abaixo de 900 px) o caixote em CSS é desenhado como o 3D do computador (UAT-359, pedido do MJRP em 2026-12-01): uma caixa de madeira aberta, na diagonal e vista de cima, com fundo, chão, as duas laterais e a frente; os discos todos em pé no mesmo chão, um pouco inclinados para trás, a fileira indo até a parede do fundo, o da frente maior só pela perspectiva; nada sobe em escada. A caixa inteira cabe na cena, com folga em cima, longe da borda direita e fora do botão de pausa, com 10 a 20 discos; o celular fica na primeira faixa e o computador não mudou. ^splash-v2-css-crate
+- **O primeiro carregamento (UAT-358).** Enquanto a caixa que o dono publicou no Painel é lida, as capas do caixote, a legenda (nome, ano, botão do Apple Music) e a fileira de discos do celular ficam escondidas no lugar delas, sem a página se mexer; aparecem uma vez, com o esmaecer de sempre, quando a leitura termina (de qualquer jeito) ou depois de 1,5 s, o que vier antes, já com a caixa publicada. Se a caixa publicada chegar depois de 1,5 s, o conjunto fixo aparece e é trocado depois (o caso raro, lento). Sem script, o leque fixo de sempre; com «reduzir movimento», aparece sem esmaecer; no computador o 3D entra depois e já com a caixa publicada. ^splash-v2-crate-first-load
 - **Movimento reduzido.** Sem three.js, sem animação: o caixote em CSS parado na faixa atual, o fogo num quadro parado, o equalizador em alturas fixas; nenhum botão «Pause motion». A página parece acabada. ^splash-v2-reduced-motion
 - **O movimento que para sozinho.** Dez segundos depois de carregar ou da última rolagem, o fogo e o equalizador param num quadro; o 3D só desenha quando algo muda. «Pause motion» (no fim do fio no computador, sob as chamadas no celular) para tudo; vira «Play motion». ^splash-v2-motion-rest
 - **Sem JavaScript.** Todo o texto e as chamadas; o caixote em CSS parado com as sete capas do lado A, a da frente à vista; o fio aparece sem nada aceso, rotulado na primeira faixa; os discos de cada faixa no celular não aparecem (a legenda e o link do disco da frente ficam). ^splash-v2-no-js
-- **Celular (até 899 px).** Uma coluna; topo com o logotipo e «Sign in»; o caixote em CSS sob a primeira tela; cada faixa abre com o seu disco: a capa, sob ela só o nome do álbum em texto e, sob o elemento visual da história e com a mesma largura dele, o botão «Ouça no Apple Music» / «Listen on Apple Music», o mesmo da legenda do caixote (UAT-285 e UAT-286, 2026-11-23; antes era um link de texto sublinhado); a barra de baixo presa leva o fio (só progresso) e «Open the app». ^splash-v2-phone
+- **Celular (até 899 px).** Desde a F96 (2026-11-23) a página do celular é outra: a abertura com a caixa na diagonal, «Como funciona» com os cinco passos e os álbuns só na fileira «Na caixa do The Album Blender» (os estados em § A página de entrada no celular (F96) e a curadoria (F95) · construído, abaixo). Da v2 ficam a coluna única, o topo com o logotipo e «Entrar», o caixote em CSS (nunca o 3D) e a barra de baixo presa, que leva o fio (só progresso) e os itens do menu. ^splash-v2-phone
 
 #### Rodada 3 · a home com o menu na barra (`splash-menu-{stops,bar,deck}-v1.html`, prévias)
 
@@ -411,6 +412,25 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - shows:: [[#^splash-v2-hero]], [[#^splash-v2-track]], [[#^splash-v2-flip]], [[#^splash-v2-side-b]], [[#^splash-v2-css-crate]], [[#^splash-v2-reduced-motion]], [[#^splash-v2-motion-rest]], [[#^splash-v2-no-js]], [[#^splash-v2-phone]]
 - Mudou em relação à versão anterior: primeira versão aprovada da página de entrada (a v1 e as outras direções da rodada 1 ficam como registro, não aprovadas)
 
+### Página de entrada no celular (F96) · a versão do especialista com a abertura «A sua»
+- Ferramenta: HTML gerado por `design/proposals/f96-phone-home/build/build.mjs` sobre a página real · Referência: comparador https://claude.ai/artifact/Qs64Xut1fuKQ6z1Sf8tjTd · Cópia: design/proposals/f96-phone-home/comparator.html
+- reference_kind:: live
+- reference_path:: design/proposals/f96-phone-home/comparator.html
+- Auditoria: reports/audits/2026-11-23-mjrpalbumblender-v0-f96-phone-home-swipe-ux-audit.md
+- Aprovado por: MJRP em 2026-11-23 15:55 (a escolha) e 18:14 (a prévia no iPhone)
+- Palavras do humano: «escolho a do especialista, mas com essa landing aqui, muito melhor»; depois, sobre a prévia: «perfeito home do cle approvada»
+- Como foi entendido: o corpo da página é o da versão do especialista e a abertura é a da versão dele; um deslize só, o da caixa; a marca de passo «as duas juntas» (linha e faixas) e os rótulos e links em laranja, como ele pediu na prévia
+- shows:: [[#^f96-phone-opening]], [[#^f96-phone-how-it-works]], [[#^f96-phone-crate-row]], [[#^f96-phone-create-opens-app]]
+
+### Curadoria da página de entrada (F95) · o nome «Na caixa do The Album Blender»
+- Ferramenta: HTML gerado por `design/proposals/f95-blender-curation/build/build.mjs` sobre a página real · Referência: comparador https://claude.ai/artifact/FhWNQqENfJUgMtPdnjKDxn · Cópia: design/proposals/f95-blender-curation/comparator.html
+- reference_kind:: live
+- reference_path:: design/proposals/f95-blender-curation/comparator.html
+- Aprovado por: MJRP em 2026-11-23 (o nome) e 2026-11-24 10:11 (a tela em produção)
+- Palavras do humano: «gostei no Na Caixa....Mas colocaria na web "Na caixa do "The Album Blender" e não só blender»; em produção, depois de salvar a Caixa: «funcionou, ficou muito top!!!»
+- Como foi entendido: o nome único, com o produto inteiro; no computador o selo no canto da caixa (a forma leve do protótipo); no celular a fileira da F96. Datas ou notas seguem abertas com ele (F95 TASK-03)
+- shows:: [[#^f95-crate-seal]], [[#^f95-published-crate]], [[#^f96-phone-crate-row]]
+
 ### Home (F79) · Transformar v2
 - Ferramenta: HTML gerado (`design/proposals/f79-home/build/build.py --round2`, a Home real capturada mais `core-v2.js`, `transformar-v2.js` e `transformar-v2.css`) · Referência: comparador https://claude.ai/artifact/AsiVV2i3595LqpLEadm61h · Cópia: design/inception/home-transformar-v2.html
 - reference_kind:: live
@@ -495,6 +515,19 @@ A rodada 1 da F75 é de exploração (nenhum protótipo dela aprovado).
 - Ressalvas: o nome da aba e a cor das fichas foram decididos pela recomendação, revisáveis; as palavras dele valem literais: as seis perguntas, «Tempere!», «Ingredientes já prontos:», «Qual a configuração de playlists? Uma ou mais.»; os P2 abertos da rodada 2 seguem na lista do info-arch.
 - shows:: [[#^f106-panel-rule]], [[#^f106-blend-top]], [[#^f106-blend-bottom]], [[#^f106-blend-base-fixed]], [[#^f106-blend-skip-top]], [[#^f106-blend-start-follows-block]], [[#^f106-blend-seasonings-adjusted]], [[#^f106-blend-no-seasonings]], [[#^f106-blend-ze]], [[#^f106-panel-config-top]], [[#^f106-panel-config-bottom]], [[#^f106-panel-config-ze]], [[#^f106-builder-bottom]], [[#^f106-builder-length]]
 - Mudou em relação à versão anterior: primeira versão aprovada; a v1 (A e B) fica como registro, não aprovada
+
+## A página de entrada no celular (F96) e a curadoria (F95) · construído
+
+Fonte: o protótipo da F96 `design/proposals/f96-phone-home/comparator.html` (três versões e a crítica `reports/audits/2026-11-23-mjrpalbumblender-v0-f96-phone-home-swipe-ux-audit.md`) e o da F95 `design/proposals/f95-blender-curation/comparator.html`; escritos aqui no passo retroativo de 2026-12-01, do que está no ar (`public/splash.html`, `public/splash/`). Wireframes da tela construída: `design/wireframes/f96-phone-entry-v1-opening-phone.png`, `f96-phone-entry-v1-how-it-works-phone.png`, `f96-phone-entry-v1-crate-row-phone.png` e `design/wireframes/f95-curation-v1-crate-desk.png` (produção, 2026-12-01).
+
+### Estados · a página de entrada no celular (F96) e a curadoria (F95)
+
+- **Abertura no celular.** Topo com o logotipo, PT · EN e «Entrar»; o título e a frase laranja; a caixa de álbuns em CSS na diagonal (girada 30 graus, desenhada como o 3D do computador desde a UAT-359), com o botão de pausa no canto; a legenda com o nome do álbum, o ano e «Ouça no Apple Music». Sem botão grande, com ou sem conta (F96 REQ-02). ^f96-phone-opening
+- **«Como funciona».** Um título próprio em laranja e os cinco passos, de «Lado A · 1 — Criar» a «Lado B · 2 — Inventário», cada um na ordem rótulo, título, texto, link e ilustração (o link de «Álbuns» também antes da ilustração, UAT-357); a troca de passo é o rótulo e o link num laranja mais claro, uma linha fina e faixas alternadas de fundo (a superfície `#1c1c22`); uma ilustração por passo, sem capa nem botão do Apple Music; tudo se lê rolando, sem gesto de lado (F96 REQ-03, REQ-04). ^f96-phone-how-it-works
+- **A fileira «Na caixa do The Album Blender».** No fim da página, o único deslize de lado: uma fila que o próprio navegador rola, com a ponta do álbum seguinte à vista; cada álbum com a capa, o nome inteiro (sem corte, UAT-355 e UAT-356) e «Ouça no Apple Music»; as setas «Álbum anterior» e «Próximo álbum» (44 px, com nome para o leitor de tela); nada avança sozinho. Escrita pelo build, lê-se e rola sem script; com uma caixa publicada no Painel, mostra a dele (F96 REQ-04, REQ-05; F95 REQ-01 a REQ-03). ^f96-phone-crate-row
+- **O «Criar» da barra de baixo abre o app.** No celular, para quem não tem conta, o «Criar» da barra presa leva a `/start` em vez de rolar até o passo; os outros itens seguem como antes; no computador o menu não mudou (F96 REQ-06). ^f96-phone-create-opens-app
+- **O selo no computador (F95).** Com o conjunto de álbuns reais, «Na caixa do The Album Blender» («In The Album Blender's crate») aparece num selo no canto da caixa, no lugar do rótulo dos álbuns fictícios (os dois nunca juntos); no celular o nome é o título da fileira (F95 REQ-01, REQ-02). ^f95-crate-seal
+- **A caixa publicada.** A caixa e a fileira mostram os álbuns que o dono escolheu no Painel («Caixa», lado A e lado B); sem nada publicado, com a leitura falhando ou fora da forma, o conjunto fixo; a caixa aparece uma vez no primeiro carregamento (`^splash-v2-crate-first-load`) (F95 REQ-03, REQ-04). ^f95-published-crate
 
 ## Inventário do protótipo
 

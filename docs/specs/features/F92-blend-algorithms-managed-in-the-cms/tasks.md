@@ -1,11 +1,11 @@
 # Tasks — Feature F92: Algoritmos de mistura criados e gerenciados no CMS · Plan: [[plan]]
-**Approved**: pendente
+**Approved**: not a gate (o contrato tem `gates: []`)
 
 ## Pre-Implementation
 - [x] FEITO: conversa com o MJRP: o que são «deep cuts» e «menos ouvidas» (decidido em 2026-11-22: «Sigamos sua recomendação»; as regras estão no REQ-04)
 - [x] FEITO: proposta de arquitetura (`mjrp-designing-architecture`): `design/proposals/f82-cms/architecture-proposal.md` (criar por blocos, um motor, o catálogo), com a crítica separada · evidência: o arquivo na `main`
 - [x] FEITO: rodada de desenho: a seção de receitas do Painel e o construtor, no protótipo aprovado como direção (`design/proposals/f82-cms/prototype.html`) · evidência: o arquivo na `main`
-- [ ] o MJRP aceita a ADR-0024 · waiting:: human — só ele aceita uma ADR da rota dele · action:: ler a ADR-0024 e carimbá-la no commit dele
+- [x] o MJRP aceita a ADR-0024 · evidência: commit `5303817` («accept: ADR-0024 aceita pelo MJRP», 2026-11-30 20:18; a emenda ADR-0025 em `61081bf`)
 - [x] o MJRP publica as regras que fecham a escrita de convidados em `spotify_enrichment/` · waiting:: human — `firestore.rules` é dele e nenhum pipeline o publica (constituição V.5) · action:: publicar as regras no console do Firebase, depois de a TASK-09 passar · evidência: `docs/log.md` de 2026-11-24 10:44 (o MJRP publicou as regras: só o administrador grava a popularidade do Spotify)
 - [x] o MJRP põe a F92 na «Priorizada» (depois do CMS, F82) · evidência: commit carimbado `51856f8` (2026-11-23, «Ordem: F87 > F90 > F91 > F92 > F93 > F94»)
 
@@ -30,7 +30,7 @@
 - [x] TASK-14 a prévia do construtor numa série de exemplo (REQ-14): vários álbuns, por álbum o que entra, é pulado ou fica fora, e o total da playlist (faixas, duração) · implements:: REQ-14 — feito: a prévia numa série de exemplo de três álbuns, por álbum e com a playlist que sai, pelo motor único
 
 ## Verification
-- [ ] TASK-03 a prova: a equivalência das «Top N», os limites, as duas receitas novas na amostra fixa, uma playlist guardada que não muda ao esconder ou redefinir uma receita, e no navegador a tela de Blend com receitas escondidas, reordenadas e a recomendada trocada, a 1440 e 393 px · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-09 · model:: sonnet
+- [x] TASK-03 a prova: a equivalência das «Top N», os limites, as duas receitas novas na amostra fixa, uma playlist guardada que não muda ao esconder ou redefinir uma receita, e no navegador a tela de Blend com receitas escondidas, reordenadas e a recomendada trocada, a 1440 e 393 px · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-09 · model:: sonnet · rounds:: 2 · evidência: `reports/evidence/F92/proof.md` (a equivalência das três «Top N» com a forma em blocos, 9 casos; os limites recusados; «Deep cuts» e «As menos ouvidas» na amostra fixa; navegador 14 de 14 a 1440 e 393 px), `reports/evidence/F92/panel/browser-proof.txt` (108 de 108, Chromium e WebKit a 1280 e 390 px: receitas escondidas, reordenadas e a recomendada trocada no Painel e na tela de Blend), `test/algorithms/blockRecipes.test.js` («keeps the recipe id on the playlists, so a saved playlist names its recipe»); reconferências `reports/audits/2026-11-24-mjrpalbumblender-v0-visual-parity-recheck-f92-panel-2.md` (passa, 0 P0 · 0 P1 · 0 P2). Não provado: uma mistura no navegador com álbuns de verdade (a Apple bloqueada na prova)
 
 ## Documentation
-- [ ] `docs/specs/behavior.md` (a tela de Blend configurável e as receitas), `data-model.md` (`published/recipes`), `info-arch.md`, `arch.md` (o catálogo e o motor único)
+- [x] `docs/specs/behavior.md` (`^blend-published-recipes`), `data-model.md` (`published/recipes`), `arch.md` (§ As receitas da mistura: o catálogo e o motor único), escritos no fecho de 2026-12-01; `info-arch.md` já trazia a tela de Blend, a seção do Painel e o construtor (commit `034827b`, os estados RCP)

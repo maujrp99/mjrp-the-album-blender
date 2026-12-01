@@ -7,4 +7,4 @@
 - [x] TASK-02 lint e tipos (0 erros) · implements:: REQ-01, a suíte inteira (490 arquivos, 6763 testes) e o orçamento de peso no build de publicação (dentro, sem mudar os tetos: 208.268 B no script principal, teto 208.422 B) · mudança pequena, sem juiz, pela palavra permanente do MJRP para mudanças pequenas
 
 ## Documentation
-- [ ] TASK-03 o passo retroativo da via rápida · implements:: REQ-01, antes do fecho da feature: spec, plan e tasks no molde do SDD e a tela descrita em `docs/specs/info-arch.md` (a variação B só existe no chat) · depois do OK do MJRP na tela
+- [ ] TASK-03 o passo retroativo da via rápida · implements:: REQ-01, antes do fecho da feature: spec, plan e tasks no molde do SDD e a tela descrita em `docs/specs/info-arch.md` (a variação B só existe no chat) · depois do OK do MJRP na tela · waiting:: human — a tela mudou e não há wireframe nem protótipo dela (a variação escolhida só existe no chat); a tela pede conta e dados, e o MJRP a julgou pelo Touch ID no merge · action:: o MJRP diz se dispensa o wireframe (`**Prototype**: none — MJRP`) ou pede a captura; depois, o molde, o info-arch e a S-74
