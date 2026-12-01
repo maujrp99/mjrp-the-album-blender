@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 21:01] step — F109 born on main: reorder the albums when editing a series
+**Branch:** main
+
+MJRP, with a print of «Editar série»: «na tela de editar série não consigo alterar a ordem, deveria poder alterar a ordem dos álbuns também». Fast lane; waits for him to put it in «Priorizada» (the priority gate), like F107.
+
 ## [2026-11-30 20:46] step — budget re-measured after the «Tempere!» gate and the Black Rose fix met on main
 **Branch:** main
 
