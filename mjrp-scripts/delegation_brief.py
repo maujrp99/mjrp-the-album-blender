@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """delegation_brief.py - the brief of a delegated session, generated (F295, S-245, orchestrator rule 40).
 
 Born from an incident (ADR-0002 asks for one): the orchestrator wrote each brief by hand and each time left something out - the move on the board as the

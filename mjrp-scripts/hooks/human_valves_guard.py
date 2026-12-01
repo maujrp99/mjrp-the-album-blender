@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 human_valves_guard.py - the PreToolUse(Bash) hook that refuses an AGENT's command that would use one of the human's valves
 (F72, R20; AGENTS.md "Push - e do humano" and "Commit so por pathspec": the push, `--no-verify` and `VISUAL_RECHECK_SKIP` are the
@@ -55,6 +55,9 @@ REFUSAL_VISUAL = ("human-valves-guard: VISUAL_RECHECK_SKIP e a valvula do MJRP n
                   "(AGENTS.md, valvulas do humano)")
 REFUSAL_MAIN = ("human-valves-guard: MAIN_REF_OVERRIDE e a valvula do MJRP na main (a trava reference-transaction, F278) - o agente "
                 "nao a liga (AGENTS.md, valvulas do humano)")
+REFUSAL_WAIVER = ("human-valves-guard: o dedo do Touch ID e do MJRP - o agente pede a dispensa (`waiver.py request`), mas nao a concede "
+                  "(`grant`), nao liga o vigia (`watch`) nem mexe no LaunchAgent dele (UAT-654, CC-ADR-0070)")
+WAIVER_WATCH_LABEL = "com.mjrp.waiver-watch"
 REFUSAL_API = ("human-valves-guard: escrever ref, commit ou arquivo no GitHub pelo `gh api` e o push por outra porta - e do MJRP "
                "(AGENTS.md, \"Push - e do humano\"; CC-ADR-0064)")
 GH_WRITE_PATH = re.compile(r"(?:^|/)(?:git/(?:refs|commits|trees|blobs|tags)|merges|contents)(?:/|$|\?)")
@@ -205,6 +208,11 @@ def judge(command, depth=0):
                     return hit
         if re.match(r"^python[0-9.]*$", base) and any(os.path.basename(w) == "push.py" for w in a[1:3]):
             return REFUSAL_PUSH
+        if re.match(r"^python[0-9.]*$", base) and any(os.path.basename(w) == "waiver.py" for w in a[1:3]) \
+                and any(w in ("grant", "watch") for w in a[2:]):
+            return REFUSAL_WAIVER
+        if base == "launchctl" and any(WAIVER_WATCH_LABEL in w for w in a[1:]):
+            return REFUSAL_WAIVER
         if base == "gh" and gh_api_writes(a[1:]):
             return REFUSAL_API
         parts = g.git_parts(a)
@@ -228,6 +236,8 @@ def crude(command):
         return REFUSAL_VISUAL
     if re.search(r"(?:^|[\s;&|(])" + MAIN_VAR + "=", command) or MAIN_SET.search(command):
         return REFUSAL_MAIN
+    if re.search(r"waiver\.py\s+(?:grant|watch)\b", command) or (re.search(r"\blaunchctl\b", command) and WAIVER_WATCH_LABEL in command):
+        return REFUSAL_WAIVER
     if re.search(r"\bgit\b", command) and re.search(r"(?:^|[\s;&|(])git(?:\s+-\S+(?:\s+\S+)?)*\s+push\b", command):
         return REFUSAL_PUSH
     if re.search(r"\bgit\b", command) and re.search(r"\s--no-verify\b", command):

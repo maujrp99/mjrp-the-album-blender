@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _p256.py - ECDSA P-256 / SHA-256 verification in pure Python (F385, CC-ADR-0070). The waiver's signature is checked HERE, not by an installed
 program: a program in the account folder can be swapped by anyone in the same user, this file is versioned and read from the checkout.

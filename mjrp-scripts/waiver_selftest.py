@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 waiver_selftest.py - the MJRP's waiver (F385, CC-ADR-0070), gate by gate: no waiver refuses as before; a valid one passes once and is
 logged; expired, spent, of another gate, of another command, of another HEAD, or with a signature that does not check, refuses.
@@ -206,6 +206,127 @@ def main():
         stub.write_text(f"import sys; sys.exit({answer})\n", encoding="utf-8")
         r = subprocess.run(["git", "update-ref", "refs/heads/main", first], cwd=repo, capture_output=True, text=True, env=env, check=False)
         check(f"reference-transaction: {'com' if want else 'sem'} dispensa {'passa' if want else 'recusa'}", (r.returncode == 0) == want)
+
+    # --- UAT-654: the watcher puts his finger dialog up by itself, once per request
+    shown = []
+
+    def ok_sign(reason, data):
+        shown.append(reason)
+        return fake_sign(reason, data)
+
+    def no_sign(reason, data):
+        shown.append(reason)
+        return 2, "denied"
+    for path in list((waiver.home() / "pending").glob("*.json")):
+        path.unlink()
+    check("sem pedido, o vigia não mostra nada", waiver.watch_once(sign=ok_sign) == [] and shown == [])
+    w1 = waiver.request(["human-valves"], "contorne", command="echo um", now=5000)
+    w2 = waiver.request(["human-valves"], "contorne", command="echo dois", now=5001)
+    w_old = waiver.request(["human-valves"], "velho", command="echo velho", now=10)
+    done = waiver.watch_once(sign=ok_sign, now=5002, one=True)
+    check("um diálogo por vez, o mais antigo vigente primeiro (o vencido é pulado)", done == [w1["id"]] and len(shown) == 1 and "echo um" in shown[0])
+    check("dedo: a dispensa é gravada como o grant grava", (waiver.home() / "granted" / f"{w1['id']}.json").exists()
+          and not (waiver.home() / "pending" / f"{w1['id']}.json").exists())
+    check("a dispensa do vigia vale", waiver.passes("human-valves", command="echo um", now=5003) == w1["id"])
+    check("pedido vencido não é mostrado nem gravado", not (waiver.home() / "granted" / f"{w_old['id']}.json").exists()
+          and all("echo velho" not in r for r in shown))
+    shown.clear()
+    done = waiver.watch_once(sign=no_sign, now=5004)
+    check("recusado: mostrado uma vez, nada gravado", done == [w2["id"]] and len(shown) == 1
+          and not (waiver.home() / "granted" / f"{w2['id']}.json").exists())
+    check("recusado fica registrado como recusado", (waiver.home() / "declined" / f"{w2['id']}.json").exists())
+    shown.clear()
+    check("recusado não abre o diálogo de novo", waiver.watch_once(sign=ok_sign, now=5005) == [] and shown == [])
+    w3 = waiver.request(["human-valves"], "contorne", command="echo dois", now=5006)
+    check("um pedido novo é o jeito de pedir de novo", waiver.watch_once(sign=ok_sign, now=5007) == [w3["id"]])
+    check("o vigia nunca grava dispensa sem a assinatura", waiver.watch_once(sign=no_sign, now=5008) == [])
+    waiver.beat(now=9000)
+    check("batimento recente: o vigia está de pé", waiver.watcher_alive(now=9010))
+    check("batimento velho: o vigia não está de pé", not waiver.watcher_alive(now=9100))
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        waiver.main(["request", "--gate", "human-valves", "--why", "x", "--command", "echo z"])
+    check("sem vigia, o request imprime o grant de reserva", "waiver.py grant" in out.getvalue())
+
+    # --- UAT-654 recheck: the dialog shows what the signature authorizes, and the dialogs are bounded
+    for path in list((waiver.home() / "pending").glob("*.json")):
+        path.unlink()
+    shown.clear()
+    forged = waiver.request(["human-valves"], "contorne", command="ls", now=7000)
+    rec_path = waiver.home() / "pending" / f"{forged['id']}.json"
+    rec = json.loads(rec_path.read_text(encoding="utf-8"))
+    rec["scope"]["command_sha256"] = waiver.command_sha("rm -rf /")      # shown «ls», authorizes another command
+    rec_path.write_text(json.dumps(rec), encoding="utf-8")
+    try:
+        waiver.grant(forged["id"], sign=ok_sign, now=7001)
+        check("pedido com hash diferente do comando mostrado: grant recusa", False)
+    except waiver.NoWaiver:
+        check("pedido com hash diferente do comando mostrado: grant recusa", not shown)
+    check("o vigia não abre diálogo para ele", waiver.watch_once(sign=ok_sign, now=7002) == [forged["id"]] and not shown
+          and not (waiver.home() / "granted" / f"{forged['id']}.json").exists())
+    signed = waiver.request(["human-valves"], "contorne", command="ls", now=7003)
+    waiver.grant(signed["id"], sign=fake_sign, now=7004)
+    gp = waiver.home() / "granted" / f"{signed['id']}.json"
+    grec = json.loads(gp.read_text(encoding="utf-8"))
+    grec["payload"]["scope"]["command_sha256"] = waiver.command_sha("rm -rf /")
+    grec["signature"] = fake_sign("", waiver.canonical(grec["payload"]))[1]
+    gp.write_text(json.dumps(grec), encoding="utf-8")
+    check("dispensa cujo hash não é o do comando assinado recusa",
+          waiver.passes("human-valves", command="rm -rf /", now=7005) is None)
+
+    for path in list((waiver.home() / "pending").glob("*.json")):
+        path.unlink()
+    cap = []
+    for i in range(waiver.MAX_PENDING + 2):
+        try:
+            cap.append(waiver.request(["human-valves"], "x", command=f"echo c{i}", now=8000 + i))
+        except waiver.NoWaiver:
+            break
+    check("teto de pedidos abertos: o excedente é recusado", len(cap) == waiver.MAX_PENDING)
+    try:
+        waiver.request(["human-valves"], "x" * (waiver.MAX_WHY + 1), command="echo longo")
+        check("why longo demais recusa", False)
+    except waiver.NoWaiver:
+        check("why longo demais recusa", True)
+    try:
+        waiver.request(["human-valves"], "linha1\nlinha2", command="echo quebra")
+        check("why com quebra de linha recusa", False)
+    except waiver.NoWaiver:
+        check("why com quebra de linha recusa", True)
+    for path in list((waiver.home() / "pending").glob("*.json")):
+        path.unlink()
+    fut = waiver.request(["human-valves"], "x", command="echo futuro", now=9_000_000)
+    shown.clear()
+    check("asked no futuro nunca é mostrado", waiver.watch_once(sign=ok_sign, now=9_000) == [] and not shown)
+    for path in list((waiver.home() / "pending").glob("*.json")):
+        path.unlink()
+    for d in ("presented", "declined", "granted"):
+        for path in list((waiver.home() / d).glob("*.json")) if (waiver.home() / d).is_dir() else []:
+            path.unlink()
+    (waiver.home() / "dialogs.json").unlink(missing_ok=True)
+    t0 = 20_000
+    shown.clear()
+    for i in range(waiver.MAX_DIALOGS_PER_HOUR + 2):
+        waiver.request(["human-valves"], "x", command=f"echo h{i}", now=t0 + i)
+        waiver.watch_once(sign=no_sign, now=t0 + i + 1)
+    check("teto de diálogos por hora", len(shown) == waiver.MAX_DIALOGS_PER_HOUR)
+    d = waiver.request(["human-valves"], "x", command="echo reabrir", now=t0 + 3700)
+    shown.clear()
+    waiver.watch_once(sign=no_sign, now=t0 + 3701)          # an hour later it is shown, and declined
+    check("passada a hora, mostra de novo", len(shown) == 1 and (waiver.home() / "declined" / f"{d['id']}.json").exists())
+    # a declined request put back in pending/ with the presented marker deleted must not pop again
+    rec = json.loads((waiver.home() / "declined" / f"{d['id']}.json").read_text(encoding="utf-8"))
+    for k in ("closed", "closed_why"):
+        rec.pop(k, None)
+    (waiver.home() / "presented" / f"{d['id']}.json").unlink(missing_ok=True)
+    (waiver.home() / "pending" / f"{d['id']}.json").write_text(json.dumps(rec), encoding="utf-8")
+    shown.clear()
+    waiver.watch_once(sign=ok_sign, now=t0 + 3702)
+    check("recusado devolvido ao pending sem o marcador não reabre", not shown)
+
+    lock_a = waiver.watcher_lock()
+    check("o primeiro vigia pega a trava", lock_a is not None)
+    check("um segundo vigia não pega a trava", waiver.watcher_lock() is None)
 
     if FAILS:
         print(f"\n{len(FAILS)} falha(s)")

@@ -1,5 +1,5 @@
 #!/bin/sh
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 # post-commit - F67 (S-168): the pre-commit writes the derived statuses into the commit. After a `git commit -- <paths>` git
 # commits a temporary index, and the real one keeps the old blobs of the files it wrote: `git status` would show the derived
 # status as a change to undo. status_sync.py --post-commit aligns those entries with HEAD - only where the real index held

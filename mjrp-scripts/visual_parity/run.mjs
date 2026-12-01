@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+// cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 // The visual parity sensor of a project: the approved prototype against the product, same screen, same state, same
 // conditions — exit 0 parity, 1 a real P0/P1 divergence, 2 not evaluable (no config, no Playwright, no facts).
 //

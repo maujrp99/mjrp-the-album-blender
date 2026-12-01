@@ -7,7 +7,7 @@ status: firme
 atualizado: 2026-10-09
 fontes: [agentic-lab-claude-code-hooks-explained, don-woodlock-what-is-harness-engineering, quintanilha-o-que-e-harness, austin-marchese-karpathy-method, pasquadev-harness-e-loop-engineering, fernanda-kipper-harness-alem-do-claude-md]
 ---
-<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 49ee0ed03 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 Um **hook** é um evento que dispara um script: **o evento responde *quando* o código roda; o
