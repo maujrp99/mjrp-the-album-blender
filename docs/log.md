@@ -3,6 +3,16 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 21:12] step — F80 · UAT-237 and UAT-351 set fixed, with the browser proof on the built site
+
+**Branch:** claude/f80-fix-uat-237
+
+- **Closes:** UAT-237 `fixed (F80: d8ed745 · …)` and UAT-351 `fixed (F80: 03884db · …)` in `docs/specs/uat.md`, each with its test and its evidence; both are on the agent track: an independent recheck closes them, not this session.
+- **Proof:** `reports/evidence/F80/css-crate-leaning/` — `proof.mjs` (Playwright on the publication-shaped build, `?nogl` and «reduce motion», 1280, 1440, 1920, 1280×640, 900 and the phone at 390; Apple's and Spotify's hosts and every other scheme aborted, production Firebase aborted, nothing clicked), `results-main.txt` (30 failing checks: the leaning records 74 to 89 px beside the board), `results-branch.txt` (none), nine before/after sheets, the two red unit runs.
+- **The deploy's checks, without deploying** (`checks-branch.txt`): typecheck and lint clean, 6772 unit tests green, the build made. The fix adds 0 B to the main script. `scripts/bundle-budget.json` is not touched: this branch was cut before main re-measured its ceilings (23d8e13), and against main's new ceilings the build is inside.
+- **What changed to the eye, besides the defect:** with the records in front leaning less, they hide a little more of the lifted cover's foot than the 38 degrees did (about a third of it at 1280, against a sixth); the caption under the crate names the album.
+- **Docs:** F80's `tasks.md` gained TASK-16. `doctor.py` is red on this branch as on main (8 errors, none about these files: the local CLAUDE.md, the admin kit sensor, `MEMORY.md` `## Now`, older log titles, `board_states`, three conform items).
+
 ## [2026-11-30 21:00] step — F80 · UAT-351: the lifted record of the CSS crate is no longer cut by the one behind it
 
 **Branch:** claude/f80-fix-uat-237
