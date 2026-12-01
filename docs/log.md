@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 23:05] review — F80 · independent recheck of the fix of UAT-352 (the CSS crate's lifted cover): pass, UAT-352 closed, UAT-353 opened
+
+**Branch:** claude/f80-fix-uat-352
+
+- **Report:** `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-uat352.md` — verdict `pass`, 0 P0 · 0 P1 · 1 P2; evidence and the judge's own script in `reports/evidence/F80/recheck-uat352/` (`judge352.mjs` counts what the browser paints; `measures.txt`).
+- **UAT-352 closed** (`recheck independente` in `docs/specs/uat.md`): at 1280 x 800 the records in front hide 0.3% to 2.6% of the lifted cover (33.6% to 36% on main at 098dfa6), «DUMMY» reads whole; 5.5% or less at 900, 1024, 1100, 1366, 1440 and 1920, with `?nogl` and with «reduce motion».
+- **UAT-237 and UAT-351 hold:** nothing of a leaning record beside or under the front board at any width, still or moving (the detector checked against the old pose); no record over the lifted cover on the still screen. The phone at 390 is the same as main, record by record; the 3D crate is untouched; no sideways scroll, no page error; `test/splash/splash.test.js` 32 of 32.
+- **UAT-353 opened** (P2, `fixing (F80)`, agent track): with motion on (`?nogl` without «reduce motion»), arriving at «Álbuns» and at «Inventário» the neighbouring record crosses the rising cover for about 0.1 s (up to 44% of the cover at 90 ms of the 700 ms move); 0 on main. New with this fix (the 38 degrees of `CSS_LEAN`).
+- **Caveats, no issue opened (the MJRP's eye):** on a short window (1280 x 640) the scene cuts 85 to 90 px off the lifted cover's top (73 to 77 px on main) and the records in front hide up to 16.6% of what is left; at 1280 x 800 and 1366 x 768 the tag «Na caixa do The Album Blender» sits on the cover's top-left corner (at 1366 x 768 it already did on main); at 900 and at 1920 the leaning records are almost wholly behind the wider board, so the lifted cover floats over a crate that looks empty in front. The fix's unit test measures the hidden share by area on a model; it does not see the scene's cut, the tag, nor the move.
+- **Not checked:** Safari, Firefox and a Chrome with a real video card; English; a crate published with another number of records; the project's visual sensor (the approved prototype's CSS crate is the one before the diagonal turn). The pass took about 30 minutes, over the skill's ceiling: the request covered eight widths, two modes, the move and the 3D crate.
+
 ## [2026-11-30 22:33] step — F80 · UAT-352 set fixed, with the browser proof on the built site
 
 **Branch:** claude/f80-fix-uat-352
