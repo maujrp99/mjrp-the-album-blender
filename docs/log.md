@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:42] step — F100 e F101 seguem abertas: o que falta declarado (UAT-339 do MJRP; UAT-338, UAT-347 e UAT-348 sem conserto)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Conferido na `main` (2026-12-01): as quatro issues que seguram as duas features seguem em `fixing`, sem commit de conserto. **F100** fica `In Progress`: a TASK-06 ganhou `waiting:: human` — a UAT-339 pede a decisão do MJRP sobre as cinco partes de fora do protótipo; a UAT-338 (P2 do juiz), a spec e o plano no molde são trabalho de agente que vem junto. **F101** fica `In Progress`: a TASK-04 ganhou `waiting:: item` (UAT-347) — a reconferência reprovou por dois P2, a UAT-347 e a UAT-348, que precisam do conserto e da segunda passada.
+
 ## [2026-12-01 10:41] step — F99: o aceite da ADR-0025 marcado, a forma por pesos fora da feature; segue aberta pela prova de ponta a ponta
 **Branch:** wip/close-features-batch-2-2026-12-01
 
