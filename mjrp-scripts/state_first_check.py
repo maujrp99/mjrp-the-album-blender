@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """state_first_check.py - «o estado primeiro» (F295, S-245, orchestrator rule 39): no write in a feature's worktree while its card is not «Em andamento».
 
 Born from an incident (ADR-0002 asks for one): the orchestrator delegated sessions without telling them to mark the state, and the board kept
@@ -73,6 +73,104 @@ def result_text(tool, ti, current):
     return text
 
 
+PROJECT_DOC = re.compile(r"^(?:apps/[^/]+/)?docs/(?:specs/prd|log)\.md$")                        # UAT-655: the PRD and the project's log, anchored
+REQ_NODE = re.compile(r"^(?:apps/[^/]+/)?docs/specs/requirements/[^/]+/(S-\d+)-[^/]+\.md$", re.I)  # a requirement node, one folder under requirements/
+UNDELIVERED = {"backlog", "draft", "prioritized"}                                                # a node still not delivered: the sketch may write it
+
+
+def _clean_front(text):
+    """The front matter dict read by the graph's own reader (`_fm`), or None when the guard cannot trust it (UAT-655 recheck 2: two parsers): no block the graph takes, a
+    line of dashes other than a plain `---` inside it, or any key (quoted or not, any case, any spacing, any indent) more than once."""
+    import _fm
+    raw, _body = _fm.split(text)
+    if raw is None or any(re.match(r"^\s*-{3,}\s*$", ln) for ln in raw.splitlines()):
+        return None
+    keys = [k.lower() for k in re.findall(r"^[ \t]*[\"']?([A-Za-z][\w-]*)[\"']?[ \t]*:", raw, re.M)]
+    if len(keys) != len(set(keys)):
+        return None
+    data, _ = _fm.parse_with_body(text)
+    return data if isinstance(data, dict) else None
+
+
+def _fm_status(body):
+    """The ONE status of a node or spec as the graph reads it, lower-cased; None when the front matter is not clean (see `_clean_front`) or has no status."""
+    data = _clean_front(body)
+    st = data.get("status") if data else None
+    return str(st).strip().lower() if st is not None else None
+
+
+def _imports(spec_text):
+    """The requirement ids a spec imports: what the graph's reader sees plus, to be safe, any `imports` key the raw block shows in any spelling (quoted, indented, CRLF)."""
+    import _fm
+    data, _ = _fm.parse_with_body(spec_text or "")
+    found = {i.upper() for i in re.findall(r"S-\d+", str(data.get("imports", "")) if isinstance(data, dict) else "")}
+    raw = _fm.split(spec_text or "")[0] or ""
+    hit = re.search(r"^[ \t]*[\"']?imports[\"']?[ \t]*:(.*(?:\r?\n[ \t]*-.*)*)", raw, re.M | re.I)
+    if hit:
+        found |= {i.upper() for i in re.findall(r"S-\d+", hit.group(1))}
+    return found
+
+
+def _sketch_extra(top, rel, tool, ti, feature, folder, spec_text, current):
+    """UAT-655: the sketch also writes the requirement it creates or imports, the PRD and the log. A node keeps its status (never moves forward: that is the MJRP's), a new one is born
+    Backlog/Draft/Prioritized with an id nobody has, and an import unlocks only a node no other open feature imports."""
+    if PROJECT_DOC.match(rel):
+        return feature
+    node = REQ_NODE.match(rel)
+    if not node:
+        return None
+    text = result_text(tool, ti, current)
+    if text is None:
+        return None
+    new_st = _fm_status(text)
+    if new_st not in UNDELIVERED:
+        return None
+    nid = node.group(1).upper()
+    prefix = rel.split("docs/", 1)[0]
+    if current:
+        if nid not in _imports(spec_text) or _fm_status(current) != new_st:
+            return None                                  # not imported by the spec, or a status move
+        for other in (Path(top) / prefix / "docs/specs/features").glob("F*/spec.md"):
+            if other.parent == folder:
+                continue
+            try:
+                body = other.read_text(encoding="utf-8")
+            except (OSError, UnicodeDecodeError):
+                continue
+            if nid in _imports(body) and _fm_status(body) not in ("done", "accepted", "cancelled"):
+                return None                              # another open feature imports it: the node is its own
+    else:
+        data = _clean_front(text) or {}
+        if str(data.get("id", "")).strip().upper() != nid:
+            return None                                  # the id the graph reads is not the file's own
+        if any(Path(top, prefix, "docs/specs/requirements").glob(f"*/{nid}-*.md")) or any(Path(top, prefix, "docs/specs/requirements").glob(f"*/{nid.lower()}-*.md")):
+            return None                                  # the id already exists elsewhere
+    return feature
+
+
+def _sketch_outside(top, rel, tool, ti):
+    """The sketch's writes outside the feature's folder (UAT-655): judged against the spec of the feature the branch carries, which must be a Draft with no closed task."""
+    if not (PROJECT_DOC.match(rel) or REQ_NODE.match(rel)):
+        return None
+    import board_move as bm
+    branch = _git(top, "symbolic-ref", "--short", "-q", "HEAD") or ""
+    prefix = rel.split("docs/", 1)[0]
+    for item in bm.branch_features(branch):
+        for folder in (Path(top) / prefix / "docs/specs/features").glob(f"{item.upper()}-*"):
+            try:
+                spec_text = (folder / "spec.md").read_text(encoding="utf-8")
+                target = Path(top) / rel
+                current = target.read_text(encoding="utf-8") if target.is_file() else ""
+                tasks = (folder / "tasks.md").read_text(encoding="utf-8") if (folder / "tasks.md").is_file() else ""
+            except (OSError, UnicodeDecodeError):
+                return None
+            st = STATUS_LINE.search(spec_text)
+            if not (st and st.group(1).strip("\"' ").lower() == "draft") or CLOSED_TASK.search(tasks):
+                return None
+            return _sketch_extra(top, rel, tool, ti, item.upper(), folder, spec_text, current)
+    return None
+
+
 def is_sketch_write(top, path, tool, ti):
     """UAT-653: «feature nova nasce na main»: the SKETCH of a feature (the spec, plan and tasks `new_feature.py` writes, still `status: Draft`) is written
     before the card is «Em andamento» and before the «Priorizada». The judge reads the file AS IT WOULD BE LEFT (the edit applied to the current text), and it
@@ -85,7 +183,7 @@ def is_sketch_write(top, path, tool, ti):
         return None
     hit = SKETCH_FILE.search(rel)
     if not hit:
-        return None
+        return _sketch_outside(top, rel, tool, ti)
     target = Path(top) / rel
     try:
         current = target.read_text(encoding="utf-8") if target.is_file() else ""

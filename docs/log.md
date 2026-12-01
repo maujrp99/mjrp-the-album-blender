@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 23:13] step — kernel refreshed again from the harness main (UAT-655, UAT-656)
+**Branch:** main
+
+The harness orchestrator asked for another refresh: the draft of a feature outside «Priorizada» now writes its story, PRD embed and log entry (UAT-655); a status-only change on an out-of-template story no longer fails the commit (UAT-656). The refresh staged its files but its commit was held by an orphan `.git/index.lock` from 22:51 (no git writer alive; renamed to `*.orphan-20261130`, not deleted).
+
 ## [2026-11-30 22:25] step — main ceiling to 208,575 B (measured 208,425 + 150)
 **Branch:** main
 
