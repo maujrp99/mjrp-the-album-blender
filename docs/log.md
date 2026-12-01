@@ -3,6 +3,20 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:32] session — UAT sweep closed: 26 rows to fixed, 48 stay with a dated note
+
+**Branch:** wip/uat-sweep-2026-12-01
+
+**Executive Summary.** All 74 UAT rows that were `open` (61) or `fixing` (13) on `main` 760ed1b were checked against the code, the tests and, where visible without signing in, production e3cdd9e. 26 were already fixed by later features and are now `fixed (<feature>: <commit> · <evidence>)` (bf871c6); the other 48 keep their status with a «Conferido 2026-12-01:» part saying what is missing (8f93f3a). Nothing of the product changed; no OK do humano written; nothing pushed or published.
+
+**Decisions.** None of the MJRP's. The work lives on `wip/uat-sweep-2026-12-01`, not on the `claude/uat-sweep-2026-12-01` the orchestrator named: the commit hook refuses a `claude/` branch without a feature number (branch-convention@2, UAT-411), and `wip/` is the prefix it lets through for work with no feature.
+
+**Next Session.** For the integrator: merge `wip/uat-sweep-2026-12-01` (records only: `docs/specs/uat.md`, `docs/log.md`, `reports/evidence/uat-sweep-2026-12-01/`); `claude/f101-fix-uat-347-348` touches UAT-347/348 at the same time, its status wins over the note written here; `MEMORY.md ## Now` was not updated by this subagent (the doctor's F1 asks for it after these log entries). Real defects confirmed today, for the fast lane: UAT-243 (empty filters count as active), UAT-202 (CI red on a timing test). Not checked: the app screens (they sign every visitor in on the production Firebase).
+
+**Key Data.** Doctor before the first commit: VERMELHO, 8 errors, all from before this branch (CLAUDE.md, the admin kit sensor, log format, board_states, feature shapes) plus F1 (the ## Now behind the log). Targeted tests: 41 files / 565 passed; 11 of 12 files green (the twelfth, `test/shell/Language.test.tsx`, fails here and passes on CI).
+
+Session: claude-code:claude/uat-sweep-2026-12-01 (a4125b325cf53bff1, subagente do orquestrador do V0)
+
 ## [2026-12-01 11:31] review — UAT sweep: the 48 rows that stay open or fixing, each with a dated note of what is missing
 
 **Branch:** wip/uat-sweep-2026-12-01
