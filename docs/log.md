@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 01:30] decision — F80: consertar tudo da página de entrada e pôr na prévia, conferindo o celular
+**Branch:** main
+
+O conserto da UAT-353 está no ramo `claude/f80-fix-uat-353`, com a reconferência independente em curso; a UAT-289 se confirmou na main; o conserto abriu a UAT-354 (a capa que desce, mesma causa). Perguntado «dá pra ver em staging?» e depois «Conserto esta noite também a capa que desce?», o MJRP disse: «vou dormir, conserte tudo e coloque em staging, verifique na versao mobile, pq tinha defeito tb». O alvo da noite é a prévia (`deploy-preview.sh`, canal `staging`), com a UAT-354 consertada e a página de entrada conferida no celular. Produção espera ele ver a prévia: a ordem nova fala em staging, não em publicar.
+
 ## [2026-12-01 00:28] decision — F80: os consertos da caixa da página de entrada, até o ar, com a autorização prévia do MJRP
 **Branch:** main
 
