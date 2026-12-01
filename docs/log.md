@@ -3,6 +3,16 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:35] step — F101: UAT-347 and UAT-348 set fixed (bf55e1d), checked in Chromium and WebKit on the built site
+
+**Branch:** claude/f101-fix-uat-347-348
+
+Browser check of the fix (the fixer's own, not the independent recheck): `reports/evidence/F101/fix-uat-347-348/verify.mjs`, its network layer copied unchanged from the F101 judge's `recheck/judge.mjs` (Firestore answered by the in-memory stand-in, the administrator a stand-in record, Apple and Spotify hosts aborted, no password typed, production never reached), on the publication-shaped build of this branch, through the machine queue. Product and prototype A2 side by side, Chromium and WebKit, 1280 × 800 and 375 × 812. Before (main's build, Chromium): both boxes 13 × 13 with `accent-color: auto`; the sheet's list `padding: 0`, the screen row 10 px from each edge (3 FAIL). After: both boxes, ticked, 18 × 18 with rgb(249, 115, 22); the sheet's list `10px 10px 12px`, the row 20 px from each edge as the prototype's 20/20; no sideways scroll, no console error: 12 of 12 (`verify-proof.txt`, `verify-facts.json`, captures `prod-*` and `proto-*` in the folder).
+
+Recorded: `docs/specs/uat.md` UAT-347 and UAT-348 → `fixed (F101: bf55e1d · …)`, «OK do humano» empty (agent-opened: the independent recheck closes them); F101 `tasks.md` has no fix task, so TASK-04 (the independent recheck) stays open with a dated line pointing to the fix. No rule for the wiki (a missing line of the prototype's CSS, not an invariant); `docs/specs/design-system.md` unchanged (the boxes already follow the Painel's pattern of `.rcp-ck`).
+
+Doctor: red with 8 errors, 7 of them project-wide, on files this branch does not touch (I4 CLAUDE.md, I5 admin kit sensor, F1 19 log headers, A1 board_states, I6 feature-track / evidence-folder / product-structure); the 8th, F1 «## Now older than the last log entry», comes from these entries: MEMORY.md ## Now is the orchestrator's and is not touched on this branch.
+
 ## [2026-12-01 11:34] step — F101: the weight budget re-measured after the UAT-347/348 fix (main 208,534 B, +9 B by a hash name)
 
 **Branch:** claude/f101-fix-uat-347-348

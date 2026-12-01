@@ -1,0 +1,14 @@
+PASS chromium 1280 UAT-347 .cms-only input is 18 × 18 and orange (ticked) — {"sel":".cms-only input","w":18,"h":18,"accent":"rgb(249, 115, 22)","checked":true}
+PASS chromium 1280 UAT-347 .cms-chk input is 18 × 18 and orange (ticked) — {"sel":".cms-chk input","w":18,"h":18,"accent":"rgb(249, 115, 22)","checked":true}
+PASS chromium 1280 no error in the console
+PASS chromium 375 UAT-348 the list in the sheet keeps 10 px each side (prototype: row 20 px from the left, 20 px from the right) — {"listPadding":"10px 10px 12px","rowLeftFromSheet":20,"rowRightFromSheet":20,"rowWidth":335,"sheetWidth":375}
+PASS chromium 375 no sideways scroll
+PASS chromium 375 no error in the console
+PASS webkit 1280 UAT-347 .cms-only input is 18 × 18 and orange (ticked) — {"sel":".cms-only input","w":18,"h":18,"accent":"rgb(249, 115, 22)","checked":true}
+PASS webkit 1280 UAT-347 .cms-chk input is 18 × 18 and orange (ticked) — {"sel":".cms-chk input","w":18,"h":18,"accent":"rgb(249, 115, 22)","checked":true}
+PASS webkit 1280 no error in the console
+PASS webkit 375 UAT-348 the list in the sheet keeps 10 px each side (prototype: row 20 px from the left, 20 px from the right) — {"listPadding":"10px 10px 12px","rowLeftFromSheet":20,"rowRightFromSheet":20,"rowWidth":335,"sheetWidth":375}
+PASS webkit 375 no sideways scroll
+PASS webkit 375 no error in the console
+
+12 of 12 pass
