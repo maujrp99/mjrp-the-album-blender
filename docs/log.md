@@ -3,6 +3,15 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:43] step — F90 fechada: exportar pela tela das playlists guardadas, em `Done`
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+- **O que faltava era documento** (a nota da arrumação de 2026-11-23 já dizia): a spec ganha os estados observáveis, apontando os três estados do `behavior.md` que a feature escreveu (`^saved-export`, `^playlists-apple-folder`, `^playlists-export-phone`), e o `verified_by::` de cada REQ-01 a REQ-08 (os testes da tela guardada, da janela de export, do passo da pasta, do export do Apple Music e da tela de edição; a reconferência do juiz e as capturas de `reports/evidence/F90/`).
+- **A caixa do protótipo dispensado** é marcada pelo juízo do MJRP sobre a tela construída: «Perfeito, pode publicar» (publicação de 2026-11-22 00:11).
+- **O plano** declara cada documento (`behavior.md` atualizado; `info-arch.md`, `design-system.md` e os outros sem mudança) e deixa de dizer que a tela em React estava por fazer.
+- **`**Approved**`:** «pendente» trocado por «not a gate»: o contrato tem `gates: []`.
+- **Status:** a spec passa a `Done`; `sdd_shape_check.py` e o grafo sem achado na F90. A S-72 segue em `Backlog`; quem a move é a derivação diária, não este ramo. Nenhum aceite: os textos novos seguem nas Open Questions, para o MJRP.
+
 ## [2026-12-01 10:41] step — F69 fechada: a popularidade do Spotify com três desfechos, em `Done`
 **Branch:** wip/close-features-batch-1-2026-12-01
 

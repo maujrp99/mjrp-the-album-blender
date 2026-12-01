@@ -1,5 +1,5 @@
 # Plan — Feature F90: Exportar uma playlist a partir da tela das séries de playlists · Spec: [[spec]]
-**Approved**: pendente
+**Approved**: not a gate (o contrato tem `gates: []`)
 
 ## Architecture Approach
 O export da tela de edição vira uma peça que as duas telas usam. Três decisões, todas do agente (revisáveis):
@@ -30,10 +30,11 @@ F62 (os relatórios do export), F76 (a tela guardada no celular), F61 (a leitura
 
 Declarações:
 - `docs/specs/constitution.md`, `docs/specs/arch.md`, `docs/specs/data-model.md`, `docs/specs/tech-stack.md` — sem mudança: nenhuma dependência nem entidade nova
-- `docs/specs/behavior.md`, `docs/specs/info-arch.md` — atualizados no fecho
-- `docs/specs/design-system.md` — sem mudança se nada novo for preciso
+- `docs/specs/behavior.md` — atualizado: `^saved-export`, `^playlists-apple-folder` e `^playlists-export-phone`
+- `docs/specs/info-arch.md` — sem mudança: a tela guardada não ganhou estado novo de tela, só a ação na linha e no lote
+- `docs/specs/design-system.md` — sem mudança: só botões, ícones e classes que já existiam (REQ-06; a reconferência do juiz, `reports/audits/2026-11-21-mjrpalbumblender-v0-export-from-saved-playlists-visual-parity-recheck.md`)
 
 ## Risks & Considerations
-- A tela de playlists já existe em React na linha de migração (`integrate/staging-2026-11-21`, `public/js/screens/saved-playlists/`): esta feature precisa ser repetida lá (TASK-08, em aberto; não é feita nesta linha).
+- A tela de playlists em React (`public/js/screens/saved-playlists/`) recebeu a feature (TASK-08, `docs/log.md` de 2026-11-22 00:51) e é a da `main` desde 2026-11-23.
 - Um export real para o Apple Music não foi feito pelo agente; só o MJRP, com a conta dele, pode.
 - A ordem dos destinos da tela de edição no computador (três botões: Spotify, Apple Music, JSON) não foi mudada; no celular segue a janela nova.

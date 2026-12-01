@@ -1,9 +1,9 @@
 # Tasks — Feature F90: Exportar uma playlist a partir da tela das séries de playlists · Plan: [[plan]]
-**Approved**: pendente
+**Approved**: not a gate (o contrato tem `gates: []`)
 
 ## Pre-Implementation
 - [x] o MJRP põe a F90 na «Priorizada» (ele pediu em 2026-11-21; a S-72, a F90 e a UAT-276 foram registradas antes de construir) · feito: a F90 está em `docs/specs/priority.md` (commit `71a9f6b`)
-- [ ] protótipo: dispensado (reaproveita botões e folhas da tela guardada; o juízo do MJRP é no iPhone) — a confirmar
+- [x] protótipo: dispensado (reaproveita botões e folhas da tela guardada; o juízo do MJRP é no iPhone) · confirmado pelo juízo dele sobre a tela construída: «Perfeito, pode publicar» (`docs/log.md`, publicação de 2026-11-22 00:11); o juiz separado passou a tela (`reports/audits/2026-11-21-mjrpalbumblender-v0-export-from-saved-playlists-visual-parity-recheck.md`)
 
 ## Implementation
 - [x] TASK-01 os três exports com entrada explícita e a posição no Apple Music, num módulo só · implements:: REQ-03, REQ-04, REQ-05, REQ-07 · model:: sonnet · rounds:: 1 · evidência: a reconferência do juiz independente passou o export sobre o commit `6ff1581` (`reports/audits/2026-11-21-mjrpalbumblender-v0-export-from-saved-playlists-visual-parity-recheck.md`); em produção desde 2026-11-22 00:11 (`docs/log.md`)
