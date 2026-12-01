@@ -1,0 +1,14 @@
+main 320 px: caption name «The Velvet Underground & Nico» needs 124 px, has 76 px (CUT with «…»); height 82 in 82; page 320 px wide
+main 344 px: caption name «The Velvet Underground & Nico» needs 124 px, has 100 px (CUT with «…»); height 61 in 61; page 344 px wide
+main 360 px: caption name «The Velvet Underground & Nico» needs 124 px, has 116 px (CUT with «…»); height 61 in 61; page 360 px wide
+main 366 px: caption name «The Velvet Underground & Nico» needs 124 px, has 122 px (CUT with «…»); height 61 in 61; page 366 px wide
+main 367 px: caption name «The Velvet Underground & Nico» needs 124 px, has 123 px (whole); height 61 in 61; page 367 px wide
+main 375 px: caption name «The Velvet Underground & Nico» needs 131 px, has 131 px (whole); height 61 in 61; page 375 px wide
+main 390 px: caption name «The Velvet Underground & Nico» needs 146 px, has 146 px (whole); height 61 in 61; page 390 px wide
+branch 320 px: caption name «The Velvet Underground & Nico» needs 124 px, has 76 px (CUT with «…»); height 82 in 82; page 320 px wide
+branch 344 px: caption name «The Velvet Underground & Nico» needs 124 px, has 100 px (CUT with «…»); height 61 in 61; page 344 px wide
+branch 360 px: caption name «The Velvet Underground & Nico» needs 124 px, has 116 px (CUT with «…»); height 61 in 61; page 360 px wide
+branch 366 px: caption name «The Velvet Underground & Nico» needs 124 px, has 122 px (CUT with «…»); height 61 in 61; page 366 px wide
+branch 367 px: caption name «The Velvet Underground & Nico» needs 124 px, has 123 px (whole); height 61 in 61; page 367 px wide
+branch 375 px: caption name «The Velvet Underground & Nico» needs 131 px, has 131 px (whole); height 61 in 61; page 375 px wide
+branch 390 px: caption name «The Velvet Underground & Nico» needs 146 px, has 146 px (whole); height 61 in 61; page 390 px wide

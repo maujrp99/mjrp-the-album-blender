@@ -3,6 +3,18 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 02:52] review — F80, F96 · independent visual recheck of the fixes of UAT-354 and UAT-355: pass, 0 P0 · 0 P1 · 2 P2
+
+**Branch:** claude/f80-fix-uat-354
+
+- **Verdict `pass`** (`reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat354.md`), by the judge that did not write the fixes, on the built sites of main (ecec286) and of this branch (c76829c), built from clean exports through the machine queue. Measures and scripts of its own in `reports/evidence/F80/recheck-uat354/`.
+- **UAT-354 holds:** in the CSS crate no record standing further back covers a moving record, at any of 32 held instants of the 14 moves (and of the 4 through the real «Vire o lado»), at 1280 and 1440, nor at 41 finer instants from 80 to 160 ms; on main up to 58.2% (1280) and 52.7% (1440) of the cover that comes down. UAT-353 still 0%. The settled crate is main's, pixel for pixel; «reduce motion» waits for nothing; the 3D crate's built file is main's.
+- **UAT-355 holds:** on the phone (Chromium with touch, 390, 375 and 360 wide, Portuguese and English, with and without the account) the 15 names of the row are whole, the 15 buttons in one line at the cards' foot; the row is 17.5 px taller. Both rows got `recheck independente`.
+- **Two P2 opened, both already on main, neither from this branch** (owner F96): **UAT-356** (under 367 px wide the crate's caption cuts the album's name, «Undergrou…») and **UAT-357** (with the account, the link of the step «Álbuns» comes after the illustration, unlike the other four steps and UAT-298).
+- **For the owner's eye, no issue:** from «Abertura» to «Criar» and from «Fim» to «Inventário» nothing moves in the crate for the first 90 ms (every record of the move waits); judged by held frames, not by the animation running at 60 frames a second.
+- **Not checked:** a real Safari, Firefox, a Chrome with a real graphics card; WebKit was not used (Playwright's draws no CSS 3D); the crate the owner published (production Firestore is aborted). The phone rows UAT-285 to UAT-301 were spot-checked and hold, none closed: they are the owner's.
+- Tests of the fixes: 40 pass on the branch export, through the machine queue. About 1150 s, over the skill's ceiling; who asked decides whether it stands.
+
 ## [2026-12-01 02:47] review — F80, F96 · the independent visual recheck of the fixes of UAT-354 and UAT-355 started
 
 **Branch:** claude/f80-fix-uat-354
