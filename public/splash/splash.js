@@ -79,6 +79,13 @@ export const FIXED_SIDE_B = 7
 export const CSS_LEAN = Object.freeze({ deg: 12, drop: 8, step: 10 })
 
 /**
+ * How far the lifted record of the CSS crate comes forward of its place in the row, in px (UAT-351). It leans back and the record standing behind
+ * it leans forward: at 18 px the two met just over the top of the one behind, inside its shadow, and the browser drew that record's top as a band
+ * across the lifted cover.
+ */
+export const CSS_LIFT_FORWARD = 30
+
+/**
  * The CSS crate on a track: for each of the sleeves, whether it shows, its transform and its
  * stacking. The side facing you stands in a row going back; the pulled record is lifted; the ones in
  * front of it lean forward, inside the crate.
@@ -97,7 +104,7 @@ export function cssCrateLayout(track, count = 14, sideB = FIXED_SIDE_B) {
         let transform
         let zIndex = 20 - pos
         if (idx === pull) {
-            transform = `translate3d(0,-46%,${z + 18}px) rotateX(3deg)`
+            transform = `translate3d(0,-46%,${z + CSS_LIFT_FORWARD}px) rotateX(3deg)`
             zIndex = 30
         } else if (pulledPos > 0 && pos < pulledPos) {
             transform = `translate3d(0,${CSS_LEAN.drop}%,${-pos * CSS_LEAN.step}px) rotateX(-${CSS_LEAN.deg}deg)`

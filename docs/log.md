@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 21:00] step — F80 · UAT-351: the lifted record of the CSS crate is no longer cut by the one behind it
+
+**Branch:** claude/f80-fix-uat-237
+
+- **Symptom:** on the entry page's CSS crate, with a record lifted, the top of the record standing behind it is drawn as a band across the lifted cover (on main too; seen while checking the fix of UAT-237). Opened as UAT-351, agent track.
+- **Root cause:** `cssCrateLayout` (`public/splash/splash.js`): the lifted record leans back and came only 18 px forward of its place; the record standing behind it leans forward, and the two planes met 10 px over the top of the one behind, inside its shadow, so the browser drew that part in front.
+- **Fix:** the lifted record comes 30 px forward (`CSS_LIFT_FORWARD`): the planes now meet more than 80 px over the top of the record behind.
+- **Files modified:** `public/splash/splash.js`, `test/splash/splash.test.js`, `docs/specs/uat.md`.
+- **Reproduction:** `test/splash/splash.test.js` › «the record standing behind the lifted one never cuts through the lifted cover (UAT-351)»: red before the fix, green after; in the browser, the before and after of `reports/evidence/F80/css-crate-leaning/`.
+- **Neighbours noticed:** none.
+
 ## [2026-11-30 20:48] step — F80 · UAT-237: in the CSS crate the leaning records stay inside the crate
 
 **Branch:** claude/f80-fix-uat-237
