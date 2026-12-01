@@ -2,6 +2,14 @@ import { defineConfig } from 'vitest/config'
 import path from 'path'
 import react from '@vitejs/plugin-react'
 
+// The clock of the tests is São Paulo's, on every machine (F64 TASK-09). The screens write a date and an hour in the
+// person's local time, and the tests compare them with pages captured on the owner's machine (test/fixtures/*BeforeF83.json:
+// «read on 18 Nov 2026, 07:00»). GitHub's runner is in UTC, so the same pages came out three hours later there and the
+// `unit-tests` job failed. It is set here, in the main process, before any worker starts: a `process.env.TZ = …` inside a
+// test file reaches only that worker's copy of the environment and moves no clock.
+// test/architecture/suiteClockZone.test.js holds it.
+process.env.TZ = 'America/Sao_Paulo'
+
 export default defineConfig({
     plugins: [react()],
     test: {
