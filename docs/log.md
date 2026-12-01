@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:40] decision — UAT-268 e UAT-269 fechadas pelo MJRP; a rodada de desenho da F88 parada
+
+Branch: main
+
+O MJRP, perguntado se fechava as duas issues que seguravam a F88 em «Reaberto» (o cabeçalho do app no celular; a home como item do menu): «isso já estava done nao?». Lido como: o menu do app já foi redesenhado (F88, no ar) e as duas issues não pedem mais trabalho. Ambas `fixed (F88 …)` com as palavras dele; a rodada de desenho aberta para elas foi parada sem commit. Sobre a F57: «verifique se faz mesmo, talvez faça» — a investigação das playlists segue.
+
 ## [2026-12-01 11:32] session — UAT sweep closed: 26 rows to fixed, 48 stay with a dated note
 
 **Branch:** wip/uat-sweep-2026-12-01
