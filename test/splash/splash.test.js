@@ -10,7 +10,7 @@ import { resolve } from 'node:path'
 import { COPY } from '../../public/splash/copy.js'
 import { USER_KEY_PREFIX } from '../../public/splash/gate.js'
 import {
-    FIRE, ORDER, TRACKS, MOTION_WINDOW_MS, trackAt, flipProgress, captionIndex, cssCrateLayout, shouldLoad3d,
+    FIRE, ORDER, TRACKS, MOTION_WINDOW_MS, CSS_LEAN, CSS_LIFT_WAIT, trackAt, flipProgress, captionIndex, cssCrateLayout, shouldLoad3d,
     threadBarStyle, captionLine, startSplash
 } from '../../public/splash/splash.js'
 import { coverImagesHtml, captionHtml, shelfHtml } from '../../public/splash/covers.js'
@@ -79,7 +79,8 @@ describe('the CSS crate', () => {
 
     it('a track lifts its record and leans the ones in front of it', () => {
         const places = cssCrateLayout('blend') // pulls record 5
-        expect(places[5]).toEqual({ visible: true, transform: 'translate3d(0,-50%,-140px) rotateX(3deg)', zIndex: '30' })
+        expect(places[5]).toEqual({ visible: true, transform: 'translate3d(0,-50%,-140px) rotateX(3deg)', zIndex: '30', wait: CSS_LIFT_WAIT })
+        expect(places[2].wait).toBe(0)
         expect(places[2].transform).toBe('translate3d(0,8%,-80px) rotateX(-38deg)')
         expect(places[6].transform).toContain('rotateX(-6deg)')
     })
@@ -212,6 +213,61 @@ describe('the CSS crate', () => {
             }
         }
         expect(lifts).toBeGreaterThan(0)
+    })
+
+    // UAT-353: a record lifted from among the leaning ones left their pose (38 degrees, since UAT-352) at the same instant as the neighbour that
+    // stands up again; the neighbour's plane passed through the rising cover (a wide band of another cover over it, 90 to 180 ms into the move).
+    // The move is drawn here as the browser runs it: each record's transform goes from the story before to the next one, part by part, on the
+    // page's own curve and time (public/splash.html, `.crate-css .sl`), each record after its own wait. Seen from the side every record is a line
+    // from its foot to its top: the rising cover's line never meets another record's, at any instant, between any two stories.
+    it('while the crate moves, no record passes through the cover that is rising (UAT-353)', () => {
+        const css = readFileSync(resolve(process.cwd(), 'public/splash.html'), 'utf8')
+        const SIZE = Number(css.match(/\.crate-css \.box\{[^}]*width:min\(\d+%,(\d+)px\)/)[1])
+        const move = css.match(/\.crate-css \.sl\{[^}]*transition:transform ([\d.]+)s cubic-bezier\(([\d.]+),([\d.]+),([\d.]+),([\d.]+)\)/).slice(1).map(Number)
+        const DURATION = move[0] * 1000
+        const curve = (a, b, t) => 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t
+        const ease = (x) => { // the curve's height where its run is x
+            let lo = 0, hi = 1
+            for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (curve(move[1], move[3], mid) < x) lo = mid; else hi = mid }
+            return curve(move[2], move[4], (lo + hi) / 2)
+        }
+        const read = (place) => {
+            const m = place.transform.match(/^translate3d\(0,(-?[\d.]+)%,(-?[\d.]+)px\) rotateX\((-?[\d.]+)deg\)$/)
+            return [Number(m[1]), Number(m[2]), Number(m[3])]
+        }
+        // a record seen from the side: from its foot to its top, as [toward you, up] in px
+        const line = ([y, z, turn]) => {
+            const lean = -turn * Math.PI / 180, foot = -y / 100 * SIZE
+            return [[z, foot], [z + SIZE * Math.sin(lean), foot + SIZE * Math.cos(lean)]]
+        }
+        const side = (a, b, p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+        const meet = (a, b) => side(a[0], a[1], b[0]) * side(a[0], a[1], b[1]) < 0 && side(b[0], b[1], a[0]) * side(b[0], b[1], a[1]) < 0
+        const met = []
+        let lifts = 0, fromLeaning = 0
+        for (const [count, sideB] of [[14, 7], [15, 7], [12, 5], [20, 10]]) {
+            for (const before of ORDER) for (const after of ORDER) {
+                if (before === after) continue
+                const from = cssCrateLayout(before, count, sideB), to = cssCrateLayout(after, count, sideB)
+                const moving = to.map((place, i) => ({ place, was: from[i] })).filter(r => r.place.visible && r.was.visible)
+                    .map(r => ({ a: read(r.was), b: read(r.place), wait: r.place.wait || 0, lifted: r.place.zIndex === '30', wasLeaning: r.was.transform.includes(`rotateX(-${CSS_LEAN.deg}deg)`) }))
+                const rising = moving.find(r => r.lifted)
+                if (!rising) continue
+                lifts++
+                if (rising.wasLeaning) fromLeaning++
+                expect(rising.wait, `${before} -> ${after}: the lift waits at most 150 ms, the move stays one gesture`).toBeLessThanOrEqual(150)
+                const end = DURATION + Math.max(...moving.map(r => r.wait))
+                let first = -1, last = -1
+                for (let ms = 0; ms <= end; ms += 5) {
+                    const now = moving.map(r => { const e = ease(Math.max(0, Math.min(1, (ms - r.wait) / DURATION))); return { lifted: r.lifted, line: line(r.a.map((v, k) => v + (r.b[k] - v) * e)) } })
+                    const up = now.find(r => r.lifted)
+                    if (now.some(r => r !== up && meet(up.line, r.line))) { if (first < 0) first = ms; last = ms }
+                }
+                if (first >= 0) met.push(`${before} -> ${after} (${count} records): from ${first} to ${last} ms`)
+            }
+        }
+        expect(fromLeaning).toBeGreaterThan(0)
+        expect(lifts).toBeGreaterThan(fromLeaning)
+        expect(met).toEqual([])
     })
 
     it('side B is the other seven records, the last one in front', () => {
@@ -404,6 +460,26 @@ describe('the page wired', () => {
         startSplash(fakeWindow({ phone: true }))
         expect(document.getElementById('crate-css').style.getPropertyValue('--yaw')).toBe('')
         expect(document.getElementById('scene').style.marginRight).toBe('')
+    })
+
+    it('the record a story lifts waits before it moves, and only it; back in the row it waits no more (UAT-353)', () => {
+        const win = fakeWindow()
+        win.innerHeight = 1000
+        const read = (track) => { // the page scrolled to a story: its section and the ones before it have passed the mark
+            ORDER.forEach((id, i) => { document.getElementById(id).getBoundingClientRect = () => ({ top: i <= ORDER.indexOf(track) ? 0 : 2000, height: 800 }) })
+            win.listeners.scroll.forEach(fn => fn())
+        }
+        const page = startSplash(win)
+        read('start')
+        expect(page.state.track).toBe('start')
+        const shown = [...document.querySelectorAll('#box .sl.vis')]
+        const lifted = shown.filter(im => im.style.zIndex === '30')
+        expect(lifted).toHaveLength(1)
+        expect(lifted[0].style.transitionDelay.replace(/\s/g, '')).toBe(`${CSS_LIFT_WAIT}ms,0s`) // the move waits, the fade does not
+        for (const im of shown) if (im !== lifted[0]) expect(im.style.transitionDelay).toBe('')
+        read('a1')
+        expect(lifted[0].style.zIndex).not.toBe('30')
+        expect(lifted[0].style.transitionDelay).toBe('')
     })
 
     it('fictional albums on the phone carry their tag and no link', () => {
