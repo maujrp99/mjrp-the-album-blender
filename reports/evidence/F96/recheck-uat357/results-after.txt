@@ -1,0 +1,627 @@
+pass · after 320-pt-out · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 320-pt-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after 320-pt-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 320×152.9 · name column 16..304 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after 320-pt-out · five steps · start, albums, blend, playlists, inventory
+pass · after 320-pt-out · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 496 px
+pass · after 320-pt-out · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 653 px
+pass · after 320-pt-out · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 555 px
+pass · after 320-pt-out · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 320-pt-out · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 555 px
+pass · after 320-pt-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 320 px
+note · after 320-pt-out · page 320 × 5189 px · 338 elements
+pass · after 320-pt-out · after a tap on «EN» the caption is still whole and inside the screen · lang en · «The Velvet Underground & / Nico» · button «♫ Listen on Apple Music (opens in a new tab)» 16..221.9 · caption 320×152.9
+pass · after 320-pt-out · no page error
+pass · after 320-pt-out-reduce · the case is what it says (pt, visitor, reduce motion, touch) · {"lang":"pt-BR","in":false,"reduce":true,"touch":1}
+pass · after 320-pt-out-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after 320-pt-out-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 320×152.9 · name column 16..304 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after 320-pt-out-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 320-pt-out-reduce · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 496 px
+pass · after 320-pt-out-reduce · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 653 px
+pass · after 320-pt-out-reduce · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 555 px
+pass · after 320-pt-out-reduce · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 320-pt-out-reduce · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 555 px
+pass · after 320-pt-out-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 320 px
+note · after 320-pt-out-reduce · page 320 × 5189 px · 334 elements
+pass · after 320-pt-out-reduce · no page error
+pass · after 320-en-out · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after 320-en-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after 320-en-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 320×152.9 · name column 16..304 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after 320-en-out · five steps · start, albums, blend, playlists, inventory
+pass · after 320-en-out · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 471 px
+pass · after 320-en-out · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 653 px
+pass · after 320-en-out · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 320-en-out · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 320-en-out · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 555 px
+pass · after 320-en-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 320 px
+note · after 320-en-out · page 320 × 5076 px · 338 elements
+pass · after 320-en-out · no page error
+pass · after 320-en-out-reduce · the case is what it says (en, visitor, reduce motion, touch) · {"lang":"en","in":false,"reduce":true,"touch":1}
+pass · after 320-en-out-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after 320-en-out-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 320×152.9 · name column 16..304 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after 320-en-out-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 320-en-out-reduce · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 471 px
+pass · after 320-en-out-reduce · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 653 px
+pass · after 320-en-out-reduce · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 320-en-out-reduce · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 320-en-out-reduce · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 555 px
+pass · after 320-en-out-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 320 px
+note · after 320-en-out-reduce · page 320 × 5076 px · 334 elements
+pass · after 320-en-out-reduce · no page error
+pass · after 320-pt-in · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after 320-pt-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after 320-pt-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 320×152.9 · name column 16..304 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after 320-pt-in · five steps · start, albums, blend, playlists, inventory
+pass · after 320-pt-in · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 546 px
+pass · after 320-pt-in · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 703 px
+pass · after 320-pt-in · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 605 px
+pass · after 320-pt-in · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 320-pt-in · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 605 px
+pass · after 320-pt-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 320 px
+note · after 320-pt-in · page 320 × 5307 px · 356 elements
+pass · after 320-pt-in · no page error
+pass · after 320-pt-in-reduce · the case is what it says (pt, account, reduce motion, touch) · {"lang":"pt-BR","in":true,"reduce":true,"touch":1}
+pass · after 320-pt-in-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after 320-pt-in-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 320×152.9 · name column 16..304 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after 320-pt-in-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 320-pt-in-reduce · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 546 px
+pass · after 320-pt-in-reduce · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 703 px
+pass · after 320-pt-in-reduce · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 605 px
+pass · after 320-pt-in-reduce · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 320-pt-in-reduce · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 605 px
+pass · after 320-pt-in-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 320 px
+note · after 320-pt-in-reduce · page 320 × 5307 px · 352 elements
+pass · after 320-pt-in-reduce · no page error
+pass · after 320-en-in · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after 320-en-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after 320-en-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 320×152.9 · name column 16..304 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after 320-en-in · five steps · start, albums, blend, playlists, inventory
+pass · after 320-en-in · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Start a series →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 521 px
+pass · after 320-en-in · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your albums →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 703 px
+pass · after 320-en-in · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Make a playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 320-en-in · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 320-en-in · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Open your inventory →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 605 px
+pass · after 320-en-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 320 px
+note · after 320-en-in · page 320 × 5219 px · 356 elements
+pass · after 320-en-in · no page error
+pass · after 320-en-in-reduce · the case is what it says (en, account, reduce motion, touch) · {"lang":"en","in":true,"reduce":true,"touch":1}
+pass · after 320-en-in-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after 320-en-in-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 320×152.9 · name column 16..304 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after 320-en-in-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 320-en-in-reduce · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Start a series →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 521 px
+pass · after 320-en-in-reduce · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your albums →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 703 px
+pass · after 320-en-in-reduce · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Make a playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 320-en-in-reduce · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 320-en-in-reduce · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Open your inventory →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 605 px
+pass · after 320-en-in-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 320 px
+note · after 320-en-in-reduce · page 320 × 5219 px · 352 elements
+pass · after 320-en-in-reduce · no page error
+pass · after 360-pt-out · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 360-pt-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 360-pt-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 360×132.5 · name column 16..344 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after 360-pt-out · five steps · start, albums, blend, playlists, inventory
+pass · after 360-pt-out · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 471 px
+pass · after 360-pt-out · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 629 px
+pass · after 360-pt-out · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 360-pt-out · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 360-pt-out · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 360-pt-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 360 px
+note · after 360-pt-out · page 360 × 4922 px · 338 elements
+pass · after 360-pt-out · after a tap on «EN» the caption is still whole and inside the screen · lang en · «The Velvet Underground & Nico» · button «♫ Listen on Apple Music (opens in a new tab)» 16..221.9 · caption 360×132.5
+pass · after 360-pt-out · no page error
+pass · after 360-pt-out-reduce · the case is what it says (pt, visitor, reduce motion, touch) · {"lang":"pt-BR","in":false,"reduce":true,"touch":1}
+pass · after 360-pt-out-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 360-pt-out-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 360×132.5 · name column 16..344 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after 360-pt-out-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 360-pt-out-reduce · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 471 px
+pass · after 360-pt-out-reduce · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 629 px
+pass · after 360-pt-out-reduce · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 360-pt-out-reduce · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 360-pt-out-reduce · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 360-pt-out-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 360 px
+note · after 360-pt-out-reduce · page 360 × 4922 px · 334 elements
+pass · after 360-pt-out-reduce · no page error
+pass · after 360-en-out · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after 360-en-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 360-en-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 360×132.5 · name column 16..344 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after 360-en-out · five steps · start, albums, blend, playlists, inventory
+pass · after 360-en-out · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 446 px
+pass · after 360-en-out · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 603 px
+pass · after 360-en-out · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 360-en-out · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 360-en-out · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 360-en-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 360 px
+note · after 360-en-out · page 360 × 4801 px · 338 elements
+pass · after 360-en-out · no page error
+pass · after 360-en-out-reduce · the case is what it says (en, visitor, reduce motion, touch) · {"lang":"en","in":false,"reduce":true,"touch":1}
+pass · after 360-en-out-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 360-en-out-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 360×132.5 · name column 16..344 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after 360-en-out-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 360-en-out-reduce · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 446 px
+pass · after 360-en-out-reduce · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 603 px
+pass · after 360-en-out-reduce · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 360-en-out-reduce · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 360-en-out-reduce · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 360-en-out-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 360 px
+note · after 360-en-out-reduce · page 360 × 4801 px · 334 elements
+pass · after 360-en-out-reduce · no page error
+pass · after 360-pt-in · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after 360-pt-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 360-pt-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 360×132.5 · name column 16..344 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after 360-pt-in · five steps · start, albums, blend, playlists, inventory
+pass · after 360-pt-in · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 521 px
+pass · after 360-pt-in · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 679 px
+pass · after 360-pt-in · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 360-pt-in · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 360-pt-in · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 360-pt-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 360 px
+note · after 360-pt-in · page 360 × 5072 px · 356 elements
+pass · after 360-pt-in · no page error
+pass · after 360-pt-in-reduce · the case is what it says (pt, account, reduce motion, touch) · {"lang":"pt-BR","in":true,"reduce":true,"touch":1}
+pass · after 360-pt-in-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 360-pt-in-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 360×132.5 · name column 16..344 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after 360-pt-in-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 360-pt-in-reduce · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 521 px
+pass · after 360-pt-in-reduce · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 679 px
+pass · after 360-pt-in-reduce · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 360-pt-in-reduce · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 360-pt-in-reduce · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 360-pt-in-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 360 px
+note · after 360-pt-in-reduce · page 360 × 5072 px · 352 elements
+pass · after 360-pt-in-reduce · no page error
+pass · after 360-en-in · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after 360-en-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 360-en-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 360×132.5 · name column 16..344 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after 360-en-in · five steps · start, albums, blend, playlists, inventory
+pass · after 360-en-in · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Start a series →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 496 px
+pass · after 360-en-in · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your albums →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 653 px
+pass · after 360-en-in · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Make a playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 360-en-in · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 360-en-in · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Open your inventory →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 360-en-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 360 px
+note · after 360-en-in · page 360 × 4944 px · 356 elements
+pass · after 360-en-in · no page error
+pass · after 360-en-in-reduce · the case is what it says (en, account, reduce motion, touch) · {"lang":"en","in":true,"reduce":true,"touch":1}
+pass · after 360-en-in-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 360-en-in-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 360×132.5 · name column 16..344 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after 360-en-in-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 360-en-in-reduce · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Start a series →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 496 px
+pass · after 360-en-in-reduce · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your albums →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 653 px
+pass · after 360-en-in-reduce · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Make a playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 360-en-in-reduce · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 360-en-in-reduce · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Open your inventory →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 360-en-in-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 360 px
+note · after 360-en-in-reduce · page 360 × 4944 px · 352 elements
+pass · after 360-en-in-reduce · no page error
+pass · after 375-pt-out · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 375-pt-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 375-pt-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 375×117.3 · name column 16..147.2 · button 159.2..359 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 375-pt-out · five steps · start, albums, blend, playlists, inventory
+pass · after 375-pt-out · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 471 px
+pass · after 375-pt-out · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 603 px
+pass · after 375-pt-out · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 375-pt-out · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 375-pt-out · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 375-pt-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 375 px
+note · after 375-pt-out · page 375 × 4851 px · 338 elements
+pass · after 375-pt-out · no page error
+pass · after 375-pt-out-reduce · the case is what it says (pt, visitor, reduce motion, touch) · {"lang":"pt-BR","in":false,"reduce":true,"touch":1}
+pass · after 375-pt-out-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 375-pt-out-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 375×117.3 · name column 16..147.2 · button 159.2..359 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 375-pt-out-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 375-pt-out-reduce · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 471 px
+pass · after 375-pt-out-reduce · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 603 px
+pass · after 375-pt-out-reduce · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 375-pt-out-reduce · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 375-pt-out-reduce · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 375-pt-out-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 375 px
+note · after 375-pt-out-reduce · page 375 × 4851 px · 334 elements
+pass · after 375-pt-out-reduce · no page error
+pass · after 375-en-out · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after 375-en-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 375-en-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 375×133.4 · name column 16..141.1 · button 153.1..359 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after 375-en-out · five steps · start, albums, blend, playlists, inventory
+pass · after 375-en-out · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 446 px
+pass · after 375-en-out · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 603 px
+pass · after 375-en-out · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 375-en-out · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 375-en-out · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 375-en-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 375 px
+note · after 375-en-out · page 375 × 4724 px · 338 elements
+pass · after 375-en-out · no page error
+pass · after 375-en-out-reduce · the case is what it says (en, visitor, reduce motion, touch) · {"lang":"en","in":false,"reduce":true,"touch":1}
+pass · after 375-en-out-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 375-en-out-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 375×133.4 · name column 16..141.1 · button 153.1..359 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after 375-en-out-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 375-en-out-reduce · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 446 px
+pass · after 375-en-out-reduce · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 603 px
+pass · after 375-en-out-reduce · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 375-en-out-reduce · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 375-en-out-reduce · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 375-en-out-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 375 px
+note · after 375-en-out-reduce · page 375 × 4724 px · 334 elements
+pass · after 375-en-out-reduce · no page error
+pass · after 375-pt-in · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after 375-pt-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 375-pt-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 375×117.3 · name column 16..147.2 · button 159.2..359 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 375-pt-in · five steps · start, albums, blend, playlists, inventory
+pass · after 375-pt-in · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 521 px
+pass · after 375-pt-in · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 653 px
+pass · after 375-pt-in · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 375-pt-in · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 375-pt-in · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 375-pt-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 375 px
+note · after 375-pt-in · page 375 × 5001 px · 356 elements
+pass · after 375-pt-in · no page error
+pass · after 375-pt-in-reduce · the case is what it says (pt, account, reduce motion, touch) · {"lang":"pt-BR","in":true,"reduce":true,"touch":1}
+pass · after 375-pt-in-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 375-pt-in-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 375×117.3 · name column 16..147.2 · button 159.2..359 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 375-pt-in-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 375-pt-in-reduce · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 521 px
+pass · after 375-pt-in-reduce · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 653 px
+pass · after 375-pt-in-reduce · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 375-pt-in-reduce · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 375-pt-in-reduce · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 375-pt-in-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 375 px
+note · after 375-pt-in-reduce · page 375 × 5001 px · 352 elements
+pass · after 375-pt-in-reduce · no page error
+pass · after 375-en-in · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after 375-en-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 375-en-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 375×133.4 · name column 16..141.1 · button 153.1..359 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after 375-en-in · five steps · start, albums, blend, playlists, inventory
+pass · after 375-en-in · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Start a series →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 496 px
+pass · after 375-en-in · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your albums →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 653 px
+pass · after 375-en-in · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Make a playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 375-en-in · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 375-en-in · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Open your inventory →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 375-en-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 375 px
+note · after 375-en-in · page 375 × 4899 px · 356 elements
+pass · after 375-en-in · no page error
+pass · after 375-en-in-reduce · the case is what it says (en, account, reduce motion, touch) · {"lang":"en","in":true,"reduce":true,"touch":1}
+pass · after 375-en-in-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 375-en-in-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 375×133.4 · name column 16..141.1 · button 153.1..359 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after 375-en-in-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 375-en-in-reduce · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Start a series →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 496 px
+pass · after 375-en-in-reduce · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your albums →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 653 px
+pass · after 375-en-in-reduce · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Make a playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 375-en-in-reduce · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 375-en-in-reduce · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Open your inventory →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 375-en-in-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 375 px
+note · after 375-en-in-reduce · page 375 × 4899 px · 352 elements
+pass · after 375-en-in-reduce · no page error
+pass · after 390-pt-out · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 390-pt-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after 390-pt-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 390×117.3 · name column 16..162.2 · button 174.2..374 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 390-pt-out · five steps · start, albums, blend, playlists, inventory
+pass · after 390-pt-out · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 471 px
+pass · after 390-pt-out · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 588 px
+pass · after 390-pt-out · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 390-pt-out · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 390-pt-out · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 390-pt-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 390 px
+note · after 390-pt-out · page 390 × 4755 px · 338 elements
+pass · after 390-pt-out · no page error
+pass · after 390-pt-out-reduce · the case is what it says (pt, visitor, reduce motion, touch) · {"lang":"pt-BR","in":false,"reduce":true,"touch":1}
+pass · after 390-pt-out-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after 390-pt-out-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 390×117.3 · name column 16..162.2 · button 174.2..374 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 390-pt-out-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 390-pt-out-reduce · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 471 px
+pass · after 390-pt-out-reduce · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 588 px
+pass · after 390-pt-out-reduce · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 390-pt-out-reduce · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 390-pt-out-reduce · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 390-pt-out-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 390 px
+note · after 390-pt-out-reduce · page 390 × 4755 px · 334 elements
+pass · after 390-pt-out-reduce · no page error
+pass · after 390-en-out · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after 390-en-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 390-en-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 390×133.4 · name column 16..156.1 · button 168.1..374 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after 390-en-out · five steps · start, albums, blend, playlists, inventory
+pass · after 390-en-out · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 446 px
+pass · after 390-en-out · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 588 px
+pass · after 390-en-out · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 390-en-out · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 480 px
+pass · after 390-en-out · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 390-en-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 390 px
+note · after 390-en-out · page 390 × 4684 px · 338 elements
+pass · after 390-en-out · no page error
+pass · after 390-en-out-reduce · the case is what it says (en, visitor, reduce motion, touch) · {"lang":"en","in":false,"reduce":true,"touch":1}
+pass · after 390-en-out-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 390-en-out-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 390×133.4 · name column 16..156.1 · button 168.1..374 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after 390-en-out-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 390-en-out-reduce · step «start» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 446 px
+pass · after 390-en-out-reduce · step «albums» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 588 px
+pass · after 390-en-out-reduce · step «blend» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 505 px
+pass · after 390-en-out-reduce · step «playlists» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 480 px
+pass · after 390-en-out-reduce · step «inventory» reads label, title, text, illustration, and is seen so top to bottom · read label > title > text > art · seen label > title > text > art · illustration 34 px under the text · step 530 px
+pass · after 390-en-out-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 390 px
+note · after 390-en-out-reduce · page 390 × 4684 px · 334 elements
+pass · after 390-en-out-reduce · no page error
+pass · after 390-pt-in · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after 390-pt-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after 390-pt-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 390×117.3 · name column 16..162.2 · button 174.2..374 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 390-pt-in · five steps · start, albums, blend, playlists, inventory
+pass · after 390-pt-in · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 521 px
+pass · after 390-pt-in · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 638 px
+pass · after 390-pt-in · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 390-pt-in · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 390-pt-in · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 390-pt-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 390 px
+note · after 390-pt-in · page 390 × 4929 px · 356 elements
+pass · after 390-pt-in · no page error
+pass · after 390-pt-in-reduce · the case is what it says (pt, account, reduce motion, touch) · {"lang":"pt-BR","in":true,"reduce":true,"touch":1}
+pass · after 390-pt-in-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after 390-pt-in-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 390×117.3 · name column 16..162.2 · button 174.2..374 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 390-pt-in-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 390-pt-in-reduce · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 521 px
+pass · after 390-pt-in-reduce · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 638 px
+pass · after 390-pt-in-reduce · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 390-pt-in-reduce · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 390-pt-in-reduce · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 390-pt-in-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 390 px
+note · after 390-pt-in-reduce · page 390 × 4929 px · 352 elements
+pass · after 390-pt-in-reduce · no page error
+pass · after 390-en-in · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after 390-en-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 390-en-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 390×133.4 · name column 16..156.1 · button 168.1..374 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after 390-en-in · five steps · start, albums, blend, playlists, inventory
+pass · after 390-en-in · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Start a series →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 496 px
+pass · after 390-en-in · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your albums →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 638 px
+pass · after 390-en-in · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Make a playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 390-en-in · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 530 px
+pass · after 390-en-in · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Open your inventory →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 390-en-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 390 px
+note · after 390-en-in · page 390 × 4858 px · 356 elements
+pass · after 390-en-in · no page error
+pass · after 390-en-in-reduce · the case is what it says (en, account, reduce motion, touch) · {"lang":"en","in":true,"reduce":true,"touch":1}
+pass · after 390-en-in-reduce · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after 390-en-in-reduce · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 390×133.4 · name column 16..156.1 · button 168.1..374 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after 390-en-in-reduce · five steps · start, albums, blend, playlists, inventory
+pass · after 390-en-in-reduce · step «start» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Start a series →» → /start 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 496 px
+pass · after 390-en-in-reduce · step «albums» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your albums →» → /albums 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 638 px
+pass · after 390-en-in-reduce · step «blend» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Make a playlist →» → /blend 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 555 px
+pass · after 390-en-in-reduce · step «playlists» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «See your playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 530 px
+pass · after 390-en-in-reduce · step «inventory» reads label, title, text, link, illustration, and is seen so top to bottom · read label > title > text > link > art · seen label > title > text > link > art · «Open your inventory →» → /inventory 44 px, left 16, 20 px under the text, 20 px over the illustration · rgb(251, 146, 60) 16px 700 underline · step 580 px
+pass · after 390-en-in-reduce · whole page · no text cut, nothing out sideways, the page as wide as the screen · 390 px
+note · after 390-en-in-reduce · page 390 × 4858 px · 352 elements
+pass · after 390-en-in-reduce · no page error
+pass · after sweep-300 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-300 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-300 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 300×152.9 · name column 16..284 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-300 · no page error
+pass · after sweep-302 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-302 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-302 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 302×152.9 · name column 16..286 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-302 · no page error
+pass · after sweep-304 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-304 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-304 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 304×152.9 · name column 16..288 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-304 · no page error
+pass · after sweep-306 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-306 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-306 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 306×152.9 · name column 16..290 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-306 · no page error
+pass · after sweep-308 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-308 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-308 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 308×152.9 · name column 16..292 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-308 · no page error
+pass · after sweep-310 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-310 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-310 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 310×152.9 · name column 16..294 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-310 · no page error
+pass · after sweep-312 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-312 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-312 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 312×152.9 · name column 16..296 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-312 · no page error
+pass · after sweep-314 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-314 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-314 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 314×152.9 · name column 16..298 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-314 · no page error
+pass · after sweep-316 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-316 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-316 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 316×152.9 · name column 16..300 · button 16..215.8 × 96.80000000000001..140.8, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-316 · no page error
+pass · after sweep-318 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-318 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-318 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 318×152.9 · name column 16..302 · button 16..221.9 × 96.80000000000001..140.8, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-318 · no page error
+pass · after sweep-322 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-322 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-322 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 322×132.5 · name column 16..306 · button 16..221.9 × 76.39999999999998..120.39999999999998, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-322 · no page error
+pass · after sweep-324 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-324 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-324 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 324×132.5 · name column 16..308 · button 16..215.8 × 76.40000000000003..120.40000000000003, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-324 · no page error
+pass · after sweep-326 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-326 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-326 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 326×132.5 · name column 16..310 · button 16..221.9 × 76.39999999999998..120.39999999999998, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-326 · no page error
+pass · after sweep-328 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-328 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-328 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 328×132.5 · name column 16..312 · button 16..215.8 × 76.40000000000003..120.40000000000003, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-328 · no page error
+pass · after sweep-330 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-330 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-330 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 330×132.5 · name column 16..314 · button 16..221.9 × 76.39999999999998..120.39999999999998, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-330 · no page error
+pass · after sweep-332 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-332 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-332 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 332×132.5 · name column 16..316 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-332 · no page error
+pass · after sweep-334 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-334 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-334 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 334×132.5 · name column 16..318 · button 16..221.9 × 76.39999999999998..120.39999999999998, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-334 · no page error
+pass · after sweep-336 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-336 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-336 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 336×132.5 · name column 16..320 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-336 · no page error
+pass · after sweep-338 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-338 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-338 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 338×132.5 · name column 16..322 · button 16..221.9 × 76.40000000000003..120.40000000000003, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-338 · no page error
+pass · after sweep-340 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-340 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-340 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 340×132.5 · name column 16..324 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-340 · no page error
+pass · after sweep-342 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-342 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-342 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 342×132.5 · name column 16..326 · button 16..221.9 × 76.40000000000003..120.40000000000003, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-342 · no page error
+pass · after sweep-344 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-344 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-344 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 344×132.5 · name column 16..328 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-344 · no page error
+pass · after sweep-346 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-346 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-346 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 346×132.5 · name column 16..330 · button 16..221.9 × 76.40000000000003..120.40000000000003, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-346 · no page error
+pass · after sweep-348 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-348 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-348 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 348×132.5 · name column 16..332 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-348 · no page error
+pass · after sweep-350 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-350 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-350 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 350×132.5 · name column 16..334 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-350 · no page error
+pass · after sweep-352 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-352 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-352 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 352×132.5 · name column 16..336 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-352 · no page error
+pass · after sweep-354 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-354 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-354 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 354×132.5 · name column 16..338 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-354 · no page error
+pass · after sweep-356 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-356 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-356 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 356×132.5 · name column 16..340 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-356 · no page error
+pass · after sweep-358 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-358 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-358 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 358×132.5 · name column 16..342 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-358 · no page error
+pass · after sweep-362 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-362 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-362 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 362×132.5 · name column 16..346 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-362 · no page error
+pass · after sweep-364 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-364 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-364 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 364×132.5 · name column 16..348 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-364 · no page error
+pass · after sweep-366 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-366 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-366 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 366×132.5 · name column 16..350 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-366 · no page error
+pass · after sweep-368 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-368 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-368 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 368×132.5 · name column 16..352 · button 16..215.8 × 76.5..120.5, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» UNDER the name
+pass · after sweep-368 · no page error
+pass · after sweep-370 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-370 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-370 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 370×132.5 · name column 16..354 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-370 · no page error
+pass · after sweep-372 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-372 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after sweep-372 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 372×117.3 · name column 16..144.2 · button 156.2..356 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after sweep-372 · no page error
+pass · after sweep-374 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-374 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after sweep-374 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 374×132.5 · name column 16..358 · button 16..221.9 × 76.5..120.5, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» UNDER the name
+pass · after sweep-374 · no page error
+pass · after sweep-376 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-376 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after sweep-376 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 376×117.3 · name column 16..148.2 · button 160.2..360 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after sweep-376 · no page error
+pass · after sweep-378 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-378 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after sweep-378 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 378×133.4 · name column 16..144.1 · button 156.1..362 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after sweep-378 · no page error
+pass · after sweep-380 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-380 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after sweep-380 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 380×117.3 · name column 16..152.2 · button 164.2..364 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after sweep-380 · no page error
+pass · after sweep-382 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-382 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after sweep-382 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 382×133.4 · name column 16..148.1 · button 160.1..366 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after sweep-382 · no page error
+pass · after sweep-384 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-384 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after sweep-384 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 384×117.3 · name column 16..156.2 · button 168.2..368 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after sweep-384 · no page error
+pass · after sweep-386 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-386 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground / & Nico» · over 0/0 px · 17px
+pass · after sweep-386 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 386×133.4 · name column 16..152.1 · button 164.1..370 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after sweep-386 · no page error
+pass · after sweep-388 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-388 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-388 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 388×117.3 · name column 16..160.2 · button 172.2..372 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after sweep-388 · no page error
+pass · after sweep-392 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-392 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-392 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 392×117.3 · name column 16..164.2 · button 176.2..376 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after sweep-392 · no page error
+pass · after sweep-394 · the case is what it says (en, account, touch) · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after sweep-394 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-394 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 394×133.4 · name column 16..160.1 · button 172.1..378 × 43.19999999999999..87.19999999999999, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after sweep-394 · no page error
+pass · after sweep-396 · the case is what it says (pt, visitor, touch) · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after sweep-396 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-396 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 396×117.3 · name column 16..168.2 · button 180.2..380 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after sweep-396 · no page error
+pass · after sweep-398 · the case is what it says (en, visitor, touch) · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after sweep-398 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-398 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 398×117.3 · name column 16..164.1 · button 176.1..382 × 35.10000000000002..79.10000000000002, 205.9×44 «♫ Listen on Apple Music (opens in a new tab)» BESIDE the name
+pass · after sweep-398 · no page error
+pass · after sweep-400 · the case is what it says (pt, account, touch) · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after sweep-400 · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet / Underground & / Nico» · over 0/0 px · 17px
+pass · after sweep-400 · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 400×117.3 · name column 16..172.2 · button 184.2..384 × 35.200000000000045..79.20000000000005, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after sweep-400 · no page error
+pass · after 1280-pt-out · the case is what it says (pt, visitor, computer) · {"lang":"pt-BR","in":false,"reduce":false,"touch":0}
+pass · after 1280-pt-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 1280-pt-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 696.8×76.5 · name column 567.2..856.6 · button 1064.2..1264 × 14.799999999999955..58.799999999999955, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 1280-pt-out · five steps · start, albums, blend, playlists, inventory
+pass · after 1280-pt-out · step «start» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 14 px under the text · step 569 px
+pass · after 1280-pt-out · step «albums» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 26 px under the text · step 662 px
+pass · after 1280-pt-out · step «blend» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 14 px under the text · step 569 px
+pass · after 1280-pt-out · step «playlists» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 14 px under the text · step 569 px
+pass · after 1280-pt-out · step «inventory» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 14 px under the text · step 613 px
+pass · after 1280-pt-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 1280 px
+note · after 1280-pt-out · page 1280 × 4578 px · 189 elements
+pass · after 1280-pt-out · no page error
+pass · after 1280-pt-in · the case is what it says (pt, account, computer) · {"lang":"pt-BR","in":true,"reduce":false,"touch":0}
+pass · after 1280-pt-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 1280-pt-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 696.8×76.5 · name column 567.2..856.6 · button 1064.2..1264 × 14.799999999999955..58.799999999999955, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 1280-pt-in · five steps · start, albums, blend, playlists, inventory
+pass · after 1280-pt-in · step «start» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 16, 20 px under the text, 0 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 619 px
+pass · after 1280-pt-in · step «albums» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 16, 20 px under the text, 12 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 712 px
+pass · after 1280-pt-in · step «blend» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 16, 20 px under the text, 0 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 619 px
+pass · after 1280-pt-in · step «playlists» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 16, 20 px under the text, 0 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 619 px
+pass · after 1280-pt-in · step «inventory» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 16, 20 px under the text, 0 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 663 px
+pass · after 1280-pt-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 1280 px
+note · after 1280-pt-in · page 1280 × 4828 px · 206 elements
+pass · after 1280-pt-in · no page error
+pass · after 1440-pt-out · the case is what it says (pt, visitor, computer) · {"lang":"pt-BR","in":false,"reduce":false,"touch":0}
+pass · after 1440-pt-out · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 1440-pt-out · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 690.4×76.5 · name column 653.6..943 · button 1144.2..1344 × 14.799999999999955..58.799999999999955, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 1440-pt-out · five steps · start, albums, blend, playlists, inventory
+pass · after 1440-pt-out · step «start» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 14 px under the text · step 630 px
+pass · after 1440-pt-out · step «albums» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 26 px under the text · step 668 px
+pass · after 1440-pt-out · step «blend» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 14 px under the text · step 630 px
+pass · after 1440-pt-out · step «playlists» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 14 px under the text · step 630 px
+pass · after 1440-pt-out · step «inventory» reads label, title, text, illustration (document order) · read label > title > text > art · seen label > title > text > art · illustration 14 px under the text · step 630 px
+pass · after 1440-pt-out · whole page · no text cut, nothing out sideways, the page as wide as the screen · 1440 px
+note · after 1440-pt-out · page 1440 × 4941 px · 189 elements
+pass · after 1440-pt-out · no page error
+pass · after 1440-pt-in · the case is what it says (pt, account, computer) · {"lang":"pt-BR","in":true,"reduce":false,"touch":0}
+pass · after 1440-pt-in · caption · every word of the name and of the line under it on one line, nothing clipped, no «…» · «The Velvet Underground & Nico» · over 0/0 px · 17px
+pass · after 1440-pt-in · caption · inside the screen, the button whole, 44 px or more, not over the name, on top at its centre · caption 690.4×76.5 · name column 653.6..943 · button 1144.2..1344 × 14.799999999999955..58.799999999999955, 199.8×44 «♫ Ouça no Apple Music (abre numa nova aba)» BESIDE the name
+pass · after 1440-pt-in · five steps · start, albums, blend, playlists, inventory
+pass · after 1440-pt-in · step «start» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Começar uma série →» → /start 44 px, left 96, 20 px under the text, 0 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 630 px
+pass · after 1440-pt-in · step «albums» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Ver seus álbuns →» → /albums 44 px, left 96, 20 px under the text, 12 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 718 px
+pass · after 1440-pt-in · step «blend» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Gerar uma playlist →» → /blend 44 px, left 96, 20 px under the text, 0 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 630 px
+pass · after 1440-pt-in · step «playlists» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists 44 px, left 96, 20 px under the text, 0 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 630 px
+pass · after 1440-pt-in · step «inventory» reads label, title, text, link, illustration (document order) · read label > title > text > link > art · seen label > title > text > link > art · «Abrir o inventário →» → /inventory 44 px, left 96, 20 px under the text, 0 px over the illustration · rgb(251, 146, 60) 16px 700 none · step 670 px
+pass · after 1440-pt-in · whole page · no text cut, nothing out sideways, the page as wide as the screen · 1440 px
+note · after 1440-pt-in · page 1440 × 5031 px · 206 elements
+pass · after 1440-pt-in · no page error
+after: 590 pass, 0 fail · aborted (hosts and schemes): cdn.jsdelivr.net, firestore.googleapis.com

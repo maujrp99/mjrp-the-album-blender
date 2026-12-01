@@ -3,6 +3,18 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 03:38] review — F96 · independent visual recheck of the fixes of UAT-356 and UAT-357: pass, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** claude/f80-fix-uat-354
+
+- **Verdict `pass`** (`reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat357.md`), by the judge that did not write the fixes, on the built sites of this branch (84d88b8) and of the commit before the fix (cdc0208, the parent of bd6c842), built from clean exports through the machine queue with the real covers (`VITE_SPLASH_COVERS=real`). Measures and scripts of its own in `reports/evidence/F96/recheck-uat357/`; 590 checks a side: before 505 pass and 85 fail (all UAT-356 and UAT-357), on the branch 590 pass, 0 fail.
+- **UAT-356 holds:** on the phone (Chromium with touch, 320, 360, 375 and 390 wide, visitor and account, Portuguese and English, motion on and «reduce motion», and the caption alone from 300 to 400 px, 2 by 2) the album's name in the crate's caption is whole at every width, no word split, no «…»; at 360 the name is on one line and the button under it, at 320 on two lines. Before, it was cut from 300 to 366 px in Portuguese and up to 370 px in English.
+- **UAT-357 holds:** with the account, the five steps read and are seen as label, title, text, link, illustration; the link of «Álbuns» is 20 px under the text and 20 px over the card, as in the other four. Both rows got `recheck independente`.
+- **Unchanged, as asked:** at 375 and 390 the visitor's page is the same element by element; on the computer (1280 and 1440) the visitor's page is the same element by element, and with the account only the step «Álbuns» changes (the link above the card, 12 px over it), the step and the page as tall as before. It reads like the other four steps.
+- **No new issue.** For the record: at 368 px (Portuguese) and 374 px (English) the button now goes under a name that used to fit beside it, nothing cut either way.
+- **Not checked:** a real Safari, a real Android, Firefox; the crate the owner published (production Firestore is aborted); the 3D crate on the computer (its library was aborted on both sides, the CSS crate was seen); the project's visual sensor did not run. The `verdict: running` report was not committed at the start: the request forbade writing in the worktree for the first 15 minutes.
+- Tests of the fixes: 45 pass on the branch export, through the machine queue. About 740 s, over the skill's ceiling; who asked decides whether it stands.
+
 ## [2026-12-01 03:22] session — save: F96, the two phone defects of the judge's recheck fixed (UAT-356, UAT-357), ready for the integrator
 
 **Branch:** claude/f80-fix-uat-354
