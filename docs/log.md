@@ -3,6 +3,13 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 08:15] review — F80/F96: independent visual recheck of the UAT-358 fix (crate on the first load) — pass, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** claude/f80-fix-crate-first-load
+
+- **Report:** `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat358.md`.
+- **What:** staging preview (509cf78, real database, read-only) × production, built-in browser at 375 × 812 and 1280 × 800, polled frame by frame from a fresh load: on staging the fixed set is never visible (hidden until `crate-ready`, then «Surrender» fades in once); production still shows «The Velvet Underground & Nico» for ~160 ms. Nothing else moved (same positions, sizes, page heights). 130 s.
+
 ## [2026-12-01 07:51] session — F80/F96: closing of the branch that fixes UAT-358, ready for the integrator
 
 **Branch:** claude/f80-fix-crate-first-load
