@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:47] step — F97 e F106 seguem abertas pelo julgamento do MJRP (F97 TASK-08, F106 TASK-11)
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+A F97 (a exportação para o Spotify diz por que falhou) está na `main` e em produção desde 2026-11-23 (`1cd27a8`), com o juiz agente passando duas vezes (0 P0 · 0 P1). Não fecha: a TASK-08 é o julgamento do MJRP, que mandou publicar («3 pública») mas não disse se a tela passa; o Touch ID que ele deu na F98 cobriu a janela do Spotify revista, não esta. TASK-08 com `waiting:: human`; TASK-09 (o passo retroativo) e TASK-10 (o fecho) esperam o OK dele. Os estados da janela já foram escritos no `behavior.md` com a F98 (`^spotify-export-refused`, `^spotify-export-unchecked`), porque descrevem o que está no ar. Na F106, a TASK-11 também ganhou `waiting:: human`: só o MJRP julga o passo 4 «Tempere!» e decide se «Misture!» abre junto.
+
 ## [2026-12-01 10:46] step — F98 fechada: o passo retroativo (behavior, plano, spec, S-80, UAT-307 e UAT-308)
 **Branch:** wip/close-features-batch-2-2026-12-01
 
