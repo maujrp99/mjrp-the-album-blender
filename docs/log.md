@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 03:21] step — F96 · UAT-356 and UAT-357 set fixed in the issue log
+
+**Branch:** claude/f80-fix-uat-354
+
+- `docs/specs/uat.md`: UAT-356 and UAT-357 go from `fixing (F96)` to `fixed (F96: bd6c842 · the test · the evidence)`, each with what was measured before and after, what was decided by the agent (the button under the name on a narrow phone; on the computer, with the account, the link of «Álbuns» also above the card) and what was not checked (a real Safari, a real Android phone, the crate the owner published). Agent track: an independent recheck closes them.
+
 ## [2026-12-01 03:21] step — F96 · on a narrow phone the crate's caption no longer cuts the album's name, and the link of «Álbuns» comes before the illustration (UAT-356, UAT-357)
 
 **Branch:** claude/f80-fix-uat-354
