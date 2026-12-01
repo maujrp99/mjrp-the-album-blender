@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:06] step — F106: o passo retroativo espera o julgamento do MJRP no REQ-06
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Na F106, a TASK-14 (o passo retroativo: spec, plano e tarefas no molde) ganhou `waiting:: human`: vem depois do julgamento do MJRP no REQ-06 (TASK-11), que pode mudar o passo 4 «Tempere!». A F106 segue `In Progress`.
+
 ## [2026-12-01 11:05] step — F102, F104, F105, F107 e F109 seguem abertas: o que falta declarado em cada tarefa
 **Branch:** wip/close-features-batch-2-2026-12-01
 
