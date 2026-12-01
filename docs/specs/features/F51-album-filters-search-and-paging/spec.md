@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: fast
 solution_type: fix
 imports: []
@@ -53,10 +53,10 @@ N/A: a feature não importa nenhum requisito (conserto das issues UAT-179 e UAT-
 - Filtro sem resultado: «No series matches these filters».
 - Filtro por fonte com álbuns nunca conferidos: «N albums have not been checked against the sources yet, so this filter may miss them. An album is checked the first time its series loads.»
 
-O `behavior.md` ainda não tem esses estados (`^library-search-and-filters` descreve os filtros antigos); a correção está nas tarefas abertas.
+O `behavior.md` tem esses estados em `^library-paging` («Séries por página») e `^library-search-and-filters` («Busca e filtros»), escritos depois do código (conferido em 2026-12-01).
 
 ## Prototype Parity (if the feature touches a screen)
-- Prototype: `design/inception/albums-paging-v1.html`, visto e escolhido pelo MJRP em 2026-11-19 («opção A e b, séries por página, go for it»; e «o ideal seria poder escolher multiplos de 10 por pagina, 10, 20, 30, 40, 50, ...100»). O arquivo está na pasta, mas fora do git: o commit dele foi recusado pela trava do espelho do protótipo, que pede o `info-arch.md` e os wireframes, e o projeto não tem nenhum dos dois. A recusa está registrada no `docs/log.md` (2026-11-19 12:34) e não foi contornada.
+- Prototype: `design/inception/albums-paging-v1.html`, visto e escolhido pelo MJRP em 2026-11-19 («opção A e b, séries por página, go for it»; e «o ideal seria poder escolher multiplos de 10 por pagina, 10, 20, 30, 40, 50, ...100»). O arquivo está na pasta, mas fora do git: o commit dele foi recusado pela trava do espelho do protótipo, que pede o `info-arch.md` e os wireframes, e o projeto não tem nenhum dos dois. A recusa está registrada no `docs/log.md` (2026-11-19 12:34) e não foi contornada. Em 2026-12-01 o arquivo saiu da F51 como pendência de desenho (`tasks.md` § Fora desta feature): a tela foi reescrita em React (F83) e o `info-arch.md` descreve a paginação que está no ar.
 - Transversal layer touched: componentes compartilhados (a barra de filtros, que a tela de playlists guardadas também usa, e o paginador novo). Nenhum token ou fonte nova.
 - Design-system cuts or swaps: none. O projeto não tem `design-system.md`.
 

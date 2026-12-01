@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:15] session — fechamento do ramo wip/close-features-batch-1-2026-12-01: arrumação das features já na main
+Branch: wip/close-features-batch-1-2026-12-01
+Session: claude-code:wip/close-features-batch-1-2026-12-01 (agent-ae272df15bbb252c3, subagente do orquestrador do V0)
+
+- **Em `Done`:** F51, F69, F90. Nenhum aceite escrito.
+- **Andaram, seguem abertas:** F83 (TASK-27 a TASK-32 marcadas; espera a emenda da constituição e as D-1, D-7 e D-8 do MJRP); F84 (só a S-66); F85 (os wireframes ou a dispensa do MJRP, a S-67, o `rounds::`).
+- **Abertas, com o motivo na linha:** F57 e F59 (`waiting:: human`); F64 (um teste de tempo no CI, trabalho de agente); F82, F86 e F87 (trabalho de agente); F52, F71, F74, F77 e F81 já esperavam o MJRP.
+- **Fechamentos escritos:** `claude/f80-fix-uat-352`, `claude/f80-fix-uat-353` e `claude/f103-recipe-screen-prototype`. Neste commit as três entradas passam de `**Branch:**` a `Branch:`: o leitor do fechamento (`session_close.py`, `_entry_names`) só reconhece a forma sem negrito, como em todas as entradas de fechamento anteriores.
+- **O ramo:** o nome pedido, `claude/close-features-batch-1-2026-12-01`, foi recusado pela trava dos nomes de ramo (branch-convention@2); o orquestrador o renomeou para `wip/…`.
+- **Conferências:** `requirements_graph_check.py . --changed` verde, e cada commit passou o pre-commit (`retro_step_check`, `sdd_shape_check`). O doctor inteiro não rodou: ficou em 4º na fila da máquina e foi parado, pela regra nova do MJRP de terminar rápido. O doctor da `main` já estava vermelho, com os erros de `daily-checks/sensor-errors.md`; o `## Now` do `MEMORY.md` fica velho e não foi tocado, porque a regra deste ramo proíbe editá-lo.
+
 ## [2026-12-01 11:07] session — fecho das features já na main, lote 2: F92, F96 e F98 fechadas; o que segue aberto declarado
 **Branch:** wip/close-features-batch-2-2026-12-01
 
@@ -43,15 +54,65 @@ O passo retroativo da F95 (a curadoria «Na caixa do The Album Blender»), na `m
 
 O passo retroativo da F96 (a página de entrada no celular), na `main` e em produção desde 2026-11-23 (`74a9a87`), aprovada pelo MJRP na prévia no iPhone («perfeito home do cle approvada», 2026-11-23 18:14). **Trazidos do ramo `wip/f96-phone-home-prototype`:** o protótipo (`design/proposals/f96-phone-home/`) e a crítica de UX (`reports/audits/2026-11-23-…-f96-phone-home-swipe-ux-audit.md`). **Wireframes** da tela construída, capturados em produção a 390 px no Chromium (`design/wireframes/f96-phone-entry-v1-{opening,how-it-works,crate-row}-phone.png`) e, para a F95, a 1280 px (`f95-curation-v1-crate-desk.png`). O WebKit sem janela do Playwright não desenha o 3D em CSS (a caixa do celular sai achatada nele, também na prova da UAT-359); o Safari do Simulador do iOS desenha certo, então as capturas são do Chromium. **Escrito:** `info-arch.md` § A página de entrada no celular (F96) e a curadoria (F95) · construído (`^f96-phone-opening`, `^f96-phone-how-it-works`, `^f96-phone-crate-row`, `^f96-phone-create-opens-app`, `^f95-crate-seal`, `^f95-published-crate`), `^splash-v2-phone` reescrito, os dois protótipos aprovados registrados, a página de leitura gerada de novo; `design-system.md` § Página de entrada no celular (F96) e a curadoria (F95) — em uso; a spec (estados, critérios, `verified_by`, as duas perguntas respondidas), o plano como construído com a declaração de cada documento, `rounds::` em cada tarefa; a S-78 `Done` com `delivered_by`, `points_to` e os critérios de aceite. TASK-10 e TASK-11 marcadas; spec `Done`. O aceite é do MJRP.
 
+## [2026-12-01 10:51] session — fechamento do ramo claude/f80-fix-uat-353 (subagente já entregue)
+Branch: claude/f80-fix-uat-353
+Session: claude-code:claude/f80-fix-uat-353 (agent-acd1916388c99ffc5, subagente do orquestrador do V0)
+Entregue e na `main`: juntado no ramo da UAT-354 (`ce423d8`), que foi à `main` em `06b90e4` (2026-12-01 03:47). O que entregou: na caixa feita em CSS da página de entrada, o disco vizinho não atravessa mais a capa que sobe (`fc3061e`); a UAT-353 e a UAT-289 em `fixed`, com a prova no navegador sobre o site construído, e a UAT-354 aberta (`f9ca6a8`); a reconferência visual independente passou, 0 P0 · 0 P1 · 0 P2 (`26a3679`, 2026-12-01 02:01, o último commit de trabalho). Esta entrada vem depois dele; a de `0c63f93` tinha vindo antes da reconferência. Nada mais em curso neste ramo.
+
+## [2026-12-01 10:51] session — fechamento do ramo claude/f80-fix-uat-352 (subagente já entregue)
+Branch: claude/f80-fix-uat-352
+Session: claude-code:claude/f80-fix-uat-352 (agent-a100ea8f680d3208c, subagente do orquestrador do V0)
+Entregue e na `main` (`2783d86`, 2026-11-30 23:13). O que entregou: na caixa feita em CSS, os discos da frente não escondem mais a capa erguida (`c68cb7b`); o teto de peso medido de novo pela regra, medida mais 150 B (`86ad43c`); a UAT-352 em `fixed`, com a prova no navegador sobre o site construído (`1ca31ed`); a reconferência independente passou, fechou a UAT-352 e abriu a UAT-353 (`ed51c42`). Nada mais em curso neste ramo.
+
+## [2026-12-01 10:51] session — fechamento do ramo claude/f103-recipe-screen-prototype (subagente já entregue)
+Branch: claude/f103-recipe-screen-prototype
+Session: claude-code:claude/f103-recipe-screen-prototype (agent-a4437caa900b273b0, subagente do orquestrador do V0)
+Entregue e na `main` (`8224148`, 2026-11-30 13:47). O que entregou: o protótipo da tela de uma receita, com os ingredientes separados do texto e da aparência, a tela de hoje e três opções num comparador, com o «Duplicar» (F104) e a crítica (`c737adb`). A construção seguiu no ramo `claude/f103-recipe-screen-tabs` (juntado em `a0d7b7a`), e a F103 fechou em `Done` na arrumação de 2026-11-30. Nada mais em curso neste ramo.
+
+## [2026-12-01 10:49] step — F57, F59, F64, F82, F86, F87: o que segue aberto, com o motivo na linha da tarefa
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+Conferido na `main` e na linha de cada tarefa; nenhuma marcada sem evidência, nenhuma decisão do MJRP tirada da feature.
+
+- **F57 TASK-12** e **F59 TASK-14** passam a `waiting:: human`. Na F57, a UAT-193 é dele e só a metade das séries foi entregue. Na F59, a UAT-28 espera a decisão de onde ficam as chaves do Spotify, que seguem no `localStorage`.
+- **F64 TASK-09** perde o `waiting:: human`: o push aconteceu, e o fuso já não falha (execução 46546941441, 2026-12-01 00:39). O job segue vermelho por um teste de tempo (`test/models/inventoryFromSeries.test.js:217`, 1034 ms contra o limite de 1000), e consertá-lo é trabalho de agente.
+- **F82:** a F332 do harness (o kit do admin no harness) está `Done`. Conferir se as peças que as TASK-15, 17, 18 e 06 esperam vieram é trabalho de agente; a TASK-13 e a TASK-02 também.
+- **F86 TASK-03:** falta a comparação com o site em produção no navegador; a spec ainda tem «a escrever».
+- **F87 TASK-02:** a trava que impede uma prévia de gravar preço do Discogs não existe no código (o REQ-04 não está construído).
+- **Sem mudança, já esperando o MJRP com o motivo na linha:** F52 TASK-18 (a decisão do guardado no servidor) e TASK-25 (publicar e provar as fatias 3 e 4); F71 TASK-11 (o julgamento dele e as Open Questions); F74 TASK-14 (o julgamento de «Aisle of Plenty»); F77 TASK-06 (o projeto e a chave do PostHog); F81 (as decisões D-01 a D-13).
+
 ## [2026-12-01 10:47] step — F97 e F106 seguem abertas pelo julgamento do MJRP (F97 TASK-08, F106 TASK-11)
 **Branch:** wip/close-features-batch-2-2026-12-01
 
 A F97 (a exportação para o Spotify diz por que falhou) está na `main` e em produção desde 2026-11-23 (`1cd27a8`), com o juiz agente passando duas vezes (0 P0 · 0 P1). Não fecha: a TASK-08 é o julgamento do MJRP, que mandou publicar («3 pública») mas não disse se a tela passa; o Touch ID que ele deu na F98 cobriu a janela do Spotify revista, não esta. TASK-08 com `waiting:: human`; TASK-09 (o passo retroativo) e TASK-10 (o fecho) esperam o OK dele. Os estados da janela já foram escritos no `behavior.md` com a F98 (`^spotify-export-refused`, `^spotify-export-unchecked`), porque descrevem o que está no ar. Na F106, a TASK-11 também ganhou `waiting:: human`: só o MJRP julga o passo 4 «Tempere!» e decide se «Misture!» abre junto.
 
+## [2026-12-01 10:47] step — F84 e F85: o que o passo retroativo pede e um agente pode fazer, feito; as duas seguem abertas
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+- **F84 (o sensor visual):** o `plan.md` declara cada documento; o `tech-stack.md` ganha a linha do `@playwright/test` 1.63.0, que estava na raiz desde `ae971b9` e faltava no documento; TASK-01 e TASK-02 com `rounds:: 1` (um commit cada, `39fef7b` e `833bf91`). Falta só a S-66 (`delivered_by:`, `points_to:`, critérios de aceite), trabalho da `mjrp-writing-reqs`: a TASK-04 segue aberta.
+- **F85 («Start» no menu):** o `plan.md` declara cada documento (`arch.md` e `behavior.md` atualizados pelos commits `4ee65d9`, `34b51bc`, `320e460`). Seguem: os wireframes, ou a dispensa do protótipo, que só o MJRP pode dar; a S-67; o `rounds::` das TASK-01 a TASK-05, que os commits não dizem com certeza.
+
 ## [2026-12-01 10:46] step — F98 fechada: o passo retroativo (behavior, plano, spec, S-80, UAT-307 e UAT-308)
 **Branch:** wip/close-features-batch-2-2026-12-01
 
 O passo retroativo da F98 (a exportação para o Apple Music diz por que falhou), na `main` e em produção desde 2026-11-24 (`bac4b91`). **O juiz:** o Touch ID do MJRP no merge (nota `mjrp-visual-ok` em `27e2ccf`, 2026-11-24 15:47), depois de ele dispensar o juiz agente. **Escrito:** `behavior.md` — `^apple-export-done` e `^apple-export-failed` reescritos para o relatório na janela (antes descreviam os avisos que sumiam), `^export-report-announced` novo, e os dois estados da F97 que a janela do Spotify já mostra em produção (`^spotify-export-refused`, `^spotify-export-unchecked`); o plano como construído, com a declaração de cada documento; a spec com os estados, os critérios e o `verified_by` de cada REQ; a S-80 `Done`, com `delivered_by` (`817cb01`, `5bedb07`, `6090bb5`), `points_to` e os critérios de aceite; a UAT-307 e a UAT-308 `fixed (F98: 817cb01 · …)` com os testes e a prova (o OK de fechar é da reconferência, não deste passo). TASK-10 a 12 marcadas; spec `Done`. O aceite é do MJRP.
+
+## [2026-12-01 10:45] step — F83: as tarefas que esperavam a ADR-0023 marcadas com a evidência; a feature segue aberta
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+- **A espera acabou:** a ADR-0023 foi aceita pelo MJRP (commit carimbado `68684c6`, 2026-11-30). TASK-27 (a Blend em `screens/blend/`, 7b juntada em `4f27253`), TASK-28 (a 8a a 8d; `views/`, `components/` e `react-bridge/legacy/` não existem na `main`) e TASK-29 (manter o roteador da casa, nota no `plan.md`) marcadas, sem o `waiting::`.
+- **TASK-30 e TASK-31:** as ondas 6 a 8 completam a lista, com as provas em `reports/evidence/F83/wave-6a/` a `wave-8d/`. A leitura em português por um olho sai desta feature: o português segue fechado em produção até a chave da F81 (D-8, do MJRP), e a F81 tem a prova por idioma na TASK-09.
+- **TASK-32:** uma reconferência por juiz que não construiu para cada parte e a final, que passa (0 P0 · 0 P1 · 4 P2); o MJRP usou a migração na prévia `staging` e disse «1.publica».
+- **Segue aberta**, por decisões do MJRP: a emenda da constituição (§ Tipagem ainda diz que o site é JavaScript), as respostas D-1, D-7 e D-8, a aprovação da spec e do plano, e as caixas de documentação que dependem da emenda. Também a medição do ramo `wip/react-measurement-spike`, que nunca foi entregue (os números «a medir» da proposta), trabalho de agente.
+
+## [2026-12-01 10:43] step — F90 fechada: exportar pela tela das playlists guardadas, em `Done`
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+- **O que faltava era documento** (a nota da arrumação de 2026-11-23 já dizia): a spec ganha os estados observáveis, apontando os três estados do `behavior.md` que a feature escreveu (`^saved-export`, `^playlists-apple-folder`, `^playlists-export-phone`), e o `verified_by::` de cada REQ-01 a REQ-08 (os testes da tela guardada, da janela de export, do passo da pasta, do export do Apple Music e da tela de edição; a reconferência do juiz e as capturas de `reports/evidence/F90/`).
+- **A caixa do protótipo dispensado** é marcada pelo juízo do MJRP sobre a tela construída: «Perfeito, pode publicar» (publicação de 2026-11-22 00:11).
+- **O plano** declara cada documento (`behavior.md` atualizado; `info-arch.md`, `design-system.md` e os outros sem mudança) e deixa de dizer que a tela em React estava por fazer.
+- **`**Approved**`:** «pendente» trocado por «not a gate»: o contrato tem `gates: []`.
+- **Status:** a spec passa a `Done`; `sdd_shape_check.py` e o grafo sem achado na F90. A S-72 segue em `Backlog`; quem a move é a derivação diária, não este ramo. Nenhum aceite: os textos novos seguem nas Open Questions, para o MJRP.
 
 ## [2026-12-01 10:42] step — F100 e F101 seguem abertas: o que falta declarado (UAT-339 do MJRP; UAT-338, UAT-347 e UAT-348 sem conserto)
 **Branch:** wip/close-features-batch-2-2026-12-01
@@ -63,10 +124,28 @@ Conferido na `main` (2026-12-01): as quatro issues que seguram as duas features 
 
 **Marcada com evidência:** a ADR-0025 (a emenda da ADR-0024) na `main` (`c194ce9`), criticada e aceita pelo MJRP (`61081bf`). **Fora desta feature:** a forma por pesos (`score`), a antiga TASK-05, que nunca teve uso (a linguagem entregue só ordena); a nota no `plan.md` diz que entra quando uma fonte pedir pesos. **Segue aberta, e a F99 segue `In Progress`:** a TASK-07, com `waiting:: resource` — a reconferência visual passou (`…-visual-parity-recheck-f99-chat.md`, 0 P0 · 0 P1), mas falta gerar uma playlist até o fim com a fonte própria no navegador (Chromium e WebKit) e ver que a guardada não muda ao redefinir a fonte.
 
+## [2026-12-01 10:41] step — F69 fechada: a popularidade do Spotify com três desfechos, em `Done`
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+- **TASK-13 sai da feature** (`tasks.md` § Fora desta feature): ler no registro de produção uma falha real do Spotify não é entrega, é esperar um acontecimento. O conserto do servidor está na `main` desde `8e47f3e` e no ar desde a publicação de 2026-11-23 11:21 (`mjrp-proxy-00216-cxd`), provado por `test/server/spotifyPopularityOutcome.test.js`. Uma falha real que apareça como «Album not found» vira issue nova no `uat.md`. O registro de produção não foi lido.
+- **TASK-15:** `sdd_shape_check.py` sem erro, `retro_step_check.py --staged` passa, o grafo sem achado na F69.
+- **Status:** a spec passa a `Done`. Nenhum aceite: as Open Questions da spec seguem para o MJRP no UAT.
+
 ## [2026-12-01 10:40] step — F93: o aceite da ADR-0024 marcado e o tech-stack escrito; segue aberta pela chave do Discogs, que é do MJRP
 **Branch:** wip/close-features-batch-2-2026-12-01
 
 **Marcadas com evidência:** o aceite da ADR-0024 pelo MJRP (`5303817`) e a linha dos documentos: com a ADR aceita, `tech-stack.md` diz que o servidor lê `published/site` por REST (a linha do Firebase, com [[ADR-0024]]) e ganha a linha do emulador das regras (`@firebase/rules-unit-testing` 3.0.4). **Segue aberta, e a F93 segue `In Progress`:** a chave `discogsValues` ligada pelo MJRP no console do Firebase (`waiting:: human`, D-02 do lote `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md`): o documento de conteúdo e a variável do serviço são dele.
+
+## [2026-12-01 10:38] step — F51 fechada: filtros, busca e paginação da tela de álbuns em `Done`
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+Arrumação das features já na `main` e em produção, pedida pelo orquestrador do V0. Nenhum código, nenhum aceite.
+
+- **TASK-18 (passo retroativo):** a trava só cobrava a UAT-180 como `fixed (F51: …)`. O conserto é o commit `510a840` (`fix(F46, F51)`), das duas features; a F46 o tinha registrado. O Status da UAT-180 passa a `fixed (F51: 510a840 · …)`, com a mesma evidência; o OK do MJRP de 2026-11-24 10:30 fica como estava. `retro_step_check.py --staged` passa.
+- **TASK-19 sai da feature** (`tasks.md` § Fora desta feature): o protótipo `albums-paging-v1.html` segue fora do git, na pasta do checkout principal; a tela foi reescrita em React (F83) e o `info-arch.md` § Albums descreve a paginação no ar. O REQ-01 segue entregue pelas TASK-01 e TASK-06.
+- **TASK-20:** `sdd_shape_check.py` sem erro com a F51 em `Done`; o grafo sem achado novo na F51 (fica o aviso antigo `uat_fixes_cited` da UAT-101).
+- **Documentos:** a spec e o plano perderam o que tinha ficado velho («a atualizar», «o projeto não tem info-arch»); `behavior.md` já tinha `^library-paging` e `^library-search-and-filters`.
+- **Status:** a spec passa a `Done`. A UAT-179 espera o OK do MJRP.
 
 ## [2026-12-01 10:37] step — F92 fechada: a prova e o aceite da ADR-0024 marcados, published/recipes no data-model, o catálogo no arch
 **Branch:** wip/close-features-batch-2-2026-12-01

@@ -13,6 +13,15 @@ O kit `mjrp-scripts/visual_parity/`.
 ## Documents Consulted
 `reports/audits/2026-11-20-mjrpalbumblender-v0-f80-visual-parity-recheck.md`, `reports/audits/2026-11-21-mjrpalbumblender-v0-f79-visual-parity-recheck-2.md`.
 
+Declarações do passo retroativo (conferidas nos commits que citam a F84, em 2026-12-01):
+- `docs/specs/constitution.md` — sem mudança (nenhum padrão novo de código)
+- `docs/specs/arch.md` — sem mudança (o sensor é ferramenta de verificação, não peça do app)
+- `docs/specs/data-model.md` — sem mudança (nenhum dado)
+- `docs/specs/tech-stack.md` — atualizado: a linha do `@playwright/test` 1.63.0, que faltava (commit desta arrumação, que cita a F84)
+- `docs/specs/design-system.md` — sem mudança (o sensor compara com o que existe; não muda token nem peça)
+- `docs/specs/behavior.md` — sem mudança (nada que a pessoa veja)
+- `wiki` — sem mudança (nenhum commit que cita a F84 toca uma página da wiki do projeto)
+
 ## Risks & Considerations
 Um sensor que acusa diferença falsa vira ruído e passa a ser ignorado: os seletores da Home precisam ser acertados antes de ele valer no pré-merge.
 Os navegadores do Playwright moram num cache da máquina, comum a todos os projetos: `npx playwright install` sem nome de navegador remove as versões que outros projetos usam (aconteceu em 2026-11-21 com o WebKit 2215 do MJRPpersonal, já reposto por eles). Instalar sempre pelo nome (`npx playwright install chromium webkit`). Se o WebKit travar ao descompactar: baixar o zip da URL que o `--dry-run` mostra, descompactar numa pasta `webkit-<build>` e criar os marcadores `INSTALLATION_COMPLETE` e `DEPENDENCIES_VALIDATED` (relato da orquestradora do MJRPpersonal).
