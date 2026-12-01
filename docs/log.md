@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 22:14] step — the weight ceilings re-measured on the branch of UAT-352: main's own build was 82 B under its ceiling
+
+**Branch:** claude/f80-fix-uat-352
+
+- **What was seen:** `node scripts/publication-budget.mjs` says OVER on main as it is (098dfa6) and on this branch, the same way: main script 208,492 B against a ceiling of 208,574 B (82 B of margin, the rule asks 150), the sum with what comes after the first screen 493,625 B against a cap of 493,679 B (54 B). The fix of UAT-352 adds 0 B: the entry page's script is in neither count.
+- **By the rule (measured + 150 B):** `scripts/bundle-budget.json` now says main 208,642 B and background 120,338 B, so the cap is 493,775 B; `publication.measured` is main 208,492 B and after the first screen 285,133 B. The same script then answers «inside the budget, with the margin».
+- **Not looked for:** which commit on main added the 68 B since the last measure (23d8e13 measured 208,424 B on the deploy's own build, with the real `.env`; this folder builds with the stand-ins).
+
 ## [2026-11-30 22:03] step — F80 · UAT-352: in the CSS crate the records in front no longer hide the foot of the lifted cover
 
 **Branch:** claude/f80-fix-uat-352
