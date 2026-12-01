@@ -7,7 +7,7 @@ status: firme
 atualizado: 2026-10-27
 fontes: [pasquadev-loop-engineering, anthropic-context-engineering, ibm-skills-mcp-rag-memory, fowler-guides-sensors]
 ---
-<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 Os **sete elementos** que compõem o entorno de um modelo de linguagem para que ele produza trabalho confiável — os

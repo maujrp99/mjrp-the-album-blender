@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
   "_about": "Single list of retired or renamed skills -> successor (S-56). Read by build_plugin.py --check (skill bodies) and retired_names_check.py (live docs, doctor W12). Vendored to every child by new_project.py --refresh-kernel.",
   "skills": {
     "mjrp-skill-refiner": "mjrp-crafting-skills",

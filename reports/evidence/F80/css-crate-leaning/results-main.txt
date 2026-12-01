@@ -1,0 +1,65 @@
+PASS  nogl-1280 a1 (track a1, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  nogl-1280 start (track start, yaw -15deg, 8 shown, 2 leaning)  #0 beside 74.2 under 7.8; #1 beside 43 under 0; standing row worst 0px
+PASS  nogl-1280 albums (track albums, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  nogl-1280 blend (track blend, yaw -15deg, 8 shown, 5 leaning)  #0 beside 74.2 under 7.8; #1 beside 43 under 0; #2 beside 15.1 under 0; standing row worst 0px
+FAIL  nogl-1280 flip (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 15.1 under 0; #13 beside 43 under 0; #14 beside 74.2 under 7.8; standing row worst 0px
+FAIL  nogl-1280 playlists (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 15.1 under 0; #13 beside 43 under 0; #14 beside 74.2 under 7.8; standing row worst 0px
+FAIL  nogl-1280 inventory (track inventory, yaw -15deg, 7 shown, 1 leaning)  #14 beside 74.2 under 7.8; standing row worst 0px
+PASS  nogl-1280 end (track end, yaw -15deg, 7 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+PASS  nogl-1280 no page error
+PASS  reduce-1280 a1 (track a1, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  reduce-1280 start (track start, yaw -15deg, 8 shown, 2 leaning)  #0 beside 74.2 under 7.8; #1 beside 43 under 0; standing row worst 0px
+PASS  reduce-1280 albums (track albums, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  reduce-1280 blend (track blend, yaw -15deg, 8 shown, 5 leaning)  #0 beside 74.2 under 7.8; #1 beside 43 under 0; #2 beside 15.1 under 0; standing row worst 0px
+FAIL  reduce-1280 flip (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 15.1 under 0; #13 beside 43 under 0; #14 beside 74.2 under 7.8; standing row worst 0px
+FAIL  reduce-1280 playlists (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 15.1 under 0; #13 beside 43 under 0; #14 beside 74.2 under 7.8; standing row worst 0px
+FAIL  reduce-1280 inventory (track inventory, yaw -15deg, 7 shown, 1 leaning)  #14 beside 74.2 under 7.8; standing row worst 0px
+PASS  reduce-1280 end (track end, yaw -15deg, 7 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+PASS  reduce-1280 no page error
+PASS  nogl-1440 a1 (track a1, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  nogl-1440 start (track start, yaw -15deg, 8 shown, 2 leaning)  #0 beside 88.7 under 3.4; #1 beside 60.3 under 0; standing row worst 0px
+PASS  nogl-1440 albums (track albums, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  nogl-1440 blend (track blend, yaw -15deg, 8 shown, 5 leaning)  #0 beside 88.7 under 3.4; #1 beside 60.3 under 0; #2 beside 30.6 under 0; #3 beside 4 under 0; standing row worst 0px
+FAIL  nogl-1440 flip (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 30.6 under 0; #13 beside 60.3 under 0; #14 beside 88.7 under 3.4; standing row worst 0px
+FAIL  nogl-1440 playlists (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 30.6 under 0; #13 beside 60.3 under 0; #14 beside 88.7 under 3.4; standing row worst 0px
+FAIL  nogl-1440 inventory (track inventory, yaw -15deg, 7 shown, 1 leaning)  #14 beside 88.7 under 3.4; standing row worst 0px
+PASS  nogl-1440 end (track end, yaw -15deg, 7 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+PASS  nogl-1440 no page error
+PASS  nogl-1920 a1 (track a1, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  nogl-1920 start (track start, yaw -15deg, 8 shown, 2 leaning)  #0 beside 88.6 under 0; #1 beside 69.4 under 0; standing row worst 0px
+PASS  nogl-1920 albums (track albums, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  nogl-1920 blend (track blend, yaw -15deg, 8 shown, 5 leaning)  #0 beside 88.6 under 0; #1 beside 69.4 under 0; #2 beside 51.4 under 0; #3 beside 26.5 under 0; standing row worst 0px
+FAIL  nogl-1920 flip (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 51.4 under 0; #13 beside 69.4 under 0; #14 beside 88.6 under 0; standing row worst 0px
+FAIL  nogl-1920 playlists (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 51.4 under 0; #13 beside 69.4 under 0; #14 beside 88.6 under 0; standing row worst 0px
+FAIL  nogl-1920 inventory (track inventory, yaw -15deg, 7 shown, 1 leaning)  #14 beside 88.6 under 0; standing row worst 0px
+PASS  nogl-1920 end (track end, yaw -15deg, 7 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+PASS  nogl-1920 no page error
+PASS  nogl-1280x640 a1 (track a1, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  nogl-1280x640 start (track start, yaw -15deg, 8 shown, 2 leaning)  #0 beside 47.3 under 13.6; #1 beside 22.8 under 0; standing row worst 0px
+PASS  nogl-1280x640 albums (track albums, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+FAIL  nogl-1280x640 blend (track blend, yaw -15deg, 8 shown, 5 leaning)  #0 beside 47.3 under 13.6; #1 beside 22.8 under 0; standing row worst 0px
+FAIL  nogl-1280x640 flip (track playlists, yaw -15deg, 7 shown, 3 leaning)  #13 beside 22.8 under 0; #14 beside 47.3 under 13.6; standing row worst 0px
+FAIL  nogl-1280x640 playlists (track playlists, yaw -15deg, 7 shown, 3 leaning)  #13 beside 22.8 under 0; #14 beside 47.3 under 13.6; standing row worst 0px
+FAIL  nogl-1280x640 inventory (track inventory, yaw -15deg, 7 shown, 1 leaning)  #14 beside 47.3 under 13.6; standing row worst 0px
+PASS  nogl-1280x640 end (track end, yaw -15deg, 7 shown, 0 leaning)  leaning worst 0px; standing row worst 0px
+PASS  nogl-1280x640 no page error
+PASS  nogl-900 a1 (track a1, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 2.4px
+FAIL  nogl-900 start (track start, yaw -15deg, 8 shown, 2 leaning)  #0 beside 44.3 under 0; #1 beside 27.9 under 0; standing row worst 2.4px
+PASS  nogl-900 albums (track albums, yaw -15deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 2.4px
+FAIL  nogl-900 blend (track blend, yaw -15deg, 8 shown, 5 leaning)  #0 beside 44.3 under 0; #1 beside 27.9 under 0; #2 beside 8.9 under 0; #4 beside 3 under 0; standing row worst 0px
+FAIL  nogl-900 flip (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 8.9 under 0; #13 beside 27.9 under 0; #14 beside 44.3 under 0; standing row worst 0px
+FAIL  nogl-900 playlists (track playlists, yaw -15deg, 7 shown, 3 leaning)  #12 beside 8.9 under 0; #13 beside 27.9 under 0; #14 beside 44.3 under 0; standing row worst 0px
+FAIL  nogl-900 inventory (track inventory, yaw -15deg, 7 shown, 1 leaning)  #14 beside 44.3 under 0; standing row worst 2.4px
+PASS  nogl-900 end (track end, yaw -15deg, 7 shown, 0 leaning)  leaning worst 0px; standing row worst 2.4px
+PASS  nogl-900 no page error
+PASS  nogl-reduce-390 a1 (track a1, yaw -30deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 10.9px
+PASS  nogl-reduce-390 start (track start, yaw -30deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 10.9px
+PASS  nogl-reduce-390 albums (track albums, yaw -30deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 10.9px
+PASS  nogl-reduce-390 blend (track blend, yaw -30deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 10.9px
+PASS  nogl-reduce-390 flip (track playlists, yaw -30deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 10.9px
+PASS  nogl-reduce-390 playlists (track playlists, yaw -30deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 10.9px
+PASS  nogl-reduce-390 inventory (track inventory, yaw -30deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 10.9px
+PASS  nogl-reduce-390 end (track end, yaw -30deg, 8 shown, 0 leaning)  leaning worst 0px; standing row worst 10.9px
+PASS  nogl-reduce-390 no page error
+INFO  aborted (hosts and schemes): firestore.googleapis.com
+FAILED: 30 failing check(s)

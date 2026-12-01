@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
  "version": 1,
  "about": "O mapa dos hooks (F291, S-245): por hook, o que recusa, avisa, informa ou grava, e a regra do orquestrador que ele garante. O que é verdade sobre o hook (evento, matcher, script, onde roda) é lido do disco por hooks_map.py; aqui só entra o que o disco não diz. Chave: `agent:<script> <arg>` ou `git:<hook>`. O filho pode somar `hooks-catalog.local.json`.",
  "rule_guards": {

@@ -4,7 +4,7 @@ item: content-audit
 from: 11
 to: 12
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0122 · content-audit@11 → content-audit@12
 
 ## Por que

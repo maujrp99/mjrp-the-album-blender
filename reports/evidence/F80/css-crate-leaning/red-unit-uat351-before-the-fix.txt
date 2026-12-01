@@ -1,0 +1,30 @@
+
+ RUN  v1.6.1 .
+
+(node:72180) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | test/splash/splash.test.js > the page wired > on a computer the CSS crate turns to the same diagonal as the 3D one; on the phone it does not (UAT-235)
+
+ ❯ test/splash/splash.test.js  (31 tests | 1 failed | 24 skipped) 185ms
+   ❯ test/splash/splash.test.js > the CSS crate > the record standing behind the lifted one never cuts through the lifted cover (UAT-351)
+     → start: the record behind meets the lifted one 31 px over its top: expected 31.037897134774823 to be greater than 40
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/splash/splash.test.js > the CSS crate > the record standing behind the lifted one never cuts through the lifted cover (UAT-351)
+AssertionError: start: the record behind meets the lifted one 31 px over its top: expected 31.037897134774823 to be greater than 40
+ ❯ test/splash/splash.test.js:149:130
+    147|                 const meet = (up.z - behind.z - up.foot * up.slope + b…
+    148|                 const top = behind.foot + SIZE * Math.cos(6 * Math.PI …
+    149|                 expect(meet - top, `${track}: the record behind meets …
+       |                                                                                                                                  ^
+    150|             }
+    151|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed | 24 skipped (31)
+   Start at  21:00:30
+   Duration  705ms (transform 104ms, setup 113ms, collect 32ms, tests 185ms, environment 293ms, prepare 36ms)
+

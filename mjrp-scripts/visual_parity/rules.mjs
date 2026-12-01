@@ -1,4 +1,4 @@
-// cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+// cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 // The rules of the visual parity kit, as pure functions: no file, no browser, no clock. They compare the facts of the
 // approved prototype and of the product (facts.mjs) for one screen, one state and one condition, and say what diverges
 // and how much: P0 breaks the identity or misses the component, P1 diverges the form visibly, P2 is detail (does not

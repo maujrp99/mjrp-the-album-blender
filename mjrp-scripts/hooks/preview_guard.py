@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """preview_guard.py - the PreToolUse hook on `preview_start`: a page session opens no preview (F351, UAT-587, orchestrator rule 31).
 
 The app asks the MJRP's permission in the window of the session that asked, and he does not watch a page session's window: the F267 and F264

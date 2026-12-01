@@ -1,0 +1,28 @@
+nogl-1280 a1: live3d=false track=a1 yaw=-15deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-1280 start: live3d=false track=start yaw=-15deg shown=8 lifted=2 top-over-lifted={"crate":9,"L":752,"s7":17,"s14":242,"s0":561,"s1":19} hscroll=false
+nogl-1280 albums: live3d=false track=albums yaw=-15deg shown=8 lifted=0 top-over-lifted={"crate":14,"L":1491,"s7":19,"s14":70,"front":6} hscroll=false
+nogl-1280 blend: live3d=false track=blend yaw=-15deg shown=8 lifted=5 top-over-lifted={"crate":14,"L":891,"s7":8,"s14":212,"s3":14,"s4":20,"s1":16,"s2":16,"s0":409} hscroll=false
+nogl-1280 flip: live3d=false track=playlists yaw=-15deg shown=7 lifted=11 top-over-lifted={"crate":214,"L":792,"s5":17,"s12":14,"s3":16,"s4":19,"s14":512,"s13":16} hscroll=false
+nogl-1280 playlists: live3d=false track=playlists yaw=-15deg shown=7 lifted=11 top-over-lifted={"crate":214,"L":792,"s5":17,"s12":14,"s3":16,"s4":19,"s14":512,"s13":16} hscroll=false
+nogl-1280 inventory: live3d=false track=inventory yaw=-15deg shown=7 lifted=13 top-over-lifted={"crate":208,"L":689,"s5":18,"s4":19,"s1":13,"s2":15,"s3":18,"s14":620} hscroll=false
+nogl-1280 end: live3d=false track=end yaw=-15deg shown=7 lifted=- top-over-lifted=- hscroll=false
+nogl-1280 page errors: none
+reduce-1280 a1: live3d=false track=a1 yaw=-15deg shown=8 lifted=- top-over-lifted=- hscroll=false
+reduce-1280 start: live3d=false track=start yaw=-15deg shown=8 lifted=2 top-over-lifted={"crate":9,"L":752,"s7":17,"s14":242,"s0":561,"s1":19} hscroll=false
+reduce-1280 albums: live3d=false track=albums yaw=-15deg shown=8 lifted=0 top-over-lifted={"crate":14,"L":1491,"s7":19,"s14":70,"front":6} hscroll=false
+reduce-1280 blend: live3d=false track=blend yaw=-15deg shown=8 lifted=5 top-over-lifted={"crate":14,"L":891,"s7":8,"s14":212,"s3":14,"s4":20,"s1":16,"s2":16,"s0":409} hscroll=false
+reduce-1280 flip: live3d=false track=playlists yaw=-15deg shown=7 lifted=11 top-over-lifted={"crate":214,"L":792,"s5":17,"s12":14,"s3":16,"s4":19,"s14":512,"s13":16} hscroll=false
+reduce-1280 playlists: live3d=false track=playlists yaw=-15deg shown=7 lifted=11 top-over-lifted={"crate":214,"L":792,"s5":17,"s12":14,"s3":16,"s4":19,"s14":512,"s13":16} hscroll=false
+reduce-1280 inventory: live3d=false track=inventory yaw=-15deg shown=7 lifted=13 top-over-lifted={"crate":208,"L":689,"s5":18,"s4":19,"s1":13,"s2":15,"s3":18,"s14":620} hscroll=false
+reduce-1280 end: live3d=false track=end yaw=-15deg shown=7 lifted=- top-over-lifted=- hscroll=false
+reduce-1280 page errors: none
+nogl-390 a1: live3d=false track=a1 yaw=-30deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-390 start: live3d=false track=start yaw=-30deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-390 albums: live3d=false track=albums yaw=-30deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-390 blend: live3d=false track=blend yaw=-30deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-390 flip: live3d=false track=playlists yaw=-30deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-390 playlists: live3d=false track=playlists yaw=-30deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-390 inventory: live3d=false track=inventory yaw=-30deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-390 end: live3d=false track=end yaw=-30deg shown=8 lifted=- top-over-lifted=- hscroll=false
+nogl-390 page errors: none
+aborted (hosts and schemes): firestore.googleapis.com

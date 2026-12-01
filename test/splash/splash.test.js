@@ -79,9 +79,77 @@ describe('the CSS crate', () => {
 
     it('a track lifts its record and leans the ones in front of it', () => {
         const places = cssCrateLayout('blend') // pulls record 5
-        expect(places[5]).toEqual({ visible: true, transform: 'translate3d(0,-46%,-152px) rotateX(3deg)', zIndex: '30' })
-        expect(places[2].transform).toContain('rotateX(-38deg)')
+        expect(places[5]).toEqual({ visible: true, transform: 'translate3d(0,-46%,-140px) rotateX(3deg)', zIndex: '30' })
+        expect(places[2].transform).toBe('translate3d(0,8%,-20px) rotateX(-12deg)')
         expect(places[6].transform).toContain('rotateX(-6deg)')
+    })
+
+    // UAT-237: turned to the diagonal, the records leaning in front of the pulled one came out of the crate's side (a white wedge, with the
+    // banana cover in front). The crate is drawn here from the page's own numbers; the browser proof is reports/evidence/F80/css-crate-leaning/.
+    it('a leaning record never shows beside the front board nor under it, turned to the diagonal, on any computer screen (UAT-237)', () => {
+        const css = readFileSync(resolve(process.cwd(), 'public/splash.html'), 'utf8')
+        const num = (re) => Number(css.match(re)[1])
+        const P = num(/\.crate-css\{[^}]*perspective:(\d+)px/)
+        const SIZE = num(/\.crate-css \.box\{[^}]*width:min\(\d+%,(\d+)px\)/), BOX_BOTTOM = num(/\.crate-css \.box\{[^}]*bottom:(\d+)%/)
+        const BOARD = num(/\.crate-css \.front\{[^}]*width:min\(\d+%,(\d+)px\)/), BOARD_BOTTOM = num(/\.crate-css \.front\{[^}]*bottom:(\d+)%/)
+        const BOARD_HEIGHT = num(/\.crate-css \.front\{[^}]*height:(\d+)%/)
+        const yaw = num(/@media \(min-width:900px\)\{\.crate-css\{--yaw:(-?\d+)deg\}\}/) * Math.PI / 180
+        // where a point of the crate lands across the screen: x across and z toward you, turned by the yaw about the crate's middle, then the perspective
+        const across = (x, z) => (x * Math.cos(yaw) + z * Math.sin(yaw)) * P / (P - (-x * Math.sin(yaw) + z * Math.cos(yaw)))
+        const boardLeft = across(-BOARD / 2, 0), boardRight = across(BOARD / 2, 0)
+        let leaning = 0
+        for (const track of ORDER) {
+            for (const place of cssCrateLayout(track, 15)) {
+                const m = place.transform.match(/^translate3d\(0,(-?[\d.]+)%,(-?[\d.]+)px\) rotateX\((-?[\d.]+)deg\)$/)
+                if (!place.visible || place.zIndex === '30' || m[3] === '-6') continue // hidden, lifted, or standing in the row
+                leaning++
+                const drop = Number(m[1]) / 100 * SIZE, z0 = Number(m[2]), lean = -Number(m[3]) * Math.PI / 180
+                // the scene is as tall as the window lets it: from the stage's least height to a 1440-line screen
+                for (let scene = 440; scene <= 1300; scene += 20) {
+                    const rim = (BOARD_BOTTOM + BOARD_HEIGHT - BOX_BOTTOM) / 100 * scene // the board's top edge, above the records' feet
+                    const floor = (BOX_BOTTOM - BOARD_BOTTOM) / 100 * scene // the board's bottom edge, below them
+                    for (let t = 0; t <= SIZE; t += 2) { // up the sleeve from its foot
+                        if (t * Math.cos(lean) - drop >= rim) break // above the board's top edge: it shows over the crate, as a cover
+                        const z = z0 + t * Math.sin(lean)
+                        expect(across(-SIZE / 2, z), `${track}: out of the left side at ${scene}px`).toBeGreaterThanOrEqual(boardLeft)
+                        expect(across(SIZE / 2, z), `${track}: out of the right side at ${scene}px`).toBeLessThanOrEqual(boardRight)
+                    }
+                    expect(drop, `${track}: under the board at ${scene}px`).toBeLessThanOrEqual(floor)
+                }
+            }
+        }
+        expect(leaning).toBeGreaterThan(0)
+    })
+
+    // UAT-351: the lifted record leans back, the one standing behind it leans forward; where the two planes meet, the browser draws the one behind
+    // in front. They must meet well above the top of the one behind, out of reach of its shadow (40 px of blur: public/splash.html, .sl).
+    it('the record standing behind the lifted one never cuts through the lifted cover (UAT-351)', () => {
+        const css = readFileSync(resolve(process.cwd(), 'public/splash.html'), 'utf8')
+        const SIZE = Number(css.match(/\.crate-css \.box\{[^}]*width:min\(\d+%,(\d+)px\)/)[1])
+        const SHADOW = Number(css.match(/\.crate-css \.sl\{[^}]*box-shadow:0 \d+px (\d+)px/)[1])
+        const read = (place) => {
+            const m = place.transform.match(/^translate3d\(0,(-?[\d.]+)%,(-?[\d.]+)px\) rotateX\((-?[\d.]+)deg\)$/)
+            // its foot above the crate's floor (px), how far toward you it stands (px), how far its top comes toward you per px of height
+            return { foot: -Number(m[1]) / 100 * SIZE, z: Number(m[2]), slope: Math.tan(-Number(m[3]) * Math.PI / 180), turn: Number(m[3]) }
+        }
+        let pairs = 0
+        for (const track of ORDER) {
+            const places = cssCrateLayout(track, 15)
+            const lifted = places.find(p => p.visible && p.zIndex === '30')
+            if (!lifted) continue
+            const up = read(lifted)
+            for (const place of places) {
+                if (!place.visible || place === lifted) continue
+                const behind = read(place)
+                if (behind.turn !== -6 || behind.z > up.z) continue // only the records standing behind the lifted one
+                pairs++
+                // the height where the two planes meet: up.z + (h - up.foot) * up.slope = behind.z + (h - behind.foot) * behind.slope
+                const meet = (up.z - behind.z - up.foot * up.slope + behind.foot * behind.slope) / (behind.slope - up.slope)
+                const top = behind.foot + SIZE * Math.cos(6 * Math.PI / 180)
+                expect(meet - top, `${track}: the record behind meets the lifted one ${Math.round(meet - top)} px over its top`).toBeGreaterThan(SHADOW)
+            }
+        }
+        expect(pairs).toBeGreaterThan(0)
     })
 
     it('side B is the other seven records, the last one in front', () => {

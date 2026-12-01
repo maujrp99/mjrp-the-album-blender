@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
   "version": "2026-10-14",
   "default_grace_days": 30,
   "open_warning_notes": {
@@ -4949,7 +4949,7 @@
     },
     {
       "id": "session-close",
-      "version": 10,
+      "version": 11,
       "title": "a sessão de página que fecha verde se arquiva sozinha, e o checkout principal tira os worktrees mesclados (os dois hooks do `session_close.py`)",
       "path": ".claude/settings.json",
       "applies_to": {
@@ -4992,9 +4992,9 @@
         "mjrp-scripts/session_close.py"
       ],
       "pattern_digest": {
-        "mjrp-scripts/session_close.py": "sha256:17908547220364c568d981092eb7bd4efe402cd8af26609a638f17f362a0a59a"
+        "mjrp-scripts/session_close.py": "sha256:b1795a777aa0bcd7497bf5c1b2e1a858fc9cdd0ef09cf9113793b84ce86a928a"
       },
-      "migration": "CM-0170",
+      "migration": "CM-0173",
       "superseded": [
         {
           "version": 1,
@@ -5161,6 +5161,30 @@
         {
           "version": 9,
           "migration": "CM-0165",
+          "check": [
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*\\bstop-hook\\b",
+              "label": "sem o hook `Stop` do `session_close.py stop-hook` no `.claude/settings.json` (o refresh do kernel o traz)",
+              "path": ".claude/settings.json"
+            },
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*\\bsession-start\\b",
+              "label": "sem o hook `SessionStart` do `session_close.py session-start` no `.claude/settings.json`",
+              "path": ".claude/settings.json"
+            },
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*post-merge",
+              "label": "sem o hook `mjrp-scripts/hooks/post-merge` (o refresh do kernel o traz: F290)",
+              "path": "mjrp-scripts/hooks/post-merge"
+            }
+          ]
+        },
+        {
+          "version": 10,
+          "migration": "CM-0170",
           "check": [
             {
               "kind": "contains",
@@ -6439,6 +6463,10 @@
     {
       "at": "2026-11-30 16:27",
       "change": "process-sensors: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-11-30 20:06",
+      "change": "session-close: pattern_digest reestampado"
     }
   ]
 }

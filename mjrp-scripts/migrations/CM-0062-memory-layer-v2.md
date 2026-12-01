@@ -4,7 +4,7 @@ item: memory-layer
 from: 1
 to: 2
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0062 · memory-layer@1 → memory-layer@2
 
 ## Por que

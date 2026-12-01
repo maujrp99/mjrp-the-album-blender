@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _doctor_docs.py - the doctor's checks of the documents: paths that exist, links that resolve, the identity files,
 the folder indexes, the scripts catalog and the shape of the features (I2, I3, I4, I5 inheritance, W6 charter, W17, W19, W20).
@@ -164,6 +164,17 @@ def i3_links(root, rep, cfg=None):
     rep.note("I3", f"{n} documentos conferidos · {nw} wikilink(s)")
 
 
+def _claude_md_deleted_but_tracked(root):
+    """True when git still tracks CLAUDE.md but the file is gone from disk (uncommitted removal)."""
+    import subprocess
+    try:
+        p = subprocess.run(["git", "-C", str(root), "ls-files", "--error-unmatch", "CLAUDE.md"],
+                           capture_output=True, text=True, timeout=20)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    return p.returncode == 0
+
+
 def i4_agents(root, rep):
     inc = "dois projetos com CLAUDE.md, dois com GEMINI.md, nenhum com AGENTS.md: instrução divergente por ferramenta"
     if not (root / "AGENTS.md").exists():
@@ -171,6 +182,9 @@ def i4_agents(root, rep):
         return
     if (root / "CLAUDE.md").exists():  # F384: AGENTS.md is the only instructions file (MJRP, 2026-11-28)
         rep.fail("I4", "CLAUDE.md local existe — o AGENTS.md é o único arquivo de instruções: leve o conteúdo dele ao AGENTS.md e apague-o", inc)
+    elif _claude_md_deleted_but_tracked(root):  # the MJRP deleted it in Finder: an uncommitted removal, expected
+        rep.warn("I4", "CLAUDE.md apagado do disco mas ainda rastreado pelo git — commite a remoção por pathspec, "
+                       "com entrada no log; não restaure", inc)
     for name in ("GEMINI.md",):
         f = root / name
         if f.exists() and "AGENTS.md" not in f.read_text(encoding="utf-8", errors="replace"):

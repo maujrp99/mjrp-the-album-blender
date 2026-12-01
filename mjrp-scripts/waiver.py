@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 31b2c139a · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 waiver.py - the MJRP's waiver (F385, CC-ADR-0070): his order to break a rule, proven by his Touch ID, lets ONE action through ONE gate.
 
@@ -10,6 +10,8 @@ waiver.py - the MJRP's waiver (F385, CC-ADR-0070): his order to break a rule, pr
   check --gate <g> (--command "<cmd>" | --root <repo> [--ref <ref>])
                  what a git hook calls before refusing: exit 0 a valid waiver covered it (it is spent, the gate says
                  «quebrado por ordem do MJRP (dispensa <id>)»), 1 none.
+  watch          the watcher (a LaunchAgent in his session, installed by ops/install-service.sh): it puts the Touch ID dialog up by itself
+                 for each pending request, once, oldest first (UAT-654). The finger is still the only thing that writes a waiver.
   status         the open waivers and requests.
   keygen         creates the Secure Enclave key once and prints the public key the MJRP commits at
                  `main:apps/control-center/ops/waiver/public-key.txt` of the harness (his commit, his stamp).
@@ -21,6 +23,7 @@ What this holds: an agent's shortcut and error. What it does not: an agent decid
 """
 import argparse
 import base64
+import fcntl
 import hashlib
 import json
 import os
@@ -41,6 +44,12 @@ VALID_SECONDS = 10 * 60
 PUBLIC_KEY_PATH = "apps/control-center/ops/waiver/public-key.txt"
 SIGNER_SOURCE = "apps/control-center/ops/presence/waiver_sign.swift"
 MAX_COMMAND = 400                                    # the dialog shows the whole command: a longer one is not waived
+HEARTBEAT_SECONDS = 20                               # the watcher beats this often; `request` trusts a beat younger than 3x this
+POLL_SECONDS = 2
+MAX_PENDING = 3                                      # open requests at once: more is refused (a flood of dialogs wears the finger down)
+MAX_DIALOGS_PER_HOUR = 6                             # what the watcher shows, whatever is in pending/
+MAX_WHY = 200                                        # his words in the dialog: short, one line
+FUTURE_SLACK = 60                                    # an `asked` further ahead than this is never shown
 REQUEST_ID = re.compile(r"^[0-9a-f]{12}$")
 
 # every gate a waiver can name, with the words the Touch ID dialog shows him
@@ -125,6 +134,21 @@ def expand_gates(names):
     return out
 
 
+def scope_problem(scope):
+    """None when the scope is exactly what `request` writes and the command's hash is the hash of the command the dialog SHOWS; else why not."""
+    if not isinstance(scope, dict):
+        return "escopo ilegível"
+    if "command" in scope:
+        if set(scope) != {"command", "command_sha256"}:
+            return "escopo com campos que o pedido não escreve"
+        if scope["command_sha256"] != command_sha(str(scope["command"])):
+            return "o comando mostrado não é o que o hash autoriza"
+        return None
+    if set(scope) - {"repo", "head", "ref"} or "repo" not in scope:
+        return "escopo com campos que o pedido não escreve"
+    return None
+
+
 def describe(payload):
     """The sentence of the Touch ID dialog: the gate and the action in his words, never a hash alone."""
     gates = "; ".join(GATES[g] for g in payload["gates"])
@@ -185,12 +209,22 @@ def real_sign(_reason, payload_bytes):
 
 
 # --------------------------------------------------------------------------------------------- request and grant
+def open_requests(now):
+    folder = home() / "pending"
+    rows = [_read_json(path) or {} for path in folder.glob("*.json")] if folder.is_dir() else []
+    return [r for r in rows if r.get("asked", 0) + VALID_SECONDS >= now]
+
+
 def request(gates, why, *, command=None, root=None, ref=None, now=None):
     if not why.strip():
         raise NoWaiver("o pedido leva as palavras do MJRP (--why)")
+    if len(why.strip()) > MAX_WHY or any(ord(c) < 32 for c in why):
+        raise NoWaiver(f"o --why leva até {MAX_WHY} caracteres, numa linha só: é o que o diálogo mostra a ele")
     if (command is None) == (root is None):
         raise NoWaiver("o escopo é um comando (--command) ou um repositório (--root), um dos dois")
     now = int(now or time.time())
+    if len(open_requests(now)) >= MAX_PENDING:
+        raise NoWaiver(f"já há {MAX_PENDING} pedidos abertos esperando o MJRP: espere o diálogo deles (ou 10 minutos) antes de pedir mais")
     if command is not None and len(command.strip()) > MAX_COMMAND:
         raise NoWaiver(f"o comando passa de {MAX_COMMAND} caracteres: o diálogo do Touch ID não o mostraria inteiro; divida-o")
     scope = {"command": command.strip(), "command_sha256": command_sha(command)} if command is not None else git_scope(root, ref)
@@ -208,6 +242,9 @@ def grant(rid, *, sign=None, now=None):
     if not pending:
         raise NoWaiver(f"não há pedido {rid}")
     now = int(now or time.time())
+    problem = scope_problem(pending.get("scope"))
+    if problem or len(str(pending.get("why", ""))) > MAX_WHY or "\n" in str(pending.get("why", "")):
+        raise NoWaiver(f"pedido recusado sem abrir o diálogo: {problem or 'o --why não é o que o pedido escreve'}")
     payload = dict(pending, granted=now, expires=now + VALID_SECONDS, nonce=secrets.token_hex(16))
     payload["reason"] = describe(payload)                # signed with the rest: the dialog the signer shows is what is signed
     code, signature = sign(describe(payload), canonical(payload))
@@ -260,6 +297,8 @@ def passes(gate, *, command=None, root=None, ref=None, old=None, new=None, verif
             payload = (rec or {}).get("payload") or {}
             if gate not in payload.get("gates", []) or not (payload.get("granted", 0) <= now <= payload.get("expires", 0)):
                 continue
+            if scope_problem(payload.get("scope")):       # the hash is recomputed from the command the dialog showed
+                continue
             try:                                          # one malformed record never hides the valid ones
                 if payload.get("reason") != describe({k: v for k, v in payload.items() if k != "reason"}):
                     continue
@@ -293,6 +332,114 @@ def prune(now=None):
                 path.unlink(missing_ok=True)
 
 
+# --------------------------------------------------------------------------------------------- the watcher (UAT-654)
+def beat(now=None):
+    _write_json(home() / "watcher.heartbeat", {"at": int(now or time.time()), "pid": os.getpid()})
+
+
+_LOCK = []
+
+
+def watcher_lock():
+    """The exclusive lock of the watcher: the fd while this process holds it, None when another watcher does."""
+    path = home() / "watcher.lock"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = open(path, "a")
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        fd.close()
+        return None
+    _LOCK.append(fd)
+    return fd
+
+
+def dialogs_left(now):
+    """Dialogs the watcher may still show in this hour; a shown one is counted before it opens."""
+    rec = _read_json(home() / "dialogs.json") or {}
+    recent = [t for t in rec.get("shown", []) if isinstance(t, int) and now - 3600 < t <= now]
+    return MAX_DIALOGS_PER_HOUR - len(recent), recent
+
+
+def watcher_alive(now=None):
+    rec = _read_json(home() / "watcher.heartbeat") or {}
+    return int(now or time.time()) - rec.get("at", 0) <= 3 * HEARTBEAT_SECONDS
+
+
+def _close(rid, how, why):
+    """A request that will not be shown again: the record leaves `pending/` for `<how>/` and the ledger says it."""
+    pending = home() / "pending" / f"{rid}.json"
+    rec = _read_json(pending)
+    if rec is not None:
+        _write_json(home() / how / f"{rid}.json", dict(rec, closed=now_text(), closed_why=why))
+    pending.unlink(missing_ok=True)
+    ledger({"event": how, "id": rid, "why": why, "at": now_text()})
+
+
+def grant_and_log(rid, sign=None, now=None):
+    """What `grant` does and what the watcher does with his finger: the waiver, the ledger, the line in the repository's log."""
+    p = grant(rid, sign=sign, now=now)
+    if "repo" in p["scope"]:                         # a command's waiver goes to the ledger only: its repository is not known
+        _log_line(Path(p["scope"]["repo"]).parent, p)
+    return p
+
+
+def watch_once(*, sign=None, now=None, one=False):
+    """Presents each pending request once, oldest first, one dialog at a time; returns the ids shown. An expired one is skipped;
+    a presented one is marked BEFORE the dialog, so a crash, a cancel or a timeout never pops it again (`request` is how to ask
+    again); his refusal or an unavailable Touch ID moves it to `declined/`. Only a signature writes a waiver."""
+    now = int(now or time.time())
+    folder = home() / "pending"
+    shown = []
+    if not folder.is_dir():
+        return shown
+    rows = []
+    for path in folder.glob("*.json"):
+        rec = _read_json(path)
+        if rec and REQUEST_ID.match(str(rec.get("id", ""))):
+            rows.append((rec.get("asked", 0), rec["id"]))
+    for asked, rid in sorted(rows):
+        if any((home() / d / f"{rid}.json").exists() for d in ("presented", "declined", "granted")):
+            continue                                 # shown, refused or granted once: deleting a marker never reopens it
+        if asked > now + FUTURE_SLACK:
+            continue                                 # an `asked` from the future never expires: it is never shown
+        if asked + VALID_SECONDS < now:
+            _close(rid, "expired", "venceu sem ser mostrado")
+            continue
+        left, recent = dialogs_left(now)
+        if left <= 0:
+            break                                    # the hour's dialogs are spent: the rest waits (and may expire)
+        _write_json(home() / "dialogs.json", {"shown": recent + [now]})
+        _write_json(home() / "presented" / f"{rid}.json", {"id": rid, "at": now})
+        shown.append(rid)
+        try:
+            grant_and_log(rid, sign=sign, now=now)
+        except NoWaiver as e:
+            _close(rid, "declined", str(e))
+        except Exception as e:  # noqa: BLE001 - one bad request never stops the watcher
+            _close(rid, "declined", f"erro: {e}")
+        if one:
+            break
+    return shown
+
+
+def watch(sign=None):
+    """The loop. Never raises: a LaunchAgent that dies is only restarted, and the `grant` fallback is still there."""
+    if watcher_lock() is None:
+        print("waiver watch: já há um vigia de pé", file=sys.stderr, flush=True)
+        return
+    last = 0
+    while True:
+        try:
+            if time.time() - last >= HEARTBEAT_SECONDS:
+                beat()
+                last = time.time()
+            watch_once(sign=sign, one=True)
+        except Exception as e:  # noqa: BLE001
+            print(f"waiver watch: {e}", file=sys.stderr, flush=True)
+        time.sleep(POLL_SECONDS)
+
+
 # --------------------------------------------------------------------------------------------- the CLI
 def _log_line(root, payload):
     """His words and the time, in the repository's log (a line the next commit takes)."""
@@ -322,6 +469,7 @@ def main(argv=None):
     c.add_argument("--ref")
     c.add_argument("--old")
     c.add_argument("--new")
+    sub.add_parser("watch")
     sub.add_parser("status")
     sub.add_parser("keygen")
     a = ap.parse_args(argv)
@@ -329,12 +477,17 @@ def main(argv=None):
         if a.cmd == "request":
             p = request(a.gate, a.why, command=a.command, root=a.root, ref=a.ref)
             print(f"pedido {p['id']}: {describe(dict(p, nonce=''))}")
-            print(f"  o MJRP aprova com o dedo: python3 mjrp-scripts/waiver.py grant {p['id']}")
+            if watcher_alive():
+                print("  o diálogo do Touch ID abre sozinho no Mac do MJRP em poucos segundos; sem o dedo, nada é gravado. Para pedir de novo, rode request outra vez.")
+            else:
+                print("  o vigia do Mac não está de pé (o MJRP roda o ops/install-service.sh); enquanto isso, ele aprova com o dedo: "
+                      f"python3 mjrp-scripts/waiver.py grant {p['id']}")
+            return 0
+        if a.cmd == "watch":
+            watch()
             return 0
         if a.cmd == "grant":
-            p = grant(a.id)
-            if "repo" in p["scope"]:                     # a command's waiver goes to the ledger only: its repository is not known
-                _log_line(Path(p["scope"]["repo"]).parent, p)
+            p = grant_and_log(a.id)
             print(f"dispensa {p['id']} valendo por 10 minutos, um uso por trava: {', '.join(p['gates'])}")
             return 0
         if a.cmd == "check":
