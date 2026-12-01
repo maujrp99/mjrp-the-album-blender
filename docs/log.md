@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:47] step — F84 e F85: o que o passo retroativo pede e um agente pode fazer, feito; as duas seguem abertas
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+- **F84 (o sensor visual):** o `plan.md` declara cada documento; o `tech-stack.md` ganha a linha do `@playwright/test` 1.63.0, que estava na raiz desde `ae971b9` e faltava no documento; TASK-01 e TASK-02 com `rounds:: 1` (um commit cada, `39fef7b` e `833bf91`). Falta só a S-66 (`delivered_by:`, `points_to:`, critérios de aceite), trabalho da `mjrp-writing-reqs`: a TASK-04 segue aberta.
+- **F85 («Start» no menu):** o `plan.md` declara cada documento (`arch.md` e `behavior.md` atualizados pelos commits `4ee65d9`, `34b51bc`, `320e460`). Seguem: os wireframes, ou a dispensa do protótipo, que só o MJRP pode dar; a S-67; o `rounds::` das TASK-01 a TASK-05, que os commits não dizem com certeza.
+
 ## [2026-12-01 10:45] step — F83: as tarefas que esperavam a ADR-0023 marcadas com a evidência; a feature segue aberta
 **Branch:** wip/close-features-batch-1-2026-12-01
 

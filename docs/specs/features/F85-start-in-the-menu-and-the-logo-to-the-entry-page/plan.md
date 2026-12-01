@@ -16,5 +16,14 @@ F79 e F80, entregues.
 ## Documents Consulted
 `docs/specs/behavior.md` (a raiz do site e a página de entrada), `docs/specs/arch.md` (a raiz: duas páginas no build).
 
+Declarações do passo retroativo (conferidas nos commits que citam a F85, em 2026-12-01):
+- `docs/specs/constitution.md` — sem mudança (nenhum commit que cita a F85 toca o arquivo)
+- `docs/specs/arch.md` — atualizado: a raiz e `/home` (commits `4ee65d9`, `34b51bc`, `320e460`)
+- `docs/specs/data-model.md` — sem mudança (nenhum dado)
+- `docs/specs/tech-stack.md` — sem mudança (nenhuma dependência)
+- `docs/specs/design-system.md` — sem mudança (o rótulo e o destino do logotipo mudam; nenhum token nem peça)
+- `docs/specs/behavior.md` — atualizado: a raiz do site e a página de entrada (commits `4ee65d9`, `34b51bc`, `320e460`)
+- `wiki` — sem mudança (nenhum commit que cita a F85 toca uma página da wiki do projeto)
+
 ## Risks & Considerations
 Um link salvo para `/home` abrir a página de entrada em vez do app (decidido pelo MJRP); um piscar da página de entrada para quem tem conta.
