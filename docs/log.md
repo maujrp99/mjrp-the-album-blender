@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 07:40] session — F80/F96: the entry page's crate shows once on the first load, never the fixed set and then the published one (UAT-358)
+
+**Branch:** claude/f80-fix-crate-first-load
+
+- **Symptom:** the MJRP, 2026-12-01: «no primeiro load da página parece que fica um "cache" da animação anterior». For about 2 s the crate, the caption and the phone's row showed the fixed set baked in the page, then `swapCrate` put the owner's published crate in their place.
+- **Root cause:** the page is written with the fixed set and the script showed the crate as soon as it placed it (`html.js .crate-css`), while `startPublishedCrate` reads the published crate only after `load` and swaps when its covers arrive.
+- **Fix:** `public/splash.html` keeps the crate (`.crate-css`), the caption's album (`#who`, `#am`) and the phone's row (`.shelf`) at `opacity:0;visibility:hidden` (their room stays: nothing moves) until `html.crate-ready`, from the first paint; they fade in with the crate's existing .6 s (none with reduced motion); the noscript style shows them as before. `public/splash/splash.js` adds `crate-ready` when `startPublishedCrate` settles in any way, or at `CRATE_CEILING_MS` (1500 ms from the script's start), whichever is first, and at once on a page that reads nothing (fictional albums, no fetch); the 3D crate still loads after the settle, so it starts from what the CSS crate shows. `html.js .crate-css{opacity:1}` became `html.crate-ready .crate-css{opacity:1}`.
+- **Files modified:** `public/splash.html`, `public/splash/splash.js`, `test/splash/publishedCrate.test.js`, `scripts/bundle-budget.json` (re-measured: after the first screen 286,112 B, +1 B from the 3D crate's file naming the splash script by hash; background ceiling 121,350 B; main script unchanged), `docs/specs/uat.md` (UAT-358 opened).
+- **Reproduction:** `test/splash/publishedCrate.test.js` › «the crate on the first load: shown once, never the fixed set and then the published one (UAT-358)», 5 tests: red before the fix (5 failed, 27 passed), green after.
+- **Neighbours noticed:** none.
+
 ## [2026-12-01 07:30] step — F80: entry-page fixes published to production from main (a6920b0)
 
 **Branch:** main
