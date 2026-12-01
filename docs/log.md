@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:37] step — F92 fechada: a prova e o aceite da ADR-0024 marcados, published/recipes no data-model, o catálogo no arch
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+A F92 (receitas da mistura no CMS) estava na `main` e em produção com três linhas abertas. **Marcadas com evidência:** o aceite da ADR-0024 pelo MJRP (`5303817`, 2026-11-30 20:18); TASK-03, a prova (`reports/evidence/F92/proof.md`, `reports/evidence/F92/panel/browser-proof.txt` 108 de 108, a reconferência do Painel passando com 0 P0 · 0 P1 · 0 P2); a linha dos documentos. **Escrito no fecho:** `data-model.md` § Recipes (`published/recipes`, o que faltava desde a arrumação de 2026-11-30), `arch.md` § As receitas da mistura: o catálogo e o motor único, `behavior.md` `^blend-published-recipes`; o `info-arch.md` já tinha os estados (`034827b`). Spec `Done`; a linha `**Approved**:` diz `not a gate` (o contrato tem `gates: []`). O aceite é do MJRP.
+
 ## [2026-12-01 10:36] step — F80: o caixote do celular como o 3D e a caixa mostrada uma vez no primeiro carregamento, nos documentos (UAT-358, UAT-359)
 **Branch:** wip/close-features-batch-2-2026-12-01
 
