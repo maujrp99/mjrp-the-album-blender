@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:18] step — F108: tasks ticked with their evidence, spec Done (the board has it in «Pronto para UAT»)
+
+**Branch:** main
+
+The MJRP, 2026-12-01: «atualize todo board, pq tudo deveria estar … em Pronto pra UAT»; F108 was recorded in «Pronto para UAT» and showed «Sem coluna» because its spec was still Draft. The three boxes already carried their evidence (b056cfd, the recheck 33c6727, the retro step); ticked with `rounds:: 1`, spec `Done`.
+
 ## [2026-12-01 11:15] session — fechamento do ramo wip/close-features-batch-1-2026-12-01: arrumação das features já na main
 Branch: wip/close-features-batch-1-2026-12-01
 Session: claude-code:wip/close-features-batch-1-2026-12-01 (agent-ae272df15bbb252c3, subagente do orquestrador do V0)
@@ -8657,3 +8663,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 - [revisável] `screen:` do contrato declarado como `[public/]` (a tela mora em `public/index.html`, `public/css/`, `public/js/`); o valor do modelo (`web/src/`) não existe aqui — deriva de `public/` (código existente).
 - [revisável] regras do MJRP de 2026-10-18 valem aqui: o que está fechado e em produção antes do commit que criou `.mjrp-project.yml` (54fd54c, 2026-10-28 11:52) nasce aceito, sem pedir aceite de histórico; o sensor visual não roda no fechado em produção — deriva de `docs/wiki/harness/conformance-notes.md` e da referência `legacy-history` da bootstrap.
 - Todos os 19 ramos remotos (`backup-main-v1.6`, `prod-fixes`, `deploy-sa-helper`, `feature/*`, `fix/*`, `sprint-*`…) têm 0 commits que a `main` não tenha (`git rev-list --count origin/main..<ramo>`); das 70 tags, só `v2.7.0` tem 1 commit fora da `main` (f534ffc, 2025-12-15, CHANGELOG).
+
+## [2026-12-01 11:35] decision — dispensa c1e9f04067e7 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit. Palavras dele: «MJRP: «1. confirmo» — atualize todo board, tudo em Pronto pra UAT (F108)».

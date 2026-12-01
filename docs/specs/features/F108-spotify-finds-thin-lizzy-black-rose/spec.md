@@ -1,5 +1,5 @@
 ---
-status: Draft
+status: Done
 lane: fast
 solution_type: fix
 imports: ["[[S-74-grow-and-manage-the-blend-algorithms-from-the-cms]]"]
