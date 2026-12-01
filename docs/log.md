@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 03:48] step — F80/F96: os consertos da página de entrada na main, prontos para a palavra dele
+**Branch:** main
+
+`claude/f80-fix-uat-354` (UAT-353 a UAT-357, com as reconferências uat353, uat354 e uat357, todas `pass`, 0 P0) entrou na main em 06b90e4 pelo trem, sem pedido de iPhone. Os ids UAT-354 a UAT-357 vieram sem reserva, nenhum outro ramo os usa: aceitos com `uat-check --no-reservations`. A prévia (canal staging) mostra 84d88b8. Produção espera o MJRP ver a prévia. `MEMORY.md ## Now` reescrito.
+
 ## [2026-12-01 03:38] review — F96 · independent visual recheck of the fixes of UAT-356 and UAT-357: pass, 0 P0 · 0 P1 · 0 P2
 
 **Branch:** claude/f80-fix-uat-354
