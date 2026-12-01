@@ -1,0 +1,6 @@
+(node:89605) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS  computer-1280: the crate region is pixel-identical before and after (less motion, the CSS crate)  457030 vs 457030 bytes
+PASS  computer-1280: every element of the CSS crate keeps its place and style (with motion)  22 elements
+
+2 pass, 0 fail

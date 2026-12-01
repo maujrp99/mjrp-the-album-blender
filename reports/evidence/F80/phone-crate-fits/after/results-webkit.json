@@ -1,0 +1,510 @@
+{
+ "results": [
+  {
+   "what": "webkit-360x780-none: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)",
+   "ok": true,
+   "detail": "top 47.5px (rest 47.5, sl s14)"
+  },
+  {
+   "what": "webkit-360x780-none: ≥ 8px from the right edge, nothing past the left or the bottom",
+   "ok": true,
+   "detail": "right 62.1 left 23.4 bottom 28.1"
+  },
+  {
+   "what": "webkit-360x780-none: ≥ 4px clear of the pause icon",
+   "ok": true,
+   "detail": "gap 6.2px (rest 6.2, sl s14)"
+  },
+  {
+   "what": "webkit-360x780-published20: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)",
+   "ok": true,
+   "detail": "top 47.5px (rest 47.5, sl s19)"
+  },
+  {
+   "what": "webkit-360x780-published20: ≥ 8px from the right edge, nothing past the left or the bottom",
+   "ok": true,
+   "detail": "right 62.1 left 23.4 bottom 28.1"
+  },
+  {
+   "what": "webkit-360x780-published20: ≥ 4px clear of the pause icon",
+   "ok": true,
+   "detail": "gap 6.2px (rest 6.2, sl s19)"
+  },
+  {
+   "what": "webkit-375x812-none: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)",
+   "ok": true,
+   "detail": "top 41.7px (rest 41.7, sl s14)"
+  },
+  {
+   "what": "webkit-375x812-none: ≥ 8px from the right edge, nothing past the left or the bottom",
+   "ok": true,
+   "detail": "right 65 left 23.4 bottom 23.2"
+  },
+  {
+   "what": "webkit-375x812-none: ≥ 4px clear of the pause icon",
+   "ok": true,
+   "detail": "gap 9.2px (rest 9.2, sl s14)"
+  },
+  {
+   "what": "webkit-375x812-published20: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)",
+   "ok": true,
+   "detail": "top 41.7px (rest 41.7, sl s19)"
+  },
+  {
+   "what": "webkit-375x812-published20: ≥ 8px from the right edge, nothing past the left or the bottom",
+   "ok": true,
+   "detail": "right 65 left 23.4 bottom 23.2"
+  },
+  {
+   "what": "webkit-375x812-published20: ≥ 4px clear of the pause icon",
+   "ok": true,
+   "detail": "gap 9.2px (rest 9.2, sl s19)"
+  },
+  {
+   "what": "webkit-393x852-none: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)",
+   "ok": true,
+   "detail": "top 34.8px (rest 34.8, sl s14)"
+  },
+  {
+   "what": "webkit-393x852-none: ≥ 8px from the right edge, nothing past the left or the bottom",
+   "ok": true,
+   "detail": "right 68.7 left 23.1 bottom 16.9"
+  },
+  {
+   "what": "webkit-393x852-none: ≥ 4px clear of the pause icon",
+   "ok": true,
+   "detail": "gap 12.9px (rest 12.9, sl s14)"
+  },
+  {
+   "what": "webkit-393x852-published20: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)",
+   "ok": true,
+   "detail": "top 34.8px (rest 34.8, sl s19)"
+  },
+  {
+   "what": "webkit-393x852-published20: ≥ 8px from the right edge, nothing past the left or the bottom",
+   "ok": true,
+   "detail": "right 68.7 left 23.1 bottom 16.9"
+  },
+  {
+   "what": "webkit-393x852-published20: ≥ 4px clear of the pause icon",
+   "ok": true,
+   "detail": "gap 12.9px (rest 12.9, sl s19)"
+  },
+  {
+   "what": "webkit-430x932-none: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)",
+   "ok": true,
+   "detail": "top 34.1px (rest 34.1, sl s14)"
+  },
+  {
+   "what": "webkit-430x932-none: ≥ 8px from the right edge, nothing past the left or the bottom",
+   "ok": true,
+   "detail": "right 87 left 40.4 bottom 16.5"
+  },
+  {
+   "what": "webkit-430x932-none: ≥ 4px clear of the pause icon",
+   "ok": true,
+   "detail": "gap 31.2px (rest 31.2, sl s14)"
+  },
+  {
+   "what": "webkit-430x932-published20: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)",
+   "ok": true,
+   "detail": "top 34.1px (rest 34.1, sl s19)"
+  },
+  {
+   "what": "webkit-430x932-published20: ≥ 8px from the right edge, nothing past the left or the bottom",
+   "ok": true,
+   "detail": "right 87 left 40.4 bottom 16.5"
+  },
+  {
+   "what": "webkit-430x932-published20: ≥ 4px clear of the pause icon",
+   "ok": true,
+   "detail": "gap 31.2px (rest 31.2, sl s19)"
+  }
+ ],
+ "rows": [
+  {
+   "label": "webkit-360x780-none",
+   "engine": "webkit",
+   "width": 360,
+   "height": 780,
+   "state": "none",
+   "scene": {
+    "top": 308.9,
+    "height": 330
+   },
+   "caption": {
+    "top": 638.9,
+    "height": 132.5
+   },
+   "titleTop": 76,
+   "atRest": {
+    "top": 47.5,
+    "right": 62.1,
+    "pause": 6.2,
+    "sleeves": 15,
+    "worstPart": {
+     "top": "sl s14",
+     "right": "w-right",
+     "pause": "sl s14"
+    }
+   },
+   "worst": {
+    "top": 47.5,
+    "right": 62.1,
+    "left": 23.4,
+    "bottom": 28.1,
+    "pause": 6.2
+   },
+   "loadingFrames": 100,
+   "loading": {
+    "top": 47.495025634765625,
+    "right": 62.098297119140625,
+    "left": 23.414356231689453,
+    "bottom": 28.08929443359375,
+    "pause": 6.248138427734375,
+    "frames": 100,
+    "topAt": "731ms sl s14",
+    "rightAt": "731ms w-right",
+    "leftAt": "731ms ",
+    "bottomAt": "731ms ",
+    "pauseAt": "731ms sl s14"
+   }
+  },
+  {
+   "label": "webkit-360x780-published20",
+   "engine": "webkit",
+   "width": 360,
+   "height": 780,
+   "state": "published20",
+   "scene": {
+    "top": 308.9,
+    "height": 330
+   },
+   "caption": {
+    "top": 638.9,
+    "height": 132.5
+   },
+   "titleTop": 76,
+   "atRest": {
+    "top": 47.5,
+    "right": 62.1,
+    "pause": 6.2,
+    "sleeves": 20,
+    "worstPart": {
+     "top": "sl s19",
+     "right": "w-right",
+     "pause": "sl s19"
+    }
+   },
+   "worst": {
+    "top": 47.5,
+    "right": 62.1,
+    "left": 23.4,
+    "bottom": 28.1,
+    "pause": 6.2
+   },
+   "loadingFrames": 99,
+   "loading": {
+    "top": 47.495025634765625,
+    "right": 62.098297119140625,
+    "left": 23.414356231689453,
+    "bottom": 28.08929443359375,
+    "pause": 6.248138427734375,
+    "frames": 99,
+    "topAt": "745ms sl s19",
+    "rightAt": "745ms w-right",
+    "leftAt": "745ms ",
+    "bottomAt": "745ms ",
+    "pauseAt": "745ms sl s19"
+   }
+  },
+  {
+   "label": "webkit-375x812-none",
+   "engine": "webkit",
+   "width": 375,
+   "height": 812,
+   "state": "none",
+   "scene": {
+    "top": 308.9,
+    "height": 330
+   },
+   "caption": {
+    "top": 638.9,
+    "height": 117.3
+   },
+   "titleTop": 76,
+   "atRest": {
+    "top": 41.7,
+    "right": 65,
+    "pause": 9.2,
+    "sleeves": 15,
+    "worstPart": {
+     "top": "sl s14",
+     "right": "w-right",
+     "pause": "sl s14"
+    }
+   },
+   "worst": {
+    "top": 41.7,
+    "right": 65,
+    "left": 23.4,
+    "bottom": 23.2,
+    "pause": 9.2
+   },
+   "loadingFrames": 99,
+   "loading": {
+    "top": 41.666748046875,
+    "right": 65.03021240234375,
+    "left": 23.43132781982422,
+    "bottom": 23.19610595703125,
+    "pause": 9.1968994140625,
+    "frames": 99,
+    "topAt": "755ms sl s14",
+    "rightAt": "755ms w-right",
+    "leftAt": "755ms ",
+    "bottomAt": "755ms ",
+    "pauseAt": "755ms sl s14"
+   }
+  },
+  {
+   "label": "webkit-375x812-published20",
+   "engine": "webkit",
+   "width": 375,
+   "height": 812,
+   "state": "published20",
+   "scene": {
+    "top": 308.9,
+    "height": 330
+   },
+   "caption": {
+    "top": 638.9,
+    "height": 117.3
+   },
+   "titleTop": 76,
+   "atRest": {
+    "top": 41.7,
+    "right": 65,
+    "pause": 9.2,
+    "sleeves": 20,
+    "worstPart": {
+     "top": "sl s19",
+     "right": "w-right",
+     "pause": "sl s19"
+    }
+   },
+   "worst": {
+    "top": 41.7,
+    "right": 65,
+    "left": 23.4,
+    "bottom": 23.2,
+    "pause": 9.2
+   },
+   "loadingFrames": 104,
+   "loading": {
+    "top": 41.666748046875,
+    "right": 65.03021240234375,
+    "left": 23.43132781982422,
+    "bottom": 23.19610595703125,
+    "pause": 9.1968994140625,
+    "frames": 104,
+    "topAt": "578ms sl s19",
+    "rightAt": "578ms w-right",
+    "leftAt": "578ms ",
+    "bottomAt": "578ms ",
+    "pauseAt": "578ms sl s19"
+   }
+  },
+  {
+   "label": "webkit-393x852-none",
+   "engine": "webkit",
+   "width": 393,
+   "height": 852,
+   "state": "none",
+   "scene": {
+    "top": 308.9,
+    "height": 330
+   },
+   "caption": {
+    "top": 638.9,
+    "height": 117.3
+   },
+   "titleTop": 76,
+   "atRest": {
+    "top": 34.8,
+    "right": 68.7,
+    "pause": 12.9,
+    "sleeves": 15,
+    "worstPart": {
+     "top": "sl s14",
+     "right": "w-right",
+     "pause": "sl s14"
+    }
+   },
+   "worst": {
+    "top": 34.8,
+    "right": 68.7,
+    "left": 23.1,
+    "bottom": 16.9,
+    "pause": 12.9
+   },
+   "loadingFrames": 102,
+   "loading": {
+    "top": 34.757568359375,
+    "right": 68.65826416015625,
+    "left": 23.057035446166992,
+    "bottom": 16.94573974609375,
+    "pause": 12.9344482421875,
+    "frames": 102,
+    "topAt": "640ms sl s14",
+    "rightAt": "640ms w-right",
+    "leftAt": "640ms ",
+    "bottomAt": "640ms ",
+    "pauseAt": "640ms sl s14"
+   }
+  },
+  {
+   "label": "webkit-393x852-published20",
+   "engine": "webkit",
+   "width": 393,
+   "height": 852,
+   "state": "published20",
+   "scene": {
+    "top": 308.9,
+    "height": 330
+   },
+   "caption": {
+    "top": 638.9,
+    "height": 117.3
+   },
+   "titleTop": 76,
+   "atRest": {
+    "top": 34.8,
+    "right": 68.7,
+    "pause": 12.9,
+    "sleeves": 20,
+    "worstPart": {
+     "top": "sl s19",
+     "right": "w-right",
+     "pause": "sl s19"
+    }
+   },
+   "worst": {
+    "top": 34.8,
+    "right": 68.7,
+    "left": 23.1,
+    "bottom": 16.9,
+    "pause": 12.9
+   },
+   "loadingFrames": 103,
+   "loading": {
+    "top": 34.757568359375,
+    "right": 68.65826416015625,
+    "left": 23.057035446166992,
+    "bottom": 16.94573974609375,
+    "pause": 12.9344482421875,
+    "frames": 103,
+    "topAt": "620ms sl s19",
+    "rightAt": "620ms w-right",
+    "leftAt": "620ms ",
+    "bottomAt": "620ms ",
+    "pauseAt": "620ms sl s19"
+   }
+  },
+  {
+   "label": "webkit-430x932-none",
+   "engine": "webkit",
+   "width": 430,
+   "height": 932,
+   "state": "none",
+   "scene": {
+    "top": 271.5,
+    "height": 330
+   },
+   "caption": {
+    "top": 601.5,
+    "height": 117.3
+   },
+   "titleTop": 76,
+   "atRest": {
+    "top": 34.1,
+    "right": 87,
+    "pause": 31.2,
+    "sleeves": 15,
+    "worstPart": {
+     "top": "sl s14",
+     "right": "w-right",
+     "pause": "sl s14"
+    }
+   },
+   "worst": {
+    "top": 34.1,
+    "right": 87,
+    "left": 40.4,
+    "bottom": 16.5,
+    "pause": 31.2
+   },
+   "loadingFrames": 103,
+   "loading": {
+    "top": 34.0921630859375,
+    "right": 87.00021362304688,
+    "left": 40.390995025634766,
+    "bottom": 16.474365234375,
+    "pause": 31.21173095703125,
+    "frames": 103,
+    "topAt": "614ms sl s14",
+    "rightAt": "614ms w-right",
+    "leftAt": "614ms ",
+    "bottomAt": "614ms ",
+    "pauseAt": "614ms sl s14"
+   }
+  },
+  {
+   "label": "webkit-430x932-published20",
+   "engine": "webkit",
+   "width": 430,
+   "height": 932,
+   "state": "published20",
+   "scene": {
+    "top": 271.5,
+    "height": 330
+   },
+   "caption": {
+    "top": 601.5,
+    "height": 117.3
+   },
+   "titleTop": 76,
+   "atRest": {
+    "top": 34.1,
+    "right": 87,
+    "pause": 31.2,
+    "sleeves": 20,
+    "worstPart": {
+     "top": "sl s19",
+     "right": "w-right",
+     "pause": "sl s19"
+    }
+   },
+   "worst": {
+    "top": 34.1,
+    "right": 87,
+    "left": 40.4,
+    "bottom": 16.5,
+    "pause": 31.2
+   },
+   "loadingFrames": 104,
+   "loading": {
+    "top": 34.0921630859375,
+    "right": 87.00021362304688,
+    "left": 40.390995025634766,
+    "bottom": 16.474365234375,
+    "pause": 31.21173095703125,
+    "frames": 104,
+    "topAt": "591ms sl s19",
+    "rightAt": "591ms w-right",
+    "leftAt": "591ms ",
+    "bottomAt": "591ms ",
+    "pauseAt": "591ms sl s19"
+   }
+  }
+ ]
+}

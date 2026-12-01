@@ -1,0 +1,36 @@
+(node:89022) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+PASS  webkit-360x780-none: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)  top 47.5px (rest 47.5, sl s14)
+PASS  webkit-360x780-none: ≥ 8px from the right edge, nothing past the left or the bottom  right 62.1 left 23.4 bottom 28.1
+PASS  webkit-360x780-none: ≥ 4px clear of the pause icon  gap 6.2px (rest 6.2, sl s14)
+PASS  webkit-360x780-published20: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)  top 47.5px (rest 47.5, sl s19)
+PASS  webkit-360x780-published20: ≥ 8px from the right edge, nothing past the left or the bottom  right 62.1 left 23.4 bottom 28.1
+PASS  webkit-360x780-published20: ≥ 4px clear of the pause icon  gap 6.2px (rest 6.2, sl s19)
+PASS  webkit-375x812-none: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)  top 41.7px (rest 41.7, sl s14)
+PASS  webkit-375x812-none: ≥ 8px from the right edge, nothing past the left or the bottom  right 65 left 23.4 bottom 23.2
+PASS  webkit-375x812-none: ≥ 4px clear of the pause icon  gap 9.2px (rest 9.2, sl s14)
+PASS  webkit-375x812-published20: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)  top 41.7px (rest 41.7, sl s19)
+PASS  webkit-375x812-published20: ≥ 8px from the right edge, nothing past the left or the bottom  right 65 left 23.4 bottom 23.2
+PASS  webkit-375x812-published20: ≥ 4px clear of the pause icon  gap 9.2px (rest 9.2, sl s19)
+PASS  webkit-393x852-none: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)  top 34.8px (rest 34.8, sl s14)
+PASS  webkit-393x852-none: ≥ 8px from the right edge, nothing past the left or the bottom  right 68.7 left 23.1 bottom 16.9
+PASS  webkit-393x852-none: ≥ 4px clear of the pause icon  gap 12.9px (rest 12.9, sl s14)
+PASS  webkit-393x852-published20: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)  top 34.8px (rest 34.8, sl s19)
+PASS  webkit-393x852-published20: ≥ 8px from the right edge, nothing past the left or the bottom  right 68.7 left 23.1 bottom 16.9
+PASS  webkit-393x852-published20: ≥ 4px clear of the pause icon  gap 12.9px (rest 12.9, sl s19)
+PASS  webkit-430x932-none: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)  top 34.1px (rest 34.1, sl s14)
+PASS  webkit-430x932-none: ≥ 8px from the right edge, nothing past the left or the bottom  right 87 left 40.4 bottom 16.5
+PASS  webkit-430x932-none: ≥ 4px clear of the pause icon  gap 31.2px (rest 31.2, sl s14)
+PASS  webkit-430x932-published20: every record and wall ≥ 8px below the scene's top (rest, every track, the fade-in)  top 34.1px (rest 34.1, sl s19)
+PASS  webkit-430x932-published20: ≥ 8px from the right edge, nothing past the left or the bottom  right 87 left 40.4 bottom 16.5
+PASS  webkit-430x932-published20: ≥ 4px clear of the pause icon  gap 31.2px (rest 31.2, sl s19)
+
+24 pass, 0 fail
+webkit-360x780-none: rest top 47.5 right 62.1 pause 6.2 (15 sleeves) | worst top 47.5 right 62.1 pause 6.2 | scene 308.9+330 caption 638.9 h1 76
+webkit-360x780-published20: rest top 47.5 right 62.1 pause 6.2 (20 sleeves) | worst top 47.5 right 62.1 pause 6.2 | scene 308.9+330 caption 638.9 h1 76
+webkit-375x812-none: rest top 41.7 right 65 pause 9.2 (15 sleeves) | worst top 41.7 right 65 pause 9.2 | scene 308.9+330 caption 638.9 h1 76
+webkit-375x812-published20: rest top 41.7 right 65 pause 9.2 (20 sleeves) | worst top 41.7 right 65 pause 9.2 | scene 308.9+330 caption 638.9 h1 76
+webkit-393x852-none: rest top 34.8 right 68.7 pause 12.9 (15 sleeves) | worst top 34.8 right 68.7 pause 12.9 | scene 308.9+330 caption 638.9 h1 76
+webkit-393x852-published20: rest top 34.8 right 68.7 pause 12.9 (20 sleeves) | worst top 34.8 right 68.7 pause 12.9 | scene 308.9+330 caption 638.9 h1 76
+webkit-430x932-none: rest top 34.1 right 87 pause 31.2 (15 sleeves) | worst top 34.1 right 87 pause 31.2 | scene 271.5+330 caption 601.5 h1 76
+webkit-430x932-published20: rest top 34.1 right 87 pause 31.2 (20 sleeves) | worst top 34.1 right 87 pause 31.2 | scene 271.5+330 caption 601.5 h1 76
