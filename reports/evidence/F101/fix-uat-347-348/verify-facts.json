@@ -1,0 +1,94 @@
+{
+  "proto chromium 1280 boxes": [
+    {
+      "sel": ".cms-only input",
+      "w": 18,
+      "h": 18,
+      "accent": "rgb(249, 115, 22)",
+      "checked": true
+    },
+    {
+      "sel": ".cms-chk input",
+      "w": 18,
+      "h": 18,
+      "accent": "rgb(249, 115, 22)",
+      "checked": false
+    }
+  ],
+  "proto chromium 375 sheet": {
+    "listPadding": "10px 10px 12px",
+    "rowLeftFromSheet": 20,
+    "rowRightFromSheet": 20,
+    "rowWidth": 335,
+    "sheetWidth": 375
+  },
+  "prod chromium 1280 boxes": [
+    {
+      "sel": ".cms-only input",
+      "w": 18,
+      "h": 18,
+      "accent": "rgb(249, 115, 22)",
+      "checked": true
+    },
+    {
+      "sel": ".cms-chk input",
+      "w": 18,
+      "h": 18,
+      "accent": "rgb(249, 115, 22)",
+      "checked": true
+    }
+  ],
+  "prod chromium 375 sheet": {
+    "listPadding": "10px 10px 12px",
+    "rowLeftFromSheet": 20,
+    "rowRightFromSheet": 20,
+    "rowWidth": 335,
+    "sheetWidth": 375
+  },
+  "proto webkit 1280 boxes": [
+    {
+      "sel": ".cms-only input",
+      "w": 18,
+      "h": 18,
+      "accent": "rgb(249, 115, 22)",
+      "checked": true
+    },
+    {
+      "sel": ".cms-chk input",
+      "w": 18,
+      "h": 18,
+      "accent": "rgb(249, 115, 22)",
+      "checked": false
+    }
+  ],
+  "proto webkit 375 sheet": {
+    "listPadding": "10px 10px 12px",
+    "rowLeftFromSheet": 20,
+    "rowRightFromSheet": 20,
+    "rowWidth": 335,
+    "sheetWidth": 375
+  },
+  "prod webkit 1280 boxes": [
+    {
+      "sel": ".cms-only input",
+      "w": 18,
+      "h": 18,
+      "accent": "rgb(249, 115, 22)",
+      "checked": true
+    },
+    {
+      "sel": ".cms-chk input",
+      "w": 18,
+      "h": 18,
+      "accent": "rgb(249, 115, 22)",
+      "checked": true
+    }
+  ],
+  "prod webkit 375 sheet": {
+    "listPadding": "10px 10px 12px",
+    "rowLeftFromSheet": 20,
+    "rowRightFromSheet": 20,
+    "rowWidth": 335,
+    "sheetWidth": 375
+  }
+}

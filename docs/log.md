@@ -9,6 +9,40 @@ Branch: main
 
 O MJRP, perguntado se fechava as duas issues que seguravam a F88 em «Reaberto» (o cabeçalho do app no celular; a home como item do menu): «isso já estava done nao?». Lido como: o menu do app já foi redesenhado (F88, no ar) e as duas issues não pedem mais trabalho. Ambas `fixed (F88 …)` com as palavras dele; a rodada de desenho aberta para elas foi parada sem commit. Sobre a F57: «verifique se faz mesmo, talvez faça» — a investigação das playlists segue.
 
+## [2026-12-01 11:38] review — F101: independent visual recheck of the UAT-347/348 fix — pass, 0 P0 · 0 P1 · 0 P2
+Branch: claude/f101-fix-uat-347-348
+
+- The branch's site rebuilt as published and the implementer's proof re-run by a separate agent: 12 of 12 in Chromium and WebKit. The boxes of «Textos» are 18 × 18 and orange as prototype A2 (1280); the «Escolha a tela» sheet's list has 10px 10px 12px and the open row sits 20 px from each edge, as A2 (375). The two CSS lines reach only the Textos components; nothing else in the Painel moved.
+- Report: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-f101-uat347-348.md`.
+
+## [2026-12-01 11:35] session — F101: closing of `claude/f101-fix-uat-347-348` (UAT-347, UAT-348), ready for the independent recheck
+
+**Branch:** claude/f101-fix-uat-347-348
+
+Session: claude-code:claude/f101-fix-uat-347-348 (a6078f4e52290e6bf, subagente do orquestrador do V0)
+
+**Executive Summary.** The two P2 of the F101 judge fixed in two lines of `public/css/admin-skin.css`: the boxes to tick of «Textos» are the prototype's 18 px orange ones (UAT-347), and the list in the phone sheet «Escolha a tela» keeps its 10 px each side (UAT-348). Commits: bf55e1d (fix + `test/screens/admin/textsSkin.test.ts`, red before, green after), 0a2ee91 (weight budget re-measured: main 208,534 B, +9 B by the CSS file's hash name in the preload map; ceilings by the rule), c48d226 (both issues `fixed`, the browser check 12 of 12 in Chromium and WebKit at 1280 and 375). Suite: 496 files, 6864 passed, 1 skipped.
+
+**Decisions.** None of the MJRP's; none that needs him.
+
+**Next Session.** The independent visual recheck of the fix (another agent, `mjrp-ensuring-quality`) closes UAT-347, UAT-348 and F101 TASK-04; then the integrator. Not pushed, not deployed. Not checked: a real phone. MEMORY.md ## Now not updated on this branch (the orchestrator's), so the doctor's F1 «## Now» stays red until it is.
+
+## [2026-12-01 11:35] step — F101: UAT-347 and UAT-348 set fixed (bf55e1d), checked in Chromium and WebKit on the built site
+
+**Branch:** claude/f101-fix-uat-347-348
+
+Browser check of the fix (the fixer's own, not the independent recheck): `reports/evidence/F101/fix-uat-347-348/verify.mjs`, its network layer copied unchanged from the F101 judge's `recheck/judge.mjs` (Firestore answered by the in-memory stand-in, the administrator a stand-in record, Apple and Spotify hosts aborted, no password typed, production never reached), on the publication-shaped build of this branch, through the machine queue. Product and prototype A2 side by side, Chromium and WebKit, 1280 × 800 and 375 × 812. Before (main's build, Chromium): both boxes 13 × 13 with `accent-color: auto`; the sheet's list `padding: 0`, the screen row 10 px from each edge (3 FAIL). After: both boxes, ticked, 18 × 18 with rgb(249, 115, 22); the sheet's list `10px 10px 12px`, the row 20 px from each edge as the prototype's 20/20; no sideways scroll, no console error: 12 of 12 (`verify-proof.txt`, `verify-facts.json`, captures `prod-*` and `proto-*` in the folder).
+
+Recorded: `docs/specs/uat.md` UAT-347 and UAT-348 → `fixed (F101: bf55e1d · …)`, «OK do humano» empty (agent-opened: the independent recheck closes them); F101 `tasks.md` has no fix task, so TASK-04 (the independent recheck) stays open with a dated line pointing to the fix. No rule for the wiki (a missing line of the prototype's CSS, not an invariant); `docs/specs/design-system.md` unchanged (the boxes already follow the Painel's pattern of `.rcp-ck`).
+
+Doctor: red with 8 errors, 7 of them project-wide, on files this branch does not touch (I4 CLAUDE.md, I5 admin kit sensor, F1 19 log headers, A1 board_states, I6 feature-track / evidence-folder / product-structure); the 8th, F1 «## Now older than the last log entry», comes from these entries: MEMORY.md ## Now is the orchestrator's and is not touched on this branch.
+
+## [2026-12-01 11:34] step — F101: the weight budget re-measured after the UAT-347/348 fix (main 208,534 B, +9 B by a hash name)
+
+**Branch:** claude/f101-fix-uat-347-348
+
+The fix touches only `public/css/admin-skin.css`, which goes into the Painel's own stylesheet (`adminPanel-*.css`, outside the main script), but the main script names that file by its hash in Vite's preload map, and the new name gzips 9 B more. Measured with `node scripts/publication-budget.mjs` (through the machine queue) on both sides: main at 760ed1b, main script 208,525 B and after the first screen 286,112 B (inside, with the margin); this branch, 208,534 B and 286,095 B, 141 B under the main ceiling (less than the 150 B margin: OVER). By the rule (measured + 150), `scripts/bundle-budget.json`: `main` 208675 → 208684, `background` 121350 → 121342 (cap 494,779 B = 494,629 + 150), `publication.measured` updated, the note `//uat347-348`. `test/scripts/publicationBudget.test.js` green in the full suite.
+
 ## [2026-12-01 11:32] session — UAT sweep closed: 26 rows to fixed, 48 stay with a dated note
 
 **Branch:** wip/uat-sweep-2026-12-01
@@ -28,6 +62,18 @@ Session: claude-code:claude/uat-sweep-2026-12-01 (a4125b325cf53bff1, subagente d
 **Branch:** wip/uat-sweep-2026-12-01
 
 Each of the 48 rows that stay `open` (36) or `fixing` (12) got a part «Conferido 2026-12-01:» in its description, before «Aberta por» where there is one, saying what was found and why it stays. Grouped: (a) waits for the MJRP — a decision, his account or his console: UAT-28 (BYOK, or where the Spotify keys live), 61 (export with an account), 193 (the playlists create × edit investigation), 233 and 234 (his «fica como está» of D-04, only his close missing), 258 (text on the fire), 260 (the failure panel's look), 265 (the MusicKit key, needs a real Apple Music account), 268 and 269 (design round), 302 (the Spotify app's user list; the message part was fixed by F97), 339, 343, 350 (his choices on F100, F99, F105); (b) still a defect in the code today: UAT-202 (CI red on a timing test), 226, 243 (proved by a test written in this sweep: the empty filters count as active), 246, 247, 248, 249, 250, 251, 252, 253, 254, 256, 257, 259, 264, 272, 275, 277, 278, 340, 341, 342, 344, 345, 346, 347, 348, 349; (c) could not be checked without signing in or a real device: UAT-255, 263 (simulated: the labels overlap 6 px at 18 px), 279, 280, 338. Status unchanged on all of them; no OK do humano written. Note for the integrator: another branch, `claude/f101-fix-uat-347-348`, is fixing UAT-347 and UAT-348 at the same time; its status wins over the note written here.
+
+## [2026-12-01 11:22] step — F101: UAT-347 and UAT-348, the boxes to tick and the room of the phone sheet in «Textos» as the prototype A2
+
+**Branch:** claude/f101-fix-uat-347-348
+
+Symptom (the F101 judge, `reports/audits/2026-11-25-mjrpalbumblender-v0-visual-parity-recheck-f101.md`): in Painel · Textos the box of «Só os que aguardam você» and the box of each waiting text were the browser's (13 px, blue when ticked), not the prototype's 18 px orange ones (UAT-347); on the phone, in the sheet «Escolha a tela», the list of screens sat 10 px closer to the edges than in the prototype (UAT-348).
+
+Root cause: UAT-347, `public/css/admin-skin.css` never carried the prototype's `.cms-only input,.cms-chk input{width:18px;height:18px;accent-color:var(--ak-accent)}` (already so in the F100 Textos). UAT-348, in the prototype `.tx-list.ix{padding:10px 10px 12px}` comes after `.tx-sheet .tx-list{padding:0}` and wins; on the site the index padding lives on `.tx-list` itself, so `.tx-sheet .tx-list { padding: 0 }` (more specific) took it away inside the sheet.
+
+Fix (`public/css/admin-skin.css`, two lines): the rule of the boxes added beside `.cms-only`; `padding: 0` removed from `.tx-sheet .tx-list` (the sheet still takes off the frame and the stickiness). Nothing else changed; the other boxes of the Painel (`.rcp-ck`, `.ak-check`, `.ak-sg-opt`) already had theirs.
+
+Test: `test/screens/admin/textsSkin.test.ts` (2 tests, reads the stylesheet as `shellSkin.test.ts` does): both red against main's `admin-skin.css`, green after. Suite: 496 files, 6864 passed, 1 skipped. The browser check and the weight budget follow in their own commits.
 
 ## [2026-12-01 11:18] step — F108: tasks ticked with their evidence, spec Done (the board has it in «Pronto para UAT»)
 

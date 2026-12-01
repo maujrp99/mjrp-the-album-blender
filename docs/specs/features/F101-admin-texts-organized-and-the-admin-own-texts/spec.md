@@ -20,8 +20,11 @@ Textos agrupa por tela do app com uma pílula por tela (17, em três linhas na l
 
 ## Requirements
 - [REQ-01] Textos organiza as telas numa navegação com hierarquia (por área do app), no lugar da fileira de pílulas, mantendo a busca, o «só os que aguardam você», o português e o inglês lado a lado, a aprovação e o conflito · fixes S-83
+  verified_by:: `test/screens/admin/TextsOrganized.test.tsx`, `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-f101-uat347-348.md`
 - [REQ-02] Os textos do próprio Painel (o admin) aparecem em Textos e se editam como os outros · fixes S-83
+  verified_by:: `test/screens/admin/TextsOrganized.test.tsx`, `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-f101-uat347-348.md`
 - [REQ-03] Os textos do menu e da moldura do app aparecem em Textos, ligados ao que Topo e menu já edita, sem dois lugares para o mesmo texto · fixes S-83
+  verified_by:: `test/screens/admin/TextsOrganized.test.tsx`, `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-f101-uat347-348.md`
 
 ## Observable States
 Os do protótipo aprovado, em `docs/specs/info-arch.md` § «Estados · os Textos organizados (F101)» (de ^f101-texts-screen a ^f101-texts-a-phone-sheet), com o que a construção mudou em § «Construído · o que foi ao código (F101)»; e, fora da tela, `docs/specs/behavior.md` § «Os Textos do Painel (F101)»: ^panel-texts-every-text-has-a-screen, ^panel-texts-lists-across-screens, ^panel-own-texts-born-approved, ^panel-own-texts-published, ^panel-texts-one-owner, ^panel-texts-file-keeps-its-order.

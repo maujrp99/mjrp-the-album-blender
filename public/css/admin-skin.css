@@ -82,6 +82,7 @@
 .cms-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .cms-tools .ak-input { flex: 1 1 260px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
 .cms-only { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 13px; }
+.cms-only input, .cms-chk input { width: 18px; height: 18px; accent-color: var(--ak-accent); }
 .cms-bulk { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border-radius: var(--ak-radius); background: var(--ak-new-soft); font-size: 13.5px; }
 .cms-bulk span { margin-right: auto; }
 
@@ -721,7 +722,7 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .tx-sheet-in { max-height: 86vh; overflow: auto; overscroll-behavior: contain; padding: 8px 10px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid var(--ak-line); border-radius: 18px 18px 0 0; background: var(--ak-panel); }
 .tx-sheet-h { position: sticky; top: -8px; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 6px; background: var(--ak-panel); font: 600 17px var(--ak-display); }
 [data-admin-skin="albumblender"] .tx-sheet-h .ak-btn { min-height: 44px; }
-.tx-sheet .tx-list { position: static; max-height: none; padding: 0; border: 0; }
+.tx-sheet .tx-list { position: static; max-height: none; border: 0; }
 [data-admin-skin="albumblender"] .tx-sheet .tx-list button { min-height: 48px; font-size: 15px; }
 [data-admin-skin="albumblender"] .tx-sheet .tx-list button.tx-fold { min-height: 44px; font-size: 12px; }
 /* the row follows the width of the list, not of the window: with the list beside it the row is narrower than the window says */
