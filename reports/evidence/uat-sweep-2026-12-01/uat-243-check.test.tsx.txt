@@ -1,0 +1,61 @@
+/**
+ * UAT sweep 2026-12-01 (temporary check, kept in reports/evidence/uat-sweep-2026-12-01/): UAT-243 — on the computer,
+ * with no series, the albums screen shows one empty state only. Same scaffold as test/screens/albums/Albums.loading.test.tsx.
+ */
+import { describe, it, expect, vi, afterEach } from 'vitest'
+
+vi.mock('../../public/js/firebase-init.js', () => ({ app: {}, auth: { currentUser: null }, db: {} }))
+vi.mock('../../public/js/services/albums/albumLoading.js', async () => (await import('../support/albumsScenarios.js')).loadModule)
+vi.mock('../../public/js/services/ranking/ownRanking.js', async () => (await import('../support/albumsScenarios.js')).rankingModule)
+vi.mock('../../public/js/services/SeriesService.js', async () => (await import('../support/albumsScenarios.js')).seriesServiceModule)
+vi.mock('../../public/js/ui/dialogs/dialogs', async () => (await import('../support/albumsScenarios.js')).dialogModule)
+vi.mock('../../public/js/stores/toasts.js', async () => (await import('../support/albumsScenarios.js')).toastModule)
+vi.mock('../../public/js/ui/albumWindow/openAlbumWindow', async () => (await import('../support/albumsScenarios.js')).albumWindowModule)
+vi.mock('../../public/js/ui/inventoryItem/AddWindow', async () => (await import('../support/albumsScenarios.js')).inventoryModule)
+vi.mock('../../public/js/screens/albums/useAlbumWindows', async () => (await import('../support/albumsScenarios.js')).windowsModule)
+
+import { act } from 'react'
+import SeriesController from '../../public/js/controllers/SeriesController.js'
+import { albumsView } from '../../public/js/screens/albums/index'
+import { asPhone, quiet, prepare, readOfSeries } from '../support/albumsScenarios.js'
+
+const tick = () => new Promise(resolve => setImmediate(resolve))
+const settle = () => act(async () => { for (let i = 0; i < 5; i++) await tick() })
+
+describe('UAT-243 (sweep 2026-12-01)', () => {
+    let view: ReturnType<typeof albumsView>
+    const open = async (scenario: Parameters<typeof prepare>[0], phone = false) => {
+        asPhone(phone)
+        quiet()
+        vi.spyOn(console, 'warn').mockImplementation(() => {})
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+        vi.spyOn(console, 'log').mockImplementation(() => {})
+        prepare(scenario)
+        const app = document.createElement('div')
+        app.id = 'app'
+        document.body.appendChild(app)
+        view = albumsView(new SeriesController() as never)
+        await act(async () => {
+            await view.render({})
+            view.mount({})
+        })
+        await settle()
+    }
+    const held = { series: () => [], read: 'held' } as never
+    const end = async (work: () => void) => { await act(async () => { work(); for (let i = 0; i < 5; i++) await tick() }) }
+
+    afterEach(async () => {
+        await act(async () => { view?.destroy() })
+        document.body.innerHTML = ''
+        vi.restoreAllMocks()
+        vi.unstubAllGlobals()
+    })
+
+    it('no series, on the computer: one empty state only, never «No albums match your filters» above it', async () => {
+        await open(held, false)
+        await end(() => readOfSeries.release([]))
+        expect(document.body.textContent).toContain('No albums in library')
+        expect(document.body.textContent).not.toContain('No albums match your filters')
+        expect(document.querySelectorAll('.empty-state').length).toBe(1)
+    })
+})

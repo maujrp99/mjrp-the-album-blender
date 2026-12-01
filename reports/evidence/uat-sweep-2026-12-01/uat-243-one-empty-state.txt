@@ -1,0 +1,35 @@
+
+ RUN  v1.6.1 /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1
+
+(node:46348) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ test/_uatsweep/uat243.test.tsx  (1 test | 1 failed) 96ms
+   ❯ test/_uatsweep/uat243.test.tsx > UAT-243 (sweep 2026-12-01) > no series, on the computer: one empty state only, never «No albums match your filters» above it
+     → expected ' Create  › AlbumsAll Albums SeriesBle…' not to contain 'No albums match your filters'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/_uatsweep/uat243.test.tsx > UAT-243 (sweep 2026-12-01) > no series, on the computer: one empty state only, never «No albums match your filters» above it
+AssertionError: expected ' Create  › AlbumsAll Albums SeriesBle…' not to contain 'No albums match your filters'
+
+- Expected
++ Received
+
+- No albums match your filters
++  Create  › AlbumsAll Albums SeriesBlend your AlbumsAll SeriesAll ArtistsAll Years All Years  1960s  1970s  1980s  1990s  2000s+ All Sources All Sources  My Ranking  Pending  BestEverAlbums  Popularity  AI Enriched # of Albums (↑)# of Albums (↓)Name (A-Z)Name (Z-A)NewestOldest Refresh No albums match your filtersTry adjusting your search or filtersNo albums in libraryCreate a series from the home page to get started Go and create!Last updated: 12:00:00 PM
+
+ ❯ test/_uatsweep/uat243.test.tsx:58:47
+     56|         await end(() => readOfSeries.release([]))
+     57|         expect(document.body.textContent).toContain('No albums in libr…
+     58|         expect(document.body.textContent).not.toContain('No albums mat…
+       |                                               ^
+     59|         expect(document.querySelectorAll('.empty-state').length).toBe(…
+     60|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  10:41:27
+   Duration  1.72s (transform 483ms, setup 312ms, collect 451ms, tests 96ms, environment 621ms, prepare 85ms)
+

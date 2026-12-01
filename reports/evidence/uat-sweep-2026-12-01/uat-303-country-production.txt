@@ -1,0 +1,4 @@
+Tue Dec  1 10:38:33 -03 2026
+GET /country.json cookie='' -> {"country":"br"}
+GET /country.json cookie='firebase-country-override=us' -> {"country":""}
+GET /country.json cookie='firebase-country-override=br' -> {"country":"br"}

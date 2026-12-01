@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:44] review — UAT sweep: 26 open or fixing rows already fixed on main, set fixed with evidence
+
+**Branch:** claude/uat-sweep-2026-12-01
+
+Every UAT row still `open` (61) or `fixing` (13) was checked against `main` 760ed1b (production e3cdd9e): the code that answers it, the feature and commit that touched it, the tests run again today, and, where it shows without signing in, production in the built-in browser (only `/home`, which never signs in; the app screens sign every visitor in anonymously against the production Firebase, so they were not opened). Set `fixed (<feature>: <commit> · <evidence>)`: UAT-143, 240, 241, 242, 244, 245, 261, 262, 271, 274, 276, 281, 282, 283, 284, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 324. Evidence in `reports/evidence/uat-sweep-2026-12-01/`: two targeted test runs (`vitest-batch-1.txt`: 41 files, 565 passed; `vitest-batch-2.txt`: 11 of 12 files green), the production checks (`prod-checks.md`, two captures, CORS and `/country.json` read with GETs only). No OK do humano written; no product code changed.
+
+Found along the way, not fixed (not this task's scope): (1) CI on `main` is red because of one timing test, `test/models/inventoryFromSeries.test.js:217` (1034 ms against a limit of 1000 on the GitHub runner; it passes here) — `gh run view 46546941441 --log-failed`; (2) `test/shell/Language.test.tsx` fails 2 of 5 on this machine (the starting language is `pt` where the test expects `en`) and passes on CI — run `npx vitest run test/shell/Language.test.tsx` here to reproduce.
+
 ## [2026-12-01 10:27] session — V0 orchestrator: the entry page fixed on the computer and the phone, three publishes on 01/12
 
 **Branch:** main
