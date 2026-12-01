@@ -3,18 +3,29 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:15] session — fechamento do ramo wip/close-features-batch-1-2026-12-01: arrumação das features já na main
+Branch: wip/close-features-batch-1-2026-12-01
+Session: claude-code:wip/close-features-batch-1-2026-12-01 (agent-ae272df15bbb252c3, subagente do orquestrador do V0)
+
+- **Em `Done`:** F51, F69, F90. Nenhum aceite escrito.
+- **Andaram, seguem abertas:** F83 (TASK-27 a TASK-32 marcadas; espera a emenda da constituição e as D-1, D-7 e D-8 do MJRP); F84 (só a S-66); F85 (os wireframes ou a dispensa do MJRP, a S-67, o `rounds::`).
+- **Abertas, com o motivo na linha:** F57 e F59 (`waiting:: human`); F64 (um teste de tempo no CI, trabalho de agente); F82, F86 e F87 (trabalho de agente); F52, F71, F74, F77 e F81 já esperavam o MJRP.
+- **Fechamentos escritos:** `claude/f80-fix-uat-352`, `claude/f80-fix-uat-353` e `claude/f103-recipe-screen-prototype`. Neste commit as três entradas passam de `**Branch:**` a `Branch:`: o leitor do fechamento (`session_close.py`, `_entry_names`) só reconhece a forma sem negrito, como em todas as entradas de fechamento anteriores.
+- **O ramo:** o nome pedido, `claude/close-features-batch-1-2026-12-01`, foi recusado pela trava dos nomes de ramo (branch-convention@2); o orquestrador o renomeou para `wip/…`.
+- **Conferências:** `requirements_graph_check.py . --changed` verde, e cada commit passou o pre-commit (`retro_step_check`, `sdd_shape_check`). O doctor inteiro não rodou: ficou em 4º na fila da máquina e foi parado, pela regra nova do MJRP de terminar rápido. O doctor da `main` já estava vermelho, com os erros de `daily-checks/sensor-errors.md`; o `## Now` do `MEMORY.md` fica velho e não foi tocado, porque a regra deste ramo proíbe editá-lo.
+
 ## [2026-12-01 10:51] session — fechamento do ramo claude/f80-fix-uat-353 (subagente já entregue)
-**Branch:** claude/f80-fix-uat-353
+Branch: claude/f80-fix-uat-353
 Session: claude-code:claude/f80-fix-uat-353 (agent-acd1916388c99ffc5, subagente do orquestrador do V0)
 Entregue e na `main`: juntado no ramo da UAT-354 (`ce423d8`), que foi à `main` em `06b90e4` (2026-12-01 03:47). O que entregou: na caixa feita em CSS da página de entrada, o disco vizinho não atravessa mais a capa que sobe (`fc3061e`); a UAT-353 e a UAT-289 em `fixed`, com a prova no navegador sobre o site construído, e a UAT-354 aberta (`f9ca6a8`); a reconferência visual independente passou, 0 P0 · 0 P1 · 0 P2 (`26a3679`, 2026-12-01 02:01, o último commit de trabalho). Esta entrada vem depois dele; a de `0c63f93` tinha vindo antes da reconferência. Nada mais em curso neste ramo.
 
 ## [2026-12-01 10:51] session — fechamento do ramo claude/f80-fix-uat-352 (subagente já entregue)
-**Branch:** claude/f80-fix-uat-352
+Branch: claude/f80-fix-uat-352
 Session: claude-code:claude/f80-fix-uat-352 (agent-a100ea8f680d3208c, subagente do orquestrador do V0)
 Entregue e na `main` (`2783d86`, 2026-11-30 23:13). O que entregou: na caixa feita em CSS, os discos da frente não escondem mais a capa erguida (`c68cb7b`); o teto de peso medido de novo pela regra, medida mais 150 B (`86ad43c`); a UAT-352 em `fixed`, com a prova no navegador sobre o site construído (`1ca31ed`); a reconferência independente passou, fechou a UAT-352 e abriu a UAT-353 (`ed51c42`). Nada mais em curso neste ramo.
 
 ## [2026-12-01 10:51] session — fechamento do ramo claude/f103-recipe-screen-prototype (subagente já entregue)
-**Branch:** claude/f103-recipe-screen-prototype
+Branch: claude/f103-recipe-screen-prototype
 Session: claude-code:claude/f103-recipe-screen-prototype (agent-a4437caa900b273b0, subagente do orquestrador do V0)
 Entregue e na `main` (`8224148`, 2026-11-30 13:47). O que entregou: o protótipo da tela de uma receita, com os ingredientes separados do texto e da aparência, a tela de hoje e três opções num comparador, com o «Duplicar» (F104) e a crítica (`c737adb`). A construção seguiu no ramo `claude/f103-recipe-screen-tabs` (juntado em `a0d7b7a`), e a F103 fechou em `Done` na arrumação de 2026-11-30. Nada mais em curso neste ramo.
 
