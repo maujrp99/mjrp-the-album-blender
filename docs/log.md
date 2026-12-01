@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:40] step — F93: o aceite da ADR-0024 marcado e o tech-stack escrito; segue aberta pela chave do Discogs, que é do MJRP
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+**Marcadas com evidência:** o aceite da ADR-0024 pelo MJRP (`5303817`) e a linha dos documentos: com a ADR aceita, `tech-stack.md` diz que o servidor lê `published/site` por REST (a linha do Firebase, com [[ADR-0024]]) e ganha a linha do emulador das regras (`@firebase/rules-unit-testing` 3.0.4). **Segue aberta, e a F93 segue `In Progress`:** a chave `discogsValues` ligada pelo MJRP no console do Firebase (`waiting:: human`, D-02 do lote `reports/proposals/2026-11-25-1051-v0-f93-feature-switches-questions.md`): o documento de conteúdo e a variável do serviço são dele.
+
 ## [2026-12-01 10:37] step — F92 fechada: a prova e o aceite da ADR-0024 marcados, published/recipes no data-model, o catálogo no arch
 **Branch:** wip/close-features-batch-2-2026-12-01
 
