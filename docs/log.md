@@ -3,6 +3,16 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 07:51] session — F80/F96: closing of the branch that fixes UAT-358, ready for the integrator
+
+**Branch:** claude/f80-fix-crate-first-load
+
+- **Commits:** b804aab `fix(F80)` (the fix, its 5 tests, the budget re-measured, UAT-358 opened), 9de94ef `docs(F80)` (UAT-358 `fixed`, the browser proof), and this entry.
+- **Verifier:** the whole vitest suite green (494 files, 6,826 passed, 1 skipped); `test/splash` 282 passed; `publication-budget.mjs` inside the budget with the margin (main 208,525 B ≤ 208,675 B; sum 494,637 B ≤ cap 494,787 B). The doctor is red with 8 errors that main already carries (I4 the local CLAUDE.md, I5 the admin kit, A1 `board_states`, I6 feature-track / evidence-folder / product-structure, F1 old log entries out of the format); the two F1 this branch caused (a `fix` type in the log header, `## Now` behind the log) were corrected before the commit.
+- **Judge:** the issue is the MJRP's (Human track): his retest on the screen is the judge's approval; to be asked through the orchestrator whether he wants an independent judge.
+- **Not checked:** a real phone; the staging preview with the real database (the read starts after `load`, ≈ 1.1 s there, so the published crate may come after the 1.5 s ceiling: then the swap still shows; if so, the next step is to start the read before `load`, a change of F82's rule).
+- **Not done here:** push, merge, deploy.
+
 ## [2026-12-01 07:51] session — F80/F96: UAT-358 set fixed, with the browser proof at 375 and 1280 px
 
 **Branch:** claude/f80-fix-crate-first-load
