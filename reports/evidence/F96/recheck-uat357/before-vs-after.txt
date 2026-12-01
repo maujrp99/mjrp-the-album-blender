@@ -1,0 +1,421 @@
+## The caption, before → after
+320-pt-out: «The / Velvet / Underground / & Nico» [CUT] 320×153.8, button beside 104.2..304  →  «The Velvet Underground & / Nico» 320×152.9, button under 16..215.8
+320-pt-out-reduce: «The / Velvet / Underground / & Nico» [CUT] 320×153.8, button beside 104.2..304  →  «The Velvet Underground & / Nico» 320×152.9, button under 16..215.8
+320-en-out: «The / Velvet / Underground / & Nico» [CUT] 320×170, button beside 98.1..304  →  «The Velvet Underground & / Nico» 320×152.9, button under 16..221.9
+320-en-out-reduce: «The / Velvet / Underground / & Nico» [CUT] 320×170, button beside 98.1..304  →  «The Velvet Underground & / Nico» 320×152.9, button under 16..221.9
+320-pt-in: «The / Velvet / Underground / & Nico» [CUT] 320×153.8, button beside 104.2..304  →  «The Velvet Underground & / Nico» 320×152.9, button under 16..215.8
+320-pt-in-reduce: «The / Velvet / Underground / & Nico» [CUT] 320×153.8, button beside 104.2..304  →  «The Velvet Underground & / Nico» 320×152.9, button under 16..215.8
+320-en-in: «The / Velvet / Underground / & Nico» [CUT] 320×170, button beside 98.1..304  →  «The Velvet Underground & / Nico» 320×152.9, button under 16..221.9
+320-en-in-reduce: «The / Velvet / Underground / & Nico» [CUT] 320×170, button beside 98.1..304  →  «The Velvet Underground & / Nico» 320×152.9, button under 16..221.9
+360-pt-out: «The Velvet / Underground / & Nico» [CUT] 360×133.4, button beside 144.2..344  →  «The Velvet Underground & Nico» 360×132.5, button under 16..215.8
+360-pt-out-reduce: «The Velvet / Underground / & Nico» [CUT] 360×133.4, button beside 144.2..344  →  «The Velvet Underground & Nico» 360×132.5, button under 16..215.8
+360-en-out: «The Velvet / Underground / & Nico» [CUT] 360×133.4, button beside 138.1..344  →  «The Velvet Underground & Nico» 360×132.5, button under 16..221.9
+360-en-out-reduce: «The Velvet / Underground / & Nico» [CUT] 360×133.4, button beside 138.1..344  →  «The Velvet Underground & Nico» 360×132.5, button under 16..221.9
+360-pt-in: «The Velvet / Underground / & Nico» [CUT] 360×133.4, button beside 144.2..344  →  «The Velvet Underground & Nico» 360×132.5, button under 16..215.8
+360-pt-in-reduce: «The Velvet / Underground / & Nico» [CUT] 360×133.4, button beside 144.2..344  →  «The Velvet Underground & Nico» 360×132.5, button under 16..215.8
+360-en-in: «The Velvet / Underground / & Nico» [CUT] 360×133.4, button beside 138.1..344  →  «The Velvet Underground & Nico» 360×132.5, button under 16..221.9
+360-en-in-reduce: «The Velvet / Underground / & Nico» [CUT] 360×133.4, button beside 138.1..344  →  «The Velvet Underground & Nico» 360×132.5, button under 16..221.9
+375-pt-out: «The Velvet / Underground / & Nico» 375×117.3, button beside 159.2..359  →  «The Velvet / Underground / & Nico» 375×117.3, button beside 159.2..359
+375-pt-out-reduce: «The Velvet / Underground / & Nico» 375×117.3, button beside 159.2..359  →  «The Velvet / Underground / & Nico» 375×117.3, button beside 159.2..359
+375-en-out: «The Velvet / Underground / & Nico» 375×133.4, button beside 153.1..359  →  «The Velvet / Underground / & Nico» 375×133.4, button beside 153.1..359
+375-en-out-reduce: «The Velvet / Underground / & Nico» 375×133.4, button beside 153.1..359  →  «The Velvet / Underground / & Nico» 375×133.4, button beside 153.1..359
+375-pt-in: «The Velvet / Underground / & Nico» 375×117.3, button beside 159.2..359  →  «The Velvet / Underground / & Nico» 375×117.3, button beside 159.2..359
+375-pt-in-reduce: «The Velvet / Underground / & Nico» 375×117.3, button beside 159.2..359  →  «The Velvet / Underground / & Nico» 375×117.3, button beside 159.2..359
+375-en-in: «The Velvet / Underground / & Nico» 375×133.4, button beside 153.1..359  →  «The Velvet / Underground / & Nico» 375×133.4, button beside 153.1..359
+375-en-in-reduce: «The Velvet / Underground / & Nico» 375×133.4, button beside 153.1..359  →  «The Velvet / Underground / & Nico» 375×133.4, button beside 153.1..359
+390-pt-out: «The Velvet / Underground & / Nico» 390×117.3, button beside 174.2..374  →  «The Velvet / Underground & / Nico» 390×117.3, button beside 174.2..374
+390-pt-out-reduce: «The Velvet / Underground & / Nico» 390×117.3, button beside 174.2..374  →  «The Velvet / Underground & / Nico» 390×117.3, button beside 174.2..374
+390-en-out: «The Velvet / Underground / & Nico» 390×133.4, button beside 168.1..374  →  «The Velvet / Underground / & Nico» 390×133.4, button beside 168.1..374
+390-en-out-reduce: «The Velvet / Underground / & Nico» 390×133.4, button beside 168.1..374  →  «The Velvet / Underground / & Nico» 390×133.4, button beside 168.1..374
+390-pt-in: «The Velvet / Underground & / Nico» 390×117.3, button beside 174.2..374  →  «The Velvet / Underground & / Nico» 390×117.3, button beside 174.2..374
+390-pt-in-reduce: «The Velvet / Underground & / Nico» 390×117.3, button beside 174.2..374  →  «The Velvet / Underground & / Nico» 390×117.3, button beside 174.2..374
+390-en-in: «The Velvet / Underground / & Nico» 390×133.4, button beside 168.1..374  →  «The Velvet / Underground / & Nico» 390×133.4, button beside 168.1..374
+390-en-in-reduce: «The Velvet / Underground / & Nico» 390×133.4, button beside 168.1..374  →  «The Velvet / Underground / & Nico» 390×133.4, button beside 168.1..374
+sweep-300: «The / Velvet / Underground / & / Nico» [CUT] 300×190.4, button beside 84.2..284  →  «The Velvet Underground & / Nico» 300×152.9, button under 16..215.8
+sweep-302: «The / Velvet / Underground / & / Nico» [CUT] 302×206.6, button beside 80.1..286  →  «The Velvet Underground & / Nico» 302×152.9, button under 16..221.9
+sweep-304: «The / Velvet / Underground / & / Nico» [CUT] 304×190.4, button beside 88.2..288  →  «The Velvet Underground & / Nico» 304×152.9, button under 16..215.8
+sweep-306: «The / Velvet / Underground / & / Nico» [CUT] 306×206.6, button beside 84.1..290  →  «The Velvet Underground & / Nico» 306×152.9, button under 16..221.9
+sweep-308: «The / Velvet / Underground / & Nico» [CUT] 308×170, button beside 92.2..292  →  «The Velvet Underground & / Nico» 308×152.9, button under 16..215.8
+sweep-310: «The / Velvet / Underground / & / Nico» [CUT] 310×206.6, button beside 88.1..294  →  «The Velvet Underground & / Nico» 310×152.9, button under 16..221.9
+sweep-312: «The / Velvet / Underground / & Nico» [CUT] 312×170, button beside 96.2..296  →  «The Velvet Underground & / Nico» 312×152.9, button under 16..215.8
+sweep-314: «The / Velvet / Underground / & Nico» [CUT] 314×170, button beside 92.1..298  →  «The Velvet Underground & / Nico» 314×152.9, button under 16..221.9
+sweep-316: «The / Velvet / Underground / & Nico» [CUT] 316×153.8, button beside 100.2..300  →  «The Velvet Underground & / Nico» 316×152.9, button under 16..215.8
+sweep-318: «The / Velvet / Underground / & Nico» [CUT] 318×170, button beside 96.1..302  →  «The Velvet Underground & / Nico» 318×152.9, button under 16..221.9
+sweep-322: «The / Velvet / Underground / & Nico» [CUT] 322×170, button beside 100.1..306  →  «The Velvet Underground & Nico» 322×132.5, button under 16..221.9
+sweep-324: «The / Velvet / Underground / & Nico» [CUT] 324×153.8, button beside 108.2..308  →  «The Velvet Underground & Nico» 324×132.5, button under 16..215.8
+sweep-326: «The / Velvet / Underground / & Nico» [CUT] 326×153.8, button beside 104.1..310  →  «The Velvet Underground & Nico» 326×132.5, button under 16..221.9
+sweep-328: «The / Velvet / Underground / & Nico» [CUT] 328×153.8, button beside 112.2..312  →  «The Velvet Underground & Nico» 328×132.5, button under 16..215.8
+sweep-330: «The / Velvet / Underground / & Nico» [CUT] 330×153.8, button beside 108.1..314  →  «The Velvet Underground & Nico» 330×132.5, button under 16..221.9
+sweep-332: «The / Velvet / Underground / & Nico» [CUT] 332×153.8, button beside 116.2..316  →  «The Velvet Underground & Nico» 332×132.5, button under 16..215.8
+sweep-334: «The / Velvet / Underground / & Nico» [CUT] 334×153.8, button beside 112.1..318  →  «The Velvet Underground & Nico» 334×132.5, button under 16..221.9
+sweep-336: «The / Velvet / Underground / & Nico» [CUT] 336×153.8, button beside 120.2..320  →  «The Velvet Underground & Nico» 336×132.5, button under 16..215.8
+sweep-338: «The / Velvet / Underground / & Nico» [CUT] 338×153.8, button beside 116.1..322  →  «The Velvet Underground & Nico» 338×132.5, button under 16..221.9
+sweep-340: «The / Velvet / Underground / & Nico» [CUT] 340×153.8, button beside 124.2..324  →  «The Velvet Underground & Nico» 340×132.5, button under 16..215.8
+sweep-342: «The / Velvet / Underground / & Nico» [CUT] 342×153.8, button beside 120.1..326  →  «The Velvet Underground & Nico» 342×132.5, button under 16..221.9
+sweep-344: «The Velvet / Underground / & Nico» [CUT] 344×133.4, button beside 128.2..328  →  «The Velvet Underground & Nico» 344×132.5, button under 16..215.8
+sweep-346: «The / Velvet / Underground / & Nico» [CUT] 346×153.8, button beside 124.1..330  →  «The Velvet Underground & Nico» 346×132.5, button under 16..221.9
+sweep-348: «The Velvet / Underground / & Nico» [CUT] 348×133.4, button beside 132.2..332  →  «The Velvet Underground & Nico» 348×132.5, button under 16..215.8
+sweep-350: «The Velvet / Underground / & Nico» [CUT] 350×133.4, button beside 128.1..334  →  «The Velvet Underground & Nico» 350×132.5, button under 16..221.9
+sweep-352: «The Velvet / Underground / & Nico» [CUT] 352×133.4, button beside 136.2..336  →  «The Velvet Underground & Nico» 352×132.5, button under 16..215.8
+sweep-354: «The Velvet / Underground / & Nico» [CUT] 354×133.4, button beside 132.1..338  →  «The Velvet Underground & Nico» 354×132.5, button under 16..221.9
+sweep-356: «The Velvet / Underground / & Nico» [CUT] 356×133.4, button beside 140.2..340  →  «The Velvet Underground & Nico» 356×132.5, button under 16..215.8
+sweep-358: «The Velvet / Underground / & Nico» [CUT] 358×133.4, button beside 136.1..342  →  «The Velvet Underground & Nico» 358×132.5, button under 16..221.9
+sweep-362: «The Velvet / Underground / & Nico» [CUT] 362×133.4, button beside 140.1..346  →  «The Velvet Underground & Nico» 362×132.5, button under 16..221.9
+sweep-364: «The Velvet / Underground / & Nico» [CUT] 364×117.3, button beside 148.2..348  →  «The Velvet Underground & Nico» 364×132.5, button under 16..215.8
+sweep-366: «The Velvet / Underground / & Nico» [CUT] 366×133.4, button beside 144.1..350  →  «The Velvet Underground & Nico» 366×132.5, button under 16..221.9
+sweep-368: «The Velvet / Underground / & Nico» 368×117.3, button beside 152.2..352  →  «The Velvet Underground & Nico» 368×132.5, button under 16..215.8
+sweep-370: «The Velvet / Underground / & Nico» [CUT] 370×133.4, button beside 148.1..354  →  «The Velvet Underground & Nico» 370×132.5, button under 16..221.9
+sweep-372: «The Velvet / Underground / & Nico» 372×117.3, button beside 156.2..356  →  «The Velvet / Underground / & Nico» 372×117.3, button beside 156.2..356
+sweep-374: «The Velvet / Underground / & Nico» 374×133.4, button beside 152.1..358  →  «The Velvet Underground & Nico» 374×132.5, button under 16..221.9
+sweep-376: «The Velvet / Underground / & Nico» 376×117.3, button beside 160.2..360  →  «The Velvet / Underground / & Nico» 376×117.3, button beside 160.2..360
+sweep-378: «The Velvet / Underground / & Nico» 378×133.4, button beside 156.1..362  →  «The Velvet / Underground / & Nico» 378×133.4, button beside 156.1..362
+sweep-380: «The Velvet / Underground / & Nico» 380×117.3, button beside 164.2..364  →  «The Velvet / Underground / & Nico» 380×117.3, button beside 164.2..364
+sweep-382: «The Velvet / Underground / & Nico» 382×133.4, button beside 160.1..366  →  «The Velvet / Underground / & Nico» 382×133.4, button beside 160.1..366
+sweep-384: «The Velvet / Underground / & Nico» 384×117.3, button beside 168.2..368  →  «The Velvet / Underground / & Nico» 384×117.3, button beside 168.2..368
+sweep-386: «The Velvet / Underground / & Nico» 386×133.4, button beside 164.1..370  →  «The Velvet / Underground / & Nico» 386×133.4, button beside 164.1..370
+sweep-388: «The Velvet / Underground & / Nico» 388×117.3, button beside 172.2..372  →  «The Velvet / Underground & / Nico» 388×117.3, button beside 172.2..372
+sweep-392: «The Velvet / Underground & / Nico» 392×117.3, button beside 176.2..376  →  «The Velvet / Underground & / Nico» 392×117.3, button beside 176.2..376
+sweep-394: «The Velvet / Underground & / Nico» 394×133.4, button beside 172.1..378  →  «The Velvet / Underground & / Nico» 394×133.4, button beside 172.1..378
+sweep-396: «The Velvet / Underground & / Nico» 396×117.3, button beside 180.2..380  →  «The Velvet / Underground & / Nico» 396×117.3, button beside 180.2..380
+sweep-398: «The Velvet / Underground & / Nico» 398×117.3, button beside 176.1..382  →  «The Velvet / Underground & / Nico» 398×117.3, button beside 176.1..382
+sweep-400: «The Velvet / Underground & / Nico» 400×117.3, button beside 184.2..384  →  «The Velvet / Underground & / Nico» 400×117.3, button beside 184.2..384
+1280-pt-out: IDENTICAL · «The Velvet Underground & Nico» 696.8×76.5, button beside 1064.2..1264
+1280-pt-in: IDENTICAL · «The Velvet Underground & Nico» 696.8×76.5, button beside 1064.2..1264
+1440-pt-out: IDENTICAL · «The Velvet Underground & Nico» 690.4×76.5, button beside 1144.2..1344
+1440-pt-in: IDENTICAL · «The Velvet Underground & Nico» 690.4×76.5, button beside 1144.2..1344
+
+## Every shown element (place and size), by part of the page
+320-pt-out: page 320×5190 → 320×5189 · 338 → 338 elements · differ: body (6), start (44), albums (54), blend (56), flip (10), playlists (40), inventory (24), crate-shelf (262), end (22), stage (20), footer. (10), nav. (8)
+320-pt-out-reduce: page 320×5190 → 320×5189 · 334 → 334 elements · differ: body (6), start (44), albums (54), blend (56), flip (10), playlists (40), inventory (24), crate-shelf (262), end (22), stage (20), footer. (10), nav. (8)
+320-en-out: page 320×5093 → 320×5076 · 338 → 338 elements · differ: header.top (18), body (10), ms (76), start (44), albums (54), blend (56), flip (10), playlists (40), inventory (24), crate-shelf (262), end (22), stage (20), footer. (10), nav. (8)
+320-en-out-reduce: page 320×5093 → 320×5076 · 334 → 334 elements · differ: header.top (18), body (10), ms (76), start (44), albums (54), blend (56), flip (10), playlists (40), inventory (24), crate-shelf (262), end (22), stage (20), footer. (10), nav. (8)
+320-pt-in: page 320×5308 → 320×5307 · 356 → 356 elements · differ: body (6), start (50), albums (60), blend (62), flip (10), playlists (46), inventory (30), crate-shelf (262), end (18), stage (20), footer. (10), nav. (14)
+320-pt-in-reduce: page 320×5308 → 320×5307 · 352 → 352 elements · differ: body (6), start (50), albums (60), blend (62), flip (10), playlists (46), inventory (30), crate-shelf (262), end (18), stage (20), footer. (10), nav. (14)
+320-en-in: page 320×5236 → 320×5219 · 356 → 356 elements · differ: header.top (22), body (10), ms (76), start (50), albums (60), blend (62), flip (10), playlists (46), inventory (30), crate-shelf (262), end (18), stage (20), footer. (10), nav. (14)
+320-en-in-reduce: page 320×5236 → 320×5219 · 352 → 352 elements · differ: header.top (22), body (10), ms (76), start (50), albums (60), blend (62), flip (10), playlists (46), inventory (30), crate-shelf (262), end (18), stage (20), footer. (10), nav. (14)
+360-pt-out: page 360×4923 → 360×4922 · 338 → 338 elements · differ: header.top (18), body (10), ms (76), start (44), albums (54), blend (56), flip (10), playlists (38), inventory (24), crate-shelf (262), end (22), stage (20), footer. (10), nav. (8)
+360-pt-out-reduce: page 360×4923 → 360×4922 · 334 → 334 elements · differ: header.top (18), body (10), ms (76), start (44), albums (54), blend (56), flip (10), playlists (40), inventory (24), crate-shelf (262), end (22), stage (20), footer. (10), nav. (8)
+360-en-out: page 360×4802 → 360×4801 · 338 → 338 elements · differ: body (6), start (44), albums (48), blend (56), flip (10), playlists (40), inventory (24), crate-shelf (262), end (22), stage (20), footer. (10), nav. (8)
+360-en-out-reduce: page 360×4802 → 360×4801 · 334 → 334 elements · differ: body (6), start (44), albums (48), blend (56), flip (10), playlists (40), inventory (24), crate-shelf (262), end (22), stage (20), footer. (10), nav. (8)
+360-pt-in: page 360×5073 → 360×5072 · 356 → 356 elements · differ: header.top (22), body (10), ms (76), start (50), albums (60), blend (62), flip (10), playlists (46), inventory (30), crate-shelf (262), end (18), stage (20), footer. (10), nav. (14)
+360-pt-in-reduce: page 360×5073 → 360×5072 · 352 → 352 elements · differ: header.top (22), body (10), ms (76), start (50), albums (60), blend (62), flip (10), playlists (46), inventory (30), crate-shelf (262), end (18), stage (20), footer. (10), nav. (14)
+360-en-in: page 360×4945 → 360×4944 · 356 → 356 elements · differ: body (6), start (50), albums (60), blend (62), flip (10), playlists (46), inventory (30), crate-shelf (262), end (18), stage (20), footer. (10), nav. (14)
+360-en-in-reduce: page 360×4945 → 360×4944 · 352 → 352 elements · differ: body (6), start (50), albums (60), blend (62), flip (10), playlists (46), inventory (30), crate-shelf (262), end (18), stage (20), footer. (10), nav. (14)
+375-pt-out: page 375×4851 → 375×4851 · 338 → 338 elements · IDENTICAL
+375-pt-out-reduce: page 375×4851 → 375×4851 · 334 → 334 elements · IDENTICAL
+375-en-out: page 375×4724 → 375×4724 · 338 → 338 elements · IDENTICAL
+375-en-out-reduce: page 375×4724 → 375×4724 · 334 → 334 elements · IDENTICAL
+375-pt-in: page 375×5001 → 375×5001 · 356 → 356 elements · differ: albums (50)
+    - albums | DIV.ranked rank-real# 16,1617,343,299
+    - albums | DIV.tag# 33,1632,309,51
+    - albums | SPAN.# 33,1632,309,16
+    - albums | B.# 33,1652,309,31
+    - albums | OL.# 33,1691,309,152
+    - albums | LI.up# 33,1691,309,38
+    - albums | SPAN.# 33,1699,20,23
+    - albums | SPAN.tt# 63,1737,191,23
+    - albums | SPAN.mv# 264,1741,78,14
+    - albums | SPAN.# 264,1740,10,15
+    - albums | SPAN.# 277,1740,65,15
+    - albums | LI.# 33,1729,309,38
+    - albums | SPAN.# 33,1737,20,23
+    - albums | SPAN.tt# 63,1699,269,23
+    - albums | LI.# 33,1767,309,38
+    - albums | SPAN.# 33,1775,20,23
+    - albums | SPAN.tt# 63,1775,269,23
+    - albums | LI.# 33,1805,309,38
+    - albums | SPAN.# 33,1813,20,23
+    - albums | SPAN.tt# 63,1813,269,23
+    - albums | P.more-tracks# 33,1851,309,22
+    - albums | P.note# 33,1880,309,20
+    - albums | A.door only-in# 16,1922,343,44
+    - albums | SPAN.# 16,1936,122,16
+    - albums | SPAN.# 146,1936,15,16
+    + albums | A.door only-in# 16,1603,343,44
+    + albums | SPAN.# 16,1617,122,16
+    + albums | SPAN.# 146,1617,15,16
+    + albums | DIV.ranked rank-real# 16,1667,343,299
+    + albums | DIV.tag# 33,1682,309,51
+    + albums | SPAN.# 33,1682,309,16
+    + albums | B.# 33,1702,309,31
+    + albums | OL.# 33,1741,309,152
+    + albums | LI.up# 33,1741,309,38
+    + albums | SPAN.# 33,1749,20,23
+    + albums | SPAN.tt# 63,1787,191,23
+    + albums | SPAN.mv# 264,1791,78,14
+    + albums | SPAN.# 264,1790,10,15
+    + albums | SPAN.# 277,1790,65,15
+    + albums | LI.# 33,1779,309,38
+    + albums | SPAN.# 33,1787,20,23
+    + albums | SPAN.tt# 63,1749,269,23
+    + albums | LI.# 33,1817,309,38
+    + albums | SPAN.# 33,1825,20,23
+    + albums | SPAN.tt# 63,1825,269,23
+    + albums | LI.# 33,1855,309,38
+    + albums | SPAN.# 33,1863,20,23
+    + albums | SPAN.tt# 63,1863,269,23
+    + albums | P.more-tracks# 33,1901,309,22
+    + albums | P.note# 33,1930,309,20
+375-pt-in-reduce: page 375×5001 → 375×5001 · 352 → 352 elements · differ: albums (50)
+375-en-in: page 375×4899 → 375×4899 · 356 → 356 elements · differ: albums (50)
+375-en-in-reduce: page 375×4899 → 375×4899 · 352 → 352 elements · differ: albums (50)
+390-pt-out: page 390×4755 → 390×4755 · 338 → 338 elements · IDENTICAL
+390-pt-out-reduce: page 390×4755 → 390×4755 · 334 → 334 elements · IDENTICAL
+390-en-out: page 390×4684 → 390×4684 · 338 → 338 elements · IDENTICAL
+390-en-out-reduce: page 390×4684 → 390×4684 · 334 → 334 elements · IDENTICAL
+390-pt-in: page 390×4929 → 390×4929 · 356 → 356 elements · differ: albums (50)
+    - albums | DIV.ranked rank-real# 16,1617,358,283
+    - albums | DIV.tag# 33,1632,324,35
+    - albums | SPAN.# 33,1632,324,16
+    - albums | B.# 33,1652,324,16
+    - albums | OL.# 33,1675,324,152
+    - albums | LI.up# 33,1675,324,38
+    - albums | SPAN.# 33,1683,20,23
+    - albums | SPAN.tt# 63,1721,206,23
+    - albums | SPAN.mv# 279,1725,78,14
+    - albums | SPAN.# 279,1724,10,15
+    - albums | SPAN.# 292,1724,65,15
+    - albums | LI.# 33,1713,324,38
+    - albums | SPAN.# 33,1721,20,23
+    - albums | SPAN.tt# 63,1683,284,23
+    - albums | LI.# 33,1751,324,38
+    - albums | SPAN.# 33,1759,20,23
+    - albums | SPAN.tt# 63,1759,284,23
+    - albums | LI.# 33,1789,324,38
+    - albums | SPAN.# 33,1797,20,23
+    - albums | SPAN.tt# 63,1797,284,23
+    - albums | P.more-tracks# 33,1835,324,22
+    - albums | P.note# 33,1865,324,20
+    - albums | A.door only-in# 16,1906,358,44
+    - albums | SPAN.# 16,1920,122,16
+    - albums | SPAN.# 146,1920,15,16
+    + albums | A.door only-in# 16,1603,358,44
+    + albums | SPAN.# 16,1617,122,16
+    + albums | SPAN.# 146,1617,15,16
+    + albums | DIV.ranked rank-real# 16,1667,358,283
+    + albums | DIV.tag# 33,1682,324,35
+    + albums | SPAN.# 33,1682,324,16
+    + albums | B.# 33,1702,324,16
+    + albums | OL.# 33,1725,324,152
+    + albums | LI.up# 33,1725,324,38
+    + albums | SPAN.# 33,1733,20,23
+    + albums | SPAN.tt# 63,1771,206,23
+    + albums | SPAN.mv# 279,1775,78,14
+    + albums | SPAN.# 279,1774,10,15
+    + albums | SPAN.# 292,1774,65,15
+    + albums | LI.# 33,1763,324,38
+    + albums | SPAN.# 33,1771,20,23
+    + albums | SPAN.tt# 63,1733,284,23
+    + albums | LI.# 33,1801,324,38
+    + albums | SPAN.# 33,1809,20,23
+    + albums | SPAN.tt# 63,1809,284,23
+    + albums | LI.# 33,1839,324,38
+    + albums | SPAN.# 33,1847,20,23
+    + albums | SPAN.tt# 63,1847,284,23
+    + albums | P.more-tracks# 33,1885,324,22
+    + albums | P.note# 33,1915,324,20
+390-pt-in-reduce: page 390×4929 → 390×4929 · 352 → 352 elements · differ: albums (50)
+390-en-in: page 390×4858 → 390×4858 · 356 → 356 elements · differ: albums (50)
+390-en-in-reduce: page 390×4858 → 390×4858 · 352 → 352 elements · differ: albums (50)
+1280-pt-out: page 1280×4578 → 1280×4578 · 189 → 189 elements · IDENTICAL
+1280-pt-in: page 1280×4828 → 1280×4828 · 206 → 206 elements · differ: albums (50)
+    - albums | DIV.ranked rank-real# 16,1714,440,283
+    - albums | DIV.tag# 33,1729,406,35
+    - albums | SPAN.# 33,1729,406,16
+    - albums | B.# 33,1748,406,16
+    - albums | OL.# 33,1772,406,152
+    - albums | LI.up# 33,1772,406,38
+    - albums | SPAN.# 33,1780,20,23
+    - albums | SPAN.tt# 63,1818,288,23
+    - albums | SPAN.mv# 361,1822,78,14
+    - albums | SPAN.# 361,1821,10,15
+    - albums | SPAN.# 374,1821,65,15
+    - albums | LI.# 33,1810,406,38
+    - albums | SPAN.# 33,1818,20,23
+    - albums | SPAN.tt# 63,1780,366,23
+    - albums | LI.# 33,1848,406,38
+    - albums | SPAN.# 33,1856,20,23
+    - albums | SPAN.tt# 63,1856,366,23
+    - albums | LI.# 33,1886,406,38
+    - albums | SPAN.# 33,1894,20,23
+    - albums | SPAN.tt# 63,1894,366,23
+    - albums | P.more-tracks# 33,1932,388,22
+    - albums | P.note# 33,1962,360,20
+    - albums | A.door only-in# 16,2003,500,44
+    - albums | SPAN.# 16,2017,122,16
+    - albums | SPAN.# 146,2017,15,16
+    + albums | A.door only-in# 16,1708,500,44
+    + albums | SPAN.# 16,1722,122,16
+    + albums | SPAN.# 146,1722,15,16
+    + albums | DIV.ranked rank-real# 16,1764,440,283
+    + albums | DIV.tag# 33,1779,406,35
+    + albums | SPAN.# 33,1779,406,16
+    + albums | B.# 33,1798,406,16
+    + albums | OL.# 33,1822,406,152
+    + albums | LI.up# 33,1822,406,38
+    + albums | SPAN.# 33,1830,20,23
+    + albums | SPAN.tt# 63,1868,288,23
+    + albums | SPAN.mv# 361,1872,78,14
+    + albums | SPAN.# 361,1871,10,15
+    + albums | SPAN.# 374,1871,65,15
+    + albums | LI.# 33,1860,406,38
+    + albums | SPAN.# 33,1868,20,23
+    + albums | SPAN.tt# 63,1830,366,23
+    + albums | LI.# 33,1898,406,38
+    + albums | SPAN.# 33,1906,20,23
+    + albums | SPAN.tt# 63,1906,366,23
+    + albums | LI.# 33,1936,406,38
+    + albums | SPAN.# 33,1944,20,23
+    + albums | SPAN.tt# 63,1944,366,23
+    + albums | P.more-tracks# 33,1982,388,22
+    + albums | P.note# 33,2012,360,20
+1440-pt-out: page 1440×4941 → 1440×4941 · 189 → 189 elements · IDENTICAL
+1440-pt-in: page 1440×5031 → 1440×5031 · 206 → 206 elements · differ: albums (50)
+    - albums | DIV.ranked rank-real# 96,1831,440,283
+    - albums | DIV.tag# 113,1846,406,35
+    - albums | SPAN.# 113,1846,406,16
+    - albums | B.# 113,1865,406,16
+    - albums | OL.# 113,1889,406,152
+    - albums | LI.up# 113,1889,406,38
+    - albums | SPAN.# 113,1897,20,23
+    - albums | SPAN.tt# 143,1935,288,23
+    - albums | SPAN.mv# 441,1939,78,14
+    - albums | SPAN.# 441,1938,10,15
+    - albums | SPAN.# 454,1938,65,15
+    - albums | LI.# 113,1927,406,38
+    - albums | SPAN.# 113,1935,20,23
+    - albums | SPAN.tt# 143,1897,366,23
+    - albums | LI.# 113,1965,406,38
+    - albums | SPAN.# 113,1973,20,23
+    - albums | SPAN.tt# 143,1973,366,23
+    - albums | LI.# 113,2003,406,38
+    - albums | SPAN.# 113,2011,20,23
+    - albums | SPAN.tt# 143,2011,366,23
+    - albums | P.more-tracks# 113,2049,388,22
+    - albums | P.note# 113,2078,360,20
+    - albums | A.door only-in# 96,2120,500,44
+    - albums | SPAN.# 96,2134,122,16
+    - albums | SPAN.# 226,2134,15,16
+    + albums | A.door only-in# 96,1825,500,44
+    + albums | SPAN.# 96,1839,122,16
+    + albums | SPAN.# 226,1839,15,16
+    + albums | DIV.ranked rank-real# 96,1881,440,283
+    + albums | DIV.tag# 113,1896,406,35
+    + albums | SPAN.# 113,1896,406,16
+    + albums | B.# 113,1915,406,16
+    + albums | OL.# 113,1939,406,152
+    + albums | LI.up# 113,1939,406,38
+    + albums | SPAN.# 113,1947,20,23
+    + albums | SPAN.tt# 143,1985,288,23
+    + albums | SPAN.mv# 441,1989,78,14
+    + albums | SPAN.# 441,1988,10,15
+    + albums | SPAN.# 454,1988,65,15
+    + albums | LI.# 113,1977,406,38
+    + albums | SPAN.# 113,1985,20,23
+    + albums | SPAN.tt# 143,1947,366,23
+    + albums | LI.# 113,2015,406,38
+    + albums | SPAN.# 113,2023,20,23
+    + albums | SPAN.tt# 143,2023,366,23
+    + albums | LI.# 113,2053,406,38
+    + albums | SPAN.# 113,2061,20,23
+    + albums | SPAN.tt# 143,2061,366,23
+    + albums | P.more-tracks# 113,2099,388,22
+    + albums | P.note# 113,2128,360,20
+
+## The steps: the link and the gaps (after)
+320-pt-out: start 496 px, art 34↓ text · albums 653 px, art 34↓ text · blend 555 px, art 34↓ text · playlists 530 px, art 34↓ text · inventory 555 px, art 34↓ text
+320-en-out: start 471 px, art 34↓ text · albums 653 px, art 34↓ text · blend 530 px, art 34↓ text · playlists 530 px, art 34↓ text · inventory 555 px, art 34↓ text
+320-pt-in: start 546 px, link 20↑ 20↓ · albums 703 px, link 20↑ 20↓ (was 338↑ -348↓) · blend 605 px, link 20↑ 20↓ · playlists 580 px, link 20↑ 20↓ · inventory 605 px, link 20↑ 20↓
+320-en-in: start 521 px, link 20↑ 20↓ · albums 703 px, link 20↑ 20↓ (was 339↑ -349↓) · blend 580 px, link 20↑ 20↓ · playlists 580 px, link 20↑ 20↓ · inventory 605 px, link 20↑ 20↓
+360-pt-out: start 471 px, art 34↓ text · albums 629 px, art 34↓ text · blend 505 px, art 34↓ text · playlists 530 px, art 34↓ text · inventory 530 px, art 34↓ text
+360-en-out: start 446 px, art 34↓ text · albums 603 px, art 34↓ text · blend 530 px, art 34↓ text · playlists 505 px, art 34↓ text · inventory 530 px, art 34↓ text
+360-pt-in: start 521 px, link 20↑ 20↓ · albums 679 px, link 20↑ 20↓ (was 339↑ -349↓) · blend 555 px, link 20↑ 20↓ · playlists 580 px, link 20↑ 20↓ · inventory 580 px, link 20↑ 20↓
+360-en-in: start 496 px, link 20↑ 20↓ · albums 653 px, link 20↑ 20↓ (was 339↑ -349↓) · blend 580 px, link 20↑ 20↓ · playlists 555 px, link 20↑ 20↓ · inventory 580 px, link 20↑ 20↓
+375-pt-out: start 471 px, art 34↓ text · albums 603 px, art 34↓ text · blend 505 px, art 34↓ text · playlists 530 px, art 34↓ text · inventory 530 px, art 34↓ text
+375-en-out: start 446 px, art 34↓ text · albums 603 px, art 34↓ text · blend 505 px, art 34↓ text · playlists 505 px, art 34↓ text · inventory 530 px, art 34↓ text
+375-pt-in: start 521 px, link 20↑ 20↓ · albums 653 px, link 20↑ 20↓ (was 339↑ -349↓) · blend 555 px, link 20↑ 20↓ · playlists 580 px, link 20↑ 20↓ · inventory 580 px, link 20↑ 20↓
+375-en-in: start 496 px, link 20↑ 20↓ · albums 653 px, link 20↑ 20↓ (was 339↑ -349↓) · blend 555 px, link 20↑ 20↓ · playlists 555 px, link 20↑ 20↓ · inventory 580 px, link 20↑ 20↓
+390-pt-out: start 471 px, art 34↓ text · albums 588 px, art 34↓ text · blend 505 px, art 34↓ text · playlists 505 px, art 34↓ text · inventory 530 px, art 34↓ text
+390-en-out: start 446 px, art 34↓ text · albums 588 px, art 34↓ text · blend 505 px, art 34↓ text · playlists 480 px, art 34↓ text · inventory 530 px, art 34↓ text
+390-pt-in: start 521 px, link 20↑ 20↓ · albums 638 px, link 20↑ 20↓ (was 323↑ -333↓) · blend 555 px, link 20↑ 20↓ · playlists 555 px, link 20↑ 20↓ · inventory 580 px, link 20↑ 20↓
+390-en-in: start 496 px, link 20↑ 20↓ · albums 638 px, link 20↑ 20↓ (was 323↑ -333↓) · blend 555 px, link 20↑ 20↓ · playlists 530 px, link 20↑ 20↓ · inventory 580 px, link 20↑ 20↓
+1280-pt-out: start 569 px, art 14↓ text · albums 662 px, art 26↓ text · blend 569 px, art 14↓ text · playlists 569 px, art 14↓ text · inventory 613 px, art 14↓ text
+1280-pt-in: start 619 px, link 20↑ 0↓ · albums 712 px, link 20↑ 12↓ (was 315↑ -333↓) · blend 619 px, link 20↑ 0↓ · playlists 619 px, link 20↑ 0↓ · inventory 663 px, link 20↑ 0↓
+1440-pt-out: start 630 px, art 14↓ text · albums 668 px, art 26↓ text · blend 630 px, art 14↓ text · playlists 630 px, art 14↓ text · inventory 630 px, art 14↓ text
+1440-pt-in: start 630 px, link 20↑ 0↓ · albums 718 px, link 20↑ 12↓ (was 315↑ -333↓) · blend 630 px, link 20↑ 0↓ · playlists 630 px, link 20↑ 0↓ · inventory 670 px, link 20↑ 0↓
+
+## The pictures, pixel by pixel (before against after)
+1280-pt-in-step-albums.png: 58570 of 1024000 pixels differ (inside 16,32..1247,743)
+1280-pt-in-step-blend.png: 243 of 1024000 pixels differ (inside 714,33..1247,715)
+1280-pt-in-step-inventory.png: 261 of 1024000 pixels differ (inside 686,36..1247,715)
+1280-pt-in-step-playlists.png: 379 of 1024000 pixels differ (inside 682,28..1247,715)
+1280-pt-in-step-start.png: 354 of 1024000 pixels differ (inside 669,28..1242,715)
+1280-pt-out-step-albums.png: 1776 of 1024000 pixels differ (inside 686,116..1123,715)
+1280-pt-out-step-blend.png: 311 of 1024000 pixels differ (inside 688,673..1171,715)
+1280-pt-out-step-inventory.png: 183 of 1024000 pixels differ (inside 714,650..1155,715)
+1280-pt-out-step-playlists.png: 1608 of 1024000 pixels differ (inside 708,41..1169,715)
+1280-pt-out-step-start.png: 203 of 1024000 pixels differ (inside 677,652..1029,715)
+1440-pt-in-step-albums.png: 58450 of 1296000 pixels differ (inside 96,32..1327,815)
+1440-pt-in-step-blend.png: 306 of 1296000 pixels differ (inside 798,35..1327,815)
+1440-pt-in-step-inventory.png: 391 of 1296000 pixels differ (inside 790,36..1327,815)
+1440-pt-in-step-playlists.png: 422 of 1296000 pixels differ (inside 793,28..1327,815)
+1440-pt-in-step-start.png: 369 of 1296000 pixels differ (inside 787,30..1327,815)
+1440-pt-out-step-albums.png: 704 of 1296000 pixels differ (inside 810,197..1304,814)
+1440-pt-out-step-blend.png: 189 of 1296000 pixels differ (inside 820,773..1303,815)
+1440-pt-out-step-inventory.png: 238 of 1296000 pixels differ (inside 828,767..1314,812)
+1440-pt-out-step-playlists.png: 247 of 1296000 pixels differ (inside 822,765..1314,815)
+1440-pt-out-step-start.png: 2009 of 1296000 pixels differ (inside 470,46..1318,815)
+320-en-in-caption.png: size 640×342 → 640×308
+320-en-in-opening.png: 138254 of 896000 pixels differ (inside 0,101..639,1247)
+320-en-in-step-albums.png: 108467 of 896000 pixels differ (inside 32,388..607,1229)
+320-en-out-caption.png: size 640×342 → 640×308
+320-en-out-opening.png: 138072 of 896000 pixels differ (inside 0,101..639,1247)
+320-en-out-step-albums.png: 42506 of 896000 pixels differ (inside 32,388..607,1200)
+320-pt-in-caption.png: size 640×310 → 640×308
+320-pt-in-opening.png: 32167 of 896000 pixels differ (inside 32,470..607,1207)
+320-pt-in-step-albums.png: 90399 of 896000 pixels differ (inside 32,774..607,1227)
+320-pt-out-caption-after-EN-tap.png: size 640×342 → 640×308
+320-pt-out-caption.png: size 640×310 → 640×308
+320-pt-out-opening.png: 31141 of 896000 pixels differ (inside 32,493..607,1207)
+320-pt-out-step-albums.png: 0 of 896000 pixels differ
+360-en-in-caption.png: size 720×268 → 720×266
+360-en-in-opening.png: 43644 of 1123200 pixels differ (inside 32,56..687,1407)
+360-en-in-step-albums.png: 176796 of 1123200 pixels differ (inside 32,42..687,1369)
+360-en-out-caption.png: size 720×268 → 720×266
+360-en-out-opening.png: 43583 of 1123200 pixels differ (inside 32,579..687,1407)
+360-en-out-step-albums.png: 5928 of 1123200 pixels differ (inside 32,672..687,1444)
+360-pt-in-caption.png: size 720×270 → 720×268
+360-pt-in-opening.png: 57747 of 1123200 pixels differ (inside 0,56..719,951)
+360-pt-in-step-albums.png: 170958 of 1123200 pixels differ (inside 32,51..687,1407)
+360-pt-in-step-blend.png: 26 of 1123200 pixels differ (inside 628,55..663,65)
+360-pt-in-step-inventory.png: 4744 of 1123200 pixels differ (inside 34,60..663,424)
+360-pt-in-step-playlists.png: 60 of 1123200 pixels differ (inside 482,41..663,1441)
+360-pt-in-step-start.png: 28 of 1123200 pixels differ (inside 628,42..653,64)
+360-pt-out-caption-after-EN-tap.png: size 720×268 → 720×266
+360-pt-out-caption.png: size 720×270 → 720×268
+360-pt-out-opening.png: 57014 of 1123200 pixels differ (inside 0,112..719,951)
+360-pt-out-step-albums.png: 5866 of 1123200 pixels differ (inside 33,568..651,1444)
+375-en-in-caption.png: 48 of 201000 pixels differ (inside 216,0..514,1)
+375-en-in-opening.png: 1452 of 1218000 pixels differ (inside 146,57..692,743)
+375-en-in-step-albums.png: 182358 of 1218000 pixels differ (inside 32,43..717,1369)
+375-en-out-caption.png: 85 of 201000 pixels differ (inside 195,0..468,1)
+375-en-out-opening.png: 1967 of 1218000 pixels differ (inside 115,672..635,743)
+375-en-out-step-albums.png: 0 of 1218000 pixels differ
+375-pt-in-caption.png: 42 of 178500 pixels differ (inside 208,0..589,1)
+375-pt-in-opening.png: 1436 of 1218000 pixels differ (inside 110,610..616,757)
+375-pt-in-step-albums.png: 181508 of 1218000 pixels differ (inside 32,674..717,1371)
+375-pt-out-caption.png: 84 of 178500 pixels differ (inside 158,0..462,1)
+375-pt-out-opening.png: 1781 of 1218000 pixels differ (inside 122,623..614,757)
+375-pt-out-step-albums.png: 0 of 1218000 pixels differ
+390-en-in-caption.png: 20 of 209040 pixels differ (inside 146,0..471,1)
+390-en-in-opening.png: 1604 of 1316640 pixels differ (inside 106,57..722,775)
+390-en-in-step-albums.png: 189320 of 1316640 pixels differ (inside 32,672..747,1575)
+390-en-out-caption.png: 86 of 209040 pixels differ (inside 164,0..538,1)
+390-en-out-opening.png: 1722 of 1316640 pixels differ (inside 144,626..658,775)
+390-en-out-step-albums.png: 0 of 1316640 pixels differ
+390-pt-in-caption.png: 47 of 185640 pixels differ (inside 249,0..552,1)
+390-pt-in-opening.png: 1380 of 1316640 pixels differ (inside 108,56..723,789)
+390-pt-in-step-albums.png: 187860 of 1316640 pixels differ (inside 32,42..747,1339)
+390-pt-out-caption.png: 18 of 185640 pixels differ (inside 448,0..456,1)
+390-pt-out-opening.png: 1872 of 1316640 pixels differ (inside 103,672..659,789)
+390-pt-out-step-albums.png: 0 of 1316640 pixels differ

@@ -1,0 +1,31 @@
+Every shown element of the page (place and size, rounded to the px), before against after, case by case. The equalizer bars (<i>) move by themselves and are left out.
+360-pt-out: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high · page 4923 → 4922 px high · parts that differ: frame, edu, start, albums, blend, flip, playlists, inventory, crate-shelf, end, stage-col
+360-pt-out-reduce: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high · page 4923 → 4922 px high · parts that differ: frame, edu, start, albums, blend, flip, playlists, inventory, crate-shelf, end, stage-col
+360-en-out: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high · page 4802 → 4801 px high · parts that differ: frame, edu, start, albums, blend, flip, playlists, inventory, crate-shelf, end, stage-col
+360-en-out-reduce: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high · page 4802 → 4801 px high · parts that differ: frame, edu, start, albums, blend, flip, playlists, inventory, crate-shelf, end, stage-col
+360-pt-in: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high · page 5073 → 5072 px high · parts that differ: frame, edu, start, albums, blend, flip, playlists, inventory, crate-shelf, end, stage-col
+360-pt-in-reduce: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high · page 5073 → 5072 px high · parts that differ: frame, edu, start, albums, blend, flip, playlists, inventory, crate-shelf, end, stage-col
+360-en-in: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high · page 4945 → 4944 px high · parts that differ: frame, edu, start, albums, blend, flip, playlists, inventory, crate-shelf, end, stage-col
+360-en-in-reduce: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high · page 4945 → 4944 px high · parts that differ: frame, edu, start, albums, blend, flip, playlists, inventory, crate-shelf, end, stage-col
+375-pt-out: caption identical · page 4851 → 4851 px high · parts that differ: none
+375-pt-out-reduce: caption identical · page 4851 → 4851 px high · parts that differ: none
+375-en-out: caption identical · page 4724 → 4724 px high · parts that differ: none
+375-en-out-reduce: caption identical · page 4724 → 4724 px high · parts that differ: none
+375-pt-in: caption identical · page 5001 → 5001 px high · parts that differ: albums
+375-pt-in-reduce: caption identical · page 5001 → 5001 px high · parts that differ: albums
+375-en-in: caption identical · page 4899 → 4899 px high · parts that differ: albums
+375-en-in-reduce: caption identical · page 4899 → 4899 px high · parts that differ: albums
+390-pt-out: caption identical · page 4755 → 4755 px high · parts that differ: none
+390-pt-out-reduce: caption identical · page 4755 → 4755 px high · parts that differ: none
+390-en-out: caption identical · page 4684 → 4684 px high · parts that differ: none
+390-en-out-reduce: caption identical · page 4684 → 4684 px high · parts that differ: none
+390-pt-in: caption identical · page 4929 → 4929 px high · parts that differ: albums
+390-pt-in-reduce: caption identical · page 4929 → 4929 px high · parts that differ: albums
+390-en-in: caption identical · page 4858 → 4858 px high · parts that differ: albums
+390-en-in-reduce: caption identical · page 4858 → 4858 px high · parts that differ: albums
+320-pt-out: caption changed: «The / Velvet / Underground / & Nico» → «The Velvet Underground & / Nico», 153.8 → 152.9 px high
+344-pt-out: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 133.4 → 132.5 px high
+366-pt-out: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 117.3 → 132.5 px high
+367-pt-out: caption changed: «The Velvet / Underground / & Nico» → «The Velvet Underground & Nico», 117.3 → 132.5 px high
+1280-pt-out: caption identical · page 4578 → 4578 px high · parts that differ: none
+1280-pt-in: caption identical · page 4828 → 4828 px high · parts that differ: albums

@@ -1,0 +1,1278 @@
+PASS  chromium-390-pt-out: no error on the page
+PASS  chromium-390-pt-out: the 3D crate is never asked for on the phone
+PASS  chromium-390-pt-out: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-390-pt-out: the top bar ends inside the screen
+      a.home 16..149, div.acct 197..374, div.lang 197..287, a.btn 293..374
+PASS  chromium-390-pt-out: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-390-pt-out: no orange line above the title (UAT-292)
+PASS  chromium-390-pt-out: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-390-pt-out: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  chromium-390-pt-out: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-390-pt-out: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1882 < 2387 < 2455 < 2959 < 3489 < 3964
+PASS  chromium-390-pt-out: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-390-pt-out: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  chromium-390-pt-out: nothing shown sticks out of the screen sideways
+PASS  chromium-390-pt-out: every text is 12 px or more
+PASS  chromium-390-pt-out: no text is cut
+PASS  chromium-390-pt-out: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-390-pt-out: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1938 < 1984 < 2046 < 2155 | playlists: 2511 < 2557 < 2619 < 2727 | inventory: 3015 < 3061 < 3149 < 3257
+PASS  chromium-390-pt-out: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-390-pt-out: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  chromium-390-pt-out: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  chromium-390-pt-out: no label sits over the bars nor over another label
+      bars 65, labels over bars 0, over each other 0
+PASS  chromium-390-pt-out: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-390-pt-out: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.609375}
+PASS  chromium-390-pt-out: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-390-pt-out: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  chromium-390-pt-out: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-390-pt-out: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-390-pt-out: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-390-pt-out: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3425} -> {"x":0,"y":3425}
+PASS  chromium-390-pt-out: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3425 -> 3610; row 492 -> 492
+PASS  chromium-390-pt-out: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1818,"w":390} from y 1818
+PASS  chromium-390-pt-out: a finger passed up over a story scrolls the page down
+      y 1818 -> 2153
+PASS  chromium-390-pt-out: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  chromium-390-pt-out: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      chromium-390-pt-out: aborted so far: firestore.googleapis.com
+PASS  chromium-390-pt-out-nogl: no error on the page
+PASS  chromium-390-pt-out-nogl: the 3D crate is never asked for on the phone
+PASS  chromium-390-pt-out-nogl: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-390-pt-out-nogl: the top bar ends inside the screen
+      a.home 16..149, div.acct 197..374, div.lang 197..287, a.btn 293..374
+PASS  chromium-390-pt-out-nogl: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-390-pt-out-nogl: no orange line above the title (UAT-292)
+PASS  chromium-390-pt-out-nogl: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-390-pt-out-nogl: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  chromium-390-pt-out-nogl: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-390-pt-out-nogl: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1882 < 2387 < 2455 < 2959 < 3489 < 3964
+PASS  chromium-390-pt-out-nogl: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-390-pt-out-nogl: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  chromium-390-pt-out-nogl: nothing shown sticks out of the screen sideways
+PASS  chromium-390-pt-out-nogl: every text is 12 px or more
+PASS  chromium-390-pt-out-nogl: no text is cut
+PASS  chromium-390-pt-out-nogl: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-390-pt-out-nogl: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1938 < 1984 < 2046 < 2155 | playlists: 2511 < 2557 < 2619 < 2727 | inventory: 3015 < 3061 < 3149 < 3257
+PASS  chromium-390-pt-out-nogl: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-390-pt-out-nogl: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  chromium-390-pt-out-nogl: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  chromium-390-pt-out-nogl: no label sits over the bars nor over another label
+      bars 65, labels over bars 0, over each other 0
+PASS  chromium-390-pt-out-nogl: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-390-pt-out-nogl: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.609375}
+PASS  chromium-390-pt-out-nogl: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-390-pt-out-nogl: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  chromium-390-pt-out-nogl: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-390-pt-out-nogl: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-390-pt-out-nogl: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-390-pt-out-nogl: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3425} -> {"x":0,"y":3425}
+PASS  chromium-390-pt-out-nogl: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3425 -> 3610; row 492 -> 492
+PASS  chromium-390-pt-out-nogl: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1818,"w":390} from y 1818
+PASS  chromium-390-pt-out-nogl: a finger passed up over a story scrolls the page down
+      y 1818 -> 2153
+PASS  chromium-390-pt-out-nogl: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  chromium-390-pt-out-nogl: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      chromium-390-pt-out-nogl: aborted so far: firestore.googleapis.com
+PASS  chromium-390-pt-out-reduce: no error on the page
+PASS  chromium-390-pt-out-reduce: the 3D crate is never asked for on the phone
+PASS  chromium-390-pt-out-reduce: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":true,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-390-pt-out-reduce: the top bar ends inside the screen
+      a.home 16..149, div.acct 197..374, div.lang 197..287, a.btn 293..374
+PASS  chromium-390-pt-out-reduce: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-390-pt-out-reduce: no orange line above the title (UAT-292)
+PASS  chromium-390-pt-out-reduce: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-390-pt-out-reduce: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  chromium-390-pt-out-reduce: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-390-pt-out-reduce: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1882 < 2387 < 2455 < 2959 < 3489 < 3964
+PASS  chromium-390-pt-out-reduce: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-390-pt-out-reduce: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  chromium-390-pt-out-reduce: nothing shown sticks out of the screen sideways
+PASS  chromium-390-pt-out-reduce: every text is 12 px or more
+PASS  chromium-390-pt-out-reduce: no text is cut
+PASS  chromium-390-pt-out-reduce: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-390-pt-out-reduce: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1938 < 1984 < 2046 < 2155 | playlists: 2511 < 2557 < 2619 < 2727 | inventory: 3015 < 3061 < 3149 < 3257
+PASS  chromium-390-pt-out-reduce: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-390-pt-out-reduce: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  chromium-390-pt-out-reduce: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  chromium-390-pt-out-reduce: no label sits over the bars nor over another label
+      bars 65, labels over bars 0, over each other 0
+PASS  chromium-390-pt-out-reduce: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-390-pt-out-reduce: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.609375}
+PASS  chromium-390-pt-out-reduce: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-390-pt-out-reduce: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  chromium-390-pt-out-reduce: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-390-pt-out-reduce: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-390-pt-out-reduce: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-390-pt-out-reduce: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3425} -> {"x":0,"y":3425}
+PASS  chromium-390-pt-out-reduce: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3425 -> 3680; row 492 -> 492
+PASS  chromium-390-pt-out-reduce: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1818,"w":390} from y 1818
+PASS  chromium-390-pt-out-reduce: a finger passed up over a story scrolls the page down
+      y 1818 -> 2305
+PASS  chromium-390-pt-out-reduce: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  chromium-390-pt-out-reduce: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      chromium-390-pt-out-reduce: aborted so far: firestore.googleapis.com
+PASS  chromium-390-pt-out-reduce-nogl: no error on the page
+PASS  chromium-390-pt-out-reduce-nogl: the 3D crate is never asked for on the phone
+PASS  chromium-390-pt-out-reduce-nogl: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":true,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-390-pt-out-reduce-nogl: the top bar ends inside the screen
+      a.home 16..149, div.acct 197..374, div.lang 197..287, a.btn 293..374
+PASS  chromium-390-pt-out-reduce-nogl: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-390-pt-out-reduce-nogl: no orange line above the title (UAT-292)
+PASS  chromium-390-pt-out-reduce-nogl: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-390-pt-out-reduce-nogl: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  chromium-390-pt-out-reduce-nogl: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-390-pt-out-reduce-nogl: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1882 < 2387 < 2455 < 2959 < 3489 < 3964
+PASS  chromium-390-pt-out-reduce-nogl: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-390-pt-out-reduce-nogl: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  chromium-390-pt-out-reduce-nogl: nothing shown sticks out of the screen sideways
+PASS  chromium-390-pt-out-reduce-nogl: every text is 12 px or more
+PASS  chromium-390-pt-out-reduce-nogl: no text is cut
+PASS  chromium-390-pt-out-reduce-nogl: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-390-pt-out-reduce-nogl: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1938 < 1984 < 2046 < 2155 | playlists: 2511 < 2557 < 2619 < 2727 | inventory: 3015 < 3061 < 3149 < 3257
+PASS  chromium-390-pt-out-reduce-nogl: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-390-pt-out-reduce-nogl: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  chromium-390-pt-out-reduce-nogl: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  chromium-390-pt-out-reduce-nogl: no label sits over the bars nor over another label
+      bars 65, labels over bars 0, over each other 0
+PASS  chromium-390-pt-out-reduce-nogl: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-390-pt-out-reduce-nogl: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.609375}
+PASS  chromium-390-pt-out-reduce-nogl: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-390-pt-out-reduce-nogl: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  chromium-390-pt-out-reduce-nogl: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-390-pt-out-reduce-nogl: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-390-pt-out-reduce-nogl: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-390-pt-out-reduce-nogl: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3425} -> {"x":0,"y":3425}
+PASS  chromium-390-pt-out-reduce-nogl: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3425 -> 3679; row 492 -> 492
+PASS  chromium-390-pt-out-reduce-nogl: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1818,"w":390} from y 1818
+PASS  chromium-390-pt-out-reduce-nogl: a finger passed up over a story scrolls the page down
+      y 1818 -> 2303
+PASS  chromium-390-pt-out-reduce-nogl: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  chromium-390-pt-out-reduce-nogl: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      chromium-390-pt-out-reduce-nogl: aborted so far: firestore.googleapis.com
+PASS  chromium-375-pt-out: no error on the page
+PASS  chromium-375-pt-out: the 3D crate is never asked for on the phone
+PASS  chromium-375-pt-out: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-375-pt-out: the top bar ends inside the screen
+      a.home 16..149, div.acct 182..359, div.lang 182..272, a.btn 278..359
+PASS  chromium-375-pt-out: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-375-pt-out: no orange line above the title (UAT-292)
+PASS  chromium-375-pt-out: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-375-pt-out: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":375,"b":639} board {"l":58,"t":516,"r":277,"b":630} sleeves top 266 left 60 right 352
+PASS  chromium-375-pt-out: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":147,"b":709}} | Capa do Apple Music 12px | button {"l":159,"t":674,"r":359,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-375-pt-out: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1898 < 2402 < 2470 < 3000 < 3530 < 4036
+PASS  chromium-375-pt-out: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-375-pt-out: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  chromium-375-pt-out: nothing shown sticks out of the screen sideways
+PASS  chromium-375-pt-out: every text is 12 px or more
+PASS  chromium-375-pt-out: no text is cut
+PASS  chromium-375-pt-out: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-375-pt-out: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1954 < 2000 < 2062 < 2170 | playlists: 2526 < 2572 < 2660 < 2768 | inventory: 3056 < 3102 < 3190 < 3298
+PASS  chromium-375-pt-out: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-375-pt-out: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  chromium-375-pt-out: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..75 h75 12px, Álbuns 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventário 300..375 h75 12px
+PASS  chromium-375-pt-out: no label sits over the bars nor over another label
+      bars 63, labels over bars 0, over each other 0
+PASS  chromium-375-pt-out: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-375-pt-out: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":695.984375}
+PASS  chromium-375-pt-out: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-375-pt-out: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  chromium-375-pt-out: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-375-pt-out: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":498,"r":303,"b":542,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":315,"t":498,"r":359,"b":542,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-375-pt-out: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-375-pt-out: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3466} -> {"x":0,"y":3466}
+PASS  chromium-375-pt-out: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3466 -> 3651; row 492 -> 492
+PASS  chromium-375-pt-out: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1834,"w":375} from y 1834
+PASS  chromium-375-pt-out: a finger passed up over a story scrolls the page down
+      y 1834 -> 2169
+PASS  chromium-375-pt-out: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  chromium-375-pt-out: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      chromium-375-pt-out: aborted so far: firestore.googleapis.com
+PASS  chromium-375-pt-out-nogl: no error on the page
+PASS  chromium-375-pt-out-nogl: the 3D crate is never asked for on the phone
+PASS  chromium-375-pt-out-nogl: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-375-pt-out-nogl: the top bar ends inside the screen
+      a.home 16..149, div.acct 182..359, div.lang 182..272, a.btn 278..359
+PASS  chromium-375-pt-out-nogl: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-375-pt-out-nogl: no orange line above the title (UAT-292)
+PASS  chromium-375-pt-out-nogl: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-375-pt-out-nogl: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":375,"b":639} board {"l":58,"t":516,"r":277,"b":630} sleeves top 266 left 60 right 352
+PASS  chromium-375-pt-out-nogl: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":147,"b":709}} | Capa do Apple Music 12px | button {"l":159,"t":674,"r":359,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-375-pt-out-nogl: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1898 < 2402 < 2470 < 3000 < 3530 < 4036
+PASS  chromium-375-pt-out-nogl: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-375-pt-out-nogl: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  chromium-375-pt-out-nogl: nothing shown sticks out of the screen sideways
+PASS  chromium-375-pt-out-nogl: every text is 12 px or more
+PASS  chromium-375-pt-out-nogl: no text is cut
+PASS  chromium-375-pt-out-nogl: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-375-pt-out-nogl: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1954 < 2000 < 2062 < 2170 | playlists: 2526 < 2572 < 2660 < 2768 | inventory: 3056 < 3102 < 3190 < 3298
+PASS  chromium-375-pt-out-nogl: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-375-pt-out-nogl: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  chromium-375-pt-out-nogl: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..75 h75 12px, Álbuns 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventário 300..375 h75 12px
+PASS  chromium-375-pt-out-nogl: no label sits over the bars nor over another label
+      bars 63, labels over bars 0, over each other 0
+PASS  chromium-375-pt-out-nogl: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-375-pt-out-nogl: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":695.984375}
+PASS  chromium-375-pt-out-nogl: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-375-pt-out-nogl: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  chromium-375-pt-out-nogl: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-375-pt-out-nogl: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":498,"r":303,"b":542,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":315,"t":498,"r":359,"b":542,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-375-pt-out-nogl: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-375-pt-out-nogl: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3466} -> {"x":0,"y":3466}
+PASS  chromium-375-pt-out-nogl: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3466 -> 3651; row 492 -> 492
+PASS  chromium-375-pt-out-nogl: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1834,"w":375} from y 1834
+PASS  chromium-375-pt-out-nogl: a finger passed up over a story scrolls the page down
+      y 1834 -> 2169
+PASS  chromium-375-pt-out-nogl: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  chromium-375-pt-out-nogl: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      chromium-375-pt-out-nogl: aborted so far: firestore.googleapis.com
+PASS  chromium-375-pt-out-reduce: no error on the page
+PASS  chromium-375-pt-out-reduce: the 3D crate is never asked for on the phone
+PASS  chromium-375-pt-out-reduce: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":true,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-375-pt-out-reduce: the top bar ends inside the screen
+      a.home 16..149, div.acct 182..359, div.lang 182..272, a.btn 278..359
+PASS  chromium-375-pt-out-reduce: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-375-pt-out-reduce: no orange line above the title (UAT-292)
+PASS  chromium-375-pt-out-reduce: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-375-pt-out-reduce: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":375,"b":639} board {"l":58,"t":516,"r":277,"b":630} sleeves top 266 left 60 right 352
+PASS  chromium-375-pt-out-reduce: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":147,"b":709}} | Capa do Apple Music 12px | button {"l":159,"t":674,"r":359,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-375-pt-out-reduce: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1898 < 2402 < 2470 < 3000 < 3530 < 4036
+PASS  chromium-375-pt-out-reduce: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-375-pt-out-reduce: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  chromium-375-pt-out-reduce: nothing shown sticks out of the screen sideways
+PASS  chromium-375-pt-out-reduce: every text is 12 px or more
+PASS  chromium-375-pt-out-reduce: no text is cut
+PASS  chromium-375-pt-out-reduce: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-375-pt-out-reduce: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1954 < 2000 < 2062 < 2170 | playlists: 2526 < 2572 < 2660 < 2768 | inventory: 3056 < 3102 < 3190 < 3298
+PASS  chromium-375-pt-out-reduce: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-375-pt-out-reduce: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  chromium-375-pt-out-reduce: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..75 h75 12px, Álbuns 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventário 300..375 h75 12px
+PASS  chromium-375-pt-out-reduce: no label sits over the bars nor over another label
+      bars 63, labels over bars 0, over each other 0
+PASS  chromium-375-pt-out-reduce: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-375-pt-out-reduce: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":695.984375}
+PASS  chromium-375-pt-out-reduce: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-375-pt-out-reduce: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  chromium-375-pt-out-reduce: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-375-pt-out-reduce: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":498,"r":303,"b":542,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":315,"t":498,"r":359,"b":542,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-375-pt-out-reduce: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-375-pt-out-reduce: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3466} -> {"x":0,"y":3466}
+PASS  chromium-375-pt-out-reduce: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3466 -> 3722; row 492 -> 492
+PASS  chromium-375-pt-out-reduce: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1834,"w":375} from y 1834
+PASS  chromium-375-pt-out-reduce: a finger passed up over a story scrolls the page down
+      y 1834 -> 2321
+PASS  chromium-375-pt-out-reduce: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  chromium-375-pt-out-reduce: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      chromium-375-pt-out-reduce: aborted so far: firestore.googleapis.com
+PASS  chromium-375-pt-out-reduce-nogl: no error on the page
+PASS  chromium-375-pt-out-reduce-nogl: the 3D crate is never asked for on the phone
+PASS  chromium-375-pt-out-reduce-nogl: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":true,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-375-pt-out-reduce-nogl: the top bar ends inside the screen
+      a.home 16..149, div.acct 182..359, div.lang 182..272, a.btn 278..359
+PASS  chromium-375-pt-out-reduce-nogl: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-375-pt-out-reduce-nogl: no orange line above the title (UAT-292)
+PASS  chromium-375-pt-out-reduce-nogl: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-375-pt-out-reduce-nogl: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":375,"b":639} board {"l":58,"t":516,"r":277,"b":630} sleeves top 266 left 60 right 352
+PASS  chromium-375-pt-out-reduce-nogl: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":147,"b":709}} | Capa do Apple Music 12px | button {"l":159,"t":674,"r":359,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-375-pt-out-reduce-nogl: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1898 < 2402 < 2470 < 3000 < 3530 < 4036
+PASS  chromium-375-pt-out-reduce-nogl: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-375-pt-out-reduce-nogl: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  chromium-375-pt-out-reduce-nogl: nothing shown sticks out of the screen sideways
+PASS  chromium-375-pt-out-reduce-nogl: every text is 12 px or more
+PASS  chromium-375-pt-out-reduce-nogl: no text is cut
+PASS  chromium-375-pt-out-reduce-nogl: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-375-pt-out-reduce-nogl: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1954 < 2000 < 2062 < 2170 | playlists: 2526 < 2572 < 2660 < 2768 | inventory: 3056 < 3102 < 3190 < 3298
+PASS  chromium-375-pt-out-reduce-nogl: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-375-pt-out-reduce-nogl: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  chromium-375-pt-out-reduce-nogl: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..75 h75 12px, Álbuns 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventário 300..375 h75 12px
+PASS  chromium-375-pt-out-reduce-nogl: no label sits over the bars nor over another label
+      bars 63, labels over bars 0, over each other 0
+PASS  chromium-375-pt-out-reduce-nogl: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-375-pt-out-reduce-nogl: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":695.984375}
+PASS  chromium-375-pt-out-reduce-nogl: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-375-pt-out-reduce-nogl: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  chromium-375-pt-out-reduce-nogl: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-375-pt-out-reduce-nogl: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":498,"r":303,"b":542,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":315,"t":498,"r":359,"b":542,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-375-pt-out-reduce-nogl: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-375-pt-out-reduce-nogl: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3466} -> {"x":0,"y":3466}
+PASS  chromium-375-pt-out-reduce-nogl: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3466 -> 3723; row 492 -> 492
+PASS  chromium-375-pt-out-reduce-nogl: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1834,"w":375} from y 1834
+PASS  chromium-375-pt-out-reduce-nogl: a finger passed up over a story scrolls the page down
+      y 1834 -> 2319
+PASS  chromium-375-pt-out-reduce-nogl: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  chromium-375-pt-out-reduce-nogl: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      chromium-375-pt-out-reduce-nogl: aborted so far: firestore.googleapis.com
+PASS  webkit-390-pt-out: no error on the page
+PASS  webkit-390-pt-out: the 3D crate is never asked for on the phone
+PASS  webkit-390-pt-out: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-390-pt-out: the top bar ends inside the screen
+      a.home 16..149, div.acct 197..374, div.lang 197..287, a.btn 293..374
+PASS  webkit-390-pt-out: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-390-pt-out: no orange line above the title (UAT-292)
+PASS  webkit-390-pt-out: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-390-pt-out: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  webkit-390-pt-out: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-390-pt-out: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1882 < 2387 < 2455 < 2959 < 3489 < 3964
+PASS  webkit-390-pt-out: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-390-pt-out: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  webkit-390-pt-out: nothing shown sticks out of the screen sideways
+PASS  webkit-390-pt-out: every text is 12 px or more
+PASS  webkit-390-pt-out: no text is cut
+PASS  webkit-390-pt-out: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-390-pt-out: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1938 < 1984 < 2046 < 2155 | playlists: 2511 < 2557 < 2619 < 2727 | inventory: 3015 < 3061 < 3149 < 3257
+PASS  webkit-390-pt-out: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-390-pt-out: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  webkit-390-pt-out: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  webkit-390-pt-out: no label sits over the bars nor over another label
+      bars 62, labels over bars 0, over each other 0
+PASS  webkit-390-pt-out: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-390-pt-out: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.5625}
+PASS  webkit-390-pt-out: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-390-pt-out: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  webkit-390-pt-out: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-390-pt-out: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-390-pt-out: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-390-pt-out: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  webkit-390-pt-out: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      webkit-390-pt-out: aborted so far: firestore.googleapis.com
+PASS  webkit-390-pt-out-nogl: no error on the page
+PASS  webkit-390-pt-out-nogl: the 3D crate is never asked for on the phone
+PASS  webkit-390-pt-out-nogl: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-390-pt-out-nogl: the top bar ends inside the screen
+      a.home 16..149, div.acct 197..374, div.lang 197..287, a.btn 293..374
+PASS  webkit-390-pt-out-nogl: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-390-pt-out-nogl: no orange line above the title (UAT-292)
+PASS  webkit-390-pt-out-nogl: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-390-pt-out-nogl: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  webkit-390-pt-out-nogl: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-390-pt-out-nogl: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1882 < 2387 < 2455 < 2959 < 3489 < 3964
+PASS  webkit-390-pt-out-nogl: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-390-pt-out-nogl: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  webkit-390-pt-out-nogl: nothing shown sticks out of the screen sideways
+PASS  webkit-390-pt-out-nogl: every text is 12 px or more
+PASS  webkit-390-pt-out-nogl: no text is cut
+PASS  webkit-390-pt-out-nogl: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-390-pt-out-nogl: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1938 < 1984 < 2046 < 2155 | playlists: 2511 < 2557 < 2619 < 2727 | inventory: 3015 < 3061 < 3149 < 3257
+PASS  webkit-390-pt-out-nogl: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-390-pt-out-nogl: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  webkit-390-pt-out-nogl: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  webkit-390-pt-out-nogl: no label sits over the bars nor over another label
+      bars 62, labels over bars 0, over each other 0
+PASS  webkit-390-pt-out-nogl: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-390-pt-out-nogl: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.5625}
+PASS  webkit-390-pt-out-nogl: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-390-pt-out-nogl: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  webkit-390-pt-out-nogl: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-390-pt-out-nogl: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-390-pt-out-nogl: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-390-pt-out-nogl: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  webkit-390-pt-out-nogl: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      webkit-390-pt-out-nogl: aborted so far: firestore.googleapis.com
+PASS  webkit-390-pt-out-reduce: no error on the page
+PASS  webkit-390-pt-out-reduce: the 3D crate is never asked for on the phone
+PASS  webkit-390-pt-out-reduce: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":true,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-390-pt-out-reduce: the top bar ends inside the screen
+      a.home 16..149, div.acct 197..374, div.lang 197..287, a.btn 293..374
+PASS  webkit-390-pt-out-reduce: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-390-pt-out-reduce: no orange line above the title (UAT-292)
+PASS  webkit-390-pt-out-reduce: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-390-pt-out-reduce: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  webkit-390-pt-out-reduce: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-390-pt-out-reduce: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1882 < 2387 < 2455 < 2959 < 3489 < 3964
+PASS  webkit-390-pt-out-reduce: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-390-pt-out-reduce: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  webkit-390-pt-out-reduce: nothing shown sticks out of the screen sideways
+PASS  webkit-390-pt-out-reduce: every text is 12 px or more
+PASS  webkit-390-pt-out-reduce: no text is cut
+PASS  webkit-390-pt-out-reduce: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-390-pt-out-reduce: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1938 < 1984 < 2046 < 2155 | playlists: 2511 < 2557 < 2619 < 2727 | inventory: 3015 < 3061 < 3149 < 3257
+PASS  webkit-390-pt-out-reduce: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-390-pt-out-reduce: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  webkit-390-pt-out-reduce: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  webkit-390-pt-out-reduce: no label sits over the bars nor over another label
+      bars 62, labels over bars 0, over each other 0
+PASS  webkit-390-pt-out-reduce: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-390-pt-out-reduce: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.5625}
+PASS  webkit-390-pt-out-reduce: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-390-pt-out-reduce: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  webkit-390-pt-out-reduce: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-390-pt-out-reduce: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-390-pt-out-reduce: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-390-pt-out-reduce: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  webkit-390-pt-out-reduce: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      webkit-390-pt-out-reduce: aborted so far: firestore.googleapis.com
+PASS  webkit-390-pt-out-reduce-nogl: no error on the page
+PASS  webkit-390-pt-out-reduce-nogl: the 3D crate is never asked for on the phone
+PASS  webkit-390-pt-out-reduce-nogl: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":true,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-390-pt-out-reduce-nogl: the top bar ends inside the screen
+      a.home 16..149, div.acct 197..374, div.lang 197..287, a.btn 293..374
+PASS  webkit-390-pt-out-reduce-nogl: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-390-pt-out-reduce-nogl: no orange line above the title (UAT-292)
+PASS  webkit-390-pt-out-reduce-nogl: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-390-pt-out-reduce-nogl: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  webkit-390-pt-out-reduce-nogl: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-390-pt-out-reduce-nogl: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1882 < 2387 < 2455 < 2959 < 3489 < 3964
+PASS  webkit-390-pt-out-reduce-nogl: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-390-pt-out-reduce-nogl: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  webkit-390-pt-out-reduce-nogl: nothing shown sticks out of the screen sideways
+PASS  webkit-390-pt-out-reduce-nogl: every text is 12 px or more
+PASS  webkit-390-pt-out-reduce-nogl: no text is cut
+PASS  webkit-390-pt-out-reduce-nogl: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-390-pt-out-reduce-nogl: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1938 < 1984 < 2046 < 2155 | playlists: 2511 < 2557 < 2619 < 2727 | inventory: 3015 < 3061 < 3149 < 3257
+PASS  webkit-390-pt-out-reduce-nogl: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-390-pt-out-reduce-nogl: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  webkit-390-pt-out-reduce-nogl: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  webkit-390-pt-out-reduce-nogl: no label sits over the bars nor over another label
+      bars 62, labels over bars 0, over each other 0
+PASS  webkit-390-pt-out-reduce-nogl: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-390-pt-out-reduce-nogl: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.5625}
+PASS  webkit-390-pt-out-reduce-nogl: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-390-pt-out-reduce-nogl: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  webkit-390-pt-out-reduce-nogl: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-390-pt-out-reduce-nogl: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-390-pt-out-reduce-nogl: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-390-pt-out-reduce-nogl: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  webkit-390-pt-out-reduce-nogl: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      webkit-390-pt-out-reduce-nogl: aborted so far: firestore.googleapis.com
+PASS  webkit-375-pt-out: no error on the page
+PASS  webkit-375-pt-out: the 3D crate is never asked for on the phone
+PASS  webkit-375-pt-out: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-375-pt-out: the top bar ends inside the screen
+      a.home 16..149, div.acct 182..359, div.lang 182..272, a.btn 278..359
+PASS  webkit-375-pt-out: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-375-pt-out: no orange line above the title (UAT-292)
+PASS  webkit-375-pt-out: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-375-pt-out: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":375,"b":639} board {"l":58,"t":516,"r":277,"b":630} sleeves top 265 left 60 right 352
+PASS  webkit-375-pt-out: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":147,"b":709}} | Capa do Apple Music 12px | button {"l":159,"t":674,"r":359,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-375-pt-out: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1898 < 2402 < 2470 < 3000 < 3530 < 4036
+PASS  webkit-375-pt-out: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-375-pt-out: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  webkit-375-pt-out: nothing shown sticks out of the screen sideways
+PASS  webkit-375-pt-out: every text is 12 px or more
+PASS  webkit-375-pt-out: no text is cut
+PASS  webkit-375-pt-out: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-375-pt-out: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1954 < 2000 < 2062 < 2170 | playlists: 2526 < 2572 < 2660 < 2768 | inventory: 3056 < 3102 < 3190 < 3298
+PASS  webkit-375-pt-out: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-375-pt-out: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  webkit-375-pt-out: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..75 h75 12px, Álbuns 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventário 300..375 h75 12px
+PASS  webkit-375-pt-out: no label sits over the bars nor over another label
+      bars 60, labels over bars 0, over each other 0
+PASS  webkit-375-pt-out: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-375-pt-out: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":695.9375}
+PASS  webkit-375-pt-out: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-375-pt-out: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  webkit-375-pt-out: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-375-pt-out: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":498,"r":303,"b":542,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":315,"t":498,"r":359,"b":542,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-375-pt-out: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-375-pt-out: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  webkit-375-pt-out: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      webkit-375-pt-out: aborted so far: firestore.googleapis.com
+PASS  webkit-375-pt-out-nogl: no error on the page
+PASS  webkit-375-pt-out-nogl: the 3D crate is never asked for on the phone
+PASS  webkit-375-pt-out-nogl: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-375-pt-out-nogl: the top bar ends inside the screen
+      a.home 16..149, div.acct 182..359, div.lang 182..272, a.btn 278..359
+PASS  webkit-375-pt-out-nogl: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-375-pt-out-nogl: no orange line above the title (UAT-292)
+PASS  webkit-375-pt-out-nogl: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-375-pt-out-nogl: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":375,"b":639} board {"l":58,"t":516,"r":277,"b":630} sleeves top 265 left 60 right 352
+PASS  webkit-375-pt-out-nogl: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":147,"b":709}} | Capa do Apple Music 12px | button {"l":159,"t":674,"r":359,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-375-pt-out-nogl: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1898 < 2402 < 2470 < 3000 < 3530 < 4036
+PASS  webkit-375-pt-out-nogl: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-375-pt-out-nogl: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  webkit-375-pt-out-nogl: nothing shown sticks out of the screen sideways
+PASS  webkit-375-pt-out-nogl: every text is 12 px or more
+PASS  webkit-375-pt-out-nogl: no text is cut
+PASS  webkit-375-pt-out-nogl: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-375-pt-out-nogl: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1954 < 2000 < 2062 < 2170 | playlists: 2526 < 2572 < 2660 < 2768 | inventory: 3056 < 3102 < 3190 < 3298
+PASS  webkit-375-pt-out-nogl: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-375-pt-out-nogl: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  webkit-375-pt-out-nogl: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..75 h75 12px, Álbuns 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventário 300..375 h75 12px
+PASS  webkit-375-pt-out-nogl: no label sits over the bars nor over another label
+      bars 60, labels over bars 0, over each other 0
+PASS  webkit-375-pt-out-nogl: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-375-pt-out-nogl: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":695.9375}
+PASS  webkit-375-pt-out-nogl: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-375-pt-out-nogl: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  webkit-375-pt-out-nogl: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-375-pt-out-nogl: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":498,"r":303,"b":542,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":315,"t":498,"r":359,"b":542,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-375-pt-out-nogl: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-375-pt-out-nogl: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  webkit-375-pt-out-nogl: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      webkit-375-pt-out-nogl: aborted so far: firestore.googleapis.com
+PASS  webkit-375-pt-out-reduce: no error on the page
+PASS  webkit-375-pt-out-reduce: the 3D crate is never asked for on the phone
+PASS  webkit-375-pt-out-reduce: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":true,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-375-pt-out-reduce: the top bar ends inside the screen
+      a.home 16..149, div.acct 182..359, div.lang 182..272, a.btn 278..359
+PASS  webkit-375-pt-out-reduce: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-375-pt-out-reduce: no orange line above the title (UAT-292)
+PASS  webkit-375-pt-out-reduce: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-375-pt-out-reduce: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":375,"b":639} board {"l":58,"t":516,"r":277,"b":630} sleeves top 265 left 60 right 352
+PASS  webkit-375-pt-out-reduce: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":147,"b":709}} | Capa do Apple Music 12px | button {"l":159,"t":674,"r":359,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-375-pt-out-reduce: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1898 < 2402 < 2470 < 3000 < 3530 < 4036
+PASS  webkit-375-pt-out-reduce: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-375-pt-out-reduce: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  webkit-375-pt-out-reduce: nothing shown sticks out of the screen sideways
+PASS  webkit-375-pt-out-reduce: every text is 12 px or more
+PASS  webkit-375-pt-out-reduce: no text is cut
+PASS  webkit-375-pt-out-reduce: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-375-pt-out-reduce: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1954 < 2000 < 2062 < 2170 | playlists: 2526 < 2572 < 2660 < 2768 | inventory: 3056 < 3102 < 3190 < 3298
+PASS  webkit-375-pt-out-reduce: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-375-pt-out-reduce: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  webkit-375-pt-out-reduce: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..75 h75 12px, Álbuns 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventário 300..375 h75 12px
+PASS  webkit-375-pt-out-reduce: no label sits over the bars nor over another label
+      bars 60, labels over bars 0, over each other 0
+PASS  webkit-375-pt-out-reduce: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-375-pt-out-reduce: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":695.9375}
+PASS  webkit-375-pt-out-reduce: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-375-pt-out-reduce: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  webkit-375-pt-out-reduce: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-375-pt-out-reduce: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":498,"r":303,"b":542,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":315,"t":498,"r":359,"b":542,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-375-pt-out-reduce: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-375-pt-out-reduce: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  webkit-375-pt-out-reduce: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      webkit-375-pt-out-reduce: aborted so far: firestore.googleapis.com
+PASS  webkit-375-pt-out-reduce-nogl: no error on the page
+PASS  webkit-375-pt-out-reduce-nogl: the 3D crate is never asked for on the phone
+PASS  webkit-375-pt-out-reduce-nogl: the page is the phone's, pt, visitor
+      {"lang":"pt-BR","in":false,"phone":true,"reduce":true,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-375-pt-out-reduce-nogl: the top bar ends inside the screen
+      a.home 16..149, div.acct 182..359, div.lang 182..272, a.btn 278..359
+PASS  webkit-375-pt-out-reduce-nogl: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-375-pt-out-reduce-nogl: no orange line above the title (UAT-292)
+PASS  webkit-375-pt-out-reduce-nogl: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-375-pt-out-reduce-nogl: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":375,"b":639} board {"l":58,"t":516,"r":277,"b":630} sleeves top 265 left 60 right 352
+PASS  webkit-375-pt-out-reduce-nogl: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":147,"b":709}} | Capa do Apple Music 12px | button {"l":159,"t":674,"r":359,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-375-pt-out-reduce-nogl: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1294 < 1898 < 2402 < 2470 < 3000 < 3530 < 4036
+PASS  webkit-375-pt-out-reduce-nogl: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-375-pt-out-reduce-nogl: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  webkit-375-pt-out-reduce-nogl: nothing shown sticks out of the screen sideways
+PASS  webkit-375-pt-out-reduce-nogl: every text is 12 px or more
+PASS  webkit-375-pt-out-reduce-nogl: no text is cut
+PASS  webkit-375-pt-out-reduce-nogl: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-375-pt-out-reduce-nogl: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1062 | albums: 1350 < 1396 < 1459 < 1567 | blend: 1954 < 2000 < 2062 < 2170 | playlists: 2526 < 2572 < 2660 < 2768 | inventory: 3056 < 3102 < 3190 < 3298
+PASS  webkit-375-pt-out-reduce-nogl: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-375-pt-out-reduce-nogl: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  webkit-375-pt-out-reduce-nogl: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..75 h75 12px, Álbuns 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventário 300..375 h75 12px
+PASS  webkit-375-pt-out-reduce-nogl: no label sits over the bars nor over another label
+      bars 60, labels over bars 0, over each other 0
+PASS  webkit-375-pt-out-reduce-nogl: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-375-pt-out-reduce-nogl: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":695.9375}
+PASS  webkit-375-pt-out-reduce-nogl: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-375-pt-out-reduce-nogl: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  webkit-375-pt-out-reduce-nogl: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-375-pt-out-reduce-nogl: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":498,"r":303,"b":542,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":315,"t":498,"r":359,"b":542,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-375-pt-out-reduce-nogl: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-375-pt-out-reduce-nogl: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  webkit-375-pt-out-reduce-nogl: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      webkit-375-pt-out-reduce-nogl: aborted so far: firestore.googleapis.com
+PASS  chromium-390-en-in: no error on the page
+PASS  chromium-390-en-in: the 3D crate is never asked for on the phone
+PASS  chromium-390-en-in: the page is the phone's, en, signed in
+      {"lang":"en","in":true,"phone":true,"reduce":false,"h1":"Dig through the albums you love."}
+PASS  chromium-390-en-in: the top bar ends inside the screen
+      a.home 16..127, div.acct 139..374, div.lang 139..229, a.btn 235..374
+PASS  chromium-390-en-in: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-390-en-in: no orange line above the title (UAT-292)
+PASS  chromium-390-en-in: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-390-en-in: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":272,"r":390,"b":602} board {"l":63,"t":478,"r":286,"b":593} sleeves top 225 left 65 right 359
+PASS  chromium-390-en-in: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":611,"r":156,"b":672}} | Artwork from Apple Music 12px | button {"l":168,"t":645,"r":374,"b":689,"h":44,"shown":true,"text":"♫Listen on Apple Music (opens in a new tab)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-390-en-in: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 272 < 602 < 735 < 802 < 1298 < 1935 < 2491 < 2559 < 3089 < 3668 < 4144
+PASS  chromium-390-en-in: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      How it works rgb(249, 115, 22) 28px
+PASS  chromium-390-en-in: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  chromium-390-en-in: nothing shown sticks out of the screen sideways
+PASS  chromium-390-en-in: every text is 12 px or more
+PASS  chromium-390-en-in: no text is cut
+PASS  chromium-390-en-in: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-390-en-in: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 824 < 870 < 932 < 1066 | albums: 1354 < 1400 < 1462 < 1570 | blend: 1991 < 2037 < 2125 < 2259 | playlists: 2615 < 2661 < 2723 < 2857 | inventory: 3145 < 3191 < 3278 < 3436
+PASS  chromium-390-en-in: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue the physical media on your shelf.
+PASS  chromium-390-en-in: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  chromium-390-en-in: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Create 0..78 h75 12px, Albums 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventory 312..390 h75 12px
+PASS  chromium-390-en-in: no label sits over the bars nor over another label
+      bars 65, labels over bars 0, over each other 0
+PASS  chromium-390-en-in: signed in, each stop goes to its screen of the app
+      /start /albums /blend /saved-playlists /inventory
+PASS  chromium-390-en-in: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":728.171875}
+PASS  chromium-390-en-in: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      In The Album Blender's crate; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-390-en-in: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  chromium-390-en-in: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-390-en-in: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":468,"r":318,"b":512,"w":44,"h":44,"off":"true","name":"Previous album"},{"l":330,"t":468,"r":374,"b":512,"w":44,"h":44,"off":"false","name":"Next album"}]
+PASS  chromium-390-en-in: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-390-en-in: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 328; page {"x":0,"y":3604} -> {"x":0,"y":3604}
+PASS  chromium-390-en-in: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3604 -> 3789; row 328 -> 328
+PASS  chromium-390-en-in: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1871,"w":390} from y 1871
+PASS  chromium-390-en-in: a finger passed up over a story scrolls the page down
+      y 1871 -> 2206
+PASS  chromium-390-en-in: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  chromium-390-en-in: in pt too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      chromium-390-en-in: aborted so far: firestore.googleapis.com
+PASS  chromium-390-pt-in: no error on the page
+PASS  chromium-390-pt-in: the 3D crate is never asked for on the phone
+PASS  chromium-390-pt-in: the page is the phone's, pt, signed in
+      {"lang":"pt-BR","in":true,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  chromium-390-pt-in: the top bar ends inside the screen
+      a.home 16..149, div.acct 166..374, div.lang 166..256, a.btn 262..374
+PASS  chromium-390-pt-in: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-390-pt-in: no orange line above the title (UAT-292)
+PASS  chromium-390-pt-in: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-390-pt-in: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  chromium-390-pt-in: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-390-pt-in: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1344 < 1982 < 2537 < 2605 < 3159 < 3739 < 4214
+PASS  chromium-390-pt-in: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  chromium-390-pt-in: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  chromium-390-pt-in: nothing shown sticks out of the screen sideways
+PASS  chromium-390-pt-in: every text is 12 px or more
+PASS  chromium-390-pt-in: no text is cut
+PASS  chromium-390-pt-in: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-390-pt-in: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1112 | albums: 1400 < 1446 < 1509 < 1617 | blend: 2038 < 2084 < 2146 < 2305 | playlists: 2661 < 2707 < 2769 < 2927 | inventory: 3215 < 3261 < 3349 < 3507
+PASS  chromium-390-pt-in: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  chromium-390-pt-in: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  chromium-390-pt-in: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  chromium-390-pt-in: no label sits over the bars nor over another label
+      bars 65, labels over bars 0, over each other 0
+PASS  chromium-390-pt-in: signed in, each stop goes to its screen of the app
+      /start /albums /blend /saved-playlists /inventory
+PASS  chromium-390-pt-in: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":728.015625}
+PASS  chromium-390-pt-in: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-390-pt-in: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  chromium-390-pt-in: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-390-pt-in: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  chromium-390-pt-in: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-390-pt-in: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 328; page {"x":0,"y":3675} -> {"x":0,"y":3675}
+PASS  chromium-390-pt-in: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3675 -> 3860; row 328 -> 328
+PASS  chromium-390-pt-in: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1918,"w":390} from y 1918
+PASS  chromium-390-pt-in: a finger passed up over a story scrolls the page down
+      y 1918 -> 2405
+PASS  chromium-390-pt-in: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  chromium-390-pt-in: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      chromium-390-pt-in: aborted so far: firestore.googleapis.com
+PASS  chromium-375-en-out: no error on the page
+PASS  chromium-375-en-out: the 3D crate is never asked for on the phone
+PASS  chromium-375-en-out: the page is the phone's, en, visitor
+      {"lang":"en","in":false,"phone":true,"reduce":false,"h1":"Dig through the albums you love."}
+PASS  chromium-375-en-out: the top bar ends inside the screen
+      a.home 16..149, div.acct 181..359, div.lang 181..271, a.btn 277..359
+PASS  chromium-375-en-out: the opening has no big button (UAT-294, UAT-297)
+PASS  chromium-375-en-out: no orange line above the title (UAT-292)
+PASS  chromium-375-en-out: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  chromium-375-en-out: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":272,"r":375,"b":602} board {"l":58,"t":479,"r":277,"b":592} sleeves top 228 left 60 right 352
+PASS  chromium-375-en-out: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":611,"r":141,"b":672}} | Artwork from Apple Music 12px | button {"l":153,"t":645,"r":359,"b":689,"h":44,"shown":true,"text":"♫Listen on Apple Music (opens in a new tab)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  chromium-375-en-out: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 272 < 602 < 735 < 802 < 1248 < 1851 < 2356 < 2424 < 2929 < 3459 < 3934
+PASS  chromium-375-en-out: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      How it works rgb(249, 115, 22) 28px
+PASS  chromium-375-en-out: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  chromium-375-en-out: nothing shown sticks out of the screen sideways
+PASS  chromium-375-en-out: every text is 12 px or more
+PASS  chromium-375-en-out: no text is cut
+PASS  chromium-375-en-out: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  chromium-375-en-out: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 824 < 870 < 932 < 1016 | albums: 1304 < 1350 < 1412 < 1520 | blend: 1907 < 1953 < 2041 < 2124 | playlists: 2480 < 2526 < 2589 < 2697 | inventory: 2985 < 3031 < 3118 < 3227
+PASS  chromium-375-en-out: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue the physical media on your shelf.
+PASS  chromium-375-en-out: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  chromium-375-en-out: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Create 0..75 h75 12px, Albums 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventory 300..375 h75 12px
+PASS  chromium-375-en-out: no label sits over the bars nor over another label
+      bars 63, labels over bars 0, over each other 0
+PASS  chromium-375-en-out: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  chromium-375-en-out: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":696.15625}
+PASS  chromium-375-en-out: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      In The Album Blender's crate; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  chromium-375-en-out: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  chromium-375-en-out: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  chromium-375-en-out: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":467,"r":303,"b":511,"w":44,"h":44,"off":"true","name":"Previous album"},{"l":315,"t":467,"r":359,"b":511,"w":44,"h":44,"off":"false","name":"Next album"}]
+PASS  chromium-375-en-out: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  chromium-375-en-out: a finger passed sideways over the row moves the row, and the page stays where it is
+      row 164 -> 492; page {"x":0,"y":3395} -> {"x":0,"y":3395}
+PASS  chromium-375-en-out: a finger passed up over the row scrolls the page, and the row does not change album
+      page y 3395 -> 3580; row 492 -> 492
+PASS  chromium-375-en-out: a finger passed sideways over a story does not push the page sideways
+      {"x":0,"y":1787,"w":375} from y 1787
+PASS  chromium-375-en-out: a finger passed up over a story scrolls the page down
+      y 1787 -> 2122
+PASS  chromium-375-en-out: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  chromium-375-en-out: in pt too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      chromium-375-en-out: aborted so far: firestore.googleapis.com
+PASS  webkit-390-en-in: no error on the page
+PASS  webkit-390-en-in: the 3D crate is never asked for on the phone
+PASS  webkit-390-en-in: the page is the phone's, en, signed in
+      {"lang":"en","in":true,"phone":true,"reduce":false,"h1":"Dig through the albums you love."}
+PASS  webkit-390-en-in: the top bar ends inside the screen
+      a.home 16..127, div.acct 139..374, div.lang 139..229, a.btn 235..374
+PASS  webkit-390-en-in: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-390-en-in: no orange line above the title (UAT-292)
+PASS  webkit-390-en-in: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-390-en-in: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":272,"r":390,"b":602} board {"l":63,"t":478,"r":286,"b":593} sleeves top 225 left 65 right 359
+PASS  webkit-390-en-in: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":611,"r":156,"b":672}} | Artwork from Apple Music 12px | button {"l":168,"t":645,"r":374,"b":689,"h":44,"shown":true,"text":"♫Listen on Apple Music (opens in a new tab)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-390-en-in: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 272 < 602 < 735 < 802 < 1298 < 1935 < 2491 < 2559 < 3089 < 3668 < 4144
+PASS  webkit-390-en-in: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      How it works rgb(249, 115, 22) 28px
+PASS  webkit-390-en-in: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  webkit-390-en-in: nothing shown sticks out of the screen sideways
+PASS  webkit-390-en-in: every text is 12 px or more
+PASS  webkit-390-en-in: no text is cut
+PASS  webkit-390-en-in: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-390-en-in: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 824 < 870 < 932 < 1066 | albums: 1354 < 1400 < 1462 < 1570 | blend: 1991 < 2037 < 2125 < 2259 | playlists: 2615 < 2661 < 2723 < 2857 | inventory: 3145 < 3191 < 3278 < 3436
+PASS  webkit-390-en-in: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue the physical media on your shelf.
+PASS  webkit-390-en-in: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  webkit-390-en-in: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Create 0..78 h75 12px, Albums 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventory 312..390 h75 12px
+PASS  webkit-390-en-in: no label sits over the bars nor over another label
+      bars 65, labels over bars 0, over each other 0
+PASS  webkit-390-en-in: signed in, each stop goes to its screen of the app
+      /start /albums /blend /saved-playlists /inventory
+PASS  webkit-390-en-in: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":728.125}
+PASS  webkit-390-en-in: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      In The Album Blender's crate; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-390-en-in: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  webkit-390-en-in: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-390-en-in: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":468,"r":318,"b":512,"w":44,"h":44,"off":"true","name":"Previous album"},{"l":330,"t":468,"r":374,"b":512,"w":44,"h":44,"off":"false","name":"Next album"}]
+PASS  webkit-390-en-in: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-390-en-in: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  webkit-390-en-in: in pt too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      webkit-390-en-in: aborted so far: firestore.googleapis.com
+PASS  webkit-390-pt-in: no error on the page
+PASS  webkit-390-pt-in: the 3D crate is never asked for on the phone
+PASS  webkit-390-pt-in: the page is the phone's, pt, signed in
+      {"lang":"pt-BR","in":true,"phone":true,"reduce":false,"h1":"Mergulhe nos álbuns que você ama."}
+PASS  webkit-390-pt-in: the top bar ends inside the screen
+      a.home 16..149, div.acct 166..374, div.lang 166..256, a.btn 262..374
+PASS  webkit-390-pt-in: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-390-pt-in: no orange line above the title (UAT-292)
+PASS  webkit-390-pt-in: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-390-pt-in: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":309,"r":390,"b":639} board {"l":63,"t":516,"r":286,"b":630} sleeves top 262 left 65 right 359
+PASS  webkit-390-pt-in: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":648,"r":162,"b":709}} | Capa do Apple Music 12px | button {"l":174,"t":674,"r":374,"b":718,"h":44,"shown":true,"text":"♫Ouça no Apple Music (abre numa nova aba)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-390-pt-in: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 309 < 639 < 756 < 823 < 1344 < 1982 < 2537 < 2605 < 3159 < 3739 < 4214
+PASS  webkit-390-pt-in: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      Como funciona rgb(249, 115, 22) 28px
+PASS  webkit-390-pt-in: at every story the page is exactly as wide as the screen
+      widest 390 of 390
+PASS  webkit-390-pt-in: nothing shown sticks out of the screen sideways
+PASS  webkit-390-pt-in: every text is 12 px or more
+PASS  webkit-390-pt-in: no text is cut
+PASS  webkit-390-pt-in: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-390-pt-in: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 845 < 891 < 979 < 1112 | albums: 1400 < 1446 < 1509 < 1617 | blend: 2038 < 2084 < 2146 < 2305 | playlists: 2661 < 2707 < 2769 < 2927 | inventory: 3215 < 3261 < 3349 < 3507
+PASS  webkit-390-pt-in: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue as mídias físicas da sua estante.
+PASS  webkit-390-pt-in: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":768,"r":390,"b":844,"w":390,"h":76},"H":844}
+PASS  webkit-390-pt-in: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Criar 0..78 h75 12px, Álbuns 78..156 h75 12px, Blend 156..234 h75 12px, Playlists 234..312 h75 12px, Inventário 312..390 h75 12px
+PASS  webkit-390-pt-in: no label sits over the bars nor over another label
+      bars 62, labels over bars 0, over each other 0
+PASS  webkit-390-pt-in: signed in, each stop goes to its screen of the app
+      /start /albums /blend /saved-playlists /inventory
+PASS  webkit-390-pt-in: at the end of the page the footer is not under the bottom bar
+      {"barTop":768,"lowest":727.96875}
+PASS  webkit-390-pt-in: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      Na caixa do The Album Blender; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-390-pt-in: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 390 of 2478; cut by the right edge: 1
+PASS  webkit-390-pt-in: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-390-pt-in: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":274,"t":467,"r":318,"b":511,"w":44,"h":44,"off":"true","name":"Álbum anterior"},{"l":330,"t":467,"r":374,"b":511,"w":44,"h":44,"off":"false","name":"Próximo álbum"}]
+PASS  webkit-390-pt-in: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-390-pt-in: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":390,"x":0}
+PASS  webkit-390-pt-in: in en too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 390 of 390;  
+      webkit-390-pt-in: aborted so far: firestore.googleapis.com
+PASS  webkit-375-en-out: no error on the page
+PASS  webkit-375-en-out: the 3D crate is never asked for on the phone
+PASS  webkit-375-en-out: the page is the phone's, en, visitor
+      {"lang":"en","in":false,"phone":true,"reduce":false,"h1":"Dig through the albums you love."}
+PASS  webkit-375-en-out: the top bar ends inside the screen
+      a.home 16..149, div.acct 181..359, div.lang 181..271, a.btn 277..359
+PASS  webkit-375-en-out: the opening has no big button (UAT-294, UAT-297)
+PASS  webkit-375-en-out: no orange line above the title (UAT-292)
+PASS  webkit-375-en-out: the crate is the CSS one, shown, on a diagonal, its covers loaded, none lifted and none leaning (UAT-293, UAT-297)
+      yaw -30deg, box matrix3d(0.866025, 0, 0.5, 0, 0, 1, 0, 0, shown 8, loaded 8, lifted 0, leaning 0
+PASS  webkit-375-en-out: the crate and its front board are inside the screen sideways and the board inside the scene (the scene cuts the top of the covers at the back, as in the approved opening of F96)
+      scene {"l":0,"t":272,"r":375,"b":602} board {"l":58,"t":479,"r":277,"b":592} sleeves top 228 left 60 right 352
+PASS  webkit-375-en-out: the caption says the album and the year, whole, 12 px or more, with the 44 px button inside the screen (UAT-290)
+      The Velvet Underground & Nico1967 | name {"size":"17px","cut":false,"r":{"l":16,"t":611,"r":141,"b":672}} | Artwork from Apple Music 12px | button {"l":153,"t":645,"r":359,"b":689,"h":44,"shown":true,"text":"♫Listen on Apple Music (opens in a new tab)","href":"https://music.apple.com/us/album/the-velvet-underground-nico-45th-anniversary-edition/1440851613"}
+PASS  webkit-375-en-out: opening, crate, caption, «Como funciona», the five steps, the row of albums, the invitation, in this order
+      56 < 272 < 602 < 735 < 802 < 1248 < 1851 < 2356 < 2424 < 2929 < 3459 < 3934
+PASS  webkit-375-en-out: the part that teaches opens with «Como funciona» / «How it works» (UAT-298)
+      How it works rgb(249, 115, 22) 28px
+PASS  webkit-375-en-out: at every story the page is exactly as wide as the screen
+      widest 375 of 375
+PASS  webkit-375-en-out: nothing shown sticks out of the screen sideways
+PASS  webkit-375-en-out: every text is 12 px or more
+PASS  webkit-375-en-out: no text is cut
+PASS  webkit-375-en-out: no story moves the crate on the phone: no record is lifted, none leans, none crosses another
+      stories where it changed: 0
+PASS  webkit-375-en-out: in each step the label, the title and the text come before its one illustration; no cover and no Apple Music button inside a step (UAT-285, UAT-286, UAT-291, UAT-298)
+      start: 824 < 870 < 932 < 1016 | albums: 1304 < 1350 < 1412 < 1520 | blend: 1907 < 1953 < 2041 < 2124 | playlists: 2480 < 2526 < 2589 < 2697 | inventory: 2985 < 3031 < 3118 < 3227
+PASS  webkit-375-en-out: the texts say «The Album Blender» whole, «Catalogue» in the inventory step and, in Portuguese, never «disco» (UAT-288, UAT-295, UAT-296)
+      Catalogue the physical media on your shelf.
+PASS  webkit-375-en-out: the bottom bar is fixed at the foot of the screen, as wide as it
+      {"pos":"fixed","bar":{"l":0,"t":736,"r":375,"b":812,"w":375,"h":76},"H":812}
+PASS  webkit-375-en-out: its five stops are inside the screen, 44 px or more to tap, their labels 11 px or more
+      Create 0..75 h75 12px, Albums 75..150 h75 12px, Blend 150..225 h75 12px, Playlists 225..300 h75 12px, Inventory 300..375 h75 12px
+PASS  webkit-375-en-out: no label sits over the bars nor over another label
+      bars 63, labels over bars 0, over each other 0
+PASS  webkit-375-en-out: for a visitor «Criar» opens the app and the other four go to their steps (UAT-300)
+      /start #albums #blend #playlists #inventory
+PASS  webkit-375-en-out: at the end of the page the footer is not under the bottom bar
+      {"barTop":736,"lowest":696.109375}
+PASS  webkit-375-en-out: the row is «Na caixa do The Album Blender» / «In The Album Blender's crate», 15 albums with their covers (UAT-299)
+      In The Album Blender's crate; 15 cards; 15 covers; The Velvet Underground & Nico, In the Court of the Crimson King, The Dark Side of the Moon
+PASS  webkit-375-en-out: the row is wider than the screen and stays inside it; the next album's edge is in sight
+      row 375 of 2478; cut by the right edge: 1
+PASS  webkit-375-en-out: every album has its name whole, on three lines at most (12 px or more; UAT-355), and a 44 px button to the album's own Apple Music page, its text inside it (UAT-285, UAT-287)
+      names 14px, cut sideways 0, cut after the last line: none, lines at most 3, buttons in one line: true; buttons 15, lowest 44 px, not fitting 0, not an album page 0
+PASS  webkit-375-en-out: two arrows to tap, 44 px, named, inside the screen; at the start the first is off
+      [{"l":259,"t":467,"r":303,"b":511,"w":44,"h":44,"off":"true","name":"Previous album"},{"l":315,"t":467,"r":359,"b":511,"w":44,"h":44,"off":"false","name":"Next album"}]
+PASS  webkit-375-en-out: a tap on the second arrow moves the row one album, the first brings it back
+      164, 328, back to 164
+PASS  webkit-375-en-out: at the end of the row the second arrow is off and the page is still as wide as the screen
+      {"next":"true","page":375,"x":0}
+PASS  webkit-375-en-out: in pt too the opening is as wide as the screen, the top bar inside it, no text cut (UAT-301)
+      page 375 of 375;  
+      webkit-375-en-out: aborted so far: firestore.googleapis.com
+
+704 passed, 0 failed. Aborted (hosts and schemes): firestore.googleapis.com

@@ -1,0 +1,23 @@
+UAT-354 (F80, the entry page's CSS crate): the cover that comes DOWN is crossed by the record behind it. Seen while proving the fix of UAT-353.
+
+How it was computed: the same model as the unit test of UAT-353 (test/splash/splash.test.js, «while the crate moves, no record passes through the
+cover that is rising»): each record seen from the side is a line from its foot to its top; its transform goes from the story before to the next
+one part by part, on the page's curve (cubic-bezier(.2,.7,.2,1), 700 ms). Here EVERY pair of records is compared, not only the rising cover.
+Sampled every 4 ms, a crate of 15.
+
+With the fix of UAT-353 (the lifted record waits 90 ms), between neighbouring stories, the pairs of records whose planes cross:
+  albums -> start      records 0 and 1     44 to 312 ms
+  albums -> blend      records 0 and 1     44 to 312 ms
+  inventory -> playlists   records 12 and 13   48 to 288 ms
+(record 0 is the one that was lifted on «Álbuns» and comes down to lean in front; record 1 stood behind it and tips forward to lean behind it.)
+Without that fix (main) the same three, at the same instants: the wait of UAT-353 does not touch them.
+With the lean of before UAT-352 (12 degrees, feet at the wall): none.
+
+Painted (Chromium, 1280, `?nogl`, the built site, the move held at each instant): coming-down-chromium-1280-albuns-back-to-criar.jpg.
+Main above, the branch of UAT-353 below: on both, King Crimson's cover (record 1) shows over the banana cover (record 0) from 90 to 210 ms.
+
+A remedy, computed and NOT built: the records that tip forward out of the standing row wait before they move, and the cover that comes down does
+not. Crossing pairs left, by that wait (every pair of records, every pair of stories):
+  0 ms: 4    20 ms: 2    40 to 160 ms: 0    180 ms and more: 2
+A wait given to every record that tips forward, the one coming down included, changes nothing (4 at every wait): the page has to know which
+record was lifted before the move, which the layout does not keep today (it is a function of the story alone).

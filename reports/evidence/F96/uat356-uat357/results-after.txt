@@ -1,0 +1,303 @@
+pass · after 360-pt-out · the page is pt, visitor, touch · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 360-pt-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 328 px, has 328 px · widest word «Underground» 124.2 px
+pass · after 360-pt-out · the caption stays inside the screen, its button 44 px high and whole · caption 360x132.5 · name column 16..344 (328 px) · button 16..215.8, top 76.5 «♫ Ouça no Apple Music (abre numa nova aba)» · button UNDER the name
+pass · after 360-pt-out · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 471 px
+pass · after 360-pt-out · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 629 px
+pass · after 360-pt-out · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 360-pt-out · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 360-pt-out · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 360-pt-out · in the whole page no text is cut and nothing sticks out sideways · page 360 px wide
+note · after 360-pt-out · page 360 × 4922 px · frame:8f0f68a98612 a1:371919322883 edu:cc52eadd642e start:ea6bf507b9e7 albums:a5a5084b1b7c blend:9cdae262f44f flip:1ecd90efc47d playlists:3e91b6511557 inventory:38f4f45ddbfa crate-shelf:53205e99d5b5 end:24b80103f6aa stage-col:a09e356da267
+pass · after 360-pt-out · no page error
+pass · after 360-pt-out-reduce · the page is pt, visitor, «reduce motion», touch · {"lang":"pt-BR","in":false,"reduce":true,"touch":1}
+pass · after 360-pt-out-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 328 px, has 328 px · widest word «Underground» 124.2 px
+pass · after 360-pt-out-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 360x132.5 · name column 16..344 (328 px) · button 16..215.8, top 76.5 «♫ Ouça no Apple Music (abre numa nova aba)» · button UNDER the name
+pass · after 360-pt-out-reduce · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 471 px
+pass · after 360-pt-out-reduce · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 629 px
+pass · after 360-pt-out-reduce · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 360-pt-out-reduce · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 360-pt-out-reduce · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 360-pt-out-reduce · in the whole page no text is cut and nothing sticks out sideways · page 360 px wide
+note · after 360-pt-out-reduce · page 360 × 4922 px · frame:86eb22239f38 a1:371919322883 edu:cc52eadd642e start:fb12698c1eea albums:609e97ade984 blend:5454130a0e02 flip:1ecd90efc47d playlists:ee5488a734e2 inventory:244c572c481b crate-shelf:53205e99d5b5 end:d3de74c8db31 stage-col:90efd29457e8
+pass · after 360-pt-out-reduce · no page error
+pass · after 360-en-out · the page is en, visitor, touch · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after 360-en-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 328 px, has 328 px · widest word «Underground» 124.2 px
+pass · after 360-en-out · the caption stays inside the screen, its button 44 px high and whole · caption 360x132.5 · name column 16..344 (328 px) · button 16..221.9, top 76.5 «♫ Listen on Apple Music (opens in a new tab)» · button UNDER the name
+pass · after 360-en-out · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 446 px
+pass · after 360-en-out · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 603 px
+pass · after 360-en-out · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 360-en-out · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 360-en-out · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 360-en-out · in the whole page no text is cut and nothing sticks out sideways · page 360 px wide
+note · after 360-en-out · page 360 × 4801 px · frame:7599c5800b89 a1:05ddf108f46b edu:99b182f1f5d6 start:6e4cbbe49716 albums:d7e8f5de6391 blend:048261f2a40c flip:eaca13028990 playlists:d7ad75740780 inventory:94d7388e7727 crate-shelf:87ef25017a65 end:0357414b3aa4 stage-col:aefbd576d620
+pass · after 360-en-out · no page error
+pass · after 360-en-out-reduce · the page is en, visitor, «reduce motion», touch · {"lang":"en","in":false,"reduce":true,"touch":1}
+pass · after 360-en-out-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 328 px, has 328 px · widest word «Underground» 124.2 px
+pass · after 360-en-out-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 360x132.5 · name column 16..344 (328 px) · button 16..221.9, top 76.5 «♫ Listen on Apple Music (opens in a new tab)» · button UNDER the name
+pass · after 360-en-out-reduce · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 446 px
+pass · after 360-en-out-reduce · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 603 px
+pass · after 360-en-out-reduce · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 360-en-out-reduce · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 360-en-out-reduce · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 360-en-out-reduce · in the whole page no text is cut and nothing sticks out sideways · page 360 px wide
+note · after 360-en-out-reduce · page 360 × 4801 px · frame:0eea3180bb58 a1:05ddf108f46b edu:99b182f1f5d6 start:9d685752b416 albums:28710854fa33 blend:a9157bc9fc1e flip:eaca13028990 playlists:d0c542a538e7 inventory:28d2ffb54fd5 crate-shelf:87ef25017a65 end:4de394b72a0c stage-col:42f064588497
+pass · after 360-en-out-reduce · no page error
+pass · after 360-pt-in · the page is pt, with the account, touch · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after 360-pt-in · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 328 px, has 328 px · widest word «Underground» 124.2 px
+pass · after 360-pt-in · the caption stays inside the screen, its button 44 px high and whole · caption 360x132.5 · name column 16..344 (328 px) · button 16..215.8, top 76.5 «♫ Ouça no Apple Music (abre numa nova aba)» · button UNDER the name
+pass · after 360-pt-in · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Começar uma série →» → /start, 44 px · step 521 px
+pass · after 360-pt-in · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver seus álbuns →» → /albums, 44 px · step 679 px
+pass · after 360-pt-in · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Gerar uma playlist →» → /blend, 44 px · step 555 px
+pass · after 360-pt-in · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists, 44 px · step 580 px
+pass · after 360-pt-in · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Abrir o inventário →» → /inventory, 44 px · step 580 px
+pass · after 360-pt-in · in the whole page no text is cut and nothing sticks out sideways · page 360 px wide
+note · after 360-pt-in · page 360 × 5072 px · frame:80eee37fd01c a1:9f8346672578 edu:cc52eadd642e start:01a1f284ce4e albums:c9cfb7e367a5 blend:ad4934d27b81 flip:8ab34bf49f63 playlists:81556655c72e inventory:05e4f5ccf673 crate-shelf:69c2581ba826 end:2d92ec1381c5 stage-col:a09e356da267
+pass · after 360-pt-in · no page error
+pass · after 360-pt-in-reduce · the page is pt, with the account, «reduce motion», touch · {"lang":"pt-BR","in":true,"reduce":true,"touch":1}
+pass · after 360-pt-in-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 328 px, has 328 px · widest word «Underground» 124.2 px
+pass · after 360-pt-in-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 360x132.5 · name column 16..344 (328 px) · button 16..215.8, top 76.5 «♫ Ouça no Apple Music (abre numa nova aba)» · button UNDER the name
+pass · after 360-pt-in-reduce · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Começar uma série →» → /start, 44 px · step 521 px
+pass · after 360-pt-in-reduce · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver seus álbuns →» → /albums, 44 px · step 679 px
+pass · after 360-pt-in-reduce · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Gerar uma playlist →» → /blend, 44 px · step 555 px
+pass · after 360-pt-in-reduce · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists, 44 px · step 580 px
+pass · after 360-pt-in-reduce · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Abrir o inventário →» → /inventory, 44 px · step 580 px
+pass · after 360-pt-in-reduce · in the whole page no text is cut and nothing sticks out sideways · page 360 px wide
+note · after 360-pt-in-reduce · page 360 × 5072 px · frame:a10bc5767243 a1:9f8346672578 edu:cc52eadd642e start:9883e0d0d7d3 albums:3b4dd3b431cb blend:4c36e2e6f37c flip:8ab34bf49f63 playlists:3a15ccefaa1f inventory:01ef418f2c0e crate-shelf:69c2581ba826 end:8a56266a8c35 stage-col:90efd29457e8
+pass · after 360-pt-in-reduce · no page error
+pass · after 360-en-in · the page is en, with the account, touch · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after 360-en-in · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 328 px, has 328 px · widest word «Underground» 124.2 px
+pass · after 360-en-in · the caption stays inside the screen, its button 44 px high and whole · caption 360x132.5 · name column 16..344 (328 px) · button 16..221.9, top 76.5 «♫ Listen on Apple Music (opens in a new tab)» · button UNDER the name
+pass · after 360-en-in · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Start a series →» → /start, 44 px · step 496 px
+pass · after 360-en-in · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your albums →» → /albums, 44 px · step 653 px
+pass · after 360-en-in · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Make a playlist →» → /blend, 44 px · step 580 px
+pass · after 360-en-in · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your playlists →» → /saved-playlists, 44 px · step 555 px
+pass · after 360-en-in · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Open your inventory →» → /inventory, 44 px · step 580 px
+pass · after 360-en-in · in the whole page no text is cut and nothing sticks out sideways · page 360 px wide
+note · after 360-en-in · page 360 × 4944 px · frame:1c3e9e9b7982 a1:7b9bbddaeb85 edu:99b182f1f5d6 start:b7f307cadd6c albums:4ceb020c4fef blend:f79ca97b312a flip:60fa523e1ae0 playlists:041a7f2d1eb4 inventory:47486dad1d14 crate-shelf:1ee37fef43a8 end:f48873d71a70 stage-col:aefbd576d620
+pass · after 360-en-in · no page error
+pass · after 360-en-in-reduce · the page is en, with the account, «reduce motion», touch · {"lang":"en","in":true,"reduce":true,"touch":1}
+pass · after 360-en-in-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 328 px, has 328 px · widest word «Underground» 124.2 px
+pass · after 360-en-in-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 360x132.5 · name column 16..344 (328 px) · button 16..221.9, top 76.5 «♫ Listen on Apple Music (opens in a new tab)» · button UNDER the name
+pass · after 360-en-in-reduce · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Start a series →» → /start, 44 px · step 496 px
+pass · after 360-en-in-reduce · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your albums →» → /albums, 44 px · step 653 px
+pass · after 360-en-in-reduce · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Make a playlist →» → /blend, 44 px · step 580 px
+pass · after 360-en-in-reduce · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your playlists →» → /saved-playlists, 44 px · step 555 px
+pass · after 360-en-in-reduce · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Open your inventory →» → /inventory, 44 px · step 580 px
+pass · after 360-en-in-reduce · in the whole page no text is cut and nothing sticks out sideways · page 360 px wide
+note · after 360-en-in-reduce · page 360 × 4944 px · frame:67bf0320faca a1:7b9bbddaeb85 edu:99b182f1f5d6 start:f9d824861d8a albums:a02ad03c7260 blend:71e13c63847c flip:60fa523e1ae0 playlists:b6c66bd86163 inventory:743b183eb786 crate-shelf:1ee37fef43a8 end:daca7cf24017 stage-col:42f064588497
+pass · after 360-en-in-reduce · no page error
+pass · after 375-pt-out · the page is pt, visitor, touch · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 375-pt-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 131 px, has 131 px · widest word «Underground» 124.2 px
+pass · after 375-pt-out · the caption stays inside the screen, its button 44 px high and whole · caption 375x117.3 · name column 16..147.2 (131.2 px) · button 159.2..359, top 35.2 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 375-pt-out · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 471 px
+pass · after 375-pt-out · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 603 px
+pass · after 375-pt-out · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 375-pt-out · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 375-pt-out · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 375-pt-out · in the whole page no text is cut and nothing sticks out sideways · page 375 px wide
+note · after 375-pt-out · page 375 × 4851 px · frame:24e96b6e1694 a1:6285188166f5 edu:62048cbf1e60 start:8961265cd40c albums:7fc23214b4d1 blend:06be97f6f866 flip:2a14b8704b39 playlists:3473467f14e2 inventory:e87da9aa9a49 crate-shelf:141c553e5259 end:d9584df99b8f stage-col:4ae8cad3cd4e
+pass · after 375-pt-out · no page error
+pass · after 375-pt-out-reduce · the page is pt, visitor, «reduce motion», touch · {"lang":"pt-BR","in":false,"reduce":true,"touch":1}
+pass · after 375-pt-out-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 131 px, has 131 px · widest word «Underground» 124.2 px
+pass · after 375-pt-out-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 375x117.3 · name column 16..147.2 (131.2 px) · button 159.2..359, top 35.2 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 375-pt-out-reduce · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 471 px
+pass · after 375-pt-out-reduce · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 603 px
+pass · after 375-pt-out-reduce · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 375-pt-out-reduce · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 375-pt-out-reduce · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 375-pt-out-reduce · in the whole page no text is cut and nothing sticks out sideways · page 375 px wide
+note · after 375-pt-out-reduce · page 375 × 4851 px · frame:6f3ace6e5ee7 a1:6285188166f5 edu:62048cbf1e60 start:1a2c0f3ee1fb albums:add682d46468 blend:1b58820fcee7 flip:2a14b8704b39 playlists:18a9953b3412 inventory:e06210d53d45 crate-shelf:141c553e5259 end:ff1f33d4443b stage-col:438a04f8d0df
+pass · after 375-pt-out-reduce · no page error
+pass · after 375-en-out · the page is en, visitor, touch · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after 375-en-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 125 px, has 125 px · widest word «Underground» 124.2 px
+pass · after 375-en-out · the caption stays inside the screen, its button 44 px high and whole · caption 375x133.4 · name column 16..141.1 (125.1 px) · button 153.1..359, top 43.2 «♫ Listen on Apple Music (opens in a new tab)» · button BESIDE the name
+pass · after 375-en-out · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 446 px
+pass · after 375-en-out · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 603 px
+pass · after 375-en-out · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 375-en-out · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 375-en-out · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 375-en-out · in the whole page no text is cut and nothing sticks out sideways · page 375 px wide
+note · after 375-en-out · page 375 × 4724 px · frame:5340984ec174 a1:ba8ba668b33d edu:e56feb9f7b7a start:44924eb7b325 albums:866975161096 blend:367744bd6379 flip:6cfba32b3958 playlists:9d8d7cf06b71 inventory:49b05088bb13 crate-shelf:a6d969366860 end:17589c6e24e3 stage-col:ddc8a9ee1ca0
+pass · after 375-en-out · no page error
+pass · after 375-en-out-reduce · the page is en, visitor, «reduce motion», touch · {"lang":"en","in":false,"reduce":true,"touch":1}
+pass · after 375-en-out-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 125 px, has 125 px · widest word «Underground» 124.2 px
+pass · after 375-en-out-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 375x133.4 · name column 16..141.1 (125.1 px) · button 153.1..359, top 43.2 «♫ Listen on Apple Music (opens in a new tab)» · button BESIDE the name
+pass · after 375-en-out-reduce · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 446 px
+pass · after 375-en-out-reduce · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 603 px
+pass · after 375-en-out-reduce · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 375-en-out-reduce · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 375-en-out-reduce · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 375-en-out-reduce · in the whole page no text is cut and nothing sticks out sideways · page 375 px wide
+note · after 375-en-out-reduce · page 375 × 4724 px · frame:da1ad3ab95d1 a1:ba8ba668b33d edu:e56feb9f7b7a start:9c567d80dd59 albums:258356638b65 blend:302430dc4d55 flip:6cfba32b3958 playlists:1fa358aba86b inventory:87a9e1ec1657 crate-shelf:a6d969366860 end:6fd9dde09360 stage-col:5ed59231d7c0
+pass · after 375-en-out-reduce · no page error
+pass · after 375-pt-in · the page is pt, with the account, touch · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after 375-pt-in · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 131 px, has 131 px · widest word «Underground» 124.2 px
+pass · after 375-pt-in · the caption stays inside the screen, its button 44 px high and whole · caption 375x117.3 · name column 16..147.2 (131.2 px) · button 159.2..359, top 35.2 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 375-pt-in · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Começar uma série →» → /start, 44 px · step 521 px
+pass · after 375-pt-in · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver seus álbuns →» → /albums, 44 px · step 653 px
+pass · after 375-pt-in · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Gerar uma playlist →» → /blend, 44 px · step 555 px
+pass · after 375-pt-in · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists, 44 px · step 580 px
+pass · after 375-pt-in · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Abrir o inventário →» → /inventory, 44 px · step 580 px
+pass · after 375-pt-in · in the whole page no text is cut and nothing sticks out sideways · page 375 px wide
+note · after 375-pt-in · page 375 × 5001 px · frame:d6c11a11eb18 a1:90345331e175 edu:62048cbf1e60 start:64cd4554f9b3 albums:c12d69922a33 blend:f0ebbfc1e9a3 flip:a163b5c5295d playlists:fc7c55d829a7 inventory:1c838b0efe4a crate-shelf:72275de251d4 end:40c43dac19b0 stage-col:4ae8cad3cd4e
+pass · after 375-pt-in · no page error
+pass · after 375-pt-in-reduce · the page is pt, with the account, «reduce motion», touch · {"lang":"pt-BR","in":true,"reduce":true,"touch":1}
+pass · after 375-pt-in-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 131 px, has 131 px · widest word «Underground» 124.2 px
+pass · after 375-pt-in-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 375x117.3 · name column 16..147.2 (131.2 px) · button 159.2..359, top 35.2 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 375-pt-in-reduce · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Começar uma série →» → /start, 44 px · step 521 px
+pass · after 375-pt-in-reduce · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver seus álbuns →» → /albums, 44 px · step 653 px
+pass · after 375-pt-in-reduce · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Gerar uma playlist →» → /blend, 44 px · step 555 px
+pass · after 375-pt-in-reduce · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists, 44 px · step 580 px
+pass · after 375-pt-in-reduce · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Abrir o inventário →» → /inventory, 44 px · step 580 px
+pass · after 375-pt-in-reduce · in the whole page no text is cut and nothing sticks out sideways · page 375 px wide
+note · after 375-pt-in-reduce · page 375 × 5001 px · frame:ff9e5f356ef0 a1:90345331e175 edu:62048cbf1e60 start:cc8d102ce39a albums:620d63e7c236 blend:d96083fb50d5 flip:a163b5c5295d playlists:a34845ddf8c7 inventory:152fb88758c1 crate-shelf:72275de251d4 end:fb4d0bb1052a stage-col:438a04f8d0df
+pass · after 375-pt-in-reduce · no page error
+pass · after 375-en-in · the page is en, with the account, touch · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after 375-en-in · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 125 px, has 125 px · widest word «Underground» 124.2 px
+pass · after 375-en-in · the caption stays inside the screen, its button 44 px high and whole · caption 375x133.4 · name column 16..141.1 (125.1 px) · button 153.1..359, top 43.2 «♫ Listen on Apple Music (opens in a new tab)» · button BESIDE the name
+pass · after 375-en-in · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Start a series →» → /start, 44 px · step 496 px
+pass · after 375-en-in · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your albums →» → /albums, 44 px · step 653 px
+pass · after 375-en-in · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Make a playlist →» → /blend, 44 px · step 555 px
+pass · after 375-en-in · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your playlists →» → /saved-playlists, 44 px · step 555 px
+pass · after 375-en-in · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Open your inventory →» → /inventory, 44 px · step 580 px
+pass · after 375-en-in · in the whole page no text is cut and nothing sticks out sideways · page 375 px wide
+note · after 375-en-in · page 375 × 4899 px · frame:e52ab9349560 a1:414e77fce578 edu:e56feb9f7b7a start:d09579122c97 albums:b62f2df91d20 blend:532c25b72ecc flip:43011b3b9d2c playlists:989c0c96a5f8 inventory:2322e98b1b4e crate-shelf:953930376393 end:1d9c6caecd9a stage-col:ddc8a9ee1ca0
+pass · after 375-en-in · no page error
+pass · after 375-en-in-reduce · the page is en, with the account, «reduce motion», touch · {"lang":"en","in":true,"reduce":true,"touch":1}
+pass · after 375-en-in-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 125 px, has 125 px · widest word «Underground» 124.2 px
+pass · after 375-en-in-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 375x133.4 · name column 16..141.1 (125.1 px) · button 153.1..359, top 43.2 «♫ Listen on Apple Music (opens in a new tab)» · button BESIDE the name
+pass · after 375-en-in-reduce · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Start a series →» → /start, 44 px · step 496 px
+pass · after 375-en-in-reduce · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your albums →» → /albums, 44 px · step 653 px
+pass · after 375-en-in-reduce · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Make a playlist →» → /blend, 44 px · step 555 px
+pass · after 375-en-in-reduce · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your playlists →» → /saved-playlists, 44 px · step 555 px
+pass · after 375-en-in-reduce · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Open your inventory →» → /inventory, 44 px · step 580 px
+pass · after 375-en-in-reduce · in the whole page no text is cut and nothing sticks out sideways · page 375 px wide
+note · after 375-en-in-reduce · page 375 × 4899 px · frame:f71a4058f6d8 a1:414e77fce578 edu:e56feb9f7b7a start:45c673a8081f albums:48f19791e5b7 blend:4182d1b5cc7f flip:43011b3b9d2c playlists:da7852c0eff0 inventory:d0e637768321 crate-shelf:953930376393 end:a7ac873d1047 stage-col:5ed59231d7c0
+pass · after 375-en-in-reduce · no page error
+pass · after 390-pt-out · the page is pt, visitor, touch · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 390-pt-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground & / Nico» · needs 146 px, has 146 px · widest word «Underground» 124.2 px
+pass · after 390-pt-out · the caption stays inside the screen, its button 44 px high and whole · caption 390x117.3 · name column 16..162.2 (146.2 px) · button 174.2..374, top 35.2 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 390-pt-out · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 471 px
+pass · after 390-pt-out · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 588 px
+pass · after 390-pt-out · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 390-pt-out · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 390-pt-out · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 390-pt-out · in the whole page no text is cut and nothing sticks out sideways · page 390 px wide
+note · after 390-pt-out · page 390 × 4755 px · frame:c5cc2a74466c a1:56f78f5a13b9 edu:62048cbf1e60 start:ae0a6ee8d344 albums:2bee66f198eb blend:bb1b401756ed flip:fda978d70eb7 playlists:1e70cf486b54 inventory:c2aa332ee417 crate-shelf:57f5cdfc2523 end:68cf72bfb9c6 stage-col:de2a02f43177
+pass · after 390-pt-out · no page error
+pass · after 390-pt-out-reduce · the page is pt, visitor, «reduce motion», touch · {"lang":"pt-BR","in":false,"reduce":true,"touch":1}
+pass · after 390-pt-out-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground & / Nico» · needs 146 px, has 146 px · widest word «Underground» 124.2 px
+pass · after 390-pt-out-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 390x117.3 · name column 16..162.2 (146.2 px) · button 174.2..374, top 35.2 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 390-pt-out-reduce · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 471 px
+pass · after 390-pt-out-reduce · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 588 px
+pass · after 390-pt-out-reduce · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 390-pt-out-reduce · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 390-pt-out-reduce · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 390-pt-out-reduce · in the whole page no text is cut and nothing sticks out sideways · page 390 px wide
+note · after 390-pt-out-reduce · page 390 × 4755 px · frame:2aeb21d66847 a1:56f78f5a13b9 edu:62048cbf1e60 start:332dd079f658 albums:6b33002e8a6e blend:f88558046b77 flip:fda978d70eb7 playlists:e0ae35b1a537 inventory:96a53453be05 crate-shelf:57f5cdfc2523 end:9a693d68f230 stage-col:4a755ab95ae1
+pass · after 390-pt-out-reduce · no page error
+pass · after 390-en-out · the page is en, visitor, touch · {"lang":"en","in":false,"reduce":false,"touch":1}
+pass · after 390-en-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 140 px, has 140 px · widest word «Underground» 124.2 px
+pass · after 390-en-out · the caption stays inside the screen, its button 44 px high and whole · caption 390x133.4 · name column 16..156.1 (140.1 px) · button 168.1..374, top 43.2 «♫ Listen on Apple Music (opens in a new tab)» · button BESIDE the name
+pass · after 390-en-out · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 446 px
+pass · after 390-en-out · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 588 px
+pass · after 390-en-out · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 390-en-out · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 480 px
+pass · after 390-en-out · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 390-en-out · in the whole page no text is cut and nothing sticks out sideways · page 390 px wide
+note · after 390-en-out · page 390 × 4684 px · frame:508060789ed7 a1:53ca8617e9c8 edu:e56feb9f7b7a start:a09bb2834b4d albums:d8780d777dd0 blend:07d0652a2ffb flip:f44ea2089c21 playlists:26865852243d inventory:2a4c3d09598e crate-shelf:41984984d61f end:113594a4d7d3 stage-col:64fb34477b85
+pass · after 390-en-out · no page error
+pass · after 390-en-out-reduce · the page is en, visitor, «reduce motion», touch · {"lang":"en","in":false,"reduce":true,"touch":1}
+pass · after 390-en-out-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 140 px, has 140 px · widest word «Underground» 124.2 px
+pass · after 390-en-out-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 390x133.4 · name column 16..156.1 (140.1 px) · button 168.1..374, top 43.2 «♫ Listen on Apple Music (opens in a new tab)» · button BESIDE the name
+pass · after 390-en-out-reduce · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 446 px
+pass · after 390-en-out-reduce · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 588 px
+pass · after 390-en-out-reduce · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 505 px
+pass · after 390-en-out-reduce · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 480 px
+pass · after 390-en-out-reduce · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 530 px
+pass · after 390-en-out-reduce · in the whole page no text is cut and nothing sticks out sideways · page 390 px wide
+note · after 390-en-out-reduce · page 390 × 4684 px · frame:2f8d16ff8833 a1:53ca8617e9c8 edu:e56feb9f7b7a start:bbd400b78e6c albums:3c317e30a81c blend:a315700fa2e4 flip:f44ea2089c21 playlists:7772d950b1d4 inventory:7c28297ddf2d crate-shelf:41984984d61f end:c46ca969cc2a stage-col:032b1b15ec70
+pass · after 390-en-out-reduce · no page error
+pass · after 390-pt-in · the page is pt, with the account, touch · {"lang":"pt-BR","in":true,"reduce":false,"touch":1}
+pass · after 390-pt-in · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground & / Nico» · needs 146 px, has 146 px · widest word «Underground» 124.2 px
+pass · after 390-pt-in · the caption stays inside the screen, its button 44 px high and whole · caption 390x117.3 · name column 16..162.2 (146.2 px) · button 174.2..374, top 35.2 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 390-pt-in · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Começar uma série →» → /start, 44 px · step 521 px
+pass · after 390-pt-in · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver seus álbuns →» → /albums, 44 px · step 638 px
+pass · after 390-pt-in · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Gerar uma playlist →» → /blend, 44 px · step 555 px
+pass · after 390-pt-in · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists, 44 px · step 555 px
+pass · after 390-pt-in · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Abrir o inventário →» → /inventory, 44 px · step 580 px
+pass · after 390-pt-in · in the whole page no text is cut and nothing sticks out sideways · page 390 px wide
+note · after 390-pt-in · page 390 × 4929 px · frame:ce52af7b213a a1:cb7cc8b6defc edu:62048cbf1e60 start:906ed5f4b2c7 albums:951dcd8279e0 blend:80aae852995a flip:a1ab058ca6e6 playlists:f90767697c33 inventory:d88546e09d13 crate-shelf:e32878f62aef end:9bcc25678bab stage-col:de2a02f43177
+pass · after 390-pt-in · no page error
+pass · after 390-pt-in-reduce · the page is pt, with the account, «reduce motion», touch · {"lang":"pt-BR","in":true,"reduce":true,"touch":1}
+pass · after 390-pt-in-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground & / Nico» · needs 146 px, has 146 px · widest word «Underground» 124.2 px
+pass · after 390-pt-in-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 390x117.3 · name column 16..162.2 (146.2 px) · button 174.2..374, top 35.2 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 390-pt-in-reduce · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Começar uma série →» → /start, 44 px · step 521 px
+pass · after 390-pt-in-reduce · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver seus álbuns →» → /albums, 44 px · step 638 px
+pass · after 390-pt-in-reduce · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Gerar uma playlist →» → /blend, 44 px · step 555 px
+pass · after 390-pt-in-reduce · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists, 44 px · step 555 px
+pass · after 390-pt-in-reduce · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Abrir o inventário →» → /inventory, 44 px · step 580 px
+pass · after 390-pt-in-reduce · in the whole page no text is cut and nothing sticks out sideways · page 390 px wide
+note · after 390-pt-in-reduce · page 390 × 4929 px · frame:99adbaf99e08 a1:cb7cc8b6defc edu:62048cbf1e60 start:9b4d7cc28d9a albums:bf81bf0cfe53 blend:246e15224453 flip:a1ab058ca6e6 playlists:e53f2089307f inventory:7d30344e952e crate-shelf:e32878f62aef end:883b36854eca stage-col:4a755ab95ae1
+pass · after 390-pt-in-reduce · no page error
+pass · after 390-en-in · the page is en, with the account, touch · {"lang":"en","in":true,"reduce":false,"touch":1}
+pass · after 390-en-in · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 140 px, has 140 px · widest word «Underground» 124.2 px
+pass · after 390-en-in · the caption stays inside the screen, its button 44 px high and whole · caption 390x133.4 · name column 16..156.1 (140.1 px) · button 168.1..374, top 43.2 «♫ Listen on Apple Music (opens in a new tab)» · button BESIDE the name
+pass · after 390-en-in · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Start a series →» → /start, 44 px · step 496 px
+pass · after 390-en-in · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your albums →» → /albums, 44 px · step 638 px
+pass · after 390-en-in · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Make a playlist →» → /blend, 44 px · step 555 px
+pass · after 390-en-in · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your playlists →» → /saved-playlists, 44 px · step 530 px
+pass · after 390-en-in · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Open your inventory →» → /inventory, 44 px · step 580 px
+pass · after 390-en-in · in the whole page no text is cut and nothing sticks out sideways · page 390 px wide
+note · after 390-en-in · page 390 × 4858 px · frame:48ccdfd6a550 a1:902113d51e70 edu:e56feb9f7b7a start:54069d1684a4 albums:92a4eb8cd723 blend:12b1e1f164e8 flip:17b8a02e21d7 playlists:4f32e991107d inventory:bdad4a74701a crate-shelf:9f24414bd1b8 end:c6329ea5cfad stage-col:64fb34477b85
+pass · after 390-en-in · no page error
+pass · after 390-en-in-reduce · the page is en, with the account, «reduce motion», touch · {"lang":"en","in":true,"reduce":true,"touch":1}
+pass · after 390-en-in-reduce · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet / Underground / & Nico» · needs 140 px, has 140 px · widest word «Underground» 124.2 px
+pass · after 390-en-in-reduce · the caption stays inside the screen, its button 44 px high and whole · caption 390x133.4 · name column 16..156.1 (140.1 px) · button 168.1..374, top 43.2 «♫ Listen on Apple Music (opens in a new tab)» · button BESIDE the name
+pass · after 390-en-in-reduce · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Start a series →» → /start, 44 px · step 496 px
+pass · after 390-en-in-reduce · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your albums →» → /albums, 44 px · step 638 px
+pass · after 390-en-in-reduce · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Make a playlist →» → /blend, 44 px · step 555 px
+pass · after 390-en-in-reduce · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «See your playlists →» → /saved-playlists, 44 px · step 530 px
+pass · after 390-en-in-reduce · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Open your inventory →» → /inventory, 44 px · step 580 px
+pass · after 390-en-in-reduce · in the whole page no text is cut and nothing sticks out sideways · page 390 px wide
+note · after 390-en-in-reduce · page 390 × 4858 px · frame:5400a22c741a a1:902113d51e70 edu:e56feb9f7b7a start:ebf9c61f51f0 albums:f6aa089f71ec blend:03fd82da794e flip:17b8a02e21d7 playlists:030bd9ec0554 inventory:241aeea8ca37 crate-shelf:9f24414bd1b8 end:7a3bc15798b2 stage-col:032b1b15ec70
+pass · after 390-en-in-reduce · no page error
+pass · after 320-pt-out · the page is pt, visitor, touch · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 320-pt-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & / Nico» · needs 288 px, has 288 px · widest word «Underground» 124.2 px
+pass · after 320-pt-out · the caption stays inside the screen, its button 44 px high and whole · caption 320x152.9 · name column 16..304 (288 px) · button 16..215.8, top 96.8 «♫ Ouça no Apple Music (abre numa nova aba)» · button UNDER the name
+pass · after 320-pt-out · no page error
+pass · after 344-pt-out · the page is pt, visitor, touch · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 344-pt-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 312 px, has 312 px · widest word «Underground» 124.2 px
+pass · after 344-pt-out · the caption stays inside the screen, its button 44 px high and whole · caption 344x132.5 · name column 16..328 (312 px) · button 16..215.8, top 76.5 «♫ Ouça no Apple Music (abre numa nova aba)» · button UNDER the name
+pass · after 344-pt-out · no page error
+pass · after 366-pt-out · the page is pt, visitor, touch · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 366-pt-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 334 px, has 334 px · widest word «Underground» 124.2 px
+pass · after 366-pt-out · the caption stays inside the screen, its button 44 px high and whole · caption 366x132.5 · name column 16..350 (334 px) · button 16..215.8, top 76.5 «♫ Ouça no Apple Music (abre numa nova aba)» · button UNDER the name
+pass · after 366-pt-out · no page error
+pass · after 367-pt-out · the page is pt, visitor, touch · {"lang":"pt-BR","in":false,"reduce":false,"touch":1}
+pass · after 367-pt-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 335 px, has 335 px · widest word «Underground» 124.2 px
+pass · after 367-pt-out · the caption stays inside the screen, its button 44 px high and whole · caption 367x132.5 · name column 16..351 (335 px) · button 16..215.8, top 76.5 «♫ Ouça no Apple Music (abre numa nova aba)» · button UNDER the name
+pass · after 367-pt-out · no page error
+pass · after 1280-pt-out · the page is pt, visitor, computer · {"lang":"pt-BR","in":false,"reduce":false,"touch":0}
+pass · after 1280-pt-out · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 289 px, has 289 px · widest word «Underground» 124.2 px
+pass · after 1280-pt-out · the caption stays inside the screen, its button 44 px high and whole · caption 696.8x76.5 · name column 567.2..856.6 (289.4 px) · button 1064.2..1264, top 14.8 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 1280-pt-out · UAT-357 · step «start»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 569 px
+pass · after 1280-pt-out · UAT-357 · step «albums»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 662 px
+pass · after 1280-pt-out · UAT-357 · step «blend»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 569 px
+pass · after 1280-pt-out · UAT-357 · step «playlists»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 569 px
+pass · after 1280-pt-out · UAT-357 · step «inventory»: label, title, text, then the illustration, as seen and as read · seen label > title > text > art · step 613 px
+pass · after 1280-pt-out · in the whole page no text is cut and nothing sticks out sideways · page 1280 px wide
+note · after 1280-pt-out · page 1280 × 4578 px · frame:3fb04d7987c6 a1:43bbd1b67ef1 edu:abd27d55a47c start:12d9f8efc5fb albums:118d872c4755 blend:b8e238327a40 flip:73b81d9a7d42 playlists:29828eb60ce1 inventory:5604d8062e25 end:1aaf05d28691 stage-col:9af3ec300c37
+pass · after 1280-pt-out · no page error
+pass · after 1280-pt-in · the page is pt, with the account, computer · {"lang":"pt-BR","in":true,"reduce":false,"touch":0}
+pass · after 1280-pt-in · UAT-356 · the caption's album name is whole: no word cut, no «…», every word on one line · «The Velvet Underground & Nico» · needs 289 px, has 289 px · widest word «Underground» 124.2 px
+pass · after 1280-pt-in · the caption stays inside the screen, its button 44 px high and whole · caption 696.8x76.5 · name column 567.2..856.6 (289.4 px) · button 1064.2..1264, top 14.8 «♫ Ouça no Apple Music (abre numa nova aba)» · button BESIDE the name
+pass · after 1280-pt-in · UAT-357 · step «start»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Começar uma série →» → /start, 44 px · step 619 px
+pass · after 1280-pt-in · UAT-357 · step «albums»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver seus álbuns →» → /albums, 44 px · step 712 px
+pass · after 1280-pt-in · UAT-357 · step «blend»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Gerar uma playlist →» → /blend, 44 px · step 619 px
+pass · after 1280-pt-in · UAT-357 · step «playlists»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Ver suas playlists →» → /saved-playlists, 44 px · step 619 px
+pass · after 1280-pt-in · UAT-357 · step «inventory»: label, title, text, link, then the illustration, as seen and as read · seen label > title > text > link > art · «Abrir o inventário →» → /inventory, 44 px · step 663 px
+pass · after 1280-pt-in · in the whole page no text is cut and nothing sticks out sideways · page 1280 px wide
+note · after 1280-pt-in · page 1280 × 4828 px · frame:3b7aba4de2ed a1:95cf0fe8e541 edu:abd27d55a47c start:9002c6d12db2 albums:013bab621b05 blend:0e9a35b7d241 flip:371543a3d9f2 playlists:057d00b19f78 inventory:1641e31590d5 end:75a6991b0c97 stage-col:11eb97e2a058
+pass · after 1280-pt-in · no page error
+after: 276 pass, 0 fail · aborted (hosts and schemes): cdn.jsdelivr.net, firestore.googleapis.com

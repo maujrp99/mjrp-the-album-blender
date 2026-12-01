@@ -153,7 +153,8 @@ footer p a{color:#d6d6dc;display:inline-block;padding:12px 0;margin:-12px 0}
   .stage{position:relative;top:0;height:auto;min-height:0}
   .scene{height:330px;flex:none}
   .stage-col{margin:0 calc(-1 * var(--gutter))}
-  .caption{padding:8px var(--gutter) 12px}
+  .caption{padding:8px var(--gutter) 12px;flex-wrap:wrap}
+  .caption .who{flex:1 1 0;min-width:min-content;max-width:100%} /* UAT-356: never narrower than its longest word; when the word and the button do not fit side by side, the button goes under the name */
   .credit-tag{left:var(--gutter)}
   .caption .who b{white-space:normal}
   .b2-fire{display:block;position:relative;height:120px;margin:8px calc(-1 * var(--gutter)) -44px;overflow:hidden}
@@ -414,9 +415,9 @@ html:not(.moving) .v4-motif *,html:not(.moving) .v4-motif *::before{animation-pl
   .shelf{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:14px;width:max-content;margin:0;padding:6px var(--gutter) 8px;list-style:none} /* a grid of fixed columns: its width is the same in every engine (as a flex row WebKit made it 438 px longer than its albums) */
   .al{position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;scroll-snap-align:start} /* relative: the button's screen-reader text stays inside the row, or it would make the page wider */
   .al img{display:block;width:150px;height:150px;border-radius:3px;box-shadow:0 12px 26px rgba(0,0,0,.6)}
-  .al b{font:700 14px/1.25 var(--display);color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:35px}
+  .al b{font:700 14px/1.25 var(--display);color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:35px} /* UAT-355: three lines at most (two cut «The Velvet Underground & Nico») */
   .al-by{font-size:13px;line-height:1.3;color:var(--muted)}
-  .al .am{box-sizing:border-box;width:100%;justify-content:center;gap:4px;padding:0 2px;font-size:12px;letter-spacing:-.03em}
+  .al .am{box-sizing:border-box;width:100%;justify-content:center;gap:4px;margin-top:auto;padding:0 2px;font-size:12px;letter-spacing:-.03em}
   .al .am .mk{flex:none;width:14px;height:14px;border-radius:4px;font-size:9px}
   .sw-ctl{display:flex;justify-content:flex-end;gap:12px;margin-top:10px}
   .sw-ctl button{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:22px;border:1px solid rgba(255,255,255,.28);background:rgba(10,10,12,.6);color:#d6d6dc;cursor:pointer;padding:0}
@@ -483,6 +484,7 @@ html:not(.moving) .v4-motif *,html:not(.moving) .v4-motif *::before{animation-pl
     <p class="kicker" data-i18n="k.albums" data-num></p>
     <h3 class="t" id="t-albums" data-i18n="t.albums"></h3>
     <p data-i18n="p.albums"></p>
+    <a class="door only-in" href="/albums"><span data-i18n="d.albums"></span> <span aria-hidden="true">→</span></a>
     <div class="ranked rank-real" data-v4-card role="group" aria-label="" data-i18n-aria="r.aria">
       <div class="tag"><span data-i18n="r.tag"></span><b>The Velvet Underground &amp; Nico · 1967</b></div>
       <ol>
@@ -494,7 +496,6 @@ html:not(.moving) .v4-motif *,html:not(.moving) .v4-motif *::before{animation-pl
       <p class="more-tracks" data-i18n="r.more"></p>
       <p class="note" data-i18n="r.note"></p>
     </div>
-    <a class="door only-in" href="/albums"><span data-i18n="d.albums"></span> <span aria-hidden="true">→</span></a>
   </section>
 
   <section class="step" id="blend" data-track="blend" aria-labelledby="t-blend">

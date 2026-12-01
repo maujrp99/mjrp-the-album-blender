@@ -1,0 +1,60 @@
+
+ FAIL  test/splash/splash.test.js > the CSS crate > while the crate moves, no two records pass through each other; the cover that comes down stays in front (UAT-354)
+AssertionError: expected [ …(16) ] to deeply equal []
+
+- Expected
++ Received
+
+- Array []
++ Array [
++   "start -> blend (14 records): records 2 and 3 from 60 to 256 ms",
++   "albums -> start (14 records): records 0 and 1 from 44 to 312 ms",
++   "albums -> blend (14 records): records 0 and 1 from 44 to 312 ms",
++   "inventory -> playlists (14 records): records 11 and 12 from 48 to 288 ms",
++   "start -> blend (15 records): records 2 and 3 from 60 to 256 ms",
++   "albums -> start (15 records): records 0 and 1 from 44 to 312 ms",
++   "albums -> blend (15 records): records 0 and 1 from 44 to 312 ms",
++   "inventory -> playlists (15 records): records 12 and 13 from 48 to 288 ms",
++   "start -> blend (12 records): records 2 and 3 from 60 to 256 ms",
++   "albums -> start (12 records): records 0 and 1 from 44 to 312 ms",
++   "albums -> blend (12 records): records 0 and 1 from 44 to 312 ms",
++   "inventory -> playlists (12 records): records 9 and 10 from 48 to 288 ms",
++   "start -> blend (20 records): records 2 and 3 from 60 to 256 ms",
++   "albums -> start (20 records): records 0 and 1 from 44 to 312 ms",
++   "albums -> blend (20 records): records 0 and 1 from 44 to 312 ms",
++   "inventory -> playlists (20 records): records 17 and 18 from 48 to 288 ms",
++ ]
+
+ ❯ test/splash/splash.test.js:313:21
+    311|         expect(comingDown).toBeGreaterThan(0)
+    312|         expect(tipping).toBeGreaterThan(0)
+    313|         expect(met).toEqual([])
+       |                     ^
+    314|     })
+    315| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/splash/splash.test.js > the page wired > when a lifted cover comes down, the records that tip forward behind it wait and the cover does not; standing again they wait no more (UAT-354)
+AssertionError: record 1: expected '' to be '0ms,0s' // Object.is equality
+
+- Expected
++ Received
+
+- 0ms,0s
+
+ ❯ test/splash/splash.test.js:542:71
+    540|         read('blend') // record 5 is lifted; 0 comes down, 1 to 4 tip …
+    541|         expect(delay(0)).toBe('')
+    542|         for (const i of [1, 2, 3, 4]) expect(delay(i), `record ${i}`).…
+       |                                                                       ^
+    543|         expect(delay(5)).toBe(`${CSS_LIFT_WAIT}ms,0s`)
+    544|         expect(delay(6)).toBe('')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 34 passed (36)
+   Start at  01:32:47
+   Duration  3.47s (transform 241ms, setup 256ms, collect 102ms, tests 2.04s, environment 772ms, prepare 147ms)
+

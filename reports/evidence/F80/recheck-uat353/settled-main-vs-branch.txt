@@ -1,0 +1,12 @@
+nogl-1280: 8/8 stories with every record in the same place, pose and stacking on main and on the branch (transform, z-index, drawn box to 0.1 px) · painted pictures: 208 px different in all
+nogl-1440: 8/8 stories with every record in the same place, pose and stacking on main and on the branch (transform, z-index, drawn box to 0.1 px) · painted pictures: 243 px different in all
+reduce-1280: 8/8 stories with every record in the same place, pose and stacking on main and on the branch (transform, z-index, drawn box to 0.1 px) · painted pictures: 0 px different in all
+reduce-1440: 8/8 stories with every record in the same place, pose and stacking on main and on the branch (transform, z-index, drawn box to 0.1 px) · painted pictures: 0 px different in all
+nogl-390: 8/8 stories with every record in the same place, pose and stacking on main and on the branch (transform, z-index, drawn box to 0.1 px) · painted pictures: 1104 px different in all
+reduce-390: 8/8 stories with every record in the same place, pose and stacking on main and on the branch (transform, z-index, drawn box to 0.1 px) · painted pictures: 1098 px different in all
+nogl-1280: of 1418038 px painted as crate (records and board, 8 stories), 0 differ between main and the branch
+nogl-1440: of 1469392 px painted as crate (records and board, 8 stories), 0 differ between main and the branch
+reduce-1280: of 1418038 px painted as crate (records and board, 8 stories), 0 differ between main and the branch
+reduce-1440: of 1469392 px painted as crate (records and board, 8 stories), 0 differ between main and the branch
+nogl-390: of 49870 px painted as crate (records and board, 8 stories), 0 differ between main and the branch
+reduce-390: of 49870 px painted as crate (records and board, 8 stories), 0 differ between main and the branch

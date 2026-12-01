@@ -3,10 +3,217 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 03:38] review — F96 · independent visual recheck of the fixes of UAT-356 and UAT-357: pass, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** claude/f80-fix-uat-354
+
+- **Verdict `pass`** (`reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat357.md`), by the judge that did not write the fixes, on the built sites of this branch (84d88b8) and of the commit before the fix (cdc0208, the parent of bd6c842), built from clean exports through the machine queue with the real covers (`VITE_SPLASH_COVERS=real`). Measures and scripts of its own in `reports/evidence/F96/recheck-uat357/`; 590 checks a side: before 505 pass and 85 fail (all UAT-356 and UAT-357), on the branch 590 pass, 0 fail.
+- **UAT-356 holds:** on the phone (Chromium with touch, 320, 360, 375 and 390 wide, visitor and account, Portuguese and English, motion on and «reduce motion», and the caption alone from 300 to 400 px, 2 by 2) the album's name in the crate's caption is whole at every width, no word split, no «…»; at 360 the name is on one line and the button under it, at 320 on two lines. Before, it was cut from 300 to 366 px in Portuguese and up to 370 px in English.
+- **UAT-357 holds:** with the account, the five steps read and are seen as label, title, text, link, illustration; the link of «Álbuns» is 20 px under the text and 20 px over the card, as in the other four. Both rows got `recheck independente`.
+- **Unchanged, as asked:** at 375 and 390 the visitor's page is the same element by element; on the computer (1280 and 1440) the visitor's page is the same element by element, and with the account only the step «Álbuns» changes (the link above the card, 12 px over it), the step and the page as tall as before. It reads like the other four steps.
+- **No new issue.** For the record: at 368 px (Portuguese) and 374 px (English) the button now goes under a name that used to fit beside it, nothing cut either way.
+- **Not checked:** a real Safari, a real Android, Firefox; the crate the owner published (production Firestore is aborted); the 3D crate on the computer (its library was aborted on both sides, the CSS crate was seen); the project's visual sensor did not run. The `verdict: running` report was not committed at the start: the request forbade writing in the worktree for the first 15 minutes.
+- Tests of the fixes: 45 pass on the branch export, through the machine queue. About 740 s, over the skill's ceiling; who asked decides whether it stands.
+
+## [2026-12-01 03:22] session — save: F96, the two phone defects of the judge's recheck fixed (UAT-356, UAT-357), ready for the integrator
+
+**Branch:** claude/f80-fix-uat-354
+Branch: claude/f80-fix-uat-354
+Session: claude-code:claude/f80-fix-uat-354 (agent-ac4ca84645b2fdf0c, subagente do orquestrador do V0)
+
+### Executive Summary
+On the branch `claude/f80-fix-uat-354`, the two P2 the judge opened in its recheck of UAT-354 and UAT-355 are fixed: on a phone narrower than 368 px the crate's caption no longer cuts the album's name inside a word (UAT-356), and with the account the link of the step «Álbuns» comes before the illustration, as in the other four steps (UAT-357). Red tests first, the fix in `public/splash.html` only, the proof on the built site. Nothing was merged into main, pushed or deployed.
+
+### Decisions
+- The owner (2026-12-01, before he slept): «conserte tudo e coloque em staging, verifique na versao mobile».
+- Decided by the agent, revisable: on a narrow phone the button «Ouça no Apple Music» goes under the album's name instead of the name getting a smaller letter (03:21).
+- Decided by the agent, revisable: the link of «Álbuns» is moved in the page itself, so with the account the computer shows it above the card too; no CSS `order` (03:21).
+
+### Next Session
+1. The integrator: an independent recheck of UAT-356 and UAT-357 (agent track), then this branch into main and onto the staging preview he asked for.
+2. The owner, on a real phone: the caption at 360 px on an Android phone, and the step «Álbuns» with his account.
+
+### Key Data
+- Commits: bd6c842 (the two fixes, their tests, the proof), 753b239 (the issue rows), and this entry's.
+- Tests: the whole suite 494 files, 6821 passed, 1 skipped; typecheck 0; eslint 0.
+- Browser, built site with the real covers, Chromium with touch at 360 × 780, 375 × 812 and 390 × 844 (visitor and account, Portuguese and English, motion and «reduce motion»), the caption also at 320, 344, 366 and 367, and the computer at 1280: before 244 pass, 32 fail; after 276 pass, 0 fail. The judge's phone script on the fixed build: 516 pass, 0 fail. At 375 and 390 the caption is identical; for a visitor the whole page is identical at 375, 390 and 1280; with the account only the step «Álbuns» differs.
+- Weight (`node scripts/publication-budget.mjs`): main script 208,525 B (ceiling 208,675 B), after the first screen 286,111 B, sum 494,636 B (cap 494,786 B): inside the budget with the 150 B of margin, the same as before; `scripts/bundle-budget.json` not changed.
+- A hook refused two commands, neither a commit: an `rm` of a scratch folder («deletion-guard: `rm` recusado — não consegui resolver o alvo `$S/out`»; nothing was deleted, another folder was used) and `doctor.py` outside the queue («machine-load-guard: «doctor» é suíte pesada e a máquina roda uma por vez (regra 44)»; it was run through the queue). Nothing was bypassed.
+- `doctor.py` red with the same 8 errors as before, none about this branch's files. `MEMORY.md` `## Now` not written here: it is the integrator's.
+- Not checked: a real Safari, a real Android phone, the crate the owner published (production Firestore aborted in every proof), the computer's 3D crate (its library's host aborted at 1280).
+- No server left running; the built folders and the single pictures are in the session's scratch folder, not in the repository.
+
+## [2026-12-01 03:21] step — F96 · UAT-356 and UAT-357 set fixed in the issue log
+
+**Branch:** claude/f80-fix-uat-354
+
+- `docs/specs/uat.md`: UAT-356 and UAT-357 go from `fixing (F96)` to `fixed (F96: bd6c842 · the test · the evidence)`, each with what was measured before and after, what was decided by the agent (the button under the name on a narrow phone; on the computer, with the account, the link of «Álbuns» also above the card) and what was not checked (a real Safari, a real Android phone, the crate the owner published). Agent track: an independent recheck closes them.
+
+## [2026-12-01 03:21] step — F96 · on a narrow phone the crate's caption no longer cuts the album's name, and the link of «Álbuns» comes before the illustration (UAT-356, UAT-357)
+
+**Branch:** claude/f80-fix-uat-354
+
+The owner (2026-12-01): «conserte tudo e coloque em staging, verifique na versao mobile». The two P2 the judge opened in its recheck of UAT-354 and UAT-355.
+
+- **UAT-356, the fix (`public/splash.html`, the phone's rules of the caption):** the name's column is never narrower than its longest word (`.caption .who{flex:1 1 0;min-width:min-content;max-width:100%}`) and the caption may take two lines (`flex-wrap:wrap`): when the longest word and the button do not fit side by side, the button goes under the name, at the left. At 344, 360, 366 and 367 px wide the caption reads «The Velvet Underground & Nico» on one line (at 320, «The Velvet Underground & / Nico») with «Ouça no Apple Music» under it; the caption is 1 px lower at 320, 344 and 360 (at 360, 133.4 → 132.5 px) and 15 px higher at 366 and 367. At 375 and 390 nothing changes: the name beside the button, in the same three lines. The names break between words only; no word is split. Decided by the agent, revisable: the button under the name on a narrow phone, instead of a smaller letter. A single word wider than the whole caption (a crate the owner publishes) still ends in «…».
+- **UAT-357, the fix (`public/splash.html`):** in the step «Álbuns» the link (`a.door`) is written before the ranking card, as in the other four steps; no CSS `order`. Decided by the agent, revisable: the page is one for the phone and the computer, so with the account the computer also shows «Ver seus álbuns →» above the card in «Álbuns» (the page is as high as before, 4828 px at 1280); for a visitor the computer is the same, element by element.
+- **Red first:** `test/splash/creditWrapsOnThePhone.test.js` › «the album's name in the crate's caption on the phone (UAT-356)» (two tests red) and `test/splash/splash.test.js` › «in each story the link of the story (for who has the account) comes before the illustration, and the illustration closes the story (UAT-357, UAT-298)» (red): `reports/evidence/F96/uat356-uat357/red-unit-before-the-fix.txt`, 3 failed, 42 passed; green with the fix.
+- **Browser, the built sites with the real covers** (`reports/evidence/F96/uat356-uat357/proof.mjs`, before = this branch at cdc0208; Chromium as a phone with touch at 360 × 780, 375 × 812 and 390 × 844, visitor and account, Portuguese and English, motion on and «reduce motion», 24 cases; the caption alone at 320, 344, 366 and 367; the computer at 1280 × 800, visitor and account): before 244 pass, 32 fail (the name cut in the 8 cases at 360 and at 320, 344 and 366; the link under the card in the 12 phone cases with the account and at 1280); after 276 pass, 0 fail (`results-before.txt`, `results-after.txt`). Every shown element, place and size, before against after (`before-vs-after-layout.txt`): at 375 and 390 the caption identical and, for a visitor, the whole page identical; with the account only the step «Álbuns» differs; at 1280 the same. Pictures: `before-after-*.jpg`.
+- **The judge's own phone script** (`reports/evidence/F80/recheck-uat354/phone354.mjs`) on the fixed build: 516 pass, 0 fail (`judge-phone-script-after.txt`).
+- **Checks:** the whole suite 494 files, 6821 passed, 1 skipped; typecheck 0; eslint 0; `node scripts/publication-budget.mjs`: main script 208,525 B (ceiling 208,675 B), after the first screen 286,111 B, sum 494,636 B (cap 494,786 B), inside the budget with the 150 B of margin, the same numbers as before; `scripts/bundle-budget.json` not changed.
+- **Not checked:** a real Safari and a real Android phone (Chromium with touch only); the crate the owner published (the page's request to production Firestore is aborted, so the fixed set of 15 albums is what was seen, and the caption that keeps its room, `holdCaption`, was not seen with another crate); the computer's 3D crate (the 3D library's host was aborted at 1280, the CSS crate was drawn). No link was opened; no Apple Music or Spotify page was asked for.
+
+## [2026-12-01 02:52] review — F80, F96 · independent visual recheck of the fixes of UAT-354 and UAT-355: pass, 0 P0 · 0 P1 · 2 P2
+
+**Branch:** claude/f80-fix-uat-354
+
+- **Verdict `pass`** (`reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat354.md`), by the judge that did not write the fixes, on the built sites of main (ecec286) and of this branch (c76829c), built from clean exports through the machine queue. Measures and scripts of its own in `reports/evidence/F80/recheck-uat354/`.
+- **UAT-354 holds:** in the CSS crate no record standing further back covers a moving record, at any of 32 held instants of the 14 moves (and of the 4 through the real «Vire o lado»), at 1280 and 1440, nor at 41 finer instants from 80 to 160 ms; on main up to 58.2% (1280) and 52.7% (1440) of the cover that comes down. UAT-353 still 0%. The settled crate is main's, pixel for pixel; «reduce motion» waits for nothing; the 3D crate's built file is main's.
+- **UAT-355 holds:** on the phone (Chromium with touch, 390, 375 and 360 wide, Portuguese and English, with and without the account) the 15 names of the row are whole, the 15 buttons in one line at the cards' foot; the row is 17.5 px taller. Both rows got `recheck independente`.
+- **Two P2 opened, both already on main, neither from this branch** (owner F96): **UAT-356** (under 367 px wide the crate's caption cuts the album's name, «Undergrou…») and **UAT-357** (with the account, the link of the step «Álbuns» comes after the illustration, unlike the other four steps and UAT-298).
+- **For the owner's eye, no issue:** from «Abertura» to «Criar» and from «Fim» to «Inventário» nothing moves in the crate for the first 90 ms (every record of the move waits); judged by held frames, not by the animation running at 60 frames a second.
+- **Not checked:** a real Safari, Firefox, a Chrome with a real graphics card; WebKit was not used (Playwright's draws no CSS 3D); the crate the owner published (production Firestore is aborted). The phone rows UAT-285 to UAT-301 were spot-checked and hold, none closed: they are the owner's.
+- Tests of the fixes: 40 pass on the branch export, through the machine queue. About 1150 s, over the skill's ceiling; who asked decides whether it stands.
+
+## [2026-12-01 02:47] review — F80, F96 · the independent visual recheck of the fixes of UAT-354 and UAT-355 started
+
+**Branch:** claude/f80-fix-uat-354
+
+The judge that did not write the fixes started the recheck of UAT-354 (the CSS crate of the entry page, the record behind crossing the cover that comes down) and of UAT-355 (the phone's row of albums), with the phone and the rows set `fixed` on this branch, on the built sites of main and of this branch. Report, `verdict: running` until the verdict: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat354.md`.
+
+## [2026-12-01 02:27] session — save: F80 and F96, the entry page's fixes ready for the integrator: UAT-354 and UAT-355 fixed, the phone checked, 16 phone rows set fixed
+
+**Branch:** claude/f80-fix-uat-354
+Branch: claude/f80-fix-uat-354
+Session: claude-code:claude/f80-fix-uat-354 (agent-ac4ca84645b2fdf0c, subagente do orquestrador do V0)
+
+### Executive Summary
+The branch `claude/f80-fix-uat-354`, cut from `claude/f80-fix-uat-353` and merged with it again (the judge's recheck of UAT-353, pass), fixes UAT-354 (in the CSS crate the record behind no longer passes over the cover that comes down) and UAT-355 (on the phone the row of albums no longer cuts «The Velvet Underground & Nico»), found in the phone check the owner asked for. The phone was checked on the built site: 22 cases, 704 checks, 0 fail. Sixteen phone rows that were `open` and already built are now `fixed`, each with its commit, its test and today's evidence. Nothing was merged into main, pushed or deployed.
+
+### Decisions
+- The owner (2026-12-01, before he slept): «conserte tudo e coloque em staging, verifique na versao mobile, pq tinha defeito tb».
+- Decided by the agent, revisable: a record that tips forward out of the row waits 100 ms, the middle of the range that works (40 to 160 ms) (02:14).
+- Decided by the agent, revisable: an album's name in the phone's row takes up to three lines instead of two, the buttons at the foot of the cards; the row is about 17 px higher (02:26).
+- Decided by the agent: the scene cutting the top of the back covers and the covers passing under the pause icon, on the phone's turned crate, are left as they are: they are in the opening he approved in F96 (02:26).
+
+### Next Session
+1. The integrator: an independent recheck of UAT-354 and UAT-355 (agent track), then this branch into main and onto the staging preview he asked for.
+2. The owner, on his iPhone: the crate's diagonal in a real Safari (UAT-293, UAT-297), the finger on the row and Safari's edge gesture (UAT-299), the tones of orange (UAT-298); his OK closes the 16 rows.
+3. Not covered by the fix of UAT-354: a move interrupted by the next one (a fast scroll through several stories).
+
+### Key Data
+- Commits: 7b9c751 (UAT-354: the fix, its tests, the proof), d168da0 (UAT-355: the fix and its tests), 4e870da (the issue rows, TASK-19, the phone check), ce423d8 (the merge of `claude/f80-fix-uat-353` at 26a3679; one conflict, in `docs/specs/uat.md`: the judge's row of UAT-353 kept, the judge's added line of evidence in UAT-354 kept with this branch's status), and this entry's.
+- A hook refused one commit, of d168da0, once: «commit bloqueado (raiz): a entrada `## [2026-12-01 02:44] step — F96 · on the phone the row of a` tem a hora 2026-12-01 02:44, depois de agora (2026-12-01 02:25, America/Sao_Paulo)». The entry's hour had been estimated; it was put at the clock's and the commit passed. Nothing was bypassed.
+- Tests: the whole suite 494 files, 6816 passed, 1 skipped (before the merge of the judge's documents; after it, `test/splash/` and `test/scripts/publicationBudget.test.js`, 18 files, 278 passed); typecheck 0; eslint 0.
+- Browser, built site: UAT-354, Chromium 1280 and 1440, 9 moves × 20 held instants: up to 54.9% of the descending cover behind a record before, 0.0% after; the rising covers of UAT-353 0.0% before and after. The phone: 22 cases, 704 pass, 0 fail (before: 8 fails, all UAT-355).
+- Weight (`node scripts/publication-budget.mjs`): main script 208,525 B (ceiling 208,675 B), after the first screen 286,111 B, sum 494,636 B (cap 494,786 B): inside the budget with the 150 B of margin, the same as before; `scripts/bundle-budget.json` not changed.
+- `MEMORY.md` `## Now` not written here: it is the integrator's. `doctor.py` red with the same 8 errors as on main, none about this branch's files.
+- No server left running; the built folders and the pictures taken on the way are in the session's scratch folder, not in the repository.
+
+## [2026-12-01 02:26] step — F80, F96 · the entry page checked on the phone; UAT-354 and UAT-355 set fixed; 16 phone rows that were already built set fixed
+
+**Branch:** claude/f80-fix-uat-354
+
+The owner (2026-12-01): «conserte tudo e coloque em staging, verifique na versao mobile, pq tinha defeito tb».
+
+- **The phone check, on the built site of this branch** (`reports/evidence/F80/phone-check/phone.mjs`, `results-after.txt`): Chromium as a phone with touch and WebKit as an iPhone, at 390 × 844 and 375 × 812, motion on and «reduce motion», with and without `?nogl` (16 cases, visitor, Portuguese), plus signed in (Portuguese and English) at 390 and a visitor in English at 375 on each engine: 22 cases, 704 checks pass, 0 fail. In every case: no page error; the 3D library never asked for; the opening with no big button and no orange line; the CSS crate shown on its diagonal, its covers loaded, no record lifted or leaning, and no story moves it (so no record crosses another cover on the phone); the caption whole (album, year, the 44 px button); at each of the nine stops of the page the page is exactly as wide as the screen, nothing sticks out sideways, every text is 12 px or more and none is cut; each step is label, title, text, then one illustration; the bottom bar fixed at the foot, its five stops 44 px or more, no label over the bars nor over another, the footer clear of it; the row «Na caixa do The Album Blender» with its 15 albums, names whole, buttons to the albums' own pages, the two arrows; and the other language, switched by a tap. In Chromium the finger (the browser's own touch input): sideways over the row moves the row and not the page, up over the row scrolls the page without changing album, sideways over a story does not push the page, up over a story scrolls it.
+- **One defect found and fixed:** UAT-355 (the row cut «The Velvet Underground & Nico»), commit d168da0. Before (`claude/f80-fix-uat-353`, `results-before-390-pt-out.txt`): 8 of 8 cases fail on it and on nothing else (248 pass); after: none. `before-after-390-the-row-of-albums.jpg`.
+- **Looked at and left as they are** (the same in the approved opening of F96, `reports/evidence/F96/chromium-390-pt-out-1-landing.jpg`): the scene cuts the top of the covers at the back of the turned crate, and the last covers of the row pass under the pause icon.
+- **UAT-354** `fixed (F80: 7b9c751 · …)`, agent track: an independent recheck closes it. F80's TASK-19 written.
+- **Rows that were `open` and are built** (each checked on the built site today, each now `fixed` with its commit, its test and this evidence): UAT-285, 286, 287, 288, 290, 291, 292, 294, 295, 296 (the fixes of 2026-11-23, on main since the merges of that day) and UAT-293, 297, 298, 299, 300, 301 (F96, 0991eda and its follow-ups). The «OK do humano» of each stays empty: it is his.
+- **Not checked, and said in the rows:** a real Safari. The test WebKit draws no CSS depth (a minimal page, headless and with a window), so the crate's diagonal on the phone (UAT-293, UAT-297) and the crossing of UAT-354 were seen in Chromium only; the real finger and Safari's edge gesture (UAT-299) and the tone of the orange on the device (UAT-298) are his iPhone's. The crate the owner published was not read: the page's request to production Firestore is aborted in every proof, so the fixed set of 15 albums is what was seen.
+- No link was opened and no Apple Music or Spotify page was asked for (the covers come from the image host the page names); the only host aborted was `firestore.googleapis.com`.
+
+## [2026-12-01 02:26] step — F96 · on the phone the row of albums no longer cuts «The Velvet Underground & Nico» (UAT-355)
+
+**Branch:** claude/f80-fix-uat-354
+
+- **Seen in the phone check** the owner asked for (2026-12-01: «verifique na versao mobile, pq tinha defeito tb»): in the row «Na caixa do The Album Blender» an album's name was cut after two lines, and the first album of the row read «The Velvet Underground &…», in Chromium and in WebKit, at 390 and 375. Opened as UAT-355 (P2).
+- **The fix (`public/splash.html`, the phone's rules of the row):** the name takes up to three lines (`.al b`, `-webkit-line-clamp:3`; two lines are still kept for a short name) and each button goes to the foot of its card (`.al .am`, `margin-top:auto`), so the 15 buttons stay in one line. The row is about 17 px higher. Decided by the agent, revisable: the two-line cut was the F96 drawing; a name of more than three lines (a crate the owner publishes) still ends in «…».
+- **Red first:** `test/splash/creditWrapsOnThePhone.test.js`, two tests red before the fix (`reports/evidence/F80/phone-check/red-unit-uat355-before-the-fix.txt`), green after.
+- The browser proof is in the next entry, with the whole phone check.
+
+## [2026-12-01 02:14] step — F80 · UAT-354 fixed: in the CSS crate the record behind no longer passes over the cover that comes down
+
+**Branch:** claude/f80-fix-uat-354
+
+- **The defect (UAT-354, the mirror of UAT-353):** in the entry page's CSS crate (`?nogl`, motion on), the cover a story had lifted comes down to lean in front of the row, and the record that stood behind it tips forward to lean behind it at the same instant: that record's plane passed through the descending cover («Álbuns» → «Criar», «Álbuns» → «Blend», «Inventário» → «Playlists»).
+- **The fix (`public/splash/splash.js`):** a record that tips forward out of the standing row waits 100 ms before it moves (`CSS_TIP_WAIT`); the cover that comes down does not wait, and the record being lifted keeps its 90 ms (`CSS_LIFT_WAIT`, UAT-353). The layout now knows where each record comes from: `cssCrateLayout(track, count, sideB, from)`, and the page keeps the track the crate shows. The poses themselves are the same, string for string, so the settled crate did not change (the tests of UAT-237, UAT-351 and UAT-352 are untouched and green). Decided by the agent, revisable: 100 ms, the middle of the range that works (40 to 160 ms, `reports/evidence/F80/css-crate-crossing/coming-down-model.txt`).
+- **Red first:** `test/splash/splash.test.js` › «while the crate moves, no two records pass through each other; the cover that comes down stays in front (UAT-354)» (every pair of records, every pair of stories, crates of 12, 14, 15 and 20) and › «when a lifted cover comes down, the records that tip forward behind it wait and the cover does not; standing again they wait no more (UAT-354)»: with no wait, 16 crossings (`reports/evidence/F80/css-crate-coming-down/red-unit-uat354-before-the-fix.txt`); green with the fix. The test of UAT-353 now gives the layout the story before, as the page does, and stays green.
+- **Browser, the built site** (`reports/evidence/F80/css-crate-coming-down/proof.mjs`, counted on what is painted, each move held at 20 instants from 30 to 840 ms; before = `claude/f80-fix-uat-353`): Chromium at 1280 and 1440, the three moves where a cover comes down: before, a record from behind covers up to 54.9% of the descending cover at 1280 and 50.3% at 1440 (60 to 300 ms); after, 0.0% at every instant. The six moves where a cover rises (UAT-353): 0.0% before and after. `held-instants-before-chromium.txt`, `held-instants-after-chromium.txt`, four sheets `before-after-chromium-*.jpg`. No page error; production Firestore asked and aborted.
+- **WebKit:** the test WebKit draws no CSS depth (checked again on a minimal page, headless and with a window): the crate is flat there, stacked by `z-index`, identical before and after (`held-instants-*-webkit.txt`). A real Safari was not opened.
+- **Not covered:** a move interrupted by the next one (a fast scroll through several stories): the waits are those of the last story change.
+- **Checks:** `test/splash/` 17 files green; typecheck 0; eslint 0. The whole suite and the weight are in the closing entry.
+
+## [2026-12-01 01:53] review — F80 · independent visual recheck of the fix of UAT-353: pass, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** claude/f80-fix-uat-353
+
+The judge that did not write the fix measured the built site of the branch against the base d65b241 (Chromium, `?nogl`, 1280 and 1440, the 14 passes between stories held at 31 instants, and the animation clock slowed 20 times). On the base a record of the row behind covers up to 57.8% of the rising cover from 30 to 240 ms; on the branch 0% and no band at every instant. Settled, the crate is the base's pixel for pixel (UAT-352, UAT-351, UAT-237 hold); «reduce motion», the phone at 390 and the 3D crate are unchanged; the 90 ms wait reads as an order, not a stall. No new issue. UAT-353 got `recheck independente`; UAT-354 confirmed, equal on both sides, still open. Report: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat353.md`; evidence: `reports/evidence/F80/recheck-uat353/`.
+
 ## [2026-12-01 01:30] decision — F80: consertar tudo da página de entrada e pôr na prévia, conferindo o celular
 **Branch:** main
 
 O conserto da UAT-353 está no ramo `claude/f80-fix-uat-353`, com a reconferência independente em curso; a UAT-289 se confirmou na main; o conserto abriu a UAT-354 (a capa que desce, mesma causa). Perguntado «dá pra ver em staging?» e depois «Conserto esta noite também a capa que desce?», o MJRP disse: «vou dormir, conserte tudo e coloque em staging, verifique na versao mobile, pq tinha defeito tb». O alvo da noite é a prévia (`deploy-preview.sh`, canal `staging`), com a UAT-354 consertada e a página de entrada conferida no celular. Produção espera ele ver a prévia: a ordem nova fala em staging, não em publicar.
+
+## [2026-12-01 01:23] review — F80 · the independent visual recheck of the fix of UAT-353 started
+
+**Branch:** claude/f80-fix-uat-353
+
+The judge that did not write the fix started the recheck of UAT-353 (the CSS crate of the entry page, the neighbour crossing the rising cover) on the built site. Report, `verdict: running` until the verdict: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat353.md`.
+
+## [2026-12-01 01:21] session — save: F80, the fix of UAT-353 (the CSS crate's rising cover) ready for the integrator; UAT-289 checked; UAT-354 open
+
+**Branch:** claude/f80-fix-uat-353
+Branch: claude/f80-fix-uat-353
+Session: claude-code:claude/f80-fix-uat-353 (agent-acd1916388c99ffc5, subagente do orquestrador do V0)
+
+### Executive Summary
+The branch `claude/f80-fix-uat-353`, cut from main at d65b241, fixes UAT-353: in the entry page's CSS crate the record being lifted waits 90 ms before it moves, so its neighbour no longer passes through the rising cover. UAT-289 (the 3D crate's covers through the wood) was checked again on today's main and holds; its row is now `fixed`. One mirror defect was seen and opened as UAT-354, not fixed. Nothing was merged, pushed or deployed.
+
+### Decisions
+- None by the owner in this session (he was asleep; the fix and its publication were authorized before, entry of 2026-12-01 00:28).
+- Decided by the agent, revisable: the wait is 90 ms, the middle of the range that works (30 to 150 ms); the lift now ends 790 ms after the story changes instead of 700 (01:18).
+- Decided by the agent: UAT-354 is not fixed on this branch (one defect per fix); its remedy is computed in `reports/evidence/F80/css-crate-crossing/coming-down-model.txt` (01:20).
+
+### Next Session
+1. The integrator: an independent recheck of UAT-353 (agent track), then the merge of this branch into main and the publication the owner authorized.
+2. UAT-354: fix it on its own branch (the records that tip forward out of the row wait 40 to 160 ms; the page must know which record was lifted before the move).
+3. UAT-289: the owner's OK on the screen closes it.
+
+### Key Data
+- Commits: fc3061e (the fix and its tests), f9ca6a8 (the issue rows, TASK-18, the evidence), and this entry's.
+- Tests: `test/splash/splash.test.js` › «while the crate moves, no record passes through the cover that is rising (UAT-353)», red before the fix; the whole suite 494 files, 6813 passed, 1 skipped; typecheck 0; eslint 0.
+- Browser, built site, Chromium 1280 and 1440, 15 passages × 20 held instants: a record from behind covers up to 54.3% of the rising cover on main, 0.0% on the branch; settled measures identical to main, the phone at 390 included. WebKit: the test build draws no CSS 3D, 0% on both sides. UAT-289 on main: 182 checks pass, 0 fail (Chromium 1280 and 1440, WebKit 1280).
+- Weight (`node scripts/publication-budget.mjs`): main script 208,525 B (ceiling 208,675 B), after the first screen 286,111 B, sum 494,636 B (cap 494,786 B): inside the budget with the 150 B of margin, the same as main; `scripts/bundle-budget.json` not changed.
+- `MEMORY.md` `## Now` not written here: it is the integrator's (the branch is a page session's). `doctor.py` red as on main, the same 8 errors, none about this branch's files.
+- No server left running; the built folders and the pictures taken on the way are in the session's scratch folder, not in the repository.
+
+## [2026-12-01 01:20] step — F80 · UAT-353 and UAT-289 set fixed with the browser proof on the built site; UAT-354 opened
+
+**Branch:** claude/f80-fix-uat-353
+
+- **UAT-353** `fixed (F80: fc3061e · …)` in `docs/specs/uat.md`. Agent track (the judge of UAT-352 opened it): an independent recheck closes it, not this session.
+- **Proof of UAT-353:** `reports/evidence/F80/css-crate-crossing/`. `proof.mjs` is the judge's own script of the recheck of UAT-352 with the browser chosen, the held instants taken to 840 ms and one measure added at each instant (how much of the rising cover, pictured alone, has a record of the row behind it painted over it). On the publication-shaped build of main (d65b241) and of this branch, `?nogl`, each of the 15 passages between stories held at 20 instants, Chromium at 1280 × 800 and 1440 × 900: on main a record from behind covers up to 54.3% of the rising cover at 1280 and 49.6% at 1440 arriving at «Álbuns», 38.4% and 39.7% arriving at «Inventário» (the judge's band: up to 44,536 px); on the branch 0.0% at every instant of every passage and 0 px of band (`held-instants-*-chromium.txt`, five before/after sheets).
+- **Nothing else moved:** once settled, every measure of the judge is the same on main and on the branch, byte for byte (`settled-main-chromium.txt` = `settled-branch-chromium.txt`; the facts of 1280, 1440, `?nogl` and «reduce motion», and the phone at 390, compared story by story: identical): the records in front hide at most 2.6% of the lifted cover, nothing beside the board nor under it, no band (UAT-352, UAT-237, UAT-351 hold).
+- **WebKit:** the test WebKit draws no CSS 3D (known since the diagonal crate, in this log): the CSS crate is flat there on both sides, stacked by `z-index`, so the crossing does not show on main either; 0% on both, settled measures identical (`held-instants-*-webkit.txt`, `settled-*-webkit.txt`, one sheet). A real Safari was not opened.
+- **UAT-289** `fixed (F80: ceb1fdd · …)`: the row said `fixing`, but the fix was merged in 18f3580. Checked again on today's main (d65b241), the built site, the same script (`reports/evidence/F80/recheck-uat289/proof.mjs`, a copy whose only change is where Playwright is loaded from: the folder the first run used is gone): Chromium 1280 and 1440, WebKit 1280, 182 checks pass, 0 fail; no cover inside the wood, settled or moving (`results-main-d65b241.txt`, one sheet of pictures). The owner opened it: his OK closes it.
+- **Opened: UAT-354** (P2, `open`, agent track): the mirror of UAT-353. A lifted cover that comes DOWN to lean in front is crossed by the record behind it for some 0.25 s («Álbuns» back to «Criar», «Álbuns» to «Blend», «Inventário» back to «Playlists»). Same cause (the 38 degrees of UAT-352), the same on main and on this branch, not fixed here: one defect per fix. `coming-down-chromium-1280-albuns-back-to-criar.jpg` and `coming-down-model.txt`, which also says the wait that would solve it (40 to 160 ms for the records that tip forward out of the row) and why it is not a one-line change.
+- **Requests in every proof:** the built site served on 127.0.0.1 and closed at the end; Apple's and Spotify's hosts aborted by name, every non-http scheme aborted, production Firebase aborted (`firestore.googleapis.com` is in the list of what was refused); nothing typed, no album link clicked.
+- **Docs:** F80's `tasks.md` gained TASK-18. The retroactive step (the approved prototype has no motion of the CSS crate to redraw) stays with the judge's pass. `doctor.py` is red on this branch as on main: the same 8 errors, none about these files (the local CLAUDE.md, the admin kit sensor, `MEMORY.md` `## Now`, older log titles, `board_states`, two conform items).
+- **Not checked:** a real Safari; a real GPU on the owner's computer; the move interrupted halfway by a second scroll (the browser then starts from the pose it is in; the model and the proof run whole passages, the 56 jumps between any two stories included in the model).
+
+## [2026-12-01 01:18] step — F80 · UAT-353: in the CSS crate the neighbour no longer passes through the cover that is rising
+
+**Branch:** claude/f80-fix-uat-353
+
+- **Symptom:** on the entry page's CSS crate with motion on (`?nogl`, computer), arriving at «Lado A · 2 — Álbuns» (from «Criar» or from «Blend») and at «Lado B · 2 — Inventário» (from «Playlists»), the record that leaned beside the one being lifted passes through the rising cover: a wide band of another cover over it for some 0.2 s (UAT-353, opened by the judge of UAT-352).
+- **Root cause:** `cssCrateLayout` in `public/splash/splash.js` gave every record its new pose at the same instant. The record lifted from among the leaning ones and the neighbour that stands up again leave the same pose (38 degrees since UAT-352, `CSS_LEAN`) for different ones; the neighbour turns upright more slowly than the lifted one, so for the first 200 ms its top is forward of the rising cover and the two planes cross.
+- **Fix:** the record being lifted waits 90 ms before it moves (`CSS_LIFT_WAIT`; the layout says it in a new field, `wait`, and the page writes it as the `transition-delay` of the move, the fade keeps none). The neighbour goes first; the lift then ends 790 ms after the story changes instead of 700. Computed from the page's own curve: from 30 to 150 ms of wait the two never meet; under 30 they still cross, over 150 their feet touch. No pose changes: the settled crate is the one of UAT-352 (lean, board, lift), the phone's crate gets no wait (it lifts nothing) and «reduce motion» has no transition to delay.
+- **Files modified:** `public/splash/splash.js`, `test/splash/splash.test.js`.
+- **Reproduction:** `test/splash/splash.test.js` › «while the crate moves, no record passes through the cover that is rising (UAT-353)» runs the move as the browser does (each part of the transform on the page's curve and time, each record after its wait), between every two stories, for crates of 12, 14, 15 and 20: red before the fix («start -> albums: from 20 to 200 ms», «blend -> albums: from 20 to 200 ms», «playlists -> inventory: from 25 to 185 ms», «blend -> start: from 30 to 165 ms»; `reports/evidence/F80/css-crate-crossing/red-unit-uat353-before-the-fix.txt`), green with it. A second test reads the page wired: the lifted record carries the wait, the others none, and loses it back in the row. The tests of UAT-237, UAT-351 and UAT-352 stay green, untouched; the test «a track lifts its record…» now names the new field.
+- **Checked:** `npm run typecheck` 0, `npx eslint . --quiet` 0, the whole unit suite 494 files, 6813 passed, 1 skipped. `node scripts/publication-budget.mjs`: main script 208,525 B, after the first screen 286,111 B, the same as main (the entry page's script is in neither count); inside the budget with the 150 B of margin, no ceiling changed.
+- **Neighbour noticed, not fixed here:** the mirror of this defect. When a lifted cover comes DOWN to lean again («Álbuns» back to «Criar», «Álbuns» to «Blend», «Inventário» back to «Playlists») the record behind it tips forward through it for some 0.25 s. Same cause (the 38 degrees of UAT-352), the same on main and on this branch; it becomes its own issue with the browser proof, in the next commit.
 
 ## [2026-12-01 00:28] decision — F80: os consertos da caixa da página de entrada, até o ar, com a autorização prévia do MJRP
 **Branch:** main
