@@ -3,6 +3,19 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 22:03] step — F80 · UAT-352: in the CSS crate the records in front no longer hide the foot of the lifted cover
+
+**Branch:** claude/f80-fix-uat-352
+
+- **Symptom:** on the entry page's CSS crate (no WebGL, `?nogl`, or «reduce motion») on a computer, the records leaning in front of the pulled one stand over 36% to 44% of the lifted cover's height (3% to 15% before the fix of UAT-237); in «Blend» the title «DUMMY» is cut in half (UAT-352, opened by the judge of UAT-237).
+- **Root cause:** `CSS_LEAN` in `public/splash/splash.js`: leaning only 12 degrees, with their feet at the front wall, the records in front stood almost upright, their tops 160 px over the board. They could not lean more because the board was only 24 px wider than the records on each side: what leans forward of the board lands to its left once the crate is turned.
+- **The owner's decision** (MJRP, 2026-11-30, asked «lift the pulled record higher, or widen the board?»): «pode ser um pouco dos 2?». A bit of both.
+- **Fix:** (1) the front board is wider: 472 px instead of 378 (80% of a narrow scene instead of 64%), in `public/splash.html`, `.crate-css .front`; (2) with that room the records in front lean 38 degrees again, the angle of the first drawing, their feet 60 px behind the wall (`CSS_LEAN.deg`, `CSS_LEAN.back`); (3) the pulled record is lifted 50% of the sleeve instead of 46% (`CSS_LIFT`). The 12 degrees and the feet at the wall were replaced; the standing row, the lifted record's step forward (UAT-351) and the phone's crate are untouched.
+- **Why the lift is small:** at 1280 × 800 the lifted cover already ends 41 px under the scene's top, level with the tag «Na caixa do The Album Blender»; on a shorter window the scene cuts its top (73 to 77 px at 1280 × 640 before, 85 to 90 px now). Each point of lift is taken from the top there, so most of the gain comes from the lean and the board.
+- **Files modified:** `public/splash/splash.js`, `public/splash.html`, `test/splash/splash.test.js`.
+- **Reproduction:** `test/splash/splash.test.js` › «the records leaning in front hide at most 15% of the lifted cover and none shows beside the front board on the screen (UAT-352)» draws the crate as the browser does, across and down the screen through the perspective: red on main («start: share of the lifted cover behind the leaning records at 440px: expected 39 to be less than or equal to 15», `reports/evidence/F80/css-crate-covered/red-unit-uat352-before-the-fix.txt`), green with the fix. The tests of UAT-237 and UAT-351 stay green.
+- **Neighbour noticed:** the test of UAT-237 measures «above the board's top edge» in the crate's own space; on the screen, on a scene taller than about 1100 px, main's leaning records showed up to 5 px beside the board (computed, not seen in a browser: no window that tall was opened). The new test measures on the screen and covers it; no separate issue.
+
 ## [2026-11-30 21:22] review — F80 · reconferência visual independente do conserto da caixa em CSS (UAT-237, UAT-351): passa, 0 P0 · 0 P1 · 1 P2
 
 **Branch:** claude/f80-fix-uat-237
