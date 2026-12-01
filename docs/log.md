@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 08:17] step — F80: UAT-358 (crate first load) merged into main (4af5c33); production waits for the MJRP's word
+
+**Branch:** main
+
+The MJRP confirmed the diagnosis («sim é a troca de caixa»). `claude/f80-fix-crate-first-load` merged after the independent visual recheck (pass, 0 P0, 94e8e38). On the staging preview (509cf78) the fixed set is never seen; the published crate appears once at 0.4–1.3 s. Production (a6920b0) still shows the swap until he says to publish.
+
 ## [2026-12-01 08:15] review — F80/F96: independent visual recheck of the UAT-358 fix (crate on the first load) — pass, 0 P0 · 0 P1 · 0 P2
 
 **Branch:** claude/f80-fix-crate-first-load
