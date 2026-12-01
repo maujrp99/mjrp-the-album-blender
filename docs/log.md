@@ -3,6 +3,13 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 20:35] step — as três histórias que travavam o aceite de F75, F76 e F88 ganham critérios de aceite e vão a «Ready» (S-57, S-58, S-70)
+**Branch:** wip/stories-ready-s57-s58-s70
+
+O MJRP devolveu pelo iPhone, em 2026-11-30, os pedidos de aceite da F75 (preço de CDs e onde comprar), da F76 (o app no celular) e da F88 (o menu do topo na linguagem da home), porque as histórias delas estavam em «Backlog»; pediu: «destrave e peça de novo». As três ganham regras, critérios de aceite (Given/When/Then, em português e em inglês) e `points_to`, e passam a `Ready`: S-57 (8 estados de `behavior.md` § Inventário), S-58 (22 estados de § No celular (F76)), S-70 (4 estados de § Mensagens e navegação do app). Os critérios foram escritos depois da entrega, do que o app faz hoje; cada nó diz isso.
+O que não é verdade e não foi escrito: nenhuma das três tem protótipo registrado em `info-arch.md` § Protótipos aprovados. Por isso os critérios apontam para os estados de `behavior.md`, não para os de `info-arch.md`. O que há do MJRP, citado em cada nó: na F75 ele escolheu o protótipo v5.1 e priorizou a construção (2026-11-20); na F88 escolheu «Elevar no cel e transformar na web» (2026-11-21); na F76 não houve protótipo, ele deu liberdade de desenho e deixou o juízo para o app em produção. Em cada nó a linha «julgado» diz «ainda não»: o juízo dele é o aceite. A saída do menor preço à venda (S-57) segue marcada como decidida pelo agente.
+Nenhum aceite foi escrito (`accepted_in`, «Accepted»). A incorporação no `prd.md` não muda: cada história já está embutida sob o seu épico pelo nome do arquivo. `requirements_graph_check.py . --changed`: sem achado.
+
 ## [2026-11-30 20:26] acceptance — F54, F63, F73 aceitas pelo MJRP
 
 > Participantes: MJRP (pela tela do Control Center) · Branch: main
