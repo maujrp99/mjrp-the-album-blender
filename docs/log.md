@@ -3,6 +3,34 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 03:22] session — save: F96, the two phone defects of the judge's recheck fixed (UAT-356, UAT-357), ready for the integrator
+
+**Branch:** claude/f80-fix-uat-354
+Branch: claude/f80-fix-uat-354
+Session: claude-code:claude/f80-fix-uat-354 (agent-ac4ca84645b2fdf0c, subagente do orquestrador do V0)
+
+### Executive Summary
+On the branch `claude/f80-fix-uat-354`, the two P2 the judge opened in its recheck of UAT-354 and UAT-355 are fixed: on a phone narrower than 368 px the crate's caption no longer cuts the album's name inside a word (UAT-356), and with the account the link of the step «Álbuns» comes before the illustration, as in the other four steps (UAT-357). Red tests first, the fix in `public/splash.html` only, the proof on the built site. Nothing was merged into main, pushed or deployed.
+
+### Decisions
+- The owner (2026-12-01, before he slept): «conserte tudo e coloque em staging, verifique na versao mobile».
+- Decided by the agent, revisable: on a narrow phone the button «Ouça no Apple Music» goes under the album's name instead of the name getting a smaller letter (03:21).
+- Decided by the agent, revisable: the link of «Álbuns» is moved in the page itself, so with the account the computer shows it above the card too; no CSS `order` (03:21).
+
+### Next Session
+1. The integrator: an independent recheck of UAT-356 and UAT-357 (agent track), then this branch into main and onto the staging preview he asked for.
+2. The owner, on a real phone: the caption at 360 px on an Android phone, and the step «Álbuns» with his account.
+
+### Key Data
+- Commits: bd6c842 (the two fixes, their tests, the proof), 753b239 (the issue rows), and this entry's.
+- Tests: the whole suite 494 files, 6821 passed, 1 skipped; typecheck 0; eslint 0.
+- Browser, built site with the real covers, Chromium with touch at 360 × 780, 375 × 812 and 390 × 844 (visitor and account, Portuguese and English, motion and «reduce motion»), the caption also at 320, 344, 366 and 367, and the computer at 1280: before 244 pass, 32 fail; after 276 pass, 0 fail. The judge's phone script on the fixed build: 516 pass, 0 fail. At 375 and 390 the caption is identical; for a visitor the whole page is identical at 375, 390 and 1280; with the account only the step «Álbuns» differs.
+- Weight (`node scripts/publication-budget.mjs`): main script 208,525 B (ceiling 208,675 B), after the first screen 286,111 B, sum 494,636 B (cap 494,786 B): inside the budget with the 150 B of margin, the same as before; `scripts/bundle-budget.json` not changed.
+- A hook refused two commands, neither a commit: an `rm` of a scratch folder («deletion-guard: `rm` recusado — não consegui resolver o alvo `$S/out`»; nothing was deleted, another folder was used) and `doctor.py` outside the queue («machine-load-guard: «doctor» é suíte pesada e a máquina roda uma por vez (regra 44)»; it was run through the queue). Nothing was bypassed.
+- `doctor.py` red with the same 8 errors as before, none about this branch's files. `MEMORY.md` `## Now` not written here: it is the integrator's.
+- Not checked: a real Safari, a real Android phone, the crate the owner published (production Firestore aborted in every proof), the computer's 3D crate (its library's host aborted at 1280).
+- No server left running; the built folders and the single pictures are in the session's scratch folder, not in the repository.
+
 ## [2026-12-01 03:21] step — F96 · UAT-356 and UAT-357 set fixed in the issue log
 
 **Branch:** claude/f80-fix-uat-354
