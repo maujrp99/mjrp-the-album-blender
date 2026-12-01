@@ -3,6 +3,20 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 09:44] step — F80: UAT-359 (the phone crate as the computer's) published to production from main (e3cdd9e)
+
+**Branch:** main
+
+The MJRP saw the staging preview on his iPhone: «ok! publica». `claude/f80-fix-phone-crate-fits` merged as e3cdd9e after the independent visual recheck (pass, 0 P0, 3fd368b); `./scripts/deploy-site.sh` published e3cdd9e, exit 0. Checked live in the built-in browser at phone width: the open box with walls, the records inside the scene (102 px from the top), «Surrender» in front. Not checked: a real Android.
+
+## [2026-12-01 09:44] session — F80: closing of `claude/f80-fix-phone-crate-fits` (UAT-359), merged and published
+
+**Branch:** claude/f80-fix-phone-crate-fits
+
+The branch's work ended at 3fd368b (recheck pass), merged as e3cdd9e and published. Nothing left on the branch.
+
+Session: claude-code:claude/f80-fix-phone-crate-fits (agent-a6491901abf8b6189, subagente do orquestrador do V0)
+
 ## [2026-12-01 09:39] review — F80: independent visual recheck of the UAT-359 fix on the staging preview — pass, 0 P0 · 0 P1 · 0 P2
 
 **Branch:** claude/f80-fix-phone-crate-fits
