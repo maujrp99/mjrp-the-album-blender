@@ -14,6 +14,7 @@
  * at the end of the page (shelf.js), no longer a record inside each story.
  * After the page has loaded, the crate the owner published in the Painel takes the place of the fixed set, in the crate
  * and in the phone's row (publishedCrate.js; F82 REQ-11): the fixed set stays when there is none, or when it cannot be read.
+ * While it is read the crate, its caption and the row stay hidden in their room, and show once (UAT-358, CRATE_CEILING_MS).
  *
  * Pure parts are exported for the tests; `startSplash(window)` wires them to the page.
  */
@@ -136,6 +137,13 @@ export function cssCrateLayout(track, count = 14, sideB = FIXED_SIDE_B, from = t
         return { visible: true, transform, zIndex: String(20 - pos), wait: pose === 'lean' && was[idx].pose === 'row' ? CSS_TIP_WAIT : 0 }
     })
 }
+
+/**
+ * How long the crate, its caption and the phone's row wait hidden for the owner's published crate before the fixed set shows, in ms (UAT-358).
+ * They show once, when the read ends in any way, or at this ceiling: the fixed set never shows to be swapped a second later (it read as a
+ * stale «previous animation»). A crate that arrives after the ceiling still takes its place (the rare slow case).
+ */
+export const CRATE_CEILING_MS = 1500
 
 /** The 3D crate comes only to a computer, with WebGL, without a request for less motion. */
 export const shouldLoad3d = ({ reduce, phone, webgl, nogl }) => !reduce && !phone && !nogl && webgl
@@ -433,8 +441,13 @@ export function startSplash(win) {
     // for the crate (the fictional albums, a browser with no fetch) does not ask for this either
     if (waits) startPublishedIdentity(win, () => lang).then((identity) => { page.identity = identity }, () => {})
     page.published = startPublishedCrate(win, crate, (next) => swapCrate(win, page, crate, view, () => lang, next)).catch(() => 'failed')
+    // the crate, its caption and the phone's row show once (UAT-358): when the read has ended, or at the ceiling; at once when nothing is read
+    const show = () => H.classList.add('crate-ready')
     // the 3D crate stands the sleeves it finds on the page, once: on a page that reads the owner's crate it comes after that read
     // (3 s at most, then the covers), so it is never built for the fixed set and built again
-    if (waits) page.published.then(() => load3d(win, page)); else load3d(win, page)
+    if (waits) {
+        const ceiling = win.setTimeout(show, CRATE_CEILING_MS)
+        page.published.then(() => { win.clearTimeout(ceiling); show(); load3d(win, page) })
+    } else { show(); load3d(win, page) }
     return page
 }

@@ -11,7 +11,7 @@ import { resolve } from 'node:path'
 import {
     BATCH_GET_URL, CRATE_DOCUMENT, FIRESTORE_PROJECT, READ_TIMEOUT_MS, crateOfAnswer, plainOf, readPublishedCrate, shelfItemOf, sleeveOf, showsRealAlbums
 } from '../../public/splash/publishedCrate.js'
-import { cssCrateLayout, captionIndex, startSplash } from '../../public/splash/splash.js'
+import { cssCrateLayout, captionIndex, startSplash, CRATE_CEILING_MS } from '../../public/splash/splash.js'
 import { COVER_SETS, coverImagesHtml, captionHtml, shelfHtml, stageTagHtml } from '../../public/splash/covers.js'
 import { COPY } from '../../public/splash/copy.js'
 import { CRATE_LIMITS, encodeAlbum } from '../../shared/content/crate.js'
@@ -344,5 +344,91 @@ describe('the name of the crate on the computer (F95)', () => {
         expect(PAGE).toMatch(/@media \(max-width:899px\)\{[^@]*\.crate-tag\{display:none\}/)
         expect(PAGE).toMatch(/\.caption\.held \.who b\{[^}]*-webkit-line-clamp:var\(--name-lines,3\)/)
         expect(phone.length).toBeGreaterThan(0)
+    })
+})
+
+/**
+ * UAT-358 (F80, F96): on the first load the fixed set showed for about two seconds and then the owner's published crate took its place
+ * («no primeiro load da página parece que fica um "cache" da animação anterior»). While the published crate is read, the crate's covers, the
+ * caption (the album, the year, the Apple Music button) and the phone's row stay hidden, keeping their room; they show once, when the read has
+ * ended in any way, or after CRATE_CEILING_MS, whichever comes first. A crate that arrives after the ceiling still swaps (the rare slow case).
+ */
+describe('the crate on the first load: shown once, never the fixed set and then the published one (UAT-358)', () => {
+    const shownNow = () => document.documentElement.classList.contains('crate-ready')
+    beforeEach(() => { loadPage() })
+    afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers() })
+
+    it('while the read is open the crate, the caption and the row are hidden; they show once, already with the published albums', async () => {
+        let answer
+        const fetch = vi.fn(() => new Promise(resolve => { answer = resolve }))
+        let shownAtSwap = null
+        const atSwap = () => { shownAtSwap = shownNow() }
+        document.addEventListener('cratechange', atSwap)
+        const page = startSplash(fakeWindow({ fetch }))
+        expect(shownNow()).toBe(false)
+        await Promise.resolve()
+        expect(shownNow()).toBe(false)
+        answer({ ok: true, json: async () => found(published()) })
+        expect(await page.published).toBe('swapped')
+        document.removeEventListener('cratechange', atSwap)
+        expect(shownAtSwap).toBe(false) // the swap happened while hidden: what shows is the published crate, once
+        expect(shownNow()).toBe(true)
+        expect(sleeves()[0].dataset.k).toBe('1')
+    })
+
+    it('every other end of the read shows the fixed set: nothing published, a failure, a refusal, the same crate', async () => {
+        const real = COVER_SETS.real.map(r => ({ id: r.k, title: r.t, artist: r.a, year: r.y, art: r.art, href: r.href }))
+        for (const [fetch, state] of [
+            [answering(missing()), 'none'], [answering({}, { ok: false }), 'failed'], [vi.fn(async () => { throw new TypeError('offline') }), 'failed'],
+            [answering(found(published(side(1, 2)))), 'refused'], [answering(found(published(real.slice(0, 8), real.slice(8).reverse()))), 'same']
+        ]) {
+            loadPage()
+            const page = startSplash(fakeWindow({ fetch }))
+            expect(shownNow(), state).toBe(false)
+            expect(await page.published).toBe(state)
+            expect(shownNow(), state).toBe(true)
+            expect(sleeves().map(img => img.dataset.k)).toEqual(fixedIds)
+        }
+    })
+
+    it('a page that reads nothing shows its crate at once: the fictional albums, a browser with no fetch', () => {
+        const served = fillEntryPage(PAGE, { set: 'fictional' })
+        document.body.innerHTML = served.slice(served.indexOf('<body>') + 6, served.indexOf('</body>'))
+        startSplash(fakeWindow({ fetch: answering(found(published())) }))
+        expect(shownNow()).toBe(true)
+        loadPage()
+        startSplash(fakeWindow({ fetch: undefined }))
+        expect(shownNow()).toBe(true)
+    })
+
+    it(`after ${CRATE_CEILING_MS} ms with no answer the fixed set shows; a published crate that comes later still takes its place`, async () => {
+        vi.useFakeTimers()
+        let answer
+        const fetch = vi.fn(() => new Promise(resolve => { answer = resolve }))
+        const page = startSplash(fakeWindow({ fetch }))
+        expect(CRATE_CEILING_MS).toBe(1500)
+        await vi.advanceTimersByTimeAsync(CRATE_CEILING_MS - 1)
+        expect(shownNow()).toBe(false)
+        await vi.advanceTimersByTimeAsync(1)
+        expect(shownNow()).toBe(true)
+        answer({ ok: true, json: async () => found(published()) })
+        await vi.advanceTimersByTimeAsync(0)
+        expect(await page.published).toBe('swapped')
+        expect(sleeves()[0].dataset.k).toBe('1')
+        expect(shownNow()).toBe(true)
+    })
+
+    it('the style hides them, keeping their room, until the page says «crate-ready»; without script and with less motion they behave', () => {
+        const style = PAGE.slice(PAGE.indexOf('<style>'), PAGE.indexOf('</style>'))
+        // hidden by opacity and visibility (the room stays: no display, no height), from the first paint, until the class
+        expect(style).toMatch(/html:not\(\.crate-ready\) \.crate-css,html:not\(\.crate-ready\) #who,html:not\(\.crate-ready\) #am,html:not\(\.crate-ready\) \.shelf\{opacity:0;visibility:hidden\}/)
+        expect(style).not.toMatch(/html\.js \.crate-css\{opacity:1\}/)
+        expect(style).toMatch(/html\.crate-ready \.crate-css\{opacity:1\}/)
+        // the fade the crate already had, for the caption and the row too; none with less motion
+        expect(style).toMatch(/#who,#am,\.shelf\{transition:opacity \.6s\}/)
+        expect(style).toMatch(/@media \(prefers-reduced-motion:reduce\)\{\s*\.crate-css \.sl,\.gl,\.crate-css,#who,#am,\.shelf\{transition:none!important\}/)
+        // without script the fan of side A, the caption and the row show as before
+        const noscript = PAGE.match(/<noscript><style>([\s\S]*?)<\/style><\/noscript>/)[1]
+        expect(noscript).toMatch(/html:not\(\.crate-ready\) \.crate-css,html:not\(\.crate-ready\) #who,html:not\(\.crate-ready\) #am,html:not\(\.crate-ready\) \.shelf\{opacity:1;visibility:visible\}/)
     })
 })

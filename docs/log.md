@@ -3,6 +3,43 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 08:15] review — F80/F96: independent visual recheck of the UAT-358 fix (crate on the first load) — pass, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** claude/f80-fix-crate-first-load
+
+- **Report:** `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat358.md`.
+- **What:** staging preview (509cf78, real database, read-only) × production, built-in browser at 375 × 812 and 1280 × 800, polled frame by frame from a fresh load: on staging the fixed set is never visible (hidden until `crate-ready`, then «Surrender» fades in once); production still shows «The Velvet Underground & Nico» for ~160 ms. Nothing else moved (same positions, sizes, page heights). 130 s.
+
+## [2026-12-01 07:51] session — F80/F96: closing of the branch that fixes UAT-358, ready for the integrator
+
+**Branch:** claude/f80-fix-crate-first-load
+
+- **Commits:** b804aab `fix(F80)` (the fix, its 5 tests, the budget re-measured, UAT-358 opened), 9de94ef `docs(F80)` (UAT-358 `fixed`, the browser proof), and this entry.
+- **Verifier:** the whole vitest suite green (494 files, 6,826 passed, 1 skipped); `test/splash` 282 passed; `publication-budget.mjs` inside the budget with the margin (main 208,525 B ≤ 208,675 B; sum 494,637 B ≤ cap 494,787 B). The doctor is red with 8 errors that main already carries (I4 the local CLAUDE.md, I5 the admin kit, A1 `board_states`, I6 feature-track / evidence-folder / product-structure, F1 old log entries out of the format); the two F1 this branch caused (a `fix` type in the log header, `## Now` behind the log) were corrected before the commit.
+- **Judge:** the issue is the MJRP's (Human track): his retest on the screen is the judge's approval; to be asked through the orchestrator whether he wants an independent judge.
+- **Not checked:** a real phone; the staging preview with the real database (the read starts after `load`, ≈ 1.1 s there, so the published crate may come after the 1.5 s ceiling: then the swap still shows; if so, the next step is to start the read before `load`, a change of F82's rule).
+- **Not done here:** push, merge, deploy.
+
+## [2026-12-01 07:51] session — F80/F96: UAT-358 set fixed, with the browser proof at 375 and 1280 px
+
+**Branch:** claude/f80-fix-crate-first-load
+
+- **Closes:** UAT-358 set `fixed (F80: b804aab · test/splash/publishedCrate.test.js …)` in `docs/specs/uat.md`; the «OK do humano» stays empty.
+- **Browser proof:** `reports/evidence/F80/crate-first-load/proof.mjs` on the built site (`VITE_SPLASH_COVERS=real`), headless Chromium and WebKit, 375 px with touch and 1280 px; the database read answered by a stub (production Firebase never reached), every frame read before its paint. Published crate in 300 ms: no frame shows the fixed set's album; crate, caption and row appear once with the published crate (≈ 0.7–0.9 s); nothing published: the fixed set once; answer in 2.6 s: the fixed set at ≈ 1.5–1.9 s then the swap (the accepted slow case); reduced motion: no fade; no script: the fan of seven and the caption as before; on the computer the 3D crate goes live after, already with the published crate. 16 checks, 0 failures per engine (`after/`, `after-webkit/`).
+- **Budget:** `node scripts/publication-budget.mjs` inside the budget with the margin after the re-measure (`reports/evidence/F80/crate-first-load/budget.txt`).
+- **Not checked:** a real phone, and the staging preview with the real database: there the read starts only after `load` (≈ 1.1 s measured), so a published crate can arrive after the 1.5 s ceiling and the old swap would still show.
+
+## [2026-12-01 07:40] session — F80/F96: the entry page's crate shows once on the first load, never the fixed set and then the published one (UAT-358)
+
+**Branch:** claude/f80-fix-crate-first-load
+
+- **Symptom:** the MJRP, 2026-12-01: «no primeiro load da página parece que fica um "cache" da animação anterior». For about 2 s the crate, the caption and the phone's row showed the fixed set baked in the page, then `swapCrate` put the owner's published crate in their place.
+- **Root cause:** the page is written with the fixed set and the script showed the crate as soon as it placed it (`html.js .crate-css`), while `startPublishedCrate` reads the published crate only after `load` and swaps when its covers arrive.
+- **Fix:** `public/splash.html` keeps the crate (`.crate-css`), the caption's album (`#who`, `#am`) and the phone's row (`.shelf`) at `opacity:0;visibility:hidden` (their room stays: nothing moves) until `html.crate-ready`, from the first paint; they fade in with the crate's existing .6 s (none with reduced motion); the noscript style shows them as before. `public/splash/splash.js` adds `crate-ready` when `startPublishedCrate` settles in any way, or at `CRATE_CEILING_MS` (1500 ms from the script's start), whichever is first, and at once on a page that reads nothing (fictional albums, no fetch); the 3D crate still loads after the settle, so it starts from what the CSS crate shows. `html.js .crate-css{opacity:1}` became `html.crate-ready .crate-css{opacity:1}`.
+- **Files modified:** `public/splash.html`, `public/splash/splash.js`, `test/splash/publishedCrate.test.js`, `scripts/bundle-budget.json` (re-measured: after the first screen 286,112 B, +1 B from the 3D crate's file naming the splash script by hash; background ceiling 121,350 B; main script unchanged), `docs/specs/uat.md` (UAT-358 opened).
+- **Reproduction:** `test/splash/publishedCrate.test.js` › «the crate on the first load: shown once, never the fixed set and then the published one (UAT-358)», 5 tests: red before the fix (5 failed, 27 passed), green after.
+- **Neighbours noticed:** none.
+
 ## [2026-12-01 07:30] step — F80: entry-page fixes published to production from main (a6920b0)
 
 **Branch:** main

@@ -32,8 +32,9 @@
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 121349,
+    "background": 121350,
     "//uat352": "F80, UAT-352 (2026-11-30, the CSS crate of the entry page): the fix adds nothing to the app's scripts (the entry page's script is not in the main script nor in what comes after the first screen), but main itself now measures 208,492 B and 285,133 B on the publication-shaped build (node scripts/publication-budget.mjs), 82 B and 54 B under its ceilings, less than the margin. Measured on this branch: main script 208,492 B, after the first screen 285,133 B (sum 493,625 B). Ceilings by the rule (measured + 150): main 208642, background 120338 so the cap (mainToday + reactVendor + background) is 493775 B.",
+    "//uat358": "F80, UAT-358 (2026-12-01, the entry page's crate on the first load): the fix is in the entry page's own script and style, outside the main script, but the 3D crate's lazy file names that script by its hash and gzipped 1 B more, so what comes after the first screen measured 286,112 B (main at 462d614: 286,111 B) and the main script 208,525 B (unchanged) on the publication-shaped build (node scripts/publication-budget.mjs), sum 494,637 B, 1 B under the margin. Ceilings by the rule (measured + 150): main 208675 (unchanged), background 121350 so the cap (mainToday + reactVendor + background) is 494787 B.",
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
@@ -49,7 +50,7 @@
             "VITE_USAGE_MEASUREMENT": 3
         },
         "measured": {
-            "main": 208525, "afterFirstScreen": 286111
+            "main": 208525, "afterFirstScreen": 286112
         }
     }
 }

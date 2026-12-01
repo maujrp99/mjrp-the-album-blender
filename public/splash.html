@@ -100,7 +100,11 @@ section p{color:var(--muted);margin:0 0 14px;max-width:44ch}
 .stage.live .crate-css{opacity:0;visibility:hidden}
 /* CSS crate: before the script, without WebGL, with reduced motion, and on the phone */
 .crate-css{position:absolute;inset:0;z-index:2;perspective:1100px;perspective-origin:50% -10%;transition:opacity .6s;opacity:0}
-html.js .crate-css{opacity:1}
+html.crate-ready .crate-css{opacity:1}
+/* UAT-358: while the owner's published crate is read, the crate, the caption's album (name, year, button) and the phone's row stay hidden in their
+   room, from the first paint; they show once, with this fade, when splash.js says «crate-ready» (the read ended, or 1.5 s); the noscript style shows them */
+html:not(.crate-ready) .crate-css,html:not(.crate-ready) #who,html:not(.crate-ready) #am,html:not(.crate-ready) .shelf{opacity:0;visibility:hidden}
+#who,#am,.shelf{transition:opacity .6s}
 .crate-css .box{position:absolute;left:50%;bottom:16%;width:min(56%,330px);aspect-ratio:1;transform:translateX(-50%) rotateY(var(--yaw,0deg));transform-style:preserve-3d}
 .crate-css .sl{position:absolute;inset:0;width:100%;height:100%;border-radius:3px;box-shadow:0 18px 40px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset;transform-origin:50% 100%;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s;opacity:0}
 .crate-css .sl.vis{opacity:1}
@@ -164,7 +168,7 @@ footer p a{color:#d6d6dc;display:inline-block;padding:12px 0;margin:-12px 0}
   .crate-css .front{width:min(68%,260px)}
 }
 @media (prefers-reduced-motion:reduce){
-  .crate-css .sl,.gl,.crate-css{transition:none!important}
+  .crate-css .sl,.gl,.crate-css,#who,#am,.shelf{transition:none!important}
 }
 html.paused *,html.paused *::before,html.paused *::after{animation-play-state:paused!important}
 /* ===== F80 · home menu preview (UAT-241, UAT-240): shared ===== */
@@ -426,7 +430,7 @@ html:not(.moving) .v4-motif *,html:not(.moving) .v4-motif *::before{animation-pl
   html:not(.js) .sw-ctl{display:none}
 }
 </style>
-<noscript><style>.crate-css{opacity:1}.crate-css .sl:nth-child(-n+7){opacity:1;z-index:calc(20 - var(--p));transform:translate3d(0,calc(var(--p) * -6.5%),calc(var(--p) * -34px)) rotateX(-6deg)}@media (max-width:899px){.hero .only-out .ctas{display:flex}}</style></noscript>
+<noscript><style>.crate-css{opacity:1}html:not(.crate-ready) .crate-css,html:not(.crate-ready) #who,html:not(.crate-ready) #am,html:not(.crate-ready) .shelf{opacity:1;visibility:visible}.crate-css .sl:nth-child(-n+7){opacity:1;z-index:calc(20 - var(--p));transform:translate3d(0,calc(var(--p) * -6.5%),calc(var(--p) * -34px)) rotateX(-6deg)}@media (max-width:899px){.hero .only-out .ctas{display:flex}}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip"></a>
