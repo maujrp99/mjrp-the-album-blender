@@ -31,3 +31,32 @@ describe('an album\'s name on the phone (UAT-231, on the F96 row of albums)', ()
         expect(rule('.sw')).toMatch(/overflow-x:auto/)
     })
 })
+
+// UAT-356: under 367 px wide (360 is a common Android width) the crate's caption cut the album's name inside a word, «The Velvet / Undergrou… /
+// & Nico»: the name's column, beside the button, was narrower than the word «Underground». On the phone the column is never narrower than the
+// longest word of what it says; when the word and the button do not fit side by side, the button goes to a line of its own, under the name.
+// Where they fit (375, 390) nothing changes: the column still takes the room the button leaves.
+describe('the album\'s name in the crate\'s caption on the phone (UAT-356)', () => {
+    // the phone's block that lays the stage and the caption out (the one that lets the name wrap)
+    const phone = page.slice(page.lastIndexOf('@media (max-width:899px){', page.indexOf('\n  .caption .who b{white-space:normal}')))
+    const block = phone.slice(0, phone.indexOf('\n}\n'))
+    const phoneRule = (selector) => (block.match(new RegExp(`\\n {2}${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\{([^}]*)\\}`)) || [])[1] || ''
+
+    it('the name still wraps between words on the phone', () => {
+        expect(phoneRule('.caption .who b')).toMatch(/white-space:normal/)
+        expect(phoneRule('.caption .who b')).not.toMatch(/word-break|overflow-wrap|hyphens/)
+    })
+    it('the name\'s column is never narrower than its longest word, and never wider than the caption', () => {
+        expect(phoneRule('.caption .who')).toMatch(/min-width:min-content/)
+        expect(phoneRule('.caption .who')).toMatch(/max-width:100%/)
+    })
+    it('the column takes the room the button leaves, as before, and the button goes under the name when the two do not fit side by side', () => {
+        expect(phoneRule('.caption .who')).toMatch(/flex:1 1 0(px|%)?;/)
+        expect(phoneRule('.caption')).toMatch(/flex-wrap:wrap/)
+    })
+    it('on the computer the caption is as it was: one line for the name, the button beside it', () => {
+        expect(page).toMatch(/^\.caption\{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 0 12px;border-top:1px solid var\(--line\)\}$/m)
+        expect(page).toMatch(/^\.caption \.who\{min-width:0;font-size:14px;color:var\(--muted\);line-height:1\.35\}$/m)
+        expect(page).toMatch(/^\.caption \.who b\{[^}]*white-space:nowrap;overflow:hidden;text-overflow:ellipsis\}$/m)
+    })
+})

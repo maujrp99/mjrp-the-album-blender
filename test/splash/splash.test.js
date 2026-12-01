@@ -476,11 +476,28 @@ describe('the page wired', () => {
             const at = ['class="kicker"', `id="t-${id}"`, `data-i18n="p.${id}"`, illustration].map(mark => section.indexOf(mark))
             at.forEach(i => expect(i, id).toBeGreaterThan(-1))
             expect([...at].sort((x, y) => x - y)).toEqual(at)
-            // the illustration closes the story: nothing but the end of the section after it (after the card, only the signed-in door)
+            // the illustration closes the story: nothing but the end of the section after it
             if (id !== 'albums') expect(section.slice(section.lastIndexOf('</div></div>') + 12).trim()).toBe('')
         }
         // what is seen is what is read: no CSS `order` moves the illustrations, on the phone or on the computer
         expect(page).not.toMatch(/\.v4-lead\{[^}]*order:/)
+    })
+
+    it('in each story the link of the story (for who has the account) comes before the illustration, and the illustration closes the story (UAT-357, UAT-298)', () => {
+        const page = readFileSync(resolve(process.cwd(), 'public/splash.html'), 'utf8')
+        for (const id of ['start', 'albums', 'blend', 'playlists', 'inventory']) {
+            const from = page.indexOf(`<section class="step" id="${id}"`)
+            const section = page.slice(from, page.indexOf('</section>', from))
+            const illustration = id === 'albums' ? 'class="ranked rank-real"' : 'class="v4-lead"'
+            const at = [`data-i18n="p.${id}"`, 'class="door only-in"', illustration].map(mark => section.indexOf(mark))
+            at.forEach(i => expect(i, id).toBeGreaterThan(-1))
+            expect([...at].sort((x, y) => x - y), id).toEqual(at)
+            // one link per story, and nothing after the illustration: «Álbuns» had its link under the ranking card
+            expect(section.match(/class="door only-in"/g), id).toHaveLength(1)
+            expect(section.slice(section.lastIndexOf('</div>') + 6).trim(), id).toBe('')
+        }
+        // what is seen is what is read: no CSS `order` moves the link either
+        expect(page).not.toMatch(/\.door\{[^}]*order:/)
     })
 
     it('the page has one rule of the button (.am) and the phone album\'s card reuses it (UAT-285)', () => {
