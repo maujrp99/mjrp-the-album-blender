@@ -3,6 +3,24 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:27] session — V0 orchestrator: the entry page fixed on the computer and the phone, three publishes on 01/12
+
+**Branch:** main
+
+**Executive Summary.** Production went a6920b0 → 8660732 → e3cdd9e on 01/12, each publish on the MJRP's word after he saw the staging preview. The entry page (F80/F96) is now: UAT-353…357 and UAT-285…301 (night fixes), UAT-358 (the crate shows once on the first load, never the fixed set then the published one), UAT-359 (on the phone the light CSS crate is an open box with walls and the records standing on one floor, like the computer's 3D crate; nothing cut at the top nor under the pause icon). Every fix had an independent visual recheck, pass, 0 P0.
+
+**Decisions.**
+- The MJRP: «prévia aprovada pode ir pra prod» (a6920b0); «publica» (8660732); «ok! publica» (e3cdd9e).
+- The MJRP: the «cache» on the first load was the crate swapping albums («sim é a troca de caixa»).
+- The MJRP: on the phone only the crate was wrong (cut at the top, under the pause), «o 3 é corte do print» — the caption stays.
+- The MJRP: the still phone crate must look like the computer's («se for pra ser imagem parada tem que ser com essa do desktop»); it stays built live from the published covers, so a new crate in the panel shows with no extra step.
+
+**Next Session.** Nothing in progress on the entry page. Not checked: a real Android, slow network on the first load. Open from before: F106 TASK-11/TASK-14; retro steps of F102/F104/F105/F107/F108/F109.
+
+**Key Data.** Production e3cdd9e; staging preview shows 69df962 (expires 2026-12-08). Budget: main 208,525 B (ceiling 208,675), background ceiling 121,350.
+
+Session: claude-code:main (9eab664e-fcb6-4526-b01c-c280b2bcc4a3, orquestrador do V0)
+
 ## [2026-12-01 09:44] step — F80: UAT-359 (the phone crate as the computer's) published to production from main (e3cdd9e)
 
 **Branch:** main
