@@ -3,6 +3,13 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 09:32] session — F80: closing of `claude/f80-fix-phone-crate-fits` (UAT-359), waiting for the owner on the staging preview
+
+**Branch:** claude/f80-fix-phone-crate-fits
+Session: claude-code:claude/f80-fix-phone-crate-fits (a6491901abf8b6189, subagente do orquestrador do V0)
+
+Done: UAT-359 registered and fixed on the phone (ab117c3: the CSS crate as an open wooden box in CSS 3D, the 3D crate's proportions, inside the scene, clear of the pause icon; the computer unchanged) and set fixed (5a2b66f). Mid-task the owner changed the direction (from «make the staircase fit» to «look like the 3D crate»); the measurements of the first brief stayed as the test. Not pushed, not merged, not deployed. Doctor red with 8 errors that are all on main already (CLAUDE.md, the admin kit, MEMORY ## Now, old log headers, board_states, feature-track, evidence-folder F93/F98, product-structure); none from this branch's files. Found on the way: Playwright's headless WebKit draws 3D transforms flat in screenshots (the geometry it reports is right); the look was checked in the iOS Simulator's Safari instead. Edge left as is: a computer window narrowed under 900 px after loading keeps the computer's script poses, which the phone's CSS now overrides (every record stands). Next: the orchestrator puts the branch on the staging preview; the MJRP's eye decides; then the integrator.
+
 ## [2026-12-01 09:32] step — F80: UAT-359 set fixed (ab117c3), the owner's eye on the staging preview next
 
 **Branch:** claude/f80-fix-phone-crate-fits
