@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 09:39] review — F80: independent visual recheck of the UAT-359 fix on the staging preview — pass, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** claude/f80-fix-phone-crate-fits
+
+A separate agent (did not implement) opened the staging preview (69df962) in the built-in browser at 360 × 780, 393 × 852 and 1280 × 800, read-only. Phone: the CSS crate is an open wooden box on the diagonal, records on one floor, no staircase; every visible element of `.crate-css` inside `#scene` (top 47.5 / 34.8 px, right 62.1 / 68.7 px) and none within 4 px of `#motion`; caption, title and page height in the same place as production at 393. Computer 1280 × 800: scene, pause, caption, button, title, 3D canvas and page height identical to production. Report: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat359.md`.
+
 ## [2026-12-01 09:32] session — F80: closing of `claude/f80-fix-phone-crate-fits` (UAT-359), waiting for the owner on the staging preview
 
 **Branch:** claude/f80-fix-phone-crate-fits
