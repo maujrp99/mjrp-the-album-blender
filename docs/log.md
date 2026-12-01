@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:05] step — F102, F104, F105, F107 e F109 seguem abertas: o que falta declarado em cada tarefa
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+Conferidas na `main` as que seguem abertas, cada tarefa com o motivo na linha. **F102** (Configurar sem travas): TASK-04 e TASK-07, a prova no navegador e a reconferência visual independente, que a feature nunca teve (`waiting:: resource`); TASK-05, o passo retroativo, depois delas. **F104** (Duplicar uma receita): as três caixas sem id ganharam TASK-05 a 07 (o grafo cobrava `task_line_shape`); TASK-06, a reconferência que falta (`waiting:: resource`); TASK-07, o passo retroativo, depois do OK do MJRP (`waiting:: human`). **F105** (Salvar sem confirmar): TASK-05, a conferência no Painel de produção com a conta dele (`waiting:: human`); TASK-04, o passo retroativo, depois da decisão da UAT-350 (`waiting:: item`); UAT-349 e UAT-350 seguem em `fixing (F105)`. **F107 e F109** (o álbum sob cada faixa; a ordem dos álbuns em «Editar série»): o juiz foi o Touch ID do MJRP no merge, mas a tela mudou e não há wireframe nem protótipo; a TASK-03 de cada uma espera ele dizer se dispensa o wireframe ou pede a captura (`waiting:: human`).
+
 ## [2026-12-01 10:59] step — F108: o passo retroativo, pronta para fechar quando o MJRP a priorizar; a S-74 com delivered_by, points_to e critérios de aceite
 **Branch:** wip/close-features-batch-2-2026-12-01
 

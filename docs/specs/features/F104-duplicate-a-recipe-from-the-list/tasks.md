@@ -8,6 +8,6 @@
 - [x] TASK-04 (crítica de UX do protótipo, P2) duplicar a mesma receita duas vezes numera o nome: «(cópia 2)», «(cópia 3)» · evidência: `copyNames` no modelo (o mesmo número nos dois idiomas; cabe no limite do nome); o mesmo arquivo de teste · implements:: REQ-01
 
 ## Verification
-- [x] os testes da feature e a suíte inteira, o lint e os tipos, e o orçamento de peso medido no molde da publicação (números na entrada do `docs/log.md`)
-- [ ] a tela num navegador real (a prévia; o Painel pede a entrada do administrador) — do juiz
-- [ ] passo retroativo: os documentos (`design-system.md`, `behavior.md`) e o protótipo da F103, depois do OK do MJRP
+- [x] TASK-05 os testes da feature e a suíte inteira, o lint e os tipos, e o orçamento de peso medido no molde da publicação · implements:: REQ-01, REQ-02 · model:: sonnet · rounds:: 1 (números na entrada do `docs/log.md`)
+- [ ] TASK-06 a tela num navegador real (a prévia; o Painel pede a entrada do administrador) — do juiz · implements:: REQ-01, REQ-02 · model:: opus · waiting:: resource — falta a reconferência visual independente da feature (nenhum relatório dela; conferido em 2026-12-01) · action:: um agente separado reconfere «Duplicar» e «Tirar a cópia» no site construído, contra o protótipo da F103
+- [ ] TASK-07 passo retroativo: os documentos (`design-system.md`, `behavior.md`) e o protótipo da F103, depois do OK do MJRP · implements:: REQ-01, REQ-02 · model:: sonnet · waiting:: human — vem depois da reconferência (TASK-06) e do OK do MJRP na tela · action:: o MJRP vê «Duplicar» no Painel e diz se passa; depois, o molde e os documentos
