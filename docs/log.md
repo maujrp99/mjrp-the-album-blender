@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:41] step — F99: o aceite da ADR-0025 marcado, a forma por pesos fora da feature; segue aberta pela prova de ponta a ponta
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+**Marcada com evidência:** a ADR-0025 (a emenda da ADR-0024) na `main` (`c194ce9`), criticada e aceita pelo MJRP (`61081bf`). **Fora desta feature:** a forma por pesos (`score`), a antiga TASK-05, que nunca teve uso (a linguagem entregue só ordena); a nota no `plan.md` diz que entra quando uma fonte pedir pesos. **Segue aberta, e a F99 segue `In Progress`:** a TASK-07, com `waiting:: resource` — a reconferência visual passou (`…-visual-parity-recheck-f99-chat.md`, 0 P0 · 0 P1), mas falta gerar uma playlist até o fim com a fonte própria no navegador (Chromium e WebKit) e ver que a guardada não muda ao redefinir a fonte.
+
 ## [2026-12-01 10:40] step — F93: o aceite da ADR-0024 marcado e o tech-stack escrito; segue aberta pela chave do Discogs, que é do MJRP
 **Branch:** wip/close-features-batch-2-2026-12-01
 
