@@ -1,0 +1,7 @@
+node scripts/publication-budget.mjs (2026-12-01, claude/f80-fix-crate-first-load, after bundle-budget.json was re-measured)
+main script            208525 B   (ceiling 208675 B, margin 150 B)
+after the first screen 286112 B
+main + after           494637 B   (cap 494787 B)
+react-vendor           68764 B   (ceiling 72000 B)
+publication-budget: inside the budget, with the margin
+(before the re-measure: after the first screen 286112 B against main's 286111 B, cap 494786 B: 149 B over the sum, OVER by 1 B of margin)

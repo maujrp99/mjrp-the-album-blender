@@ -1,0 +1,93 @@
+PASS  phone-375: the caption names only the published crate's front album, once  ["Close to the Edge"]
+PASS  phone-375: the crate shows only the published front record  ["Close to the Edge"]
+PASS  phone-375: the row shows only the published albums  ["Close to the Edge"]
+PASS  phone-375: shown when the read ended, before the ceiling  readyAt 737ms, load 410ms
+PASS  phone-375: nothing published shows the fixed set, once  ["The Velvet Underground & Nico"] ready 573ms
+PASS  phone-375: a read slower than the ceiling shows the fixed set at about 1.5 s and swaps later (the accepted slow case)  ready 1539ms, names ["The Velvet Underground & Nico","Close to the Edge"]
+PASS  phone-375: with less motion it shows without a fade  0s ["Close to the Edge"]
+PASS  phone-375: without script the fixed set shows as before (the fan of seven, the caption)  {"name":"The Velvet Underground & Nico","whoOpacity":"1","whoVis":"visible","crateOpacity":"1","sleevesShown":7}
+PASS  computer-1280: the caption names only the published crate's front album, once  ["Close to the Edge"]
+PASS  computer-1280: the crate shows only the published front record  ["Close to the Edge"]
+PASS  computer-1280: shown when the read ended, before the ceiling  readyAt 661ms, load 330ms
+PASS  computer-1280: the 3D crate starts from what the CSS crate shows  live 1304ms, front Close to the Edge
+PASS  computer-1280: nothing published shows the fixed set, once  ["The Velvet Underground & Nico"] ready 615ms
+PASS  computer-1280: a read slower than the ceiling shows the fixed set at about 1.5 s and swaps later (the accepted slow case)  ready 1535ms, names ["The Velvet Underground & Nico","Close to the Edge"]
+PASS  computer-1280: with less motion it shows without a fade  0s ["Close to the Edge"]
+PASS  computer-1280: without script the fixed set shows as before (the fan of seven, the caption)  {"name":"The Velvet Underground & Nico","whoOpacity":"1","whoVis":"visible","crateOpacity":"1","sleevesShown":7}
+
+16 pass, 0 fail
+[
+ {
+  "label": "phone-375-published-300ms",
+  "loadAt": 410,
+  "readyAt": 737,
+  "firstName": "737ms Close to the Edge",
+  "firstCrate": "737ms Close to the Edge",
+  "firstRow": "737ms Close to the Edge"
+ },
+ {
+  "label": "phone-375-none",
+  "loadAt": 266,
+  "readyAt": 573,
+  "firstName": "573ms The Velvet Underground & Nico",
+  "firstCrate": "573ms The Velvet Underground & Nico",
+  "firstRow": "573ms The Velvet Underground & Nico"
+ },
+ {
+  "label": "phone-375-published-3000ms-slow",
+  "loadAt": 309,
+  "readyAt": 1539,
+  "firstName": "1574ms The Velvet Underground & Nico",
+  "firstCrate": "1574ms The Velvet Underground & Nico",
+  "firstRow": "1574ms The Velvet Underground & Nico"
+ },
+ {
+  "label": "phone-375-reduced-motion",
+  "loadAt": 712,
+  "readyAt": 1049,
+  "firstName": "1049ms Close to the Edge",
+  "firstCrate": "1049ms Close to the Edge",
+  "firstRow": "1049ms Close to the Edge"
+ },
+ {
+  "label": "phone-375-noscript"
+ },
+ {
+  "label": "computer-1280-published-300ms",
+  "loadAt": 330,
+  "readyAt": 661,
+  "liveAt": 1304,
+  "firstName": "661ms Close to the Edge",
+  "firstCrate": "661ms Close to the Edge",
+  "firstRow": "661ms Close to the Edge"
+ },
+ {
+  "label": "computer-1280-none",
+  "loadAt": 295,
+  "readyAt": 615,
+  "liveAt": 1025,
+  "firstName": "615ms The Velvet Underground & Nico",
+  "firstCrate": "615ms The Velvet Underground & Nico",
+  "firstRow": "615ms The Velvet Underground & Nico"
+ },
+ {
+  "label": "computer-1280-published-3000ms-slow",
+  "loadAt": 341,
+  "readyAt": 1535,
+  "liveAt": 3384,
+  "firstName": "1570ms The Velvet Underground & Nico",
+  "firstCrate": "1570ms The Velvet Underground & Nico",
+  "firstRow": "1535ms The Velvet Underground & Nico"
+ },
+ {
+  "label": "computer-1280-reduced-motion",
+  "loadAt": 340,
+  "readyAt": 649,
+  "firstName": "649ms Close to the Edge",
+  "firstCrate": "649ms Close to the Edge",
+  "firstRow": "649ms Close to the Edge"
+ },
+ {
+  "label": "computer-1280-noscript"
+ }
+]

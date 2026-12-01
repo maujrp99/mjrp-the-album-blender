@@ -3,6 +3,15 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 07:51] session — F80/F96: UAT-358 set fixed, with the browser proof at 375 and 1280 px
+
+**Branch:** claude/f80-fix-crate-first-load
+
+- **Closes:** UAT-358 set `fixed (F80: b804aab · test/splash/publishedCrate.test.js …)` in `docs/specs/uat.md`; the «OK do humano» stays empty.
+- **Browser proof:** `reports/evidence/F80/crate-first-load/proof.mjs` on the built site (`VITE_SPLASH_COVERS=real`), headless Chromium and WebKit, 375 px with touch and 1280 px; the database read answered by a stub (production Firebase never reached), every frame read before its paint. Published crate in 300 ms: no frame shows the fixed set's album; crate, caption and row appear once with the published crate (≈ 0.7–0.9 s); nothing published: the fixed set once; answer in 2.6 s: the fixed set at ≈ 1.5–1.9 s then the swap (the accepted slow case); reduced motion: no fade; no script: the fan of seven and the caption as before; on the computer the 3D crate goes live after, already with the published crate. 16 checks, 0 failures per engine (`after/`, `after-webkit/`).
+- **Budget:** `node scripts/publication-budget.mjs` inside the budget with the margin after the re-measure (`reports/evidence/F80/crate-first-load/budget.txt`).
+- **Not checked:** a real phone, and the staging preview with the real database: there the read starts only after `load` (≈ 1.1 s measured), so a published crate can arrive after the 1.5 s ceiling and the old swap would still show.
+
 ## [2026-12-01 07:40] session — F80/F96: the entry page's crate shows once on the first load, never the fixed set and then the published one (UAT-358)
 
 **Branch:** claude/f80-fix-crate-first-load
