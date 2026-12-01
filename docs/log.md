@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 07:30] step — F80: entry-page fixes published to production from main (a6920b0)
+
+**Branch:** main
+
+The MJRP, 2026-12-01 07:26: «prévia aprovada pode ir pra prod». `./scripts/deploy-site.sh` built committed main a6920b0 (lint, types, unit tests, build, weight budget) and published it; exit 0. Live now: UAT-353 to UAT-357 and UAT-285…301 as on the staging preview. He also reported «no primeiro load da página parece que fica um "cache" da animação anterior»; observed cause: for ~2 s the crate shows the fixed set baked in the page, then swaps to the owner's published crate. A fix runs on `claude/f80-fix-crate-first-load` (crate, caption and phone row stay hidden until the published crate settles or 1.5 s).
+
 ## [2026-12-01 03:48] step — F80/F96: os consertos da página de entrada na main, prontos para a palavra dele
 **Branch:** main
 
