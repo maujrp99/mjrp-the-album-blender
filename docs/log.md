@@ -3,6 +3,18 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:35] session — F101: closing of `claude/f101-fix-uat-347-348` (UAT-347, UAT-348), ready for the independent recheck
+
+**Branch:** claude/f101-fix-uat-347-348
+
+Session: claude-code:claude/f101-fix-uat-347-348 (a6078f4e52290e6bf, subagente do orquestrador do V0)
+
+**Executive Summary.** The two P2 of the F101 judge fixed in two lines of `public/css/admin-skin.css`: the boxes to tick of «Textos» are the prototype's 18 px orange ones (UAT-347), and the list in the phone sheet «Escolha a tela» keeps its 10 px each side (UAT-348). Commits: bf55e1d (fix + `test/screens/admin/textsSkin.test.ts`, red before, green after), 0a2ee91 (weight budget re-measured: main 208,534 B, +9 B by the CSS file's hash name in the preload map; ceilings by the rule), c48d226 (both issues `fixed`, the browser check 12 of 12 in Chromium and WebKit at 1280 and 375). Suite: 496 files, 6864 passed, 1 skipped.
+
+**Decisions.** None of the MJRP's; none that needs him.
+
+**Next Session.** The independent visual recheck of the fix (another agent, `mjrp-ensuring-quality`) closes UAT-347, UAT-348 and F101 TASK-04; then the integrator. Not pushed, not deployed. Not checked: a real phone. MEMORY.md ## Now not updated on this branch (the orchestrator's), so the doctor's F1 «## Now» stays red until it is.
+
 ## [2026-12-01 11:35] step — F101: UAT-347 and UAT-348 set fixed (bf55e1d), checked in Chromium and WebKit on the built site
 
 **Branch:** claude/f101-fix-uat-347-348
