@@ -139,6 +139,8 @@ export const albums = {
     'albums.edit.removeNamed': 'Remove {title}',
     'albums.edit.moveUp': 'Move up {title}',
     'albums.edit.moveDown': 'Move down {title}',
+    'albums.edit.movedTo': '{title}: position {place} of {total}',
+    'albums.edit.grip': 'Drag to change the order',
     'albums.edit.cancel': 'Cancel',
     'albums.edit.save': 'Save Changes',
     'albums.edit.saving': 'Saving…',

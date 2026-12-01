@@ -11,7 +11,7 @@ import { toast } from '../../stores/toasts.js'
 import { t } from '../../i18n/t.js'
 import { albumSeriesStore } from '../../stores/albumSeries.js'
 import { getSeriesService } from '../../services/SeriesService.js'
-import { toAlbumQuery } from '../../models/albumQuery.js'
+import { parseAlbumQuery, toAlbumQuery } from '../../models/albumQuery.js'
 import { decodeEntities } from '../../models/text.js'
 import { isPhone } from '../../utils/isPhone.js'
 import { SaveProblem, SaveStatus, canSave, hasAlbumQuery, idleSave, problemBeforeSave, saveFailed, saveStarted } from '../../models/seriesDraft.js'
@@ -24,6 +24,13 @@ export interface SeriesRecord {
     id: string
     name?: string
     albumQueries?: AlbumQuery[]
+}
+
+/** The last move of an album (F109): where it is now and, when a button moved it, which one (the keyboard stays on it); `draw` is the drawing it belongs to. */
+export interface MovedAlbum {
+    index: number
+    action: 'move-up' | 'move-down' | null
+    draw: number
 }
 
 export interface SaveState {
@@ -54,6 +61,10 @@ export class SeriesEditSession {
     phone = isPhone()
     /** A new number at each drawing of the list: the rows are made again, as the hand-made list was. */
     draws = 0
+    /** The album that moved last, until the list changes in another way (F109). */
+    moved: MovedAlbum | null = null
+    /** What a screen reader hears after a move: the album and its new place (F109). */
+    said = ''
     private version = 0
     private readonly listeners = new Set<() => void>()
     private readonly events: Events
@@ -102,21 +113,36 @@ export class SeriesEditSession {
             return
         }
         this.albumQueries.push(entry)
+        this.forgetMove()
         this.listChanged()
         toast.success(t('albums.edit.added', { title: entry.title }))
     }
 
     removeAlbumAt(index: number): void {
         this.albumQueries.splice(index, 1)
+        this.forgetMove()
         this.listChanged()
     }
 
-    /** Moves an album of the series one place up (-1) or down (+1), without dragging (F76, the phone). Nothing is written until «Save Changes». */
+    private forgetMove(): void {
+        this.moved = null
+        this.said = ''
+    }
+
+    /** Moves an album of the series one place up (-1) or down (+1) by its button (F76 the phone; F109 the computer and the keyboard too). Nothing is written until «Save Changes». */
     moveAlbumAt(index: number, delta: number): void {
-        const to = index + delta
-        if (to < 0 || to >= this.albumQueries.length) return
-        const [query] = this.albumQueries.splice(index, 1)
+        this.moveAlbumTo(index, index + delta, delta < 0 ? 'move-up' : 'move-down')
+    }
+
+    /** Puts the album of place `from` at place `to` (F109: a drag, or a button, which is then `action`). The others keep their order. Nothing is written until «Save Changes». */
+    moveAlbumTo(from: number, to: number, action: MovedAlbum['action'] = null): void {
+        const last = this.albumQueries.length - 1
+        if (from === to || from < 0 || to < 0 || from > last || to > last) return
+        const [query] = this.albumQueries.splice(from, 1)
         this.albumQueries.splice(to, 0, query)
+        this.moved = { index: to, action, draw: this.draws + 1 }
+        const { title } = parseAlbumQuery(query) as { title: string }
+        this.said = t('albums.edit.movedTo', { title, place: to + 1, total: last + 1 })
         this.listChanged()
     }
 

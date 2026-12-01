@@ -44,7 +44,8 @@ describe('Edit Series window (F57)', () => {
     const saveButton = () => $('[data-action="save-series"]') as HTMLButtonElement
     const type = (text: string) => typeInto(picker().querySelector('input'), text)
     const cardTitles = () => $$('[data-picker-grid] h3').map(h => h.textContent)
-    const listed = () => $$('[data-series-albums] [data-album-row]').map(row => row.textContent!.replace(/x$/, ''))
+    // the name of each row (F109: on the computer a row has its place in the list before the name, and the arrows after it)
+    const listed = () => $$('[data-series-albums] [data-album-row] > span').map(name => name.textContent)
     const scan = async (text: string, answer: unknown) => {
         service.scanArtist.mockResolvedValueOnce(answer)
         await type(text)

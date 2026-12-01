@@ -236,3 +236,73 @@
   margin: 0 !important;
   border: none !important;
 }
+
+/* «Edit Series», the albums of the series on the computer (F109): each row has a grip to drag it, its place in the list and two arrows,
+   as the recipes of the Painel. The phone has its own row (css/mobile/home.css § 6: the arrows at 44 px, no drag). */
+@media (min-width: 900px) {
+  #edit-series-modal [data-album-row] {
+    gap: 6px;
+  }
+
+  #edit-series-modal [data-album-row][draggable="true"] {
+    cursor: grab;
+  }
+
+  #edit-series-modal [data-album-row][data-moved] {
+    background: rgba(249, 115, 22, 0.14);
+  }
+
+  #edit-series-modal [data-album-row][data-over] {
+    box-shadow: inset 0 3px 0 #f97316;
+  }
+
+  #edit-series-modal .series-grip {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 20px;
+    height: 32px;
+    color: #a0a0a8;
+  }
+
+  #edit-series-modal .series-pos {
+    flex: none;
+    min-width: 22px;
+    font: 700 13px ui-monospace, SFMono-Regular, Menlo, monospace;
+    color: #fb923c;
+    text-align: center;
+  }
+
+  #edit-series-modal .series-move-btn {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 8px;
+    background: none;
+    color: #d0d0d6;
+    cursor: pointer;
+  }
+
+  #edit-series-modal .series-move-btn--down svg {
+    transform: rotate(180deg);
+  }
+
+  #edit-series-modal .series-move-btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  #edit-series-modal .series-move-btn:focus-visible {
+    outline: 2px solid #f97316;
+    outline-offset: 2px;
+  }
+
+  #edit-series-modal .series-move-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
+  }
+}

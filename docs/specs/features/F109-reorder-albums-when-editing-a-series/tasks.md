@@ -1,4 +1,10 @@
 # Tasks — Feature F109 · Plan: [[plan]]
 
 ## Implementation
-- [ ] TASK-01 reordenar os álbuns em «Editar série» · implements:: REQ-01
+- [x] TASK-01 reordenar os álbuns em «Editar série» · implements:: REQ-01 · `moveAlbumTo`, `moved` e `said` em `public/js/screens/albums/seriesEditSession.ts`; a linha do computador (alça, lugar, setas, arrastar), o foco e a região do leitor de tela em `public/js/screens/albums/SeriesEdit.tsx`; a aparência em `public/css/modals.css` (computador) e `public/css/mobile/home.css` (o destaque no celular); as frases `albums.edit.movedTo` e `albums.edit.grip` em `public/js/i18n/pt/albums.js` e `public/js/i18n/en/albums.js` · testes: `test/screens/albums/SeriesEdit.reorder.test.tsx` (15 casos: subir, descer, pontas desligadas, foco, leitor de tela, arrastar, salvar grava a ordem nova uma vez, cancelar descarta, o celular); `test/screens/albums/SeriesEdit.phone.test.tsx` (o caso do computador agora espera as setas); `test/screens/albums/AlbumWindows.sameAsBefore.test.tsx` compara as páginas que mudaram com `test/fixtures/albumWindowsAfterF109.json` e guarda que, tirado o que a F109 acrescentou, cada uma é a página de antes · no navegador (site construído, Chromium e WebKit, 1280 e 390): `reports/evidence/F109/reorder-albums-run.txt` (88 de 88)
+
+## Verification
+- [x] TASK-02 lint e tipos (0 erros) · implements:: REQ-01, a suíte inteira (494 arquivos, 6810 testes; numa segunda rodada, com a máquina ocupada, 2 testes de tempo do Acervo falharam e passaram ao rodar de novo sozinhos) e o orçamento de peso no build de publicação (`node scripts/publication-budget.mjs`: script principal 208.525 B, +28 B sobre a `main`; depois da primeira tela 286.111 B, +645 B; tetos pela regra, medido + 150 B, com a nota `//f109` em `scripts/bundle-budget.json`) · mudança pequena, sem juiz, pela palavra permanente do MJRP para mudanças pequenas
+
+## Documentation
+- [ ] TASK-03 o passo retroativo da via rápida · implements:: REQ-01, antes do fecho da feature: spec, plan e tasks no molde do SDD e a janela «Editar série» descrita em `docs/specs/info-arch.md` · depois do OK do MJRP na tela

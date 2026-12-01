@@ -522,6 +522,11 @@
     transform: rotate(180deg);
   }
 
+  /* the album that has just moved (F109) */
+  #edit-series-modal [data-album-row][data-moved] {
+    background: #2a1c12;
+  }
+
   /* the album picker inside: covers in two columns, flowing with the body */
   #edit-series-modal [data-album-picker] {
     padding: 12px;
