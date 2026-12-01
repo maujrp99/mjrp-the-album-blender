@@ -3,6 +3,26 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 21:22] review — F80 · reconferência visual independente do conserto da caixa em CSS (UAT-237, UAT-351): passa, 0 P0 · 0 P1 · 1 P2
+
+**Branch:** claude/f80-fix-uat-237
+
+- **Relatório:** `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-uat237.md` — veredito `pass`, `p0: 0`. Site montado do ramo × o da `main`, Chromium, 1280 e 390, `?nogl` e «reduzir movimento», as oito histórias, a transição e a caixa em 3D.
+- **Fechadas pelo juiz:** UAT-237 e UAT-351 (`recheck independente` na última coluna): nada ao lado nem embaixo da tábua, nenhuma faixa sobre a capa erguida.
+- **Aberta:** UAT-352 (P2, `fixing (F80)`): os discos da frente agora cobrem de 36% a 44% da altura da capa erguida.
+- **Ressalvas:** a passada levou 574 s, acima do teto de 5 minutos; a faixa da UAT-351 só se reproduz na `main` com a composição padrão do Chromium sem cabeça; o sensor visual não rodou.
+- **Evidência:** `reports/evidence/F80/recheck-uat237/` (o roteiro `judge.mjs`, os pares, as medidas).
+
+## [2026-11-30 21:12] step — F80 · UAT-237 and UAT-351 set fixed, with the browser proof on the built site
+
+**Branch:** claude/f80-fix-uat-237
+
+- **Closes:** UAT-237 `fixed (F80: d8ed745 · …)` and UAT-351 `fixed (F80: 03884db · …)` in `docs/specs/uat.md`, each with its test and its evidence; both are on the agent track: an independent recheck closes them, not this session.
+- **Proof:** `reports/evidence/F80/css-crate-leaning/` — `proof.mjs` (Playwright on the publication-shaped build, `?nogl` and «reduce motion», 1280, 1440, 1920, 1280×640, 900 and the phone at 390; Apple's and Spotify's hosts and every other scheme aborted, production Firebase aborted, nothing clicked), `results-main.txt` (30 failing checks: the leaning records 74 to 89 px beside the board), `results-branch.txt` (none), nine before/after sheets, the two red unit runs.
+- **The deploy's checks, without deploying** (`checks-branch.txt`): typecheck and lint clean, 6772 unit tests green, the build made. The fix adds 0 B to the main script. `scripts/bundle-budget.json` is not touched: this branch was cut before main re-measured its ceilings (23d8e13), and against main's new ceilings the build is inside.
+- **What changed to the eye, besides the defect:** with the records in front leaning less, they hide a little more of the lifted cover's foot than the 38 degrees did (about a third of it at 1280, against a sixth); the caption under the crate names the album.
+- **Docs:** F80's `tasks.md` gained TASK-16. `doctor.py` is red on this branch as on main (8 errors, none about these files: the local CLAUDE.md, the admin kit sensor, `MEMORY.md` `## Now`, older log titles, `board_states`, three conform items).
+
 ## [2026-11-30 21:05] step — F64: the GitHub `unit-tests` job failed on the time zone; the tests now run on São Paulo's clock everywhere
 **Branch:** claude/f64-ci-unit-tests-green
 
@@ -17,6 +37,28 @@
 **Branch:** main
 
 MJRP, with a print of «Editar série»: «na tela de editar série não consigo alterar a ordem, deveria poder alterar a ordem dos álbuns também». Fast lane; waits for him to put it in «Priorizada» (the priority gate), like F107.
+
+## [2026-11-30 21:00] step — F80 · UAT-351: the lifted record of the CSS crate is no longer cut by the one behind it
+
+**Branch:** claude/f80-fix-uat-237
+
+- **Symptom:** on the entry page's CSS crate, with a record lifted, the top of the record standing behind it is drawn as a band across the lifted cover (on main too; seen while checking the fix of UAT-237). Opened as UAT-351, agent track.
+- **Root cause:** `cssCrateLayout` (`public/splash/splash.js`): the lifted record leans back and came only 18 px forward of its place; the record standing behind it leans forward, and the two planes met 10 px over the top of the one behind, inside its shadow, so the browser drew that part in front.
+- **Fix:** the lifted record comes 30 px forward (`CSS_LIFT_FORWARD`): the planes now meet more than 80 px over the top of the record behind.
+- **Files modified:** `public/splash/splash.js`, `test/splash/splash.test.js`, `docs/specs/uat.md`.
+- **Reproduction:** `test/splash/splash.test.js` › «the record standing behind the lifted one never cuts through the lifted cover (UAT-351)»: red before the fix, green after; in the browser, the before and after of `reports/evidence/F80/css-crate-leaning/`.
+- **Neighbours noticed:** none.
+
+## [2026-11-30 20:48] step — F80 · UAT-237: in the CSS crate the leaning records stay inside the crate
+
+**Branch:** claude/f80-fix-uat-237
+
+- **Symptom:** on the entry page's CSS crate (no WebGL, `?nogl`, or «reduce motion») on a computer, when the page pulls a record the ones in front of it lean out of the crate's left side: with the banana cover in front, a white wedge beside the front board and a black band above it (UAT-237).
+- **Root cause:** `cssCrateLayout` (`public/splash/splash.js`) leaned those records 38 degrees and moved them 30 px forward, past the plane of the front board; since the crate is turned to the diagonal (`--yaw`, UAT-235) what is in front of the board lands to its left, 79 px out at 1280 and 89 px at 1440 (measured in the browser).
+- **Fix:** the leaning records lean 12 degrees, close together against the front wall (10 px apart) and 8% down into the crate, as flipped records do (`CSS_LEAN`); the 38 degrees, the step forward and the per-record drop were removed. The standing row, the lifted record and the page's CSS are untouched.
+- **Files modified:** `public/splash/splash.js`, `test/splash/splash.test.js`.
+- **Reproduction:** `test/splash/splash.test.js` › «a leaning record never shows beside the front board nor under it…» draws the crate from the page's own numbers: red on main («out of the left side»), green with the fix. In the browser (Playwright, the built site): `reports/evidence/F80/css-crate-leaning/proof.mjs`.
+- **Neighbours noticed:** (1) the record standing behind the lifted one is drawn as a band across the lifted cover, on main too: its own issue and commit, next. (2) at 900 px wide and on the phone the far end of the standing row shows 2 to 11 px beside the board's right corner, on main too, the page as approved: written down by the proof, not changed. (3) the publication-shaped build of main (47b414d) is already 67 B over the main script's ceiling, before this fix, which does not touch the app's scripts.
 
 ## [2026-11-30 20:46] step — budget re-measured after the «Tempere!» gate and the Black Rose fix met on main
 **Branch:** main

@@ -1,0 +1,25 @@
+The deploy's checks (scripts/deploy-site.sh), run on the branch claude/f80-fix-uat-237 at 03884db without deploying (2026-11-30 21:12, Brasília).
+Each one through the machine's queue (mjrp-scripts/machine_load.py run --label uat237).
+
+npm run typecheck                      exit 0
+npx eslint . --quiet                   exit 0
+npx vitest run                         491 files passed; 6772 tests passed, 1 skipped
+the Firestore rules tests (emulator)   not run: the fix touches no rule and no data
+node scripts/publication-budget.mjs    the build is made; what it measures:
+
+                          main at 47b414d    the branch at 03884db
+main script               208,492 B          208,492 B   (+0 B)
+after the first screen    285,134 B          285,133 B   (-1 B)
+react-vendor               68,764 B           68,764 B
+
+The fix adds nothing to the app's scripts: the entry page's script is not in the main script nor in what comes after the first screen.
+The script says OVER on both, the same way: this branch was cut from main at 47b414d, whose ceiling was 208,425 B, already 67 B under what main
+itself measures here. Main re-measured its own ceilings afterwards (23d8e13: main 208,574 B, cap 493,679 B); against those, this build is inside
+(main 82 B under its ceiling, the sum 54 B under the cap), with less than the 150 B of margin as measured in this folder (main's commit measured
+208,424 B for the same code). scripts/bundle-budget.json is NOT changed on this branch: main already holds the newer numbers and a second edit
+here would only conflict with them.
+
+What the deploy checks in the built folder, read here by hand: app.html and index.html are there, splash.html is not, index.html is the entry
+page (data-page="entry"), no .map file.
+
+The browser proof: proof.mjs on that build, results-branch.txt (64 PASS, 0 FAIL); on main's build, results-main.txt (30 FAIL).

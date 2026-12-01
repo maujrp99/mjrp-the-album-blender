@@ -1,0 +1,26 @@
+The judge's measures (recheck of UAT-237 and UAT-351, 2026-11-30). Screen boxes from getBoundingClientRect, 1280 x 800, `?nogl`,
+default headless Chromium. The front board: left 749, top 482, right 1115, bottom 688 (main and branch).
+
+The leaning records (the ones in front of the lifted one):
+story      side    leaning  leftmost left  lowest bottom  share of the lifted cover's height below the leaning records' top
+start      main    2        660            690            ~6%
+start      branch  2        743            664            ~42%
+blend      main    5        660            690            ~15%
+blend      branch  5        743            664            ~36%
+playlists  main    3        660            690            ~9%
+playlists  branch  3        743            664            ~40%
+inventory  main    1        660            690            ~3%
+inventory  branch  1        743            664            ~44%
+albums     both    0        -              -              0% (the front record is the lifted one)
+(743 on the branch is the top corner of the front leaning record, above the board's top edge; at the board's top edge it is inside.)
+
+Main vs branch, pixels differing by more than 24 levels, the whole window:
+1280 `?nogl`: a1 564 (the fire band, y 643-716) . end 500 (the fire band) . flip 171
+390 `?nogl`: a1 205 . start 15 . albums 0 . blend 0 . flip 0 . playlists 5 . inventory 0 . end 409 (a1 and end: the fire's sparks)
+390 reduce: a1 177 . end 893 (sparks) . the other five captured 0.   390 plain: a1 255 . end 388 (sparks) . the other five captured 0.
+3D crate at 1280 (WebGL on, SwiftShader), the crate area, over 30 levels: a1 0 . start 0 . albums 0 . blend 0 . playlists 0 . inventory 1651 . end 548
+(inventory and end: the fire's light on the covers; the pair shows the same pose.)
+
+The band of UAT-351 depends on how the browser composites: with the default headless Chromium it shows on main in start, blend, playlists and
+inventory and in none on the branch; with GPU compositing forced through SwiftShader it does not show on main either.
+The `top-over-lifted` counts in the run files come from elementFromPoint and do NOT match what is painted in a 3D scene: not used as evidence.
