@@ -3,6 +3,17 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 20:48] step — F80 · UAT-237: in the CSS crate the leaning records stay inside the crate
+
+**Branch:** claude/f80-fix-uat-237
+
+- **Symptom:** on the entry page's CSS crate (no WebGL, `?nogl`, or «reduce motion») on a computer, when the page pulls a record the ones in front of it lean out of the crate's left side: with the banana cover in front, a white wedge beside the front board and a black band above it (UAT-237).
+- **Root cause:** `cssCrateLayout` (`public/splash/splash.js`) leaned those records 38 degrees and moved them 30 px forward, past the plane of the front board; since the crate is turned to the diagonal (`--yaw`, UAT-235) what is in front of the board lands to its left, 79 px out at 1280 and 89 px at 1440 (measured in the browser).
+- **Fix:** the leaning records lean 12 degrees, close together against the front wall (10 px apart) and 8% down into the crate, as flipped records do (`CSS_LEAN`); the 38 degrees, the step forward and the per-record drop were removed. The standing row, the lifted record and the page's CSS are untouched.
+- **Files modified:** `public/splash/splash.js`, `test/splash/splash.test.js`.
+- **Reproduction:** `test/splash/splash.test.js` › «a leaning record never shows beside the front board nor under it…» draws the crate from the page's own numbers: red on main («out of the left side»), green with the fix. In the browser (Playwright, the built site): `reports/evidence/F80/css-crate-leaning/proof.mjs`.
+- **Neighbours noticed:** (1) the record standing behind the lifted one is drawn as a band across the lifted cover, on main too: its own issue and commit, next. (2) at 900 px wide and on the phone the far end of the standing row shows 2 to 11 px beside the board's right corner, on main too, the page as approved: written down by the proof, not changed. (3) the publication-shaped build of main (47b414d) is already 67 B over the main script's ceiling, before this fix, which does not touch the app's scripts.
+
 ## [2026-11-30 20:26] acceptance — F54, F63, F73 aceitas pelo MJRP
 
 > Participantes: MJRP (pela tela do Control Center) · Branch: main

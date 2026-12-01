@@ -72,9 +72,16 @@ export const captionIndex = (track, count = 14) => recordAt(TRACKS[track].pull >
 export const FIXED_SIDE_B = 7
 
 /**
+ * How the records in front of the pulled one lean in the CSS crate (UAT-237), as flipped records do: forward by `deg`, against the front wall
+ * (`step` px apart instead of the row's 34) and `drop` (% of the sleeve) down into the crate, so the pulled record shows over them. The 38
+ * degrees and the step forward of before took them past the front board: out of its side, once the crate was turned to the diagonal.
+ */
+export const CSS_LEAN = Object.freeze({ deg: 12, drop: 8, step: 10 })
+
+/**
  * The CSS crate on a track: for each of the sleeves, whether it shows, its transform and its
  * stacking. The side facing you stands in a row going back; the pulled record is lifted; the ones in
- * front of it lean forward.
+ * front of it lean forward, inside the crate.
  */
 export function cssCrateLayout(track, count = 14, sideB = FIXED_SIDE_B) {
     const s = TRACKS[track]
@@ -93,7 +100,7 @@ export function cssCrateLayout(track, count = 14, sideB = FIXED_SIDE_B) {
             transform = `translate3d(0,-46%,${z + 18}px) rotateX(3deg)`
             zIndex = 30
         } else if (pulledPos > 0 && pos < pulledPos) {
-            transform = `translate3d(0,${10 - pos * 2}%,${z + 30}px) rotateX(-38deg)`
+            transform = `translate3d(0,${CSS_LEAN.drop}%,${-pos * CSS_LEAN.step}px) rotateX(-${CSS_LEAN.deg}deg)`
         } else {
             transform = `translate3d(0,${y}%,${z}px) rotateX(-6deg)`
         }
