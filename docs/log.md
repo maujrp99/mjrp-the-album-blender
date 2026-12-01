@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 02:47] review — F80, F96 · the independent visual recheck of the fixes of UAT-354 and UAT-355 started
+
+**Branch:** claude/f80-fix-uat-354
+
+The judge that did not write the fixes started the recheck of UAT-354 (the CSS crate of the entry page, the record behind crossing the cover that comes down) and of UAT-355 (the phone's row of albums), with the phone and the rows set `fixed` on this branch, on the built sites of main and of this branch. Report, `verdict: running` until the verdict: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat354.md`.
+
 ## [2026-12-01 02:27] session — save: F80 and F96, the entry page's fixes ready for the integrator: UAT-354 and UAT-355 fixed, the phone checked, 16 phone rows set fixed
 
 **Branch:** claude/f80-fix-uat-354
