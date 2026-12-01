@@ -3,6 +3,11 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:59] step — F108: o passo retroativo, pronta para fechar quando o MJRP a priorizar; a S-74 com delivered_by, points_to e critérios de aceite
+**Branch:** wip/close-features-batch-2-2026-12-01
+
+O passo retroativo da F108 (o Spotify acha «Black Rose: A Rock Legend» do Thin Lizzy), na `main` desde 2026-11-30 (`b056cfd`), com a reconferência independente passando: nenhuma tela mudou (`reports/audits/2026-11-30-…-visual-parity-recheck-f108.md`). **Escrito:** a spec no molde (o problema, `**Prototype**: none` — nenhuma tela mudou, decidido pelo agente com a reconferência, revisável —, os estados, o critério, o `verified_by`), o plano como construído com a declaração de cada documento, as tarefas com `rounds::`; `behavior.md` `^spotify-album-known-writing`. **A S-74** (as receitas no CMS, importada pela F92 e pela F102 à F109) ganhou `delivered_by` (`2677809`, `27420bc`, `7e59e0e`, `034827b`, `b056cfd`), `points_to` (os estados da F92 no `info-arch.md` e os dois do `behavior.md`) e os critérios de aceite do que o MJRP aprovou na tela; o status fica `In progress`, porque F102, F104, F105, F106, F107 e F109 seguem abertas. **A F108 não vai a `Done` neste ramo:** a spec ainda está em `Draft` e a trava do commit recusa levar a `Done` uma feature da trilha Humano que não está na «Priorizada» (a F108 não está); a spec fica em `Draft`, com todas as tarefas feitas, até o MJRP arrastá-la no board. O aceite é dele.
+
 ## [2026-12-01 10:57] step — F95: o passo retroativo feito; segue aberta pela escolha do MJRP (datas ou notas)
 **Branch:** wip/close-features-batch-2-2026-12-01
 
