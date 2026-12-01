@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:45] step — F83: as tarefas que esperavam a ADR-0023 marcadas com a evidência; a feature segue aberta
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+- **A espera acabou:** a ADR-0023 foi aceita pelo MJRP (commit carimbado `68684c6`, 2026-11-30). TASK-27 (a Blend em `screens/blend/`, 7b juntada em `4f27253`), TASK-28 (a 8a a 8d; `views/`, `components/` e `react-bridge/legacy/` não existem na `main`) e TASK-29 (manter o roteador da casa, nota no `plan.md`) marcadas, sem o `waiting::`.
+- **TASK-30 e TASK-31:** as ondas 6 a 8 completam a lista, com as provas em `reports/evidence/F83/wave-6a/` a `wave-8d/`. A leitura em português por um olho sai desta feature: o português segue fechado em produção até a chave da F81 (D-8, do MJRP), e a F81 tem a prova por idioma na TASK-09.
+- **TASK-32:** uma reconferência por juiz que não construiu para cada parte e a final, que passa (0 P0 · 0 P1 · 4 P2); o MJRP usou a migração na prévia `staging` e disse «1.publica».
+- **Segue aberta**, por decisões do MJRP: a emenda da constituição (§ Tipagem ainda diz que o site é JavaScript), as respostas D-1, D-7 e D-8, a aprovação da spec e do plano, e as caixas de documentação que dependem da emenda. Também a medição do ramo `wip/react-measurement-spike`, que nunca foi entregue (os números «a medir» da proposta), trabalho de agente.
+
 ## [2026-12-01 10:43] step — F90 fechada: exportar pela tela das playlists guardadas, em `Done`
 **Branch:** wip/close-features-batch-1-2026-12-01
 
