@@ -11,6 +11,7 @@
 
 ## Verification
 - [ ] TASK-03 a página confere com o site no navegador, no computador e no celular · implements:: REQ-01, REQ-02 · model:: sonnet — feito em parte: a página conferida num navegador a 1280x800 e a 390x844 (sem rolagem lateral, 39 palavras na primeira tela do celular, os quadros com o CSS do site); falta pôr cada peça ao lado da tela do site em produção
+  - 2026-12-01: segue aberta: falta pôr cada peça da página ao lado da tela do site em produção, num navegador (trabalho de agente). A spec ainda tem «a escrever» no REQ-01 e no REQ-02, e o `**Approved**` diz «pendente»; tudo isso fica para o fecho.
 
 ## Documentation
 - [x] `design-system.md` em dia — o link da página no topo; quatro desencontros provados corrigidos e marcados pendentes de aprovação (contraste no painel, o texto preto no fogo, o corpo de texto, o vidro da base); a recomendação da ponta amarela

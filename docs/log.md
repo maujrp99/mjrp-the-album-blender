@@ -3,6 +3,18 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 10:49] step — F57, F59, F64, F82, F86, F87: o que segue aberto, com o motivo na linha da tarefa
+**Branch:** wip/close-features-batch-1-2026-12-01
+
+Conferido na `main` e na linha de cada tarefa; nenhuma marcada sem evidência, nenhuma decisão do MJRP tirada da feature.
+
+- **F57 TASK-12** e **F59 TASK-14** passam a `waiting:: human`. Na F57, a UAT-193 é dele e só a metade das séries foi entregue. Na F59, a UAT-28 espera a decisão de onde ficam as chaves do Spotify, que seguem no `localStorage`.
+- **F64 TASK-09** perde o `waiting:: human`: o push aconteceu, e o fuso já não falha (execução 46546941441, 2026-12-01 00:39). O job segue vermelho por um teste de tempo (`test/models/inventoryFromSeries.test.js:217`, 1034 ms contra o limite de 1000), e consertá-lo é trabalho de agente.
+- **F82:** a F332 do harness (o kit do admin no harness) está `Done`. Conferir se as peças que as TASK-15, 17, 18 e 06 esperam vieram é trabalho de agente; a TASK-13 e a TASK-02 também.
+- **F86 TASK-03:** falta a comparação com o site em produção no navegador; a spec ainda tem «a escrever».
+- **F87 TASK-02:** a trava que impede uma prévia de gravar preço do Discogs não existe no código (o REQ-04 não está construído).
+- **Sem mudança, já esperando o MJRP com o motivo na linha:** F52 TASK-18 (a decisão do guardado no servidor) e TASK-25 (publicar e provar as fatias 3 e 4); F71 TASK-11 (o julgamento dele e as Open Questions); F74 TASK-14 (o julgamento de «Aisle of Plenty»); F77 TASK-06 (o projeto e a chave do PostHog); F81 (as decisões D-01 a D-13).
+
 ## [2026-12-01 10:47] step — F84 e F85: o que o passo retroativo pede e um agente pode fazer, feito; as duas seguem abertas
 **Branch:** wip/close-features-batch-1-2026-12-01
 
