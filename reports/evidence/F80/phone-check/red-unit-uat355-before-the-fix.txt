@@ -1,0 +1,40 @@
+- Expected: 
+/-webkit-line-clamp:3;overflow:hidden/
+
++ Received: 
+"font:700 14px/1.25 var(--display);color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-height:35px"
+
+ ❯ test/splash/creditWrapsOnThePhone.test.js:19:31
+     17|     it('may wrap, and is cut after three lines instead of pushing the …
+     18|         expect(rule('.al b')).not.toMatch(/white-space:\s*nowrap/)
+     19|         expect(rule('.al b')).toMatch(/-webkit-line-clamp:3;overflow:h…
+       |                               ^
+     20|         expect(rule('.al b')).toMatch(/min-height:35px/)
+     21|     })
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/splash/creditWrapsOnThePhone.test.js > an album's name on the phone (UAT-231, on the F96 row of albums) > the button stays at the foot of its card, so the buttons of the row are in one line whatever the names take (UAT-355)
+AssertionError: expected 'box-sizing:border-box;width:100%;just…' to match /margin-top:auto/
+
+- Expected: 
+/margin-top:auto/
+
++ Received: 
+"box-sizing:border-box;width:100%;justify-content:center;gap:4px;padding:0 2px;font-size:12px;letter-spacing:-.03em"
+
+ ❯ test/splash/creditWrapsOnThePhone.test.js:24:33
+     22|     it('the button stays at the foot of its card, so the buttons of th…
+     23|         expect(rule('.al')).toMatch(/display:flex;flex-direction:colum…
+     24|         expect(rule('.al .am')).toMatch(/margin-top:auto/)
+       |                                 ^
+     25|     })
+     26|     it('the card has a fixed width and may shrink its content; the row…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  01:49:10
+   Duration  626ms (transform 112ms, setup 152ms, collect 2ms, tests 12ms, environment 345ms, prepare 48ms)
+

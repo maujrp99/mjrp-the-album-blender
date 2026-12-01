@@ -3,6 +3,15 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 02:26] step — F96 · on the phone the row of albums no longer cuts «The Velvet Underground & Nico» (UAT-355)
+
+**Branch:** claude/f80-fix-uat-354
+
+- **Seen in the phone check** the owner asked for (2026-12-01: «verifique na versao mobile, pq tinha defeito tb»): in the row «Na caixa do The Album Blender» an album's name was cut after two lines, and the first album of the row read «The Velvet Underground &…», in Chromium and in WebKit, at 390 and 375. Opened as UAT-355 (P2).
+- **The fix (`public/splash.html`, the phone's rules of the row):** the name takes up to three lines (`.al b`, `-webkit-line-clamp:3`; two lines are still kept for a short name) and each button goes to the foot of its card (`.al .am`, `margin-top:auto`), so the 15 buttons stay in one line. The row is about 17 px higher. Decided by the agent, revisable: the two-line cut was the F96 drawing; a name of more than three lines (a crate the owner publishes) still ends in «…».
+- **Red first:** `test/splash/creditWrapsOnThePhone.test.js`, two tests red before the fix (`reports/evidence/F80/phone-check/red-unit-uat355-before-the-fix.txt`), green after.
+- The browser proof is in the next entry, with the whole phone check.
+
 ## [2026-12-01 02:14] step — F80 · UAT-354 fixed: in the CSS crate the record behind no longer passes over the cover that comes down
 
 **Branch:** claude/f80-fix-uat-354
