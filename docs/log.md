@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:31] review — UAT sweep: the 48 rows that stay open or fixing, each with a dated note of what is missing
+
+**Branch:** wip/uat-sweep-2026-12-01
+
+Each of the 48 rows that stay `open` (36) or `fixing` (12) got a part «Conferido 2026-12-01:» in its description, before «Aberta por» where there is one, saying what was found and why it stays. Grouped: (a) waits for the MJRP — a decision, his account or his console: UAT-28 (BYOK, or where the Spotify keys live), 61 (export with an account), 193 (the playlists create × edit investigation), 233 and 234 (his «fica como está» of D-04, only his close missing), 258 (text on the fire), 260 (the failure panel's look), 265 (the MusicKit key, needs a real Apple Music account), 268 and 269 (design round), 302 (the Spotify app's user list; the message part was fixed by F97), 339, 343, 350 (his choices on F100, F99, F105); (b) still a defect in the code today: UAT-202 (CI red on a timing test), 226, 243 (proved by a test written in this sweep: the empty filters count as active), 246, 247, 248, 249, 250, 251, 252, 253, 254, 256, 257, 259, 264, 272, 275, 277, 278, 340, 341, 342, 344, 345, 346, 347, 348, 349; (c) could not be checked without signing in or a real device: UAT-255, 263 (simulated: the labels overlap 6 px at 18 px), 279, 280, 338. Status unchanged on all of them; no OK do humano written. Note for the integrator: another branch, `claude/f101-fix-uat-347-348`, is fixing UAT-347 and UAT-348 at the same time; its status wins over the note written here.
+
 ## [2026-12-01 10:44] review — UAT sweep: 26 open or fixing rows already fixed on main, set fixed with evidence
 
 **Branch:** claude/uat-sweep-2026-12-01
