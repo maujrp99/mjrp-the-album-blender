@@ -13,7 +13,6 @@
 | 2026-11-24 | [I5] a cópia do kit do admin 1.0.1 foi mexida neste projeto (1): o sensor herdado do kit test/admin-kit/check.mjs chega e nada o roda: declare-o em `sensors:` do contrato (`admin_kit: "node <tools_path>/check.mjs --ui <ui_path> --core <core_path> --root <tools_path> --project . --skin <skin> [--no-complexity-exceptions]"`). O kit não se edita aqui: edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit --version X.Y.Z` neste projeto |
 | 2026-11-24 | [A1] sensor 'board_states' reprovou (exit 1):   … e mais 3 |
 | 2026-11-30 | [I4] CLAUDE.md local existe — o AGENTS.md é o único arquivo de instruções: leve o conteúdo dele ao AGENTS.md e apague-o |
-| 2026-11-30 | [I5] 1 arquivo(s) vendorizado(s) DIVERGENTE(S) da fonte: mjrp-scripts/_doctor_docs.py — rode `new_project.py --refresh-kernel <pasta>` |
 | 2026-11-30 | [F1] 19 entrada(s) do log.md fora do formato '## [AAAA-MM-DD HH:MM] tipo — título' (ex.: '## [2026-11-30 19:20] docs — F107 born on main: the album (and year) u') — sem o prefixo, o log deixa de responder por data e por grep |
 | 2026-11-30 | [A1] sensor 'test' reprovou (exit 1): ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯ |
 | 2026-11-30 | [I6] feature-track@2: falta lane: e solution_type: no frontmatter de cada feature (as duas vias e o tipo) — 1 arquivo(s) de docs/specs/features/*/spec.md sem `fixes:` no frontmatter (F108-spotify-finds-thin-lizzy-black-rose); CM-0083 consta em `conformance.applied`, mas a checagem reprova (exigido desde 2026-10-13, nasceu de auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes); F11 do Control Center já declara `track: Fix`; v2: decisão do MJRP de 2026-10-25 12:23 — o `track:` virou dois campos, `lane` (a via do PDLC v12: standard | fast) e `solution_type` (o tipo: feature | fix)) → rode mjrp-specifying-sdd-artifacts (nota CM-0083) · erro |
@@ -24,6 +23,7 @@
 
 | Aberto em | Resolvido em | Item |
 |---|---|---|
+| 2026-11-30 | 2026-11-30 | [I5] 1 arquivo(s) vendorizado(s) DIVERGENTE(S) da fonte: mjrp-scripts/_doctor_docs.py — rode `new_project.py --refresh-kernel <pasta>` |
 | 2026-11-30 | 2026-11-30 | [A1] sensor 'sdd_shape' reprovou (exit 1): sdd_shape_check: 1 feature(s) FECHADA(S) fora do molde do SDD - escreva a seção (molde: mjrp-skills/mjrp-sw-factory/buil |
 | 2026-11-30 | 2026-11-30 | [I5] 1 arquivo(s) vendorizado(s) DIVERGENTE(S) da fonte: mjrp-scripts/structure_rules.json — rode `new_project.py --refresh-kernel <pasta>` |
 | 2026-11-24 | 2026-11-30 | [A1] sensor 'build' reprovou (exit 1):     at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) |
@@ -52,5 +52,4 @@ sh: eslint: command not found |
 | 2026-10-28 | 2026-11-24 | [I3] docs/technical/specs/archive/sprint20-user-ranking-ext/plan.md: link para '../../manual/07_Frontend_Data_Infra.md' não existe |
 | 2026-10-28 | 2026-11-24 | [I3] docs/technical/specs/archive/sprint20-user-ranking-ext/plan.md: link para '../../manual/01_System_Architecture.md' não existe |
 | 2026-10-28 | 2026-11-24 | [I3] docs/technical/specs/archive/sprint19-frontend-modularization/tasks-track-b.md: link para 'file:///c:/Users/Mauricio%20Pedroso/VibeCoding/MyProjects/MJRP_AlbumsBalancedPlaylists_v0/docs/technical/specs/sprint19-frontend-modularization/plan-track-b.md' não existe |
-| 2026-10-28 | 2026-11-24 | [I3] docs/technical/specs/archive/sprint19-frontend-modularization/tasks-track-b.md: link para 'file:///c:/Users/Mauricio%20Pedroso/VibeCoding/MyProjects/MJRP_AlbumsBalancedPlaylists_v0/docs/technical/specs/sprint19-frontend-modularization/spec.md' não existe |
 <!-- sensor:doctor:end -->
