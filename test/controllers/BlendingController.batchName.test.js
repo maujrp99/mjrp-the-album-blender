@@ -5,7 +5,7 @@
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
-process.env.TZ = 'America/Sao_Paulo'
+// The zone of the clock is São Paulo's for the whole suite: vitest.config.js sets it (a line here would move no clock).
 
 vi.mock('../../public/js/services/albums/albumLoading.js', () => ({ albumAsks: { albumsOf: vi.fn() } }))
 vi.mock('../../public/js/services/PlaylistGenerationService.js', () => ({ playlistGenerationService: { generate: vi.fn() } }))

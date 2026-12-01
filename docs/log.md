@@ -3,6 +3,16 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-11-30 21:05] step — F64: the GitHub `unit-tests` job failed on the time zone; the tests now run on São Paulo's clock everywhere
+**Branch:** claude/f64-ci-unit-tests-green
+
+- **Symptom:** the GitHub automation ran four times (2026-11-21 to 2026-11-24) and the `unit-tests` job failed every time, at the step «Unit tests»; the same suite passes on the owner's Mac.
+- **Root cause:** the runner's clock is in UTC, the Mac's in São Paulo. The screens write dates and hours in local time and the tests compare them with fixed São Paulo texts: the stamped batch name (`test/controllers/BlendingController.batchName.test.js`, 2 tests, all four runs) and the pages captured before F83 (`Inventory.sameAsBefore.test.tsx` 6 tests, `AlbumWindow.sameAsBefore.test.tsx` 4 tests, the last three runs: «07:00» expected, «10:00» received). Nothing else failed in any run: same Node line (26.x), no locale difference. The `process.env.TZ = 'America/Sao_Paulo'` inside the batch-name test never moved the clock (a test file writes to its worker's copy of the environment).
+- **Fix:** `vitest.config.js` sets `process.env.TZ = 'America/Sao_Paulo'` in the main process, before any worker; the inert line in the batch-name test became a note. No expected text and no comparison was changed. Regression test: `test/architecture/suiteClockZone.test.js`.
+- **Evidence (Mac, `TZ=UTC LANG=C.UTF-8`, Node 26.11.1):** before, the same 12 failures as on GitHub and the new test failing; after, `npm run typecheck`, `npx eslint . --quiet`, `npx vitest run` (492 files, 6772 passed, 1 skipped) and `npm run test:rules` (78 passed) green.
+- **Not seen yet:** the job passing on GitHub (the push is MJRP's). The steps after «Unit tests» (Java, `firebase-tools` install, «Rules test») have never run there. F64 TASK-09 stays open.
+- **Files:** `vitest.config.js`, `test/architecture/suiteClockZone.test.js`, `test/controllers/BlendingController.batchName.test.js`, `docs/specs/features/F64-one-tested-way-to-production/tasks.md`.
+
 ## [2026-11-30 20:46] step — budget re-measured after the «Tempere!» gate and the Black Rose fix met on main
 **Branch:** main
 
