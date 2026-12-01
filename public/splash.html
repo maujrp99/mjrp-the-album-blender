@@ -111,6 +111,7 @@ html:not(.crate-ready) .crate-css,html:not(.crate-ready) #who,html:not(.crate-re
 /* without script the crate shows side A as a fan (the noscript style in the head); with script it appears once the script has placed it, so the covers do not move after the first paint */
 .crate-css .front{position:absolute;left:50%;bottom:9%;width:min(80%,472px);height:24%;transform:translateX(-50%) rotateY(var(--yaw,0deg));z-index:40;border-radius:4px;background:linear-gradient(180deg,#3a2616,#24170d 60%,#1a0f08);box-shadow:0 -1px 0 rgba(255,200,150,.18) inset,0 20px 40px rgba(0,0,0,.6)}
 .crate-css .front::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 31%,rgba(0,0,0,.35) 31% 33%);border-radius:4px}
+.crate-css .walls{display:none} /* the walls of the phone's crate (F96, its own block at the end); a computer draws the board above */
 .caption{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding:8px 0 12px;border-top:1px solid var(--line)}
 .caption .who{min-width:0;font-size:14px;color:var(--muted);line-height:1.35}
 .caption .src{display:block;font-size:12px;color:var(--faint)}
@@ -164,8 +165,6 @@ footer p a{color:#d6d6dc;display:inline-block;padding:12px 0;margin:-12px 0}
   .b2-fire{display:block;position:relative;height:120px;margin:8px calc(-1 * var(--gutter)) -44px;overflow:hidden}
   .b2-fire .glow{bottom:-20%;height:120%}
   .b2-fire canvas{position:absolute;inset:0;width:100%;height:100%}
-  .crate-css .box{width:min(58%,220px);bottom:18%}
-  .crate-css .front{width:min(68%,260px)}
 }
 @media (prefers-reduced-motion:reduce){
   .crate-css .sl,.gl,.crate-css,#who,#am,.shelf{transition:none!important}
@@ -389,7 +388,25 @@ html:not(.moving) .v4-motif *,html:not(.moving) .v4-motif *::before{animation-pl
      the light CSS crate turned to the diagonal, in the style, so the covers do not move when the script arrives (never the 3D library) */
   .hero .ctas{display:none}
   .crate-css{--yaw:-30deg}
-  .crate-css .box,.crate-css .front{left:43%} /* turned, the row of covers runs to the right: the crate steps left so it stays in the scene, clear of the pause icon */
+  /* UAT-359: the phone's crate is drawn as the computer's 3D crate (public/splash/crate3d.js, framing.js GEOM), in CSS: an open wooden box seen from
+     above on the diagonal, every record standing on its floor at the same height, leaning back a little, the row going back to the far wall; the
+     front record is the tallest by perspective only. Before, the records rose like a staircase over a flat board and the far ones left the scene
+     at its top (cut by its straight edge) and ran under the pause icon. Its size is --s (the sleeve): at most 150 px, for the scene's fixed
+     330 px, and less on a narrow screen (38% of its width), so it clears the pause icon at 360 px; the proportions are the 3D crate's (GEOM over its sleeve SZ 2.3): inner width 1.139, depth 1.870, wall 0.457, the first
+     record 0.791 in front of the middle and the row 1.583 long whatever the count (--n, set by splash.js). The far walls are drawn before the
+     records and the near ones after, so no wall needs to be sorted with them. The pose of the computer's tracks does not reach the phone: the
+     phone stays on its first track (splash.js), and here every record stands, with or without script. */
+  .crate-css{--tilt:-17deg;--s:min(150px,38vw);--n:15;perspective:620px;perspective-origin:49% 30%}
+  .crate-css .box,.crate-css .walls{display:block;position:absolute;left:49%;bottom:36%;width:var(--s);height:var(--s);aspect-ratio:auto;transform-origin:50% 100%;transform:translateX(-50%) rotateX(var(--tilt)) rotateY(var(--yaw));transform-style:preserve-3d;pointer-events:none}
+  .crate-css .front{display:none}
+  .crate-css .sl{opacity:1;transition:opacity .4s;box-shadow:0 0 0 1px rgba(0,0,0,.65);transform:translateZ(calc(var(--s) * (.791 - 1.583 * var(--p) / (var(--n) - 1)))) rotateX(9deg)!important}
+  .crate-css .walls i{position:absolute;display:block;left:50%;bottom:0;width:calc(var(--s) * 1.139);height:calc(var(--s) * .457);margin-left:calc(var(--s) * -.5695);transform-origin:50% 100%;background:#1c1009;box-shadow:inset 0 2px 0 rgba(0,0,0,.55)}
+  .crate-css .walls .w-floor{height:calc(var(--s) * 1.87);bottom:calc(var(--s) * -.935);transform-origin:50% 50%;transform:rotateX(90deg);background:#120a05}
+  .crate-css .walls .w-back{transform:translateZ(calc(var(--s) * -.935))}
+  .crate-css .walls .w-left,.crate-css .walls .w-right{width:calc(var(--s) * 1.87);margin-left:calc(var(--s) * -.935)}
+  .crate-css .walls .w-left{transform:translateX(calc(var(--s) * -.5695)) rotateY(90deg)}
+  .crate-css .walls .w-right{transform:translateX(calc(var(--s) * .5695)) rotateY(90deg);background:repeating-linear-gradient(180deg,transparent 0 31%,rgba(0,0,0,.35) 31% 33%),linear-gradient(180deg,#3a1a0c,#2a1008 60%,#1c0a05)}
+  .crate-css .walls .w-front{transform:translateZ(calc(var(--s) * .935));background:repeating-linear-gradient(180deg,transparent 0 31%,rgba(0,0,0,.35) 31% 33%),linear-gradient(180deg,#4a2c16,#5a3214 60%,#6a3a16)}
   /* the part that teaches the app (the page's column keeps the computer grid's `align-items:start`: what must be as wide as the screen says `align-self:stretch`) */
   .story > .edu-t{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal;margin:0;padding:36px 0 0;font:800 28px/1.1 var(--display);letter-spacing:-.015em;color:var(--orange);text-wrap:balance}
   .story > .step{align-self:stretch;border-top:0;padding:56px 0 32px}
@@ -580,9 +597,11 @@ html:not(.moving) .v4-motif *,html:not(.moving) .v4-motif *::before{animation-pl
           <svg class="i-play" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4.5 2.8v10.4a.6.6 0 0 0 .9.5l8.2-5.2a.6.6 0 0 0 0-1L5.4 2.3a.6.6 0 0 0-.9.5z"/></svg>
         </button>
         <div class="crate-css" id="crate-css">
+          <div class="walls far" aria-hidden="true"><i class="w-floor"></i><i class="w-back"></i><i class="w-left"></i></div>
           <div class="box" id="box">
         <!--splash:covers-->
           </div>
+          <div class="walls near" aria-hidden="true"><i class="w-right"></i><i class="w-front"></i></div>
           <div class="front" aria-hidden="true"></div>
         </div>
         <!--splash:stage-tag-->

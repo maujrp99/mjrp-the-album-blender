@@ -278,6 +278,8 @@ function crateView(win, crate, langOf) {
     let shown // the track the crate shows now: the waits of the next move depend on it
     return {
         layoutCss(track) {
+            // the phone's crate spreads its records over the row's length whatever their count (UAT-359, public/splash.html `--n`)
+            crate.imgs[0]?.parentElement?.style.setProperty('--n', String(crate.imgs.length))
             cssCrateLayout(track, crate.imgs.length, crate.sideB, shown).forEach((place, i) => {
                 const im = crate.imgs[i]
                 im.classList.toggle('vis', place.visible)

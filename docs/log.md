@@ -3,6 +3,37 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 09:39] review — F80: independent visual recheck of the UAT-359 fix on the staging preview — pass, 0 P0 · 0 P1 · 0 P2
+
+**Branch:** claude/f80-fix-phone-crate-fits
+
+A separate agent (did not implement) opened the staging preview (69df962) in the built-in browser at 360 × 780, 393 × 852 and 1280 × 800, read-only. Phone: the CSS crate is an open wooden box on the diagonal, records on one floor, no staircase; every visible element of `.crate-css` inside `#scene` (top 47.5 / 34.8 px, right 62.1 / 68.7 px) and none within 4 px of `#motion`; caption, title and page height in the same place as production at 393. Computer 1280 × 800: scene, pause, caption, button, title, 3D canvas and page height identical to production. Report: `reports/audits/2026-12-01-mjrpalbumblender-v0-visual-parity-recheck-uat359.md`.
+
+## [2026-12-01 09:32] session — F80: closing of `claude/f80-fix-phone-crate-fits` (UAT-359), waiting for the owner on the staging preview
+
+**Branch:** claude/f80-fix-phone-crate-fits
+Session: claude-code:claude/f80-fix-phone-crate-fits (a6491901abf8b6189, subagente do orquestrador do V0)
+
+Done: UAT-359 registered and fixed on the phone (ab117c3: the CSS crate as an open wooden box in CSS 3D, the 3D crate's proportions, inside the scene, clear of the pause icon; the computer unchanged) and set fixed (5a2b66f). Mid-task the owner changed the direction (from «make the staircase fit» to «look like the 3D crate»); the measurements of the first brief stayed as the test. Not pushed, not merged, not deployed. Doctor red with 8 errors that are all on main already (CLAUDE.md, the admin kit, MEMORY ## Now, old log headers, board_states, feature-track, evidence-folder F93/F98, product-structure); none from this branch's files. Found on the way: Playwright's headless WebKit draws 3D transforms flat in screenshots (the geometry it reports is right); the look was checked in the iOS Simulator's Safari instead. Edge left as is: a computer window narrowed under 900 px after loading keeps the computer's script poses, which the phone's CSS now overrides (every record stands). Next: the orchestrator puts the branch on the staging preview; the MJRP's eye decides; then the integrator.
+
+## [2026-12-01 09:32] step — F80: UAT-359 set fixed (ab117c3), the owner's eye on the staging preview next
+
+**Branch:** claude/f80-fix-phone-crate-fits
+
+`docs/specs/uat.md`: UAT-359 `fixed (F80: ab117c3 · test/splash/phoneCrateFits.test.js …)` with the browser proof (`reports/evidence/F80/phone-crate-fits/`); «OK do humano» empty. The new look (the phone's crate as a box) is the owner's own request and he sees it before main: the branch goes to the staging preview through the orchestrator, not to the integrator yet. Judge: the MJRP's retest on the preview (his issue, Human track), unless he asks for an independent one.
+
+## [2026-12-01 09:30] step — F80: UAT-359, the phone's crate drawn as the computer's 3D crate, inside its scene
+
+**Branch:** claude/f80-fix-phone-crate-fits
+
+Symptom (the MJRP, a print from his iPhone 15 Pro, Safari, signed in): on the phone the far records of the CSS crate were cut at the top by a straight line and ran to the screen's right edge, under the pause icon. Then, comparing with the computer's 3D crate, he asked the phone to look like it: the records at the same height, standing inside a wooden box with a front, two sides and a back, seen from above on the diagonal, nothing rising like a staircase (through the orchestrator). Registered as UAT-359 (`merge_train.py next-uat-id --reserve`).
+
+Root cause: the phone used the computer's CSS rest pose (`cssCrateLayout`, `public/splash/splash.js`: each record 6.5% of the sleeve higher and 34 px further back), turned −30° with the perspective from above (`perspective-origin:50% -10%`); in the phone's 330 px scene (`overflow:hidden`) with `.crate-css .box{width:min(58%,220px);bottom:18%}` the row climbed past the scene's top and to the right; the front was a flat board with no sides.
+
+Fix, phone only (`public/splash.html`, the F96 phone block; the old phone sizes of the box and the board removed from the earlier phone block): the crate is built in CSS 3D with the 3D crate's proportions (`framing.js` GEOM over its sleeve): the box turned `rotateX(-17deg) rotateY(-30deg)` about its foot, every record standing on the floor (`translateZ` by `--p`, `rotateX(9deg)` back, `!important` over the script's inline pose and the noscript fan, its transform transition off: WebKit animated it), all the crate's records shown, spread over the row's length whatever the count (`--n`, set by `layoutCss` in `splash.js`); walls as two new `aria-hidden` groups, `.walls.far` (floor, back, left) before `#box` and `.walls.near` (right, front) after it, so no wall needs depth sorting with the records; the flat `.front` hidden on the phone; size `--s:min(150px,38vw)`, `left:49%`, `bottom:36%`, `perspective:620px`, origin `49% 30%`. A computer hides `.walls` and keeps every other rule: the 3D library still never comes to the phone.
+
+Test: `test/splash/phoneCrateFits.test.js` (36 tests) draws the crate from the page's numbers through CSS's own transforms and the perspective, at 320 to 899 px with 10, 15 and 20 records: 36 red against main's `splash.html`, 36 green after. Browser proof on the built site (`reports/evidence/F80/phone-crate-fits/proof.mjs`; Firestore answered by a stub, never production), at 360×780, 375×812, 393×852, 430×932, the fixed set and a published crate of 20, during the fade-in and on every track's pose: before 6 pass / 18 fail in Chromium and in WebKit (at 393: top −46.7 px, right 32.3 px, 27.7 px under the pause icon); after 24/24 in each engine (top 47.5 / 41.7 / 34.8 / 34.1 px, right 62.1 / 65 / 68.7 / 87 px, pause gap 6.2 / 9.2 / 12.9 / 31.2 px); scene, caption and title at the same place before and after. Computer 1280×800, before against after: the crate region pixel-identical with less motion and every CSS crate element in the same place and style with motion, in Chromium and WebKit. Playwright's headless WebKit flattens 3D in its screenshots (its numbers match Chromium's); the look was checked in the iOS Simulator's Safari (iPhone 17 Pro, 402 px; the page's database address pointed at a local stub): `after-ios-simulator-safari-iphone17pro-402.png`, beside the computer's 3D crate in `side-by-side.png`. Full suite 495 files, 6862 passed, 1 skipped. Weight budget unchanged (`budget.txt`). Not seen yet: the MJRP's eye on the staging preview, a real iPhone.
+
 ## [2026-12-01 08:22] step — F80: UAT-358 published to production from main (8660732)
 
 **Branch:** main
