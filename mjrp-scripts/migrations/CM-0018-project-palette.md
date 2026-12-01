@@ -4,7 +4,7 @@ item: project-palette
 from: 0
 to: 1
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0018 · project-palette@0 → project-palette@1
 
 ## Por que

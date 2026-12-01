@@ -1,0 +1,121 @@
+nogl-900 a1 MOVING: frames=31 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 a1: track=a1 live3d=false yaw=-15deg shown=8 board=269px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-900 start MOVING: frames=32 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 start: track=start live3d=false yaw=-15deg shown=8 board=269px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":1,"other":8} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=229.4px hscroll=false
+nogl-900 albums MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 albums: track=albums live3d=false yaw=-15deg shown=8 board=269px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=13.4% by={"lean":0,"board":5186,"stand":0,"other":47} height-below-first-cover=22.5% rows-mostly-hidden=17.6% cut-by-scene-top=0px top-to-scene-top=246.8px hscroll=false
+nogl-900 blend MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 blend: track=blend live3d=false yaw=-15deg shown=8 board=269px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=206.6px hscroll=false
+nogl-900 flip MOVING: frames=30 leaning-beside-board=0px² under=0px² (worst 0px out, at 300ms) band-in-lifted=6 {"0":6}
+nogl-900 flip: track=playlists live3d=false yaw=-15deg shown=7 board=269px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=221.4px hscroll=false
+nogl-900 playlists MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 playlists: track=playlists live3d=false yaw=-15deg shown=7 board=269px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=221.4px hscroll=false
+nogl-900 inventory MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 inventory: track=inventory live3d=false yaw=-15deg shown=7 board=269px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=5.5% by={"lean":0,"board":1975,"stand":0,"other":34} height-below-first-cover=15.3% rows-mostly-hidden=9.8% cut-by-scene-top=0px top-to-scene-top=237.8px hscroll=false
+nogl-900 end MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 end: track=end live3d=false yaw=-15deg shown=7 board=269px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-900 inventory<back MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 playlists<back MOVING: frames=34 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 flip<back MOVING: frames=34 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 blend<back MOVING: frames=32 leaning-beside-board=0px² under=0px² (worst 0px out, at 171ms) band-in-lifted=11062 {"0":11062}
+nogl-900 albums<back MOVING: frames=34 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 start<back MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 a1<back MOVING: frames=34 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-900 page errors: none
+nogl-1024 a1 MOVING: frames=32 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 a1: track=a1 live3d=false yaw=-15deg shown=8 board=362px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1024 start MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 start: track=start live3d=false yaw=-15deg shown=8 board=362px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=1% by={"lean":588,"board":0,"stand":9,"other":47} height-below-first-cover=10.3% rows-mostly-hidden=0.7% cut-by-scene-top=0px top-to-scene-top=108.8px hscroll=false
+nogl-1024 albums MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at 96ms) band-in-lifted=13713 {"0":52,"4":13661}
+nogl-1024 albums: track=albums live3d=false yaw=-15deg shown=8 board=362px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=118.8px hscroll=false
+nogl-1024 blend MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 blend: track=blend live3d=false yaw=-15deg shown=8 board=362px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=95.7px hscroll=false
+nogl-1024 flip MOVING: frames=30 leaning-beside-board=0px² under=0px² (worst 0px out, at 138ms) band-in-lifted=114 {"0":114}
+nogl-1024 flip: track=playlists live3d=false yaw=-15deg shown=7 board=362px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=104.2px hscroll=false
+nogl-1024 playlists MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 playlists: track=playlists live3d=false yaw=-15deg shown=7 board=362px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=104.2px hscroll=false
+nogl-1024 inventory MOVING: frames=30 leaning-beside-board=0px² under=0px² (worst 0px out, at 75ms) band-in-lifted=3873 {"0":44,"4":3829}
+nogl-1024 inventory: track=inventory live3d=false yaw=-15deg shown=7 board=362px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=4.4% by={"lean":2810,"board":0,"stand":13,"other":47} height-below-first-cover=13.5% rows-mostly-hidden=7.5% cut-by-scene-top=0px top-to-scene-top=113.7px hscroll=false
+nogl-1024 end MOVING: frames=31 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 end: track=end live3d=false yaw=-15deg shown=7 board=362px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1024 inventory<back MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 playlists<back MOVING: frames=31 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 flip<back MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 blend<back MOVING: frames=30 leaning-beside-board=0px² under=0px² (worst 0px out, at 180ms) band-in-lifted=27425 {"0":27425}
+nogl-1024 albums<back MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at 87ms) band-in-lifted=13711 {"0":51,"4":13660}
+nogl-1024 start<back MOVING: frames=31 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 a1<back MOVING: frames=33 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1024 page errors: none
+nogl-1280 a1 MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 a1: track=a1 live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1280 start MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 start: track=start live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0.3% by={"lean":0,"board":0,"stand":10,"other":259} height-below-first-cover=0% rows-mostly-hidden=0.9% cut-by-scene-top=0px top-to-scene-top=37.2px hscroll=false
+nogl-1280 albums MOVING: frames=26 leaning-beside-board=0px² under=0px² (worst 0px out, at 121ms) band-in-lifted=41014 {"0":70,"4":40944}
+nogl-1280 albums: track=albums live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=43.1px hscroll=false
+nogl-1280 blend MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 blend: track=blend live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0.5% by={"lean":0,"board":0,"stand":0,"other":426} height-below-first-cover=0% rows-mostly-hidden=0.6% cut-by-scene-top=0px top-to-scene-top=29.4px hscroll=false
+nogl-1280 flip MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at 153ms) band-in-lifted=350 {"0":350}
+nogl-1280 flip: track=playlists live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0.4% by={"lean":0,"board":0,"stand":0,"other":366} height-below-first-cover=0% rows-mostly-hidden=0.9% cut-by-scene-top=0px top-to-scene-top=34.4px hscroll=false
+nogl-1280 playlists MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 playlists: track=playlists live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0.4% by={"lean":0,"board":0,"stand":0,"other":366} height-below-first-cover=0% rows-mostly-hidden=0.9% cut-by-scene-top=0px top-to-scene-top=34.4px hscroll=false
+nogl-1280 inventory MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at 122ms) band-in-lifted=30211 {"0":68,"4":30143}
+nogl-1280 inventory: track=inventory live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=2.6% by={"lean":2588,"board":0,"stand":17,"other":98} height-below-first-cover=12% rows-mostly-hidden=4.3% cut-by-scene-top=0px top-to-scene-top=40px hscroll=false
+nogl-1280 end MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 end: track=end live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1280 inventory<back MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 playlists<back MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 flip<back MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 blend<back MOVING: frames=20 leaning-beside-board=0px² under=0px² (worst 0px out, at 249ms) band-in-lifted=9846 {"0":9846}
+nogl-1280 albums<back MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at 128ms) band-in-lifted=41014 {"0":70,"4":40944}
+nogl-1280 start<back MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 a1<back MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1280 page errors: none
+nogl-1366 a1 MOVING: frames=20 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1366 a1: track=a1 live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1366 start MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1366 start: track=start live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=3% by={"lean":1511,"board":0,"stand":16,"other":1464} height-below-first-cover=10.4% rows-mostly-hidden=2.7% cut-by-scene-top=0px top-to-scene-top=12.7px hscroll=false
+nogl-1366 albums MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at 134ms) band-in-lifted=34531 {"0":65,"4":34466}
+nogl-1366 albums: track=albums live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=1.6% by={"lean":0,"board":0,"stand":0,"other":1770} height-below-first-cover=0% rows-mostly-hidden=0.8% cut-by-scene-top=0px top-to-scene-top=17px hscroll=false
+nogl-1366 blend MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at 525ms) band-in-lifted=528 {"0":528}
+nogl-1366 blend: track=blend live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=528{"0":528} | LIFTED hidden-area=0.6% by={"lean":0,"board":0,"stand":0,"other":528} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=7.1px hscroll=false
+nogl-1366 flip MOVING: frames=16 leaning-beside-board=0px² under=0px² (worst 0px out, at 146ms) band-in-lifted=3969 {"0":3969}
+nogl-1366 flip: track=playlists live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=24{"0":24} | LIFTED hidden-area=1.2% by={"lean":0,"board":0,"stand":0,"other":1152} height-below-first-cover=0% rows-mostly-hidden=0.3% cut-by-scene-top=0px top-to-scene-top=10.7px hscroll=false
+nogl-1366 playlists MOVING: frames=23 leaning-beside-board=0px² under=0px² (worst 0px out, at 25ms) band-in-lifted=24 {"0":24}
+nogl-1366 playlists: track=playlists live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=24{"0":24} | LIFTED hidden-area=1.2% by={"lean":0,"board":0,"stand":0,"other":1152} height-below-first-cover=0% rows-mostly-hidden=0.3% cut-by-scene-top=0px top-to-scene-top=10.7px hscroll=false
+nogl-1366 inventory MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at 124ms) band-in-lifted=30644 {"0":66,"4":30578}
+nogl-1366 inventory: track=inventory live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=5.5% by={"lean":4067,"board":0,"stand":16,"other":1687} height-below-first-cover=12.6% rows-mostly-hidden=7.5% cut-by-scene-top=0px top-to-scene-top=14.8px hscroll=false
+nogl-1366 end MOVING: frames=21 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1366 end: track=end live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1366 inventory<back MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1366 playlists<back MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at 539ms) band-in-lifted=23 {"0":23}
+nogl-1366 flip<back MOVING: frames=22 leaning-beside-board=0px² under=0px² (worst 0px out, at 32ms) band-in-lifted=23 {"0":23}
+nogl-1366 blend<back MOVING: frames=21 leaning-beside-board=0px² under=0px² (worst 0px out, at 252ms) band-in-lifted=10362 {"0":10362}
+nogl-1366 albums<back MOVING: frames=18 leaning-beside-board=0px² under=0px² (worst 0px out, at 133ms) band-in-lifted=41606 {"0":64,"4":41542}
+nogl-1366 start<back MOVING: frames=16 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1366 a1<back MOVING: frames=19 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1366 page errors: none
+nogl-1920 a1 MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 a1: track=a1 live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1920 start MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 start: track=start live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=251.2px hscroll=false
+nogl-1920 albums MOVING: frames=13 leaning-beside-board=0px² under=0px² (worst 0px out, at 151ms) band-in-lifted=30439 {"0":66,"4":30373}
+nogl-1920 albums: track=albums live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=3.6% by={"lean":0,"board":3944,"stand":0,"other":78} height-below-first-cover=17.6% rows-mostly-hidden=6.2% cut-by-scene-top=0px top-to-scene-top=271.2px hscroll=false
+nogl-1920 blend MOVING: frames=17 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 blend: track=blend live3d=false yaw=-15deg shown=8 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=225.1px hscroll=false
+nogl-1920 flip MOVING: frames=14 leaning-beside-board=0px² under=0px² (worst 0px out, at 145ms) band-in-lifted=30 {"0":30}
+nogl-1920 flip: track=playlists live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=242px hscroll=false
+nogl-1920 playlists MOVING: frames=12 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 playlists: track=playlists live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=242px hscroll=false
+nogl-1920 inventory MOVING: frames=16 leaning-beside-board=0px² under=0px² (worst 0px out, at 191ms) band-in-lifted=10861 {"0":56,"4":10805}
+nogl-1920 inventory: track=inventory live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 | LIFTED hidden-area=0% by={"lean":0,"board":0,"stand":0,"other":0} height-below-first-cover=0% rows-mostly-hidden=0% cut-by-scene-top=0px top-to-scene-top=260.9px hscroll=false
+nogl-1920 end MOVING: frames=13 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 end: track=end live3d=false yaw=-15deg shown=7 board=457px leaning-beside-board=0px² under=0px² overhang-above-rim L0/R0px band=0 hscroll=false
+nogl-1920 inventory<back MOVING: frames=9 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 playlists<back MOVING: frames=9 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 flip<back MOVING: frames=10 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 blend<back MOVING: frames=9 leaning-beside-board=0px² under=0px² (worst 0px out, at 246ms) band-in-lifted=43973 {"0":43973}
+nogl-1920 albums<back MOVING: frames=7 leaning-beside-board=0px² under=0px² (worst 0px out, at 198ms) band-in-lifted=24219 {"0":68,"4":24151}
+nogl-1920 start<back MOVING: frames=8 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 a1<back MOVING: frames=9 leaning-beside-board=0px² under=0px² (worst 0px out, at -1ms) band-in-lifted=0 {}
+nogl-1920 page errors: none
+aborted (hosts and schemes): firestore.googleapis.com

@@ -79,8 +79,8 @@ describe('the CSS crate', () => {
 
     it('a track lifts its record and leans the ones in front of it', () => {
         const places = cssCrateLayout('blend') // pulls record 5
-        expect(places[5]).toEqual({ visible: true, transform: 'translate3d(0,-46%,-140px) rotateX(3deg)', zIndex: '30' })
-        expect(places[2].transform).toBe('translate3d(0,8%,-20px) rotateX(-12deg)')
+        expect(places[5]).toEqual({ visible: true, transform: 'translate3d(0,-50%,-140px) rotateX(3deg)', zIndex: '30' })
+        expect(places[2].transform).toBe('translate3d(0,8%,-80px) rotateX(-38deg)')
         expect(places[6].transform).toContain('rotateX(-6deg)')
     })
 
@@ -150,6 +150,68 @@ describe('the CSS crate', () => {
             }
         }
         expect(pairs).toBeGreaterThan(0)
+    })
+
+    // UAT-352: leaning only 12 degrees (the fix of UAT-237), the records in front stood over a third of the lifted cover («DUMMY» cut in half).
+    // The crate is drawn here as the browser draws it, across AND down the screen, through the perspective, from the page's own numbers: the
+    // leaning records hide at most 15% of the lifted cover, and no point of them shows beside the front board or under it, at any scene height.
+    it('the records leaning in front hide at most 15% of the lifted cover and none shows beside the front board on the screen (UAT-352)', () => {
+        const css = readFileSync(resolve(process.cwd(), 'public/splash.html'), 'utf8')
+        const num = (re) => Number(css.match(re)[1])
+        const P = num(/\.crate-css\{[^}]*perspective:(\d+)px/), ORIGIN = num(/\.crate-css\{[^}]*perspective-origin:50% (-?\d+)%/) / 100
+        const SIZE = num(/\.crate-css \.box\{[^}]*width:min\(\d+%,(\d+)px\)/), BOX_BOTTOM = num(/\.crate-css \.box\{[^}]*bottom:(\d+)%/) / 100
+        const BOARD = num(/\.crate-css \.front\{[^}]*width:min\(\d+%,(\d+)px\)/), BOARD_BOTTOM = num(/\.crate-css \.front\{[^}]*bottom:(\d+)%/) / 100
+        const BOARD_HEIGHT = num(/\.crate-css \.front\{[^}]*height:(\d+)%/) / 100
+        const yaw = num(/@media \(min-width:900px\)\{\.crate-css\{--yaw:(-?\d+)deg\}\}/) * Math.PI / 180
+        // the box and the board keep the same share of a narrow scene as of a wide one, so the board is as much wider than the records at 900 px
+        const BOX_SHARE = num(/\.crate-css \.box\{[^}]*width:min\((\d+)%/), BOARD_SHARE = num(/\.crate-css \.front\{[^}]*width:min\((\d+)%/)
+        expect(Math.abs(BOARD_SHARE / BOX_SHARE - BOARD / SIZE)).toBeLessThan(0.01)
+        const read = (place) => {
+            const m = place.transform.match(/^translate3d\(0,(-?[\d.]+)%,(-?[\d.]+)px\) rotateX\((-?[\d.]+)deg\)$/)
+            return { down: Number(m[1]) / 100 * SIZE, z: Number(m[2]), turn: -Number(m[3]) * Math.PI / 180, standing: m[3] === '-6' }
+        }
+        const side = (a, b, p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+        const dist = (a, b, p) => side(a, b, p) / Math.hypot(b[0] - a[0], b[1] - a[1]) // px to the right of the walk from a to b (y grows down)
+        const inside = (quad, p) => { const s = quad.map((q, i) => side(q, quad[(i + 1) % 4], p)); return s.every(v => v >= 0) || s.every(v => v <= 0) }
+        let lifts = 0
+        for (let scene = 440; scene <= 1300; scene += 20) { // the scene's height: from the stage's least to a 1440-line screen
+            // a point of the crate (across from its middle, up from the scene's bottom, toward you) -> the screen (across, down from the scene's top)
+            const screen = (x, up, z) => {
+                const k = P / (P - (-x * Math.sin(yaw) + z * Math.cos(yaw)))
+                return [(x * Math.cos(yaw) + z * Math.sin(yaw)) * k, ORIGIN * scene + (scene - up - ORIGIN * scene) * k]
+            }
+            // a point of a sleeve: u across from its middle, t up the sleeve from its foot
+            const on = (s) => (u, t) => screen(u, BOX_BOTTOM * scene + t * Math.cos(s.turn) - s.down, s.z + t * Math.sin(s.turn))
+            const corners = (at) => [at(-SIZE / 2, SIZE), at(SIZE / 2, SIZE), at(SIZE / 2, 0), at(-SIZE / 2, 0)]
+            const foot = BOARD_BOTTOM * scene, rim = (BOARD_BOTTOM + BOARD_HEIGHT) * scene
+            const F = { tl: screen(-BOARD / 2, rim, 0), tr: screen(BOARD / 2, rim, 0), br: screen(BOARD / 2, foot, 0), bl: screen(-BOARD / 2, foot, 0) }
+            for (const track of ORDER) {
+                const places = cssCrateLayout(track, 15).filter(p => p.visible)
+                const lifted = places.find(p => p.zIndex === '30')
+                const leaning = places.filter(p => p !== lifted).map(read).filter(s => !s.standing)
+                for (const s of leaning) {
+                    const at = on(s)
+                    for (let t = 0; t <= SIZE; t += 3) for (const u of [-SIZE / 2, SIZE / 2]) { // up its two edges
+                        const p = at(u, t)
+                        if (dist(F.tl, F.tr, p) <= 0) continue // over the line of the board's top edge: it shows above the crate, as a cover
+                        if (p[1] > F.tl[1]) expect(dist(F.tl, F.bl, p), `${track}: beside the board's left edge at ${scene}px`).toBeLessThanOrEqual(0.5)
+                        if (p[1] > F.tr[1]) expect(-dist(F.tr, F.br, p), `${track}: beside the board's right edge at ${scene}px`).toBeLessThanOrEqual(0.5)
+                        expect(dist(F.bl, F.br, p), `${track}: under the board at ${scene}px`).toBeLessThanOrEqual(0.5)
+                    }
+                }
+                if (!lifted || !leaning.length) continue
+                lifts++
+                const cover = on(read(lifted)), over = [...leaning.map(s => corners(on(s))), [F.tl, F.tr, F.br, F.bl]]
+                const N = 40
+                let hidden = 0
+                for (let a = 0; a < N; a++) for (let b = 0; b < N; b++) {
+                    const p = cover(-SIZE / 2 + SIZE * (b + 0.5) / N, SIZE * (a + 0.5) / N)
+                    if (over.some(quad => inside(quad, p))) hidden++
+                }
+                expect(100 * hidden / (N * N), `${track}: share of the lifted cover behind the leaning records at ${scene}px`).toBeLessThanOrEqual(15)
+            }
+        }
+        expect(lifts).toBeGreaterThan(0)
     })
 
     it('side B is the other seven records, the last one in front', () => {

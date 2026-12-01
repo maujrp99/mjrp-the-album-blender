@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """state_first_check_selftest.py - proves «o estado primeiro» (F295, orchestrator rule 39) on throwaway repositories in $TMPDIR, with the REAL PreToolUse hook and
 the REAL pre-commit: a write in a feature's linked worktree is refused while the card is not «Em andamento» (with the command that moves it) and passes
 once it is; an «Esperando…» card passes; the main checkout, a branch that carries no feature, a file outside a repository, a project with no board record and
@@ -102,6 +102,51 @@ def main():
         check("sketch refused: code outside the folder", write_hook("Write", wt / "src/app.py", wt, content="x=1\n").returncode == 2)
         (fdir / "spec.md").write_text("---\nstatus: In progress\n---\n# F77\n")
         check("sketch refused: the spec on disk is already In progress", sk("Write", "plan.md", content="# Plan\n") == 2)
+        (fdir / "spec.md").write_text("---\nstatus: Draft\n---\n# F77\n")
+
+        # UAT-655: the sketch also writes the requirement it creates or imports, the PRD and the log
+        rdir = wt / "docs/specs/requirements/ep-01-x"
+        rdir.mkdir(parents=True)
+        (wt / "docs/specs/prd.md").write_text("# PRD\n")
+        (wt / "docs/log.md").write_text("# log\n")
+        (rdir / "S-170-mine.md").write_text("---\nid: S-170\nstatus: Backlog\n---\n# S-170\n")
+        (rdir / "S-171-other.md").write_text("---\nid: S-171\nstatus: Backlog\n---\n# S-171\n")
+        (rdir / "S-172-done.md").write_text("---\nid: S-172\nstatus: In progress\n---\n# S-172\n")
+        (fdir / "tasks.md").write_text("- [ ] TASK-01 x\n")
+        (fdir / "spec.md").write_text("---\nstatus: Draft\nimports: [S-170, S-172]\n---\n# F77\n")
+        node = lambda tool, name, **kw: write_hook(tool, rdir / name, wt, **kw).returncode
+        check("UAT-655: a new requirement node (Backlog) passes", node("Write", "S-173-new.md", content="---\nid: S-173\nstatus: Backlog\n---\n# S-173\n") == 0)
+        check("UAT-655: an Edit of an imported node still Backlog passes", node("Edit", "S-170-mine.md", old_string="# S-170", new_string="# S-170 b") == 0)
+        check("UAT-655: the PRD embed and the «Mudanças» line pass", write_hook("Edit", wt / "docs/specs/prd.md", wt, old_string="# PRD", new_string="# PRD\n![[S-173]]").returncode == 0)
+        check("UAT-655: the project's log passes", write_hook("Edit", wt / "docs/log.md", wt, old_string="# log", new_string="# log\n- x").returncode == 0)
+        check("UAT-655 refused: an existing node the spec does not import", node("Edit", "S-171-other.md", old_string="# S-171", new_string="# S-171 b") == 2)
+        check("UAT-655 refused: an imported node already In progress", node("Edit", "S-172-done.md", old_string="# S-172", new_string="# S-172 b") == 2)
+        check("UAT-655 refused: a node edit that moves it to In progress", node("Edit", "S-170-mine.md", old_string="Backlog", new_string="In progress") == 2)
+        check("UAT-655 refused: a new node born Done", node("Write", "S-174-x.md", content="---\nstatus: Done\n---\n") == 2)
+        check("UAT-655 refused: a nested path is not the PRD", write_hook("Write", wt / "src/docs/specs/prd.md", wt, content="x").returncode == 2)
+        check("UAT-655 recheck refused: a status move forward on an imported node", node("Edit", "S-170-mine.md", old_string="Backlog", new_string="Prioritized") == 2)
+        check("UAT-655 recheck refused: a new node with a duplicate status key (the last is Done)", node("Write", "S-175-x.md", content="---\nid: S-175\nstatus: Backlog\nstatus: Done\n---\n") == 2)
+        check("UAT-655 recheck refused: a new file repeating an id that exists", node("Write", "S-171-copy.md", content="---\nid: S-171\nstatus: Backlog\n---\n") == 2)
+        check("UAT-655 recheck2 refused: a quoted \"status\": Done after status: Backlog", node("Write", "S-176-x.md", content="---\nid: S-176\nstatus: Backlog\n\"status\": Done\n---\n") == 2)
+        check("UAT-655 recheck2 refused: a duplicate id key (the graph reads the last)", node("Write", "S-177-x.md", content="---\nid: S-177\nstatus: Backlog\nid: S-170\n---\n") == 2 and node("Write", "S-177-x.md", content="---\nid: S-177\nstatus: Backlog\n\"id\": S-170\n---\n") == 2)
+        check("UAT-655 recheck2 refused: a `----` delimiter (the graph reads another block)", node("Write", "S-178-x.md", content="---\nstatus: Backlog\n----\nstatus: Done\n---\n") == 2)
+        check("UAT-655 recheck2 refused: a new node whose id key is missing", node("Write", "S-179-x.md", content="---\nstatus: Backlog\n---\n") == 2)
+        check("UAT-655 recheck2: a clean new node still passes", node("Write", "S-180-x.md", content="---\nid: S-180\nstatus: Backlog\n---\n# S-180\n") == 0)
+        for spelling in ('"imports": [S-170]', '  imports: [S-170]'):
+            (fdir.parent / "F79-other").mkdir(exist_ok=True)
+            (fdir.parent / "F79-other/spec.md").write_text("---\nstatus: In progress\n" + spelling + "\n---\n# F79\n")
+            check(f"UAT-655 recheck2 refused: another open feature importing with {spelling!r}", node("Edit", "S-170-mine.md", old_string="# S-170", new_string="# S-170 d") == 2)
+        (fdir.parent / "F79-other/spec.md").write_bytes(b"---\r\nstatus: In progress\r\nimports: [S-170]\r\n---\r\n# F79\r\n")
+        check("UAT-655 recheck2 refused: another open feature importing, CRLF", node("Edit", "S-170-mine.md", old_string="# S-170", new_string="# S-170 d") == 2)
+        shutil.rmtree(fdir.parent / "F79-other")
+        (fdir.parent / "F78-other").mkdir(exist_ok=True)
+        (fdir.parent / "F78-other/spec.md").write_text("---\nstatus: In progress\nimports: [S-170]\n---\n# F78\n")
+        check("UAT-655 recheck refused: a node another open feature imports", node("Edit", "S-170-mine.md", old_string="# S-170", new_string="# S-170 c") == 2)
+        (fdir.parent / "F78-other/spec.md").write_text("---\nstatus: Done\nimports: [S-170]\n---\n# F78\n")
+        check("UAT-655 recheck: a node whose other importer is Done passes", node("Edit", "S-170-mine.md", old_string="# S-170", new_string="# S-170 c") == 0)
+        shutil.rmtree(fdir.parent / "F78-other")
+        (fdir / "spec.md").write_text("---\nstatus: In progress\n---\n# F77\n")
+        check("UAT-655 refused: the PRD when the feature is already In progress", write_hook("Edit", wt / "docs/specs/prd.md", wt, old_string="# PRD", new_string="# P").returncode == 2)
         (fdir / "spec.md").write_text("---\nstatus: Draft\n---\n# F77\n")
 
         # the pre-commit net: the real hook, the judge copied beside it

@@ -1,0 +1,30 @@
+The deploy's checks (scripts/deploy-site.sh), run on the branch claude/f80-fix-uat-352 at 86ad43c without deploying (2026-11-30 22:33, Brasília).
+Each one through the machine's queue (mjrp-scripts/machine_load.py run --label uat352). The branch was cut from main at 098dfa6.
+
+npm run typecheck                      exit 0
+npx eslint . --quiet                   exit 0
+npx vitest run                         492 files passed; 6775 tests passed, 1 skipped
+                                       (three full runs: the first and the third green; the second, with other sessions' suites on the
+                                       machine, had 2 failures in test/shell/Language.test.tsx, the app's language picker, which this branch
+                                       does not touch: the file passes alone, 5 of 5, and in the third full run)
+the Firestore rules tests (emulator)   not run: the fix touches no rule and no data
+node scripts/publication-budget.mjs    the build is made; what it measures:
+
+                          main at 098dfa6    the branch at 86ad43c
+main script               208,492 B          208,492 B   (+0 B)
+after the first screen    285,133 B          285,133 B   (+0 B)
+react-vendor               68,764 B           68,764 B
+
+The fix adds nothing to the app's scripts: the entry page's script is not in the main script nor in what comes after the first screen.
+On main the script says OVER (the main script 82 B under its ceiling, the sum 54 B under the cap: less than the 150 B of margin). By the rule
+(measured + 150 B) this branch sets main 208,642 B and background 120,338 B in scripts/bundle-budget.json (86ad43c); with them the script
+answers «inside the budget, with the margin», and scripts/bundle-budget.mjs on the built folder answers «inside the budget».
+
+What the deploy checks in the built folder, read here by hand: app.html and index.html are there, splash.html is not, index.html is the entry
+page (data-page="entry"), no .map file.
+
+The browser proof: proof.mjs on that build, results-branch.txt (100 PASS, 0 FAIL); on main's build, results-main.txt (43 FAIL: on every
+computer width the leaning records hide up to 39% of the lifted cover by area, up to 45% by the height measure; at 1280 x 800, 36% to
+44% by the height measure, the judge's numbers). On the branch at 1280 x 800: 0% to 3% by area, 5% to 14% by the height measure.
+The phone at 390: phone-main.json and phone-branch.json (the board and every record's place on the screen, eight stories, `?nogl` and
+«reduce motion») are the same file, byte for byte (`diff`).

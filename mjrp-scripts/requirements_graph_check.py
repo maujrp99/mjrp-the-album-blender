@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """requirements_graph_check.py -- checks the requirements graph of a project against its single declaration,
 requirements_graph_rules.json (S-63, kernel page requirements-graph).
 
@@ -1663,7 +1663,10 @@ class Graph:
                 self.find("acceptance_stamped", f"{ident}: Accepted em {sha[:7]} ({when}) num commit com `Human-accepted:` e `Co-Authored-By:` "
                           "de agente — o humano comita sem a assinatura do agente")
 
-    TIME_RULES = {"status_stale", "ready_state_changed"}
+    # S-67: time rules are the daily pass's. UAT-656: the form of a story's sentence and title is one too, once the turn date has passed
+    # (check_story_form / check_story_title): the commit refuses the text it adds or changes (story_text_changed), never a story whose
+    # text it did not touch -- status_sync writes only a status into a story still out of the template, and its own commit was refused.
+    TIME_RULES = {"status_stale", "ready_state_changed", "story_form", "story_title"}
 
     def next_phase(self, nid, node):
         """The next PDLC step for one requirement node, read from the graph (S-67)."""

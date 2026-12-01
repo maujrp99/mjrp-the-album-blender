@@ -72,11 +72,16 @@ export const captionIndex = (track, count = 14) => recordAt(TRACKS[track].pull >
 export const FIXED_SIDE_B = 7
 
 /**
- * How the records in front of the pulled one lean in the CSS crate (UAT-237), as flipped records do: forward by `deg`, against the front wall
- * (`step` px apart instead of the row's 34) and `drop` (% of the sleeve) down into the crate, so the pulled record shows over them. The 38
- * degrees and the step forward of before took them past the front board: out of its side, once the crate was turned to the diagonal.
+ * How the records in front of the pulled one lean in the CSS crate, as flipped records do: forward by `deg`, against the front wall (their feet
+ * `back` px behind it, `step` px apart instead of the row's 34) and `drop` (% of the sleeve) down into the crate, so the pulled record shows over
+ * them. UAT-237: the 38 degrees and the step forward of the first drawing took them past the front board, out of its side once the crate was
+ * turned to the diagonal. UAT-352: the 12 degrees that fixed it left them nearly standing, over a third of the lifted cover; they lean 38 again,
+ * from further back, and the front board is wider (public/splash.html, `.crate-css .front`), so what leans stays behind it.
  */
-export const CSS_LEAN = Object.freeze({ deg: 12, drop: 8, step: 10 })
+export const CSS_LEAN = Object.freeze({ deg: 38, drop: 8, step: 10, back: 60 })
+
+/** How high the pulled record of the CSS crate is lifted, in % of the sleeve (UAT-352: 46 before; the scene's top is near on a short window). */
+export const CSS_LIFT = 50
 
 /**
  * How far the lifted record of the CSS crate comes forward of its place in the row, in px (UAT-351). It leans back and the record standing behind
@@ -104,10 +109,10 @@ export function cssCrateLayout(track, count = 14, sideB = FIXED_SIDE_B) {
         let transform
         let zIndex = 20 - pos
         if (idx === pull) {
-            transform = `translate3d(0,-46%,${z + CSS_LIFT_FORWARD}px) rotateX(3deg)`
+            transform = `translate3d(0,-${CSS_LIFT}%,${z + CSS_LIFT_FORWARD}px) rotateX(3deg)`
             zIndex = 30
         } else if (pulledPos > 0 && pos < pulledPos) {
-            transform = `translate3d(0,${CSS_LEAN.drop}%,${-pos * CSS_LEAN.step}px) rotateX(-${CSS_LEAN.deg}deg)`
+            transform = `translate3d(0,${CSS_LEAN.drop}%,${-CSS_LEAN.back - pos * CSS_LEAN.step}px) rotateX(-${CSS_LEAN.deg}deg)`
         } else {
             transform = `translate3d(0,${y}%,${z}px) rotateX(-6deg)`
         }

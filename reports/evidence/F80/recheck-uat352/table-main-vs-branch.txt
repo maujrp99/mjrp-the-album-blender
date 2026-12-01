@@ -1,0 +1,141 @@
+case story | MAIN | BRANCH   (hid = share of the lifted cover that is shown alone but not when all is shown, and by what, in px; h = share of its height from the first row a leaning record or the board covers, down; cut = px of the cover above the scene top; top = px from the scene top to the cover top; out = px² of leaning records beside/under the board; band = px of something between two parts of the cover in a column, class 0 = not a record, 4 = a standing record)
+
+## nogl-900  scene 348x644  box main 188 branch 188  board(painted) main 216 branch 269
+nogl-900 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-900 start | hid 27.2% (lean 8916 board 414 stand 13 tag/other 94) h 36.1% cut 0px top 236.7px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 1 tag/other 8) h 0% cut 0px top 229.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-900 albums | hid 17.4% (lean 0 board 6750 stand 0 tag/other 47) h 26.1% cut 0px top 254.6px; out 0/0; band 0 | hid 13.4% (lean 0 board 5186 stand 0 tag/other 47) h 22.5% cut 0px top 246.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-900 blend | hid 12.5% (lean 3650 board 0 stand 9 tag/other 32) h 22.6% cut 0px top 213.3px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 206.6px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-900 flip | hid 21.9% (lean 7154 board 0 stand 9 tag/other 39) h 31.7% cut 0px top 228.5px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 221.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-900 playlists | hid 21.9% (lean 7154 board 0 stand 9 tag/other 39) h 31.7% cut 0px top 228.5px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 221.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-900 inventory | hid 32.9% (lean 8586 board 3388 stand 11 tag/other 99) h 40.9% cut 0px top 245.4px; out 0/0; band 0 | hid 5.5% (lean 0 board 1975 stand 0 tag/other 34) h 15.3% cut 0px top 237.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-900 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## nogl-1024  scene 467x612  box main 253 branch 253  board(painted) main 289 branch 362
+nogl-1024 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1024 start | hid 31.7% (lean 19673 board 0 stand 18 tag/other 59) h 39.6% cut 0px top 118.5px; out 0/0; band 0 | hid 1% (lean 588 board 0 stand 9 tag/other 47) h 10.3% cut 0px top 108.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1024 albums | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 129.1px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 118.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1024 blend | hid 22.5% (lean 11876 board 0 stand 14 tag/other 49) h 31.2% cut 0px top 104.7px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 95.7px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1024 flip | hid 28.5% (lean 16730 board 0 stand 16 tag/other 57) h 36.6% cut 0px top 113.7px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 104.2px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1024 playlists | hid 28.5% (lean 16730 board 0 stand 16 tag/other 57) h 36.6% cut 0px top 113.7px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 104.2px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1024 inventory | hid 35.1% (lean 23073 board 0 stand 17 tag/other 58) h 42.2% cut 0px top 123.7px; out 0/0; band 0 | hid 4.4% (lean 2810 board 0 stand 13 tag/other 47) h 13.5% cut 0px top 113.7px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1024 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## nogl-1100  scene 540x644  box main 292 branch 292  board(painted) main 334 branch 418
+nogl-1100 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1100 start | hid 32.4% (lean 26724 board 0 stand 19 tag/other 67) h 39.8% cut 0px top 87px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 75.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1100 albums | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 95.8px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 84px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1100 blend | hid 24.5% (lean 17150 board 0 stand 20 tag/other 53) h 32.6% cut 0px top 75.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 65.1px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1100 flip | hid 29.7% (lean 23124 board 0 stand 19 tag/other 65) h 37.7% cut 0px top 82.9px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 72px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1100 playlists | hid 29.7% (lean 23124 board 0 stand 19 tag/other 65) h 37.7% cut 0px top 82.9px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 72px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1100 inventory | hid 35.2% (lean 30775 board 0 stand 21 tag/other 72) h 42.5% cut 0px top 91.3px; out 0/0; band 0 | hid 2.5% (lean 2107 board 0 stand 15 tag/other 56) h 12.1% cut 0px top 79.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1100 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## nogl-1280  scene 713x644  box main 319 branch 319  board(painted) main 366 branch 457
+nogl-1280 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280 start | hid 33.6% (lean 33054 board 0 stand 21 tag/other 74) h 40.8% cut 0px top 49.3px; out 0/0; band 0 | hid 0.3% (lean 0 board 0 stand 10 tag/other 259) h 0% cut 0px top 37.2px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280 albums | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 55.9px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 43.1px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280 blend | hid 26.8% (lean 22385 board 0 stand 18 tag/other 83) h 34.6% cut 0px top 40.7px; out 0/0; band 0 | hid 0.5% (lean 0 board 0 stand 0 tag/other 426) h 0% cut 0px top 29.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280 flip | hid 31.3% (lean 29077 board 0 stand 22 tag/other 71) h 38.7% cut 0px top 46.3px; out 0/0; band 0 | hid 0.4% (lean 0 board 0 stand 0 tag/other 366) h 0% cut 0px top 34.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280 playlists | hid 31.3% (lean 29077 board 0 stand 22 tag/other 71) h 38.7% cut 0px top 46.3px; out 0/0; band 0 | hid 0.4% (lean 0 board 0 stand 0 tag/other 366) h 0% cut 0px top 34.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280 inventory | hid 36% (lean 37505 board 0 stand 20 tag/other 81) h 42.9% cut 0px top 52.5px; out 0/0; band 0 | hid 2.6% (lean 2588 board 0 stand 17 tag/other 98) h 12% cut 0px top 40px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## nogl-1280x640  scene 713x484  box main 319 branch 319  board(painted) main 366 branch 457
+nogl-1280x640 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280x640 start | hid 52.6% (lean 37200 board 0 stand 21 tag/other 2346) h 55.3% cut 74.9px top -74.9px; out 0/0; band 2256{"0":2256} | hid 14.1% (lean 7700 board 0 stand 15 tag/other 2341) h 19% cut 88px top -88px; out 0/0; band 2256{"0":2256} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280x640 albums | hid 3.6% (lean 0 board 0 stand 0 tag/other 3064) h 0% cut 76.6px top -76.6px; out 0/0; band 3056{"0":3056} | hid 3.8% (lean 0 board 0 stand 0 tag/other 3076) h 0% cut 90.5px top -90.5px; out 0/0; band 3056{"0":3056} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280x640 blend | hid 47% (lean 28265 board 0 stand 19 tag/other 1291) h 52.2% cut 72.8px top -72.8px; out 0/0; band 1200{"0":1200} | hid 6.9% (lean 2797 board 0 stand 13 tag/other 1285) h 12.8% cut 84.8px top -84.8px; out 0/0; band 1200{"0":1200} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280x640 flip | hid 50.7% (lean 33909 board 0 stand 19 tag/other 1982) h 54.7% cut 74.2px top -74.2px; out 0/0; band 1904{"0":1904} | hid 11.6% (lean 5819 board 0 stand 14 tag/other 1961) h 17.1% cut 86.9px top -86.9px; out 0/0; band 1904{"0":1904} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280x640 playlists | hid 50.7% (lean 33909 board 0 stand 19 tag/other 1982) h 54.7% cut 74.2px top -74.2px; out 0/0; band 1904{"0":1904} | hid 11.6% (lean 5819 board 0 stand 14 tag/other 1961) h 17.1% cut 86.9px top -86.9px; out 0/0; band 1904{"0":1904} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280x640 inventory | hid 54.6% (lean 40982 board 0 stand 22 tag/other 2739) h 57% cut 75.7px top -75.7px; out 0/0; band 2640{"0":2640} | hid 16.6% (lean 9842 board 0 stand 17 tag/other 2737) h 21.5% cut 89.2px top -89.2px; out 0/0; band 2640{"0":2640} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1280x640 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## nogl-1366  scene 752x612  box main 319 branch 319  board(painted) main 366 branch 457
+nogl-1366 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1366 start | hid 35.3% (lean 33858 board 0 stand 22 tag/other 885) h 41.3% cut 0px top 24.8px; out 0/0; band 0 | hid 3% (lean 1511 board 0 stand 16 tag/other 1464) h 10.4% cut 0px top 12.7px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1366 albums | hid 0.7% (lean 0 board 0 stand 0 tag/other 790) h 0% cut 0px top 29.8px; out 0/0; band 0 | hid 1.6% (lean 0 board 0 stand 0 tag/other 1770) h 0% cut 0px top 17px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1366 blend | hid 28.7% (lean 23567 board 0 stand 20 tag/other 451) h 35.8% cut 0px top 18.3px; out 0/0; band 0 | hid 0.6% (lean 0 board 0 stand 0 tag/other 528) h 0% cut 0px top 7.1px; out 0/0; band 528{"0":528} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1366 flip | hid 33.1% (lean 30028 board 0 stand 18 tag/other 778) h 39.5% cut 0px top 22.5px; out 0/0; band 0 | hid 1.2% (lean 0 board 0 stand 0 tag/other 1152) h 0% cut 0px top 10.7px; out 0/0; band 24{"0":24} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1366 playlists | hid 33.1% (lean 30028 board 0 stand 18 tag/other 778) h 39.5% cut 0px top 22.5px; out 0/0; band 0 | hid 1.2% (lean 0 board 0 stand 0 tag/other 1152) h 0% cut 0px top 10.7px; out 0/0; band 24{"0":24} | records and board in the same place on both sides: no | hscroll false/false
+nogl-1366 inventory | hid 37.5% (lean 38189 board 0 stand 21 tag/other 919) h 43.3% cut 0px top 27.3px; out 0/0; band 0 | hid 5.5% (lean 4067 board 0 stand 16 tag/other 1687) h 12.6% cut 0px top 14.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1366 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## nogl-1440  scene 786x744  box main 319 branch 319  board(painted) main 366 branch 457
+nogl-1440 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1440 start | hid 30.8% (lean 30435 board 0 stand 23 tag/other 74) h 39.4% cut 0px top 125.7px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 113.6px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1440 albums | hid 0% (lean 0 board 0 stand 0 tag/other 1) h 0% cut 0px top 137.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 124.5px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1440 blend | hid 22.3% (lean 18709 board 0 stand 17 tag/other 62) h 31.7% cut 0px top 110.5px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 99.3px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1440 flip | hid 27.9% (lean 26053 board 0 stand 20 tag/other 66) h 36.9% cut 0px top 120.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 108.6px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1440 playlists | hid 27.9% (lean 26053 board 0 stand 20 tag/other 66) h 36.9% cut 0px top 120.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 108.6px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1440 inventory | hid 33.8% (lean 35373 board 0 stand 19 tag/other 77) h 42.1% cut 0px top 131.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 3) h 0% cut 0px top 118.9px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1440 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## nogl-1920  scene 1020x924  box main 319 branch 319  board(painted) main 366 branch 457
+nogl-1920 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1920 start | hid 25.8% (lean 25695 board 0 stand 20 tag/other 76) h 36.9% cut 0px top 263.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 251.2px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1920 albums | hid 7.5% (lean 0 board 8374 stand 0 tag/other 78) h 21.1% cut 0px top 284px; out 0/0; band 0 | hid 3.6% (lean 0 board 3944 stand 0 tag/other 78) h 17.6% cut 0px top 271.2px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1920 blend | hid 14.4% (lean 12121 board 0 stand 16 tag/other 55) h 26.3% cut 0px top 236.3px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 225.1px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1920 flip | hid 21.9% (lean 20610 board 0 stand 17 tag/other 67) h 33.2% cut 0px top 253.9px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 242px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1920 playlists | hid 21.9% (lean 20610 board 0 stand 17 tag/other 67) h 33.2% cut 0px top 253.9px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 242px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1920 inventory | hid 30% (lean 30804 board 677 stand 23 tag/other 167) h 40.7% cut 0px top 273.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 260.9px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+nogl-1920 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## reduce-900  scene 348x644  box main 188 branch 188  board(painted) main 216 branch 269
+reduce-900 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-900 start | hid 27.2% (lean 8916 board 414 stand 13 tag/other 94) h 36.1% cut 0px top 236.7px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 1 tag/other 8) h 0% cut 0px top 229.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-900 albums | hid 17.4% (lean 0 board 6750 stand 0 tag/other 47) h 26.1% cut 0px top 254.6px; out 0/0; band 0 | hid 13.4% (lean 0 board 5186 stand 0 tag/other 47) h 22.5% cut 0px top 246.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-900 blend | hid 12.5% (lean 3650 board 0 stand 9 tag/other 32) h 22.6% cut 0px top 213.3px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 206.6px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-900 flip | hid 21.9% (lean 7154 board 0 stand 9 tag/other 39) h 31.7% cut 0px top 228.5px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 221.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-900 playlists | hid 21.9% (lean 7154 board 0 stand 9 tag/other 39) h 31.7% cut 0px top 228.5px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 221.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-900 inventory | hid 32.9% (lean 8586 board 3388 stand 11 tag/other 99) h 40.9% cut 0px top 245.4px; out 0/0; band 0 | hid 5.5% (lean 0 board 1975 stand 0 tag/other 34) h 15.3% cut 0px top 237.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-900 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## reduce-1280  scene 713x644  box main 319 branch 319  board(painted) main 366 branch 457
+reduce-1280 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1280 start | hid 33.6% (lean 33054 board 0 stand 21 tag/other 74) h 40.8% cut 0px top 49.3px; out 0/0; band 0 | hid 0.3% (lean 0 board 0 stand 10 tag/other 259) h 0% cut 0px top 37.2px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1280 albums | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 55.9px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 43.1px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1280 blend | hid 26.8% (lean 22385 board 0 stand 18 tag/other 83) h 34.6% cut 0px top 40.7px; out 0/0; band 0 | hid 0.5% (lean 0 board 0 stand 0 tag/other 426) h 0% cut 0px top 29.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1280 flip | hid 31.3% (lean 29077 board 0 stand 22 tag/other 71) h 38.7% cut 0px top 46.3px; out 0/0; band 0 | hid 0.4% (lean 0 board 0 stand 0 tag/other 366) h 0% cut 0px top 34.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1280 playlists | hid 31.3% (lean 29077 board 0 stand 22 tag/other 71) h 38.7% cut 0px top 46.3px; out 0/0; band 0 | hid 0.4% (lean 0 board 0 stand 0 tag/other 366) h 0% cut 0px top 34.4px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1280 inventory | hid 36% (lean 37505 board 0 stand 20 tag/other 81) h 42.9% cut 0px top 52.5px; out 0/0; band 0 | hid 2.6% (lean 2588 board 0 stand 17 tag/other 98) h 12% cut 0px top 40px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1280 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## reduce-1366  scene 752x612  box main 319 branch 319  board(painted) main 366 branch 457
+reduce-1366 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1366 start | hid 35.3% (lean 33858 board 0 stand 22 tag/other 885) h 41.3% cut 0px top 24.8px; out 0/0; band 0 | hid 3% (lean 1511 board 0 stand 16 tag/other 1464) h 10.4% cut 0px top 12.7px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1366 albums | hid 0.7% (lean 0 board 0 stand 0 tag/other 790) h 0% cut 0px top 29.8px; out 0/0; band 0 | hid 1.6% (lean 0 board 0 stand 0 tag/other 1770) h 0% cut 0px top 17px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1366 blend | hid 28.7% (lean 23567 board 0 stand 20 tag/other 451) h 35.8% cut 0px top 18.3px; out 0/0; band 0 | hid 0.6% (lean 0 board 0 stand 0 tag/other 528) h 0% cut 0px top 7.1px; out 0/0; band 528{"0":528} | records and board in the same place on both sides: no | hscroll false/false
+reduce-1366 flip | hid 33.1% (lean 30028 board 0 stand 18 tag/other 778) h 39.5% cut 0px top 22.5px; out 0/0; band 0 | hid 1.2% (lean 0 board 0 stand 0 tag/other 1152) h 0% cut 0px top 10.7px; out 0/0; band 24{"0":24} | records and board in the same place on both sides: no | hscroll false/false
+reduce-1366 playlists | hid 33.1% (lean 30028 board 0 stand 18 tag/other 778) h 39.5% cut 0px top 22.5px; out 0/0; band 0 | hid 1.2% (lean 0 board 0 stand 0 tag/other 1152) h 0% cut 0px top 10.7px; out 0/0; band 24{"0":24} | records and board in the same place on both sides: no | hscroll false/false
+reduce-1366 inventory | hid 37.5% (lean 38189 board 0 stand 21 tag/other 919) h 43.3% cut 0px top 27.3px; out 0/0; band 0 | hid 5.5% (lean 4067 board 0 stand 16 tag/other 1687) h 12.6% cut 0px top 14.8px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1366 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## reduce-1920  scene 1020x924  box main 319 branch 319  board(painted) main 366 branch 457
+reduce-1920 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1920 start | hid 25.8% (lean 25695 board 0 stand 20 tag/other 76) h 36.9% cut 0px top 263.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 251.2px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1920 albums | hid 7.5% (lean 0 board 8374 stand 0 tag/other 78) h 21.1% cut 0px top 284px; out 0/0; band 0 | hid 3.6% (lean 0 board 3944 stand 0 tag/other 78) h 17.6% cut 0px top 271.2px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1920 blend | hid 14.4% (lean 12121 board 0 stand 16 tag/other 55) h 26.3% cut 0px top 236.3px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 225.1px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1920 flip | hid 21.9% (lean 20610 board 0 stand 17 tag/other 67) h 33.2% cut 0px top 253.9px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 242px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1920 playlists | hid 21.9% (lean 20610 board 0 stand 17 tag/other 67) h 33.2% cut 0px top 253.9px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 242px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1920 inventory | hid 30% (lean 30804 board 677 stand 23 tag/other 167) h 40.7% cut 0px top 273.4px; out 0/0; band 0 | hid 0% (lean 0 board 0 stand 0 tag/other 0) h 0% cut 0px top 260.9px; out 0/0; band 0 | records and board in the same place on both sides: no | hscroll false/false
+reduce-1920 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: no | hscroll false/false
+
+## nogl-390  scene 390x330  box main 188 branch 188  board(painted) main 223 branch 223
+nogl-390 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+nogl-390 start | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+nogl-390 albums | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+nogl-390 blend | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+nogl-390 flip | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+nogl-390 playlists | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+nogl-390 inventory | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+nogl-390 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+
+## reduce-390  scene 390x330  box main 188 branch 188  board(painted) main 223 branch 223
+reduce-390 a1 | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+reduce-390 start | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+reduce-390 albums | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+reduce-390 blend | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+reduce-390 flip | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+reduce-390 playlists | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+reduce-390 inventory | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false
+reduce-390 end | no lift; out 0/0 | no lift; out 0/0 | records and board in the same place on both sides: yes | hscroll false/false

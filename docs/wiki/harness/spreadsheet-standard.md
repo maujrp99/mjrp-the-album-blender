@@ -1,4 +1,4 @@
-<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 09fad9a3c · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # Padrão de planilhas — como toda planilha MJRP se apresenta
 
 > Kernel · página de regra · criada 2026-10-05 17:01 · origem: parecer do `mjrp-pedroso-construction-sw` (2026-09-28), triado na S-58

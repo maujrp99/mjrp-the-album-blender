@@ -33,6 +33,7 @@
     "reactVendor": 72000,
     "screen": 30000,
     "background": 121349,
+    "//uat352": "F80, UAT-352 (2026-11-30, the CSS crate of the entry page): the fix adds nothing to the app's scripts (the entry page's script is not in the main script nor in what comes after the first screen), but main itself now measures 208,492 B and 285,133 B on the publication-shaped build (node scripts/publication-budget.mjs), 82 B and 54 B under its ceilings, less than the margin. Measured on this branch: main script 208,492 B, after the first screen 285,133 B (sum 493,625 B). Ceilings by the rule (measured + 150): main 208642, background 120338 so the cap (mainToday + reactVendor + background) is 493775 B.",
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
