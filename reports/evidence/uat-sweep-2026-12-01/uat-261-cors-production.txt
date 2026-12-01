@@ -1,0 +1,4 @@
+Tue Dec  1 10:32:16 -03 2026
+GET /api/musickit-status Origin: https://mjrp-playlist-generator--staging-2nu8kutx.web.app -> 200 access-control-allow-origin=https://mjrp-playlist-generator--staging-2nu8kutx.web.app
+GET /api/musickit-status Origin: https://mjrp-playlist-generator.web.app -> 200 access-control-allow-origin=https://mjrp-playlist-generator.web.app
+GET /api/musickit-status Origin: https://evil.example.com -> 500 access-control-allow-origin=

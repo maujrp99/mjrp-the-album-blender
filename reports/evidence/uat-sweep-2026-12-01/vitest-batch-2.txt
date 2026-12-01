@@ -1,0 +1,468 @@
+
+ RUN  v1.6.1 /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1
+
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/server/adminAppleAlbumsHttp.test.js  (6 tests) 132ms
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29122) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/models/albumType.test.js  (50 tests) 17ms
+ ✓ test/server/adminAppleAlbums.test.js  (28 tests) 17ms
+ ✓ test/services/SeriesService.noLoadingBar.test.js  (4 tests) 10ms
+ ✓ test/router.offline.test.js  (9 tests) 186ms
+ ✓ test/architecture/oneAlbumPicker.test.js  (14 tests) 465ms
+stdout | unknown test
+🔥 Firebase Initialized (NPM SDK)
+
+ ✓ test/screens/albums/Albums.loading.test.tsx  (11 tests) 313ms
+ ✓ test/screens/saved-playlists/SavedPlaylists.export.test.tsx  (6 tests) 205ms
+ ❯ test/shell/Language.test.tsx  (5 tests | 2 failed) 544ms
+   ❯ test/shell/Language.test.tsx > the language selector in the account panel of the computer (F81) > picking Portuguese changes the whole shell with no reload, the lang of the page and what the device keeps; the panel stays open and the focus is on the language picked
+     → expected 'en' to be 'pt' // Object.is equality
+   ❯ test/shell/Language.test.tsx > the language selector in the menu of the phone (F81) > is in the sheet, under its own title, with the rows of the menu
+     → expected [ 'pt' ] to deeply equal [ 'en' ]
+stderr | test/splash/publishedCrate.test.js > the page with a published crate > before the read answers, and so at first paint, the page is the fixed set, whole
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:234:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the page with a published crate > the published crate takes the place of the fixed set: the sleeves, the caption (album and year) and the phone's row
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:244:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the page with a published crate > on the phone too: the crate and the row carry the published albums
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:265:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:439:16)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:265:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the page with a published crate > the row follows the language chosen after the swap
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:273:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the page with a published crate > nothing published, a read that fails and a crate that does not pass the check all leave the fixed set, untouched
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:286:26
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:286:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:958:5) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:286:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:958:5) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:286:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:958:5) undefined
+
+stderr | test/splash/publishedCrate.test.js > the page with a published crate > a hostile published value never becomes an element, and a cover from another server never shows
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:297:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the page with a published crate > a published crate equal to the fixed set changes nothing on the page
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:309:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the page with a published crate > the page of fictional albums does not ask the database at all
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:318:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the crate on the first load: shown once, never the fixed set and then the published one (UAT-358) > while the read is open the crate, the caption and the row are hidden; they show once, already with the published albums
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:367:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the crate on the first load: shown once, never the fixed set and then the published one (UAT-358) > every other end of the read shows the fixed set: nothing published, a failure, a refusal, the same crate
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:386:26
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:386:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:958:5) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:386:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:958:5) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:386:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:958:5) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:386:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:958:5) undefined
+
+stderr | test/splash/publishedCrate.test.js > the crate on the first load: shown once, never the fixed set and then the published one (UAT-358) > a page that reads nothing shows its crate at once: the fictional albums, a browser with no fetch
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:397:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:400:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/publishedCrate.test.js > the crate on the first load: shown once, never the fixed set and then the published one (UAT-358) > after 1500 ms with no answer the fixed set shows; a published crate that comes later still takes its place
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/publishedCrate.test.js:408:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+ ✓ test/splash/publishedCrate.test.js  (32 tests) 987ms
+stderr | test/screens/admin/CratePanel.test.tsx > the menu of the Painel > is the side menu of the kit: the overview, «Texts», «Crate», «Blend recipes» and «Switches» last, as the prototype (F100, REQ-01)
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the menu of the Painel > in Portuguese the section is «Caixa», «Caixa do The Album Blender», with «álbuns»
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the menu of the Painel > a change of the crate not saved is kept while the owner looks at the texts, and leaving the Painel asks first
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the menu of the Painel > a change of the crate not saved is kept while the owner looks at the texts, and leaving the Painel asks first
+Error: Not implemented: window.scrollTo
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/Window.js:898:7
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/js/ui/admin-kit/components/KitApp.tsx:60:57
+    at invokeTheCallbackFunction (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/Function.js:19:26)
+    at runAnimationFrameCallbacks (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/Window.js:635:13)
+    at Timeout._onTimeout (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/Window.js:613:11)
+    at listOnTimeout (node:internal/timers:685:17)
+    at processTimers (node:internal/timers:618:7) undefined
+Error: Not implemented: window.scrollTo
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/Window.js:898:7
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/js/ui/admin-kit/components/KitApp.tsx:60:57
+    at invokeTheCallbackFunction (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/Function.js:19:26)
+    at runAnimationFrameCallbacks (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/Window.js:635:13)
+    at Timeout._onTimeout (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/Window.js:613:11)
+    at listOnTimeout (node:internal/timers:685:17)
+    at processTimers (node:internal/timers:618:7) undefined
+
+stderr | test/screens/admin/CratePanel.test.tsx > the crate that is read > shows the published crate in its two sides, in order, each album with its cover from Apple's image server, its name, its artist and its year
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the crate that is read > with nothing published it shows the fixed set of the code, and says so; nothing is to save
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the crate that is read > a published crate that does not pass the check says the page shows the fixed set, and can be saved as it is to mend it
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the crate that is read > mending it is one click too: it saves what is on the screen and says nothing changed for who sees the page (F105)
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the crate that is read > a side outside its limits still holds «Save»: one click saves nothing (F105, REQ-01)
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the crate that is read > says it is reading, that it could not read (and reads again when asked), and «no permission»
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the crate that is read > says it is reading, that it could not read (and reads again when asked), and «no permission»
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the crate that is read > says it is reading, that it could not read (and reads again when asked), and «no permission»
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the order, the side and the removal > up and down move an album one place; the first cannot go up nor the last down; the keyboard stays on the album that moved
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the order, the side and the removal > the buttons are real buttons with a name that says the album
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the order, the side and the removal > an album goes to the back of the other side
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the order, the side and the removal > an album is removed
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the limits of a side, said and enforced > a side under its minimum says so, in words, and nothing can be saved until it is fixed
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+ ✓ test/screens/inventory/Inventory.gallery.phone.test.js  (19 tests) 1238ms
+stderr | test/screens/admin/CratePanel.test.tsx > the limits of a side, said and enforced > a full side says so in a line anybody reads (not only in the hint of a button that is off), and the other side does not
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > the limits of a side, said and enforced > a full side takes no more: «to that side» and «add to that side» are off
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > adding an album > a search shows what was found, with cover, album, artist and year; «add» puts it at the back of the side chosen
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > adding an album > a pasted Apple Music link goes to the server as it is
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > adding an album > while the search goes it says so; nothing found and a failure are said in words, with the reason
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > adding an album > while the search goes it says so; nothing found and a failure are said in words, with the reason
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > adding an album > while the search goes it says so; nothing found and a failure are said in words, with the reason
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > nothing changed: «All saved», and Save and Discard are off
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > a change lights the bar; Discard puts the crate back as it was read
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > one click on «Save» publishes, with no step in between, and «saved and live» says what changed: the count of each side, who came in, who went out and the order (F105, REQ-01, REQ-02)
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > it saves the two sides on the revision read, and says «saved and live»
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > while it saves it says so and Save is held
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > the rules of the database do not accept the crate yet: it says so in words, keeps the changes, and tries again when asked
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > the database does not answer: «the database did not answer»
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > the crate changed on another device: it says so; «save mine» saves over the other on ITS revision
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > «keep the other» reads the crate again and drops the changes of this device
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+stderr | test/screens/admin/CratePanel.test.tsx > saving the crate > a name is written as text: markup in it never becomes an element
+Cannot use a ref on a React element as a container to `createRoot` or `createPortal` if that element also sets "children" text content using React. It should be a leaf with no children. Otherwise it's ambiguous which children should be used.
+
+ ✓ test/screens/admin/CratePanel.test.tsx  (29 tests) 1299ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/shell/Language.test.tsx > the language selector in the account panel of the computer (F81) > picking Portuguese changes the whole shell with no reload, the lang of the page and what the device keeps; the panel stays open and the focus is on the language picked
+AssertionError: expected 'en' to be 'pt' // Object.is equality
+
+- Expected
++ Received
+
+- pt
++ en
+
+ ❯ test/shell/Language.test.tsx:77:29
+     75|         await tap(s, rows('#userMenu')[0])
+     76| 
+     77|         expect(getLocale()).toBe('pt')
+       |                             ^
+     78|         expect(document.documentElement.lang).toBe('pt-BR')
+     79|         expect(window.localStorage.getItem(LANG_KEY)).toBe('pt')
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/shell/Language.test.tsx > the language selector in the menu of the phone (F81) > is in the sheet, under its own title, with the rows of the menu
+AssertionError: expected [ 'pt' ] to deeply equal [ 'en' ]
+
+- Expected
++ Received
+
+  Array [
+-   "en",
++   "pt",
+  ]
+
+ ❯ test/shell/Language.test.tsx:107:40
+    105|         expect(rows('#phone-menu').map(row => row.querySelector('.lang…
+    106|         rows('#phone-menu').forEach(row => expect(row.classList.contai…
+    107|         expect(pressed('#phone-menu')).toEqual(['en'])
+       |                                        ^
+    108|     })
+    109| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 211 passed (213)
+   Start at  10:40:21
+   Duration  3.62s (transform 2.73s, setup 2.48s, collect 4.96s, tests 5.41s, environment 6.87s, prepare 1.32s)
+

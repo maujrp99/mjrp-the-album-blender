@@ -3,6 +3,26 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-01 11:32] session — UAT sweep closed: 26 rows to fixed, 48 stay with a dated note
+
+**Branch:** wip/uat-sweep-2026-12-01
+
+**Executive Summary.** All 74 UAT rows that were `open` (61) or `fixing` (13) on `main` 760ed1b were checked against the code, the tests and, where visible without signing in, production e3cdd9e. 26 were already fixed by later features and are now `fixed (<feature>: <commit> · <evidence>)` (bf871c6); the other 48 keep their status with a «Conferido 2026-12-01:» part saying what is missing (8f93f3a). Nothing of the product changed; no OK do humano written; nothing pushed or published.
+
+**Decisions.** None of the MJRP's. The work lives on `wip/uat-sweep-2026-12-01`, not on the `claude/uat-sweep-2026-12-01` the orchestrator named: the commit hook refuses a `claude/` branch without a feature number (branch-convention@2, UAT-411), and `wip/` is the prefix it lets through for work with no feature.
+
+**Next Session.** For the integrator: merge `wip/uat-sweep-2026-12-01` (records only: `docs/specs/uat.md`, `docs/log.md`, `reports/evidence/uat-sweep-2026-12-01/`); `claude/f101-fix-uat-347-348` touches UAT-347/348 at the same time, its status wins over the note written here; `MEMORY.md ## Now` was not updated by this subagent (the doctor's F1 asks for it after these log entries). Real defects confirmed today, for the fast lane: UAT-243 (empty filters count as active), UAT-202 (CI red on a timing test). Not checked: the app screens (they sign every visitor in on the production Firebase).
+
+**Key Data.** Doctor before the first commit: VERMELHO, 8 errors, all from before this branch (CLAUDE.md, the admin kit sensor, log format, board_states, feature shapes) plus F1 (the ## Now behind the log). Targeted tests: 41 files / 565 passed; 11 of 12 files green (the twelfth, `test/shell/Language.test.tsx`, fails here and passes on CI).
+
+Session: claude-code:claude/uat-sweep-2026-12-01 (a4125b325cf53bff1, subagente do orquestrador do V0)
+
+## [2026-12-01 11:31] review — UAT sweep: the 48 rows that stay open or fixing, each with a dated note of what is missing
+
+**Branch:** wip/uat-sweep-2026-12-01
+
+Each of the 48 rows that stay `open` (36) or `fixing` (12) got a part «Conferido 2026-12-01:» in its description, before «Aberta por» where there is one, saying what was found and why it stays. Grouped: (a) waits for the MJRP — a decision, his account or his console: UAT-28 (BYOK, or where the Spotify keys live), 61 (export with an account), 193 (the playlists create × edit investigation), 233 and 234 (his «fica como está» of D-04, only his close missing), 258 (text on the fire), 260 (the failure panel's look), 265 (the MusicKit key, needs a real Apple Music account), 268 and 269 (design round), 302 (the Spotify app's user list; the message part was fixed by F97), 339, 343, 350 (his choices on F100, F99, F105); (b) still a defect in the code today: UAT-202 (CI red on a timing test), 226, 243 (proved by a test written in this sweep: the empty filters count as active), 246, 247, 248, 249, 250, 251, 252, 253, 254, 256, 257, 259, 264, 272, 275, 277, 278, 340, 341, 342, 344, 345, 346, 347, 348, 349; (c) could not be checked without signing in or a real device: UAT-255, 263 (simulated: the labels overlap 6 px at 18 px), 279, 280, 338. Status unchanged on all of them; no OK do humano written. Note for the integrator: another branch, `claude/f101-fix-uat-347-348`, is fixing UAT-347 and UAT-348 at the same time; its status wins over the note written here.
+
 ## [2026-12-01 11:18] step — F108: tasks ticked with their evidence, spec Done (the board has it in «Pronto para UAT»)
 
 **Branch:** main
@@ -110,6 +130,14 @@ O passo retroativo da F98 (a exportação para o Apple Music diz por que falhou)
 - **TASK-30 e TASK-31:** as ondas 6 a 8 completam a lista, com as provas em `reports/evidence/F83/wave-6a/` a `wave-8d/`. A leitura em português por um olho sai desta feature: o português segue fechado em produção até a chave da F81 (D-8, do MJRP), e a F81 tem a prova por idioma na TASK-09.
 - **TASK-32:** uma reconferência por juiz que não construiu para cada parte e a final, que passa (0 P0 · 0 P1 · 4 P2); o MJRP usou a migração na prévia `staging` e disse «1.publica».
 - **Segue aberta**, por decisões do MJRP: a emenda da constituição (§ Tipagem ainda diz que o site é JavaScript), as respostas D-1, D-7 e D-8, a aprovação da spec e do plano, e as caixas de documentação que dependem da emenda. Também a medição do ramo `wip/react-measurement-spike`, que nunca foi entregue (os números «a medir» da proposta), trabalho de agente.
+
+## [2026-12-01 10:44] review — UAT sweep: 26 open or fixing rows already fixed on main, set fixed with evidence
+
+**Branch:** claude/uat-sweep-2026-12-01
+
+Every UAT row still `open` (61) or `fixing` (13) was checked against `main` 760ed1b (production e3cdd9e): the code that answers it, the feature and commit that touched it, the tests run again today, and, where it shows without signing in, production in the built-in browser (only `/home`, which never signs in; the app screens sign every visitor in anonymously against the production Firebase, so they were not opened). Set `fixed (<feature>: <commit> · <evidence>)`: UAT-143, 240, 241, 242, 244, 245, 261, 262, 271, 274, 276, 281, 282, 283, 284, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 324. Evidence in `reports/evidence/uat-sweep-2026-12-01/`: two targeted test runs (`vitest-batch-1.txt`: 41 files, 565 passed; `vitest-batch-2.txt`: 11 of 12 files green), the production checks (`prod-checks.md`, two captures, CORS and `/country.json` read with GETs only). No OK do humano written; no product code changed.
+
+Found along the way, not fixed (not this task's scope): (1) CI on `main` is red because of one timing test, `test/models/inventoryFromSeries.test.js:217` (1034 ms against a limit of 1000 on the GitHub runner; it passes here) — `gh run view 46546941441 --log-failed`; (2) `test/shell/Language.test.tsx` fails 2 of 5 on this machine (the starting language is `pt` where the test expects `en`) and passes on CI — run `npx vitest run test/shell/Language.test.tsx` here to reproduce.
 
 ## [2026-12-01 10:43] step — F90 fechada: exportar pela tela das playlists guardadas, em `Done`
 **Branch:** wip/close-features-batch-1-2026-12-01

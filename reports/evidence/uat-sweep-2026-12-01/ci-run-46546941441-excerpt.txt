@@ -1,0 +1,7 @@
+gh run view 46546941441 --log (CI on main 79b6204, 2026-12-01 00:39 UTC), excerpt
+2026-12-01T00:41:37.2165613Z  ❯ test/models/inventoryFromSeries.test.js  (30 tests | 1 failed) 1071ms
+2026-12-01T00:41:37.2173147Z    ❯ test/models/inventoryFromSeries.test.js > which albums of the series go into the inventory > plans the 200 albums of 47 series against an inventory in well under a second
+2026-12-01T00:42:42.9351726Z  ✓ test/shell/Language.test.tsx  (5 tests) 830ms
+2026-12-01T00:44:10.5122736Z  FAIL  test/models/inventoryFromSeries.test.js > which albums of the series go into the inventory > plans the 200 albums of 47 series against an inventory in well under a second
+2026-12-01T00:44:10.5141662Z  ❯ test/models/inventoryFromSeries.test.js:217:22
+ ❯ test/models/inventoryFromSeries.test.js:217:22

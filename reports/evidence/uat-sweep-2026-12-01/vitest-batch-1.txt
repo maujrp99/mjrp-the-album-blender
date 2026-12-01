@@ -1,0 +1,704 @@
+
+ RUN  v1.6.1 /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1
+
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/services/spotify/SpotifyExport.test.js  (28 tests) 31ms
+ ✓ test/services/musickit/AppleMusicExport.test.js  (31 tests) 18ms
+ ✓ test/i18n/exportTexts.test.js  (15 tests) 78ms
+ ✓ test/i18n/inventoryTexts.test.js  (9 tests) 137ms
+ ✓ test/i18n/language.test.js  (18 tests) 124ms
+stderr | test/ui/SpotifyExportWindow.test.js > SpotifyExportWindow (F62) > after the export > in separate mode shows every playlist created with a link that opens it in Spotify (UAT-09)
+An update to SpotifyExportWindow inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | test/ui/SpotifyExportWindow.test.js > SpotifyExportWindow (F62) > after the export > does not make a link of an address that is not a web address
+An update to SpotifyExportWindow inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | test/ui/SpotifyExportWindow.test.js > SpotifyExportWindow (F62) > after the export > says when a playlist was already there and was not created again
+An update to SpotifyExportWindow inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | test/ui/SpotifyExportWindow.test.js > SpotifyExportWindow (F62) > after the export > asks to connect again, with the button, and says what was created and what was not
+An update to SpotifyExportWindow inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | test/ui/SpotifyExportWindow.test.js > SpotifyExportWindow (F62) > after the export > reports a rate limit with the time asked and offers to try again; trying again exports the same way
+An update to SpotifyExportWindow inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | test/ui/SpotifyExportWindow.test.js > SpotifyExportWindow (F62) > after the export > reports a rate limit with the time asked and offers to try again; trying again exports the same way
+An update to SpotifyExportWindow inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | test/ui/SpotifyExportWindow.test.js > SpotifyExportWindow (F62) > after the export > says which playlists got only part of their tracks and which had no track found
+An update to SpotifyExportWindow inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ test/screens/start/Start.lean.computer.test.js  (13 tests) 362ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/screens/start/Start.picker.test.js  (16 tests) 493ms
+stderr | test/screens/start/Start.phone.test.js > the Home on the phone (F79 over F76) > the name missing: «Create series» opens the sheet on the name, says so, and creates nothing
+An update to Dock inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ test/screens/start/homeSeries.test.js  (13 tests) 7ms
+stderr | test/screens/start/Start.phone.test.js > the Home on the phone (F79 over F76) > not saved: the bar says so in short, the albums stay, and the button becomes «Try again» (^home-create-failed)
+[HomeController] The series was not saved: Error: Failed to fetch
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/screens/start/Start.phone.test.js:143:65
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:11)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15)
+    at runFiles (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:958:5)
+    at startTests (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:967:3)
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:116:7
+    at withEnv (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:83:5)
+    at run (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/vitest/dist/chunks/runtime-runBaseTests.oAvMKtQC.js:105:3)
+    at runBaseTests (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/vitest/dist/vendor/base.Ybri3C14.js:30:3) {
+  code: 'unavailable'
+}
+
+ ✓ test/screens/start/Start.bulk.test.js  (9 tests) 719ms
+ ✓ test/screens/start/Start.phone.test.js  (8 tests) 712ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | test/screens/start/Start.texts.test.tsx > in Portuguese the screen speaks Portuguese > the pasted list: the label, the line, the foot, the button
+An update to Start inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Start inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Start inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Start inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/services/musickit/musicKitErrors.test.js  (27 tests) 9ms
+ ✓ test/screens/start/Start.test.tsx  (4 tests) 668ms
+ ✓ test/screens/start/Start.texts.test.tsx  (18 tests) 898ms
+ ✓ test/services/musickit/AppleMusicExport.recording.test.js  (30 tests | 1 skipped) 920ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/models/albumLoadState.test.js  (20 tests) 6ms
+ ✓ test/screens/start/Start.dock.test.js  (7 tests) 1126ms
+ ✓ test/screens/start/Start.create.test.js  (7 tests) 1121ms
+ ✓ test/i18n/publishedLayer.test.tsx  (9 tests) 59ms
+ ✓ test/screens/start/Start.lean.phone.test.js  (9 tests) 429ms
+ ✓ test/ui/SpotifyExportWindow.test.js  (27 tests) 2138ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/screens/start/Start.stage.test.js  (7 tests) 313ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/i18n/t.test.ts  (8 tests) 41ms
+ ✓ test/server/corsOrigin.test.js  (26 tests) 6ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/ui/albumWindow/AlbumWindow.failedSources.test.js  (7 tests) 223ms
+ ✓ test/services/musickit/MusicKitAuth.deadline.test.js  (8 tests) 43ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/i18n/askTexts.test.js  (7 tests) 25ms
+ ✓ test/splash/menu.test.js  (9 tests) 55ms
+ ✓ test/screens/start/outsideText.test.tsx  (3 tests) 394ms
+ ✓ test/splash/lang.test.js  (9 tests) 67ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/screens/start/homePaste.test.js  (6 tests) 5ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/i18n/dates.test.js  (5 tests) 136ms
+ ✓ test/screens/start/StagingArea.test.js  (5 tests) 7ms
+ ✓ test/services/musickit/MusicKitLibrary.folders.test.js  (4 tests) 11ms
+ ✓ test/screens/start/Start.searchTap.test.js  (4 tests) 198ms
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5402) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ test/architecture/exportsDoNotSpeak.test.js  (9 tests) 34ms
+ ✓ test/i18n/portugueseNames.test.js  (5 tests) 236ms
+ ✓ test/services/musickit/MusicKitAuth.connection.test.js  (5 tests) 5ms
+ ✓ test/i18n/exportWindowTexts.test.js  (11 tests) 4ms
+stderr | test/splash/splash.test.js > the page wired > marks the page as scripted, builds the bar and starts on the opening, side A
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:383:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:383:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the page wired > the pause icon shows, stops everything and says «Retomar o movimento»; the motion rests by itself
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:393:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:393:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the page wired > with reduced motion nothing moves and the pause icon is hidden
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:409:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/splash.test.js > the page wired > on the phone no story brings a record any more: the albums are the row at the end of the page (F96)
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:416:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:439:16)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:416:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/splash.test.js > the page wired > on the phone every album link is the caption's button: one class, same icon, name that says the album (UAT-285)
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:429:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:439:16)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:429:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/splash.test.js > the page wired > the button of a phone album follows the language (UAT-285)
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:452:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:439:16)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:452:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/splash.test.js > the page wired > the crate's caption says the album and the year, not the artist; its button still names the artist (UAT-290)
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:461:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:461:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the page wired > on a computer the CSS crate turns to the same diagonal as the 3D one; on the phone it does not (UAT-235)
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:517:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:517:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:520:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:439:16)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:520:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/splash.test.js > the page wired > the record a story lifts waits before it moves, and only it; back in the row it waits no more (UAT-353)
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:532:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:532:22
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the page wired > when a lifted cover comes down, the records that tip forward behind it wait and the cover does not; standing again they wait no more (UAT-354)
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:552:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:552:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the page wired > fictional albums on the phone carry their tag and no link
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:567:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:439:16)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:567:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/splash.test.js > the language and the account, wired (UAT-240, UAT-241) > a browser in English still opens the page in Portuguese; the switch changes it and remembers the choice
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:587:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:587:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the language and the account, wired (UAT-240, UAT-241) > a remembered English choice opens the page in English
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:602:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:602:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the language and the account, wired (UAT-240, UAT-241) > the caption and the pause label follow the language
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:608:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:608:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the language and the account, wired (UAT-240, UAT-241) > the caption of the front record follows the language, on the phone too
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:614:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:439:16)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:614:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+
+stderr | test/splash/splash.test.js > the language and the account, wired (UAT-240, UAT-241) > signed out (the default) the menu scrolls to the stories
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:621:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:621:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+stderr | test/splash/splash.test.js > the language and the account, wired (UAT-240, UAT-241) > signed in (an account in the browser) the page shows the menu and the «Criar» button; an item goes to its screen
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at embers (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:170:35)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:438:5)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:628:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17)
+    at runSuite (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:909:15) undefined
+Error: Not implemented: HTMLCanvasElement.prototype.getContext (without installing the canvas npm package)
+    at module.exports (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/browser/not-implemented.js:9:17)
+    at HTMLCanvasElementImpl.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/nodes/HTMLCanvasElement-impl.js:42:5)
+    at HTMLCanvasElement.getContext (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/jsdom/lib/jsdom/living/generated/HTMLCanvasElement.js:131:58)
+    at hasWebGL (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:161:50)
+    at load3d (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:384:83)
+    at Module.startSplash (/Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/public/splash/splash.js:453:22)
+    at /Users/maujrp/mjrp/projects/mjrp-the-album-blender/.claude/worktrees/agent-a4125b325cf53bff1/test/splash/splash.test.js:628:9
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:135:14
+    at file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:60:26
+    at runTest (file:///Users/maujrp/mjrp/projects/mjrp-the-album-blender/node_modules/@vitest/runner/dist/index.js:781:17) undefined
+
+ ✓ test/splash/splash.test.js  (37 tests) 3788ms
+ ✓ test/ui/PlaylistExportWindow.test.js  (32 tests) 3929ms
+ ✓ test/screens/start/Start.sameAsBefore.test.tsx  (41 tests) 5248ms
+
+ Test Files  41 passed (41)
+      Tests  565 passed | 1 skipped (566)
+   Start at  10:31:47
+   Duration  7.03s (transform 2.49s, setup 6.68s, collect 7.26s, tests 24.82s, environment 20.66s, prepare 2.58s)
+
