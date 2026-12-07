@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-07 09:17] step — UAT-360: o nome padrão do lote é só o nome da série
+
+Branch: fix/f90-batch-name-series-only
+
+O MJRP, 2026-12-07: «quick fix … o nome do lote precisa vir apenas com o nome da série do álbum, pode arrumar isso pls e já publicar na main». `defaultBatchName` (public/js/models/batchNaming.js) deixa de juntar a receita ou o título da playlist; `BlendingController._generateDefaultBatchName` passa só a série. Testes do nome e dos controladores e telas de playlists: 28 arquivos, 321 testes verdes; lint limpo. Um lote já salvo com o nome antigo não muda.
+
 ## [2026-12-01 12:02] decision — projeto em espera para economizar tokens
 
 Branch: main

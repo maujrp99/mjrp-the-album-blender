@@ -2,9 +2,9 @@
  * batchNaming - the default name of a new batch of playlists (UAT-229), and the spelling out of the
  * codes the recipes write in playlist titles (shared with the readable names of saved batches).
  *
- * The name says what the batch is: the series, then the playlist when the set is one playlist, or
- * the recipe when it is several («Trip Hop Vol.1 · Spotify Top 3 balanced»). It carries no date:
- * the saved batch already has one. With no series to name it, the stamped name of the local clock.
+ * The name is the series alone («Trip Hop Vol.1»): each playlist title already says the recipe, so
+ * repeating it in the batch name doubled it (UAT-360). It carries no date: the saved batch already
+ * has one. With no series to name it, the stamped name of the local clock.
  *
  * Pure: values in, a string out.
  */
@@ -18,8 +18,6 @@ export const NAME_CODES = Object.freeze([
     [/\bIntv\.?/gi, 'interleaved']
 ])
 
-const SEPARATOR = ' · '
-const BRACKET_TAG = /^\s*\[[^\]]*\]\s*/
 
 /** «SPFY Top 3 Bal.Intv.» → «Spotify Top 3 balanced». */
 export function spellOutCodes(text) {
@@ -36,12 +34,6 @@ export function stampedBatchName(now = new Date()) {
     return `TheAlbumBlender Playlist ${day} ${two(now.getHours())}:${two(now.getMinutes())}`
 }
 
-/** What follows the series: the one playlist's title, or the recipe's name without its «[TAG]». */
-function whatTheBatchIs(playlists, recipeName) {
-    if (playlists.length === 1) return spellOutCodes(decodeEntities(playlists[0].name || playlists[0].title || ''))
-    return String(recipeName || '').replace(BRACKET_TAG, '').trim()
-}
-
 /**
  * @param {Object} parts
  * @param {string} [parts.seriesName]
@@ -50,9 +42,8 @@ function whatTheBatchIs(playlists, recipeName) {
  * @param {Date} [parts.now]
  * @returns {string}
  */
-export function defaultBatchName({ seriesName = '', playlists = [], recipeName = '', now = new Date() } = {}) {
+export function defaultBatchName({ seriesName = '', now = new Date() } = {}) {
     const series = String(decodeEntities(String(seriesName || ''))).trim()
     if (!series) return stampedBatchName(now)
-    const what = whatTheBatchIs(playlists, recipeName)
-    return what ? `${series}${SEPARATOR}${what}` : series
+    return series
 }

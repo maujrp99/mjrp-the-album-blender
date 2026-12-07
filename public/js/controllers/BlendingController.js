@@ -87,7 +87,7 @@ class BlendingController {
         albumSeriesStore.setActiveSeries(seriesId)
         playlistsStore.setPlaylists(result.playlists, seriesId)
         this._enterCreateMode()
-        playlistsStore.setDefaultBatchName(this._generateDefaultBatchName(series, result.playlists, config))
+        playlistsStore.setDefaultBatchName(this._generateDefaultBatchName(series))
 
         console.log(`[BlendingController] Generated ${result.playlists.length} playlist(s) from ${load.albums.length} of ${load.result.total} albums`)
 
@@ -148,24 +148,20 @@ class BlendingController {
 
         // A set being edited keeps its name; a new one gets the default name of now
         if (!playlistsStore.isEditingExistingBatch()) {
-            playlistsStore.setDefaultBatchName(this._generateDefaultBatchName(series, result.playlists, config))
+            playlistsStore.setDefaultBatchName(this._generateDefaultBatchName(series))
         }
 
         return { playlists: result.playlists, albums: load.albums, stats: result.stats, load: load.result, notices: load.notices }
     }
 
     /**
-     * The default name of a new batch: the series, then the playlist (one) or the recipe (several),
-     * e.g. «Trip Hop Vol.1 · Spotify Top 3 balanced» (UAT-229). With no series, the stamped name of
-     * the local clock (UAT-225). models/batchNaming.js decides; this only gathers the parts.
+     * The default name of a new batch: the series alone, e.g. «Trip Hop Vol.1» (UAT-229, UAT-360: the
+     * playlist titles already name the recipe). With no series, the stamped name of the local clock
+     * (UAT-225). models/batchNaming.js decides.
      * @private
      */
-    _generateDefaultBatchName(series = null, playlists = [], config = {}) {
-        return defaultBatchName({
-            seriesName: series?.name,
-            playlists,
-            recipeName: playlistGenerationService.recipeName?.(config.algorithmId, config) || ''
-        })
+    _generateDefaultBatchName(series = null) {
+        return defaultBatchName({ seriesName: series?.name })
     }
 }
 
