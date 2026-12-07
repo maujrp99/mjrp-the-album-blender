@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-07 10:23] decision — o CLAUDE.md da raiz sai; o AGENTS.md é a única instrução
+
+Branch: main
+
+Pedido do MJRP pelo orquestrador do harness («avisa o album blender pra migrar o claude.md pro agents.md»), confirmado por ele aqui: «1. confirmo». O `CLAUDE.md` só dizia para ler o `AGENTS.md`; nada a migrar. Cópia de segurança antes de apagar.
+
 ## [2026-12-07 10:06] step — harness_root aponta para o caminho novo do harness
 
 Branch: main
