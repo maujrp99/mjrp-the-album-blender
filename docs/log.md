@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-07 09:44] decision — dispensa b3ec0b50d593 do MJRP (F385)
+
+Branch: main
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-merge-commit. Palavras dele: «MJRP: já publicar na main (UAT-360)». Usada no merge de `fix/f90-batch-name-series-only` (9463ab2).
+
 ## [2026-12-07 09:17] step — UAT-360: o nome padrão do lote é só o nome da série
 
 Branch: fix/f90-batch-name-series-only
