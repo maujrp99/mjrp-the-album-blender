@@ -2,7 +2,7 @@ mjrp_harness:
   version: "1.0"
   profile: code-app          # code-app | content | meta
   groupings: [release, sprint]   # F128: o histórico pelas sprints (ADR-0025 § 2)
-  harness_root: /Users/maujrp/mjrp/projects/mjrp-harness    # o harness de onde este projeto é atualizado (--refresh-kernel); o conform o procura aqui
+  harness_root: /Users/maujrp/mjrp/projects/mjrp-mauctus-harness    # o harness de onde este projeto é atualizado (--refresh-kernel); o conform o procura aqui
   # id_prefix: XX  # só projeto aninhado no repositório de outro (apps/<app>/): prefixo de resultado, épico, NFR e ADR (ADR-0020 D.3)
   process_level: standard     # minimal | standard | full
   context: lazy              # eager | lazy
