@@ -9,19 +9,19 @@ import { defaultBatchName, spellOutCodes } from '../../public/js/models/batchNam
 const at = new Date(2026, 10, 19, 23, 21)
 
 describe('the default batch name (UAT-229)', () => {
-    it('one playlist: the series and the playlist, codes spelt out', () => {
+    it('one playlist: the series alone, the playlist title already names the recipe (UAT-360)', () => {
         expect(defaultBatchName({ seriesName: 'Trip Hop Vol.1', playlists: [{ name: 'SPFY Top 3 Bal.Intv.' }], recipeName: 'Top Tracks by Spotify Popularity', now: at }))
-            .toBe('Trip Hop Vol.1 · Spotify Top 3 balanced')
+            .toBe('Trip Hop Vol.1')
     })
 
-    it('several playlists: the series and the recipe, without its bracket tag', () => {
+    it('several playlists: the series alone (UAT-360)', () => {
         expect(defaultBatchName({ seriesName: 'Trip Hop Vol.1', playlists: [{ name: 'Greatest Hits' }, { name: 'Deep Cuts Vol. 1' }], recipeName: "[MJRP] Zé's Balanced Playlists", now: at }))
-            .toBe("Trip Hop Vol.1 · Zé's Balanced Playlists")
+            .toBe('Trip Hop Vol.1')
     })
 
     it('reads a series name kept with HTML entities as text', () => {
         expect(defaultBatchName({ seriesName: 'Gilmour &amp; Plant', playlists: [{ name: 'BEA Top 5' }], now: at }))
-            .toBe('Gilmour & Plant · BestEverAlbums Top 5')
+            .toBe('Gilmour & Plant')
     })
 
     it('with nothing to say after the series, the series alone', () => {
