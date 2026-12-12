@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 14:41] step — conform: a estrutura de produto fecha as lacunas do Control Center
+
+Branch: wip/conform-harness-2026-12-12
+
+Conform (product-structure@15). Os Summary de F104, F105 e F106 ganharam o parágrafo «Como saber que funcionou», tirado dos requisitos do próprio spec (os specs não têm Success Criteria); UAT-324, UAT-344, UAT-360 e UAT-361 ganharam Como ver e Evidência com o que as próprias linhas já citavam; UAT-354 e UAT-355 declaram quem abriu (agente (juiz da UAT-353) e agente (verificador da F96): decidido pelo agente, revisável). check: product_structure_check verde, 68 avisos.
+
 ## [2026-12-12 14:40] step — conform: o Test plan nos plans abertos e a evidência de F93 e F98 apontam para arquivos que existem
 
 Branch: wip/conform-harness-2026-12-12
