@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 13:51] step — F100: o link do Painel cabe no teto de peso, remedido pela regra
+
+Branch: fix/f100-admin-link-weight
+
+A segunda publicação parou no teto de peso (nada foi ao ar), 239 B acima. A engrenagem nova saiu: o link usa o ícone `LayoutGrid` e o texto «Admin» que o rodapé já tinha (sem chave nova de texto). O que sobrou (a verificação ligada pelo app.js) foi remedido pela regra do `scripts/bundle-budget.json`: `publication-budget.mjs` mediu 208.810 B no script principal e 495.011 B na soma; tetos = medido + 150 (principal 208960, background 121724). Testes de ícones, do link, das URLs e dos scripts verdes; lint e tipos limpos.
+
 ## [2026-12-12 13:45] step — F100: o link do Painel escreve o endereço no código e a verificação é ligada pelo app.js
 
 Branch: fix/f100-admin-link-literal-href

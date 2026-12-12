@@ -16,7 +16,7 @@ const realCheck: AdminCheck = () => wiredCheck()
 
 export function useIsAdministrator(user: ShellUser | null, check: AdminCheck = realCheck): boolean {
     const [admin, setAdmin] = useState(false)
-    const who = isSignedIn(user) ? (user?.uid || user?.email || 'signed-in') : null
+    const who = isSignedIn(user) ? (user?.uid || user?.email) : null
     useEffect(() => {
         setAdmin(false)
         if (!who) return

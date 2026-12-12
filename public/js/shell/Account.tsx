@@ -99,7 +99,7 @@ function Panel({ open, user, signedIn, model, close, panel }: PanelProps) {
             <div className="top-panel__rule" />
             {admin ? (
                 <a id="panelAdminLink" href="/admin" className="top-panel__row" data-link="" onClick={close}>
-                    <Icon name="Settings" className="w-4 h-4" />{` ${t('shell.account.panel')}`}
+                    <Icon name="LayoutGrid" className="w-4 h-4" />{` ${t('shell.footer.admin')}`}
                 </a>
             ) : null}
             <button id="panelClearCache" type="button" className="top-panel__row" onClick={() => { close(); question.ask() }}>
