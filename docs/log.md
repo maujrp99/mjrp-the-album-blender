@@ -8890,3 +8890,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-12 13:51] decision — dispensa a9ac9f22abe9 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-merge-commit. Palavras dele: «inclua um link para o admin associado ao meu login. Pode aparecer qdo clica no perfil».
+
+## [2026-12-12 17:00] decision — dispensa 1220201c746e do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-merge-commit. Palavras dele: «1. sim, pls. 2. o do browser».
