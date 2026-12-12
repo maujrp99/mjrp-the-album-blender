@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 15:05] session — fecho da sessão de conform: a segunda rodada do doctor
+
+Branch: wip/conform-harness-2026-12-12
+
+Correções depois da segunda rodada do doctor: os wikilinks de UAT-14, 18 e 19 perderam o apelido (a barra escapada não resolvia); `sensors.admin_kit` declarado sem `when` (só o visual pode ser de etapa), vermelho por 2 achados de fronteira do harness; `Pending on Agent` e `Pending on Human` do ## Now carimbados e relidos contra o log. O sensor `test` reprovou com 1 teste na segunda rodada (a primeira passou): é o `Language.test.tsx`, instável, não perseguido.
+
+Session: claude-code:wip/conform-harness-2026-12-12 (agent-ac22bb4067cea7c52, subagente do orquestrador)
+
 ## [2026-12-12 14:53] session — fecho da sessão de conform
 
 Branch: wip/conform-harness-2026-12-12

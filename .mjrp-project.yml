@@ -112,9 +112,7 @@ mjrp_harness:
     requirements_graph_check: "python3 mjrp-scripts/requirements_graph_check.py ."
     hooks_map: "python3 mjrp-scripts/hooks_map_check.py ."
     board_states: "python3 mjrp-scripts/board_states_check.py ."           # process-sensors (2026-11-21): o grafo dos estados e o registro do board; o seed já rodou no checkout principal
-    admin_kit:                # CM-0167: o sensor herdado do kit do admin. Vermelho hoje por 2 achados (adminPanel.ts importa kit.css e required.css, que o react.ts do kit manda importar): conserto no harness; por isso só na etapa
-      cmd: "node test/admin-kit/check.mjs --ui public/js/ui/admin-kit --core shared/admin-kit --root test/admin-kit --project ."
-      when: pre-merge
+    admin_kit: "node test/admin-kit/check.mjs --ui public/js/ui/admin-kit --core shared/admin-kit --root test/admin-kit --project ."   # CM-0167: o sensor herdado do kit do admin. Vermelho hoje por 2 achados de fronteira (adminPanel.ts importa kit.css e required.css, que o react.ts do kit manda importar): conserto no harness
     visual:                   # F79 (Home) e F80 (página de entrada): referências visuais aprovadas em info-arch.md § Protótipos aprovados
       cmd: "node mjrp-scripts/visual_parity/run.mjs test/visual/visual.config.mjs"   # o kit do kernel; pela fila da máquina (machine_load.py run)
       config: test/visual/visual.config.mjs   # o config visual do projeto: as duas referências vivas, os cenários, as condições
