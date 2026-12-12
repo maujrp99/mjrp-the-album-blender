@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 13:31] decision — dispensas 78acc70f719b e ce9f14ff7da3 do MJRP (F385)
+
+Branch: main
+
+- Quebrado por ordem do MJRP: pre-merge-commit. Palavras dele: «inclua um link para o admin associado ao meu login. Pode aparecer qdo clica no perfil».
+- 78acc70f719b (13:21, pelo iPhone, com a passkey): a cópia antiga do `waiver.py` deste projeto não a reconhecia; a conferência pelo script do harness a gastou sem merge. O kernel foi atualizado (251af9f), como orientou o orquestrador do harness.
+- ce9f14ff7da3 (13:30, Touch ID no Mac): usada no merge de `fix/f100-admin-link-in-profile` (182d697).
+
 ## [2026-12-12 13:00] step — F100: o menu do perfil tem o link para o Painel, só para a conta de administrador
 
 Branch: fix/f100-admin-link-in-profile
