@@ -4,6 +4,26 @@
 
 
 
+## [2026-12-12 18:26] session — fecho do orquestrador: link do Admin, conform e info-arch no ar
+
+Branch: main
+
+**Resumo.** O link «Admin» (painel da conta e menu do celular, só para o administrador), o conform ao harness, o info-arch.md das 16 telas vivas e o idioma pelo navegador estão mesclados; a main 60500ec está publicada.
+
+**Decisões (do MJRP, hoje).**
+- Pedido pequeno, mudança pequena: um link numa tela não ganha módulo novo, ícone novo nem a suíte inteira antes de publicar («que 6800 testes, vc tá louco?»).
+- Publicar quando ele manda, pelo caminho rápido, a partir do checkout principal igual à main: `npx vite build && mkdir -p dist/js dist/css dist/assets && cp public/js/firebase-config.js dist/js/ && cp -R public/css/. dist/css/ && cp -R public/assets/. dist/assets/ && cp public/favicon.ico dist/ && firebase deploy --only hosting --project mjrp-playlist-generator --non-interactive`; conferir com `curl -s https://mjrp-playlist-generator.web.app/app.html | grep main-`.
+- Nada retroativo: sem protótipo, wireframe, inventário, teste ou juiz para o que já foi; o juiz de UX antes de «Pronto para construir» é opcional, mas sempre perguntado a ele.
+- O info-arch.md é o inventário das telas; nada de `UI-xx` à parte.
+- Sem escolha da pessoa, o idioma vem do navegador; o menu do celular tem o «Admin».
+- Aprovação por passkey vale para os portões da main; agora ele está fora do Mac: só passkey no iPhone.
+
+**Próxima sessão.** Nada em curso. Esperando dele: o `board_states` (selo em lote ou fecho de 29 features), a cor do projeto, o tipo de 3 relatórios de auditoria. Pequeno, do agente: tirar o «não conferido» resolvido do info-arch.md.
+
+**Dados.** Dispensas usadas hoje: ce9f14ff7da3, f11e08067cea, a9ac9f22abe9, 1220201c746e. Teto de peso: main 208960, background 121724.
+
+Session: claude-code:main (orquestrador, 9eab664e-fcb6-4526-b01c-c280b2bcc4a3)
+
 ## [2026-12-12 17:00] step — F81 e F100: o idioma vem do navegador, e o menu do celular tem o link «Admin»
 
 Branch: fix/f81-browser-language-and-phone-admin
