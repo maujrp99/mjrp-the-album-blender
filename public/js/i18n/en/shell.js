@@ -85,7 +85,6 @@ export const shell = {
     'shell.menu.seriesByGenre': 'Series by genre',
     'shell.menu.seriesByTrack': 'Series by track',
     'shell.menu.soon': 'Soon',
-    'shell.account.panel': 'Admin panel',
     'shell.menu.clearCache': 'Clear album cache',
     'shell.menu.signOut': 'Sign Out',
     'shell.menu.signIn': 'Sign In',
