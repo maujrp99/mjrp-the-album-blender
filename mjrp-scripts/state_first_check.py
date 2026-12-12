@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """state_first_check.py - «o estado primeiro» (F295, S-245, orchestrator rule 39): no write in a feature's worktree while its card is not «Em andamento».
 
 Born from an incident (ADR-0002 asks for one): the orchestrator delegated sessions without telling them to mark the state, and the board kept
@@ -49,6 +49,12 @@ def feature_worktree(path):
 
 SKETCH_FILE = re.compile(r"^(?:apps/[^/]+/)?docs/specs/features/(F\d+)-[^/]+/[^/]+\.md$", re.I)   # a markdown file directly in a feature's folder of the project (not any depth)
 STATUS_LINE = re.compile(r"^[ \t]*status[ \t]*:[ \t]*(\S.*?)[ \t]*$", re.M | re.I)
+HTML_COMMENT = re.compile(r"<!--.*?-->", re.S)
+
+
+def _statuses(text):
+    """Every `status:` value of the text, ignoring HTML comments (UAT-662: the spec template explains the status in a comment)."""
+    return STATUS_LINE.findall(HTML_COMMENT.sub("", text))
 CLOSED_TASK = re.compile(r"^[ \t]*(?:(?:[-*+]|\d+[.)])[ \t]*)?\[[xX]\]", re.M)
 
 
@@ -164,8 +170,8 @@ def _sketch_outside(top, rel, tool, ti):
                 tasks = (folder / "tasks.md").read_text(encoding="utf-8") if (folder / "tasks.md").is_file() else ""
             except (OSError, UnicodeDecodeError):
                 return None
-            st = STATUS_LINE.search(spec_text)
-            if not (st and st.group(1).strip("\"' ").lower() == "draft") or CLOSED_TASK.search(tasks):
+            st = _statuses(spec_text)
+            if not (st and st[0].strip("\"' ").lower() == "draft") or CLOSED_TASK.search(tasks):
                 return None
             return _sketch_extra(top, rel, tool, ti, item.upper(), folder, spec_text, current)
     return None
@@ -195,12 +201,12 @@ def is_sketch_write(top, path, tool, ti):
     if text is None:
         return None
     if spec_text is not None:
-        on_disk = STATUS_LINE.search(spec_text)
-        if not (on_disk and on_disk.group(1).strip("\"' ").lower() == "draft"):
+        on_disk = _statuses(spec_text)
+        if not (on_disk and on_disk[0].strip("\"' ").lower() == "draft"):
             return None
     if len(CLOSED_TASK.findall(text)) > len(CLOSED_TASK.findall(current)):
         return None
-    if any(st.strip("\"' ").lower() != "draft" for st in STATUS_LINE.findall(text)):
+    if any(st.strip("\"' ").lower() != "draft" for st in _statuses(text)):
         return None
     return hit.group(1).upper()
 
@@ -223,6 +229,10 @@ def refusal(top, branch, path=None, tool=None, ti=None):
                 if bm.edge(board.graph, state or board.graph.get("initial"), "in_progress")
                 else f"python3 mjrp-scripts/board_move.py next {item}")
         where = f"«{bm.label(board.graph, state)}»" if state else "sem registro no board"
+        if bm._tracking.enabled(top) and bm._tracking.orchestrator_problem(top):   # F397 (S-268): with the single writer on, the session cannot move the card - it asks the orchestrator
+            return (f"state-first: a {item} está {where}, e a regra 39 pede o card em «Em andamento» antes da primeira escrita. Com o escritor "
+                    f"único ligado (F397), quem move é o orquestrador: `python3 mjrp-scripts/tracking_report.py report {item} started "
+                    f"--text \"<o que esta sessão vai fazer>\"` e espere o apply dele.")
         return (f"state-first: a {item} está {where}, e a regra 39 pede o card em «Em andamento» antes da primeira escrita. "
                 f"Mova o card: {step} (ou `python3 mjrp-scripts/session_lease.py claim --feature {item}`).")
     return None

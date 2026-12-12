@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 session_close.py - the close of a page session, in the harness and in every child (F206, S-218).
 
@@ -44,6 +44,7 @@ import pathlib as _pl, sys as _sys  # noqa: E401  (F73 GV-06: this script's fold
 _sys.path[:0] = [d for d in [str(_pl.Path(__file__).resolve().parent)] if d not in _sys.path]
 import _boot  # noqa: F401,E402  (the scripts folder on sys.path, F73 R17)
 import _git  # noqa: E402
+import _tracking  # noqa: E402
 
 MARKS = Path(".mjrp") / "to-archive"      # in the MAIN checkout: rotating, owned by this script (structure_rules.json)
 MERGED = Path(".mjrp") / "merged-announced.json"   # in the MAIN checkout: the work branches already announced as merged (F245), rotating
@@ -165,6 +166,24 @@ def feature_done_on(root, trunk, branch):
     return False
 
 
+def single_writer(wt):
+    """F397 (S-268): the contract's `tracking_writer: on` - the page session writes no tracking, and its close is the `delivered` report."""
+    return _tracking.enabled(wt)
+
+
+def delivered_state(wt, branch):
+    """F397: (state, report) of the branch's `delivered` report against the worktree's HEAD - "applied" (the orchestrator applied it, for
+    this HEAD), "sent" (in the inbox, for this HEAD), "stale" (for an older commit), None (no report)."""
+    found = _tracking.delivered(wt, branch) if branch else None
+    if not found:
+        return None, None
+    box, rep = found
+    head = _git.run(wt, "rev-parse", "HEAD").out.strip()
+    if not head or rep.get("tip") != head:
+        return "stale", rep
+    return ("applied" if box == "done" else "sent"), rep
+
+
 def session_check(wt, session=None, base="main", branch=None):
     """F101 (S-186, REQ-03): may the integrator archive this page session? Five things, each said when it fails:
     the worktree clean; the branch in main or delivered; the closing entry (`Session:`, naming the branch - F198) in the owner project's log, not older than the
@@ -196,7 +215,7 @@ def session_check(wt, session=None, base="main", branch=None):
     else:
         item(True, f"o ramo {br} " + (f"está na {base}" if merged else "está entregue, à espera do integrador"))
         left = open_tasks(wt, br)
-        if BRANCH_FEATURE.match(br):  # a branch named after a feature answers for the marks of its tasks (F184)
+        if BRANCH_FEATURE.match(br) and not single_writer(wt):  # a branch named after a feature answers for the marks of its tasks (F184)
             item(not left, "as tasks da feature do ramo estão marcadas" if not left else
                  f"{len(left)} task(s) aberta(s) em {left[0][0]} ({', '.join(t for _, t in left[:4])}{' …' if len(left) > 4 else ''}): marque as feitas "
                  "(ou declare `waiting::` na que espera) - o board lê o ramo entregue sem marca como «0 / N»")
@@ -215,9 +234,19 @@ def session_check(wt, session=None, base="main", branch=None):
         if tip.code == 0 and tip.out.strip() != head.out.strip():
             item(False, f"HEAD destacado fora da ponta do ramo {branch}: o que se confere não é o trabalho da sessão")
     br_named = branch or br  # F313: a detached HEAD in a reused worktree still answers for the branch the app records for the session
-    entries = _closing_entries(wt, br_named, session)
+    single = single_writer(wt)
+    entries = [] if single else _closing_entries(wt, br_named, session)
     last = _last_work_commit(wt)
-    if not entries:
+    if single:  # F397: the close is the `delivered` report the orchestrator applied, not a log entry on the branch
+        state, rep = delivered_state(wt, br_named)
+        item(state == "applied", {
+            "applied": f"relato `delivered` aplicado pelo orquestrador ({rep and rep.get('id')})",
+            "sent": f"relato `delivered` na caixa de entrada ({rep and rep.get('id')}), à espera do `tracking_report.py apply` do orquestrador",
+            "stale": "o relato `delivered` é de um commit mais velho que o HEAD: mande outro, depois do trabalho",
+            None: f"nenhum relato `delivered` do ramo {br_named}: `python3 mjrp-scripts/tracking_report.py report <item> delivered --text "
+                  "\"<o resumo>\" --evidence \"<commit · comando → resultado>\"`"}[state])
+        owner = None
+    elif not entries:
         named = " ou ".join(f"`{k}`" for k in (br_named, session) if k) or "o ramo (HEAD destacado: passe `--session`)"
         item(False, f"nenhuma entrada de fechamento com `Session:` que nomeie {named}"
              + " no log do projeto dono (docs/log.md ou apps/<app>/docs/log.md): é o save context, `mjrp-saving-context`,"
@@ -240,6 +269,9 @@ def session_check(wt, session=None, base="main", branch=None):
     apps = {wt / "apps" / x.split("/")[1] for x in (ahead.out.splitlines() if ahead.code == 0 else []) if x.startswith("apps/") and x.count("/") >= 2}
     if owner is not None and owner != wt:
         apps.add(owner)
+    if single:
+        apps = set()                     # F397: every ## Now is the orchestrator's
+        lines.append("  · escritor único ligado (F397): o ## Now e as tasks são do orquestrador, na main; não são conferidos aqui")
     for app in sorted(a for a in apps if (a / "docs" / "log.md").is_file()):
         mem = app / "MEMORY.md"
         if not mem.is_file():
@@ -247,7 +279,7 @@ def session_check(wt, session=None, base="main", branch=None):
             continue
         behind = now_behind_log(app, now_section(mem.read_text(encoding="utf-8")))
         item(behind is None, f"o ## Now de {mem.relative_to(wt)} em dia" if behind is None else behind)
-    if not apps:
+    if not apps and not single:
         lines.append("  · o ramo não tocou app nenhum: o ## Now da raiz é do integrador, não é conferido aqui")
     lines.insert(0, f"session-check {wt.name}: " + ("pode arquivar" if not bad else f"{bad} pendência(s) - NÃO arquive"))
     return lines, 1 if bad else 0
@@ -454,7 +486,11 @@ def _branch(wt):
 def closing_state(wt, branch):
     """"claimed": the newest closing entry (`Session:` naming the branch) is not older than the last commit of work - the session declared
     it is done. "stale": an entry exists but a commit of work came after it (the session went back to work, or fixed a red close with a
-    commit and must write the entry again). None: no closing entry."""
+    commit and must write the entry again). None: no closing entry. F397: with the single writer on, the same three answers from the
+    branch's `delivered` report (for the HEAD: claimed; for an older commit: stale)."""
+    if single_writer(wt):
+        state, _rep = delivered_state(wt, branch)
+        return None if state is None else ("stale" if state == "stale" else "claimed")
     entries = _closing_entries(wt, branch)
     if not entries:
         return None
@@ -909,7 +945,7 @@ def _stop_hook(payload, home):
                   + "\n".join(missing or lines) + "\nResolva cada item e termine de novo; com tudo verde, a sessão recebe a ordem de se "
                   "arquivar, quando a spec da feature estiver em `Done`. " + REWRITE_ENTRY)
         return _block(reason), 0
-    if not feature_done(wt, branch):
+    if not single_writer(wt) and not feature_done(wt, branch):
         return "", 0                                   # F256: green, but the feature is not Done (the fast lane's retroactive step is still to do)
     import _safe
     try:

@@ -1,11 +1,11 @@
 ---
 title: Kernel do MJRP Harness
-summary: as 31 páginas do harness que este projeto carrega — o que os campos do VISION, a memória, o perfil e os sensores significam
+summary: as 32 páginas do harness que este projeto carrega — o que os campos do VISION, a memória, o perfil e os sensores significam
 ---
 
 ## Definition
 
-Cópia carimbada (versão **2026-11-30**, fonte `9f6c47b0d`) das páginas do MJRP Harness que governam como uma instância funciona. **Não se edita aqui**: edite no harness e rode `new_project.py --refresh-kernel`. O doctor (I5) avisa quando o carimbo envelhece.
+Cópia carimbada (versão **2026-12-12**, fonte `9a29520f9`) das páginas do MJRP Harness que governam como uma instância funciona. **Não se edita aqui**: edite no harness e rode `new_project.py --refresh-kernel`. O doctor (I5) avisa quando o carimbo envelhece.
 
 As páginas vêm achatadas nesta pasta; os grupos abaixo são os temas da fonte (no harness, `docs/wiki/kernel/<tema>/`).
 
@@ -58,11 +58,12 @@ As páginas vêm achatadas nesta pasta; os grupos abaixo são os temas da fonte 
 
 | Página | O que responde |
 |---|---|
-| [design-canon](design-canon.md) | as fontes elevadas que fundamentam UX, UI, conteúdo explicativo e copy de site no MJRP — organizadas em dez disciplinas com regras de ID estável que as skills citam em vez de recitar |
+| [design-canon](design-canon.md) | as fontes elevadas que fundamentam UX, UI, conteúdo explicativo, copy de site e comunicação escrita no MJRP — organizadas em onze disciplinas com regras de ID estável que as skills citam em vez de recitar |
 | [spreadsheet-standard](spreadsheet-standard.md) |  |
 | [palette-library](palette-library.md) | as paletas curadas com a identidade visual pessoal do MJRP (Light + Dark) — fonte única para qualquer skill que gere output visual (infográficos, dossiês, decks, site pessoal) |
 | [sketch-vs-prototype](sketch-vs-prototype.md) |  |
 | [design-round](design-round.md) |  |
+| [controls](controls.md) | o catálogo dos controles de tela que todo agente segue em todo site e app MJRP — linha reordenável, grupo recolhível, links de barra, botão de ícone, campos, checkbox, interruptor, segmentado, chips, abas de pasta, faixa de aviso e botões —, cada um com anatomia, tokens do Mauctus Glass, estados, teclado e a linha do Video Curator de onde veio |
 
 ### raiz do kernel
 

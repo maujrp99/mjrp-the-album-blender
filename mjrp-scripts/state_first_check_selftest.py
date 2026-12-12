@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """state_first_check_selftest.py - proves «o estado primeiro» (F295, orchestrator rule 39) on throwaway repositories in $TMPDIR, with the REAL PreToolUse hook and
 the REAL pre-commit: a write in a feature's linked worktree is refused while the card is not «Em andamento» (with the command that moves it) and passes
 once it is; an «Esperando…» card passes; the main checkout, a branch that carries no feature, a file outside a repository, a project with no board record and
@@ -80,6 +80,10 @@ def main():
         check("sketch: the plan of a Draft feature passes while the card is «Priorizada»", sk("Write", "plan.md", content="# Plan\n«a escrever: x»\n") == 0)
         check("sketch: the tasks (open) and an Edit of the story pass", sk("Write", "tasks.md", content="- [ ] TASK-01 x\n") == 0 and sk("Edit", "spec.md", old_string="# F77", new_string="# F77\n**A feature:** «a escrever»") == 0)
         check("sketch: a MultiEdit of the spec text passes", sk("MultiEdit", "spec.md", edits=[{"old_string": "# F77", "new_string": "# F77 b"}]) == 0)
+        # UAT-662: a `status:` line inside the template's HTML comment is not a status; only the real lines count
+        tpl = "---\nstatus: Draft\n---\n<!--\nstatus: In progress while the cycle runs; Done when every task is closed.\n-->\n# F77\n"
+        check("sketch: a spec whose template comment carries a status line passes", sk("Write", "spec.md", content=tpl) == 0)
+        check("sketch refused: a real status after the comment still counts", sk("Write", "spec.md", content=tpl + "status: Ready\n") == 2)
         check("sketch refused: a closed task", sk("Write", "tasks.md", content="- [x] TASK-01 x\n") == 2)
         check("sketch refused: the spec moving to In progress", sk("Edit", "spec.md", old_string="status: Draft", new_string="status: In progress") == 2)
         check("sketch refused: a Write whose text sets another status", sk("Write", "spec.md", content="---\nstatus: Ready\n---\n") == 2)

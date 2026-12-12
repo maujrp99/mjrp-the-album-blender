@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
   "about": "O registro dos artefatos do PDLC (F100, S-185): a fonte única. mjrp-scripts/artifact_map.py gera daqui a tabela da página docs/wiki/kernel/ways-of-working/pdlc-artifact-map.md e o diagrama design/diagrams/ways-of-working/2026-10-27-1124-pdlc-artifact-map.svg, e o Control Center o lê ao vivo no card «O ciclo de vida». Edite aqui, rode o gerador; --check cobra que o gerado bate, que created_by existe (uma skill, um script de mjrp-scripts/ ou MJRP), que todo tipo do report_types.json está numa linha e que todo arquivo de docs/specs/, design/ e reports/ casa com um padrão. Cada linha que o passo retroativo toca (retro always ou if) diz em retro_check como a máquina a confere (F101): mjrp-scripts/retro_step_check.py lê esse campo no pre-commit e no merge_train.py merge e recusa a feature da via rápida que vai a Done sem ela.",
   "version": 1,
   "stages": [
@@ -239,6 +239,26 @@
       "source": "[[pdlc-loops]] § 2.1 · `commit-msg` (`prototype_sync_check.py`) · W14",
       "patterns": [
         "design/wireframes/**"
+      ]
+    },
+    {
+      "id": "art-canon-check",
+      "name": "Checagem do cânone",
+      "what": "A lista do cânone de design respondida com evidência antes de a tela ser mostrada (design) ou de a task de tela fechar (build).",
+      "path": "<protótipo>.canon-check.md · reports/evidence/<TASK-ID>/canon-check-build.md",
+      "stage": "explore",
+      "created_by": [
+        "mjrp-designing-ui",
+        "mjrp-implementing-tasks"
+      ],
+      "note": "gerada e julgada pelo canon_check.py; um Não, um branco ou uma regra que falta recusa a entrega (decisão do MJRP, 2026-12-07)",
+      "standard": "uma por versão do protótipo, ao lado dele; uma por task de tela, na evidência",
+      "fast": "a de build, se a tela mudou",
+      "retro": "never",
+      "retro_text": "é a prova da rodada ou da task, não se reescreve depois",
+      "source": "decisão do MJRP 2026-12-07 · `canon_check.py`",
+      "patterns": [
+        "design/**/*.canon-check.md"
       ]
     },
     {
@@ -1074,6 +1094,27 @@
       ],
       "report_types": [
         "quality-review"
+      ]
+    },
+    {
+      "id": "art-test-coverage",
+      "name": "Cobertura de testes",
+      "what": "A suíte do projeto medida numa rodada: por categoria, o que os testes cobrem, quantos casos de cada tipo e quanto tempo cada linha leva; o orçamento da suíte fica no contrato.",
+      "path": "docs/specs/test-coverage.md",
+      "stage": "delivery",
+      "created_by": [
+        "mjrp-ensuring-quality",
+        "test_coverage.py"
+      ],
+      "note": "gerado de uma rodada medida, nunca à mão; a descrição de cada categoria em `docs/specs/test-coverage-notes.json`",
+      "standard": "quando a suíte muda e no fecho de uma entrega",
+      "fast": "igual, no fecho",
+      "retro": "never",
+      "retro_text": "não é texto retroativo: o gerador o reescreve da rodada, e o `test_coverage_check.py` avisa quando os testes mudaram depois dela",
+      "source": "o MJRP, 2026-12-01 08:44 e 08:50 · S-261 · F387",
+      "patterns": [
+        "docs/specs/test-coverage.md",
+        "docs/specs/test-coverage-notes.json"
       ]
     },
     {

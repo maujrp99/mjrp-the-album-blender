@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 merge_train.py - the tools of the integrator's train (F60, S-161): the mechanical parts of merging
 several branches into main, so that the integrator decides instead of retyping.
@@ -1298,6 +1298,24 @@ def _conflict_plan(paths, branch, dist=DIST_PATH, cwd=None):
     return plan
 
 
+def single_writer_reserve(a, cwd=None):
+    """F397 (S-268): with the contract's `tracking_writer: on`, an id is reserved only by the orchestrator (the main checkout on `main`;
+    the MJRP's waiver passes, rule nº 1), and every next-*-id reads `main` only - no branch carries tracking. Returns an exit code to stop
+    with (1 refused), or None to go on (`a.no_branches` set when the switch is on)."""
+    import _tracking
+    where = cwd or os.getcwd()
+    if not _tracking.enabled(where):
+        return None
+    a.no_branches = True
+    if a.reserve:
+        problem = _tracking.orchestrator_problem(where)
+        if problem and not _tracking.waived(where):
+            print(f"merge_train {a.cmd} --reserve recusado: com o escritor único ligado (F397), {problem}. Quem reserva o id é o orquestrador; "
+                  "a sessão relata (`tracking_report.py report <item> issue_found --text ...`) e recebe o id dele.", file=sys.stderr)
+            return 1
+    return None
+
+
 def retro_gate(branch, cwd=None):
     """F101 (S-186): the net for what escaped the commit. A fast-lane feature the branch takes to Done (closed in the branch, not in the
     base) without its retroactive step - the rows of the artifact registry, read from the base (main) - refuses the branch BEFORE the merge
@@ -1993,6 +2011,10 @@ def main(argv=None):
         if rep["renumbered"] and a.log:
             insert_log_entry(a.log, log_note_entry(rep["renumbered"], a.branch, refs))
         return 1 if rep["conflicts"] or rep["unresolved"] else 0
+    if a.cmd in ("next-uat-id", "next-item-id", "next-adr-id"):
+        verdict = single_writer_reserve(a)
+        if verdict is not None:
+            return verdict
     if a.cmd == "next-uat-id":
         uid, info = next_uat_id(path=a.path, reserve=a.reserve, branches=not a.no_branches)
         print(json.dumps({"id": uid, **info}, ensure_ascii=False) if a.json else uid)

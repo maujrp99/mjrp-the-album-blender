@@ -7,7 +7,7 @@ status: firme
 atualizado: 2026-11-01
 fontes: []
 ---
-<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 # Termos — o glossário
 
@@ -27,7 +27,7 @@ está na última seção, separado de propósito.
 | Termo | Definição |
 |---|---|
 | **Dogfooding** | O harness obedece às próprias regras: mantém a identidade e o histórico de sessão que manda todo projeto manter. |
-| **Fábrica de software** | **Metáfora**, não nome de nada (ADR-0004): serve para explicar o método a quem não é de software. O entorno chama-se MJRP Harness; o identificador pro cliente é o MJRP SaaS — ver a entrada própria abaixo. |
+| **Fábrica de software** | **Metáfora**, não nome de nada (ADR-0004): serve para explicar o método a quem não é de software. O entorno chama-se MAUCTUS Harness; o identificador pro cliente é o MJRP SaaS — ver a entrada própria abaixo. |
 | **Harness** | O **entorno do modelo** — as onze peças: loop de execução, ferramentas, guides, context engineering, memória, ambiente de execução, sensores, governança, guardrails, observabilidade e orquestração. Não é o modelo nem o prompt. |
 | **Harness engineering** (no mercado, 2026) | Nas fontes de mercado (Garage Labs, IBM), a disciplina que projeta **o sistema inteiro** em volta do modelo — sandbox, permissões, guardrails, observabilidade — e que encapsula a de loops. No MJRP essa camada se divide: o que o fornecedor entrega é a **Plataforma** (*system harness*); o que o MJRP constrói é o *user harness* (kernel, skills, sensores, contrato). Ver [[harness-concept]]. (2026-10-07 18:38) |
 | **Jaggedness** | A competência dos modelos é irregular — ótima numa tarefa, ruim na vizinha, sem aviso. Obriga a medir no próprio domínio. *(Karpathy)* |
@@ -223,7 +223,7 @@ está na última seção, separado de propósito.
 | **[Design patterns](design-patterns.md)** | A referência de **padrões de projeto** do harness: para cada padrão, o **problema** que ele resolve, o **sinal mínimo** que autoriza usá-lo, **quando não usar**, a forma **funcional** e a forma **OO**, o **teste S/N**, o **sensor** que já o confere e o **endereço** (onde o harness já o usa). |
 | **Distribuição de skills** | Uma skill do MJRP existe em **três lugares ao mesmo tempo**: a fonte em `mjrp-skills/`, o derivado em `dist/` que o `marketplace add` lê, e a **cópia instalada** na ferramenta que a usa. |
 | **[Documento de visão](vision-document.md)** | O documento que responde **por que este projeto existe e onde ele quer chegar**. |
-| **Dores recorrentes** | As quatro falhas recorrentes do desenvolvimento agêntico que o MJRP Harness existe para atacar: **perda de contexto e memória**, **inconsistência entre projetos**, **a tensão vibe × rigor** e **ausência de verificação independente**. |
+| **Dores recorrentes** | As quatro falhas recorrentes do desenvolvimento agêntico que o MAUCTUS Harness existe para atacar: **perda de contexto e memória**, **inconsistência entre projetos**, **a tensão vibe × rigor** e **ausência de verificação independente**. |
 | **[Executar uma nota de conformidade](conformance-notes.md)** | Uma **nota de migração** (`mjrp-scripts/migrations/CM-NNNN-*.md`, no projeto) é um passo de versão de um item do **catálogo canônico** (`mjrp-scripts/canonical_catalog.json`): diz o que o projeto precisa ter para ficar conforme, por quê, e os passos — cada um com a skill que o faz. |
 | **External locations** | A memória de **referência** (ADR-0008): fato durável sobre **onde algo está**, que o agente não descobre sozinho. |
 | **Ferramentas** | Tudo o que um agente ou uma pessoa pode **chamar para agir** — em três camadas (do produto, da construção, do agente) e três estados de operação, sendo que a ferramenta que só o humano opera é um gate não declarado. |
@@ -249,6 +249,7 @@ está na última seção, separado de propósito.
 | **[Product Discovery — do problema à decisão (Rapid × Full)](product-discovery.md)** | O **Enquadrar** é a etapa da Discovery ([[pdlc-loops]] §3) em que o responsável pelo produto (o PM), com o agente coach, transforma o que o Explorar mostrou numa decisão: o problema que vale resolver, o resultado que se quer mover e como medi-lo, os quatro riscos do produto convertidos em testes, a premissa mais arriscada e o desenho do teste dela — e então **matar, iterar ou avançar**. |
 | **Regras de orquestração** | O log das regras do **agente orquestrador**: a sessão que integra na `main`, abre as sessões de cada item e mantém o board andando. |
 | **Revisão de essencialidade — o que o harness mantém** | A revisão em que o MJRP decidiu que **o harness entra no próprio SDD**: ganha `docs/specs/prd.md` escrito do zero, o `ROADMAP.md` é reescrito do zero a partir do que o `VISION.md` promete, e o `BACKLOG.md` é arquivado — seu papel de intake passa ao PRD (Epic *Enhancements*), a numeração recomeça do zero. |
+| **Sincronia diária da cobertura de testes** | A **sincronia diária da cobertura de testes** leva o arquivo de cobertura de cada projeto (`docs/specs/test-coverage.md`, gerado de uma rodada medida pelo `test_coverage.py`) à aba do projeto na planilha `mjrp-projects-test-coverage` do claude.ai (https://claude.ai/artifact/2uR7578nWkkpYTpttiayUz). |
 | **Skill standard** | A **skill** is a written procedure the agent (LLM/code) loads when the task calls for it — explicit procedural memory ([[terms]]). |
 | **Skills map** | O **mapa das skills** diz, para cada skill da fábrica (`mjrp-skills/mjrp-sw-factory/`), **onde ela atua** no PDLC em loops ([[pdlc-loops]]) e **com que papel**: orquestra, produz, julga, corrige ou registra. |
 | **[Spec Kit e SpecKit — o SDD do MJRP](spec-kit.md)** | **SpecKit** é a adaptação do MJRP ao Spec Kit do GitHub: os **9 documentos vivos** de `docs/specs/` — a cadeia `prd → spec → plan → tasks → uat`, em que cada um deriva do anterior (os requisitos são nós, um arquivo cada, e o PRD é o mapa deles; spec, plan e tasks moram na pasta de cada feature), mais o contexto durável que a cadeia consulta, `constitution`, `arch`, `data-model` e `design-system`. |

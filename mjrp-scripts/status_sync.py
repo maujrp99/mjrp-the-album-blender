@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 status_sync.py - each status has ONE source; what derives from it is written in the same commit (F67, S-168).
 
@@ -509,6 +509,16 @@ def post_commit(top):
     return 0
 
 
+def branch_commit_under_single_writer(root):
+    """F397 (S-268): with the contract's `tracking_writer: on`, a commit outside `main` of the main checkout carries no tracking, so no
+    derived status is written into it (nor aligned after it); on `main` of the main checkout, as before. Off: False."""
+    try:
+        import _tracking
+    except ImportError:
+        return False
+    return _tracking.enabled(root) and _tracking.place_problem(root) is not None
+
+
 def main(argv):
     args = [a for a in argv if not a.startswith("--")]
     root = Path(args[0] if args else ".").resolve()
@@ -516,6 +526,8 @@ def main(argv):
         rules = json.loads(RULES.read_text(encoding="utf-8"))
         if "derivation" not in rules:
             raise NotEvaluable(f"{RULES.name} não declara `derivation`")
+        if ("--post-commit" in argv or "--staged" in argv) and branch_commit_under_single_writer(root):
+            return 0                                   # F397: on a branch nothing is written; the orchestrator derives on main
         if "--post-commit" in argv:
             return post_commit(root)
         if "--touched-projects" in argv:

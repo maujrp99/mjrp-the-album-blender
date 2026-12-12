@@ -1,4 +1,4 @@
-<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # PRINCIPLES — as regras que regulam a ação no MJRP
 
 > Princípio é **a regra que regula a ação e serve de base ao método**; visão é para onde se vai;
@@ -182,7 +182,7 @@ harness, e são quatro condições que fazem algo ser um:
 
 A `constitution.md` de um projeto **não reescreve** nada deste arquivo. Ela faz três coisas, e só:
 
-1. **Declara a herança** — *"Este projeto segue o `PRINCIPLES.md` do MJRP Harness, versão X."*
+1. **Declara a herança** — *"Este projeto segue o `PRINCIPLES.md` do MAUCTUS Harness, versão X."*
 2. **Acrescenta o que é dele** — os padrões proibidos da stack (*"sem `any`"*, *"Composition API
    only"*), o limite de tamanho que a linguagem pede, a referência de comportamento (*"quando
    ambíguo, o V0 é a spec"*).

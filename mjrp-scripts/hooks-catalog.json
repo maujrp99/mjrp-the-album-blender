@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
  "version": 1,
  "about": "O mapa dos hooks (F291, S-245): por hook, o que recusa, avisa, informa ou grava, e a regra do orquestrador que ele garante. O que é verdade sobre o hook (evento, matcher, script, onde roda) é lido do disco por hooks_map.py; aqui só entra o que o disco não diz. Chave: `agent:<script> <arg>` ou `git:<hook>`. O filho pode somar `hooks-catalog.local.json`.",
  "rule_guards": {
@@ -224,6 +224,11 @@
     37,
     44
    ]
+  },
+  "agent:tracking_writer_check.py guard": {
+   "kind": "refuses",
+   "does": "Antes de um Write, Edit, MultiEdit ou NotebookEdit: com a chave `tracking_writer: on` no contrato do checkout principal, recusa a escrita de tracking (a pasta da feature, a uat.md, a priority.md, o log, o MEMORY.md) fora da `main` do checkout principal ou por uma sessão que não é a orquestradora registrada, e dá o relato e a dispensa do MJRP; desligada, passa tudo. O pre-commit (`tracking_writer_check.py check`) é a rede da escrita feita por shell.",
+   "rules": []
   },
   "agent:state_first_guard.py": {
    "kind": "refuses",

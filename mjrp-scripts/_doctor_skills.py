@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _doctor_skills.py - the doctor's checks of the skills: installed against source (C1), the size of the descriptions
 (W1), the boundary skills that age (W5) and the Cowork marker (W8).
@@ -40,7 +40,7 @@ def c1_conformance(root, cfg, rep):
         # that always shows teaches to ignore it. It is a note; «source not found» below is the real «could not compare».
         rep.note("C1", "nenhuma skill instalada nesta instância (as skills vêm pelo plugin) — nada instalado a comparar com a fonte")
         return
-    src_root = Path(os.path.expanduser(str(cfg.get("harness_root") or cfg.get("source") or "~/mjrp/projects/mjrp-harness")))
+    src_root = Path(os.path.expanduser(str(cfg.get("harness_root") or cfg.get("source") or "~/mjrp/projects/mjrp-mauctus-harness")))
     if not (src_root / "mjrp-skills").is_dir():
         # F73 R3 (the MJRP, 2026-10-25 17:01): a missing source is the ENVIRONMENT (a child without the harness at hand, the bridge,
         # the Cowork), declared here as a note; the exit 2 of the doctor is for a check that should have run and did not.

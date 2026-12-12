@@ -1,4 +1,4 @@
-<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # Esboço vs. protótipo — desenhar para descobrir
 
 > Kernel · página conceitual · criada 2026-09-21 19:00 · atualizada 2026-10-09 · fonte: Buxton, *Sketching User Experiences* (2007)
@@ -41,7 +41,7 @@ Fontes que convergem: Knapp, *Sprint* (sketch → decide → prototype → test)
 
 ## Do protótipo ao produto — o mapeamento reverso
 
-O processo de construção de produto do MJRP Harness é **visual primeiro**: a partir da ideia e do
+O processo de construção de produto do MAUCTUS Harness é **visual primeiro**: a partir da ideia e do
 propósito, chega-se rapidamente a uma representação visual, que o responsável pelo produto avalia
 antes de qualquer especificação. O Explorar cobre essa ida — ver antes de definir. O
 **mapeamento reverso** cobre a volta: aprovado o protótipo, tudo o que está nele é mapeado para que

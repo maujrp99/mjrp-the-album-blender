@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 board_move.py - the one way a work item changes state on the board (F275, UAT-592): it checks the passage on the single graph
 (`board_states.json`) and records it; the board draws only what this recorded (the Jira principle: the state changes by an
@@ -25,6 +25,8 @@ Who makes a passage is the edge's `actor`: `agent` (any session; the MJRP too), 
 only with his words in `--order`, as the master rule asks) and `signed` (only the commit with his stamp, `Human-prioritized:`,
 `Human-accepted:` or `Human-reopened:`, through `stamped`; an agent never). A passage the graph lacks is refused, and the refusal
 names the passages the item may take and who makes each - never a refusal with no way out.
+F397 (S-268): with the contract's `tracking_writer: on`, `move` and `stage` are the orchestrator's only (the main checkout on `main`,
+the registered session; the MJRP's waiver passes), the agent passages are recorded as `orchestrator`, and `committed` acts only on `main`.
 
 Where the record lives: `<main checkout>/<project>/.mjrp/board.jsonl` (ignored by git, carried by the daily backup; `MJRP_BOARD_DIR`
 overrides), one JSON line per passage (`v: 1`), appended under a lock; every worktree of a repository writes to the main checkout's
@@ -49,6 +51,7 @@ _sys.path[:0] = [d for d in [str(_pl.Path(__file__).resolve().parent)] if d not 
 import _boot  # noqa: F401, E402
 import _clock  # noqa: E402
 import _fm  # noqa: E402
+import _tracking  # noqa: E402
 
 BOARD_MOVE_API = 1
 GRAPH = Path(__file__).resolve().parent / "board_states.json"
@@ -61,6 +64,27 @@ RECORD_FORMAT = 1  # the `v` of each line: a reader that meets a newer one says 
 STAMP_FRESH_SECONDS = 600   # the post-commit runs at once; an older stamped commit replayed by hand never moves the board
 DECIDED = ("accepted", "reopened")  # the MJRP's decisions recorded even off the graph (the sensor names the missing passage)
 ACTORS = ("agent", "order", "signed")
+
+
+def recorded_actor(actor, order, top):
+    """The actor a passage is recorded with: `signed`, `order` with his words, else `actor` - and, with the single writer on (F397,
+    `board_states.json -> tracking_writer`), an agent passage is the orchestrator's."""
+    if actor == "signed":
+        return "signed"
+    if order.strip():
+        return "order"
+    return "orchestrator" if actor == "agent" and _tracking.enabled(top) else actor
+
+
+def writer_problem(root, session=None):
+    """F397 (S-268): with the switch on, None only for the orchestrator (the main checkout on `main`, the registered session) or under the
+    MJRP's waiver of `tracking-writer` (rule nº 1); else why not. Off: None."""
+    if not _tracking.enabled(root):
+        return None
+    problem = _tracking.orchestrator_problem(root, session)
+    if problem and _tracking.waived(root):
+        return None
+    return problem
 
 
 class NotEvaluable(Exception):
@@ -277,7 +301,7 @@ class Board:
             raise Refused(f"{item} → «{label(self.graph, to)}»: o fecho pela reconferência precisa do `closed_by:` na spec, e a regra de "
                           f"fecho do kernel (`feature_closure.py`) o aceita; sem ele, a feature vai a «Pronto para UAT», para o MJRP")
         event = {"v": RECORD_FORMAT, "at": _clock.iso(), "item": item, "project": self.rel, "from": frm, "to": to,
-                 "actor": "signed" if actor == "signed" else ("order" if order.strip() else actor),
+                 "actor": recorded_actor(actor, order, self.top),
                  "by": by or os.environ.get("CLAUDE_SESSION_ID") or "?", "why": why}
         if order.strip():
             event["order"] = order.strip()
@@ -442,6 +466,19 @@ def step(root, item, targets, why, by=None):
     return out
 
 
+def importers_walk(root, feature, targets, why, by=None):
+    """UAT-613: each story the feature imports goes along the stage edges (`targets`), the feature being the evidence."""
+    top = top_of(root)
+    try:
+        rel = project_of(top, feature)
+    except NotEvaluable:
+        return []
+    out = []
+    for story in imports_of(top, rel, feature):
+        out += stage_walk(root, story, targets, why, by=by, evidence=feature)
+    return out
+
+
 def on_claim(root, feature, session=None):
     """A session reserves a feature (`session_lease.py claim`): it is «Em andamento» from that moment, with no commit.
     Also the start of every session (F298): a resumed session takes back the card that waited for the MJRP or another agent."""
@@ -451,12 +488,13 @@ def on_claim(root, feature, session=None):
     except NotEvaluable:
         pass
     if board_state in ("in_progress", "evaluating", "awaiting_merge"):
-        return []
+        return importers_walk(root, feature, ["execute_verify"], "a feature que a importa está em andamento", by=session)
     if board_state in (None, "prep"):
         why_not = outside_priority_refusal(root, feature)
         if why_not:
             return [f"[board_move] {feature}: não passa a «Em andamento»: {why_not}"]
-    return step(root, feature, ["in_progress"], "a sessão reservou a feature", by=session)
+    out = step(root, feature, ["in_progress"], "a sessão reservou a feature", by=session)
+    return out + importers_walk(root, feature, ["execute_verify"], "a feature que a importa começou (a reserva)", by=session)
 
 
 OPEN_ISSUE = ("open", "fixing", "reopened")  # the statuses of a `uat.md` row that is still to be fixed
@@ -571,6 +609,7 @@ def on_merged(root, branch):
         out += step(root, fid, at_work_first(root, fid, ["awaiting_merge", target]), f"o trem juntou {branch} na `main`",
                     by="merge_train")
         out += stage_walk(root, fid, [*FEATURE_STAGES, "homologation"], f"o trem juntou {branch} na `main`", by="merge_train")
+        out += importers_walk(root, fid, ["execute_verify", "homologation"], f"o trem juntou {branch} na `main`", by="merge_train")
     try:
         out += on_closure(top)
     except Exception as exc:  # noqa: BLE001 - the passages already recorded are still reported
@@ -717,9 +756,35 @@ def evidence_holds(board, item, kind, evidence, order, since=0):
     if kind == "first_task" and folder:
         text = at_head(board, f"{prefix}{FEATURES}/{folder}/tasks.md") or ""
         return re.search(r"^[-*]\s+\[[xX]\]\s+(?:\*\*)?TASK-\d", text, re.M) is not None
+    if kind == "importer_started":  # UAT-613: the feature that imports the story is at work (`evidence` is the feature's id)
+        return item.startswith("S-") and importer_holds(top, rel, evidence, item) and Board(top, rel).state(evidence) not in NOT_AT_WORK
+    if kind == "merged" and item.startswith("S-"):  # UAT-613: the feature that imports the story reached `main` `Done`
+        return importer_holds(top, rel, evidence, item) and merged_done(top, rel, evidence)
     if kind == "merged" and folder:
         return spec_status(show_at(top, "main", f"{prefix}{FEATURES}/{folder}/spec.md")) in ("done", "accepted")
     return False
+
+
+def imports_of(top, rel, fid):
+    """The story ids a feature's spec imports (`imports:` of the frontmatter, at the working tree)."""
+    folder = features_of(top, rel).get(fid)
+    if not folder:
+        return []
+    try:
+        fields = _fm.parse((Path(top) / rel / FEATURES / folder / "spec.md").read_text(encoding="utf-8")) or {}
+    except OSError:
+        return []
+    return [i for i in listed(fields.get("imports")) if i.startswith("S-")]
+
+
+def importer_holds(top, rel, fid, story):
+    return bool(re.fullmatch(r"F\d{2,}", fid or "")) and story in imports_of(top, rel, fid)
+
+
+def merged_done(top, rel, fid):
+    prefix = "" if rel == "." else rel + "/"
+    folder = features_of(top, rel).get(fid)
+    return bool(folder) and spec_status(show_at(top, "main", f"{prefix}{FEATURES}/{folder}/spec.md")) in ("done", "accepted")
 
 
 def stage_of(board, item):
@@ -755,7 +820,7 @@ def move_stage(board, item, to, actor="agent", by=None, why="", order="", eviden
             raise Refused(f"{item} → «{stage_label(graph, to)}» pede a evidência ({' ou '.join(kinds)}): aponte-a com `--evidence "
                           f"<commit ou caminho>` (ou as palavras do MJRP em `--order`)")
     event = {"v": RECORD_FORMAT, "dim": "stage", "at": _clock.iso(), "ts": int(time.time()), "item": item, "project": board.rel, "from": frm, "to": to,
-             "actor": "signed" if actor == "signed" else ("order" if order.strip() else actor),
+             "actor": recorded_actor(actor, order, board.top),
              "by": by or os.environ.get("CLAUDE_SESSION_ID") or "?", "why": why}
     if evidence and re.fullmatch(r"[0-9a-f]{7,40}", evidence):
         evidence = (run_git(board.top, "rev-parse", "--verify", "--quiet", f"{evidence}^{{commit}}") or evidence).strip()
@@ -798,6 +863,9 @@ def on_commit(root, commit="HEAD"):
     out = []
     for fid in feats:
         out += stage_walk(top, fid, FEATURE_STAGES, f"o commit {commit[:9] if commit != 'HEAD' else 'HEAD'} fechou a etapa")
+    started = sorted({m.group(1) for p in changed if (m := re.search(r"/features/(F\d{2,})-[^/]+/", p))})
+    for fid in started:  # UAT-613: a commit of a feature at work starts the stories it imports
+        out += importers_walk(top, fid, ["execute_verify"], "o commit da feature que a importa")
     return out
 
 
@@ -1168,7 +1236,15 @@ def graphs(root, check=False, graph=None):
 
 
 # ---- the commands -----------------------------------------------------------------------------------------------
+def _single_writer(args):
+    problem = writer_problem(args.root, args.session)
+    if problem:
+        raise Refused(f"{args.item}: com a regra do escritor único (F397) {problem}. A sessão relata e o orquestrador grava: "
+                      f"`python3 mjrp-scripts/tracking_report.py report {args.item} <tipo> --text \"...\"`")
+
+
 def cmd_move(args):
+    _single_writer(args)
     board = Board(args.root, args.project, args.item)
     got = board.move(args.item, args.state, by=args.session, why=args.why or "", order=args.order or "")
     if got is None:
@@ -1229,6 +1305,7 @@ def cmd_seed_moves(args):
 
 
 def cmd_stage(args):
+    _single_writer(args)
     board = Board(args.root, args.project, args.item)
     got = move_stage(board, args.item, args.stage, by=args.session, why=args.why or "", order=args.order or "", evidence=args.evidence or "")
     print(f"[board_move] {args.item}: " + (f"etapa «{stage_label(board.graph, got['from'])}» → «{stage_label(board.graph, got['to'])}» gravada"
@@ -1254,7 +1331,10 @@ def merge_commit_branch(top, commit="HEAD"):
 
 def cmd_committed(args):
     """The post-commit: the MJRP's stamp, the stage the commit closed, the closing it put on `main` (UAT-610), and the merge the integrator closed by hand (UAT-606: `git commit`
-    after a conflict runs no `post-merge`; the train's own merge runs `on_merged` itself, and both are idempotent)."""
+    after a conflict runs no `post-merge`; the train's own merge runs `on_merged` itself, and both are idempotent).
+    F397: with the single writer on, only a commit on `main` of the main checkout moves the board; a branch commit moves nothing."""
+    if _tracking.enabled(args.root) and _tracking.place_problem(args.root):
+        return 0
     try:
         merged = merge_commit_branch(top_of(args.root), args.commit)
     except NotEvaluable:

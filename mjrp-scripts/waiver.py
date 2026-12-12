@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 waiver.py - the MJRP's waiver (F385, CC-ADR-0070): his order to break a rule, proven by his Touch ID, lets ONE action through ONE gate.
 
@@ -12,7 +12,17 @@ waiver.py - the MJRP's waiver (F385, CC-ADR-0070): his order to break a rule, pr
                  «quebrado por ordem do MJRP (dispensa <id>)»), 1 none.
   watch          the watcher (a LaunchAgent in his session, installed by ops/install-service.sh): it puts the Touch ID dialog up by itself
                  for each pending request, once, oldest first (UAT-654). The finger is still the only thing that writes a waiver.
-  status         the open waivers and requests.
+                 It also reads the iPhone's answers (`adopt_passkey`).
+  The iPhone (UAT-658, CC-ADR-0071): `request` also opens a card of kind `waiver` in «Aprovar de longe», with the same sentence the Touch ID
+                 dialog shows, and tells the agent to send him the link by the Claude app's notification. His Face ID there leaves a record the
+                 server checked; this script checks it again with `passkey-verify` before it counts. Whichever comes first, the Mac or the
+                 iPhone, is the waiver; the other closes (one `granted/<id>.json`, claimed with O_EXCL: one waiver, one nonce per gate).
+                 Only the watcher reads the iPhone's answer, never a gate. F388 (CC-ADR-0072): the passkey waives what the Touch ID waives,
+                 every gate, the main, the merge and the push included. The one exception (CC-ADR-0072 § 4): a passkey never changes
+                 its own list (`apps/control-center/ops/passkeys/`), so it does not give a command that names the list or switches every
+                 hook off (the main's valve, `core.hooksPath`), nor a commit, merge or move of a ref that changes the list
+                 (`touches_passkey_list`). The same act by the gate's own waiver (reference-transaction, by repository) goes.
+  status        the open waivers and requests.
   keygen         creates the Secure Enclave key once and prints the public key the MJRP commits at
                  `main:apps/control-center/ops/waiver/public-key.txt` of the harness (his commit, his stamp).
 
@@ -29,9 +39,11 @@ import json
 import os
 import re
 import secrets
+import socket
 import subprocess
 import sys
 import time
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -40,7 +52,8 @@ sys.path[:0] = [d for d in [str(Path(__file__).resolve().parent)] if d not in sy
 import _p256  # noqa: E402
 import _passkey  # noqa: E402
 
-VALID_SECONDS = 10 * 60
+VALID_SECONDS = 30 * 60                              # UAT-660: a request and a waiver last 30 minutes (the card's and the signature's too)
+EXPIRED_KEPT_SECONDS = 24 * 3600                     # how long `wait` and the page still know a request that lapsed
 PUBLIC_KEY_PATH = "apps/control-center/ops/waiver/public-key.txt"
 SIGNER_SOURCE = "apps/control-center/ops/presence/waiver_sign.swift"
 MAX_COMMAND = 400                                    # the dialog shows the whole command: a longer one is not waived
@@ -51,6 +64,16 @@ MAX_DIALOGS_PER_HOUR = 6                             # what the watcher shows, w
 MAX_WHY = 200                                        # his words in the dialog: short, one line
 FUTURE_SLACK = 60                                    # an `asked` further ahead than this is never shown
 REQUEST_ID = re.compile(r"^[0-9a-f]{12}$")
+PASSKEY_KIND = "waiver"                              # the kind of the remote approval (CC-ADR-0071)
+PASSKEY_PROJECT = _passkey.HARNESS_PROJECT           # the waivers are the account's: their card is the harness's, in a child too
+# F388 (CC-ADR-0072): the passkey waives what the Touch ID waives, the main included. Its one exception (§ 4): enrolling or revoking a passkey
+# stays on the Mac, so a passkey waiver never changes the key list, nor gives a command that names it or switches every hook off (past it,
+# nothing holds the exception). Compared folded (`fold`): this disk reads `OPS/Passkeys` as `ops/passkeys`.
+PASSKEY_LIST_DIR = _passkey.LIST_PATH.rsplit("/", 1)[0] + "/"     # apps/control-center/ops/passkeys/
+PASSKEY_ONLY_ON_MAC_WORDS = ("ops/passkeys", "main_ref_override", "hookspath")
+BRANCH_REF = re.compile(r"refs/heads/[A-Za-z0-9._/-]{1,200}")
+HEAD_SHA = re.compile(r"(?:[0-9a-f]{40}|[0-9a-f]{64})?")
+CONTROL = re.compile("[\x00-\x1f\x7f-\x9f  ‎‏‪-‮⁦-⁩]")  # C0, DEL, C1, line separators, direction marks
 
 # every gate a waiver can name, with the words the Touch ID dialog shows him
 GATES = {
@@ -64,6 +87,8 @@ GATES = {
     "commit-msg": "a trava da mensagem de commit (commit-msg)",
     "pre-merge-commit": "a trava do merge (pre-merge-commit)",
     "reference-transaction": "a trava da main (reference-transaction)",
+    "stop": "a trava do fim de turno (stop_gate)",
+    "tracking-writer": "a trava do escritor único do tracking (tracking_writer_check)",
 }
 # `--gate commit` is the three a commit meets on its way to a branch: what `--no-verify` used to skip, plus the main's own
 GATE_SETS = {"commit": ["pre-commit", "commit-msg", "reference-transaction"],
@@ -100,6 +125,21 @@ def _read_json(path):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+
+
+def _claim(path, data):
+    """Writes `path` only if it is not there (the first proof wins): True when this call wrote it."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".{os.getpid()}.claim")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.chmod(tmp, 0o600)
+    try:
+        os.link(tmp, path)
+        return True
+    except FileExistsError:
+        return False
+    finally:
+        tmp.unlink(missing_ok=True)
 
 
 def now_text():
@@ -149,6 +189,36 @@ def scope_problem(scope):
     return None
 
 
+def why_problem(why):
+    why = str(why)
+    if not why.strip():
+        return "o pedido leva as palavras do MJRP (--why)"
+    if len(why.strip()) > MAX_WHY or CONTROL.search(why):
+        return f"o --why leva até {MAX_WHY} caracteres, numa linha só, sem caracteres de controle nem marcas de direção: é o que o diálogo mostra a ele"
+    return None
+
+
+def request_problem(pending):
+    """None when a pending request (written by `request` or by hand) is within the ceilings `request` holds: the scope, the words, the length
+    of the command. The Touch ID and the passkey read it through this one door (the security recheck's P2-2)."""
+    if not isinstance(pending, dict) or not REQUEST_ID.match(str(pending.get("id", ""))) or not isinstance(pending.get("gates"), list):
+        return "pedido ilegível"
+    problem = scope_problem(pending.get("scope")) or why_problem(pending.get("why", ""))
+    if problem:
+        return problem
+    scope = pending["scope"]
+    command = scope.get("command")
+    if command is not None and (len(str(command)) > MAX_COMMAND or CONTROL.search(str(command))):
+        return f"o comando passa de {MAX_COMMAND} caracteres ou traz caracteres de controle: o diálogo não o mostraria como é"
+    if "repo" in scope:
+        repo, ref, head = scope.get("repo"), scope.get("ref", ""), scope.get("head", "")
+        if not isinstance(repo, str) or len(repo) > MAX_COMMAND or CONTROL.search(repo):
+            return "o caminho do repositório não se mostra como é"
+        if not isinstance(ref, str) or (ref and not BRANCH_REF.fullmatch(ref)) or not isinstance(head, str) or not HEAD_SHA.fullmatch(head):
+            return "o ref ou o HEAD do pedido não são os que o git escreve"
+    return None
+
+
 def describe(payload):
     """The sentence of the Touch ID dialog: the gate and the action in his words, never a hash alone."""
     gates = "; ".join(GATES[g] for g in payload["gates"])
@@ -156,8 +226,203 @@ def describe(payload):
     if "command" in scope:
         what = f"o comando: {scope['command']}"
     else:
-        what = f"o próximo passo em {Path(scope['repo']).parent.name} ({scope.get('ref') or 'HEAD'} em {scope.get('head', '')[:9]})"
+        # the whole path of the repository (UAT-658, third security recheck), and the main's gate says it moves the ref anywhere (F385)
+        if "reference-transaction" in payload["gates"] and scope.get("ref"):
+            what = (f"mover {scope['ref'].removeprefix('refs/heads/')} em {Path(scope['repo']).parent} de {scope.get('head', '')} "
+                    "para onde o próximo comando levar")
+        else:
+            what = f"o próximo passo em {Path(scope['repo']).parent} ({scope.get('ref') or 'HEAD'} em {scope.get('head', '')})"
     return f"Dispensar {gates} para {what}. Motivo: {payload['why']}"
+
+
+# --------------------------------------------------------------------------------------------- the iPhone (UAT-658, CC-ADR-0071)
+def remote_id(rid):
+    """The id of the card of a waiver request in `approvals/` (16 hex, as a remote request's): derived, so nothing else needs to record it."""
+    return hashlib.sha256(f"waiver:{rid}".encode()).hexdigest()[:16]
+
+
+def card_request(pending):
+    """The request as the card shows it: its fields and the sentence of the Touch ID dialog. Its bytes are what the Face ID signs."""
+    body = {k: pending[k] for k in ("id", "gates", "scope", "why", "asked")}
+    return dict(body, phrase=describe(body))
+
+
+def request_subject(pending):
+    return hashlib.sha256(canonical(card_request(pending))).hexdigest()
+
+
+def listener():
+    """(host, port) of the Control Center's second listener when it is up now, else None (the reading of `remote_approval.listener`)."""
+    try:
+        data = json.loads((_passkey.approvals_dir() / "listener.json").read_text(encoding="utf-8"))
+        host, port = data["host"], int(data["port"])
+        socket.create_connection(("127.0.0.1", port), timeout=1).close()
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return host, port
+
+
+def fold(text):
+    """How this disk compares names (APFS, `core.ignorecase`): NFC and casefolded. `MJRP-Scripts` is `mjrp-scripts`; `Main` is `main`."""
+    return unicodedata.normalize("NFC", str(text)).casefold()
+
+
+def on_the_list(path):
+    """Whether `path` (relative to a repository) is inside the passkey's key list folder, as this disk compares names."""
+    return fold(str(path)).startswith(PASSKEY_LIST_DIR)
+
+
+def touches_passkey_list(root, old=None, new=None):
+    """Whether the step in course changes the passkey's key list (CC-ADR-0072 § 4): the move of a ref from `old` to `new`, or else the commit
+    or merge in course (the index over HEAD). Plumbing only, with the repository's code switched off; a doubt is True."""
+    if old and new:
+        argv = ["git", "-c", "core.fsmonitor=false", "diff", "--no-renames", "--no-ext-diff", "--no-textconv", "--name-only", "-z", old, new]
+    else:
+        argv = ["git", "-c", "core.fsmonitor=false", "diff-index", "--cached", "--no-renames", "--no-ext-diff", "--no-textconv", "--name-only",
+                "-z", "HEAD"]
+    try:
+        r = subprocess.run(argv, cwd=str(root), capture_output=True, text=True, check=False, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return True
+    if r.returncode != 0:
+        return True
+    return any(on_the_list(p) for p in r.stdout.split("\0") if p)
+
+
+def passkey_problem(pending):
+    """Why the iPhone cannot give this request, or None (F388, CC-ADR-0072: what the Touch ID gives, the passkey gives). The one exception:
+    a command that names the passkey's key list or switches every hook off; what a repository's step changes is checked at the use."""
+    gates, scope = pending.get("gates") or [], pending.get("scope") or {}
+    if not gates:
+        return "pedido sem trava"
+    if "command" in scope:
+        said = fold(scope["command"])
+        if any(word in said for word in PASSKEY_ONLY_ON_MAC_WORDS):
+            return ("o comando toca a lista das passkeys ou desliga todas as travas (a válvula da main, core.hooksPath): cadastrar e revogar a "
+                    "passkey ficam no Mac; para mover a main pelo iPhone, peça a dispensa da trava da main (--gate reference-transaction --root)")
+    return None
+
+
+def _write_card(pending, up):
+    """Writes the card of this request in `approvals/pending/`, once (`O_EXCL`); {id, link}."""
+    rid16 = remote_id(pending["id"])
+    body = {"id": rid16, "kind": PASSKEY_KIND, "scope": pending["id"], "project": PASSKEY_PROJECT, "subject": request_subject(pending),
+            "waiver": card_request(pending), "created_at": pending["asked"], "expires_at": pending["asked"] + VALID_SECONDS}
+    folder = _passkey.approvals_dir() / "pending"
+    folder.mkdir(parents=True, exist_ok=True)
+    fd = os.open(folder / f"{rid16}.json", os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        json.dump(body, f, ensure_ascii=False)
+    return {"id": rid16, "link": f"https://{up[0]}/remote/login?request={rid16}"}
+
+
+def open_remote(pending):
+    """Opens the card of this request in «Aprovar de longe»: {id, link}, or None when the iPhone cannot get it (no second listener, or a
+    request only the Touch ID gives: `passkey_problem`). Never raises: the Mac's way stays."""
+    try:
+        if request_problem(pending) or passkey_problem(pending):
+            return None
+        up = listener()
+        return _write_card(pending, up) if up else None
+    except Exception:  # noqa: BLE001 - the iPhone's way is an addition: its failure leaves the Mac's
+        return None
+
+
+def remote_state(rid):
+    """'signed', 'declined', 'open' or None (no card) of the card of this request."""
+    rid16, base = remote_id(rid), _passkey.approvals_dir()
+    if (base / "signed" / f"{rid16}.json").is_file():
+        return "signed"
+    if (base / "declined" / f"{rid16}.json").is_file():
+        return "declined"
+    return "open" if (base / "pending" / f"{rid16}.json").is_file() else None
+
+
+def close_remote(rid, why):
+    """The Mac gave it: the card leaves the iPhone's list, marked as the agent's discard, never as his refusal."""
+    try:
+        if remote_state(rid) != "open":
+            return
+        rid16 = remote_id(rid)
+        body = _read_json(_passkey.approvals_dir() / "pending" / f"{rid16}.json") or {}
+        _write_json(_passkey.approvals_dir() / "declined" / f"{rid16}.json",
+                    {"id": rid16, "kind": PASSKEY_KIND, "at": int(time.time()), "expires_at": int(body.get("expires_at", 0)),
+                     "discarded_by": "waiver", "why": why})
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def _passkey_keys():
+    """The key list at `main:` of the harness, proven to be the harness's, with the installed verifier built from `main:`. Unevaluable else."""
+    _passkey.harness_root()
+    problem = _passkey.verifier_problem()
+    if problem:
+        raise _passkey.Unevaluable(problem)
+    keys = _passkey.read_list()
+    if not keys:
+        raise _passkey.Unevaluable("a lista de chaves da main está vazia")
+    return keys
+
+
+def real_passkey_check(record, expect, now):
+    """The one verifier of the passkey (`passkey-verify`), against the list at `main:`. Anything not evaluated is False."""
+    try:
+        return _passkey.verify(record, expect, _passkey_keys(), int(now))[0] == 0
+    except _passkey.Unevaluable:
+        return False
+
+
+passkey_check = None                                 # the selftest's stand-in; None is the real one
+
+
+def _passkey_ok(request_, record, now):
+    """True when `record` is his Face ID over exactly this request, now: the claims, then the one verifier."""
+    expect = {"kind": PASSKEY_KIND, "scope": request_["id"], "project": PASSKEY_PROJECT, "subject": request_subject(request_)}
+    claims = _passkey.payload_of(record) or {}
+    if any(str(claims.get(k)) != str(v) for k, v in expect.items()):
+        return False
+    if not (int(claims.get("issued_at", 0)) <= now <= int(claims.get("expires_at", 0))):
+        return False
+    return bool((passkey_check or real_passkey_check)(record, expect, now))
+
+
+def adopt_passkey(now=None):
+    """The iPhone's answers, read into the waivers: a signed card that checks becomes the waiver of its request (when the Mac has not given it
+    first); a card he declined closes the request. Returns the ids adopted. Never raises."""
+    now = int(now or time.time())
+    adopted = []
+    folder = home() / "pending"
+    for path in sorted(folder.glob("*.json")) if folder.is_dir() else []:
+        try:
+            pending = _read_json(path) or {}
+            rid = str(pending.get("id", ""))
+            if not REQUEST_ID.match(rid) or scope_problem(pending.get("scope")):
+                continue
+            state = remote_state(rid)
+            if state == "declined":
+                body = _read_json(_passkey.approvals_dir() / "declined" / f"{remote_id(rid)}.json") or {}
+                if body.get("discarded_by") != "waiver":
+                    _close(rid, "declined", "recusado no iPhone")
+                continue
+            if state != "signed" or (home() / "granted" / f"{rid}.json").exists():
+                continue
+            record = _read_json(_passkey.approvals_dir() / "signed" / f"{remote_id(rid)}.json") or {}
+            if request_problem(pending) or passkey_problem(pending) or not _passkey_ok(pending, record, now):
+                continue
+            claims = _passkey.payload_of(record) or {}
+            payload = {"id": rid, "gates": pending["gates"], "why": pending["why"], "granted": int(claims["issued_at"]),
+                       "expires": int(claims["expires_at"])}   # what `status` and `prune` read; the proof is the record
+            if not _claim(home() / "granted" / f"{rid}.json",
+                          {"proof": "passkey", "request": card_request(pending), "record": record, "payload": payload}):
+                continue
+            path.unlink(missing_ok=True)
+            ledger({"event": "granted", "proof": "passkey", "id": rid, "gates": pending["gates"], "why": pending["why"], "at": now_text()})
+            if "repo" in pending["scope"]:
+                _log_line(Path(pending["scope"]["repo"]).parent, payload, how="pelo iPhone, com a passkey")
+            adopted.append(rid)
+        except Exception:  # noqa: BLE001 - one bad card never hides the others
+            continue
+    return adopted
 
 
 # --------------------------------------------------------------------------------------------- the signature
@@ -216,22 +481,20 @@ def open_requests(now):
 
 
 def request(gates, why, *, command=None, root=None, ref=None, now=None):
-    if not why.strip():
-        raise NoWaiver("o pedido leva as palavras do MJRP (--why)")
-    if len(why.strip()) > MAX_WHY or any(ord(c) < 32 for c in why):
-        raise NoWaiver(f"o --why leva até {MAX_WHY} caracteres, numa linha só: é o que o diálogo mostra a ele")
+    if why_problem(why):
+        raise NoWaiver(why_problem(why))
     if (command is None) == (root is None):
         raise NoWaiver("o escopo é um comando (--command) ou um repositório (--root), um dos dois")
     now = int(now or time.time())
     if len(open_requests(now)) >= MAX_PENDING:
-        raise NoWaiver(f"já há {MAX_PENDING} pedidos abertos esperando o MJRP: espere o diálogo deles (ou 10 minutos) antes de pedir mais")
+        raise NoWaiver(f"já há {MAX_PENDING} pedidos abertos esperando o MJRP: espere o diálogo deles (ou 30 minutos) antes de pedir mais")
     if command is not None and len(command.strip()) > MAX_COMMAND:
         raise NoWaiver(f"o comando passa de {MAX_COMMAND} caracteres: o diálogo do Touch ID não o mostraria inteiro; divida-o")
     scope = {"command": command.strip(), "command_sha256": command_sha(command)} if command is not None else git_scope(root, ref)
     rid = secrets.token_hex(6)
     pending = {"id": rid, "gates": expand_gates(gates), "scope": scope, "why": why.strip(), "asked": now}
     _write_json(home() / "pending" / f"{rid}.json", pending)
-    return pending
+    return dict(pending, remote=open_remote(pending))
 
 
 def grant(rid, *, sign=None, now=None):
@@ -241,18 +504,22 @@ def grant(rid, *, sign=None, now=None):
     pending = _read_json(home() / "pending" / f"{rid}.json")
     if not pending:
         raise NoWaiver(f"não há pedido {rid}")
+    if (home() / "granted" / f"{rid}.json").exists():
+        raise NoWaiver(f"o pedido {rid} já foi dado pelo iPhone")
     now = int(now or time.time())
-    problem = scope_problem(pending.get("scope"))
-    if problem or len(str(pending.get("why", ""))) > MAX_WHY or "\n" in str(pending.get("why", "")):
-        raise NoWaiver(f"pedido recusado sem abrir o diálogo: {problem or 'o --why não é o que o pedido escreve'}")
+    problem = request_problem(pending)
+    if problem:
+        raise NoWaiver(f"pedido recusado sem abrir o diálogo: {problem}")
     payload = dict(pending, granted=now, expires=now + VALID_SECONDS, nonce=secrets.token_hex(16))
     payload["reason"] = describe(payload)                # signed with the rest: the dialog the signer shows is what is signed
     code, signature = sign(describe(payload), canonical(payload))
     if code != 0:
         raise NoWaiver("o MJRP não confirmou" if code == 2 else f"o Touch ID não está disponível: {signature}")
-    _write_json(home() / "granted" / f"{rid}.json", {"payload": payload, "signature": signature})
+    if not _claim(home() / "granted" / f"{rid}.json", {"proof": "enclave", "payload": payload, "signature": signature}):
+        raise NoWaiver(f"o pedido {rid} já foi dado pelo iPhone enquanto o diálogo estava aberto")
     (home() / "pending" / f"{rid}.json").unlink(missing_ok=True)
-    ledger({"event": "granted", "id": rid, "gates": payload["gates"], "why": payload["why"], "at": now_text()})
+    close_remote(rid, "dado no Mac, com o Touch ID")
+    ledger({"event": "granted", "proof": "enclave", "id": rid, "gates": payload["gates"], "why": payload["why"], "at": now_text()})
     return payload
 
 
@@ -274,11 +541,8 @@ def _matches(scope, *, command=None, root=None, ref=None, old=None, new=None):
         return False
     if scope.get("ref") and (ref or here["ref"]) != scope["ref"]:   # another branch or worktree at the same HEAD is another scope
         return False
-    if new is not None:
-        # the main's gate: only a commit made on top of the HEAD it was asked at (or a merge whose first parent it is), never a reset
-        r = subprocess.run(["git", "rev-parse", "-q", "--verify", f"{new}^1"], cwd=str(root), capture_output=True, text=True, check=False)
-        if r.stdout.strip() != scope.get("head"):
-            return False
+    # the main's gate (new given): the Touch ID waiver passes ANY move of the ref whose old value is the HEAD it was asked at
+    # (fast-forward of any length, merge, reset, rebase result); the old-value check below is the only bound (F385, MJRP 2026-12-01)
     # the HEAD it was asked at: for the main's own gate, the ref's old value (the HEAD before the commit)
     return (old or here["head"]) == scope.get("head")
 
@@ -288,12 +552,17 @@ def passes(gate, *, command=None, root=None, ref=None, old=None, new=None, verif
     Never raises: any doubt is None."""
     verify = verify or real_verify
     try:
+        now = int(now or time.time())                    # no adoption here: only the watcher reads the iPhone's answers (P2-4)
         folder = home() / "granted"
         if not folder.is_dir():
             return None
-        now = int(now or time.time())
         for path in sorted(folder.glob("*.json")):
             rec = _read_json(path)
+            if (rec or {}).get("proof") == "passkey":
+                wid = _passkey_passes(rec, gate, now, command=command, root=root, ref=ref, old=old, new=new)
+                if wid:
+                    return wid
+                continue
             payload = (rec or {}).get("payload") or {}
             if gate not in payload.get("gates", []) or not (payload.get("granted", 0) <= now <= payload.get("expires", 0)):
                 continue
@@ -317,11 +586,34 @@ def passes(gate, *, command=None, root=None, ref=None, old=None, new=None, verif
         return None
 
 
+def _passkey_passes(rec, gate, now, *, command=None, root=None, ref=None, old=None, new=None):
+    """A waiver given from the iPhone, checked again at its use: the request it covers, the scope, the roots, the signature, one use."""
+    try:
+        card, record = rec.get("request") or {}, rec.get("record") or {}
+        plain = {k: card[k] for k in ("id", "gates", "scope", "why", "asked")}
+        if card.get("phrase") != describe(plain) or gate not in plain["gates"] or request_problem(plain) or passkey_problem(plain):
+            return None
+        if not _matches(plain["scope"], command=command, root=root, ref=ref, old=old, new=new):
+            return None
+        if root is not None and touches_passkey_list(root, old, new):
+            return None                              # CC-ADR-0072 § 4: a passkey never changes its own list
+        if not _passkey_ok(plain, record, now):
+            return None
+        nonce = (_passkey.payload_of(record) or {}).get("nonce")
+        if not nonce or not _passkey.consume_nonce(f"waiver:{nonce}:{gate}", f"waiver {plain['id']} (passkey)"):
+            return None
+        ledger({"event": "used", "proof": "passkey", "id": plain["id"], "gate": gate, "why": plain["why"], "at": now_text()})
+        return plain["id"]
+    except Exception:  # noqa: BLE001 - a doubt of the waiver is never a pass
+        return None
+
+
 def broken_line(gate, wid):
     return f"  {gate}: quebrado por ordem do MJRP (dispensa {wid})"
 
 
 def prune(now=None):
+    """Drops what lapsed. A request that lapsed is moved to `expired/` (UAT-660), never dropped silently: `wait` and `renew` still know it."""
     now = int(now or time.time())
     for sub in ("granted", "pending"):
         for path in (home() / sub).glob("*.json") if (home() / sub).is_dir() else []:
@@ -329,7 +621,60 @@ def prune(now=None):
             p = rec.get("payload", rec)
             end = p.get("expires") or (p.get("asked", 0) + VALID_SECONDS)
             if end < now:
+                if sub == "pending" and rec.get("id") and not any((home() / d / path.name).exists() for d in ("expired", "declined", "granted")):
+                    _write_json(home() / "expired" / path.name, dict(rec, closed=now_text(), closed_at=int(end), closed_why="venceu"))
                 path.unlink(missing_ok=True)
+    folder = home() / "expired"
+    for path in folder.glob("*.json") if folder.is_dir() else []:
+        rec = _read_json(path) or {}
+        if int(rec.get("closed_at", rec.get("asked", 0) + VALID_SECONDS)) + EXPIRED_KEPT_SECONDS < now:
+            path.unlink(missing_ok=True)
+
+
+def request_state(rid, now=None):
+    """UAT-660: (state, detail) of a request: 'respondido' (by iPhone or Mac), 'recusado', 'vencido', 'aberto' or 'inexistente'."""
+    now = int(now or time.time())
+    if not REQUEST_ID.match(rid or ""):
+        return "inexistente", "id inválido"
+    granted = _read_json(home() / "granted" / f"{rid}.json")
+    if granted:
+        by = "iPhone, com a passkey" if granted.get("proof") == "passkey" else "Mac, com o Touch ID"
+        return "respondido", by
+    declined = _read_json(home() / "declined" / f"{rid}.json")
+    if declined:
+        return "recusado", declined.get("closed_why", "")
+    if (home() / "expired" / f"{rid}.json").is_file():
+        return "vencido", ""
+    pending = _read_json(home() / "pending" / f"{rid}.json")
+    if pending:
+        return ("vencido", "") if pending.get("asked", 0) + VALID_SECONDS < now else ("aberto", "")
+    return "inexistente", "nenhum registro deste pedido nesta máquina"
+
+
+def wait(rid, timeout, *, poll=POLL_SECONDS, now=None, sleep=time.sleep):
+    """UAT-660: waits until the request is answered, refused or expired; (state, detail). `timeout` seconds without an end is 'aberto'."""
+    end = time.time() + timeout
+    while True:
+        state, detail = request_state(rid, now)
+        if state != "aberto" or time.time() >= end:
+            return state, detail
+        sleep(poll)
+
+
+def renew(rid, *, now=None):
+    """UAT-660: the same request, asked again after it lapsed or was refused (a new id, a new card and link)."""
+    old = _read_json(home() / "expired" / f"{rid}.json") or _read_json(home() / "declined" / f"{rid}.json")
+    if not old or not REQUEST_ID.match(rid or ""):
+        raise NoWaiver(f"o pedido {rid} não venceu nem foi recusado: nada a renovar")
+    now = int(now or time.time())
+    if len(open_requests(now)) >= MAX_PENDING:
+        raise NoWaiver(f"já há {MAX_PENDING} pedidos abertos esperando o MJRP")
+    new_id = secrets.token_hex(6)
+    pending = {"id": new_id, "gates": old["gates"], "scope": old["scope"], "why": old["why"], "asked": now}
+    if request_problem(pending):
+        raise NoWaiver(f"pedido recusado: {request_problem(pending)}")
+    _write_json(home() / "pending" / f"{new_id}.json", pending)
+    return dict(pending, remote=open_remote(pending))
 
 
 # --------------------------------------------------------------------------------------------- the watcher (UAT-654)
@@ -380,7 +725,7 @@ def grant_and_log(rid, sign=None, now=None):
     """What `grant` does and what the watcher does with his finger: the waiver, the ledger, the line in the repository's log."""
     p = grant(rid, sign=sign, now=now)
     if "repo" in p["scope"]:                         # a command's waiver goes to the ledger only: its repository is not known
-        _log_line(Path(p["scope"]["repo"]).parent, p)
+        _log_line(Path(p["scope"]["repo"]).parent, p, how="com Touch ID")
     return p
 
 
@@ -389,6 +734,7 @@ def watch_once(*, sign=None, now=None, one=False):
     a presented one is marked BEFORE the dialog, so a crash, a cancel or a timeout never pops it again (`request` is how to ask
     again); his refusal or an unavailable Touch ID moves it to `declined/`. Only a signature writes a waiver."""
     now = int(now or time.time())
+    adopt_passkey(now)                                   # UAT-658: what the iPhone answered first is not put up on the Mac
     folder = home() / "pending"
     shown = []
     if not folder.is_dir():
@@ -404,7 +750,7 @@ def watch_once(*, sign=None, now=None, one=False):
         if asked > now + FUTURE_SLACK:
             continue                                 # an `asked` from the future never expires: it is never shown
         if asked + VALID_SECONDS < now:
-            _close(rid, "expired", "venceu sem ser mostrado")
+            _close(rid, "expired", "venceu sem ser mostrado")  # keeps the record: `wait` says vencido
             continue
         left, recent = dialogs_left(now)
         if left <= 0:
@@ -415,7 +761,13 @@ def watch_once(*, sign=None, now=None, one=False):
         try:
             grant_and_log(rid, sign=sign, now=now)
         except NoWaiver as e:
-            _close(rid, "declined", str(e))
+            if (home() / "granted" / f"{rid}.json").exists():
+                continue                             # the iPhone gave it while the dialog was up
+            if remote_state(rid) in ("open", "signed"):
+                # UAT-658: no finger on the Mac (he is away, the screen locked) leaves the iPhone's card standing until it expires
+                ledger({"event": "mac_failed", "id": rid, "why": str(e), "at": now_text()})
+            else:
+                _close(rid, "declined", str(e))
         except Exception as e:  # noqa: BLE001 - one bad request never stops the watcher
             _close(rid, "declined", f"erro: {e}")
         if one:
@@ -423,13 +775,28 @@ def watch_once(*, sign=None, now=None, one=False):
     return shown
 
 
+def own_stamp():
+    """What identifies the code this process runs: the size and the mtime of this file (and of the verifier it imports)."""
+    out = []
+    for f in (__file__, _passkey.__file__):
+        try:
+            st = os.stat(f)
+            out.append((st.st_mtime_ns, st.st_size))
+        except OSError:
+            out.append(None)
+    return tuple(out)
+
+
 def watch(sign=None):
     """The loop. Never raises: a LaunchAgent that dies is only restarted, and the `grant` fallback is still there."""
     if watcher_lock() is None:
         print("waiver watch: já há um vigia de pé", file=sys.stderr, flush=True)
         return
-    last = 0
+    last, mine = 0, own_stamp()
     while True:
+        if own_stamp() != mine:                      # UAT-660: this file changed under the watcher (a merge): leave, and launchd reopens it new
+            print("waiver watch: waiver.py mudou; saindo para o launchd reabrir", file=sys.stderr, flush=True)
+            return
         try:
             if time.time() - last >= HEARTBEAT_SECONDS:
                 beat()
@@ -441,14 +808,14 @@ def watch(sign=None):
 
 
 # --------------------------------------------------------------------------------------------- the CLI
-def _log_line(root, payload):
-    """His words and the time, in the repository's log (a line the next commit takes)."""
+def _log_line(root, payload, how="com Touch ID"):
+    """His words, the time and how he gave it, in the repository's log (a line the next commit takes)."""
     log = Path(root) / "docs" / "log.md"
     if not log.is_file():
         return
     with open(log, "a", encoding="utf-8") as f:
         f.write(f"\n## [{now_text()}] decision — dispensa {payload['id']} do MJRP (F385)\n\n"
-                f"- Quebrado por ordem do MJRP, com Touch ID: {', '.join(payload['gates'])}. Palavras dele: «{payload['why']}».\n")
+                f"- Quebrado por ordem do MJRP, {how}: {', '.join(payload['gates'])}. Palavras dele: «{payload['why']}».\n")
 
 
 def main(argv=None):
@@ -470,6 +837,11 @@ def main(argv=None):
     c.add_argument("--old")
     c.add_argument("--new")
     sub.add_parser("watch")
+    w = sub.add_parser("wait")
+    w.add_argument("id")
+    w.add_argument("--timeout", type=int, default=VALID_SECONDS + 60)
+    rn = sub.add_parser("renew")
+    rn.add_argument("id")
     sub.add_parser("status")
     sub.add_parser("keygen")
     a = ap.parse_args(argv)
@@ -477,6 +849,19 @@ def main(argv=None):
         if a.cmd == "request":
             p = request(a.gate, a.why, command=a.command, root=a.root, ref=a.ref)
             print(f"pedido {p['id']}: {describe(dict(p, nonce=''))}")
+            if "archive" in a.gate:
+                print('  dispensa de arquivar: use --command \'{"session_id": "<id>"}\' (só o id da sessão; campos que o app soma não contam)')
+            remote = p.get("remote")
+            if remote:
+                print(f"  pelo iPhone, com a passkey: {remote['link']}")
+                print("  agente: mande AGORA ao MJRP uma notificação pelo app do Claude (a ferramenta PushNotification), com a frase do pedido e "
+                      "este link; o link só abre na Tailscale dele. Vale o primeiro que chegar: o Touch ID no Mac ou a passkey no iPhone "
+                      "(a do iPhone vale quando o vigia do Mac a lê, em até um minuto e meio).")
+            else:
+                why = passkey_problem(p) or "o segundo ouvinte do Control Center não está no ar"
+                print(f"  o iPhone não recebe este pedido ({why}): só o Touch ID no Mac o dispensa.")
+            print(f"  agente: espere o fim com `python3 mjrp-scripts/waiver.py wait {p['id']} --timeout 600` (exit 0 respondido, 1 recusado, "
+                  f"4 vencido, 5 ainda aberto; vencido: `waiver.py renew {p['id']}` pede de novo). O pedido vale 30 minutos.")
             if watcher_alive():
                 print("  o diálogo do Touch ID abre sozinho no Mac do MJRP em poucos segundos; sem o dedo, nada é gravado. Para pedir de novo, rode request outra vez.")
             else:
@@ -486,9 +871,20 @@ def main(argv=None):
         if a.cmd == "watch":
             watch()
             return 0
+        if a.cmd == "wait":
+            state, detail = wait(a.id, a.timeout)
+            print(f"pedido {a.id}: {state}" + (f" ({detail})" if detail else ""))
+            return {"respondido": 0, "recusado": 1, "inexistente": 1, "vencido": 4}.get(state, 5)
+        if a.cmd == "renew":
+            p = renew(a.id)
+            print(f"pedido {p['id']} (renovação de {a.id}): {describe(dict(p, nonce=''))}")
+            if p.get("remote"):
+                print(f"  pelo iPhone, com a passkey: {p['remote']['link']}")
+            print(f"  espere com: python3 mjrp-scripts/waiver.py wait {p['id']} --timeout 600")
+            return 0
         if a.cmd == "grant":
             p = grant_and_log(a.id)
-            print(f"dispensa {p['id']} valendo por 10 minutos, um uso por trava: {', '.join(p['gates'])}")
+            print(f"dispensa {p['id']} valendo por 30 minutos, um uso por trava: {', '.join(p['gates'])}")
             return 0
         if a.cmd == "check":
             wid = passes(a.gate, command=a.command, root=a.root, ref=a.ref, old=a.old, new=a.new)

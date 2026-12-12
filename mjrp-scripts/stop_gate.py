@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 stop_gate.py - the only point in the harness where it can PREVENT, not just warn.
 
@@ -65,6 +65,10 @@ CONFORM_FILE = ROOT_DIR / ".mjrp" / "conform.json"
 WATCHED = ("VISION.md", "README.md", "AGENTS.md", "MEMORY.md", "ROADMAP.md",
            "PRINCIPLES.md", "HOWTO.md", "docs/", "mjrp-skills/", "mjrp-scripts/",
            ".mjrp-project.yml")
+
+# F385 (UAT-661): the memory records are written to be committed, and the pre-commit judges them there. A turn whose only watched changes are
+# these does not owe the whole doctor: a doctor red for errors that are not the turn's (stamps, acceptances) looped every answer.
+MEMORY_RECORDS = ("MEMORY.md", "docs/log.md")
 
 # Derived paths are never "work": they are output. Counting them would block a turn for a
 # __pycache__ the gate itself created by being imported - which is exactly what the selftest
@@ -531,11 +535,26 @@ def pile_up_gate(payload: dict) -> int:
     return code
 
 
+def waived_by_mjrp() -> bool:
+    """F385 (UAT-661): a valid waiver of the MJRP for the `stop` gate on this checkout lets the turn close; it is spent. Any doubt is no waiver."""
+    try:
+        import waiver                              # vendored beside this file in every project
+        wid = waiver.passes("stop", root=str(ROOT_DIR))
+        if wid:
+            print(waiver.broken_line("stop", wid), file=sys.stderr)
+            return True
+    except Exception:                              # noqa: BLE001 - a doubt of the waiver is never a pass
+        pass
+    return False
+
+
 def work_gate(sid: str, stop_hook_active: bool = False) -> int:
     files_ = changed_files()
     if sid and session_marked(sid):               # R21: this session is judged by what IT touched, not by the whole checkout
         mine = touched_by(sid)
         files_ = [f for f in files_ if f in mine]
+    files_ = [f for f in files_ if f not in MEMORY_RECORDS]   # F385 (UAT-661): the memory records alone never hold the turn
+    files_ = [f for f in files_ if not f.startswith("mjrp-skills/")]   # AGENTS.md (MJRP, 2026-12-03): a skill adjustment never holds the turn
     if not files_:
         return 0
     declared = read_json(turn_file(sid), {})
@@ -591,6 +610,8 @@ def work_gate(sid: str, stop_hook_active: bool = False) -> int:
             porque = "o critério declarado não passou"
     else:
         porque = "o critério passou ANTES da última edição — está velho"
+    if waived_by_mjrp():
+        return 0
     print("  [stop_gate] BLOQUEADO — " + porque + ".", file=sys.stderr)
     print(f"  {len(files_)} arquivo(s) mudaram em área vigiada: "
           f"{', '.join(files_[:5])}{' …' if len(files_) > 5 else ''}", file=sys.stderr)
@@ -603,6 +624,8 @@ def work_gate(sid: str, stop_hook_active: bool = False) -> int:
         print('    python3 mjrp-scripts/stop_gate.py --declare "python3 mjrp-scripts/doctor.py ."', file=sys.stderr)
     if not in_conform and conform_pending():
         print(pending_warning, file=sys.stderr)
+    print("  Ou, se o MJRP mandou fechar assim, peça a dispensa dele (Touch ID) e tente de novo:", file=sys.stderr)
+    print('    python3 mjrp-scripts/waiver.py request --gate stop --root . --why "<as palavras do MJRP>"', file=sys.stderr)
     print("  PRINCIPLES II.4 — nenhum trabalho termina sem critério verificável.", file=sys.stderr)
     return 2
 

@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _doctor_docs.py - the doctor's checks of the documents: paths that exist, links that resolve, the identity files,
 the folder indexes, the scripts catalog and the shape of the features (I2, I3, I4, I5 inheritance, W6 charter, W17, W19, W20).
@@ -212,7 +212,7 @@ def i5_principles_inheritance(root, rep):
         return
     rep.fail("I5", "nem AGENTS.md nem docs/specs/constitution.md declaram a herança do "
                    "PRINCIPLES.md (PRINCIPLES.md §III: \"este projeto segue o PRINCIPLES.md do "
-                   "MJRP Harness, versão X\") — herdar não é opcional", inc)
+                   "MAUCTUS Harness, versão X\") — herdar não é opcional", inc)
 
 
 def w6_charter_not_migrated(root, rep):

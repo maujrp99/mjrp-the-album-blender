@@ -1,5 +1,5 @@
 #!/bin/sh
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 # pre-commit - structure by nature (EP-09) and the coherence of the requirements graph (S-67). Blocks a commit that ADDS something outside its nature
 # (docs/ only memory; reports/, design/, data/ with their declared subfolders). Only what this commit
 # adds is judged - an old misplacement is the doctor's W9 warning, not a blocked commit.
@@ -96,13 +96,27 @@ if [ -f "$STATEFIRST" ] && command -v python3 >/dev/null 2>&1; then
     exit 1
   fi
 fi
+# F397 (S-268, the single writer): with the contract's `tracking_writer: on`, a commit that changes tracking (a feature's folder, uat.md,
+# priority.md, a log, MEMORY.md) outside `main` of the main checkout is refused; the session reports to the orchestrator instead. Off (the
+# default): it passes at once. The MJRP's waiver of `tracking-writer` passes it (rule nº 1). Harness-only until the children's step.
+TWCHK="$ROOT/mjrp-scripts/tracking_writer_check.py"
+if [ -f "$TWCHK" ] && command -v python3 >/dev/null 2>&1; then
+  run_sensor "escritor único do tracking" python3 "$TWCHK" check "$ROOT"
+  code=$?
+  if [ "$code" -ne 0 ]; then
+    echo "  commit bloqueado: REPROVOU - só o orquestrador grava o tracking, na main do checkout principal (linha acima: o relato e a dispensa)." >&2
+    exit 1
+  fi
+fi
 CHECK="$ROOT/mjrp-scripts/structure_check.py"
 GRAPH="$ROOT/mjrp-scripts/requirements_graph_check.py"
 # UAT-501 (F209): both early exits used to skip the closing gates below too, so a commit that takes a feature to Done (the one that ends a
 # conflicted merge, in a child with neither sensor) went in unjudged. A closing goes on to the gates; one that cannot be judged is refused (F182).
 # F289 (UAT-599, recheck P1-1/P1-2): the same holds for the schema-bump gate below: a commit that stages a schema file is not let through by either early exit.
 schema_staged() { git -c core.quotePath=false diff --cached --name-only --diff-filter=AM --no-renames | grep -Eq '(^|/)schemas/[^/]+\.schema\.json$'; }
-if [ ! -f "$CHECK" ] && [ ! -f "$GRAPH" ] && ! closing_feature_staged && ! schema_staged; then
+# F332: the same for the admin kit copy gate below - a project that has the kit's record (or stages its contract or record) is not let through by the early exit.
+kit_declared() { [ -f "$ROOT/.mjrp-admin-kit.json" ] || git -c core.quotePath=false diff --cached --name-only --no-renames | grep -Eq '^(\.mjrp-project\.yml|\.mjrp-admin-kit\.json)$'; }
+if [ ! -f "$CHECK" ] && [ ! -f "$GRAPH" ] && ! closing_feature_staged && ! schema_staged && ! kit_declared; then
   exit 0                                   # a project that carries neither sensor and closes nothing: nothing to run, nothing to warn about
 fi
 if ! command -v python3 >/dev/null 2>&1; then
@@ -121,8 +135,16 @@ fi
 # (`f127-x`, `worktree-agent-x`) is refused with the `git branch -m` that cures it; the main line, `wip/`, `archive/`, `integrate/`, a detached HEAD
 # and a rebase pass. The convention is read from the Control Center's rules/delivery.py (in a child, from the harness), never copied. First: it
 # is the cheapest check, and a refused name makes every other verdict moot.
+# AGENTS.md «Ajuste de skill é trabalho direto» (MJRP, 2026-12-03: «não tem que ter trava pra ajuste de skill»): a commit that touches only
+# skills and their records (mjrp-skills/, the log, the generated catalog and skills map) skips the branch-name gate.
+SKILL_ONLY=0
+if git -c core.quotePath=false diff --cached --name-only | grep -q . && ! git -c core.quotePath=false diff --cached --name-only | grep -Evq '^(mjrp-skills/|docs/log\.md$|apps/[^/]+/docs/log\.md$|README\.md$|docs/wiki/skills-map\.(md|png)$|STRUCTURE\.md$)'; then
+  SKILL_ONLY=1
+fi
 BRANCHCHK="$ROOT/mjrp-scripts/branch_name_check.py"
-if [ ! -f "$BRANCHCHK" ]; then
+if [ "$SKILL_ONLY" = 1 ]; then
+  echo "  [pre-commit] ajuste de skill: o nome do ramo não é conferido (AGENTS.md, ajuste de skill é trabalho direto)." >&2
+elif [ ! -f "$BRANCHCHK" ]; then
   echo "  [pre-commit] AVISO: mjrp-scripts/branch_name_check.py não existe - o nome do ramo NÃO foi conferido neste commit." >&2
 else
   run_sensor "nome do ramo" python3 "$BRANCHCHK" "$ROOT"
@@ -366,6 +388,24 @@ if schema_staged; then
     code=$?
     if [ "$code" -eq 1 ]; then
       echo "  commit bloqueado: REPROVOU - a subida de versão de um schema vai sem os testes de compatibilidade (linhas acima)." >&2
+      exit 1
+    elif [ "$code" -eq 2 ]; then
+      exit 1
+    fi
+  fi
+fi
+# F332 (REQ-03, CC-ADR-0068): the admin kit is edited only in the harness; a commit in a project that declares `admin_kit:` may not edit the copy, redo the
+# record's digest by hand, or erase the declaration while the copy stays. Runs only where the project has the kit's record or the commit stages the contract or the record
+# (a project with no kit has neither); where the script is absent (a child that did not refresh the kernel) the hook warns, never in silence.
+KITCHK="$ROOT/mjrp-scripts/admin_kit_copy_check.py"
+if kit_declared; then
+  if [ ! -f "$KITCHK" ]; then
+    echo "  [pre-commit] AVISO: mjrp-scripts/admin_kit_copy_check.py não existe - a cópia do kit do admin NÃO foi conferida neste commit." >&2
+  else
+    run_sensor "cópia do kit do admin" python3 "$KITCHK" "$ROOT" --staged
+    code=$?
+    if [ "$code" -eq 1 ]; then
+      echo "  commit bloqueado: REPROVOU - a cópia do kit do admin não se edita no projeto (linhas acima)." >&2
       exit 1
     elif [ "$code" -eq 2 ]; then
       exit 1

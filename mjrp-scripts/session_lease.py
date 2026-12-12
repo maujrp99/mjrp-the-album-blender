@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 session_lease.py - one lease per agent session working on this repo, so a second session knows the
 first one is there before it writes (feedback from fin-control, 2026-09-27: two sessions on the same
@@ -460,6 +460,16 @@ def main(argv=None):
         if not feature:
             print("session_lease: claim pede --feature (o id da feature que esta sessão pega, F265)")
             return 0
+        try:
+            import _tracking
+        except ImportError:
+            _tracking = None
+        if _tracking and _tracking.enabled(root):     # F397 (S-268): the reservation is tracking - the orchestrator's, in the session's name
+            problem = _tracking.orchestrator_problem(Path.cwd())
+            if problem and not _tracking.waived(Path.cwd()):
+                print(f"session_lease: claim recusado - com o escritor único ligado (F397), {problem}. O orquestrador reserva: "
+                      f"`python3 mjrp-scripts/session_lease.py claim --feature {feature} --session <id> --root <worktree>`, do checkout principal")
+                return 1
         sid = claim(root, feature, a.session or None)
         print(f"[session_lease] {sid} reserva a {feature}: o board a mostra «Em andamento» enquanto a sessão estiver ativa, "
               "se ela estiver na «Priorizada»")

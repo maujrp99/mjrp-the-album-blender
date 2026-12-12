@@ -7,13 +7,13 @@ status: firme
 atualizado: 2026-09-09
 fontes: [2023-09-coala-cognitive-architectures-language-agents, 2025-anthropic-effective-context-engineering, 2025-langchain-context-engineering-for-agents, 2026-claude-code-auto-memory]
 ---
-<!-- kernel do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 **Contexto** é o conjunto de tokens presentes na janela do modelo **nesta chamada**: estado
 momentâneo, finito, reconstruído a cada turno. **Memória** é o que persiste **fora** da janela e
 precisa ser recuperado para virar contexto. A memória existe por um motivo só — **não perder e
-retomar o contexto** — e é isso que a arquitetura de memória do MJRP Harness tem que garantir.
+retomar o contexto** — e é isso que a arquitetura de memória do MAUCTUS Harness tem que garantir.
 
 ## What it is
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """log_entry_check.py -- every commit brings a new entry in the project log (S-61).
 
 Born 2026-10-03 17:48: in the skills revision, four commits went out with no entry in docs/log.md, and on
@@ -48,6 +48,8 @@ Rule (MJRP, 2026-10-04 14:11):
     message (`--msg <file>`) carries a `Human-prioritized: <value>` line and no `Co-Authored-By:`. Any other file along, no
     stamp, an empty stamp or an agent's co-author falls back to the normal rule. Born from UAT-389: the drag on the board's
     «Priorizada» prepared exactly this commit and the check refused it (`o log não está no commit`), so no order was ever saved;
+  - the single writer (F397, S-268): with the main checkout's contract at `tracking_writer: on`, a commit outside `main` of the main
+    checkout is exempt and may not touch a log (`single_writer`); the orchestrator's commits on `main` keep every rule above;
   - --amend is judged against the parent of the commit being amended;
   - an entry is its whole heading line, so two entries in the same minute are two entries (2026-10-09: the second
     commit of a minute was refused as "no new entry");
@@ -695,10 +697,39 @@ def _log_tool(argv):
     return 2
 
 
+LOG_PATH = re.compile(r"(?:^|/)docs/log\.md$")
+
+
+def single_writer(root):
+    """F397 (S-268): with the contract's `tracking_writer: on`, a commit outside `main` of the main checkout needs no log entry (the log is
+    the orchestrator's, written from the session's report) and may not write one: 0 exempt, 1 refused (it touches a log). None: the switch
+    is off, or this is the orchestrator's place - the rule above holds. The MJRP's waiver of `tracking-writer` lets the log through."""
+    try:
+        import _tracking
+    except ImportError:          # a child whose kernel has no single writer yet: the rule of always
+        return None
+    if not _tracking.enabled(root) or _tracking.place_problem(root) is None:
+        return None
+    try:
+        logs = _tracking.staged_tracking(root, only=LOG_PATH)
+    except RuntimeError as exc:
+        print(f"  commit bloqueado: a regra do escritor único (F397) não leu o índice ({exc}) - não avaliável.")
+        return 2
+    if logs and not _tracking.waived(root):
+        print(f"  commit bloqueado: com o escritor único ligado (F397), o commit de branch não escreve o log ({', '.join(logs)}): "
+              "o log é do orquestrador, na main. Tire a entrada do commit e mande o resumo no relato "
+              "(`python3 mjrp-scripts/tracking_report.py report <item> <tipo> --text \"...\"`).")
+        return 1
+    return 0
+
+
 def main(argv):
     if argv and argv[0] in ("--insert", "--headings"):
         return _log_tool(argv)
     root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel")[1].strip() or ".")
+    branch_verdict = single_writer(root)
+    if branch_verdict is not None:
+        return branch_verdict
     fails = check(root, amend="--amend" in argv, msg=read_msg(argv))
     if not fails:
         return 0

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 waiver_selftest.py - the MJRP's waiver (F385, CC-ADR-0070), gate by gate: no waiver refuses as before; a valid one passes once and is
 logged; expired, spent, of another gate, of another command, of another HEAD, or with a signature that does not check, refuses.
@@ -8,6 +8,7 @@ The Secure Enclave cannot sign here (it needs his finger), so the signature is r
 the scope, the time, the single use and every gate's wiring. Runs in a temporary account folder; touches nothing of the real one.
 Exit 0 green, 1 red.
 """
+import base64
 import contextlib
 import hashlib
 import hmac
@@ -59,6 +60,387 @@ def run_hook(module, data, gate_text=None):
     finally:
         sys.stdin = old_stdin
     return code, err.getvalue()
+
+
+PASSKEY_OK = "assinatura-boa"
+
+
+def fake_passkey(record, expect, _now):
+    """Stands in for `passkey-verify` (its cryptography is proven by the app's test): the record's claims must be what is expected,
+    and the signature is good only when it says so."""
+    p = _passkey.payload_of(record) or {}
+    return record.get("signature") == PASSKEY_OK and all(str(p.get(k)) == str(expect[k]) for k in ("kind", "scope", "project", "subject"))
+
+
+def iphone_signs(rid, *, now, sig=PASSKEY_OK, subject=None, scope=None):
+    """What the server writes when he approves the card with Face ID: `approvals/signed/<remote id>.json`."""
+    req = json.loads((_passkey.approvals_dir() / "pending" / f"{waiver.remote_id(rid)}.json").read_text(encoding="utf-8"))
+    payload = {"v": 1, "kind": "waiver", "scope": scope or req["scope"], "project": req["project"], "subject": subject or req["subject"],
+               "nonce": f"n-{rid}-{now}", "issued_at": now, "expires_at": now + 600}
+    raw = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode()
+    record = {"payload_bytes_b64": base64.urlsafe_b64encode(raw).decode().rstrip("="), "credential_id": "Y3JlZA", "signature": sig}
+    path = _passkey.approvals_dir() / "signed" / f"{waiver.remote_id(rid)}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(record), encoding="utf-8")
+    return path
+
+
+def iphone_declines(rid, *, now):
+    path = _passkey.approvals_dir() / "declined" / f"{waiver.remote_id(rid)}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"id": waiver.remote_id(rid), "at": now, "expires_at": now + 600}), encoding="utf-8")
+
+
+def clear(*folders):
+    for d in folders or ("pending",):
+        for path in list((waiver.home() / d).glob("*.json")) if (waiver.home() / d).is_dir() else []:
+            path.unlink()
+
+
+def forced_card(p):
+    """A card the agent writes by hand for a request `request` would not open one for: what it gets must still refuse."""
+    pending = json.loads((waiver.home() / "pending" / f"{p['id']}.json").read_text(encoding="utf-8"))
+    if not (_passkey.approvals_dir() / "pending" / f"{waiver.remote_id(p['id'])}.json").exists():
+        waiver._write_card(pending, ("mac.tailnet.ts.net", 2182))
+
+
+def discard(path):
+    return f"python3 mjrp-scripts/_safe.py discard {path}"
+
+
+# F388 (CC-ADR-0072, the audit's P2-4): the inventory of every act the Touch ID gives, and the passkey's way of each. A new caller of the
+# Touch ID that is not here fails `inventory_cases`, so a gate born later cannot stay with the Touch ID alone without someone deciding it.
+ROOT = HERE.parent
+CC_SRC = ROOT / "apps" / "control-center" / "src" / "control_center"
+TOUCH_ID_ACTS = {
+    # the Control Center's proof of presence (`Presence.ask`): the file that asks it -> the kind of the remote approval that does the same
+    "usecases/acceptance_apply.py": "accept",        # the acceptance of a feature, an issue, an ADR, a batch, the order
+    "usecases/catalog_apply.py": "catalog",          # the marks of the catalog
+    "usecases/proposal_answers.py": "proposal",      # the answers to the agents' proposals
+    "usecases/mac_login.py": "login",                # the entry in the Control Center
+    "usecases/remote_enroll.py": None,               # enrolling and revoking a passkey: only on the Mac (CC-ADR-0072 § 4)
+}
+SCRIPT_ACTS = {
+    # the scripts that ask the Touch ID themselves -> the passkey's way
+    "visual_gate.py": "merge",                       # the MJRP's OK on the fast lane at the merge (and the fix's single passkey)
+    "waiver.py": "waiver",                           # the waiver of every gate (`waiver.GATES`, closed above gate by gate)
+}
+
+
+def inventory_cases():
+    asked = sorted(str(f.relative_to(CC_SRC)) for f in CC_SRC.rglob("*.py") if "presence.ask(" in f.read_text(encoding="utf-8"))
+    check("inventário: todo pedido do Touch ID no Control Center está no inventário", asked == sorted(TOUCH_ID_ACTS))
+    mine = sorted(f.name for f in HERE.glob("*.py") if not f.name.endswith("_selftest.py")
+                  and any(m in f.read_text(encoding="utf-8") for m in ('/ "presence"', '/ "waiver-sign"')))
+    check("inventário: todo script que pede o Touch ID está no inventário", mine == sorted(SCRIPT_ACTS))
+    kinds = (CC_SRC / "rules" / "remote_approval.py").read_text(encoding="utf-8")
+    for where, kind in {**TOUCH_ID_ACTS, **SCRIPT_ACTS}.items():
+        if kind is None:
+            check(f"inventário: {where} fica só no Mac (cadastrar e revogar a passkey)", where == "usecases/remote_enroll.py")
+        else:
+            check(f"inventário: {where} tem o caminho da passkey ({kind})", f'"{kind}"' in kinds)
+
+
+def passkey_cases(tmp):
+    """UAT-658 (CC-ADR-0071): the same request granted from the iPhone with the passkey, whichever comes first; and only what can be judged."""
+    waiver.passkey_check = fake_passkey
+    waiver.listener = lambda: ("mac.tailnet.ts.net", 2182)
+    clear("pending", "presented", "declined", "granted")
+    (waiver.home() / "dialogs.json").unlink(missing_ok=True)
+    t = 50_000
+    cmd = discard("build/out.txt")
+
+    p = waiver.request(["deletion"], "rode, push ou nao", command=cmd, now=t)
+    remote = _passkey.approvals_dir() / "pending" / f"{waiver.remote_id(p['id'])}.json"
+    check("iPhone: o pedido abre também um cartão de longe", remote.is_file() and (p.get("remote") or {}).get("link", "").endswith(
+        f"/remote/login?request={waiver.remote_id(p['id'])}"))
+    card = json.loads(remote.read_text(encoding="utf-8")) if remote.is_file() else {"waiver": {}}
+    check("iPhone: o cartão é do tipo waiver, do harness, com a frase do Touch ID", card.get("kind") == "waiver"
+          and card.get("project") == "mjrp-harness" and card.get("scope") == p["id"]
+          and card.get("waiver", {}).get("phrase") == waiver.describe(card.get("waiver", {})))
+    check("iPhone: o assunto assinado é o hash do pedido com a frase", card.get("subject") == hashlib.sha256(waiver.canonical(card["waiver"])).hexdigest())
+    check("iPhone: o cartão vence com o pedido", card.get("expires_at") == t + waiver.VALID_SECONDS)
+    check("iPhone: sem a assinatura do iPhone, nada passa", waiver.passes("deletion", command=cmd, now=t + 1) is None)
+    iphone_signs(p["id"], now=t + 2)
+    check("a trava não adota sozinha (só o vigia)", waiver.passes("deletion", command=cmd, now=t + 3) is None
+          and not (waiver.home() / "granted" / f"{p['id']}.json").exists())
+    check("o vigia adota a assinatura do iPhone", waiver.adopt_passkey(t + 3) == [p["id"]])
+    check("iPhone: assinatura válida passa, uma vez", waiver.passes("deletion", command=cmd, now=t + 4) == p["id"])
+    check("iPhone: o segundo uso recusa", waiver.passes("deletion", command=cmd, now=t + 5) is None)
+    rec = json.loads((waiver.home() / "granted" / f"{p['id']}.json").read_text(encoding="utf-8"))
+    check("iPhone: a dispensa gravada diz a prova (passkey)", rec.get("proof") == "passkey")
+    ledger = (waiver.home() / "ledger.jsonl").read_text(encoding="utf-8")
+    check("iPhone: o registro diz que veio do iPhone", '"proof": "passkey"' in ledger)
+
+    p = waiver.request(["deletion"], "rode", command=discard("a"), now=t + 10)
+    iphone_signs(p["id"], now=t + 11, sig="forjada")
+    waiver.adopt_passkey(t + 12)
+    check("iPhone: assinatura que não confere recusa", waiver.passes("deletion", command=discard("a"), now=t + 12) is None)
+
+    p = waiver.request(["deletion"], "rode", command=discard("b"), now=t + 20)
+    iphone_signs(p["id"], now=t + 21)
+    waiver.adopt_passkey(t + 22)
+    check("iPhone: assinatura vencida (10 min) recusa", waiver.passes("deletion", command=discard("b"), now=t + 21 + 601) is None)
+
+    clear()
+    p = waiver.request(["deletion"], "rode", command=discard("c"), now=t + 30)
+    pend = waiver.home() / "pending" / f"{p['id']}.json"
+    body = json.loads(pend.read_text(encoding="utf-8"))
+    body["why"] = "outra coisa"                       # the agent changes the request after the card was shown: the hash no longer holds
+    pend.write_text(json.dumps(body), encoding="utf-8")
+    iphone_signs(p["id"], now=t + 31)
+    waiver.adopt_passkey(t + 32)
+    check("iPhone: pedido mudado depois do cartão recusa", waiver.passes("deletion", command=discard("c"), now=t + 33) is None)
+
+    clear()
+    p = waiver.request(["deletion"], "rode", command=discard("d"), now=t + 40)
+    iphone_signs(p["id"], now=t + 41, subject="0" * 64)
+    waiver.adopt_passkey(t + 42)
+    check("iPhone: assinatura de outro conteúdo recusa", waiver.passes("deletion", command=discard("d"), now=t + 42) is None)
+
+    clear()
+    p = waiver.request(["deletion"], "rode", command=discard("e"), now=t + 50)
+    iphone_declines(p["id"], now=t + 51)
+    waiver.watch_once(sign=fake_sign, now=t + 52)
+    check("iPhone: recusado no iPhone fica recusado e o Mac não abre o diálogo", (waiver.home() / "declined" / f"{p['id']}.json").exists()
+          and not (waiver.home() / "granted" / f"{p['id']}.json").exists())
+
+    # whichever comes first: the Mac fails (he is away), the iPhone still can; the Mac grants, the card closes
+    def away(_r, _d):
+        return 3, "sem o dedo em 90 s"
+    p = waiver.request(["deletion"], "rode", command=discard("f"), now=t + 60)
+    waiver.watch_once(sign=away, now=t + 61)
+    check("primeiro que chegar: o Mac sem o dedo não fecha o pedido do iPhone", (waiver.home() / "pending" / f"{p['id']}.json").exists()
+          and not (waiver.home() / "declined" / f"{p['id']}.json").exists())
+    iphone_signs(p["id"], now=t + 62)
+    waiver.watch_once(sign=away, now=t + 63)
+    check("primeiro que chegar: o vigia adota a assinatura do iPhone", (waiver.home() / "granted" / f"{p['id']}.json").exists()
+          and not (waiver.home() / "pending" / f"{p['id']}.json").exists())
+    check("primeiro que chegar: e ela passa", waiver.passes("deletion", command=discard("f"), now=t + 64) == p["id"])
+
+    p = waiver.request(["deletion"], "rode", command=discard("g"), now=t + 70)
+    waiver.watch_once(sign=fake_sign, now=t + 71)
+    check("primeiro que chegar: o Mac deu, o cartão do iPhone fecha", (_passkey.approvals_dir() / "declined" / f"{waiver.remote_id(p['id'])}.json").exists())
+    iphone_signs(p["id"], now=t + 72)
+    waiver.adopt_passkey(t + 73)
+    check("primeiro que chegar: uma dispensa só (a do Mac)", waiver.passes("deletion", command=discard("g"), now=t + 73) == p["id"]
+          and waiver.passes("deletion", command=discard("g"), now=t + 74) is None
+          and json.loads((waiver.home() / "granted" / f"{p['id']}.json").read_text(encoding="utf-8")).get("proof", "enclave") == "enclave")
+
+    clear()
+    archive_cmd = '{"session_id": "local_abc-123"}'
+    p = waiver.request(["archive"], "arquive", command=archive_cmd, now=t + 75)
+    iphone_signs(p["id"], now=t + 76)
+    waiver.adopt_passkey(t + 76)
+    check("arquivar com só o session_id: o iPhone dá", p.get("remote") is not None and waiver.passes("archive", command=archive_cmd, now=t + 77) == p["id"])
+
+    # F388 (CC-ADR-0072): what the Touch ID waives, the passkey waives. One test per act of the inventory: by command, every gate that
+    # judges a command; the push and --no-verify included
+    by_command = [
+        (["human-valves"], "git push origin main", "o push (a válvula)"),
+        (["human-valves"], "git commit --no-verify -m x -- a.txt", "o --no-verify (a válvula)"),
+        (["catalog-marks"], "echo carimbo", "a trava dos carimbos e do aceite"),
+        (["deletion"], "rm -rf build", "a trava de apagar, qualquer comando"),
+        (["deletion"], discard("build/out.txt"), "a trava de apagar, o discard"),
+        (["archive"], '{"session_id": "local_abc-123"}', "a trava de arquivar"),
+        (["machine-load"], "uv run pytest", "a trava de carga da máquina"),
+        (["state-first"], "echo x", "a trava do card em andamento"),
+        (["deletion", "archive"], discard("a"), "duas travas num pedido"),
+    ]
+    for i, (gates, command, name) in enumerate(by_command):
+        clear("pending", "granted")
+        at = t + 80 + i
+        p = waiver.request(gates, "rode", command=command, now=at)
+        card = p.get("remote") is not None
+        iphone_signs(p["id"], now=at) if card else None
+        waiver.adopt_passkey(at)
+        first = [waiver.passes(g, command=command, now=at) for g in gates]
+        again = [waiver.passes(g, command=command, now=at) for g in gates]
+        check(f"paridade, comando: {name}: o iPhone dá, uma vez por trava", card and first == [p["id"]] * len(gates) and again == [None] * len(gates))
+
+    # the one exception (CC-ADR-0072 § 4): a passkey never changes its own list, nor switches every hook off; the Touch ID still can
+    only_mac = [
+        (["deletion"], discard("apps/control-center/ops/passkeys/trusted.json"), "apagar a lista das passkeys"),
+        (["deletion"], discard("apps/control-center/OPS/Passkeys/trusted.json"), "a lista em outra caixa"),
+        (["human-valves"], "MAIN" + "_REF_OVERRIDE=x git update-ref refs/heads/main " + "0" * 40, "a válvula que desliga a trava da main"),
+        (["human-valves"], "git -c core.hooksPath=/dev/null commit -m x", "core.hooksPath"),
+        (["human-valves"], "git config Core.HooksPath x", "core.hooksPath em outra caixa"),
+    ]
+    for gates, command, name in only_mac:
+        clear()
+        p = waiver.request(gates, "rode", command=command, now=t + 95)
+        no_card = p.get("remote") is None and not (_passkey.approvals_dir() / "pending" / f"{waiver.remote_id(p['id'])}.json").exists()
+        forced_card(p)
+        iphone_signs(p["id"], now=t + 95)
+        waiver.adopt_passkey(t + 95)
+        check(f"exceção (só no Mac): {name}: sem cartão no iPhone, e o cartão forjado não vale", no_card
+              and all(waiver.passes(g, command=command, now=t + 96) is None for g in gates))
+    clear()
+    p = waiver.request(["human-valves"], "rode", command="git -c core.hooksPath=/dev/null commit -m x", now=t + 97)
+    waiver.grant(p["id"], sign=fake_sign, now=t + 97)
+    check("exceção: o Touch ID dá o que a passkey não dá", waiver.passes("human-valves", command="git -c core.hooksPath=/dev/null commit -m x",
+                                                                         now=t + 98) == p["id"])
+
+    # by repository: every gate, on the main too (the commit, the merge, the move of the main)
+    repo = tmp / "roots"
+    repo.mkdir()
+    git(repo, "init", "-q", "-b", "main")
+    git(repo, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "a")
+
+    def given_from_iphone(gates, ref=None, at=t + 100):
+        clear("pending", "granted")
+        given = waiver.request(gates, "rode", root=str(repo), ref=ref, now=at)
+        if given.get("remote") is not None:
+            iphone_signs(given["id"], now=at)
+            waiver.adopt_passkey(at)
+        return given
+
+    def stage(rel, text="x\n"):
+        (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+        (repo / rel).write_text(text, encoding="utf-8")
+        git(repo, "add", "-A")
+
+    def unstage(rel):
+        git(repo, "reset", "-q")                      # the index back to HEAD (a name in another case is unstaged too)
+        (repo / rel).unlink()
+
+    for gate in ("pre-commit", "commit-msg", "pre-merge-commit", "stop"):
+        p = given_from_iphone([gate])
+        stage("a.txt")
+        check(f"paridade, repositório: {gate} na main, pelo iPhone", p.get("remote") is not None
+              and waiver.passes(gate, root=str(repo), now=t + 101) == p["id"] and waiver.passes(gate, root=str(repo), now=t + 101) is None)
+        unstage("a.txt")
+    for rel in ("mjrp-scripts/waiver.py", "mjrp-scripts/hooks/pre-commit", ".mjrp-project.yml", "apps/control-center/ops/waiver/public-key.txt"):
+        p = given_from_iphone(["pre-commit"])
+        stage(rel)
+        check(f"paridade, repositório: commit que toca {rel} passa pelo iPhone (risco aceito pelo MJRP)",
+              waiver.passes("pre-commit", root=str(repo), now=t + 102) == p["id"])
+        unstage(rel)
+    for rel in ("apps/control-center/ops/passkeys/trusted.json", "apps/control-center/OPS/PassKeys/trusted.json"):
+        p = given_from_iphone(["pre-commit", "commit-msg"])
+        stage(rel)
+        check(f"exceção: commit que toca {rel} não passa pela passkey", waiver.passes("pre-commit", root=str(repo), now=t + 103) is None
+              and waiver.passes("commit-msg", root=str(repo), now=t + 103) is None)
+        unstage(rel)
+
+    # the move of the main (reference-transaction): any move from the HEAD it was asked at, as the Touch ID's; never one that changes the list
+    head = git(repo, "rev-parse", "HEAD").stdout.strip()
+    stage("b.txt")
+    git(repo, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--no-verify", "-m", "b")
+    good = git(repo, "rev-parse", "HEAD").stdout.strip()
+    stage("apps/control-center/ops/passkeys/trusted.json")
+    git(repo, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--no-verify", "-m", "lista")
+    bad = git(repo, "rev-parse", "HEAD").stdout.strip()
+    git(repo, "reset", "-q", "--soft", head)
+    git(repo, "reset", "-q")
+    (repo / "b.txt").unlink()
+    (repo / "apps/control-center/ops/passkeys/trusted.json").unlink()
+    for name, new, ok in (("um commit comum", good, True), ("um commit que muda a lista das passkeys", bad, False)):
+        p = given_from_iphone(["reference-transaction"], ref="refs/heads/main")
+        got = waiver.passes("reference-transaction", root=str(repo), ref="refs/heads/main", old=head, new=new, now=t + 104)
+        check(f"paridade, a main: mover a main para {name} {'passa' if ok else 'não passa'} pelo iPhone", p.get("remote") is not None
+              and (got == p["id"] if ok else got is None))
+    p = given_from_iphone(["reference-transaction"], ref="refs/heads/main")
+    check("paridade, a main: de outro HEAD não passa", waiver.passes("reference-transaction", root=str(repo), ref="refs/heads/main",
+                                                                    old=good, new=bad, now=t + 105) is None)
+    p = given_from_iphone(["commit"])
+    stage("c.txt")
+    check("paridade, a main: «--gate commit» (as três travas do commit na main) pelo iPhone", p.get("remote") is not None
+          and all(waiver.passes(g, root=str(repo), now=t + 106) == p["id"] for g in ("pre-commit", "commit-msg"))
+          and waiver.passes("reference-transaction", root=str(repo), ref="refs/heads/main", old=head, new=good, now=t + 106) == p["id"])
+    unstage("c.txt")
+
+    # one use, shared between the two ways: the iPhone gave it, the Mac refuses; the Mac gave it, the iPhone's adoption does nothing
+    p = given_from_iphone(["pre-commit"])
+    try:
+        waiver.grant(p["id"], sign=fake_sign, now=t + 107)
+        check("uso único: dado pelo iPhone, o Touch ID não dá de novo", False)
+    except waiver.NoWaiver:
+        check("uso único: dado pelo iPhone, o Touch ID não dá de novo", True)
+    clear("pending", "granted")
+    p = waiver.request(["pre-commit"], "rode", root=str(repo), now=t + 108)
+    waiver.grant(p["id"], sign=fake_sign, now=t + 108)
+    iphone_signs(p["id"], now=t + 108)
+    stage("d.txt")
+    check("uso único: dado pelo Mac, a assinatura do iPhone não vira segunda dispensa", waiver.adopt_passkey(t + 108) == []
+          and waiver.passes("pre-commit", root=str(repo), now=t + 109) == p["id"] and waiver.passes("pre-commit", root=str(repo), now=t + 109) is None)
+    unstage("d.txt")
+
+    # the inventory, closed: every gate a waiver names has the passkey's way; a new one without it fails here
+    for gate in waiver.GATES:
+        repo_gate = gate in ("pre-commit", "commit-msg", "pre-merge-commit", "reference-transaction")
+        scope = ({"repo": str(repo / ".git"), "head": "a" * 40, "ref": "refs/heads/main"} if repo_gate
+                 else {"command": "echo x", "command_sha256": waiver.command_sha("echo x")})
+        check(f"inventário: a trava {gate} tem o caminho da passkey",
+              waiver.passkey_problem({"id": "abcdef012345", "gates": [gate], "scope": scope, "why": "x", "asked": 1}) is None)
+    inventory_cases()
+
+    # the ceilings of every field shown, in a request written by hand: C0, C1, the line separators, the direction marks, ref and head
+    hand = [("why", "x" * (waiver.MAX_WHY + 1), "why longo"), ("why", "linha1\nlinha2", "why com quebra"), ("why", "abc‮def", "why com marca de direção"),
+            ("why", "abc def", "why com U+2028"), ("why", "abc\x85def", "why com C1"), ("command", "echo " + "x" * waiver.MAX_COMMAND, "comando longo"),
+            ("command", discard("a b"), "comando com U+2029"), ("ref", "refs/heads/a\nb", "ref com quebra"), ("head", "a" * 5000, "head longo")]
+    for field, value, name in hand:
+        clear()
+        if field in ("ref", "head"):
+            p = waiver.request(["pre-commit"], "rode", root=str(repo), ref="refs/heads/feat/x", now=t + 100)
+        else:
+            p = waiver.request(["deletion"], "rode", command=discard("teto"), now=t + 100)
+        pend = waiver.home() / "pending" / f"{p['id']}.json"
+        body = json.loads(pend.read_text(encoding="utf-8"))
+        if field == "command":
+            body["scope"] = {"command": value, "command_sha256": waiver.command_sha(value)}
+        elif field == "why":
+            body["why"] = value
+        else:
+            body["scope"][field] = value
+        pend.write_text(json.dumps(body), encoding="utf-8")
+        (_passkey.approvals_dir() / "pending" / f"{waiver.remote_id(p['id'])}.json").unlink(missing_ok=True)
+        waiver._write_card(body, ("mac.tailnet.ts.net", 2182))
+        iphone_signs(p["id"], now=t + 101)
+        waiver.adopt_passkey(t + 102)
+        check(f"tetos: {name} escrito à mão não vira dispensa", not (waiver.home() / "granted" / f"{p['id']}.json").exists())
+    for value, name in (("abc‮def", "marca de direção"), ("abc def", "U+2028"), ("abc\x85def", "C1")):
+        try:
+            waiver.request(["deletion"], value, command="echo x")
+            check(f"tetos: o request recusa {name} no why", False)
+        except waiver.NoWaiver:
+            check(f"tetos: o request recusa {name} no why", True)
+
+    nfd = "/tmp/Café/proj/.git"
+    check("frase: mostra o caminho inteiro do repositório",
+          "/a/b/proj " in waiver.describe({"gates": ["pre-commit"], "scope": {"repo": "/a/b/proj/.git", "head": "a" * 40, "ref": "refs/heads/x"},
+                                          "why": "x"}) and nfd.rsplit("/", 2)[0] in waiver.describe({"gates": ["pre-commit"], "scope": {"repo": nfd}, "why": "x"}))
+
+    waiver.listener = lambda: None
+    clear()
+    p = waiver.request(["deletion"], "rode", command=discard("h"), now=t + 110)
+    check("sem o segundo ouvinte, só o Mac (e o pedido diz)", p.get("remote") is None)
+    out = io.StringIO()
+    waiver.listener = lambda: ("mac.tailnet.ts.net", 2182)
+    clear()
+    with contextlib.redirect_stdout(out):
+        waiver.main(["request", "--gate", "deletion", "--why", "x", "--command", discard("i")])
+    said = out.getvalue()
+    check("o request manda o agente notificar o iPhone, com o link", "PushNotification" in said and "/remote/login?request=" in said)
+    clear()
+
+
+_real_lock = waiver.watcher_lock
+
+
+def _raises(fn):
+    try:
+        fn()
+    except waiver.NoWaiver:
+        return True
+    return False
+
+
+def _request_output(command):
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        waiver.main(["request", "--gate", "human-valves", "--why", "x", "--command", command])
+    return out.getvalue()
 
 
 def main():
@@ -157,6 +539,23 @@ def main():
         code, _ = run_hook(module, data)
         check(f"{module}: o segundo uso recusa", code == 2)
 
+    # --- UAT-657: the archive gate's action is only {"session_id": ...}; fields the app adds (session, _consent, reason) do not count
+    import waiver_gate
+    ARCH = "mcp__ccd_session_mgmt__archive_session"
+    app_call = {"tool_name": ARCH, "tool_input": {"session_id": "sess-X", "session": "label", "_consent": True, "reason": "done"}}
+    plain = {"tool_name": ARCH, "tool_input": {"session_id": "sess-X"}}
+    check("arquivar: o texto da ação ignora os campos do app", waiver_gate.action_text(app_call) == waiver_gate.action_text(plain) == '{"session_id": "sess-X"}')
+    p = waiver.request(["archive"], "arquive", command='{"session_id": "sess-X"}')
+    waiver.grant(p["id"])
+    check("arquivar: dispensa de {session_id: X} passa a chamada com session/_consent/reason",
+          waiver.passes("archive", command=waiver_gate.action_text(app_call)) == p["id"])
+    p = waiver.request(["archive"], "arquive", command='{"session_id": "sess-X"}')
+    waiver.grant(p["id"])
+    other = {"tool_name": ARCH, "tool_input": {"session_id": "sess-Y", "session": "label"}}
+    check("arquivar: dispensa da sessão X não passa a sessão Y", waiver.passes("archive", command=waiver_gate.action_text(other)) is None)
+    check("outra ferramenta segue com a entrada inteira",
+          waiver_gate.action_text({"tool_name": "Other", "tool_input": {"a": 1, "session": "s"}}) == '{"a": 1, "session": "s"}')
+
     # --- the git gates: scope by repository and HEAD
     repo = tmp / "repo"
     repo.mkdir()
@@ -178,8 +577,22 @@ def main():
     git(repo, "worktree", "add", "-q", str(wt), "outro")
     check("outro branch no mesmo HEAD recusa", waiver.passes("pre-commit", root=str(wt)) is None)
     other = git(repo, "-c", "user.email=t@t", "-c", "user.name=t", "commit-tree", "-m", "solto", f"{head}^{{tree}}").stdout.strip()
-    check("main movida para um commit que não descende do HEAD recusa",
+    check("main com outro valor antigo recusa",
+          waiver.passes("reference-transaction", root=str(repo), ref="refs/heads/main", old=other, new=head) is None)
+    check("outra ref recusa", waiver.passes("reference-transaction", root=str(repo), ref="refs/heads/outro", old=head, new=other) is None)
+    check("main movida para qualquer lugar (reset, não descendente) passa com o valor antigo certo",
+          waiver.passes("reference-transaction", root=str(repo), ref="refs/heads/main", old=head, new=other) == p["id"])
+    check("a dispensa gasta não passa de novo",
           waiver.passes("reference-transaction", root=str(repo), ref="refs/heads/main", old=head, new=other) is None)
+    p = waiver.request(["commit"], "contorne", root=str(repo))
+    waiver.grant(p["id"])
+    for n in "123":
+        git(repo, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", n)
+    far = git(repo, "rev-parse", "HEAD").stdout.strip()
+    git(repo, "reset", "-q", "--hard", head)
+    check("avanço de vários commits passa", waiver.passes("reference-transaction", root=str(repo), ref="refs/heads/main", old=head, new=far) == p["id"])
+    p = waiver.request(["commit"], "contorne", root=str(repo))
+    waiver.grant(p["id"])
     git(repo, "-c", "user.email=t@t", "-c", "user.name=t", "commit", "-q", "--allow-empty", "-m", "b")
     new = git(repo, "rev-parse", "HEAD").stdout.strip()
     check("main com o commit feito em cima do HEAD passa",
@@ -324,6 +737,41 @@ def main():
     waiver.watch_once(sign=ok_sign, now=t0 + 3702)
     check("recusado devolvido ao pending sem o marcador não reabre", not shown)
 
+    # --- UAT-660: the request never vanishes silently
+    check("UAT-660: o pedido vale 30 minutos", waiver.VALID_SECONDS == 1800)
+    cmd660 = "git push --no-verify origin main"
+    t660 = 5_000_000
+    r1 = waiver.request(["human-valves"], "dispensa", command=cmd660, now=t660)
+    check("UAT-660: wait: aberto antes do fim", waiver.wait(r1["id"], 0, now=t660 + 5)[0] == "aberto")
+    check("UAT-660: wait: aberto aos 29 minutos", waiver.request_state(r1["id"], t660 + 1790)[0] == "aberto")
+    check("UAT-660: wait: vencido aos 31 minutos", waiver.wait(r1["id"], 0, now=t660 + 1860)[0] == "vencido")
+    waiver.prune(now=t660 + 1860)
+    check("UAT-660: vencido sai do pending e vai a expired/, sem sumir", not (waiver.home() / "pending" / f"{r1['id']}.json").exists()
+          and waiver.request_state(r1["id"], t660 + 1860)[0] == "vencido")
+    check("UAT-660: wait de id que nunca houve diz inexistente", waiver.wait("0" * 12, 0)[0] == "inexistente")
+    r2 = waiver.renew(r1["id"], now=t660 + 1900)
+    check("UAT-660: renew pede de novo o mesmo pedido, com id novo", r2["id"] != r1["id"] and r2["scope"] == r1["scope"] and r2["why"] == r1["why"])
+    check("UAT-660: renew do que não venceu recusa", _raises(lambda: waiver.renew(r2["id"], now=t660 + 1901)))
+    waiver.grant(r2["id"], now=t660 + 1910)
+    check("UAT-660: wait: respondido no Mac", waiver.wait(r2["id"], 0, now=t660 + 1911) == ("respondido", "Mac, com o Touch ID"))
+    r3 = waiver.request(["human-valves"], "dispensa", command=cmd660 + " x", now=t660 + 2000)
+    waiver._close(r3["id"], "declined", "o MJRP não confirmou")
+    check("UAT-660: wait: recusado", waiver.wait(r3["id"], 0)[0] == "recusado")
+    check("UAT-660: o request imprime o comando de espera", "waiver.py wait" in _request_output(cmd660 + " y"))
+    stamp = waiver.own_stamp()
+    os.utime(waiver.__file__, ns=(os.stat(waiver.__file__).st_atime_ns, os.stat(waiver.__file__).st_mtime_ns + 10**9))
+    check("UAT-660: o vigia percebe que o próprio arquivo mudou", waiver.own_stamp() != stamp)
+    exited = []
+    waiver.watcher_lock = lambda: object()
+    orig_stamp, calls = waiver.own_stamp, []
+    waiver.own_stamp = lambda: calls.append(1) or (len(calls) > 1)    # first read: the one it runs; then it changed
+    waiver.watch()
+    waiver.own_stamp = orig_stamp
+    check("UAT-660: o vigia sai sozinho quando o arquivo muda (o launchd reabre)", len(calls) >= 2 and not exited)
+
+    passkey_cases(tmp)
+
+    waiver.watcher_lock = _real_lock
     lock_a = waiver.watcher_lock()
     check("o primeiro vigia pega a trava", lock_a is not None)
     check("um segundo vigia não pega a trava", waiver.watcher_lock() is None)

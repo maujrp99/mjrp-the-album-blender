@@ -4,7 +4,7 @@ item: purpose
 from: 1
 to: 2
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0050 · purpose@1 → purpose@2
 
 ## Por que

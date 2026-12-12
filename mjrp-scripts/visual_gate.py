@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """visual_gate.py -- a screen feature is merged with the independent visual recheck's report: evaluated, with no P0.
 
 Born 2026-10-12 (ADR-0017 of the harness, revised after its architecture audit; decision of the MJRP): the Control
@@ -466,7 +466,7 @@ def _human_ok(root, rev, label, fast, waiting, ask):
         notes.append(f"via rápida ({ids}): a aprovação de longe {rid} é da ponta {old} de {label or rev}, não de {tip}: ela vale só para a "
                      f"ponta que mostrou, e um commit novo pede outra - {_far_command(root, 'discard', rid, reason)} e "
                      f"{_far_command(root, 'request', label or rev)}; pedindo o Touch ID")
-    code, detail = ask(f"MJRP Harness: OK visual de {ids} - o ramo {label or rev} @ {tip} entra em {into}")
+    code, detail = ask(f"MAUCTUS Harness: OK visual de {ids} - o ramo {label or rev} @ {tip} entra em {into}")
     if code == 0:
         when = time.strftime("%Y-%m-%d %H:%M")
         note = (f"visual-ok: {ids}\npresence: touch-id\nat: {when}\nbranch: {label or rev}\ntip: {full}\nscreen: {where}\n"

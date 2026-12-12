@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
   "version": "2026-10-14",
   "default_grace_days": 30,
   "open_warning_notes": {
@@ -773,7 +773,7 @@
         "mjrp-scripts/visual_gate.py"
       ],
       "pattern_digest": {
-        "mjrp-scripts/visual_gate.py": "sha256:2208a4b44cb560307f2ed77698c1f11fba3d93d379e5db7d930e282e75bdbaa6"
+        "mjrp-scripts/visual_gate.py": "sha256:785d9f330633e831e2ee244123679c72eaca9c608f4bb0cc7734c80012207896"
       },
       "migration": "CM-0166",
       "superseded": [
@@ -4519,7 +4519,7 @@
     },
     {
       "id": "process-sensors",
-      "version": 16,
+      "version": 20,
       "title": "os sensores do processo que o filho herda (`mjrp-scripts/process_sensors.json`) rodam no filho: o contrato declara os que só rodam declarados",
       "path": ".mjrp-project.yml",
       "applies_to": {
@@ -4535,7 +4535,7 @@
       },
       "since": "2026-11-04",
       "grace_days": 30,
-      "born_of": "UAT-489 (MJRPpersonal, 2026-11-04): o contrato do harness declara 73 sensores e o do MJRPpersonal, 6; o pdlc_vocabulary_check chegava ao filho e nada o rodava, e as travas do fecho vinham sem o registro e os moldes que julgam; cinco features de via rápida entraram na main sem o passo retroativo com o doctor verde. O MJRP, 2026-11-04: o sensor do processo é parte do kernel · v2 (2026-11-07): F200 (S-215): chega o design_system_mirror_check.py, o juiz que a mjrp-defining-design-systems roda antes de publicar o design system no Claude, e o manifesto ganha o lugar `skill` (o sensor que a skill dona roda à mão); o check não muda · v3 (2026-11-07): F220 (S-226): chega o returned_check.py, o sensor do que o MJRP devolve pelo iPhone sem ação além do prazo (`returned_deadline_hours` do contrato, padrão 24 h), que o doctor (W22) e a trava de fim de turno do orquestrador importam; o check não muda · v4 (2026-11-08): F222 (S-227): chega o pile_up_check.py, o sensor do acúmulo do board, só do harness (`harness_only`: o filho não tem o servidor do board); o check não muda · v6 (2026-11-17): F275 (UAT-592): chegam o grafo único dos estados do board, o board_move.py que grava cada passagem e o board_states_check.py, sensor do contrato (`sensors.board_states`); o check pede a chave · v7 (2026-11-18): F289 (UAT-599): chega o schema_bump_check.py, a trava do pre-commit que recusa a subida de versão de um schema do bundle sem os testes de compatibilidade no mesmo commit; o check não muda · v8 (2026-11-18): F291 (S-245, regra 47 do orquestrador): chegam o hooks_map_check.py, sensor do contrato (`sensors.hooks_map`) que reprova o hook do disco fora do mapa, e o mapa `hooks-catalog.json`; o check pede a chave · v9 (2026-11-18): F297 (UAT-603): chega o template_catalog_check.py, a trava do pre-commit que recusa o modelo novo numa skill sem o catálogo canônico no mesmo commit — só do harness (`harness_only`); o check não muda · v10 (2026-11-18): F306 (UAT-618): o manifesto ganha `taught_by` — toda trava que um hook git do kernel capaz de recusar roda declara a skill que ensina o passo que ela cobra, ou `none:` com o motivo, e o autoteste do kernel reprova o que falta; nenhum sensor novo chega ao filho; o check não muda · v11 (2026-11-18): F305 (UAT-617): chega o conflict_marker_check.py, a trava do pre-commit e do pre-merge-commit que recusa marcador de conflito do git no que o commit traz; o check não muda · v12 (2026-11-19): F295 (S-245, regras 39 e 40 do orquestrador): chegam o state_first_check.py, a trava do pre-commit (e o juiz do hook PreToolUse state_first_guard.py) que recusa a escrita e o commit num worktree de feature com o card fora de «Em andamento», e o delegation_brief.py, que gera o brief de delegação; o check não muda · v13 (2026-11-19): F295 (decisão do MJRP, D-03 no Harness Remote): a trava `adr_on_main.py` (F300) declara em `taught_by` a skill que a ensina, `mjrp-recording-decisions`; o check não muda · v14 (2026-11-23): F332 TASK-11 (CC-ADR-0068): o manifesto ganha `kit_sensors`, os sensores que viajam com um kit e não com o kernel — hoje o `check.mjs` do kit do admin, que chega a `tools_path` e roda em `sensors.admin_kit`, cobrado pelo I5 do doctor; o check não muda",
+      "born_of": "UAT-489 (MJRPpersonal, 2026-11-04): o contrato do harness declara 73 sensores e o do MJRPpersonal, 6; o pdlc_vocabulary_check chegava ao filho e nada o rodava, e as travas do fecho vinham sem o registro e os moldes que julgam; cinco features de via rápida entraram na main sem o passo retroativo com o doctor verde. O MJRP, 2026-11-04: o sensor do processo é parte do kernel · v2 (2026-11-07): F200 (S-215): chega o design_system_mirror_check.py, o juiz que a mjrp-defining-design-systems roda antes de publicar o design system no Claude, e o manifesto ganha o lugar `skill` (o sensor que a skill dona roda à mão); o check não muda · v3 (2026-11-07): F220 (S-226): chega o returned_check.py, o sensor do que o MJRP devolve pelo iPhone sem ação além do prazo (`returned_deadline_hours` do contrato, padrão 24 h), que o doctor (W22) e a trava de fim de turno do orquestrador importam; o check não muda · v4 (2026-11-08): F222 (S-227): chega o pile_up_check.py, o sensor do acúmulo do board, só do harness (`harness_only`: o filho não tem o servidor do board); o check não muda · v6 (2026-11-17): F275 (UAT-592): chegam o grafo único dos estados do board, o board_move.py que grava cada passagem e o board_states_check.py, sensor do contrato (`sensors.board_states`); o check pede a chave · v7 (2026-11-18): F289 (UAT-599): chega o schema_bump_check.py, a trava do pre-commit que recusa a subida de versão de um schema do bundle sem os testes de compatibilidade no mesmo commit; o check não muda · v8 (2026-11-18): F291 (S-245, regra 47 do orquestrador): chegam o hooks_map_check.py, sensor do contrato (`sensors.hooks_map`) que reprova o hook do disco fora do mapa, e o mapa `hooks-catalog.json`; o check pede a chave · v9 (2026-11-18): F297 (UAT-603): chega o template_catalog_check.py, a trava do pre-commit que recusa o modelo novo numa skill sem o catálogo canônico no mesmo commit — só do harness (`harness_only`); o check não muda · v10 (2026-11-18): F306 (UAT-618): o manifesto ganha `taught_by` — toda trava que um hook git do kernel capaz de recusar roda declara a skill que ensina o passo que ela cobra, ou `none:` com o motivo, e o autoteste do kernel reprova o que falta; nenhum sensor novo chega ao filho; o check não muda · v11 (2026-11-18): F305 (UAT-617): chega o conflict_marker_check.py, a trava do pre-commit e do pre-merge-commit que recusa marcador de conflito do git no que o commit traz; o check não muda · v12 (2026-11-19): F295 (S-245, regras 39 e 40 do orquestrador): chegam o state_first_check.py, a trava do pre-commit (e o juiz do hook PreToolUse state_first_guard.py) que recusa a escrita e o commit num worktree de feature com o card fora de «Em andamento», e o delegation_brief.py, que gera o brief de delegação; o check não muda · v13 (2026-11-19): F295 (decisão do MJRP, D-03 no Harness Remote): a trava `adr_on_main.py` (F300) declara em `taught_by` a skill que a ensina, `mjrp-recording-decisions`; o check não muda · v14 (2026-11-23): F332 TASK-11 (CC-ADR-0068): o manifesto ganha `kit_sensors`, os sensores que viajam com um kit e não com o kernel — hoje o `check.mjs` do kit do admin, que chega a `tools_path` e roda em `sensors.admin_kit`, cobrado pelo I5 do doctor; o check não muda · v19 (2026-12-10): chega o canon_check.py, o juiz do cânone de design que a mjrp-designing-ui roda à mão no filho antes de mostrar uma tela (`runs: skill`); faltava no manifesto desde 2026-12-07 e o autoteste do kernel ficou vermelho; o check não muda · v20 (2026-12-12): F397 (S-268): chega ao manifesto o tracking_writer_check.py, a trava do escritor único do tracking, como `harness_only` (o filho a ganha no passo dos filhos, com a palavra do MJRP) e com `taught_by: mjrp-integrating-branches`; o check não muda",
       "owner_skill": "mjrp-pdlc-bootstrap",
       "judge_skill": null,
       "check": [
@@ -4564,10 +4564,62 @@
         "mjrp-scripts/process_sensors.json"
       ],
       "pattern_digest": {
-        "mjrp-scripts/process_sensors.json": "sha256:95d0ee08388ff535fcecb7b009f8042154ff01e4163b3f12a393dabbb8bb53df"
+        "mjrp-scripts/process_sensors.json": "sha256:5fb9256c6e599a494fcd313c1af445c798dc8206d9672f10c0b70ee197e763b2"
       },
-      "migration": "CM-0171",
+      "migration": "CM-0177",
       "superseded": [
+        {
+          "version": 17,
+          "migration": "CM-0172",
+          "check": [
+            {
+              "kind": "contract_key",
+              "key": "sensors.pdlc_vocabulary"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.sdd_shape"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.requirements_graph_check"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.board_states"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.hooks_map"
+            }
+          ]
+        },
+        {
+          "version": 16,
+          "migration": "CM-0171",
+          "check": [
+            {
+              "kind": "contract_key",
+              "key": "sensors.pdlc_vocabulary"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.sdd_shape"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.requirements_graph_check"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.board_states"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.hooks_map"
+            }
+          ]
+        },
         {
           "version": 12,
           "migration": "CM-0156",
@@ -4909,6 +4961,58 @@
               "key": "sensors.hooks_map"
             }
           ]
+        },
+        {
+          "version": 18,
+          "migration": "CM-0175",
+          "check": [
+            {
+              "kind": "contract_key",
+              "key": "sensors.pdlc_vocabulary"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.sdd_shape"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.requirements_graph_check"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.board_states"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.hooks_map"
+            }
+          ]
+        },
+        {
+          "version": 19,
+          "migration": "CM-0176",
+          "check": [
+            {
+              "kind": "contract_key",
+              "key": "sensors.pdlc_vocabulary"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.sdd_shape"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.requirements_graph_check"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.board_states"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.hooks_map"
+            }
+          ]
         }
       ]
     },
@@ -4948,8 +5052,45 @@
       "superseded": []
     },
     {
+      "id": "test-coverage",
+      "version": 1,
+      "title": "o arquivo de cobertura de testes do projeto (`docs/specs/test-coverage.md`), gerado de uma rodada medida da suíte — categorias, tipos por caso, tempo por linha — e o orçamento da suíte no contrato (`test_coverage:`)",
+      "path": "docs/specs/test-coverage.md",
+      "applies_to": {
+        "profiles": [
+          "code-app"
+        ],
+        "process_levels": [
+          "minimal",
+          "standard",
+          "full"
+        ],
+        "when": "always"
+      },
+      "since": "2026-12-01",
+      "grace_days": 30,
+      "born_of": "F387 (S-261), 2026-12-01: o push de um filho levou ~9 min na trava antes do push e o MJRP perguntou se o número de testes não era absurdo; a primeira tabela por categoria e tipo saiu dos nomes dos arquivos e de um classificador por palavra-chave, com números inventados (o kaizen de 2026-12-01 08:53). Decisões do MJRP no dia: cada projeto gera o próprio arquivo de cobertura de uma rodada medida («SEM INVENTAR»), com o tempo medido por linha; declara o orçamento da suíte no contrato; a `mjrp-ensuring-quality` é dona do custo da suíte; um sensor confere que o arquivo existe, está em dia e cabe no orçamento",
+      "owner_skill": "mjrp-ensuring-quality",
+      "judge_skill": "mjrp-ensuring-quality",
+      "check": {
+        "kind": "script",
+        "script": "test_coverage_check.py",
+        "label": "o projeto não tem o arquivo de cobertura de testes medido, ou o contrato não declara o orçamento da suíte, ou a suíte passou do orçamento"
+      },
+      "pattern_sources": [
+        "mjrp-scripts/test_coverage_check.py",
+        "mjrp-scripts/test_coverage.py"
+      ],
+      "pattern_digest": {
+        "mjrp-scripts/test_coverage_check.py": "sha256:eb366179c5e4eacae905ddce5e48fe4e05848af8b6dfc83e620600c52265325d",
+        "mjrp-scripts/test_coverage.py": "sha256:14a69063f9d2a2c40bb20a2c34a667759a679168bf10b205a09a8922b48a902b"
+      },
+      "migration": "CM-0174",
+      "superseded": []
+    },
+    {
       "id": "session-close",
-      "version": 11,
+      "version": 12,
       "title": "a sessão de página que fecha verde se arquiva sozinha, e o checkout principal tira os worktrees mesclados (os dois hooks do `session_close.py`)",
       "path": ".claude/settings.json",
       "applies_to": {
@@ -4965,7 +5106,7 @@
       },
       "since": "2026-11-07",
       "grace_days": 30,
-      "born_of": "o MJRP, 2026-11-07 08:52 (S-218, F206): «tem como termos um mecanismo para os harness e filhos no kernel para encerrar as sessoes finalizada e arquivá-las automáticamente, depois do processo completado?»; o harness tinha 33 worktrees e o MJRPpersonal 49, e só o trem do harness limpava · v5 (2026-11-17): F275 (UAT-592): o fecho verde grava no registro do board a passagem a «Esperando o merge» (board_move.py); o check não muda · v6 (2026-11-18): F290 (UAT-600, o MJRP: «o Harness deveria garantir a manutenção das sessões devidamente»): o aviso pós-merge roda o session-check e só manda arquivar o fecho verde, a sessão calada é cobrada, o Done depois do merge vira pendência; o filho recebe o hook post-merge · v10 (2026-11-28): F353 (UAT-607): a lista de sessões que pararam sem a entrada de fechamento poupa a sessão com lease vivo ou commit de trabalho recente e a nomeia pelo ramo",
+      "born_of": "o MJRP, 2026-11-07 08:52 (S-218, F206): «tem como termos um mecanismo para os harness e filhos no kernel para encerrar as sessoes finalizada e arquivá-las automáticamente, depois do processo completado?»; o harness tinha 33 worktrees e o MJRPpersonal 49, e só o trem do harness limpava · v5 (2026-11-17): F275 (UAT-592): o fecho verde grava no registro do board a passagem a «Esperando o merge» (board_move.py); o check não muda · v6 (2026-11-18): F290 (UAT-600, o MJRP: «o Harness deveria garantir a manutenção das sessões devidamente»): o aviso pós-merge roda o session-check e só manda arquivar o fecho verde, a sessão calada é cobrada, o Done depois do merge vira pendência; o filho recebe o hook post-merge · v10 (2026-11-28): F353 (UAT-607): a lista de sessões que pararam sem a entrada de fechamento poupa a sessão com lease vivo ou commit de trabalho recente e a nomeia pelo ramo · v12 (2026-12-12): F397 (S-268): com a chave `tracking_writer: on` no contrato do checkout principal, o fecho da sessão de página deixa de ser a entrada de fechamento no log do branch e passa a ser o relato `delivered` aplicado pelo orquestrador (`tracking_report.py`); desligada (o padrão), nada muda; o check não muda",
       "owner_skill": "mjrp-pdlc-bootstrap",
       "judge_skill": null,
       "check": [
@@ -4992,9 +5133,9 @@
         "mjrp-scripts/session_close.py"
       ],
       "pattern_digest": {
-        "mjrp-scripts/session_close.py": "sha256:b1795a777aa0bcd7497bf5c1b2e1a858fc9cdd0ef09cf9113793b84ce86a928a"
+        "mjrp-scripts/session_close.py": "sha256:a9d23ba5e7947dab355e44cdb2b6c7460f3b4af927530d3fe43aa41668a018f0"
       },
-      "migration": "CM-0173",
+      "migration": "CM-0178",
       "superseded": [
         {
           "version": 1,
@@ -5185,6 +5326,30 @@
         {
           "version": 10,
           "migration": "CM-0170",
+          "check": [
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*\\bstop-hook\\b",
+              "label": "sem o hook `Stop` do `session_close.py stop-hook` no `.claude/settings.json` (o refresh do kernel o traz)",
+              "path": ".claude/settings.json"
+            },
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*\\bsession-start\\b",
+              "label": "sem o hook `SessionStart` do `session_close.py session-start` no `.claude/settings.json`",
+              "path": ".claude/settings.json"
+            },
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*post-merge",
+              "label": "sem o hook `mjrp-scripts/hooks/post-merge` (o refresh do kernel o traz: F290)",
+              "path": "mjrp-scripts/hooks/post-merge"
+            }
+          ]
+        },
+        {
+          "version": 11,
+          "migration": "CM-0173",
           "check": [
             {
               "kind": "contains",
@@ -6465,7 +6630,35 @@
       "change": "process-sensors: pattern_digest reestampado"
     },
     {
+      "at": "2026-11-30 19:18",
+      "change": "process-sensors: pattern_digest reestampado"
+    },
+    {
       "at": "2026-11-30 20:06",
+      "change": "session-close: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-01 09:38",
+      "change": "test-coverage: item novo v1 (CM-0174, F387, S-261) — o arquivo de cobertura de testes gerado de uma rodada medida (categorias, tipos por caso, tempo por linha) e o orçamento da suíte no contrato (`test_coverage:`); o juiz é o test_coverage_check.py; o dono é a mjrp-ensuring-quality, que a mjrp-pdlc-bootstrap chama para propor o orçamento"
+    },
+    {
+      "at": "2026-12-01 09:45",
+      "change": "process-sensors: v18 (CM-0175, F387, S-261) — chega o test_coverage_check.py (o juiz do item test-coverage, `runs: [catalog]`) e o gerador test_coverage.py; o check do item não muda; pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-07 09:48",
+      "change": "visual-sensor: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-10 22:55",
+      "change": "process-sensors: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 09:43",
+      "change": "process-sensors: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 09:43",
       "change": "session-close: pattern_digest reestampado"
     }
   ]

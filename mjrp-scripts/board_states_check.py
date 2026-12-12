@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-11-30 · fonte 9f6c47b0d · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 board_states_check.py - the judge of the single graph of states and of the board's record (F275, UAT-592).
 
@@ -91,7 +91,7 @@ def graph_problems(graph):
     return out + lifecycle_problems(graph)
 
 
-EVIDENCE = ("commit", "path", "prototype_approved", "plan", "tasks", "first_task", "merged", "order")
+EVIDENCE = ("commit", "path", "prototype_approved", "plan", "tasks", "first_task", "merged", "importer_started", "order")
 BOARD_STAGES = ("backlog", "explore", "frame", "draw", "ready", "specify", "plan", "tasks", "execute_verify", "homologation",
                 "accepted", "deploy")  # mirror of board_defaults.json `phases` (the stages of the harness's board)
 
