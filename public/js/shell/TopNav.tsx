@@ -49,7 +49,7 @@ export function TopNav() {
     // one title for the whole app (UAT-192), a published text since F100; on the Painel, the title the owner gave its tab, when he gave one
     const panelTitle = usePanelTitle(locale, window.location.pathname)
     useScreenTitle({ tab: panelTitle || t('shell.tab.title') })
-    usePublishedIcon()
+    usePublishedIcon(window.location.pathname)
     const ticks = useRouteTicks() // the bar and the line under it follow the address
     const state = useStore(userStore, store => store.getState())
     const drawnAnew = useNotices(userStore) // the hand-made menu was drawn again at each notice of the user store
