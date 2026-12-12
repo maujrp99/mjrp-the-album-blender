@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 14:52] session — conform ao harness 2026-12-12: 24 notas registradas, o resto parado por ordem do MJRP ou por decisão dele
+
+Branch: wip/conform-harness-2026-12-12
+
+Fecho da sessão de conform no ramo `wip/conform-harness-2026-12-12` (não publicado, não mesclado). Notas registradas em `conformance.applied` porque o check passa: CM-0010, 0040, 0061, 0064, 0075, 0096, 0104, 0109, 0112, 0113, 0120, 0128, 0133, 0149, 0158, 0167, 0168, 0169, 0172, 0173, 0175, 0176, 0177 e 0178. Ficam pendentes, por ordem do MJRP (sem protótipo, wireframe, inventário de tela, teste, juiz ou auditoria retroativos): info-arch@2 (CM-0008, CM-0126), content-audit (CM-0052 a CM-0138) e test-coverage@1 (CM-0174). Ficam pendentes por decisão dele: project-palette (CM-0018, CM-0055: a cor é escolha de design) e report-names (CM-0110 a CM-0163: três relatórios de `reports/audits/` têm `type:` fora da lista do harness). `board_states` segue vermelho: o registro do board (no checkout principal) diz «Pronto para UAT» e a `main` diz Accepted, In Progress ou Draft em 29 features; só o selo do MJRP ou o fecho de cada feature move isso, o agente não infere aceite. Decidido pelo agente, revisável: UAT-361 escrita para a F108, o ponteiro de F93, o parágrafo «Como saber que funcionou» de F104 a F106, os tipos do log. A bateria de testes não foi rodada à parte; só o que o doctor roda.
+
 ## [2026-12-12 14:43] step — conform: 19 cabeçalhos do log no formato; o sensor do kit do admin declarado no contrato
 
 Branch: wip/conform-harness-2026-12-12
