@@ -9,7 +9,7 @@
 
 | Desde | Item |
 |---|---|
-| 2026-11-19 | [F1] MEMORY.md: o ## Now para em 2026-12-01 12:02, a última entrada do docs/log.md é de 2026-12-12 10:55 — atualize o ## Now com o estado de agora (S-61) |
+| 2026-11-19 | [F1] MEMORY.md: o ## Now para em 2026-12-01 12:02, a última entrada do docs/log.md é de 2026-12-12 13:51 — atualize o ## Now com o estado de agora (S-61) |
 | 2026-11-24 | [I5] a cópia do kit do admin 1.0.1 foi mexida neste projeto (1): o sensor herdado do kit test/admin-kit/check.mjs chega e nada o roda: declare-o em `sensors:` do contrato (`admin_kit: "node <tools_path>/check.mjs --ui <ui_path> --core <core_path> --root <tools_path> --project . --skin <skin> [--no-complexity-exceptions]"`). O kit não se edita aqui: edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit --version X.Y.Z` neste projeto |
 | 2026-11-24 | [A1] sensor 'board_states' reprovou (exit 1):   … e mais 7 |
 | 2026-11-30 | [F1] 19 entrada(s) do log.md fora do formato '## [AAAA-MM-DD HH:MM] tipo — título' (ex.: '## [2026-11-30 19:20] docs — F107 born on main: the album (and year) u') — sem o prefixo, o log deixa de responder por data e por grep |
