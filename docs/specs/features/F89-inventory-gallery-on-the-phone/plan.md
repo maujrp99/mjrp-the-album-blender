@@ -33,3 +33,13 @@ Declarações:
 ## Risks & Considerations
 - A grade é a de Albums (2 colunas, 3 de 640 px), com as colunas e os vãos em `--phone-cover-columns`, `--phone-cover-gap-x` e `--phone-cover-gap-y` (`mobile.css` § 1), lidos por Albums (vãos) e pela galeria; o teste `tabletGridsHaveThreeColumns` mantém as classes de Albums e as variáveis em passo. Com cartões de 138 a 281 px o cartão também mostra as duas médias; os links da loja ficam no «⋯».
 - Nada disto foi visto num iPhone de verdade (Safari, a barra que encolhe, o toque).
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-03 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-04 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

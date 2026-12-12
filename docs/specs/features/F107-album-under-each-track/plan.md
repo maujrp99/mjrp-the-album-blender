@@ -28,3 +28,12 @@ Via rápida, mudança pequena: constrói-se a variação B que o MJRP escolheu n
 - `test/screens/playlists/albumUnderTrack.test.tsx`: a frase (com ano, sem ano, sem álbum), a faixa do computador (com e sem ano, a ordem título, álbum, selos), a faixa de outra tela igual a antes, e o celular.
 - `test/screens/playlists/Playlists.sameAsBefore.test.tsx`: as páginas que mudaram estão em `test/fixtures/playlistsAfterF107.json` (escritas por `reports/evidence/F107/playlists-after.mjs`), com um teste de guarda: tirada a linha do álbum, cada página é a de antes.
 - No navegador, a 1280 e a 390: `reports/evidence/F107/`.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | `test/screens/playlists/albumUnderTrack.test.tsx` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-01 | `test/screens/playlists/Playlists.sameAsBefore.test.tsx` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-01 | `reports/evidence/F107/album-under-track-run.txt` (já existente) | `verified_by` do spec | componente | sim |

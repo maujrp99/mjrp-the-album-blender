@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 14:40] step — conform: o Test plan nos plans abertos e a evidência de F93 e F98 apontam para arquivos que existem
+
+Branch: wip/conform-harness-2026-12-12
+
+Conform (record-shapes@3, evidence-folder@4). Os 22 plans de feature `in progress` ganharam a seção `## Test plan`, derivada só dos `verified_by` que o spec já declara (nenhum caso de teste novo; um REQ sem `verified_by` diz isso na linha). F93: o ponteiro `browser-proof-signed-in.txt` passou para `browser-proof-built-site.txt` (19 de 19, o único arquivo da pasta com essa contagem; decidido pelo agente, revisável pelo MJRP). F98: o glob `raw/golden-*.txt` virou os três arquivos que existem.
+
 ## [2026-12-12 14:39] step — conform: o uat.md separa as trilhas Humano e Agente; a F108 declara fixes:
 
 Branch: wip/conform-harness-2026-12-12

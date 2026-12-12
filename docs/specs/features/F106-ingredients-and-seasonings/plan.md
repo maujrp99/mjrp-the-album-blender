@@ -44,3 +44,20 @@ Ficam abertos (pedem decisão ou desenho): 7 (os temperos escondidos não viram 
 - `test/screens/blend/Blend.ingredientsAndSeasonings.test.tsx`: um teste por estado `^f106-blend-*`.
 - `test/screens/admin/RecipeBaseAndAdjustment.test.tsx`: um teste por estado `^f106-panel-*` e `^f106-builder-*`.
 - `test/screens/blend/Blend.sameAsBefore.test.tsx`: as páginas que a F106 mudou comparam com `test/fixtures/blendAfterF106.json`; o foco e o que a tela pede ao mundo seguem comparados com a tela feita à mão.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | `test/screens/admin/RecipeBaseAndAdjustment.test.tsx` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-01 | `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106.md` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-02 | `test/screens/blend/Blend.ingredientsAndSeasonings.test.tsx` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-02 | `test/screens/admin/RecipeBaseAndAdjustment.test.tsx` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-02 | `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f106.md` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-03 | `test/screens/blend/Blend.ingredientsAndSeasonings.test.tsx` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-03 | `test/screens/admin/RecipeBaseAndAdjustment.test.tsx` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-04 | `test/screens/playlists/RegeneratePanel.ingredientsAndSeasonings.test.tsx` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-04 | `reports/evidence/F106/followups/` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-05 | `reports/evidence/F106/followups/` (já existente) | `verified_by` do spec | componente | sim |
+| REQ-06 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

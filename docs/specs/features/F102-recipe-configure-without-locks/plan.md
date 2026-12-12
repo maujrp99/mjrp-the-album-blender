@@ -65,3 +65,13 @@ Um teste por REQ, pelo serviço que a tela usa (`PlaylistGenerationService`) e p
 | 02 | `test/algorithms/configureWithoutLocks.test.js` («REQ-02»), `test/screens/blend/Blend.configured.test.tsx` |
 | 03 | `test/algorithms/configureWithoutLocks.test.js` («REQ-03»), `test/screens/blend/Blend.configured.test.tsx` |
 | 04 | `test/shared/content/recipeDefinition.test.js` (o validador: sem teto, os pisos, a regra das durações, a guarda técnica), `test/screens/admin/RecipesPanel.test.tsx` (4 casos «F102 REQ-04»: o construtor), `test/algorithms/configureWithoutLocks.test.js` (2 casos «F102 REQ-04» e os de pular atualizados), `test/algorithms/blockRecipes.test.js` |
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-03 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-04 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

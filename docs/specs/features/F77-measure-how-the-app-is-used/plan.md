@@ -83,3 +83,14 @@ Declarações dos documentos:
 - **Contagens, não verdade absoluta.** Bloqueadores de anúncio barram `*.i.posthog.com`; o «Do Not Track» do navegador é respeitado (`respect_dnt`). Para uma pessoa, poucos eventos perdidos não mudam a leitura.
 - **Um host próprio (proxy reverso) exige mexer no CSP** do `public/index.html`; hoje só as duas nuvens estão liberadas.
 - **Nada foi mandado ao PostHog.** Sem a chave, a prova é o adaptador falso nos testes, a biblioteca de verdade com um `before_send` que não manda nada, e o adaptador de depuração num navegador. A chegada dos eventos é a tarefa aberta.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-03 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-04 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-05 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
