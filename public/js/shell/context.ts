@@ -12,6 +12,7 @@ import type { Subscribable } from '../react-bridge/useStore'
 
 /** The person the login says is on the app (a Firebase user, as far as the shell reads it). */
 export interface ShellUser {
+    uid?: string
     isAnonymous?: boolean
     displayName?: string | null
     email?: string | null

@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 13:00] step — F100: o menu do perfil tem o link para o Painel, só para a conta de administrador
+
+Branch: fix/f100-admin-link-in-profile
+
+O MJRP, 2026-12-12: «inclua um link para o admin associado ao meu login maujrp@gmail.com. Pode aparecer qdo clica no perfil». O painel da conta ganha a linha «Painel» (ícone de engrenagem), que leva a `/admin`; aparece só quando o registro de administrador da conta (`cmsAdmins/{uid}`, o mesmo que guarda o `/admin`) diz «super» — a conta dele. Não pus o e-mail no código público: a conferência é pelo registro, a mesma do Painel. `services/content/adminCheck.js` junta login e registro para as duas portas (o `gate.ts` passa a usá-lo); o arquivo só desce quando alguém está conectado. Testes: `test/shell/adminLink.test.tsx` novo; `test/setup.js` impede que um teste leia o login ou o banco reais; shell, ui, content e screens verdes; lint e tipos limpos.
+
 ## [2026-12-12 10:55] decision — dispensa 075c17bc22b1 do MJRP (F385)
 
 Branch: main

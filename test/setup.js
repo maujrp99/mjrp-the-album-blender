@@ -5,6 +5,9 @@ import { setIdSource } from '@shared/platform/newId.js'
 // (Node's, the same Web Crypto API the browser has). A test of the port itself takes it away and puts it back.
 setIdSource(() => globalThis.crypto.randomUUID())
 
+// The administrator check of the account panel (F100) reads the real login and database: no test reaches them.
+vi.mock('../public/js/services/content/adminCheck.js', () => ({ isAdministrator: async () => 'not-administrator', isAdministratorNow: async () => false }))
+
 // Browser storage for the tests. Newer Node versions define their own `localStorage` global,
 // which is undefined without a file to write to and hides the one jsdom would provide; so the
 // tests get a small in-memory Storage, emptied before each test.

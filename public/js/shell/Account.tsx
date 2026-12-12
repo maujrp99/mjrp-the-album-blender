@@ -20,6 +20,8 @@ import { ConnectionRows, useConnections } from './ConnectionRows'
 import { useClearCacheQuestion } from './ClearCache'
 import { LanguageRows } from './LanguageRows'
 import { MENU_TEXT } from './menuText'
+import { PANEL_PATH } from './pageIdentity'
+import { useIsAdministrator } from './adminLink'
 import type { ConnectionsModel, Summary } from './connections'
 import type { ShellUser, UserState } from './context'
 
@@ -83,6 +85,7 @@ interface PanelProps {
 
 function Panel({ open, user, signedIn, model, close, panel }: PanelProps) {
     const question = useClearCacheQuestion()
+    const admin = useIsAdministrator(user)
     return (
         <div id="userMenu" role="dialog" aria-label={MENU_TEXT.account} className={`top-panel${open ? '' : ' opacity-0 invisible'}`} ref={panel}>
             <div className="top-panel__who">
@@ -95,6 +98,11 @@ function Panel({ open, user, signedIn, model, close, panel }: PanelProps) {
             <div className="top-panel__rule" />
             <LanguageRows where="panel" />
             <div className="top-panel__rule" />
+            {admin ? (
+                <a id="panelAdminLink" href={PANEL_PATH} className="top-panel__row" data-link="" onClick={close}>
+                    <Icon name="Settings" className="w-4 h-4" />{` ${t('shell.account.panel')}`}
+                </a>
+            ) : null}
             <button id="panelClearCache" type="button" className="top-panel__row" onClick={() => { close(); question.ask() }}>
                 <Icon name="Trash" className="w-4 h-4" />{` ${t('shell.menu.clearCache')}`}
             </button>
