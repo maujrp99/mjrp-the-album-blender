@@ -20,7 +20,6 @@ import { ConnectionRows, useConnections } from './ConnectionRows'
 import { useClearCacheQuestion } from './ClearCache'
 import { LanguageRows } from './LanguageRows'
 import { MENU_TEXT } from './menuText'
-import { PANEL_PATH } from './pageIdentity'
 import { useIsAdministrator } from './adminLink'
 import type { ConnectionsModel, Summary } from './connections'
 import type { ShellUser, UserState } from './context'
@@ -99,7 +98,7 @@ function Panel({ open, user, signedIn, model, close, panel }: PanelProps) {
             <LanguageRows where="panel" />
             <div className="top-panel__rule" />
             {admin ? (
-                <a id="panelAdminLink" href={PANEL_PATH} className="top-panel__row" data-link="" onClick={close}>
+                <a id="panelAdminLink" href="/admin" className="top-panel__row" data-link="" onClick={close}>
                     <Icon name="Settings" className="w-4 h-4" />{` ${t('shell.account.panel')}`}
                 </a>
             ) : null}

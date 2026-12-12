@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 13:45] step — F100: o link do Painel escreve o endereço no código e a verificação é ligada pelo app.js
+
+Branch: fix/f100-admin-link-literal-href
+
+A publicação de 182d697 parou nos testes (nada foi ao ar): a regra das URLs pede o endereço escrito no código (`href="/admin"`, não `PANEL_PATH`). E a importação tardia da verificação dentro do `shell/` mexia no teste de idioma: agora o `app.js` liga a verificação real (`setAdminCheck`); sem ligação, ninguém é administrador (os testes). Sai o mock do `test/setup.js`. O `test/shell/Language.test.tsx` falha às vezes também na main de antes (1 em 4 rodadas): instável, não deste ramo. Suíte de arquitetura e do menu verdes, menos esse e as pastas vazias `views/` e `components/` do Finder (só nesta máquina).
+
 ## [2026-12-12 13:31] decision — dispensas 78acc70f719b e ce9f14ff7da3 do MJRP (F385)
 
 Branch: main
@@ -8803,3 +8809,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-01 11:35] decision — dispensa c1e9f04067e7 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit. Palavras dele: «MJRP: «1. confirmo» — atualize todo board, tudo em Pronto pra UAT (F108)».
+
+## [2026-12-12 13:45] decision — dispensa f11e08067cea do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-merge-commit. Palavras dele: «inclua um link para o admin associado ao meu login. Pode aparecer qdo clica no perfil».
