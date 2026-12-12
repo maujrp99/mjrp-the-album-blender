@@ -19,6 +19,7 @@ import { MENU_TEXT } from './menuText'
 import { accountInitial, accountName } from './accountNames'
 import { signOut } from './signOut'
 import type { ShellUser } from './context'
+import { useIsAdministrator } from './adminLink'
 
 interface Place {
     labelKey: string
@@ -92,6 +93,7 @@ function MenuConnections() {
 
 /** What is inside the menu sheet: four boxes, side by side in the body of the sheet. */
 export function PhoneMenuBody({ user, close, onClearCache }: { user: ShellUser | null; close: () => void; onClearCache: () => void }) {
+    const admin = useIsAdministrator(user)
     return (
         <>
             <AccountBlock user={user} close={close} />
@@ -103,6 +105,12 @@ export function PhoneMenuBody({ user, close, onClearCache }: { user: ShellUser |
             <MenuConnections />
             <LanguageRows where="sheet" />
             <div className="phone-menu__list">
+                {admin ? (
+                    <a id="phoneAdminLink" href="/admin" className="phone-menu__row" data-link="" onClick={close}>
+                        <Icon name="LayoutGrid" className="phone-menu__icon" />
+                        <RowText label={t('shell.footer.admin')} />
+                    </a>
+                ) : null}
                 <ActionRow label={t('shell.menu.clearCache')} icon="Trash" onClick={() => { close(); onClearCache() }} />
                 {isSignedIn(user) ? <ActionRow label={t('shell.menu.signOut')} icon="SignOut" danger onClick={() => { close(); signOut() }} /> : null}
             </div>

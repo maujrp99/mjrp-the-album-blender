@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 17:00] step — F81 e F100: o idioma vem do navegador, e o menu do celular tem o link «Admin»
+
+Branch: fix/f81-browser-language-and-phone-admin
+
+O MJRP, 2026-12-12, respondendo aos «não conferido» do info-arch: «1. sim, pls. 2. o do browser». (1) O menu do celular ganha a linha «Admin» (para `/admin`), só para a conta de administrador, como o painel da conta no computador. (2) Sem escolha da pessoa, o app abre no idioma do navegador; o país (`/country.json`) não é mais perguntado na abertura. Testes de i18n, do menu e das regras de URL e de React verdes; lint, tipos e teto de peso ok.
+
 ## [2026-12-12 16:26] session — fecho da sessão do info-arch em dia
 
 Branch: wip/info-arch-current-2026-12-12
