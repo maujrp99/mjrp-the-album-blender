@@ -3,6 +3,21 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+
+## [2026-12-12 16:26] session — fecho da sessão do info-arch em dia
+
+Branch: wip/info-arch-current-2026-12-12
+
+O `info-arch.md` descreve agora as 16 telas vivas (seção «As telas em produção hoje», blocos `^live-*`); a página de leitura foi regenerada. Não conferido, marcado no texto: o `/albums/:seriesId` com id desconhecido, se gravar playlists exige conta, a mensagem do Blend sem rede, a diferença entre `/saved-playlists` e `/playlist-series`, o link «Admin» ausente do menu do celular, a língua padrão sem escolha. O tipo `docs` do cabeçalho pedido não é aceito pelo doctor (F1): a entrada de trabalho usa `step`. O doctor segue vermelho por itens que já eram do ramo (board_states, admin_kit, info-arch@2 pedindo `UI-xx` que o MJRP dispensou, estado das notas).
+
+Session: claude-code:wip/info-arch-current-2026-12-12 (agent-aaf4068503e0e0594, subagente do orquestrador)
+
+## [2026-12-12 15:47] step — info-arch.md posto em dia com as 16 telas em produção
+
+Branch: wip/info-arch-current-2026-12-12
+
+Decisão do MJRP de hoje: o `info-arch.md` é o que importa manter, sem inventário `UI-xx` à parte. Nova seção «As telas em produção hoje», escrita do código vivo (`app.js`, `screens/`, `shell/`, `ui/`, `i18n/en`): a tabela dos 16 endereços; a moldura (barra, painel da conta com o link «Admin» só do administrador, rodapé, janela de entrar); `/start` (o que mudou), Albums, Coming Soon, Blend (cinco passos), Playlists, Playlists gravadas, o computador do Inventário, `/callback`, o Painel (a porta e os Interruptores, que faltavam) e as respostas do roteador. 79 blocos novos `^live-*`; nenhum ID existente foi renomeado ou apagado. Sitemap, Rótulos, Template → Épico e a abertura do arquivo atualizados; os «Step n of 4» do Blend no celular e o nome «Home» corrigidos no lugar. A página de leitura foi regenerada. Sem código, protótipo, teste ou auditoria.
+
 ## [2026-12-12 15:05] session — fecho da sessão de conform: a segunda rodada do doctor
 
 Branch: wip/conform-harness-2026-12-12

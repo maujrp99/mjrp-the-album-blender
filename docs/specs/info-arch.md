@@ -21,18 +21,23 @@
 
 ## Como este documento está organizado
 
-Este arquivo nasceu com a primeira tela desenhada pela skill de UI neste projeto (F75). **Ele descreve inteira só a tela do inventário com valor estimado.** As outras telas do app existem em produção e estão descritas, por comportamento, em `docs/specs/behavior.md`; aqui elas aparecem só no Sitemap, para situar. Cada tela ganha a sua seção quando for desenhada ou redesenhada.
+Este arquivo nasceu com a primeira tela desenhada pela skill de UI neste projeto (F75). As telas desenhadas em rodadas (inventário, Home, página de entrada, menu, receitas e as do Painel) têm a sua seção. **Desde 2026-12-12, a seção «As telas em produção hoje» descreve também as telas que nunca tiveram protótipo** (Albums, Playlists, Playlists gravadas, Coming Soon, o Blend de hoje, o computador do inventário, o Painel e a moldura), a partir do código vivo; o comportamento delas, por regra, segue em `docs/specs/behavior.md`. Quando uma tela mudar, o estado que deixou de existir fica marcado como aposentado no lugar, nunca apagado.
 
 Desde a F76 o arquivo descreve também **o celular** (até 767 px), em duas seções: «O celular (F76)» e «Estados no celular». O que está escrito fora delas vale para o computador.
 
 ## Sitemap
 
-- **Start** (`/start`; «Home» até a F85; `/home` agora é a página de entrada): criar uma série a partir de um artista ou de uma lista colada
-- **Music Series** (`/albums`): as séries de álbuns e os álbuns de cada uma
-- **The Blending Menu** (`/blend`): escolher série e receita e gerar playlists
-- **Playlists** (`/playlists`, `/saved-playlists`): as playlists geradas e os lotes guardados
+- **Create** (`/start`; «Home» até a F85, «Start» depois, hoje «Create» / «Criar» na barra; `/home` agora é a página de entrada): criar uma série a partir de um artista ou de uma lista colada
+- **Music Series** (`/albums`, `/albums/:seriesId`; `/album-series` e `/series` saltam para `/albums`): as séries de álbuns e os álbuns de cada uma
+  - «By Artist», «By Genre» e «By Track» (`/artists`, `/genres`, `/tracks`): telas «Coming Soon»
+- **The Blending Menu** (`/blend`): escolher série e receita e gerar playlists, em cinco passos
+- **Playlists** (`/saved-playlists` e `/playlist-series`: as gravadas; `/playlists` e `/playlists/edit`: o conjunto recém-gerado ou um lote em edição): as playlists geradas e os lotes guardados
 - **Inventory** (`/inventory`): a coleção da pessoa, com status, notas e (F75) valor estimado
   - a janela de um álbum do inventário
+- **Admin** (`/admin`, `/admin/texts/:screen`, `/admin/<seção>`): o Painel, só do administrador; o link está no painel da conta (só dele) e no rodapé (de todos)
+- **Sem tela:** `/callback` (a volta do login do Spotify, leva a `/start`)
+
+O que cada endereço mostra hoje, com os estados e os rótulos, está em § As telas em produção hoje.
 - **Página de entrada** (F80, aprovada na v2; mora na raiz `/` só para quem não entrou com conta — quem entrou vai direto a `/start`, e `/home`, a home do site, mostra a página a todos, com ou sem conta; o logotipo do app leva a `/home` (F85); decidido pelo agente — revisável; o comportamento está no `behavior.md` § A raiz do site e a página de entrada): o que o produto é, os três momentos, por que álbuns inteiros, «Open the app» e «Sign in». Pública, legível sem JavaScript. **Decisão do MJRP de 2026-11-21, ainda não construída:** «conta aberta sempre home qdo vc acessa o link principal do site, aí vc teria o botao para start» — o endereço principal mostra a home a todos, e ninguém é levado direto a `/start`; com conta, a home tem o menu e «Start» (rodada 3, UAT-241).
 
 ### O esquema de cada nó
@@ -63,6 +68,9 @@ Desde a F76 o arquivo descreve também **o celular** (até 767 px), em duas seç
 | misturar no celular | «Blend it!» | barra de ação do Blend |
 | entrar no app sem conta (página de entrada) | «Open the app» (proposta) | topo, primeira tela e fecho da página de entrada |
 | entrar com a conta (página de entrada) | «Sign in» (a mesma palavra do menu do app) | topo, primeira tela e fecho da página de entrada |
+| a tela que cria a série | «Create» (pt «Criar»; antes «Start») | barra do topo, rodapé, barra de baixo do celular, trilha |
+| o Painel do administrador | «Admin» | painel da conta (só do administrador) e rodapé |
+| um tipo de série que não existe ainda | «Soon» (pt «Em breve») e «Coming Soon» | linha de Albums, menu do celular, telas `/artists`, `/genres`, `/tracks` |
 | um álbum com as faixas ordenadas, de exemplo | «Illustrative · fictional album» | bloco de prova da página de entrada |
 
 ## Busca
@@ -132,6 +140,7 @@ A v2 com o texto em português revisado pelo ouvido do MJRP; nada visual muda. A
 |---|---|
 | Inventário · Janela do álbum do inventário | EP-07 (inventário de álbuns) |
 | O celular: moldura, Albums, janela do álbum, ranking, Playlists, Home, Blend, Inventário | EP-06 (usar o app no celular), estória S-58 |
+| As telas em produção hoje (Create, Albums, Coming Soon, Blend, Playlists, Playlists gravadas, Inventário no computador, Admin, roteador) | sem épico próprio: descrevem o que já vive; cada requisito que as toca aponta para os blocos `^live-*` |
 | Página de entrada (F80, proposta) | EP-10 (levar o Album Blender às lojas e ao público), estória S-62 |
 
 ## Matriz de operações
@@ -240,7 +249,7 @@ Os estados da rodada 1 acima ficam como estão (nenhum requisito aponta para ele
 | Playlists | `/saved-playlists` | `/saved-playlists`, `/playlist-series`, `/playlists` |
 | Inventory | `/inventory` | `/inventory` |
 
-- **Nome na barra do topo:** Start, Albums, Blend, «New Playlists» (`/playlists`), «Edit Playlists» (`/playlists/edit`), Playlists (`/saved-playlists`), Inventory; as telas «em breve» dizem «Series by Artist», «Series by Genre» e «Series by Track».
+- **Nome na barra do topo** (hoje a primeira se chama «Create», pt «Criar»; os nomes vêm do código e do Painel): Start, Albums, Blend, «New Playlists» (`/playlists`), «Edit Playlists» (`/playlists/edit`), Playlists (`/saved-playlists`), Inventory; as telas «em breve» dizem «Series by Artist», «Series by Genre» e «Series by Track».
 - **Menu** (folha de baixo, aberta pelo botão da barra do topo): a conta (ou «Sign In»); «New playlists» (as recém-geradas); «Series by artist», «Series by genre» e «Series by track», cada uma com «Soon»; a ligação com o Spotify; «Clear album cache», que pede confirmação («Clear the album cache?»); «Sign Out».
 - **Voltar ao topo** («Back to top»): botão redondo de 44 px que aparece depois de duas telas de rolagem e some enquanto há janela aberta.
 - **A gaveta ☰ e a barra do computador** só valem de 768 px para cima.
@@ -267,10 +276,10 @@ Os estados da rodada 1 acima ficam como estão (nenhum requisito aponta para ele
 **Playlists gravadas** (`/saved-playlists`): a busca com «Filters»; as fichas dos filtros ligados; a lista de séries, cada uma com as capas em cascata, o nome, «n batches · n playlists» e o «⋯», fechada por padrão; abertas, os lotes (nome legível, fatos, «⋯»); aberto o lote, as playlists (nome, «n tracks · duração»).
 - Abre como folha: **Filters** (a mesma de Albums, com «Show series»), **série** (Add playlists, Open the album series, «Delete all playlists of this series»), **lote** (Edit batch, «Delete batch») e a **janela da playlist** com as faixas.
 
-**Home** (`/home`): o campo do nome da série; o artista (Visual ou Bulk Paste), a busca e «Scan»; os seis filtros de tipo em duas colunas; a grade de capas em duas colunas; a barra de ação com as capas escolhidas, «N albums chosen» e «Create series».
+**Home** (hoje `/start`, «Create»; `/home` é a página de entrada): o campo do nome da série; o artista (Visual ou Bulk Paste), a busca e «Scan»; os seis filtros de tipo em duas colunas; a grade de capas em duas colunas; a barra de ação com as capas escolhidas, «N albums chosen» e «Create series».
 - Abre como folha: **os escolhidos** (o nome da série, uma linha por álbum com ↑ ↓ ✕, «Create series») e, na edição de uma série, a janela de tela cheia com o nome, a lista dos álbuns e o seletor de álbuns, e «Cancel» e «Save Changes» no pé.
 
-**Blend** (`/blend`): o título e a faixa dos quatro passos; o passo 1 com «Blend your Music by» e uma linha da série escolhida; as receitas em uma coluna; a duração; a barra de ação com a nota e «Blend it!».
+**Blend** (`/blend`): o título e a faixa dos passos (hoje cinco: Mix, Recipe, Ingredients, Seasonings e o Blend; eram quatro até a F106); o passo 1 com «Blend your Music by» e uma linha da série escolhida; as receitas em uma coluna; a duração; a barra de ação com a nota e «Blend it!».
 - Abre como folha: **«Choose a series»** (tela cheia, com a busca «Search series»; um toque escolhe e fecha).
 
 **Inventory** (`/inventory`): «N albums» e as três contagens de status como botões; os totais em duas linhas, a moeda e «Data provided by Discogs.»; os avisos dos valores; a barra presa (busca, «A–Z», «Filters», «⋯»); as linhas de 50 em 50 (capa, título, artista, valor com a origem, status, as duas médias, «⋯»); no fim, «Showing 50 of 211» e «Show 50 more».
@@ -325,15 +334,15 @@ Os estados da rodada 1 acima ficam como estão (nenhum requisito aponta para ele
 
 ### Home e Blend
 
-- **Home no celular.** Campo do nome, filtros em duas colunas, grade de duas colunas e a barra de ação «No albums chosen · Pick albums to start» com «Create series» apagado. ^home-phone-default
+- **Home no celular** (a tela de `/start`, hoje «Create»; o nome «Home» é o antigo). Campo do nome, filtros em duas colunas, grade de duas colunas e a barra de ação «No albums chosen · Pick albums to start» com «Create series» apagado. ^home-phone-default
 - **Álbum escolhido.** Anel laranja e o número de ordem na capa; um segundo toque o tira; a barra diz «N albums chosen · Tap to review». ^home-phone-album-chosen
 - **Folha dos escolhidos aberta.** «N albums chosen», o nome da série, uma linha por álbum com ↑ ↓ ✕ e «Create series»; ao remover, «Removed «X» · Undo». ^home-phone-chosen-sheet-open
 - **Nome faltando.** Com o campo do nome vazio, «Create series» não cria: abre a folha, diz «Give the series a name first.» e põe o cursor no campo. ^home-phone-name-required
 - **Criando.** O botão da barra diz «Creating…», apagado. ^home-phone-creating
 - **Edição da série.** Janela de tela cheia com «Cancel» e «Save Changes» no pé; a lista dos álbuns flui no corpo, com ↑ ↓ ✕ em cada linha; remover aqui não tem «Undo» (nada é gravado até «Save Changes»). ^series-edit-phone-default
-- **Blend sem série.** Passo 1 com «Choose a series» e a contagem de séries; «Blend it!» apagado, com «Step 1 of 4: choose a series». ^blend-phone-step1-empty
+- **Blend sem série.** Passo 1 com «Choose a series» e a contagem de séries; «Blend it!» apagado, com «Step 1 of 5: choose a series» (era «of 4» até a F106; atualizado em 2026-12-12). ^blend-phone-step1-empty
 - **Folha «Choose a series» aberta.** Tela cheia com a busca, «n of 49 series» e uma linha por série; um toque escolhe e fecha. ^blend-phone-series-sheet-open
-- **Pronto para misturar.** Série e receita escolhidas: a nota diz «receita · 60 min» e «Blend it!» está ativo; sem receita, «Step 2 of 4: choose a recipe». ^blend-phone-ready
+- **Pronto para misturar.** Série e receita escolhidas: a nota diz «receita · 60 min» e «Blend it!» está ativo; sem receita, «Step 2 of 5: choose a recipe» (era «of 4» até a F106; atualizado em 2026-12-12). ^blend-phone-ready
 - **Misturando.** O botão da barra diz «Blending…», apagado. ^blend-phone-blending
 
 ### Inventário
@@ -353,6 +362,181 @@ Os estados da rodada 1 acima ficam como estão (nenhum requisito aponta para ele
 - **Folha do salto aberta.** Na ordem por artista, as letras («S: 12 albums»); em outra ordem, trechos de 25 posições. Saltar desenha os blocos até lá. ^inventory-phone-jump-open
 - **Folha dos valores aberta.** «About the values» (ou «Why lowest asking prices?» quando a conta não tem as configurações de vendedor): cada total com «n of m albums have a value», a taxa de câmbio e o crédito do Discogs. ^inventory-phone-values-sheet-open
 - **Uma ação em andamento.** Sob a barra presa, uma linha diz o que roda («Reading ratings… 40 of 211»; nos valores, com «Stop»). ^inventory-phone-working
+
+## As telas em produção hoje (conferido no código em 2026-12-12)
+
+Escrito a partir do código vivo (`public/js/app.js`, `screens/`, `shell/`, `ui/` e os textos em `i18n/en`), sem protótipo: o que está aqui é o que a tela faz hoje. Os rótulos vêm do inglês, a língua de reserva; o português tem o mesmo conjunto de chaves, e a barra e o rodapé mudam de palavra (por exemplo «Create» é «Criar» e «Inventory» é «Acervo»). O que não deu para ler no código está marcado «não conferido». Onde uma seção mais antiga deste arquivo (os protótipos F79 a F106) já descreve a tela, esta seção diz só o que mudou ou falta, e aponta para ela.
+
+### Os 16 endereços
+
+| Endereço | O que é | Lugar no Sitemap e na navegação | Situação neste arquivo |
+|---|---|---|---|
+| `/start` | a tela «Create» (era Home, depois Start), a primeira do app (que a página de entrada, `dist/index.html`, seja servida em `/start`: não conferido; § Página de entrada diz que a entrada mora em `/` e `/home`) | primeira parada da barra; leva ao Blend e a Albums | descrita em § A Home (F79); atualizada aqui |
+| `/home` | a página de entrada (F80) | o logotipo leva a ela; fora do app: o app só a pede à página inteira | descrita em § Página de entrada (F80) |
+| `/albums` e `/albums/:seriesId` | as séries de álbuns (todas, ou uma) | segunda parada; linha «Albums» sob a barra | nova aqui |
+| `/album-series` e `/series` | saltam para `/albums` | sem tela própria | nova aqui |
+| `/artists`, `/genres`, `/tracks` | «Coming Soon» | os itens «Soon» do menu | nova aqui |
+| `/blend` | «The Blending Menu» | terceira parada | descrita em § As receitas (F92), § Ingredientes e temperos (F106); atualizada aqui |
+| `/playlists` e `/playlists/edit` | o conjunto recém-gerado, ou um lote salvo sendo editado: a mesma tela | quarta parada (linha «Playlists») | nova aqui |
+| `/saved-playlists` e `/playlist-series` | as playlists gravadas, por série e lote: a mesma tela | quarta parada | nova aqui |
+| `/inventory` | «My Collection» | quinta parada | já descrita (§ Estados › Inventário e § Estados no celular); desktop completado aqui |
+| `/callback` | volta do Spotify, sem tela | nenhum | nova aqui |
+| `/admin`, `/admin/texts/:screen`, `/admin/<seção>` | o Painel, só do administrador | link «Admin» no painel da conta e no rodapé | descrita em §§ F100, F101, F103, F106; Interruptores e a porta completados aqui |
+
+A raiz `/` e `/index-v2.html` levam a `/start`. Um endereço que o app não registra mostra «Page not found» (§ Quando uma tela não abre).
+
+### A moldura (a barra do topo, o painel da conta, o menu do celular e o rodapé)
+
+**Template.** No computador (a partir de 768 px): a barra do topo de 72 px com o logotipo (leva a `/home`), as cinco paradas sobre a fila de barras (a atual em fogo) e o botão da conta; sob a barra, uma linha só em Albums e em Playlists; no fim da página, o rodapé. No celular (até 767 px): a barra do topo com o nome da tela e a barra de baixo, descritas em § O celular (F76). A tela do celular não tem o link «Admin» (não conferido se de propósito).
+
+**Rótulos.** As cinco paradas: «Create», «Albums», «Blend» (no computador, «The Blending Menu»), «Playlists», «Inventory». A ordem e os nomes podem vir do Painel («Top and menu»). A linha de Albums: «By Album», e «By Artist», «By Genre», «By Track» cada um com «Soon». A linha de Playlists: «Saved» (`/saved-playlists`), «New» (`/playlists`), «Series» (`/playlist-series`). Rodapé: «Create», «Albums», «Playlists», «Admin», «Clear Cache», «Powered by MJRP Software», «Last updated: {hora}».
+
+- **Painel da conta fechado.** O botão mostra a inicial de quem tem conta, ou o ícone de música; pontos de conexão (Spotify, Apple Music) e, sem conta, o botão «Sign In» ao lado. ^live-shell-account-closed
+- **Painel da conta aberto, quem tem conta.** «Signed in as» e o nome; «Connections» com Apple Music e Spotify; «Language» (Português, English); «Clear album cache» (abre «Clear the album cache?»); «Sign Out» em vermelho. ^live-shell-account-open
+- **Painel da conta aberto, sem conta.** No lugar do nome, «Sign in to keep your series and playlists.»; o resto igual, menos «Sign Out». ^live-shell-account-guest
+- **Link «Admin» no painel, só do administrador.** Uma linha «Admin» (ícone de painel) acima de «Clear album cache», que leva a `/admin` e fecha o painel. Aparece só para a conta que o servidor reconhece como administradora (o mesmo registro que guarda `/admin`); visitante, outra conta ou uma checagem que falhou não veem nada, sem aviso e sem vão. ^live-shell-account-admin-link
+- **Conexões.** Cada serviço tem a sua linha: «Not connected» com «Connect»; «Connecting…»; «Checking…» (Apple Music, enquanto não se sabe, sem botão); «Connected as {nome}» com «Disconnect», que pergunta «Disconnect from {serviço}?» e, feito, avisa «Disconnected from {serviço}»; «Could not connect» com «Try again». ^live-shell-connections
+- **Janela de entrar.** «Welcome Back», «Sign in to sync your playlists across devices», «Sign in with Google», «Sign in with Apple», «or continue as guest» e «Continue as Guest», o aviso «Series, playlists and inventory made as a guest stay with the guest session. They are not copied to your account when you sign in.» e os termos. Estados: «Signing in...», «Successfully signed in!», «Sign-in cancelled», «Login failed: {motivo}», «Login provider not enabled…». ^live-shell-login-window
+- **Rodapé com «Admin» para todos.** O link «Admin» do rodapé aparece a todos, com ou sem conta, e quem não é administrador cai nas respostas de § O Painel › A porta (não restrito como o link do painel da conta). ^live-shell-footer-admin
+- **Rodapé, limpar o cache.** «Clear Cache» (desabilitado enquanto limpa), depois «Cache Cleared!» ou «Could not clear the cache», em vermelho. Com a fonte do Discogs ligada, o rodapé traz a frase de crédito do Discogs (§ Estados › Inventário). ^live-shell-footer-cache
+- **Idioma.** O painel da conta e a folha do celular trazem as duas línguas; a escolha troca os rótulos da barra e das telas na hora. A língua escolhida por padrão quando a pessoa nunca escolheu: não conferido. ^live-shell-language
+
+### /start · «Create» (a tela que cria a série)
+
+**Template.** Palco (título, campo único, «What is a series?»), resultados (discografia ou lista colada), base com a série e o botão «Create series». Descrita por inteiro em § A Home (F79) › Estados; os blocos `^home-*` valem. O que mudou desde essa seção:
+
+- **O nome da tela.** A parada e a trilha dizem «Create» (pt: «Criar»); «Start» e «Home» são nomes antigos. A trilha das outras telas começa em «Create». ^live-start-name
+- **Depois de salva.** A base diz ««{nome}» is saved and won't change here. Click a cover to start another series.» (no celular, «Tap»), com «Blend it now», «Open the series», «Start another series». ^live-start-after-saved
+- **Tipos ainda sendo confirmados.** A linha das fichas diz «17 studio albums · newest first · confirming album types…» enquanto o tipo de cada disco é conferido; os tipos são Studio, EPs, Singles, Live, Compendiums e Other. ^live-start-classifying
+- **Lista colada, linha a linha.** Cada linha é «ready» ou diz o que falta («add « - » between artist and album», «not found in the catalog: fix the spelling here», «the catalog did not answer: try this line again»); «Add albums», «Add this line», e o relatório «Added N albums.», «N lines were skipped and are still here to fix.», «N lines were already in your series.». Os mesmos estados de `^home-paste-list` e `^home-paste-report`. ^live-start-paste-lines
+- **Sem conta.** A linha «You're not signed in: the series is saved to this browser only. Sign in to keep it on every device.», com «Sign in» abrindo a janela de entrar (`^home-guest`). ^live-start-guest
+
+Estados que ficam como em § A Home: `^home-typing`, `^home-searching`, `^home-discography`, `^home-albums-chosen`, `^home-dock-one`, `^home-dock-many`, `^home-dock-reorder`, `^home-dock-removed-undo`, `^home-artist-not-found`, `^home-catalog-error`, `^home-name-missing`, `^home-creating`, `^home-created`, `^home-create-failed`.
+
+### /albums e /albums/:seriesId · as séries de álbuns
+
+**Lugar.** Segunda parada, linha «By Album» sob a barra. A trilha é «Create › Albums». `/albums` mostra todas as séries, cada uma um grupo; `/albums/:seriesId` (ou `?seriesId=`) mostra uma; escolher uma série no filtro troca o escopo sem sair da tela. `/album-series` e `/series` saltam para `/albums`.
+
+**Template (computador).** Trilha; título («All Albums Series», ou o nome da série) com «Blend your Albums», que leva a `/blend?seriesId=…`; a barra de filtros (busca, ordem das séries, filtros Series, Artist, Year, Source, a troca de grade e lista, e a releitura das fontes); o pager de cima; os grupos de série (cada um com a capa em cascata, o nome, «N albums», «Edit Series» e «Delete Series»); os álbuns em grade, com selos e as ações do cartão; o pager de baixo; o rodapé «Last updated: {hora}». As janelas abrem sobre a tela: edição da série, exclusão, o álbum, adicionar ao inventário e o ranking.
+
+**Rótulos.** Ordem das séries: «# of Albums (↑)», «# of Albums (↓)», «Name (A-Z)», «Name (Z-A)», «Newest», «Oldest». Year: 1960s, 1970s, 1980s, 1990s, 2000s+. Source: «My Ranking», «Pending», «BestEverAlbums», «Popularity», «AI Enriched». Cartão: «Rank» (ou «Ranked»), «Add» (ao inventário), «Del», «Refetch»; selos «Spotify», «BestEverAlbums», «MY RANKING». Pager: «Showing … of … series», «Series per page», «Pages» e «Scroll», «Previous», «Next», «Go to page», «Page n of m», «Load N more».
+
+- **Carregando.** Enquanto a primeira leitura das séries não volta, a tela mostra esqueletos de série (cartões-fantasma) e nunca «No albums in library»; o esqueleto de uma série some quando os álbuns dela chegam. ^live-albums-loading
+- **Biblioteca vazia.** Sem série nenhuma e nada carregando: ícone, «No albums in library», «Create a series from the home page to get started» e o botão «Go and create!», que leva a `/start`. ^live-albums-empty
+- **Nenhum álbum nos filtros.** «No albums match your filters», «Try adjusting your search or filters»; o pager diz «No series matches these filters». ^live-albums-no-match
+- **Série que falhou em parte ou toda.** Uma faixa na série diz «1 album did not load» ou «N albums did not load», com «Try again»; se nenhum álbum chegou, a série mostra só essa faixa no lugar da grade. ^live-albums-series-failed
+- **Série longa.** Uma série mostra os primeiros álbuns e «Load N more albums»; carregar leva o foco ao primeiro álbum novo. ^live-albums-load-more
+- **Filtros com álbum sem checar.** O pager avisa «N albums have not been checked against the sources yet, so this filter may miss them. An album is checked the first time its series loads.» ^live-albums-unchecked
+- **Álbum sem faixas.** O cartão em lista diz «No tracks available». ^live-albums-no-tracks
+- **Identidade do álbum.** Quando o catálogo só tem o álbum sob outro título, o cartão explica, por exemplo «Asked for by its short title: the catalog only has this one, with a subtitle.» (cinco variantes, `albums.identity.*`). ^live-albums-identity-note
+- **Excluir série.** «Delete Series?» pergunta, com o aviso «Albums will NOT be deleted from inventory.» e, havendo, «Its N saved playlists (N batches) will be deleted too.»; feito: «Series deleted successfully»; falhas: «Could not check the saved playlists of this series. Nothing was deleted.», «Failed to delete series», «Database not initialized». Estando na série excluída, a tela volta a `/albums`. ^live-albums-delete-series
+- **Editar série.** Janela «Edit Series» com «Series Name», «Albums in Series» (N albums; «No albums yet.»), subir, descer, arrastar, «Remove album», o seletor para adicionar («Added: {título}», «Album already in list»), «Cancel» e «Save Changes» («Saving…»). Recusas: «Give the series a name before saving.», «The database is not ready yet. Nothing was saved; your changes are still here.», «The series could not be saved. Your changes are still here: you can try again.»; feito: «Series updated»; «Series not found». ^live-albums-edit-series
+- **Remover um álbum da série.** «Remove Album?» «Are you sure you want to remove "{título} - {artista}" from this series?»; «Album removed from series». Quando o app não casa o álbum com o registro da série, «Manual Removal Required» pede o texto exato da consulta («Remove Query»). Falhas: «Failed to remove album: {motivo}». ^live-albums-remove-album
+- **Adicionar ao inventário.** Janela «Add to Inventory»; «Album added to inventory!», «Album is already in your inventory», «Failed to add: {motivo}». ^live-albums-add-inventory
+- **Buscar de novo.** «Refetch» no cartão (ou «Fetch the details again» na folha do celular): aviso «Loading "{título}" again...». Falha: «Failed to load series data». ^live-albums-refetch
+- **Ranking do álbum, no computador.** Janela «Rank Your Album»: «Drag tracks to set your personal ranking:», o selo «#n BEA» e «#n SPFY» em cada faixa, a dica «BEA and Spotify ranks shown for reference. Your ranking will be used in "Top Tracks by My Own Ranking" recipe.», «Back», «Reset», «Save»; feito: «Ranking saved!» (e o aviso «Rankings saved for "{título}"»); falha: «Failed to save. Please try again.» No celular, § Estados no celular › Janela do álbum e ranking. ^live-albums-rank-window
+- **Série aberta que não existe (`/albums/:seriesId` com um id desconhecido).** Não conferido: o código do controlador da sessão não foi lido nesta passada. ^live-albums-unknown-series
+- **Fora do ar.** A tela vem do arquivo da própria tela; se o arquivo não baixa, vale § Quando uma tela não abre. As séries lidas continuam na tela; uma leitura que falha cai em «Série que falhou em parte ou toda» (acima) e em «Failed to load series data». Um aviso de espera do servidor (limite de pedidos, entrada não confirmada) é o aviso de baixo «Your sign-in could not be confirmed. Sign in again to keep loading ratings.», «The ratings source asked to slow down. Loading ratings is paused.», «Spotify asked to slow down. Loading popularity is paused.» ou «The server asked to slow down. Loading is paused.», com «It resumes by itself at {hora}.». ^live-albums-offline
+
+### /artists, /genres e /tracks · «Coming Soon»
+
+**Lugar.** Não têm parada na barra: aparecem como os itens «Soon» da linha de Albums e da folha do celular. No celular a parada «Albums» fica marcada.
+
+**Template.** Uma coluna centrada: o ícone redondo (pessoa, etiqueta ou música), o nome, a frase, o cartão «Coming Soon» com «We're working hard to bring you this feature. Stay tuned!» e o botão «Back to Albums» (`/albums`). A barra do topo do celular diz «Series by Artist», «Series by Genre» e «Series by Track».
+
+- **Os três.** «Artist Series» («Organize your music by artists»), «Genre Series» («Categorize music by genres»), «Track Series» («Create collections of individual tracks»). A tela não tem estado de carregando, vazio nem erro: não há dado a ler. ^live-coming-soon
+
+### /blend · «The Blending Menu»
+
+**Template.** Título e lema «"Your Music, Your Recipe"», a faixa de cinco passos (Mix, Recipe, Ingredients, Seasonings, «Blend it! Ready!»); passo 1 «Choose Your Mix» (o tipo de coisa a misturar, só «Albums» está ligado; Artists, Genres e Tracks dizem «(Coming Soon)»; a lista de séries em cartões com até três capas, o nome, «N albums» e o ✓ da escolhida); passo 2 «Choose Your Recipe»; passo 3 «Pick Your Ingredients»; passo 4 «Season It!»; passo 5 «Blend It!» com o botão e o resumo; a área do resultado. No celular, o passo 1 vira a linha «Series» com «Choose»/«Change» e a folha «Choose a series», e a barra de ação traz «Blend it!» (§ O celular).
+
+**Mudou em relação às seções do celular e do protótipo:** o Blend tem **cinco** passos, não quatro: os Temperos viram um passo próprio (F106). Onde a seção do celular diz «Step 1 of 4», hoje é «Step 1 of 5: choose a series».
+
+- **Sem série.** O passo 1 aberto, os passos de baixo bloqueados («Complete Step 1 to unlock»); no celular, «Choose a series» e, sem nenhuma série, «No series yet: create one on Home» (o texto ainda diz «Home»; a tela é «Create»). Computador sem séries: «No series found for this entity type». ^live-blend-no-series
+- **Com série da URL.** Chegando de «Blend your Albums» ou de «Blend it now» (`/blend?seriesId=…`), a série vem escolhida e a lista rola até ela; uma série feita em outra aba aparece na próxima visita. ^live-blend-series-from-address
+- **Série escolhida, sem receita.** Passo 2 aberto com as receitas em cartões (nome, descrição, selo BALANCED, SPOTIFY, BEA, USER, a marca «★ RECOMMENDED»); os passos 3 a 5 bloqueados: «Complete previous steps to unlock». Nota do celular: «Step 2 of 5: choose a recipe». ^live-blend-recipe
+- **Receita escolhida: ingredientes.** Passo 3 mostra o que a receita já decide e o que o dono deixou ajustar: «Choose your Top #», a duração («Target Duration (minutes)», `{n}m`), a estrutura («Single Playlist», «Multiple Playlists», «Auto»), a fonte do ranking («Spotify Popularity», «Critics Choice», «Combined»), o agrupamento («By Album», «By Ranking»), quantas das mais tocadas pular («How many of the most popular to skip»). Ao fim, o botão «Season It!» encerra o passo. As receitas são as do Painel (§ F92, F103, F106). ^live-blend-ingredients
+- **Temperos.** O passo 4 fica bloqueado até «Season It!» ser apertado, e se abre sozinho quando a receita não deixa nada a ajustar no passo 3; abrir leva o foco ao título dele. Nota do celular: «Step 3 of 5: finish the ingredients». ^live-blend-seasonings
+- **Pronto.** O passo 5 abre com «Blend your Album Playlist!» (no plural em modo «multiple») e o resumo «Using {receita} on {série} ({N} min, {modo} mode)», ou «…skips {n}…»; a nota do celular: «{receita} · {N} min». ^live-blend-ready
+- **Misturando.** O botão vira «Blending...» com a roda, desabilitado; a área do resultado mostra a roda e o andamento («Loading albums: 3 of 9...», «Generating playlists with {receita}...», «Waiting for the ratings of N of M albums...»). ^live-blend-blending
+- **Terminou.** O aviso «Generated N playlist(s)!» e a tela vai a `/playlists?seriesId=<série>`; quando a fonte pede uma pergunta (faltam avaliações, álbuns que não carregaram), a pergunta vem antes (as frases de `ask.*`: «N of M albums could not be loaded and were left out: …», «Its tracks were ordered … instead.», «This series has no albums.», «None of the M albums could be loaded: …»). ^live-blend-done
+- **Falhou.** Na área do resultado, em vermelho, «Generation failed» ou o motivo; «The blend was cancelled»; «This series has no albums to generate playlists from.»; e, em receita de fonte própria sem leitura, «This recipe uses a ranking source of its own that could not be read now. It is not generated with another order: reload the page or choose another recipe.», que aparece já ao escolher a receita. ^live-blend-failed
+- **Fora do ar.** A leitura das séries não é esperada pela rota; a tela abre e preenche quando chegam. Sem rede, as séries que não vieram não aparecem: não conferido se há mensagem própria na tela. ^live-blend-offline
+
+### /playlists e /playlists/edit · as playlists geradas, ou um lote sendo editado
+
+**Lugar.** Quarta parada; a linha de baixo marca «New» (`/playlists`). O celular chama a tela «New Playlists» e, em `/playlists/edit`, «Edit Playlists». Trilha: «Create › Blend › Playlists»; na edição, «Create › Saved Playlists › Edit Batch».
+
+**Template (computador).** Trilha; o título «Playlist Management» (na edição, «Edit Playlist Batch» e o selo «Editing: {lote}»); os controles (o nome do lote, «Undo» e «Redo», «Actions & Export»: «Save to Series History», «Export to Spotify», «Export to Apple Music», «Download JSON»); os cartões, um por playlist, com o título editável no lugar (Enter confirma, Esc desiste), as faixas arrastáveis (posição, título, artista · álbum, duração, «Remove Track») e a exclusão; embaixo, o painel «Reconfigure your Music Playlist Blend» («Ingredients», «Seasonings», «Regenerate Playlists»). O celular está em § O celular e § Estados no celular › Playlists.
+
+- **Sem playlists.** «No playlists here yet», «Playlists are made in The Blending Menu: pick a series and a recipe, and they open here.» e «Go to The Blending Menu»; sem controles. ^live-playlists-empty
+- **Gerando.** Sobre a tela, a roda e «Generating balanced playlists...». ^live-playlists-generating
+- **Recém-geradas, com o conjunto.** Nome padrão do lote no campo («Enter batch name (e.g., 'My Beatles Mix')» quando vazio), cartões, «Save to Series History». Um conjunto não gravado volta depois de uma atualização da página: «Your unsaved playlists were restored». ^live-playlists-set
+- **Editando um lote salvo (`/playlists/edit`).** O mesmo conjunto com o selo «Editing: {nome}»; salvar grava por cima do lote. ^live-playlists-editing
+- **Lote que não abre.** «Batch Not Found», «Could not load playlists for batch "{nome}".», «The batch may have been deleted or the name/series attributes are mismatched.» e «Return to Saved Playlists»; também os avisos «No playlists found for batch "{nome}"», «Failed to load playlists», «No series context found». ^live-playlists-batch-not-found
+- **Mudar o conjunto.** Mover faixa dentro da playlist ou para outra («Moved "{título}" to playlist {n}»), remover faixa («Removed "{título}"»), renomear, excluir a playlist («Delete playlist?» «"{nome}" and its tracks leave this set. You can undo it until you save.», «Delete playlist»; aviso «Playlist "{nome}" removed»); «Undo» e «Redo» refazem, e sem o que refazer o aviso é «Nothing to undo» ou «Nothing to redo». ^live-playlists-change
+- **Playlist sem faixas.** O cartão diz «No tracks». ^live-playlists-no-tracks
+- **Gravar.** «Saving...» no botão; sem nome, «Batch name required»; feito, «Saved "{nome}" successfully!»; falha, «Save failed: {motivo}. Nothing was changed: what was saved before is still there.» Se a gravação exige conta, não conferido. ^live-playlists-save
+- **Sair com mudança não gravada.** Pergunta «You have changes to these playlists that are not saved. Leave without saving?». ^live-playlists-leave-guard
+- **Reconfigurar e regenerar.** O painel abre com os ingredientes e temperos da receita do conjunto; se a receita foi escondida pelo dono, o aviso «The recipe of these playlists, «{receita}», is hidden now: we opened the recommended one. The saved tracks do not change.»; «Regenerate Playlists» refaz o conjunto; a falha «Could not load albums for reconfiguration» e «This series has no albums to generate playlists from.» ^live-playlists-regenerate
+- **Exportar.** A janela de exportar para o Spotify, para o Apple Music (avisos «Connecting...», «Authorizing...», «Creating folder...», «Exporting {nome}...», o relatório «N playlists exported to Apple Music.» e as variantes «already exported», «left out», «did not create») e o download do JSON; sem playlist, «No playlists to export». ^live-playlists-export
+- **Fora do ar.** O conjunto está na memória da página e no navegador; gerar de novo precisa da rede: não conferido o aviso exato de uma geração sem rede além de «Generation failed». ^live-playlists-offline
+
+### /saved-playlists e /playlist-series · as playlists gravadas
+
+**Lugar.** Quarta parada; a linha marca «Saved» em `/saved-playlists` e «Series» em `/playlist-series`. As duas rotas abrem a mesma tela: a diferença de uma para a outra não está no código lido (não conferido).
+
+**Template (computador).** Título «Your Playlists Series»; a barra de filtros (busca; ordem «Recently Updated», «Name (A-Z)», «Name (Z-A)»; filtros «Album series» («All Albums Series») e «Batch» («All Playlist Series»); a releitura «Read the saved playlists again»); a linha de estado da leitura; a lista de séries, cada uma com as capas em cascata, o nome, o resumo, «Add Playlists», «Open Albums Series» e «Delete all playlists in this series»; dentro, os lotes (nome legível, «N playlists», «N tracks», «N albums», «Edit Batch», «Export», «Delete») e, dentro de cada lote, as playlists («N tracks • duração», «View Details», «Export»). O celular: § O celular e § Estados no celular › Playlists.
+
+- **Lendo.** «Reading your series...» na primeira leitura; depois, «Reading playlists: 3 of 9 series» e, atualizando, «Updating...». ^live-saved-reading
+- **Vazio.** «No Playlists Found», «Generate and save playlists in your series to see them here.» e «Create Series» (`/start`). ^live-saved-empty
+- **Sem resultado na busca.** «No matches found.» ^live-saved-no-match
+- **A leitura falhou.** «Your series could not be read.» com «Try again»; se já havia lista, «The list could not be updated. What you see may be out of date.» Numa série só: «The playlists of this series could not be read.» ou «…could not be updated. What you see may be out of date.» ^live-saved-read-failed
+- **Lote vazio.** «No playlists in this batch». ^live-saved-batch-empty
+- **Excluir um lote.** «Delete Batch?» «Are you sure you want to delete batch "{nome}"? Contains N playlists.»; feito «Deleted batch: {nome}»; falha «Failed to delete batch». ^live-saved-delete-batch
+- **Excluir todas as playlists da série.** «Delete All Playlists?» «This will permanently delete all playlists in "{nome}". The series and its albums will remain.»; feito «Deleted playlists for {nome}»; falha «Failed to delete playlists». ^live-saved-delete-all
+- **Editar um lote.** «Edit Batch» abre `/playlists/edit` com o lote. ^live-saved-edit-batch
+- **Ver as faixas e exportar.** «View Details» abre a janela da playlist («tracks», «duration», «Close»); «Export» exporta o lote ou uma playlist («Export {nome}»). ^live-saved-details-export
+- **Nome do lote sem texto.** «Untitled batch»; um lote com data diz «Saved {data}». ^live-saved-batch-name
+
+### /inventory · «My Collection» (o computador)
+
+O celular, os valores do Discogs e a janela do álbum estão em § Estados › Inventário, § Janela do álbum do inventário e § Estados no celular › Inventário; valem. O que faltava para o computador:
+
+**Template.** Título «My Collection» e «N albums»; as contagens por status como botões («Filter by status»: «Show only these albums; press again to show all»); a faixa dos totais e a moeda; os avisos dos valores; a barra de filtros (busca «Search collection...», formato «All Formats», «CD», «Vinyl», «Digital»; «Sort by»; a troca grade e lista «Toggle grid/list view»; as ações da coleção «Add the albums of my series», «Update ratings» e «Update values»); os cartões ou as linhas.
+
+- **Carregando.** «Loading inventory...» no lugar da lista. ^live-inventory-loading
+- **Nada a mostrar.** «No albums found matching your filters.», numa caixa tracejada; vale tanto para uma coleção vazia quanto para filtros que não casam (no computador não há texto próprio de «coleção vazia»; o celular tem os dele, `^inventory-phone-empty`). ^live-inventory-empty
+- **Adicionar os álbuns da série.** A pergunta «Add the albums of your series?» com o número, «Add N albums»; andamento «Reading your series…»; recusa «Could not read your series and your inventory. Nothing was added.» ^live-inventory-add-series
+- **Atualizar as avaliações.** Andamento «Reading ratings…» com «Stop»; sem álbuns, «Your inventory has no albums yet. There are no ratings to read.»; falha «Could not update the ratings. Your inventory was not changed.» ^live-inventory-ratings
+- **Mudar status, editar, remover.** O cartão tem «Status», «Edit», «Delete» e «View»; remover pergunta «Remove from Inventory?»; avisos «Album updated», «Failed to update album», «Failed to update status», «Price updated», «Failed to update price», «Album removed from inventory», «Failed to delete album», «Failed to load inventory». ^live-inventory-card-actions
+
+### /callback · a volta do Spotify
+
+Sem tela. A rota lê o retorno do login do Spotify, mostra um aviso, «Connected to Spotify!» ou «Failed to connect to Spotify», e leva a `/start`. ^live-callback
+
+### /admin · o Painel (a porta, as seções e o que faltava)
+
+**Lugar.** Só do administrador. Entradas: o link «Admin» do painel da conta (só do administrador) e o do rodapé (de todos). O endereço é um só para tudo: `/admin` (a visão geral), `/admin/texts/<tela>` (uma tela dos Textos) e `/admin/<seção>` com uma letra minúscula; uma seção que o Painel não conhece abre a visão geral.
+
+**A porta (antes do arquivo do Painel).** O app lê o registro do administrador da conta e só então baixa o Painel; para quem não passa, o arquivo do Painel nunca é pedido:
+- **Sem conta (visitante).** «Sign in to continue» e «This area is for the administrator. Use «Sign in», at the top, with the administrator account.», com «Go to Create». ^live-admin-signed-out
+- **Conta que não é do administrador.** «No access» e «This account has no access to the administrator area.», com «Go to Create». ^live-admin-no-access
+- **Não deu para checar.** «Could not check right now», «The site could not confirm in time whether this page is for you. Try again in a moment.» e «Try again»; a espera máxima é de 3 segundos. ^live-admin-could-not-check
+- **«Page not found» no `/admin`.** Hoje nenhuma resposta da porta mostra «Page not found»: quem não entrou vê «Sign in to continue», e quem entrou sem ser administrador vê «No access» (a visão «não achada» está ligada à porta só como reserva). Um endereço fora do Painel (outros caminhos) segue em § Quando uma tela não abre. ^live-admin-gate-not-found
+
+**As seções do menu lateral do kit** (em ordem): «Overview» (a visão geral: «Waiting for you», «Nothing waits for you: every Portuguese text is approved.», «N Portuguese texts to approve.» com «Approve in Texts →»; e «The areas of the Panel» com «Open →» e o resumo de cada área: «N texts in one file», «All approved», «N wait for you», «change not saved», «N on»); «Texts as a file (.md)»; «Identity and brand»; «Icon and tab»; «Top and menu»; «Texts»; «Crate»; «Blend recipes»; «Switches (on and off)». As sete primeiras estão descritas em §§ F100 a F106. A última, o que faltava:
+
+- **Interruptores (Switches).** Cada interruptor liga ou desliga uma parte do site na produção, na hora, sem publicar código: «Discogs values» (os valores do inventário), «Usage measurement» (a medição de uso, que só pode ser desligada aqui) e «Portuguese for everybody» (não ligado a nada hoje). Cada um mostra a etiqueta («on in production», «off in production», «could not be read»), «On» e «Off», e o quadro «What it does», «Where it shows», «Turned off, the person sees», «For whom». O dos valores do Discogs tem uma segunda trava, no servidor, com a resposta «it answers on», «it answers off», «it could not read this switch», «it did not answer». Salvar: «Saving…» e «Saved and live: «{nome}» is on/off. It shows at the next opening of the site (the server, within 1 minute).»; falhas: «Another save came in between. This is what is live now; nothing was changed.» e «Could not save. Nothing was changed in production; try again.»; «Candidates for a switch later: exporting to Spotify; exporting to Apple Music.» ^live-admin-switches
+
+### Quando uma tela não abre (o roteador)
+
+Os arquivos das telas descem sob demanda e em segundo plano, com 10 s de prazo (F83); o roteador responde por elas:
+- **Sem rede (arquivo da tela não desceu).** «No connection», «This screen could not be downloaded. Check your connection and try again; what you have open here is kept.» e «Try again». ^live-router-offline
+- **Aba com a versão velha.** «This screen could not be loaded», «The app was updated and this tab still has the previous version.» e «Load the new version»; ao publicar, «A new version of the app was published. Loading it…». ^live-router-stale
+- **Erro na tela.** «View Error» com «Go Back». ^live-router-view-error
+- **Endereço sem tela.** «Page not found», «There is nothing at this address.» e «Go to Create». ^live-router-not-found
+- **Carregando.** Um esqueleto da própria tela (F94), nunca uma barra; os textos «Loading…» e «Loading {tela}» servem a leitores de tela. ^live-router-loading
 
 ## Content Map
 
