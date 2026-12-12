@@ -31,3 +31,11 @@ Ficam, porque Receitas ainda usa até a F103: `admin.confirm.label`, `admin.conf
 
 ## Verification
 Testes por seção (um clique em «Salvar» publica e a mensagem aparece): `test/screens/admin/{TextsPanel,CratePanel,SwitchesSection,IdentitySection,TabSection,MenuSection,FileSection,TextsOrganized}.test.tsx`. Portão da publicação rodado sem publicar e reconferência visual independente (duas seções, 1280 e 390): ver `tasks.md` e `docs/log.md`.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

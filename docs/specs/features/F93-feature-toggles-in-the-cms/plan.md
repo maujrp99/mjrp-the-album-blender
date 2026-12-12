@@ -56,3 +56,18 @@ Declarações: `docs/specs/tech-stack.md` (a linha do servidor que lê um docume
 - **Uma feature recém-ligada aparece um instante depois** (na leitura nova), não na primeira tela: custo aceito pelo MJRP, em troca de «tirar de produção» funcionar na hora para todos.
 - O NFR-03 é proposta do agente; sem a aceitação do MJRP não vira regra para as outras features.
 - Separar o Discogs do inventário mexe em muitos arquivos de uma tela que já muda na migração para React (F83).
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-03 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-04 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-05 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-06 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-07 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-08 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-09 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

@@ -29,3 +29,10 @@ Via rápida, mudança pequena: o mesmo padrão de reordenar da lista de Receitas
 - `test/screens/albums/SeriesEdit.phone.test.tsx` (F76): o caso «no computador não há setas» virou «no computador há setas e arrastar».
 - `test/screens/albums/AlbumWindows.sameAsBefore.test.tsx`: as páginas da janela que mudaram estão em `test/fixtures/albumWindowsAfterF109.json` (escritas por `reports/evidence/F109/album-windows-after.mjs`), com testes de guarda: tirado o que a F109 acrescentou, cada página é a de antes; o que a janela pede ao mundo de fora (a escrita do salvar) não mudou.
 - No navegador, no site construído, Chromium e WebKit, a 1280 e a 390: `reports/evidence/F109/reorder-albums-proof.mjs`, resultado em `reports/evidence/F109/reorder-albums-run.txt`.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

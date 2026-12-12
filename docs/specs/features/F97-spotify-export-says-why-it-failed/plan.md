@@ -28,3 +28,14 @@ A declarar no passo retroativo, um a um («atualizado» ou «sem mudança»): `a
 - `SpotifyService._fetch` serve também ao carregamento de álbuns e ao enriquecimento: a classe nova não pode mudar o que esses caminhos fazem com um 403 (hoje, um `Error` comum); a classe nova continua sendo um `Error`.
 - Uma falha de rede no meio de uma exportação longa não deve jogar fora as faixas já casadas: as não conferidas são contadas, e a playlist sai com o que foi achado.
 - A prova no navegador nunca chama a API de verdade do Spotify: as respostas são simuladas.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-03 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-04 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-05 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

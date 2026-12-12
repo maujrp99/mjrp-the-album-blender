@@ -25,3 +25,11 @@ Declarações do passo retroativo (conferidas nos commits que citam a F84, em 20
 ## Risks & Considerations
 Um sensor que acusa diferença falsa vira ruído e passa a ser ignorado: os seletores da Home precisam ser acertados antes de ele valer no pré-merge.
 Os navegadores do Playwright moram num cache da máquina, comum a todos os projetos: `npx playwright install` sem nome de navegador remove as versões que outros projetos usam (aconteceu em 2026-11-21 com o WebKit 2215 do MJRPpersonal, já reposto por eles). Instalar sempre pelo nome (`npx playwright install chromium webkit`). Se o WebKit travar ao descompactar: baixar o zip da URL que o `--dry-run` mostra, descompactar numa pasta `webkit-<build>` e criar os marcadores `INSTALLATION_COMPLETE` e `DEPENDENCIES_VALIDATED` (relato da orquestradora do MJRPpersonal).
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

@@ -110,3 +110,13 @@ Declarações: `docs/specs/arch.md` (o intérprete e a leitura dos sinais) e `da
 - **`ownRank` muda por pessoa** (acima): a prévia do dono pode diferir do que o visitante recebe.
 - **O intérprete carrega tarde** (`import()` na porta das estratégias). Quando a fatia 4 o ligar à geração, o carregamento tardio precisa de tratamento da falha de rede e do site antigo (a regra do F64 para arquivos que sumiram).
 - **Regra «a faixa tem dado»:** hoje é «tem ao menos um dos sinais que a definição lê». O motor de blocos (`selectByBlocks`) tem a sua tabela por nome de fonte; juntar as duas é da fatia 4.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-03 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-04 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

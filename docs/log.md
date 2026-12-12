@@ -3,6 +3,52 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 15:05] session — fecho da sessão de conform: a segunda rodada do doctor
+
+Branch: wip/conform-harness-2026-12-12
+
+Correções depois da segunda rodada do doctor: os wikilinks de UAT-14, 18 e 19 perderam o apelido (a barra escapada não resolvia); `sensors.admin_kit` declarado sem `when` (só o visual pode ser de etapa), vermelho por 2 achados de fronteira do harness; `Pending on Agent` e `Pending on Human` do ## Now carimbados e relidos contra o log. O sensor `test` reprovou com 1 teste na segunda rodada (a primeira passou): é o `Language.test.tsx`, instável, não perseguido.
+
+Session: claude-code:wip/conform-harness-2026-12-12 (agent-ac22bb4067cea7c52, subagente do orquestrador)
+
+## [2026-12-12 14:53] session — fecho da sessão de conform
+
+Branch: wip/conform-harness-2026-12-12
+
+Resumo: o conform ao harness no ramo `wip/conform-harness-2026-12-12` está entregue ao integrador; o detalhe do que ficou pendente e por quê está na entrada anterior. Próxima sessão: o MJRP decide project-palette, os tipos de relatório do report-names e a regra do kit do admin no harness; o integrador mescla.
+
+Session: claude-code:wip/conform-harness-2026-12-12 (agent-ac22bb4067cea7c52, subagente do orquestrador)
+
+## [2026-12-12 14:52] session — conform ao harness 2026-12-12: 24 notas registradas, o resto parado por ordem do MJRP ou por decisão dele
+
+Branch: wip/conform-harness-2026-12-12
+
+Fecho da sessão de conform no ramo `wip/conform-harness-2026-12-12` (não publicado, não mesclado). Notas registradas em `conformance.applied` porque o check passa: CM-0010, 0040, 0061, 0064, 0075, 0096, 0104, 0109, 0112, 0113, 0120, 0128, 0133, 0149, 0158, 0167, 0168, 0169, 0172, 0173, 0175, 0176, 0177 e 0178. Ficam pendentes, por ordem do MJRP (sem protótipo, wireframe, inventário de tela, teste, juiz ou auditoria retroativos): info-arch@2 (CM-0008, CM-0126), content-audit (CM-0052 a CM-0138) e test-coverage@1 (CM-0174). Ficam pendentes por decisão dele: project-palette (CM-0018, CM-0055: a cor é escolha de design) e report-names (CM-0110 a CM-0163: três relatórios de `reports/audits/` têm `type:` fora da lista do harness). `board_states` segue vermelho: o registro do board (no checkout principal) diz «Pronto para UAT» e a `main` diz Accepted, In Progress ou Draft em 29 features; só o selo do MJRP ou o fecho de cada feature move isso, o agente não infere aceite. Decidido pelo agente, revisável: UAT-361 escrita para a F108, o ponteiro de F93, o parágrafo «Como saber que funcionou» de F104 a F106, os tipos do log. A bateria de testes não foi rodada à parte; só o que o doctor roda.
+
+## [2026-12-12 14:43] step — conform: 19 cabeçalhos do log no formato; o sensor do kit do admin declarado no contrato
+
+Branch: wip/conform-harness-2026-12-12
+
+Conform (F1, I5, CM-0167). 19 cabeçalhos do log com tipo fora da lista (docs, fix, feat, chore, design, approval) passaram a `step`, o tipo antigo entre parênteses no começo do título; nenhum corpo mudou. O contrato declara `sensors.admin_kit` (o comando do kit), `when: pre-merge`: o sensor está vermelho por 2 achados de fronteira (`public/js/screens/admin/adminPanel.ts` importa `kit.css` e `required.css`, que o `react.ts` do kit manda o projeto importar); o conserto é do harness, não do filho, e o app não foi tocado.
+
+## [2026-12-12 14:41] step — conform: a estrutura de produto fecha as lacunas do Control Center
+
+Branch: wip/conform-harness-2026-12-12
+
+Conform (product-structure@15). Os Summary de F104, F105 e F106 ganharam o parágrafo «Como saber que funcionou», tirado dos requisitos do próprio spec (os specs não têm Success Criteria); UAT-324, UAT-344, UAT-360 e UAT-361 ganharam Como ver e Evidência com o que as próprias linhas já citavam; UAT-354 e UAT-355 declaram quem abriu (agente (juiz da UAT-353) e agente (verificador da F96): decidido pelo agente, revisável). check: product_structure_check verde, 68 avisos.
+
+## [2026-12-12 14:40] step — conform: o Test plan nos plans abertos e a evidência de F93 e F98 apontam para arquivos que existem
+
+Branch: wip/conform-harness-2026-12-12
+
+Conform (record-shapes@3, evidence-folder@4). Os 22 plans de feature `in progress` ganharam a seção `## Test plan`, derivada só dos `verified_by` que o spec já declara (nenhum caso de teste novo; um REQ sem `verified_by` diz isso na linha). F93: o ponteiro `browser-proof-signed-in.txt` passou para `browser-proof-built-site.txt` (19 de 19, o único arquivo da pasta com essa contagem; decidido pelo agente, revisável pelo MJRP). F98: o glob `raw/golden-*.txt` virou os três arquivos que existem.
+
+## [2026-12-12 14:39] step — conform: o uat.md separa as trilhas Humano e Agente; a F108 declara fixes:
+
+Branch: wip/conform-harness-2026-12-12
+
+Conform (uat@4, feature-track@2). `Reportado por` virou só MJRP, juiz ou agente (o texto que ele carregava foi para a descrição: a marca `**Aberta por:**` nas linhas de agente, `**Reportado por (texto original):**` nas do MJRP; a marca de agente saiu das linhas do MJRP, virou `**Registrada por:**`); as barras dos wikilinks de UAT-14, 18 e 19 foram escapadas. UAT-361 escrita depois do conserto (F108, pedido do MJRP de 2026-11-30) para a F108 declarar `fixes: ["UAT-361"]`: decidido pelo agente, revisável pelo MJRP. Nenhum OK do humano escrito, nenhum aceite.
+
 ## [2026-12-12 13:51] step — F100: o link do Painel cabe no teto de peso, remedido pela regra
 
 Branch: fix/f100-admin-link-weight
@@ -921,7 +967,7 @@ MJRP: «verifique por que o algoritmo do Spotify não encontrou o álbum Black R
 - Críticas fechadas: reports/audits/2026-11-25-mjrpalbumblender-v0-architecture-critique-adr-0018.md
 - Commit feito pelo comando da tela, lote 20261130-192914-59f9f8a7, carimbo `Human-accepted: adr:ADR-0018`.
 
-## [2026-11-30 19:20] docs — F107 born on main: the album (and year) under each track of a playlist
+## [2026-11-30 19:20] step — (docs) F107 born on main: the album (and year) under each track of a playlist
 **Branch:** main
 
 MJRP asked to see the album under each track «com fonte menor e de repente em itálico»; four variations shown in chat; «vamos com B» (italic, with the year). Fast lane, built now.
@@ -945,7 +991,7 @@ MJRP asked to see the album under each track «com fonte menor e de repente em i
 The two choices F106 left to the owner, answered by MJRP on 2026-11-30: «Sim, levar» and «Sim, carregar». **REQ-04:** the panel to generate again (playlists screen) draws the two groups of the Blend screen, «Ingredientes» and «Temperos», with his questions and the words of the recipe (no «Top» on a recipe from the bottom), reusing `BaseIngredients` and `Seasonings`; only labels and grouping changed. The focus after each step and every configuration handed to the controller are still compared with the hand-made panel's file; the pages that changed are in `test/fixtures/regenerateAfterF106.json` and `playlistsAfterF106.json`. **REQ-05:** `public/index.html` and `public/splash.html` ask for Syne 600; the chips of «Ingredientes já prontos:» are back at the prototype's spacing (padding 8 and 10 px, gaps 6 px), measured on the built site: four chips on one line of 28 px at 1280, Chromium and WebKit.
 Checks: typecheck, eslint, the whole suite (489 files, 6748 tests), the rules test, the publication weight budget (inside, ceilings unchanged); in a browser, `reports/evidence/F106/followups/` (the panel 40 of 40; the recheck script 20 of 20). Small change, no judge (the owner's standing word). Not pushed, not deployed, not merged.
 
-## [2026-11-30 18:24] fix — «Configurar» loses three explanatory texts
+## [2026-11-30 18:24] step — (fix) «Configurar» loses three explanatory texts
 **Branch:** main
 
 MJRP, with prints of «A base e os ajustes: o que a pessoa vê…», the «Como ler: marcado…» box and «Receita do código: o que ela escolhe não muda aqui…»: «remove do código, clutter de info». The sentence under the recipe tabs (every tab), the reading guide of «Configurar» and the code-recipe hint leave the screen; tests follow. Small change, straight on main, no judge.
@@ -960,7 +1006,7 @@ MJRP, on three questions asked in the app's question card (2026-11-30 18:12): «
 
 The independent judge's first pass on 6fa34e5 (fail: p0 0, p1 2, p2 4) and its second pass on the fix 15cb5f3: pass, p0 0, p1 0, p2 1 (Syne 600 not loaded, so weight-600 text renders at 700 — the owner's call). Report and evidence committed after the last screen commit; the recheck task ticked.
 
-## [2026-11-30 17:38] fix — F106: the findings of the independent visual recheck (0 P0 · 2 P1 · 4 P2 on 6fa34e5)
+## [2026-11-30 17:38] step — (fix) F106: the findings of the independent visual recheck (0 P0 · 2 P1 · 4 P2 on 6fa34e5)
 **Branch:** claude/f106-ingredients-and-seasonings
 
 The judge's first pass on 6fa34e5 found no P0. Fixed here: (P1) the four chips of «Ingredientes já prontos:» wrapped at 1280 on a recipe with nothing to adjust — the row is tighter and fits in one line (the cause stays: the site loads Syne at 400, 700 and 800, so every weight-600 text is drawn at 700, wider than the prototype; loading 600 changes the whole site and is the owner's call); (P1) in «Configurar», «Começa em» of the source of a «Top N» of the code said «Combinada» — it now says the recipe's own source, and the Blend screen starts there too; (P2) the unit «por álbum» in gray (the class it used has no rule in the site's CSS) and with a real space before it for a screen reader; «BASE E AJUSTE» at 14 px, as the prototype renders it; the slider of the total duration says «60 minutos» to a screen reader. Pictures of the Blend pages taken again; weight budget set on the final measure (main 208,422 B, background 120,435 B).
@@ -972,7 +1018,7 @@ REQ-01, REQ-02, REQ-03, from the two approved v2 files. **Blend screen:** five s
 Tests: one per state, `test/screens/blend/Blend.ingredientsAndSeasonings.test.tsx` and `test/screens/admin/RecipeBaseAndAdjustment.test.tsx`; the suite 488 files, 6736 tests. `Blend.sameAsBefore` compares the pages F106 changed with a new picture (`test/fixtures/blendAfterF106.json`), and the focus and what the screen asks of the world still with the hand-made screen's. Weight budget re-measured (note `//f106`: main 208,414 B, background 120,305 B).
 Choices to tell the owner (plan.md): the panel to generate again keeps the labels of before; `.is-fixed` instead of the prototype's `.fixed`; the chip of the track length says the blocks' limits. Audit P2 closed: 5, 6, 12 (4 does not show). The independent visual recheck comes next.
 
-## [2026-11-30 16:07] approval — F106 v2 approved (Blend option A v2 and the Panel v2)
+## [2026-11-30 16:07] step — (approval) F106 v2 approved (Blend option A v2 and the Panel v2)
 **Branch:** main
 
 MJRP: «v2 da tela aprovado! pode implementar pls». Recorded in info-arch § Protótipos aprovados with 14 F106 states; read as the whole v2 (Blend A v2 and the Panel v2), neutral chips (the recommendation), the tab stays «Ingredientes». Build starts from main.
@@ -987,7 +1033,7 @@ MJRP (2026-11-30): «clutter:, excesso de infor:», «e tá bem feio o que está
 
 Report: `reports/audits/2026-11-30-f106-ingredients-and-seasonings-v2-ux-audit.md`. Verdict: passes (P0 0 · P1 3 · P2 9). The three P1 were handled by the author after the report, with no second pass of the judge: the chip colour (now neutral in every recipe), «por álbum» back beside the question, and the form of the ready line offered as three previews on one axis. Three P2 closed, six open and listed in `info-arch.md`.
 
-## [2026-11-30 15:41] feat — the recipes' tones in the order of the hues
+## [2026-11-30 15:41] step — (feat) the recipes' tones in the order of the hues
 **Branch:** main
 
 MJRP: «falta uma ordenação de tons … é pq não tá ordenado, aí tá bagunçado pra achar» (and, on the yellow, «ah tem sim»: it stays). `RECIPE_COLORS` now runs warm to cool, gray last: red, rose, fire, orange, amber, yellow, lime | green, teal, sky, blue, violet, purple, gray. Site published before this with the recipe tabs (F103, main a0d7b7a).
@@ -997,12 +1043,12 @@ MJRP: «falta uma ordenação de tons … é pq não tá ordenado, aí tá bagun
 
 Juiz separado, build local do commit fcd524b contra `design/proposals/f103-recipe-screen/option-c-tabs.html`, Chromium e WebKit, 1280 e 390: a tela construída é a opção C aprovada; os dois P1 da primeira passada (a marca da aba em duas linhas e «Começa em» com 38 px, ambos a 390) fecharam, medidos; 7 por linha nas cores e nos ícones, sem rolagem lateral. Ficam 7 P2, listados na TASK-02 da F103. Relatório: `reports/audits/2026-11-30-mjrpalbumblender-v0-visual-parity-recheck-f103.md`; evidência em `reports/evidence/F103/recheck/`.
 
-## [2026-11-30 15:40] fix — o ícone «tesoura» das receitas ganha nome no Painel (achado da reconferência da F103)
+## [2026-11-30 15:40] step — (fix) o ícone «tesoura» das receitas ganha nome no Painel (achado da reconferência da F103)
 **Branch:** claude/f103-recipe-screen-tabs
 
 A reconferência visual da F103 achou, fora dela: a tesoura (vinda da `main`) aparecia com a chave crua `admin.recipes.icons.scissors` no leitor de tela e na dica do mouse. Entraram «Tesoura» e «Scissors» nos dois dicionários do Painel. Não muda o desenho da tela.
 
-## [2026-11-30 15:30] chore — budget re-measured after the recipes' colours and scissors
+## [2026-11-30 15:30] step — (chore) budget re-measured after the recipes' colours and scissors
 **Branch:** main
 
 The site deploy stopped on the weight budget (35 B over): the six tones and the scissors drawing sit on the first screen's path. Background ceiling set by the file's rule to 116,070 B (measured main 207,585 + after 281,772 + 150 − 373,437).
@@ -1017,7 +1063,7 @@ MJRP: «2 é seguir a opcao A do prototipo». His «2. sim» / «2. nao» answer
 
 Asked «A aba vira «Ingredientes e temperos»?», MJRP first said «2. sim», then, after interrupting, «2. nao». The «Configurar» tab stays «Ingredientes» (F103's approved name); the two groups live inside it. Colours publish under his «1. publica as cores agora».
 
-## [2026-11-30 15:20] design — F106: «Ingredientes já prontos:»
+## [2026-11-30 15:20] step — (design) F106: «Ingredientes já prontos:»
 **Branch:** main
 
 MJRP: «A receita já decide. => Ingredientes já prontos:». Step 3's fixed-answers line is his words (unmarked); step 4's matching line is a proposal, «Temperos já prontos:», marked.
@@ -1027,17 +1073,17 @@ MJRP: «A receita já decide. => Ingredientes já prontos:». Step 3's fixed-ans
 
 Juntei a `main` no ramo: «Duplicar» e «Tirar a cópia» (F104) seguem na linha da lista, ao lado das abas; os três testes da F104 que apertavam «Pôr no ar» passaram a salvar num toque (F105). As 14 cores ficam em 7 por linha na aba «Texto e aparência», também no celular. Da reconferência visual independente (0 P0, 2 P1 a 390 px): a marca da aba não quebra mais em duas linhas e «Começa em» tem 44 px. Peso medido de novo no ramo junto (207.652 B e 281.740 B) e os tetos refeitos pela regra, nota `//f103`. Suíte: 486 arquivos, 6.712 verdes; tipos e lint verdes.
 
-## [2026-11-30 15:18] design — F106: «Uma ou várias Playlists?», as he wrote it
+## [2026-11-30 15:18] step — (design) F106: «Uma ou várias Playlists?», as he wrote it
 **Branch:** main
 
 MJRP corrected the casing: «Uma ou várias Playlists?».
 
-## [2026-11-30 15:17] design — F106: the structure seasoning asks «Uma ou Várias Playlists?»
+## [2026-11-30 15:17] step — (design) F106: the structure seasoning asks «Uma ou Várias Playlists?»
 **Branch:** main
 
 MJRP: «Estrutura da playlist => Uma ou Várias Playlists?». In the prototype the Blend control and the «Configurar» row use his question (unmarked); today's reference keeps «Estrutura da playlist». The generator carries the override, so a rebuild keeps it.
 
-## [2026-11-30 15:16] design — F106: the seasonings step is «Tempere!»
+## [2026-11-30 15:16] step — (design) F106: the seasonings step is «Tempere!»
 **Branch:** main
 
 MJRP: «"Ajuste os Seus Temperos". => "Tempere!"». The title of step 4 on the Blend screen is his word (unmarked) in the three Blend files, the generator and info-arch; a small text fix, same version.
@@ -1047,7 +1093,7 @@ MJRP: «"Ajuste os Seus Temperos". => "Tempere!"». The title of step 4 on the B
 
 Prototype in `design/proposals/f106-ingredients-and-seasonings/` (comparator `compare.html`; nothing published, no app opened). Blend screen: Ingredientes in step 3 and Temperos in a step of their own, step 4 (MJRP, mid-round: «ingredientes e temperos deveriam estar separados na tela do blend, não devem ser o mesmo passo»), in two options on one axis, how the Temperos step reads: A open (`blend-option-a-seasonings-step-open.html`), B folded under «Ajustar temperos» (`blend-option-b-seasonings-step-folded.html`, recommended), with today's screen as «Referência» (`blend-reference-today.html`). Panel (`panel-ingredients-and-seasonings.html`), on top of F103's approved option C: the rule «base e ajuste» in bold in the head of «Receitas da Mistura», the tab «Ingredientes e temperos» in two groups of four questions, the builder's blocks in the same two groups. The labels of the six questions are the MJRP's own words (his second mid-round instruction), unmarked; under each, the recipe's line follows source and priority (bottom recipe: «Quantas das menos ouvidas por álbum», 1 to 10, never «Top») and the start follows the block. Described in the same round: `docs/specs/info-arch.md` § Ingredientes e temperos (16 inventory items, 15 states with block IDs, Content Map with his texts apart from the proposals), reading page rebuilt, pending patterns in `docs/specs/design-system.md`, his words in the spec notes. Critique by a separate agent (`reports/audits/2026-11-30-f106-ingredients-and-seasonings-ux-audit.md`): P0 0; P1 9 on the first pass, all closed after the rework and the recheck (the last one was this description); P2 10 open, in the report. The board card went to «Em andamento» because the write hook asked for it. Waiting for the MJRP: A or B, the tab name, «começam em «qualquer»», «duração total» of each playlist, «menos ouvidas» vs «menos populares».
 
-## [2026-11-30 14:52] feat — six more tones for the recipes' look, in two rows of seven
+## [2026-11-30 14:52] step — (feat) six more tones for the recipes' look, in two rows of seven
 **Branch:** main
 
 MJRP: «pode colocar mais opções de tons de cores, vermelho, laranja, amarelo, verde, azul e roxo? ter duas linhas de cores pra escolher para os ícones das receitas?». `RECIPE_COLORS` gains red, orange, yellow, lime, blue, purple (Vermelho, Laranja, Amarelo, Verde-limão, Azul-escuro, Roxo; names are the agent's, editable in Textos); gradients in recipeLooks.js; the picker is a grid of seven per row (14 tones, fits 390). Straight on main, no judge (small change).
@@ -1064,7 +1110,7 @@ Segunda passada do juiz independente, sobre `076588c` (build local, Chromium e W
 - Abertos, P2, `fixing (F105)`: UAT-349 (a segunda recusa seguida não é trazida para a janela) e UAT-350 (depois de salvar a página sobe ao topo e a pessoa perde o lugar na lista: uma troca que o MJRP decide).
 - Não conferido pelo juiz: Identidade e marca, Ícone e aba, Topo e menu e Texto em arquivo (cobertos pelos testes); o inglês; «Tentar de novo»; a pergunta ao sair.
 
-## [2026-11-30 14:38] feat — a scissors icon («cut») on the recipes' look list
+## [2026-11-30 14:38] step — (feat) a scissors icon («cut») on the recipes' look list
 **Branch:** main
 
 MJRP: «inclua um ícone de tesoura para cut na parte de aparencia de receitas». `scissors` joins `RECIPE_ICONS` (shared/content/recipes.js), the site's name map (recipeLooks.js) and the line drawings (iconShapes.js); the tests that pin the list follow. Small change, straight on main, no judge (his standing word for small changes).
@@ -1108,12 +1154,12 @@ MJRP: «precisamos remover esse step da UX […] no máximo com uma mensagem de 
 
 A `main` andou com o construtor sem limites; conflito em `RecipesPanel.tsx` e `recipesModel.ts`, resolvido ficando com os dois: sem os tetos da `main`, com «Duplicar» e «Tirar a cópia» deste ramo. Suíte inteira: 485 arquivos, 6690 passaram, 1 pulado; tipos e lint limpos. Orçamento de peso medido de novo no molde da publicação: principal 207.609 B, depois da primeira tela 281.563 B; tetos pela regra (207.759 B; limite da soma 489.322 B), nota `//f104`.
 
-## [2026-11-30 14:05] docs — F105 born on main: Save publishes without a confirm step, in every Panel section
+## [2026-11-30 14:05] step — (docs) F105 born on main: Save publishes without a confirm step, in every Panel section
 **Branch:** main
 
 MJRP: «1. aprovado» (the builder-without-limits merge, done: bd6c8c3) «2. em todas» → F105, fast lane: the confirm step leaves every Panel section; a short «Salvo e no ar» with the summary stays. Recipes go in the F103 build (same files); the other sections on their own branch.
 
-## [2026-11-30 14:02] approval — F103 option C (tabs) approved for this iteration
+## [2026-11-30 14:02] step — (approval) F103 option C (tabs) approved for this iteration
 **Branch:** main
 
 MJRP: «opcao C aprovada para essa iteração, pode implementar pls». Recorded in info-arch § Protótipos aprovados with the 13 F103 states; the build starts on top of the builder-without-limits branch (same files).
@@ -1147,12 +1193,12 @@ MJRP, sobre os limites numéricos do construtor (pular até 10, pegar até 10, o
 
 The UX judge's recheck of the F103 prototype: the six first P1 closed; «Duplicar» (F104) brought one P1 (#22: a fresh unsaved copy cannot be undone alone) and five P2. #22 and #24 (two copies with the same name) sent to the F104 build; the choice of option stays with MJRP (recommendation C, tabs).
 
-## [2026-11-30 13:46] design — the recipe screen with the ingredients apart from text and look (F103): today's screen and three options in a comparator, with «Duplicar» (F104) and the UX critique
+## [2026-11-30 13:46] step — (design) the recipe screen with the ingredients apart from text and look (F103): today's screen and three options in a comparator, with «Duplicar» (F104) and the UX critique
 **Branch:** claude/f103-recipe-screen-prototype
 
 MJRP: «vamos separar o que é configuração de feature do que é ajuste de texto?»; «coloque aparência junto com texto, separe dos ingredientes»; and, mid-round, «seria legal na lista de receitas pode duplicar uma receita!». One axis, how far apart the two groups stand: A two stacked sections, B two columns, C two tabs (the agent's recommendation); the reference is today's screen. Files in `design/proposals/f103-recipe-screen/` (generator `build/build.mjs`, real texts and recipes from the code), the comparator `compare.html`; described in `docs/specs/info-arch.md` (inventory RCS-01 to RCS-19, 13 states) and `docs/specs/design-system.md` (patterns pending his approval). Critique by a separate agent: `reports/audits/2026-11-30-f103-recipe-screen-ux-audit.md`, passes, P0 0, P1 6, all fixed in the round. Nothing published, nothing approved: the choice is his.
 
-## [2026-11-30 13:40] docs — duplicate a recipe from the list (F104) born on main; F102 published
+## [2026-11-30 13:40] step — (docs) duplicate a recipe from the list (F104) born on main; F102 published
 **Branch:** main
 
 MJRP: «1. tira 2. publica» → the builder's limits go except max duration > min (in construction, `claude/f102-builder-without-limits`); F102 site published from main 8bc4e53. Then «ah seria legal na lista de receitas pode duplicar uma receita!» → F104, fast lane, built after the limits branch merges (same files); the F103 prototype gets «Duplicar» in the list.
@@ -1168,12 +1214,12 @@ MJRP: «configurar é configurar, para o superadmin, tudo»; «tire as travas do
 - Portão da publicação rodado sem publicar: tipos e lint sem erro; 484 arquivos, 6662 testes verdes (1 pulado); regras no emulador, 78 verdes; build e peso dentro do teto. O peso cresceu (+143 B no script principal e +933 B depois da primeira tela sobre o que estava escrito) e os tetos foram medidos de novo pela regra do arquivo (`//f102`).
 - Falta: conferir num navegador real com a conta de super admin (TASK-04) e o passo retroativo dos documentos (TASK-05).
 
-## [2026-11-30 13:04] docs — two recipe features born on main: no locks in Configurar (F102), the recipe screen with settings apart from texts (F103)
+## [2026-11-30 13:04] step — (docs) two recipe features born on main: no locks in Configurar (F102), the recipe screen with settings apart from texts (F103)
 **Branch:** main
 
 MJRP: «configurar é configurar, para o superadmin, tudo»; «Pra já tire as travas dos algoritmos para o super admin, com excecao do MJRP PZé'w Balanced playist» → F102, fast lane, built now. «vamos separar o que é configuracao de feature do que é ajuste de texto? consegue desenhar um novo prototipo» → F103, standard lane, a prototype round with the UX critique before it reaches him. Both under S-74. Open with him: whether the builder's limits (skip up to 10, at most 15 together) also go.
 
-## [2026-11-30 12:50] fix — the AI card of the Recipes section opens the chat (F99)
+## [2026-11-30 12:50] step — (fix) the AI card of the Recipes section opens the chat (F99)
 **Branch:** main
 
 MJRP (screenshot of /admin/recipes, «depois: ainda não existe»): the card at the foot of the list still carried the «later: does not exist yet» badge and a disabled button, though the chat that makes a ranking source with AI is live (F99, reached only from block 1 of the builder). The badge goes; the button opens the chat over a new recipe, and the source saved there comes back chosen in its block 1. A test covers the way in from the list.

@@ -33,3 +33,13 @@ Declaração dos documentos (passo retroativo, 2026-12-01):
 - O que a S-62 garante não pode quebrar: leitura sem script, «reduzir movimento», o crédito das capas reais.
 - O padrão do build são as capas fictícias; a indicação só faz sentido com álbuns reais (S-62: capa real só com a palavra do MJRP).
 - Duas features mexem na mesma caixa (esta e a F96): quem constrói primeiro define a peça, e a outra a reaproveita.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-03 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-04 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |

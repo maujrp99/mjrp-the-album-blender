@@ -31,3 +31,11 @@ A declarar no passo retroativo, um a um («atualizado» ou «sem mudança»): `a
 - A cópia de uma «Top N» nasce com «pegar 3» nos blocos (a definição fixa); como ela mostra o «Top #», a quantidade escolhida na tela de Mistura continua valendo, como na original.
 - O ramo `claude/f102-builder-without-limits` mexe em `RecipeBuilder.tsx`, `recipeDefinition.js`, `recipeIngredients.js` e nas dicas de `admin.js`: este ramo não toca nesses trechos; as chaves novas ficam junto de `admin.recipes.close`.
 - A prova num navegador real (regra do `AGENTS.md`) não foi feita nesta sessão: o Painel pede a entrada do administrador, e os testes não tocam o Firebase de produção. Fica para o juiz, na prévia.
+
+## Test plan
+> Derivado dos REQ e dos `verified_by` do `spec.md`, escrito no conform de 2026-12-12 14:40; só reúne os testes que já existem, nenhum caso novo.
+
+| REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
+|---|---|---|---|---|
+| REQ-01 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
+| REQ-02 | sem teste declarado no `verified_by` do spec (a verificação é a prova no navegador ou a revisão, ver `tasks.md`) | — | — | não |
