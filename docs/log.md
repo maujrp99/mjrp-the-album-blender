@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 10:51] step — F100: o Painel tem um ícone de aba próprio, o logotipo com uma engrenagem
+
+Branch: fix/f100-admin-favicon-gear
+
+O MJRP, 2026-12-12: «crie um favicon do album blender com a engrenagem pra servir para o admin». `public/favicon-admin.png` (64 px: o logotipo do site com uma engrenagem laranja no canto); `shell/pageIdentity.ts` põe esse ícone na aba enquanto o endereço é `/admin`, acima do ícone que o dono publicar para o site; fora do Painel nada muda. Teste novo em `test/shell/pageIdentity.test.tsx`; testes de `test/shell` verdes; lint e tipos limpos.
+
 ## [2026-12-07 10:23] decision — o CLAUDE.md da raiz sai; o AGENTS.md é a única instrução
 
 Branch: main
