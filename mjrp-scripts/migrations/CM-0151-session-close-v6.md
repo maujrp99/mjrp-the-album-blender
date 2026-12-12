@@ -4,7 +4,7 @@ item: session-close
 from: 5
 to: 6
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0151 · session-close@5 → session-close@6
 
 ## Por que

@@ -4,7 +4,7 @@ item: board
 from: 2
 to: 3
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0123 · board@2 → board@3
 
 ## Por que

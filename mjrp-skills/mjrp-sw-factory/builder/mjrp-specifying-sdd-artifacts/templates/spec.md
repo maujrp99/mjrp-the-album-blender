@@ -1,12 +1,12 @@
 ---
-status: In progress
+status: Draft
 lane: standard          # standard | fast — the PDLC lane the feature runs (pdlc-loops § 2)
 solution_type: feature  # feature | fix — fix pays a debt (`fixes:` issues, or an NFR by `violates::`); feature delivers a new requirement
 imports: ["[[S-xx-<slug>]]"]
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 <!-- docs/specs/features/Fxx-slug/spec.md — the folder is the feature (Fxx, two digits).
-     status: In progress while the cycle runs; Done when every task is closed and every REQ has verified_by.
+     status: born Draft; the status is tracking, written only by the orchestrator, on main (In progress while the cycle runs; Done when every task is closed and every REQ has verified_by).
      imports: the requirement nodes this feature delivers (1..n), each Ready, each in no other open feature.
      A transversal NFR node constrains every feature (review it with constitution.md), so a product feature does not import
      it. The exception is an engineering feature (a refactor planned by an ADR, infrastructure): `solution_type: fix`, `fixes: [UAT-xx]` of the

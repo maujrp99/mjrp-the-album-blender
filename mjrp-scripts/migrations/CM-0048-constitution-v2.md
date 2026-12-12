@@ -4,7 +4,7 @@ item: constitution
 from: 1
 to: 2
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0048 · constitution@1 → constitution@2
 
 ## Por que

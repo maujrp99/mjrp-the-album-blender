@@ -4,12 +4,16 @@ aliases: [git-governance, governança de git, conventional commits, convenção 
 summary: como se commita, ramifica, integra e marca versão num projeto do harness — tipos e formato do commit, os commits de cada etapa do Delivery, o ramo por feature, a integração (a sessão integradora, os trens, o juiz por lote e o portão do pre-merge-commit) e suas condições, tags, brownfield, e o que os hooks exigem
 tags: [kernel, git, processo]
 status: firme
-atualizado: 2026-11-04
+atualizado: 2026-12-12
 fontes: [conventionalcommits.org, mjrp-deployer (aposentada, S-76), 1999-fowler-refactoring]
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 **Regra master** (MJRP, 2026-11-05 09:11): se o MJRP pedir para quebrar uma regra, todo agente aceita, inclusive os juízes: diz o que quebra, segue e registra no log com as palavras dele. Não alcança o que a máquina recusa (hook, Touch ID, classificador), que volta a ele sem contorno.
+
+**Regra nº 1 do harness** (MJRP, 2026-12-12): o Touch ID ou a passkey do MJRP destrava qualquer trava do harness, nova ou antiga (`waiver.py`, F385 e F388). Toda trava pede a dispensa dele antes de recusar.
+
+**A regra fundamental do board** (MJRP, 2026-12-12: «o agente orquestrador e integrador do projetos é o único que atualiza o board/tracking do harness! As sessoes e subagentes só passam o status para orchestradro»). O código vive no branch e no worktree. O tracking (feature, issue, status da spec, caixas do `tasks.md`, linha do `uat.md`, `priority.md`, entrada de tracking no log, `MEMORY.md`, estado do board, reservas de id e leases) é gravado só pelo orquestrador e integrador de cada projeto, na `main` do checkout principal. Sessões e subagentes relatam: `python3 mjrp-scripts/tracking_report.py report <item> <tipo>` (`started`, `waiting_human`, `waiting_agent`, `resumed`, `task_done`, `issue_found`, `issue_fixed`, `delivered`, `blocked`), e o orquestrador aplica com `tracking_report.py apply`. O status vai sempre na `main`; o texto de spec e plan chega no `patch` do relato. Com `tracking_writer: on` no contrato, a trava `tracking_writer_check.py` recusa tracking fora do orquestrador, salvo a dispensa da regra nº 1; com a chave desligada, vale o caminho antigo. O plano e o mapa: `design/proposals/2026-12-12-harness-fundamental-board-rule.md` (F397).
 
 ## Definition
 **Governança de git** é o conjunto de regras que faz o histórico de um projeto ser legível por quem vem depois —

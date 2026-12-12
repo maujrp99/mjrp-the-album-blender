@@ -4,7 +4,7 @@ item: requirement-nodes
 from: 3
 to: 4
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 9a29520f9 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0102 · requirement-nodes@3 → requirement-nodes@4
 
 ## Por que
