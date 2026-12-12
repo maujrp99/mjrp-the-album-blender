@@ -9,8 +9,10 @@ import type { ShellUser } from './context'
 
 export type AdminCheck = () => Promise<boolean>
 
-/** The real check: its file comes down only when somebody is signed in. */
-const realCheck: AdminCheck = () => import('../services/content/adminCheck.js').then(m => m.isAdministratorNow())
+/** No check wired (the tests, a screen drawn alone): nobody is the administrator. The site wires the real one (app.js). */
+let wiredCheck: AdminCheck = () => Promise.resolve(false)
+export function setAdminCheck(check: AdminCheck): void { wiredCheck = check }
+const realCheck: AdminCheck = () => wiredCheck()
 
 export function useIsAdministrator(user: ShellUser | null, check: AdminCheck = realCheck): boolean {
     const [admin, setAdmin] = useState(false)

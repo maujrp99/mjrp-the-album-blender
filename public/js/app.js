@@ -43,6 +43,7 @@ import { startLanguage } from './i18n/language.js'
 // The shell: the top bar and the footer of the computer, the shell of the phone, the window to sign in (F83 wave 3, in React). Its code is in
 // the main script and React comes with it, as a file of its own (react-vendor), at the start; the screens in React come after the first screen.
 import { startShell } from './shell/Shell.tsx'
+import { setAdminCheck } from './shell/adminLink'
 import { clearAppAlbumCaches } from './services/albums/albumLoading.js'
 import { userStore } from './stores/UserStore.js'
 import { startUsageMeasurement } from './services/usage/usageWiring.js'
@@ -56,6 +57,9 @@ import { openLoginWindow } from './stores/loginWindow.js'
 import { prefetchScreensAfterTheFirstScreen } from './utils/prefetchScreens.js'
 import { checkAppleWhenIdle } from './shell/appleState.ts'
 import { screenName } from './shell/phoneTabs.ts'
+
+// The account panel's link to the Painel asks the real administrator check (F100): its file comes down only when somebody signed in opens the panel
+setAdminCheck(() => import('./services/content/adminCheck.js').then(m => m.isAdministratorNow()))
 
 // The passage between the screens (F94, the way «C»): one mechanism for every screen, given to the router here, where the names of the
 // screens (the shell's) can be read. The album window grows out of the cover that was touched: the last touch is remembered.
