@@ -3,6 +3,12 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 14:39] step — conform: o uat.md separa as trilhas Humano e Agente; a F108 declara fixes:
+
+Branch: wip/conform-harness-2026-12-12
+
+Conform (uat@4, feature-track@2). `Reportado por` virou só MJRP, juiz ou agente (o texto que ele carregava foi para a descrição: a marca `**Aberta por:**` nas linhas de agente, `**Reportado por (texto original):**` nas do MJRP; a marca de agente saiu das linhas do MJRP, virou `**Registrada por:**`); as barras dos wikilinks de UAT-14, 18 e 19 foram escapadas. UAT-361 escrita depois do conserto (F108, pedido do MJRP de 2026-11-30) para a F108 declarar `fixes: ["UAT-361"]`: decidido pelo agente, revisável pelo MJRP. Nenhum OK do humano escrito, nenhum aceite.
+
 ## [2026-12-12 13:51] step — F100: o link do Painel cabe no teto de peso, remedido pela regra
 
 Branch: fix/f100-admin-link-weight

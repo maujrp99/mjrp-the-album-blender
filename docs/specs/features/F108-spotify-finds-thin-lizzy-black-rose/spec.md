@@ -2,6 +2,7 @@
 status: Done
 lane: fast
 solution_type: fix
+fixes: ["UAT-361"]
 imports: ["[[S-74-grow-and-manage-the-blend-algorithms-from-the-cms]]"]
 planned_for: "[[ROADMAP#^REL-41]]"
 ---
