@@ -3,7 +3,8 @@
  * portugues, está nascendo no brasil, mas fora do brasil a geolocation deve mudar para en»).
  *
  *   1. The person's own choice, kept on this device (localStorage, the key the entry page already uses): it wins on every visit.
- *   2. Without a choice, the country of access: Brazil speaks Portuguese, any other country, or none, English. The country is never
+ *   2. Without a choice, the language of the browser (the owner, 2026-12-12: «o do browser»). What follows (2 and 3) was the rule
+ *      until then; the hint reader below stays, no longer asked when the app starts. The country of access: Brazil speaks Portuguese, any other country, or none, English. The country is never
  *      asked of the browser (no permission, no location): it is read from a small file of the site itself, `/country.json`, that
  *      Firebase Hosting answers by the visitor's country (its «i18n rewrites»: the file under `geo/ALL_br/` goes to Brazil, the one at
  *      the root to everybody else; scripts/countryHint.mjs writes both, firebase.json points at the folder). Nothing leaves the site.
@@ -91,14 +92,12 @@ let stopWatchingPage = () => {}
  * @param {{ storage?: Pick<Storage, 'getItem'|'setItem'>|null, fetch?: typeof fetch, navigator?: { languages?: readonly string[], language?: string }, document?: { documentElement: { lang: string } }, timeoutMs?: number }} [world] - the browser's own, when not given
  * @returns {Promise<string>} the language the app speaks
  */
-export async function startLanguage({ storage = deviceStorage(), fetch: ask, navigator: browser = globalThis.navigator, document: page = globalThis.document, timeoutMs } = {}) {
+export async function startLanguage({ storage = deviceStorage(), navigator: browser = globalThis.navigator, document: page = globalThis.document } = {}) {
     stopWatchingPage()
     stopWatchingPage = onLocaleChange(locale => { page.documentElement.lang = HTML_LANG[locale] })
     let locale = readChoice(storage)
-    if (!locale) {
-        const country = await readCountryHint({ fetch: ask, timeoutMs })
-        locale = country === null ? browserLanguage(browser) : languageForCountry(country)
-    }
+    // Without a choice, the language of the browser (the owner, 2026-12-12: «o do browser»); the country hint is no longer asked
+    if (!locale) locale = browserLanguage(browser)
     await setLocale(locale) // a dictionary that does not come leaves English
     page.documentElement.lang = HTML_LANG[getLocale()]
     return getLocale()

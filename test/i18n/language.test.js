@@ -73,27 +73,18 @@ describe('the language of the app: the country, then the choice (F81)', () => {
         expect(browserLanguage(undefined)).toBe('en')
     })
 
-    it('first visit from Brazil: Portuguese, the page says pt-BR, and nothing is kept as a choice', async () => {
+    it('first visit: the language of the browser, the page follows it, nothing is kept as a choice, and the country is not asked (the owner, 2026-12-12)', async () => {
+        const brazil = answers('{"country":"br"}')
         const storage = memory()
         const page = doc()
-        expect(await startLanguage({ storage, fetch: answers('{"country":"br"}'), navigator: { languages: ['en-US'] }, document: page })).toBe('pt')
-        expect(getLocale()).toBe('pt')
-        expect(page.documentElement.lang).toBe('pt-BR')
-        expect(storage.kept).toEqual({})
-    })
-
-    it('first visit from another country, or from none: English, whatever the browser speaks', async () => {
-        const page = doc()
-        expect(await startLanguage({ storage: memory(), fetch: answers('{"country":""}'), navigator: { languages: ['pt-BR'] }, document: page })).toBe('en')
-        expect(getLocale()).toBe('en')
+        expect(await startLanguage({ storage, fetch: brazil, navigator: { languages: ['en-US'] }, document: page })).toBe('en')
         expect(page.documentElement.lang).toBe('en')
-    })
-
-    it('the hint could not be read: the language of the browser', async () => {
-        const offline = vi.fn(async () => { throw new Error('offline') })
-        expect(await startLanguage({ storage: memory(), fetch: offline, navigator: { languages: ['pt-BR'] }, document: doc() })).toBe('pt')
+        expect(await startLanguage({ storage, fetch: brazil, navigator: { languages: ['pt-BR'] }, document: page })).toBe('pt')
+        expect(page.documentElement.lang).toBe('pt-BR')
         await setLocale('en')
-        expect(await startLanguage({ storage: memory(), fetch: offline, navigator: { languages: ['de'] }, document: doc() })).toBe('en')
+        expect(await startLanguage({ storage, navigator: { languages: ['de'] }, document: doc() })).toBe('en')
+        expect(brazil).not.toHaveBeenCalled()
+        expect(storage.kept).toEqual({})
     })
 
     it('the choice wins over the country, and the country is not even asked', async () => {
