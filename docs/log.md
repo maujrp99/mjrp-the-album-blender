@@ -3,6 +3,14 @@
 > **Append-only.** Uma entrada por bloco de trabalho, mais recente no topo, com prefixo parseável: `## [AAAA-MM-DD HH:MM] <tipo> — título`. Tipos: `session`, `decision` (o conteúdo mora na página do assunto em `docs/wiki/`, seção `## History`), `ingest`, `inventory`, `harness-feedback`, `review` (uma passada de crítica, com o caminho do relatório). Hora de Brasília, sempre. Ninguém lê este arquivo inteiro — consulta-se por data ou `grep`. Aqui fica só o **quando**; o que é verdade mora na wiki, o estado no `MEMORY.md`.
 
 
+## [2026-12-12 14:53] session — fecho da sessão de conform
+
+Branch: wip/conform-harness-2026-12-12
+
+Resumo: o conform ao harness no ramo `wip/conform-harness-2026-12-12` está entregue ao integrador; o detalhe do que ficou pendente e por quê está na entrada anterior. Próxima sessão: o MJRP decide project-palette, os tipos de relatório do report-names e a regra do kit do admin no harness; o integrador mescla.
+
+Session: claude-code:wip/conform-harness-2026-12-12 (agent-ac22bb4067cea7c52, subagente do orquestrador)
+
 ## [2026-12-12 14:52] session — conform ao harness 2026-12-12: 24 notas registradas, o resto parado por ordem do MJRP ou por decisão dele
 
 Branch: wip/conform-harness-2026-12-12
