@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // The editor's HTML, both ways, compared with what the 1.0.0 gave (F332 slice 1b, TASK-28): the document drawn for the field
 // (`toEditorHtml`, `mediaHtml`) and the DOM read back into the document (`fromEditor`), so splitting those functions changes
 // nothing an author sees or saves. `node tests/rich-editor-html.kittest.mjs --write` records the portrait again — only when a

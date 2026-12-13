@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 "use client";
 
 /**
@@ -90,10 +90,10 @@ function richPortsOf(ports: KitPorts): RichFieldPorts {
 }
 
 /** What the text field takes from the ports: the rich editor's, the translation (F96: only with a version per language, the port and the words) and the hint of the paragraphs. */
-function textOptionsOf(ports: KitPorts, languages: string[]) {
+function textOptionsOf(ports: KitPorts, languages: string[], bar?: KitField['rich']) {
     const t = ports.texts;
     return {
-        rich: { ports: richPortsOf(ports), texts: t.rich ?? RICH_TEXTS_EN },
+        rich: { ports: richPortsOf(ports), texts: t.rich ?? RICH_TEXTS_EN, bar: bar === 'short' ? ('short' as const) : undefined, off: typeof bar === 'object' ? bar.off : undefined },
         translate: languages.length > 1 && ports.translate && t.translate ? { run: ports.translate, t: t.translate } : undefined,
         words: t.paragraphsHint ? { paragraphs: t.paragraphsHint, plain: t.paragraphsHint } : undefined,
     };
@@ -175,7 +175,7 @@ export function FieldInput({ element, values, onChange, at }: Props<KitField>) {
     const untranslatedIn = (code: string) => code !== main && !read(code).trim() && read(main).trim() !== '';
     const placeholder = Object.fromEntries(languages.map((code) => [code, untranslatedIn(code) ? ports.texts.untranslated : element.placeholder ?? '']));
     const lack = lackOf(mine, ports.texts.required, id, lang);
-    const options = textOptionsOf(ports, languages);
+    const options = textOptionsOf(ports, languages, element.rich);
     const field = (
         <div className={lack.message ? 'ak-f rq-bad' : 'ak-f'} id={fieldAnchor([...at, element.key], element.language)} data-pin={element.language ? '' : undefined}>
             <TextField id={id} kind={kind} languages={languages} showing={open} onOpen={setShown} values={Object.fromEntries(languages.map((code) => [code, read(code)]))}

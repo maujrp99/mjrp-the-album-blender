@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * O obrigatório (F125, S-151; a peça do kit v1, aprovada pelo MJRP em 2026-11-17: o CMS profissional v30 e o CMS do Jardim v30,
  * `design/prototypes/assets/cms/required-v1.css`), nos dois CMS: o nome do campo com o * preso à última palavra, a legenda no

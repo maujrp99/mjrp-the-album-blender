@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // The list, the section and the pieces of a block as the author uses them (F332, TASK-27): open and close a row, remove in
 // two clicks, add, move, put on and off the air, the one in the spotlight, the role, pass to another list, pick an image
 // already sent, drag; the section of one item with its way back; each kind of element. Drawn down to the elements

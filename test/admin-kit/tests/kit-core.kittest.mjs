@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // O miolo do kit do admin (F75, TASK-01; ADR-0011, S-112): os valores, as listas e a conferência dos limites, montados com
 // o esquema de um projeto de exemplo, sem nada deste projeto (`tests/example/`).
 // Trazido do MJRPpersonal (tests/admin-kit/kit-core.test.mjs, c33a33a4) para o kit no harness (F332, TASK-08): a pasta do kit por parâmetro.

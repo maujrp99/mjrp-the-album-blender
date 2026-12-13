@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 "use client";
 
 /**
@@ -40,6 +40,13 @@ export interface KitAppProps {
     /** The skin's tone: night or day, remembered by the project. */
     tone: 'night' | 'day';
     onTone: (tone: 'night' | 'day') => void;
+    /**
+     * «Descartar» (F342): with these words, the top bar offers, while something is unsaved, a button that puts the whole content
+     * back as it was last read or saved, without saving. It asks once: the first click shows `confirm`, and a click on that
+     * discards. The question leaves by itself when the author does anything else, and a double click only asks (UAT-641).
+     * Without the words, no button.
+     */
+    discard?: { label: string; confirm: string };
 }
 
 type Load = { state: 'loading' } | { state: 'failed'; message?: string } | { state: 'ready' };
@@ -155,7 +162,9 @@ function useContent(schema: KitSchema, ports: KitPorts, onSaved: () => void) {
         setValues(next);
         if (save.state === 'failed') setSave({ state: 'idle' });
     };
-    return { load, saved, values, save, read, persist, change };
+    /** «Descartar»: the screen goes back to what the store holds; nothing is sent, and the version read stays. */
+    const discard = () => stored(saved, version);
+    return { load, saved, values, save, read, persist, change, discard };
 }
 
 /** Leaving the page with something unsaved asks first. */
@@ -237,12 +246,22 @@ function statusOf(t: KitTexts, refused: boolean, saving: boolean, changes: numbe
     return { text: changes === 1 ? t.unsavedOne : fill(t.unsaved, { count: changes }), className };
 }
 
+/** With «Discard», the title can take the focus (UAT-643); without it, it is as before. */
+function focusableTitle(discard: KitAppProps['discard']) {
+    return discard ? { tabIndex: -1 } : {};
+}
+
+/** With «Discard», the top bar holds its height whatever the button does (UAT-642, UAT-648): its class says so. */
+function barClass(discard: KitAppProps['discard']) {
+    return discard ? 'ak-top has-discard' : 'ak-top';
+}
+
 export function KitApp(props: KitAppProps) {
     const { schema, ports } = props;
     const { where, go, menu, setMenu } = usePlace(ports.navigation);
     const [language, setLanguage] = useState(schema.languages[0]);
     const { publication, onSaved } = usePublication(ports);
-    const { load, saved, values, save, read, persist, change } = useContent(schema, ports, onSaved);
+    const { load, saved, values, save, read, persist, change, discard } = useContent(schema, ports, onSaved);
     const changes = useMemo(() => changedKeys(saved, values).length, [saved, values]);
     const problems = useMemo(() => (save.state === 'invalid' ? validate(schema, values) : []), [save.state, schema, values]);
     useUnsavedWarning(changes);
@@ -270,10 +289,11 @@ export function KitApp(props: KitAppProps) {
             <div className="ak" data-menu={menu ? 'open' : undefined}>
                 <SideMenu brand={props.brand} group={props.group} overview={props.overview.title} foot={props.foot} sections={menuSections} where={where} section={section} ports={ports} go={go} />
                 <div className="ak-main">
-                    <header className="ak-top">
+                    <header className={barClass(props.discard)}>
                         <button type="button" className="ak-btn ak-menu-btn" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰ {ports.texts.menu}</button>
-                        <h1>{heading.title}{heading.subtitle && <small>{heading.subtitle}</small>}</h1>
+                        <h1 {...focusableTitle(props.discard)}>{heading.title}{heading.subtitle && <small>{heading.subtitle}</small>}</h1>
                         <LanguageKeys languages={schema.languages} language={language} missing={refused ? requiredProblems : []} onPick={setLanguage} />
+                        <DiscardKey words={props.discard} changes={changes} saving={save.state === 'saving'} onDiscard={discard} values={values} place={[where.path, where.itemId, language].join('|')} />
                         <SaveKeys t={ports.texts} refused={refused} saving={save.state === 'saving'} changes={changes} ready={ready} onSave={onSave} tone={props.tone} onTone={props.onTone} />
                     </header>
                     <main className="ak-pad">
@@ -343,6 +363,61 @@ function LanguageKeys({ languages, language, missing, onPick }: { languages: rea
             ))}
         </span>
     );
+}
+
+/** How long after the question a click on it does not count yet (UAT-641): a double click is one gesture, never a question and its answer. */
+const DISCARD_PAUSE_MS = 600;
+
+/**
+ * The question of «Descartar» (UAT-641). It holds only while the author does nothing else: an edit (the content is another),
+ * another section, item or language, a press outside the button, Esc or Tab take it back. It never depends on focus or blur:
+ * WebKit gives a clicked button no focus, so a blur would never come.
+ */
+function useDiscardQuestion(values: KitValues, place: string) {
+    const [asked, setAsked] = useState<{ at: number; values: KitValues; place: string } | null>(null);
+    const asking = !!asked && asked.values === values && asked.place === place;
+    useEffect(() => {
+        if (!asking) return;
+        const press = (event: Event) => { if (!(event.target instanceof Element && event.target.closest('[data-ak-discard]'))) setAsked(null); };
+        const key = (event: KeyboardEvent) => { if (event.key === 'Escape' || event.key === 'Tab') setAsked(null); };
+        document.addEventListener('pointerdown', press, true);
+        document.addEventListener('keydown', key);
+        return () => { document.removeEventListener('pointerdown', press, true); document.removeEventListener('keydown', key); };
+    }, [asking]);
+    return {
+        asking,
+        ask: () => setAsked({ at: Date.now(), values, place }),
+        /** The question was on the screen long enough to be read. */
+        readable: () => !!asked && Date.now() - asked.at >= DISCARD_PAUSE_MS,
+        drop: () => setAsked(null),
+    };
+}
+
+/** Where the focus goes once the button leaves the bar (UAT-643): the screen's title, so the next Tab goes on from the bar. */
+function focusTitle(from: Element | undefined) {
+    from?.closest('header')?.querySelector('h1')?.focus({ preventScroll: true });
+}
+
+/**
+ * «Descartar»: only with the project's words and something unsaved. The first click asks, with the look the kit gives a
+ * removal and its confirmation (`danger`, `confirm`, as «Remover» in a list); a click on the question discards, once the
+ * question could be read.
+ */
+function DiscardKey({ words, changes, saving, onDiscard, values, place }: {
+    words: KitAppProps['discard']; changes: number; saving: boolean; onDiscard: () => void; values: KitValues; place: string;
+}) {
+    const question = useDiscardQuestion(values, place);
+    if (!words || !changes) return null;
+    const onClick = (event: { currentTarget?: Element }) => {
+        if (!question.asking) {
+            question.ask();
+        } else if (question.readable()) {
+            question.drop();
+            focusTitle(event.currentTarget);
+            onDiscard();
+        }
+    };
+    return <button type="button" data-ak-discard="" className={question.asking ? 'ak-btn confirm' : 'ak-btn danger'} disabled={saving} onClick={onClick}>{question.asking ? words.confirm : words.label}</button>;
 }
 
 /** «Tudo salvo» or «Alterações sem salvar», Salvar and Dia/Noite. */

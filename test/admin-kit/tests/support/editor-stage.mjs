@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // A stage for the rich field's clicks and keys, with no browser and no package (F332 slice 1b, TASK-28). The client harness
 // calls a component once, as a function; the rich field needs more — refs that last, effects that run again when what they
 // read changes, the components inside it (the toolbar, the menus, the boxes) drawn too. So this is a renderer of a few

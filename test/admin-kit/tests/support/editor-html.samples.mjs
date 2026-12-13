@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // The samples of the editor's HTML portrait (F332 slice 1b, TASK-28): documents drawn for the field, and HTML a browser may
 // leave in it read back. `rich-editor-html.kittest.mjs` compares each with what the 1.0.0 gave (`editor-html.expected.json`).
 export const WORDS = { remove: 'Remove', inGarden: 'On the shelf', video: 'video' };

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * The admin kit's own check (F332, REQ-01 and REQ-02; TASK-07): what the kit promises every project, measured by a tool
  * that answers 0 or 1, in the harness before a version leaves and in a project that has the kit.
@@ -42,6 +42,8 @@ export const CORE_ALIAS = '@mjrp/admin-kit-core';
 /** What the core may not touch: what exists only in one engine (a browser, Node), so the core runs the same in all. */
 export const ENGINE_GLOBALS = ['window', 'document', 'navigator', 'location', 'history', 'globalThis', 'self', 'global', 'process', 'require', 'module', 'Buffer', 'crypto', 'Intl', 'localStorage', 'sessionStorage', 'fetch', 'XMLHttpRequest', '__dirname', '__filename'];
 export const ENTRANCES = { ui: ['index.ts', 'react.ts'], core: ['index.js'] };
+/** The two stylesheets `ui/react.ts` tells the project to import itself (F332; F402, UAT-715): they are entrances too, not code. */
+export const STYLESHEETS = ['kit.css', 'required.css'];
 export const COMPLEXITY_LIMIT = 10;
 
 // ---------------------------------------------------------------- files
@@ -171,7 +173,7 @@ export function checkBoundary(ts, dirs) {
 /** A project enters the kit only by its entrances: an import that resolves to another file of `ui/` or `core/` is refused. */
 export function checkEntrances(ts, dirs, project, aliases) {
     const findings = [];
-    const entrances = [...ENTRANCES.ui.map((name) => path.join(dirs.ui, name)), ...ENTRANCES.core.map((name) => path.join(dirs.core, name))];
+    const entrances = [...ENTRANCES.ui.map((name) => path.join(dirs.ui, name)), ...STYLESHEETS.map((name) => path.join(dirs.ui, name)), ...ENTRANCES.core.map((name) => path.join(dirs.core, name))];
     const candidates = (target) => [target, ...['.ts', '.tsx', '.js', '/index.ts', '/index.js'].map((ext) => `${target}${ext}`)];
     for (const file of filesUnder(project)) {
         if (inside(dirs.ui, file) || inside(dirs.core, file) || file === dirs.ui || file === dirs.core) continue;
@@ -185,7 +187,7 @@ export function checkEntrances(ts, dirs, project, aliases) {
             }
             if (!target || !(inside(dirs.ui, target) || inside(dirs.core, target) || target === dirs.ui || target === dirs.core)) continue;
             const real = candidates(target).find((name) => existsSync(name) && statSync(name).isFile());
-            if (!real || !entrances.includes(real)) findings.push(`boundary · ${path.relative(project, file)}:${line} imports «${spec}», inside the kit: a project enters only by ${[...ENTRANCES.ui.map((n) => `ui/${n}`), ...ENTRANCES.core.map((n) => `core/${n}`)].join(', ')}`);
+            if (!real || !entrances.includes(real)) findings.push(`boundary · ${path.relative(project, file)}:${line} imports «${spec}», inside the kit: a project enters only by ${[...ENTRANCES.ui.map((n) => `ui/${n}`), ...STYLESHEETS.map((n) => `ui/${n}`), ...ENTRANCES.core.map((n) => `core/${n}`)].join(', ')}`);
         }
     }
     return findings;
@@ -370,14 +372,23 @@ export function surfaceOf(ts, dirs, { withShapes = false } = {}) {
     return withShapes ? { surface, shapes: Object.fromEntries(Object.entries(shapes).sort(([x], [y]) => x.localeCompare(y))) } : surface;
 }
 
+/**
+ * A component whose props are one destructured parameter typed by a name, `({ id, label }: FieldProps) => Element`, is
+ * `(props: FieldProps) => Element`: the names its body takes out of the props are not its signature, so a prop added to
+ * `FieldProps` (and taken out in the body) is the addition the type says it is, not a change of the function.
+ */
+export function signatureOf(shape) {
+    return typeof shape === 'string' ? shape.replace(/^\(\{[^}]*\}: ([A-Za-z_]\w*)\)/, '(props: $1)') : shape;
+}
+
 /** The changes of the shapes, as `{ major: [...], minor: [...] }`: a member removed, made required, added required or retyped,
  * and a value's type changed, are major; a member added optional or made optional is minor. */
 export function shapeChanges(before = {}, after = {}) {
     const major = [];
     const minor = [];
     for (const key of new Set([...Object.keys(before), ...Object.keys(after)])) {
-        const old = before[key];
-        const now = after[key];
+        const old = signatureOf(before[key]);
+        const now = signatureOf(after[key]);
         if (old === undefined || now === undefined) continue; // an export that came or went is the names' rule
         if (typeof old === 'string' || typeof now === 'string') {
             if (old !== now) major.push(`${key} changed its type`);

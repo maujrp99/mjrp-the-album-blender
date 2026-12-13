@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // The kit navigates only through the port the project hands it (F332, REQ-01 and REQ-05; TASK-05): `KitPorts.navigation`
 // says where the panel is, takes it somewhere and tells it when the place changed outside it. The kit never writes the
 // browser's history nor the hash, nor listens to `popstate`/`hashchange`: the project's router owns them (the V0's

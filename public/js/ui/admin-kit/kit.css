@@ -1,4 +1,4 @@
-/* cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit` */
+/* cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit` */
 /* The admin kit (ADR-0011): only the skin's tokens, `--ak-*` (skin-contract.ts), on the element with `data-admin-skin`.
    No color, font or radius is written here; `scripts/skin_tokens_check.mjs` refuses one. */
 [data-admin-skin] { min-height: 100vh; margin: 0; background: var(--ak-bg); color: var(--ak-fg); font: 400 14px/1.5 var(--ak-sans); }
@@ -281,7 +281,26 @@ a.ak-mk-p:hover, a.ak-mk-p:focus-visible { background: color-mix(in srgb, curren
 @media (prefers-reduced-motion: reduce) {
   .ak-side, .ak-switch i, .ak-switch i::after { transition: none; }
 }
-
+/* The top bar while «Discard» is asked for (UAT-642, UAT-648): the bar keeps its height whether the button is out, shown or asking, so
+   the content never jumps, and nothing of it is clipped. It follows the room of the column it sits in (`.ak-main`, a container: the side
+   menu takes 248 px from it from 961 px), not the screen. With 800 px or more it is one row; with less it is two rows, always: the menu,
+   the title and the button; then the language, the save state, «Save» and the tone, a long question wrapping inside the button. */
+.ak-main { container: ak-main / inline-size; }
+@container ak-main (min-width: 800px) {
+  .ak-top.has-discard { flex-wrap: nowrap; }
+  .ak-top.has-discard > :not(h1) { flex-shrink: 0; white-space: nowrap; }
+  .ak-top.has-discard h1 { flex: 1 1 0; min-width: 3ch; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ak-top.has-discard h1 small { overflow: hidden; text-overflow: ellipsis; }
+}
+@container ak-main (max-width: 799px) {
+  .ak-top.has-discard { row-gap: 4px; }
+  .ak-top.has-discard::after { content: ""; order: 1; flex: 0 0 100%; }
+  .ak-top.has-discard > :not(.ak-menu-btn, h1, [data-ak-discard]) { order: 2; }
+  .ak-top.has-discard h1 { flex: 1 1 0; min-width: 3ch; white-space: nowrap; }
+  .ak-top.has-discard h1, .ak-top.has-discard h1 small { overflow: hidden; text-overflow: ellipsis; }
+  .ak-top.has-discard > [data-ak-discard] { max-width: calc(100% - 140px); padding-block: 0; line-height: 1.15; }
+  .ak-top.has-discard .ak-savest { flex: 1 1 0; min-width: 0; line-height: 1.2; }
+}
 /* O copy em arquivo (F87): as mudanças do arquivo sobre o site, o conflito em ouro e a barra presa no pé. Só tokens da pele. */
 .ak-diff { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .ak-diff > li { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; background: var(--ak-panel); border: 1px solid var(--ak-line); border-radius: calc(var(--ak-radius) - 2px); }
@@ -394,6 +413,23 @@ a.ak-mk-p:hover, a.ak-mk-p:focus-visible { background: color-mix(in srgb, curren
 .ak-rt-body .callout p { margin: 0 0 .5em; }
 .ak-rt-body .callout p:last-child { margin: 0; }
 .ak-rt-body [contenteditable="false"] { user-select: none; }
+/* The size of the letter (F386, REQ-03): the closed set of the dialect, relative to the text around it; a skin may set its own on `[data-size]`. */
+.ak-rt-body [data-size="small"], .ak-rich [data-size="small"] { font-size: .8em; }
+.ak-rt-body [data-size="large"], .ak-rich [data-size="large"] { font-size: 1.25em; }
+.ak-rt-body [data-size="xlarge"], .ak-rich [data-size="xlarge"] { font-size: 1.6em; line-height: 1.2; }
+/* A published rich text (RichText): structure and the kit's tokens only; the site's skin draws the rest. */
+.ak-rich { font: 400 16px/1.65 var(--ak-text); overflow-wrap: break-word; }
+.ak-rich > * { margin: 0 0 .9em; }
+.ak-rich-inline { font: inherit; white-space: nowrap; }
+.ak-rich-inline [data-size] { line-height: 1; }
+.ak-rich p.ak-rich-lead { font-size: 19px; line-height: 1.5; }
+.ak-rich blockquote { padding-left: 14px; border-left: 2px solid var(--ak-accent); font-style: italic; }
+.ak-rich mark { background: var(--ak-mark); color: inherit; }
+.ak-rich .ak-rich-callout { padding: 12px 14px; border: 1px solid var(--ak-line); border-left: 3px solid var(--ak-accent); border-radius: var(--ak-radius); background: var(--ak-accent-soft); }
+.ak-rich figure { margin: 0 0 .9em; }
+.ak-rich img { max-width: 100%; height: auto; }
+.ak-rich ul { list-style: disc; padding-left: 1.3em; }
+.ak-rich ol { list-style: decimal; padding-left: 1.3em; }
 .ak-rt-media { position: relative; margin: 1em 0 1.2em; }
 .ak-rt-media img { display: block; width: 100%; border-radius: var(--ak-radius); }
 .ak-rt-media.wide { margin-inline: -10px; }
@@ -513,3 +549,50 @@ a.ak-mk-p:hover, a.ak-mk-p:focus-visible { background: color-mix(in srgb, curren
 .ak-vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 .ak-tf { display: grid; gap: 5px; }
+
+/* The table of texts (F386): the key, the languages side by side, the tags and the actions; tokens only. */
+.ak-tt-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.ak-tt-bar .ak-input { flex: 1 1 260px; }
+.ak-tt-body { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 16px; align-items: start; }
+.ak-tt-screens { display: grid; gap: 4px; }
+.ak-tt-screens button { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); color: var(--ak-fg); font: 500 13px/1.3 var(--ak-sans); text-align: left; cursor: pointer; }
+.ak-tt-screens button[aria-current="true"] { border-color: var(--ak-accent); background: var(--ak-accent-soft); }
+.ak-tt-screens small { color: var(--ak-soft); }
+.ak-tt-row { display: grid; grid-template-columns: 24px minmax(120px, 1fr) repeat(2, minmax(0, 2fr)) auto auto; gap: 8px 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--ak-line); }
+.ak-tt-key { font: 500 12px/1.4 var(--ak-mono); color: var(--ak-soft); overflow-wrap: anywhere; }
+.ak-tt-cell { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.ak-tt-cell.ch .ak-tt-text { color: var(--ak-accent); }
+.ak-tt-lbl { font: 600 11px/1 var(--ak-sans); color: var(--ak-soft); }
+.ak-tt-was { font: 400 12px/1.4 var(--ak-sans); color: var(--ak-soft); text-decoration: line-through; text-decoration-color: var(--ak-line); }
+.ak-tt-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.ak-tt-acts { display: flex; gap: 6px; }
+.ak-tt-wide, .ak-tt-editor { grid-column: 1 / -1; }
+.ak-tt-editor { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.ak-tt-pager { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 12px 0; }
+@media (max-width: 760px) {
+    .ak-tt-body { grid-template-columns: 1fr; }
+    .ak-tt-row { grid-template-columns: 24px 1fr; }
+    .ak-tt-cell, .ak-tt-tagcell, .ak-tt-acts { grid-column: 2; }
+}
+
+/* The switch of a feature (F386): tokens only. */
+.ak-sw { display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; padding: 14px 16px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
+.ak-sw h3 { margin: 0 0 6px; font: 600 15px/1.3 var(--ak-sans); }
+.ak-sw dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; margin: 0; font: 400 13px/1.45 var(--ak-sans); }
+.ak-sw dt { color: var(--ak-soft); }
+.ak-sw dd { margin: 0; }
+.ak-sw-side { display: grid; gap: 8px; justify-items: end; align-content: start; }
+.ak-sw-ask { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; font: 500 13px/1.3 var(--ak-sans); }
+.ak-sw-lock, .ak-sw .ak-notice { grid-column: 1 / -1; }
+.ak-sw-lock { padding: 8px 10px; border-radius: var(--ak-radius); background: var(--ak-ok-soft); font: 400 13px/1.4 var(--ak-sans); }
+.ak-sw-lock.warn { background: var(--ak-warn-soft); }
+
+/* The conflict screen (F386): tokens only. */
+.ak-cf { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--ak-warn); border-radius: var(--ak-radius); background: var(--ak-warn-soft); }
+.ak-cf h2 { margin: 0; font: 600 17px/1.3 var(--ak-sans); }
+.ak-cf-cell { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; padding: 12px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
+.ak-cf-cell legend { padding: 0 6px; font: 500 12px/1.4 var(--ak-mono); color: var(--ak-soft); }
+.ak-cf-side { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.ak-cf-side small { font: 600 11px/1 var(--ak-sans); color: var(--ak-soft); }
+.ak-cf-pick { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; }
+.ak-cf-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: flex-end; }

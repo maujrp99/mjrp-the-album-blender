@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // O campo de texto do kit (F128, REQ-02 a REQ-04): o texto simples longo aceita Enter e diz que a linha em branco vira
 // parágrafo; o curto segue numa linha; o rico traz a barra inteira do `rich-text-v2` aprovado, cada botão com nome,
 // atalho e o que faz, e o texto gravado desenhado no campo. Desenhado pelo React no servidor, num esquema que não é do MJRP.
@@ -44,7 +44,6 @@ test('o rico traz a barra inteira, na ordem do protótipo, cada botão com nome 
     const html = renderToStaticMarkup(h(RichTextField, { label: 'A história', value: '', onChange: () => {} }));
     const buttons = [...html.matchAll(/<button type="button"[^>]*data-cmd="([a-z]+)"[^>]*aria-label="([^"]+)"/g)].map((m) => [m[1], m[2]]);
     assert.deepEqual(buttons.map(([id]) => id), RICH_TOOLS.map((tool) => tool.id));
-    assert.equal(buttons.length, 22);
     const label = Object.fromEntries(buttons);
     // The kit's own words are English since F332 (TASK-04); a project hands its own through `texts`.
     assert.equal(label.bold, 'Bold (⌘B)');

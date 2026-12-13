@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 "use client";
 
 /**
@@ -12,7 +12,8 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import { countOf, parseRich, safeHref as safeUrl, toMarkdown, videoOf } from '@mjrp/admin-kit-core';
 import { nameOf } from '../values';
 import { fromEditor, mediaHtml, toEditorHtml, type EditorBook } from '../rich/editor-html';
-import { PRESSABLE, RICH_TEXTS_EN, RICH_TOOLS, type RichTool, SLASH_GROUPS, type RichCommand, type RichInsert, type RichTexts } from '../rich/tools';
+import { applySize } from '../rich/size';
+import { PRESSABLE, RICH_TEXTS_EN, RICH_TOOLS, SIZE_CHOICES, type RichBar, type RichOff, type RichSizeChoice, type RichTool, type RichCommand, type RichInsert, type RichTexts, groupsOf, toolsOf } from '../rich/tools';
 
 /** What the field asks of the project: the image upload of its CMS, the shelf, the pages for a link. */
 export interface RichFieldPorts {
@@ -35,6 +36,10 @@ export interface RichTextFieldProps {
     invalid?: boolean;
     required?: boolean;
     placeholder?: string;
+    /** `short`: bold, italic, link and the size of the letter, on one line (a visible label); `full` (the default) is the whole bar. */
+    bar?: RichBar;
+    /** Blocks of the whole bar switched off for this field: their buttons and their entries of the insert menu are not there. */
+    off?: readonly RichOff[];
 }
 
 const TAIL: RichCommand[] = ['plus', 'big'];
@@ -57,7 +62,7 @@ const ICONS: Partial<Record<RichCommand | RichInsert, ReactNode>> = {
     big: icon(<><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></>),
     plus: icon(<><path d="M12 5v14M5 12h14" /></>),
 };
-const TEXT_LABEL: Partial<Record<RichCommand, ReactNode>> = { bold: <b>B</b>, italic: <i>I</i>, underline: <u>U</u>, strike: <s>S</s>, sup: 'x²', sub: 'x₂' };
+const TEXT_LABEL: Partial<Record<RichCommand, ReactNode>> = { bold: <b>B</b>, italic: <i>I</i>, underline: <u>U</u>, strike: <s>S</s>, sup: 'x²', sub: 'x₂', size: 'Aa' };
 const INSERT_ICON: Record<RichInsert, ReactNode> = { p: 'T', lead: 'T+', h3: 'H', quote: ICONS.quote, ul: ICONS.ul, ol: ICONS.ol, hr: ICONS.hr, box: ICONS.box, img: ICONS.img, video: ICONS.video, book: ICONS.book };
 
 const SHIFT_KEYS = new Map<string, RichCommand>([['x', 'strike'], ['h', 'mark'], ['9', 'quote'], ['(', 'quote'], ['8', 'ul'], ['*', 'ul'], ['7', 'ol'], ['&', 'ol']]);
@@ -73,7 +78,7 @@ function shortcutOf(event: ReactKeyboardEvent): RichCommand | null {
 const normal = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const escapeHtml = (text: string) => text.replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[char]!));
 
-type Menu = { kind: 'style' | 'slash'; left: number; top: number; active: number };
+type Menu = { kind: 'style' | 'slash' | 'size'; left: number; top: number; active: number };
 type Pop = 'link' | 'img' | 'video' | 'book';
 type Tip = { id: RichCommand; left: number; top: number };
 type Style = 'p' | 'lead' | 'h3';
@@ -85,12 +90,20 @@ const POPS: RichCommand[] = ['link', 'img', 'video', 'book'];
 const isPop = (command: RichCommand): command is Pop => POPS.includes(command);
 /** What a tool opens, for those who do not see it: a menu, a box, or nothing. */
 function popupOf(id: RichCommand): 'menu' | 'dialog' | undefined {
-    if (id === 'style' || id === 'plus') return 'menu';
+    if (id === 'style' || id === 'plus' || id === 'size') return 'menu';
     return isPop(id) ? 'dialog' : undefined;
 }
 
 /** The entries of the open menu, in the order the arrows walk them. */
-const menuItemsOf = (menu: Menu | null): RichInsert[] => (menu?.kind === 'style' ? SLASH_GROUPS[0].items : SLASH_GROUPS.flatMap((group) => group.items));
+type MenuItem = RichInsert | RichSizeChoice;
+const menuItemsOf = (menu: Menu | null, off: readonly RichOff[]): MenuItem[] => {
+    if (menu?.kind === 'size') return [...SIZE_CHOICES];
+    const groups = groupsOf(off);
+    return menu?.kind === 'style' ? groups[0].items : groups.flatMap((group) => group.items);
+};
+
+/** The words of a tool: the project's, else the kit's English (a tool that came after the project wrote its words). */
+const toolWords = (texts: RichTexts, id: RichCommand) => texts.tools[id] ?? RICH_TEXTS_EN.tools[id as Exclude<RichCommand, 'size'>] ?? RICH_TEXTS_EN.tools.size!;
 
 /** The element a node of the text is, or is in. */
 const elementOf = (node: Node): HTMLElement | null => (node.nodeType === 1 ? (node as HTMLElement) : node.parentElement);
@@ -111,7 +124,7 @@ function pressedAt(element: HTMLElement): Pressed {
     return {
         bold: commandState('bold'), italic: commandState('italic'), underline: commandState('underline'), strike: commandState('strikeThrough'),
         sup: !!element.closest('sup'), sub: !!element.closest('sub'), mark: !!element.closest('mark'), link: !!element.closest('a'),
-        quote: !!element.closest('blockquote'), ul: !!element.closest('ul'), ol: !!element.closest('ol'),
+        quote: !!element.closest('blockquote'), ul: !!element.closest('ul'), ol: !!element.closest('ol'), size: !!element.closest('[data-size]'),
     };
 }
 
@@ -137,6 +150,12 @@ function pastedHtml(text: string): string {
     return parts.length > 1 ? parts.map((part) => `<p>${part}</p>`).join('') : parts[0] ?? '';
 }
 
+/** The hint at the foot: the whole bar's, or the short one's (its own words, else the kit's English). */
+const footHintOf = (texts: RichTexts, short: boolean): string | undefined => (short ? texts.shortHint ?? RICH_TEXTS_EN.shortHint : texts.footHint);
+
+/** A pasted text of a short field: one line, the breaks and the runs of space become one space. */
+const pastedLine = (text: string): string => escapeHtml(text.replace(/\s+/g, ' ').trim());
+
 /** How the field's frame is named: a dialog while it is open larger. */
 const frameNaming = (big: boolean, labelId: string) => (big ? { className: 'ak-rt big', role: 'dialog', 'aria-modal': true, 'aria-labelledby': labelId } : { className: 'ak-rt' });
 
@@ -153,7 +172,7 @@ interface ToolHandlers {
 
 /** One button of the toolbar, and the separator after it when its group ends there. */
 function ToolButton({ tool, texts, styleNow, pressed, run, showTip, hideTip }: { tool: RichTool; texts: RichTexts; styleNow: Style; pressed: Pressed } & ToolHandlers) {
-    const t = texts.tools[tool.id];
+    const t = toolWords(texts, tool.id);
     const inner = tool.id === 'style' ? `${texts.styles[styleNow]} ▾` : TEXT_LABEL[tool.id] ?? ICONS[tool.id] ?? '';
     return (
         <>
@@ -171,23 +190,23 @@ function ToolButton({ tool, texts, styleNow, pressed, run, showTip, hideTip }: {
 }
 
 /** The toolbar, whole in any width. */
-function Toolbar({ label, ...rest }: { label: string; texts: RichTexts; styleNow: Style; pressed: Pressed } & ToolHandlers) {
+function Toolbar({ label, tools, ...rest }: { label: string; tools: RichTool[]; texts: RichTexts; styleNow: Style; pressed: Pressed } & ToolHandlers) {
     const { texts } = rest;
     const visibleText = useMemo(() => texts.toolbar.replace('{label}', label), [texts.toolbar, label]);
     const button = (tool: RichTool) => <ToolButton key={tool.id} tool={tool} {...rest} />;
     return (
         <div className="ak-rt-bar" role="toolbar" aria-label={visibleText}
             onMouseDown={(event) => { if ((event.target as HTMLElement).closest('button')) event.preventDefault(); }}>
-            {RICH_TOOLS.filter((tool) => !TAIL.includes(tool.id)).map(button)}
+            {tools.filter((tool) => !TAIL.includes(tool.id)).map(button)}
             {/* O «+» e a tela cheia ficam juntos no fim da barra: quebram juntos, nunca um sozinho (F135, UAT-272). */}
-            <span className="ak-rt-tail">{RICH_TOOLS.filter((tool) => TAIL.includes(tool.id)).map(button)}</span>
+            {tools.some((tool) => TAIL.includes(tool.id)) && <span className="ak-rt-tail">{tools.filter((tool) => TAIL.includes(tool.id)).map(button)}</span>}
         </div>
     );
 }
 
 /** The tooltip of a tool: its name, its shortcut and what it does. */
 function Tooltip({ tip, texts }: { tip: Tip; texts: RichTexts }) {
-    const tool = texts.tools[tip.id];
+    const tool = toolWords(texts, tip.id);
     const keys = RICH_TOOLS.find((entry) => entry.id === tip.id)?.keys ?? '';
     return (
         <div className="ak-rt-tip" role="tooltip" style={{ left: tip.left, top: tip.top }}>
@@ -197,15 +216,26 @@ function Tooltip({ tip, texts }: { tip: Tip; texts: RichTexts }) {
     );
 }
 
-/** The style menu and the insert menu (`^cms-rich-style`, `^cms-rich-slash`). */
-function InsertMenu({ menu, texts, insert }: { menu: Menu; texts: RichTexts; insert: (what: RichInsert) => void }) {
-    const active = menuItemsOf(menu)[menu.active];
+/** The style menu and the insert menu (`^cms-rich-style`, `^cms-rich-slash`), and the size menu (1.1.0). */
+function InsertMenu({ menu, texts, off, choose }: { menu: Menu; texts: RichTexts; off: readonly RichOff[]; choose: (what: MenuItem) => void }) {
+    const active = menuItemsOf(menu, off)[menu.active];
+    const groups = groupsOf(off);
+    if (menu.kind === 'size') {
+        const names = texts.sizes ?? RICH_TEXTS_EN.sizes!;
+        return (
+            <div className="ak-rt-menu" role="menu" style={{ left: menu.left, top: menu.top }} onMouseDown={(event) => event.preventDefault()}>
+                {SIZE_CHOICES.map((size) => (
+                    <button key={size} type="button" role="menuitem" data-size-pick={size} className={active === size ? 'on' : undefined} onClick={() => choose(size)}>{names[size]}</button>
+                ))}
+            </div>
+        );
+    }
     return (
         <div className="ak-rt-menu" role="menu" style={{ left: menu.left, top: menu.top }} onMouseDown={(event) => event.preventDefault()}>
-            {(menu.kind === 'style' ? [SLASH_GROUPS[0]] : SLASH_GROUPS).map((group) => [
+            {(menu.kind === 'style' ? [groups[0]] : groups).map((group) => [
                 <span key={group.group} className="ak-rt-grp">{texts.groups[group.group]}</span>,
                 ...group.items.map((item) => (
-                    <button key={item} type="button" role="menuitem" data-ins={item} className={active === item ? 'on' : undefined} onClick={() => insert(item)}>
+                    <button key={item} type="button" role="menuitem" data-ins={item} className={active === item ? 'on' : undefined} onClick={() => choose(item)}>
                         <span className="ak-rt-ic">{INSERT_ICON[item]}</span>{texts.inserts[item].name}<small>{texts.inserts[item].does}</small>
                     </button>
                 )),
@@ -225,7 +255,17 @@ function LargerHead({ open, labelId, label, texts, close }: { open: boolean; lab
     );
 }
 
-export function RichTextField({ id, label, value, onChange, ports = {}, texts = RICH_TEXTS_EN, invalid, required, placeholder }: RichTextFieldProps) {
+const NO_OFF: readonly RichOff[] = [];
+
+/** The bar of the field: short or whole, the tools it shows and the commands it allows. */
+function useBar(bar: RichBar | undefined, off: readonly RichOff[] | undefined) {
+    const tools = useMemo(() => toolsOf(bar ?? 'full', off ?? NO_OFF), [bar, off]);
+    const allowed = useMemo(() => tools.map((tool) => tool.id), [tools]);
+    return { short: bar === 'short', tools, allowed, off: off ?? NO_OFF };
+}
+
+export function RichTextField({ id, label, value, onChange, ports = {}, texts = RICH_TEXTS_EN, invalid, required, placeholder, bar, off }: RichTextFieldProps) {
+    const { short, tools, allowed, off: blocksOff } = useBar(bar, off);
     const own = useId();
     const labelId = nameOf(own, 'label');
     const root = useRef<HTMLDivElement>(null);
@@ -386,6 +426,14 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
         refresh();
     };
 
+    /** The size of the stretch selected (1.1.0), by `rich/size.ts`; «normal» takes it off. */
+    const sizeTo = (choice: RichSizeChoice) => {
+        restore();
+        if (!body.current || !applySize(body.current, window.getSelection(), choice)) return;
+        emit();
+        refresh();
+    };
+
     const clearFormat = () => {
         exec('removeFormat');
         exec('unlink');
@@ -403,9 +451,14 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
         setTip(null);
         setPop(null);
         const box = root.current?.querySelector('.ak-rt-box')?.getBoundingClientRect();
-        const anchor = at ?? root.current?.querySelector(kind === 'style' ? '[data-cmd="style"]' : '[data-cmd="plus"]')?.getBoundingClientRect();
+        const anchor = at ?? root.current?.querySelector(`[data-cmd="${kind === 'slash' ? 'plus' : kind}"]`)?.getBoundingClientRect();
         if (!box || !anchor) return;
         setMenu({ kind, left: Math.max(6, Math.min(anchor.left - box.left, box.width - 266)), top: anchor.bottom - box.top + 6, active: 0 });
+    };
+
+    const choose = (what: MenuItem) => {
+        if (menu?.kind === 'size') { setMenu(null); sizeTo(what as RichSizeChoice); return; }
+        insert(what as RichInsert);
     };
 
     const insert = (what: RichInsert) => {
@@ -418,6 +471,7 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
     const actions: Partial<Record<RichCommand, () => void>> = {
         style: () => openMenu('style'),
         plus: () => openMenu('slash'),
+        size: () => openMenu('size'),
         big: () => { setMenu(null); setPop(null); setBig((open) => !open); },
         mark: toggleMark,
         clear: clearFormat,
@@ -428,6 +482,7 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
 
     const run = (command: RichCommand) => {
         setTip(null);
+        if (!allowed.includes(command)) return;
         if (isPop(command)) { keep(); setMenu(null); setPop(command); return; }
         const action = actions[command];
         if (action) { action(); return; }
@@ -444,7 +499,7 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
         setTip({ id: tool, left: Math.max(4, Math.min(at.left - box.left + at.width / 2 - 120, box.width - 244)), top: at.bottom - box.top + 6 });
     };
 
-    const menuItems = menuItemsOf(menu);
+    const menuItems = menuItemsOf(menu, blocksOff);
 
     /** A key while a menu is open: whether the key was the menu's (the arrows, Enter, Esc); any other closes it and goes on. */
     const menuKey = (event: ReactKeyboardEvent<HTMLDivElement>, open: Menu): boolean => {
@@ -454,7 +509,7 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
             setMenu({ ...open, active: (open.active + step + menuItems.length) % menuItems.length });
             return true;
         }
-        if (event.key === 'Enter') { event.preventDefault(); insert(menuItems[open.active]); return true; }
+        if (event.key === 'Enter') { event.preventDefault(); choose(menuItems[open.active]); return true; }
         if (event.key === 'Escape') { event.preventDefault(); setMenu(null); return true; }
         setMenu(null);
         return false;
@@ -480,15 +535,27 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
         emit();
     };
 
-    const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-        if (menu && menuKey(event, menu)) return;
-        const shortcut = shortcutOf(event);
-        if (shortcut) { event.preventDefault(); run(shortcut); return; }
+    /** A key in a short field: one line, so Enter and Shift+Enter do nothing, and only the shortcuts of the short bar's tools work. Whether the key was handled. */
+    const shortKey = (event: ReactKeyboardEvent<HTMLDivElement>): boolean => {
+        const underline = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'u';
+        if (event.key === 'Enter' || underline) { event.preventDefault(); return true; }
+        return false;
+    };
+
+    const typingKey = (event: ReactKeyboardEvent<HTMLDivElement>) => {
         const selection = window.getSelection();
         const block = blockAtCaret();
         const before = textBefore(selection, block);
         if (event.key === '/') slashKey(event, selection, block, before);
         else if (event.key === ' ') listKey(event, selection, block, before);
+    };
+
+    const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+        if (menu && menuKey(event, menu)) return;
+        if (short && shortKey(event)) return;
+        const shortcut = shortcutOf(event);
+        if (shortcut) { event.preventDefault(); run(shortcut); return; }
+        if (!short) typingKey(event);
     };
 
     /** «Remove» on a media takes it out of the text. */
@@ -504,7 +571,7 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
         event.preventDefault();
         const text = event.clipboardData.getData('text/plain');
         if (!text) return;
-        document.execCommand('insertHTML', false, pastedHtml(text));
+        document.execCommand('insertHTML', false, short ? pastedLine(text) : pastedHtml(text));
         setPasted(true);
         emit();
     };
@@ -514,7 +581,7 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
             <div className="ak-rt-in">
                 <LargerHead open={big} labelId={labelId} label={label} texts={texts} close={() => setBig(false)} />
                 <div className={invalid ? 'ak-rt-box invalid' : 'ak-rt-box'}>
-                    <Toolbar label={label} texts={texts} styleNow={styleNow} pressed={pressed} run={run} showTip={showTip} hideTip={() => setTip(null)} />
+                    <Toolbar label={label} tools={tools} texts={texts} styleNow={styleNow} pressed={pressed} run={run} showTip={showTip} hideTip={() => setTip(null)} />
                     {/* campo-proprio: o corpo editável do próprio campo rico */}
                     <div ref={body} id={id} className="ak-rt-body" contentEditable suppressContentEditableWarning role="textbox" aria-multiline="true"
                         {...bodyNaming({ big, label, labelId, invalid, required })}
@@ -526,9 +593,9 @@ export function RichTextField({ id, label, value, onChange, ports = {}, texts = 
                         onClick={onBodyClick}
                         onDrop={(event) => event.preventDefault()}
                         onPaste={onPaste} />
-                    <div className="ak-rt-foot"><span>{texts.count(count.words, count.minutes, count.media)}</span><span>{texts.footHint}</span></div>
+                    <div className="ak-rt-foot"><span>{texts.count(count.words, count.minutes, count.media)}</span><span>{footHintOf(texts, short)}</span></div>
                     {tip && <Tooltip tip={tip} texts={texts} />}
-                    {menu && <InsertMenu menu={menu} texts={texts} insert={insert} />}
+                    {menu && <InsertMenu menu={menu} texts={texts} off={blocksOff} choose={choose} />}
                     {pop && <MediaBox kind={pop} texts={texts} ports={ports} restore={restore} emit={emit} insertHtml={insertHtml} close={() => setPop(null)}
                         rememberBook={(book) => { shelf.current[book.slug] = book; }} />}
                 </div>

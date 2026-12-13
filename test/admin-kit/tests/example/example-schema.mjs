@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * A project that is not this one (ADR-0011; S-112): a cookbook in English and Spanish, with its own review states and
  * image slots. It lives with the tests (`tests/example/`) and travels with them, never inside a project's `ui/` folder,

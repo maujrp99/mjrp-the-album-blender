@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * The content the kit edits, as a plain tree (ADR-0011): a text field is `{ <language>: text, state? }`, a list is an array
  * of items, each item `{ id, live?, fresh?, ...its own fields }`, and an image is `{ src }`. The project reads and writes

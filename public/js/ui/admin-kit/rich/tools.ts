@@ -1,13 +1,15 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * The rich field's toolbar (F128, `^cms-rich-toolbar`, `^cms-rich-tooltip`), in the order of the approved component
  * `rich-text-v2`: each button with its name, its shortcut and what it does, and whether it stays in the narrow column.
  * The words are the kit's English (`RICH_TEXTS_EN`); a project hands its own through `KitTexts.rich`.
  */
 
+import { RICH_SIZES, type RichSize } from '@mjrp/admin-kit-core';
+
 export type RichCommand =
     | 'style' | 'bold' | 'italic' | 'underline' | 'strike' | 'sup' | 'sub' | 'mark' | 'link'
-    | 'quote' | 'ul' | 'ol' | 'hr' | 'box' | 'img' | 'video' | 'book' | 'clear' | 'undo' | 'redo' | 'plus' | 'big';
+    | 'size' | 'quote' | 'ul' | 'ol' | 'hr' | 'box' | 'img' | 'video' | 'book' | 'clear' | 'undo' | 'redo' | 'plus' | 'big';
 
 export interface RichTool {
     id: RichCommand;
@@ -26,6 +28,7 @@ export const RICH_TOOLS: RichTool[] = [
     { id: 'sup', keys: '⌘.' },
     { id: 'sub', keys: '⌘,' },
     { id: 'mark', keys: '⇧⌘H' },
+    { id: 'size', keys: '' },
     { id: 'link', keys: '⌘K', end: true },
     { id: 'quote', keys: '⇧⌘9' },
     { id: 'ul', keys: '⇧⌘8' },
@@ -43,7 +46,30 @@ export const RICH_TOOLS: RichTool[] = [
 ];
 
 /** The buttons that show whether the selection already has them. */
-export const PRESSABLE: RichCommand[] = ['bold', 'italic', 'underline', 'strike', 'sup', 'sub', 'mark', 'link', 'quote', 'ul', 'ol'];
+export const PRESSABLE: RichCommand[] = ['bold', 'italic', 'underline', 'strike', 'sup', 'sub', 'mark', 'size', 'link', 'quote', 'ul', 'ol'];
+
+/** The two bars (F386, REQ-03): the whole one is the default of a running text; the short one is for a visible label. */
+export type RichBar = 'full' | 'short';
+/** The tools of the short bar: bold, italic, the size of the letter and the link; no line break and no block. */
+export const SHORT_TOOLS: RichCommand[] = ['bold', 'italic', 'size', 'link'];
+/** What a field may switch off of the whole bar (F386, REQ-01): each one is a block, with its button and its entry of the insert menu. */
+export type RichOff = 'quote' | 'ul' | 'ol' | 'hr' | 'box' | 'img' | 'video' | 'book';
+export const RICH_OFF: readonly RichOff[] = ['quote', 'ul', 'ol', 'hr', 'box', 'img', 'video', 'book'];
+
+/** The size menu's entries: the normal size (no mark) and the closed set of the dialect. */
+export type RichSizeChoice = 'normal' | RichSize;
+export const SIZE_CHOICES: readonly RichSizeChoice[] = ['normal', ...RICH_SIZES];
+
+/** The buttons a field shows: the short bar's four, or the whole bar less the blocks switched off (the «+» stays: the text styles are always in its menu). */
+export function toolsOf(bar: RichBar, off: readonly RichOff[] = []): RichTool[] {
+    if (bar === 'short') return SHORT_TOOLS.map((id) => RICH_TOOLS.find((tool) => tool.id === id)!).map((tool) => ({ ...tool, end: false }));
+    return RICH_TOOLS.filter((tool) => !off.includes(tool.id as RichOff));
+}
+
+/** The groups of the insert menu without the blocks switched off; a group left empty goes too. */
+export function groupsOf(off: readonly RichOff[] = []): typeof SLASH_GROUPS {
+    return SLASH_GROUPS.map((group) => ({ ...group, items: group.items.filter((item) => !off.includes(item as RichOff)) })).filter((group) => group.items.length > 0);
+}
 
 /** The entries of the style menu and of «/» (`^cms-rich-style`, `^cms-rich-slash`). */
 export type RichInsert = 'p' | 'lead' | 'h3' | 'quote' | 'ul' | 'ol' | 'hr' | 'box' | 'img' | 'video' | 'book';
@@ -54,8 +80,12 @@ export const SLASH_GROUPS: Array<{ group: 'text' | 'blocks' | 'media'; items: Ri
 ];
 
 export interface RichTexts {
-    /** Each button: its name and what it does. */
-    tools: Record<RichCommand, { name: string; does: string }>;
+    /** Each button: its name and what it does (`size` came with 1.1.0: a project's own words may leave it out, and the kit's English stands in). */
+    tools: Record<Exclude<RichCommand, 'size'>, { name: string; does: string }> & { size?: { name: string; does: string } };
+    /** The names of the sizes of the letter, in the size menu (1.1.0, optional). */
+    sizes?: Record<RichSizeChoice, string>;
+    /** What the foot of a short field says instead of the whole bar's hint (1.1.0, optional). */
+    shortHint?: string;
     /** The visible label of the style button, by the style of the paragraph. */
     styles: Record<'p' | 'lead' | 'h3', string>;
     groups: Record<'text' | 'blocks' | 'media', string>;
@@ -90,6 +120,7 @@ export const RICH_TEXTS_EN: RichTexts = {
         sup: { name: 'Superscript', does: 'Small text up high: notes and «1st».' },
         sub: { name: 'Subscript', does: 'Small text down low: formulas.' },
         mark: { name: 'Highlight', does: 'A soft background behind the stretch.' },
+        size: { name: 'Size of the letter', does: 'Small, large or extra large; the sizes are the site\'s.' },
         link: { name: 'Link', does: 'To a page of the site or an outside address.' },
         quote: { name: 'Quote', does: 'A sentence set apart, large and in italics.' },
         ul: { name: 'List', does: 'Items with a bullet. Also: «- » at the start of the line.' },
@@ -105,6 +136,8 @@ export const RICH_TEXTS_EN: RichTexts = {
         plus: { name: 'Insert', does: 'Opens the insert menu. Also: type «/» at the start of the line.' },
         big: { name: 'Open larger', does: 'The same field on a wide screen, with the whole toolbar.' },
     },
+    sizes: { normal: 'Normal', small: 'Small', large: 'Large', xlarge: 'Extra large' },
+    shortHint: 'One line: bold, italic, a link and the size of the letter',
     styles: { p: 'Text', lead: 'Large text', h3: 'Subheading' },
     groups: { text: 'Text', blocks: 'Blocks', media: 'Media' },
     inserts: {

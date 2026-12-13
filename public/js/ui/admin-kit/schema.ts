@@ -1,4 +1,5 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+import type { RichOff } from './rich/tools';
 import type { KitItem, KitValues } from './values';
 /**
  * The contract of a schema (ADR-0011; `info-arch.md` § «O kit do admin (CMS)»): what a project hands the kit so the kit can
@@ -51,6 +52,12 @@ export interface KitField {
      * marker in, the line that shows the phrase as the site has it, and the notice when the name is typed by hand.
      */
     marked?: boolean;
+    /**
+     * The rich bar of a `rich` or `long` field (F386, REQ-01 and REQ-03): `'short'` is the short bar (bold, italic, link and the size
+     * of the letter, on one line: a visible label); `{ off: [...] }` keeps the whole bar and switches blocks off (`img`, `video`, `quote`...).
+     * Without it the field has the whole bar, the default of a running text.
+     */
+    rich?: 'short' | { off: RichOff[] };
 }
 
 /**

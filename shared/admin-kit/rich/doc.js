@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * The rich text document (F128, ADR-0015; the kit's core since F332): what the kit's rich field edits and what a site draws.
  * Blocks and spans of a closed list, so nothing outside it (HTML, a script, an address of another kind) can come in through

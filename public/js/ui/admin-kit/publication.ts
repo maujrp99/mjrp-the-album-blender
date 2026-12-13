@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * The publication card after a save (F158; UAT-344, UAT-347, UAT-349): the pure rule that reads each answer of the project's
  * `publication` port and says what the card shows. The card leaves as soon as it is known there is no build: the host does not

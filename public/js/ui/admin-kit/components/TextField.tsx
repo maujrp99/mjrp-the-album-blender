@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 "use client";
 
 /**
@@ -12,7 +12,7 @@
  */
 import { useId, useState, type ReactNode, type Ref } from 'react';
 import type { KitResult, KitTranslateTexts } from '../ports';
-import { RICH_TEXTS_EN, type RichTexts } from '../rich/tools';
+import { RICH_TEXTS_EN, type RichBar, type RichOff, type RichTexts } from '../rich/tools';
 import { RichTextField, type RichFieldPorts } from './RichTextField';
 import { RequiredName } from './Required';
 import { TranslateField } from './TranslateField';
@@ -63,7 +63,7 @@ export interface TextFieldProps {
     /** O nome do campo no dado (a chave), ao lado do rótulo. */
     keyName?: string;
     /** O texto simples não muda de lugar; só o rico leva as portas do projeto. */
-    rich?: { ports?: RichFieldPorts; texts?: RichTexts };
+    rich?: { ports?: RichFieldPorts; texts?: RichTexts; bar?: RichBar; off?: readonly RichOff[] };
     /** A porta de traduzir e as palavras dela; sem uma das duas, o campo não oferece tradução. */
     translate?: { run: (text: string, target: string) => Promise<KitResult<string>>; t: KitTranslateTexts };
     /** Avisa quem grava que há uma sugestão sem revisão (`open`) ou que não há mais. */
@@ -193,7 +193,7 @@ function Box(props: BoxProps) {
     if (kind === 'short') return <ShortBox {...props} />;
     return (
         <RichTextField key={nameOf('rich', lang)} id={base} label={langName !== undefined ? `${label} (${langName})` : label} value={text} invalid={bad} required={required}
-            placeholder={hold} ports={rich?.ports} texts={rich?.texts ?? RICH_TEXTS_EN} onChange={onText} />
+            placeholder={hold} ports={rich?.ports} texts={rich?.texts ?? RICH_TEXTS_EN} bar={rich?.bar} off={rich?.off} onChange={onText} />
     );
 }
 

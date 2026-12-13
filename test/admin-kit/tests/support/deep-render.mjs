@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // Draws a screen of the kit down to its elements, with state, in Node's test runner, with no DOM and no new dependency (F332,
 // TASK-27): the net under the split of the screens. The `client-harness` calls ONE component as a function and stops at the
 // components it uses; a test written over it would break when a screen is cut into smaller components. Here every component

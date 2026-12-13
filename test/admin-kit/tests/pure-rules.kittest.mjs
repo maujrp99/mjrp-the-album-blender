@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // The pure rules of the screens as they answered before they were split (F332, slice 1b; complexity 10): the publication
 // card's reading of every answer (`readAnswer`), the conference of a content (`validate`) and the places of the marker
 // (`markerPlaces`), each over a grid of cases wide enough to walk every branch. `portraits/pure-rules.json` keeps what each

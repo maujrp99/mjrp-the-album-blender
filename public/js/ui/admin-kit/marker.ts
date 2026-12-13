@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * The marker (F127, S-153; `info-arch.md` `^cms-company-where`, `^cms-company-changed`, `^cms-company-marker`,
  * `^cms-company-literal`): a value the author types once, in one field, and the phrases that need it carry a token. This

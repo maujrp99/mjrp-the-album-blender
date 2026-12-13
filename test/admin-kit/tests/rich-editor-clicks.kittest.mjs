@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // The rich field in use, compared with what the 1.0.0 did (F332 slice 1b, TASK-28): a click on every tool, the tooltip, the
 // shortcuts, typing, «/» and the menus, «- » and «1. », paste, the boxes of link, image, video and book, «Open larger», Esc
 // and the click outside, a value from outside and the covers of the shelf. No browser: the stage (`support/editor-stage.mjs`)

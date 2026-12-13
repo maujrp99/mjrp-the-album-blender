@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 /**
  * The rich field's HTML (F128): the document drawn for `contenteditable`, and the DOM read back into the document. The
  * browser writes its own markup while the author types (`b` or `strong`, `div` or `p`, a `span` with a style); the

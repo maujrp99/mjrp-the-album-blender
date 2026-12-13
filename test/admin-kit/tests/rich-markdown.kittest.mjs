@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // O dialeto do texto rico (F128, REQ-06 e REQ-07; ADR-0015; no núcleo do kit desde a F332): o que o campo grava o site lê
 // igual, e nada fora da lista entra pelo texto — HTML é texto, endereço perigoso perde o link, vídeo só do YouTube e do Vimeo.
 // Trazido do MJRPpersonal (tests/admin-kit/rich-markdown.test.mjs, c33a33a4); a pasta do núcleo por parâmetro (`ADMIN_KIT_CORE`).

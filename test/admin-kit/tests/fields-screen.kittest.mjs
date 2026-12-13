@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // The field, the image slot and the translate piece as the author uses them (F332, slice 1b): write in a language, change
 // the tab, pass the limit, the required left empty, the phrase with the marker, the translation asked, reviewed, accepted
 // and refused, and an image chosen, refused, cut, sent, taken back and removed. Drawn down to the elements

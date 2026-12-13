@@ -1,4 +1,4 @@
-// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.0.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
+// cópia carimbada do kit do admin do MJRP Harness · admin-kit v1.3.1 · não edite aqui — edite no harness (kits/admin-kit/) e rode `new_project.py --refresh-admin-kit`
 // The panel as the author uses it (F332, TASK-27; the 2nd critique asked for more than a still portrait): the content read,
 // a click on the menu, a text changed, the save with the version read, each failure of a save and of a read with its notice
 // and its way out, the required left empty, the language, the tone and the publication card. Every component is drawn down to
@@ -21,7 +21,17 @@ const browser = {
     document: { getElementById: () => null, querySelector: () => null, documentElement: { scrollHeight: 0 }, addEventListener() {}, removeEventListener() {} },
 };
 const saved = {};
+// The clock the tests move (the pause of «Descartar», UAT-641) and the listeners the panel hangs on the document.
+const realNow = Date.now;
+let clock = 0;
+const later = (ms) => { clock += ms; };
+const onDocument = new Map();
+browser.document.addEventListener = (name, listener) => { onDocument.set(name, listener); };
+browser.document.removeEventListener = (name, listener) => { if (onDocument.get(name) === listener) onDocument.delete(name); };
+browser.Element = class Element { constructor(inside) { this.inside = inside; } closest() { return this.inside ? this : null; } };
+const fire = (name, event) => { const listener = onDocument.get(name); assert.ok(listener, `the panel listens to ${name}`); listener(event); };
 before(async () => {
+    Date.now = () => realNow() + clock;
     for (const key of Object.keys(browser)) { saved[key] = Object.getOwnPropertyDescriptor(globalThis, key); globalThis[key] = browser[key]; }
     if (SKIP) return;
     ({ KitApp } = await importComponent('components/KitApp.tsx'));
@@ -30,6 +40,7 @@ before(async () => {
     portrait = await portraits(path.join(import.meta.dirname, 'portraits', 'kit-app.json'));
 });
 after(() => {
+    Date.now = realNow;
     for (const key of Object.keys(browser)) { if (saved[key]) Object.defineProperty(globalThis, key, saved[key]); else delete globalThis[key]; }
 });
 
@@ -354,4 +365,182 @@ test('o rodapé do menu, a abertura do projeto e as seções arrumadas pelo cont
     assert.equal(textOf(all(tree, (node) => node.props?.className === 'ak-side-end')[0]), 'The site');
     portrait.same('overview arranged, with foot and lead', tree);
     root.unmount();
+});
+
+test('«Descartar»: sem as palavras do projeto não há botão; com elas, só com algo sem salvar', { skip: SKIP }, async () => {
+    const bare = panel({ at: { path: 'front' } });
+    let tree = await bare.root.settle();
+    type(headline(tree), 'Better food');
+    assert.equal(tags(bare.root.draw(), 'button', 'Discard').length, 0);
+    bare.root.unmount();
+    const { root } = panel({ at: { path: 'front' }, props: { discard: { label: 'Discard', confirm: 'Discard it all?' } } });
+    tree = await root.settle();
+    assert.equal(tags(tree, 'button', 'Discard').length, 0, 'nada sem salvar, nada a descartar');
+    type(headline(tree), 'Better food');
+    assert.equal(tags(root.draw(), 'button', 'Discard').length, 1);
+    root.unmount();
+});
+
+test('«Descartar»: o primeiro clique pergunta, o segundo volta ao valor gravado sem salvar, em todas as seções', { skip: SKIP }, async () => {
+    const { root, calls } = panel({ at: { path: 'front' }, props: { discard: { label: 'Discard', confirm: 'Discard it all?' } } });
+    let tree = await root.settle();
+    type(headline(tree), 'Better food');
+    click(tags(root.draw(), 'a', 'Recipes')[0]);
+    tree = await root.settle();
+    click(all(tree, (node) => node.props?.role === 'switch')[0]);
+    tree = root.draw();
+    assert.equal(status(tree), '2 unsaved');
+    click(button(tree, 'Discard'));
+    tree = root.draw();
+    assert.equal(status(tree), '2 unsaved', 'o primeiro clique só pergunta');
+    // Esc takes the question back.
+    fire('keydown', { key: 'Escape' });
+    tree = root.draw();
+    click(button(tree, 'Discard'));
+    later(1000);
+    click(button(root.draw(), 'Discard it all?'));
+    tree = await root.settle();
+    assert.equal(status(tree), '«saved»');
+    assert.equal(tags(tree, 'button', 'Discard').length, 0);
+    assert.equal(button(tree, '«save»').props.disabled, true);
+    assert.equal(calls.saves.length, 0, 'descartar não grava');
+    assert.equal(calls.load, 1, 'nem lê de novo');
+    click(tags(tree, 'a', 'Front page')[0]);
+    tree = await root.settle();
+    assert.ok(headline(tree), 'o campo voltou ao texto gravado');
+    // The next save still goes with the version read.
+    type(headline(tree), 'Best food');
+    click(button(root.draw(), '«save»'));
+    await root.settle();
+    assert.equal(calls.saves[0].version, 'v1');
+    assert.equal(calls.saves[0].sent.headline.en, 'Best food');
+    root.unmount();
+});
+
+test('«Descartar» depois de uma gravação recusada tira a recusa e volta ao gravado', { skip: SKIP }, async () => {
+    const { root, calls } = panel({ at: { path: 'front' }, props: { discard: { label: 'Discard', confirm: 'Discard it all?' } } });
+    let tree = await root.settle();
+    type(headline(tree), '');
+    click(button(root.draw(), '«save»'));
+    tree = await root.settle();
+    assert.equal(status(tree), 'Not saved');
+    click(button(tree, 'Discard'));
+    later(1000);
+    click(button(root.draw(), 'Discard it all?'));
+    tree = await root.settle();
+    assert.equal(status(tree), '«saved»');
+    assert.equal(all(tree, (node) => node.props?.className === 'rq-miss').length, 0);
+    assert.ok(headline(tree));
+    assert.equal(calls.saves.length, 0);
+    root.unmount();
+});
+
+const discardWords = { discard: { label: 'Discard', confirm: 'Discard it all?' } };
+
+test('«Descartar» (UAT-641): o clique duplo só pergunta; a resposta só vale depois que a pergunta pôde ser lida', { skip: SKIP }, async () => {
+    const { root, calls } = panel({ at: { path: 'front' }, props: discardWords });
+    let tree = await root.settle();
+    type(headline(tree), 'Better food');
+    // The two clicks of a double click fall on the same button, one right after the other.
+    click(button(root.draw(), 'Discard'));
+    click(button(root.draw(), 'Discard it all?'));
+    tree = await root.settle();
+    assert.equal(status(tree), '«unsavedOne»', 'o clique duplo não descarta');
+    assert.ok(button(tree, 'Discard it all?'), 'a pergunta continua na tela');
+    later(300);
+    click(button(tree, 'Discard it all?'));
+    assert.equal(status(await root.settle()), '«unsavedOne»', 'um terceiro clique ainda dentro da pausa também não');
+    later(700);
+    click(button(root.draw(), 'Discard it all?'));
+    tree = await root.settle();
+    assert.equal(status(tree), '«saved»');
+    assert.equal(calls.saves.length, 0);
+    root.unmount();
+});
+
+test('«Descartar» (UAT-641): sem foco no botão (Safari), voltar a editar desfaz a pergunta, e o clique seguinte pergunta de novo', { skip: SKIP }, async () => {
+    const { root } = panel({ at: { path: 'front' }, props: discardWords });
+    let tree = await root.settle();
+    type(headline(tree), 'Better food');
+    tree = root.draw();
+    click(button(tree, 'Discard'));
+    tree = root.draw();
+    const asking = button(tree, 'Discard it all?');
+    assert.equal(asking.props.onBlur, undefined, 'a pergunta não depende do foco: o WebKit não dá foco ao botão clicado');
+    // The author goes back to the field and writes on, and no blur ever comes.
+    const field = all(tree, (node) => (node.type === 'input' || node.type === 'textarea') && node.props.value === 'Better food')[0];
+    type(field, 'Better food, still writing');
+    later(60_000);
+    tree = root.draw();
+    assert.equal(tags(tree, 'button', 'Discard it all?').length, 0, 'a pergunta saiu com a edição');
+    click(button(tree, 'Discard'));
+    tree = await root.settle();
+    assert.equal(status(tree), '«unsavedOne»', 'um clique só, mais tarde, pergunta de novo: não descarta');
+    assert.ok(all(tree, (node) => (node.type === 'input' || node.type === 'textarea') && node.props.value === 'Better food, still writing')[0], 'o que o autor escreveu continua');
+    assert.ok(button(tree, 'Discard it all?'));
+    root.unmount();
+});
+
+test('«Descartar» (UAT-641): um toque fora do botão, o Esc e a troca de seção desfazem a pergunta; um toque no próprio botão, não', { skip: SKIP }, async () => {
+    const { root, calls } = panel({ at: { path: 'front' }, props: discardWords });
+    let tree = await root.settle();
+    type(headline(tree), 'Better food');
+    const ask = () => { click(button(root.draw(), 'Discard')); return root.draw(); };
+    tree = ask();
+    assert.equal(button(tree, 'Discard it all?').props.className, 'ak-btn confirm');
+    fire('pointerdown', { target: new browser.Element(true) });
+    assert.ok(button(root.draw(), 'Discard it all?'), 'o toque no próprio botão não desfaz');
+    fire('pointerdown', { target: new browser.Element(false) });
+    tree = root.draw();
+    assert.equal(button(tree, 'Discard').props.className, 'ak-btn danger');
+    assert.equal(onDocument.has('pointerdown'), false, 'sem pergunta, o painel não escuta o documento');
+    ask();
+    fire('keydown', { key: 'a' });
+    assert.ok(button(root.draw(), 'Discard it all?'));
+    fire('keydown', { key: 'Escape' });
+    assert.ok(button(root.draw(), 'Discard'));
+    ask();
+    click(tags(root.draw(), 'a', 'Recipes')[0]);
+    tree = await root.settle();
+    assert.ok(button(tree, 'Discard'), 'em outra seção a pergunta não segue');
+    later(1000);
+    click(button(tree, 'Discard'));
+    assert.equal(status(await root.settle()), '«unsavedOne»');
+    assert.equal(calls.saves.length, 0);
+    root.unmount();
+});
+
+test('«Descartar» (UAT-643): descartado, o foco vai para o título da tela, e o próximo Tab segue da barra', { skip: SKIP }, async () => {
+    const { root } = panel({ at: { path: 'front' }, props: discardWords });
+    let tree = await root.settle();
+    assert.equal(tags(tree, 'h1')[0].props.tabIndex, -1, 'o título pode receber o foco');
+    type(headline(tree), 'Better food');
+    const focused = [];
+    const title = { focus: (options) => focused.push(options) };
+    const event = { preventDefault() {}, currentTarget: { closest: (name) => (name === 'header' ? { querySelector: (tag) => (tag === 'h1' ? title : null) } : null) } };
+    button(root.draw(), 'Discard').props.onClick(event);
+    assert.equal(focused.length, 0, 'a pergunta não move o foco');
+    later(1000);
+    button(root.draw(), 'Discard it all?').props.onClick(event);
+    assert.deepEqual(focused, [{ preventScroll: true }]);
+    await root.settle();
+    root.unmount();
+});
+
+test('«Descartar» (UAT-643): o título só recebe o foco quando o projeto pede o botão', { skip: SKIP }, async () => {
+    for (const [props, tabIndex] of [[{}, undefined], [discardWords, -1]]) {
+        const { root } = panel({ at: { path: 'front' }, props });
+        const tree = await root.settle();
+        assert.equal(tags(tree, 'h1')[0].props.tabIndex, tabIndex);
+        root.unmount();
+    }
+});
+
+test('«Descartar» (UAT-642): a barra leva a classe do botão só quando o projeto o pede', { skip: SKIP }, async () => {
+    for (const [props, className] of [[{}, 'ak-top'], [discardWords, 'ak-top has-discard']]) {
+        const { root } = panel({ at: { path: 'front' }, props });
+        const tree = await root.settle();
+        assert.equal(tags(tree, 'header')[0].props.className, className);
+        root.unmount();
+    }
 });
