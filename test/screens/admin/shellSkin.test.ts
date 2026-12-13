@@ -32,4 +32,21 @@ describe('the skin of the Painel on the shell of the kit', () => {
     it('the keys of the save sit in the top bar, not stuck to the content (UAT-331)', () => {
         expect(css).toMatch(/\.cms \.ak-top > \.cms-bar \{ position: static;/)
     })
+
+    it('«on in production» is green and «off in production» grey (UAT-345); the candidates are a dashed box with a bold title (UAT-346)', () => {
+        expect(css).toMatch(/\.cms-feat h3 \[data-switch-tag="on"\] \{[^}]*var\(--ak-ok-soft\)[^}]*var\(--ak-ok\)/)
+        expect(css).toMatch(/\.cms-feat h3 \[data-switch-tag="off"\] \{[^}]*var\(--ak-soft\)/)
+        expect(css).toMatch(/\.cms-feat-later \{[^}]*border: 1px dashed/)
+        expect(css).toMatch(/\.cms-feat-later b \{/)
+    })
+})
+
+describe('the small differences of form of the new screens (UAT-338)', () => {
+    it('«Abrir →» is orange without underline, «Última publicação» is a card, the badges of a place keep the size of their text on the phone, the bar sample is a bar', () => {
+        expect(css).toMatch(/\.cms-area \.cms-lnk \{[^}]*color: var\(--ak-accent\); text-decoration: none/)
+        expect(css).toMatch(/\.cms-last \{[^}]*border: 1px solid var\(--ak-line\)/)
+        expect(css).toMatch(/\.cms-places li > \.ak-badge[^{]*\{ justify-self: start; \}/)
+        expect(css).not.toMatch(/\.cms-barsample li \{[^}]*border-radius: 999px/)
+        expect(css).toMatch(/\.cms-review \{/)
+    })
 })

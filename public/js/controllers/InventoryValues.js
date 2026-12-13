@@ -28,11 +28,6 @@ export const CURRENCY_KEY = 'inventoryCurrency'
  */
 const readingFeature = () => featureModules.get('discogsValues')
 
-/** F77: one album read from its window, as the measurement says it. */
-const oneReadEvent = (outcome) => (outcome.reading
-    ? { scope: 'one', count: 1, outcome: 'complete' }
-    : { scope: 'one', count: 0, outcome: 'failed' })
-
 /** The button "Update values" at rest. */
 const VALUES_IDLE = Object.freeze({ busy: false, text: null, count: null })
 
@@ -98,7 +93,7 @@ export class InventoryValues {
      */
     async inventoryChanged() {
         if (this._openedFor === undefined || this.service.userId === this._openedFor) return this.syncReadings()
-        this.stop()
+        this._stop?.abort()
         this.source = null
         this.readings = new Map()
         this.progress = new Map()
@@ -182,54 +177,17 @@ export class InventoryValues {
     }
 
     /**
-     * "Update values" and "Read them now" (REQ-15): read AGAIN from Discogs, one album after the
-     * other, and replace the reading kept in the item. "Update values" reads every item with no
-     * value written, except what was read less than six hours ago (the guard against asking twice
-     * in a row); "Read them now" (`onlyNeverRead`) reads only the items that never had a reading.
-     * A reading only the browser holds is kept in its item first, with no question to Discogs.
-     * A second press while it runs does nothing.
+     * The command of a round («Update values», «Read them now», «Stop», one album read) is the feature's (F93, UAT-344, NFR-03):
+     * its module's `command`, or null with the feature off. It works on this object, which keeps what the screen shows of the run.
      */
-    async updateAll({ onlyNeverRead = false } = {}) {
-        const rules = this._round()
-        if (!rules) return
-        const all = this.host.items()
-        const toKeep = rules.readingsToKeep(all, this.readings)
-        const items = onlyNeverRead ? rules.itemsNeverRead(all, this.readings) : rules.itemsToRead(all, this.readings, this.now())
-        if (items.length === 0) {
-            if (toKeep.length > 0) await this.service.keepReadings(toKeep)
-            this.toast.info(t('inventory.toast.valuesFresh'))
-            return
-        }
-        this._stop = new AbortController()
-        const drop = () => this._stop?.abort()
-        this.leaving.addEventListener('abort', drop, { once: true })
-        this.progress.clear()
-        this._showRun({ done: 0, total: items.length })
-        let count
-        try {
-            if (toKeep.length > 0) await this.service.keepReadings(toKeep)
-            count = await this.service.readMany(items, {
-                signal: this._stop.signal,
-                onProgress: (step) => this._showRun(step),
-                onItem: (item, told) => this._showItem(item, told)
-            })
-        } finally {
-            this.leaving.removeEventListener('abort', drop)
-            this._stop = null
-            this.run = VALUES_IDLE
-        }
-        this._endRun(count)
+    command() {
+        return readingFeature()?.command ?? null
     }
 
     /** The rules of a round, when one may start now: the reading feature is on, and no run is under way. Else null. */
     _round() {
         const rules = readingFeature()?.run
         return rules && this.source === SourceState.ON && !this.run.busy ? rules : null
-    }
-
-    /** "Stop": the run ends after the album it is reading. */
-    stop() {
-        this._stop?.abort()
     }
 
     _showRun(count) {
@@ -243,18 +201,6 @@ export class InventoryValues {
         if (told?.state) this.progress.set(item.id, told)
         else this.progress.delete(item.id)
         this.host.drawItem(item.id)
-    }
-
-    _endRun(count) {
-        const rules = readingFeature()?.run
-        if (!rules) return
-        track('inventory_values_read', { scope: 'all', count: count.read, outcome: rules.valuesRunOutcome(count) })
-        if (this.leaving.aborted) return
-        if (count.stopped === 'off') this.source = SourceState.OFF
-        const outcome = rules.texts.valuesOutcome(count)
-        if (outcome.ok) this.toast.success(outcome.text)
-        else this.toast.error(outcome.text)
-        this.host.changed()
     }
 
     /**
@@ -289,24 +235,5 @@ export class InventoryValues {
         }
         this.toast.success(done)
         return true
-    }
-
-    /**
-     * "Read the value now", "Read again", "Look again": one album, asked for now, whatever the
-     * browser keeps. Says what failed when it fails.
-     */
-    async readOne(item) {
-        const texts = this._round()?.texts
-        if (!texts) return
-        this._showItem(item, { state: 'reading' })
-        const outcome = await this.service.readItem(item, { signal: this.leaving })
-        track('inventory_values_read', oneReadEvent(outcome))
-        const unkept = outcome.reading ? await this.service.keepReadings([{ item, reading: outcome.reading }]) : 0
-        if (outcome.off) this.source = SourceState.OFF
-        this._showItem(item, outcome.failure ? { state: 'failed', failure: outcome.failure } : { reading: outcome.reading })
-        if (outcome.failure) this.toast.error(texts.readFailedText(outcome.failure))
-        if (unkept > 0) this.toast.error(texts.unkeptValueText())
-        if (outcome.off) this.toast.info(t('inventory.toast.valuesOff'))
-        if (!this.leaving.aborted) this.host.changed()
     }
 }

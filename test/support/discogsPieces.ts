@@ -4,7 +4,7 @@
  * start, as the screen has by then. `discogsFeature(false)` takes it away: the feature is off and none of its code exists.
  */
 import { pieces } from '../../public/js/features/discogs/pieces'
-import { run, value } from '../../public/js/features/discogs/parts.js'
+import { command, run, value } from '../../public/js/features/discogs/parts.js'
 import { featureModules } from '../../public/js/stores/featureModules.js'
 import { registerTexts } from '../../public/js/i18n/t.js'
 import { en, pt } from '../../public/js/features/discogs/texts.js'
@@ -13,6 +13,6 @@ import { en, pt } from '../../public/js/features/discogs/texts.js'
 registerTexts('en', en)
 registerTexts('pt', pt)
 
-export const discogsFeature = (on: boolean): void => { featureModules.set('discogsValues', on ? { pieces, value, run } : null) }
+export const discogsFeature = (on: boolean): void => { featureModules.set('discogsValues', on ? { pieces, value, run, command } : null) }
 
 discogsFeature(true)

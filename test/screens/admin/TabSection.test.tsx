@@ -39,12 +39,16 @@ describe('«Ícone e aba» (F100, REQ-03)', () => {
         const { app, sample } = await show()
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Icon and tab')
         expect([...app.querySelectorAll('[data-band]')].map((band) => band.getAttribute('data-band'))).toEqual(['app', 'entry', 'panel'])
-        expect([...app.querySelectorAll('[data-band] h3')].map((title) => title.textContent)).toEqual(["The app's tab", "The entry page's tab", "This Panel's tab"])
+        // UAT-338: one card per tab, each titled with the tab it is
+        expect([...app.querySelectorAll('.ak-blk > .ak-blk-h b')].slice(0, 3).map((title) => title.textContent)).toEqual(["The app's tab", "The entry page's tab", "This Panel's tab"])
+        expect(['tab-app', 'tab-entry', 'tab-panel'].map((id) => app.querySelectorAll(`[data-block="${id}"] [data-band]`).length)).toEqual([1, 1, 1])
         expect([...app.querySelectorAll('[data-band="app"] [data-tab-sample="en"] .ak-tab')].map((tab) => tab.className)).toEqual(['ak-tab dark', 'ak-tab light'])
         expect(sample('app', 'en')).toBe('MJRP The Album Blender - Playlist Generator')
-        expect(sample('entry', 'pt')).toBe("blank: the page's own title")
+        // UAT-338: a blank title shows the title the tab really has (the entry page's own), never the sentence about it
+        expect(sample('entry', 'pt')).toBe('The Album Blender — para quem ouve álbuns inteiros')
+        expect(sample('entry', 'en')).toBe('The Album Blender — for people who listen to whole albums')
         expect(sample('panel', 'en')).toBe('MJRP The Album Blender - Playlist Generator') // no title of its own: the app's
-        expect(app.querySelector('[data-block="tab-title"]')?.textContent).not.toContain('shell.tab.title')
+        expect(app.querySelector('[data-block="tab-app"]')?.textContent).not.toContain('shell.tab.title')
     })
 
     it('the title of the app\'s tab: the sample follows what is typed, and one click on «Save» sends it as the published text it is and says «saved and live» (F105)', async () => {
@@ -91,5 +95,14 @@ describe('«Ícone e aba» (F100, REQ-03)', () => {
         expect(app.querySelector('[data-image="icon"] img')?.getAttribute('src')).toBe(PNG)
         expect(app.querySelector('[data-image="icon"] [data-image-state]')?.textContent).toBe('sent by you')
         expect([...app.querySelectorAll('[data-when]')].map((line) => line.getAttribute('data-when'))).toEqual(['title', 'icon', 'others'])
+    })
+})
+
+describe('the title a blank entry tab shows (UAT-338)', () => {
+    it('is the title of the entry page itself, in both languages', async () => {
+        const { COPY } = await import('../../../public/splash/copy.js')
+        const { sample } = await show()
+        expect(sample('entry', 'pt')).toBe(COPY.pt['meta.title'])
+        expect(sample('entry', 'en')).toBe(COPY.en['meta.title'])
     })
 })

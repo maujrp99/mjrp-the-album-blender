@@ -6,6 +6,7 @@
  * The names are published texts (`shell.phone.tab*`); the order is the `order` of the published identity
  * (shared/content/identity.js; `published/identity`), which the bars read. One «Descartar · Salvar», in the top bar, for both.
  */
+import { useState } from 'react'
 import { textOf } from '../../ui/admin-kit/index'
 import { t } from '../../i18n/t.js'
 import { NamedFields } from './NamedFields'
@@ -33,15 +34,31 @@ export function moved(order: readonly string[], stop: string, by: -1 | 1): strin
     return next
 }
 
+/** The order with a stop taken to the place of another (the drag, UAT-339); the same order when it is dropped on itself. */
+export function takenTo(order: readonly string[], stop: string, target: string): string[] {
+    const from = order.indexOf(stop)
+    const to = order.indexOf(target)
+    if (from < 0 || to < 0 || from === to) return [...order]
+    const next = order.filter((one) => one !== stop)
+    next.splice(to, 0, stop)
+    return next
+}
+
 function Order({ panel, identity }: { panel: Panel; identity: Identity }) {
     const { order } = identity.value
+    const [dragged, setDragged] = useState<string | null>(null)
     const name = (stop: string, locale: 'en' | 'pt') => textOf(panel.values, STOP_KEY[stop], locale)
     const out = order.filter((stop, place) => identity.saved.order[place] !== stop)
     return (
         <>
             <ol className="cms-order" data-order={order.join(' ')}>
                 {order.map((stop, place) => (
-                    <li key={stop} className={identity.saved.order[place] === stop ? 'cms-order-row' : 'cms-order-row moved'} data-stop={stop} data-moved={identity.saved.order[place] === stop ? undefined : ''}>
+                    <li key={stop} className={identity.saved.order[place] === stop ? 'cms-order-row' : 'cms-order-row moved'} data-stop={stop} data-moved={identity.saved.order[place] === stop ? undefined : ''}
+                        draggable onDragStart={(event) => { setDragged(stop); if (event.dataTransfer) { event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', stop) } }}
+                        onDragOver={(event) => { if (dragged) event.preventDefault() }}
+                        onDrop={(event) => { event.preventDefault(); if (dragged) identity.edit({ order: takenTo(order, dragged, stop) }); setDragged(null) }}
+                        onDragEnd={() => setDragged(null)}>
+                        <span className="cms-order-grip" data-act="stop-grip" aria-hidden="true" />
                         <span className="cms-order-n">{place + 1}</span>
                         <span className="cms-order-name"><b>{name(stop, 'pt')}</b><small>{name(stop, 'en')}</small></span>
                         <span className="cms-acts">
@@ -69,7 +86,7 @@ export function MenuOrder({ panel, identity }: { panel: Panel; identity: Identit
 
 /** Card 2, «Os nomes»: a stop is named by the name the code gave it: «Create», «Albums»… */
 export function MenuNames({ panel, identity, deps }: { panel: Panel; identity: Identity; deps: RowDeps }) {
-    const stops = identity.value.order.map((stop) => ({ key: STOP_KEY[stop], label: t('admin.menu.stop', { name: panel.stored?.sources.code.en[STOP_KEY[stop]] ?? stop }) }))
+    const stops = identity.value.order.map((stop) => ({ key: STOP_KEY[stop], label: panel.stored?.sources.code.pt?.[STOP_KEY[stop]] ?? panel.stored?.sources.code.en[STOP_KEY[stop]] ?? stop }))
     return <div data-block="menu-names"><NamedFields texts={stops} panel={panel} deps={deps} /></div>
 }
 

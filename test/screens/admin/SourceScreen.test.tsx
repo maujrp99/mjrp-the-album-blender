@@ -4,6 +4,7 @@
  * said in words and shown in the preview, the version before kept, the three kinds of refusal, each named failure with «try again»,
  * starting over, saving, and the saved source back in the builder, chosen. The AI is a list of answers: the route is never called.
  */
+import fs from 'node:fs'
 import { describe, it, expect, afterEach } from 'vitest'
 import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
 import { PREVIEW_KEY, setLocale } from '../../../public/js/i18n/t.js'
@@ -55,6 +56,17 @@ describe('the way in, from the builder (REQ-04)', () => {
         expect(app.querySelector('[data-source-screen]')).not.toBeNull()
         expect(text('[data-source-screen] h1')).toBe('A ranking source, made with AI')
         expect(app.querySelector('[data-builder]')).toBeNull()
+    })
+
+    it('while the screen is open the root says so, and on the phone the skin hides the section header (UAT-340)', async () => {
+        const { app, click } = await show()
+        const root = app.querySelector('.cms') as HTMLElement
+        expect(root.hasAttribute('data-own-source')).toBe(false)
+        await click('[data-act="to-own-source"]')
+        expect(root.hasAttribute('data-own-source')).toBe(true)
+        expect(fs.readFileSync('public/css/admin-skin.css', 'utf8')).toMatch(/\.cms\[data-own-source\] \.ak-top \{ display: none; \}/)
+        await click('[data-act="source-to-builder"]')
+        expect(root.hasAttribute('data-own-source')).toBe(false)
     })
 
     it('the way back keeps the builder as it was', async () => {
@@ -277,11 +289,16 @@ describe('starting over, and saving (REQ-04)', () => {
     })
 
     it('a recipe that points to an own source this Painel cannot read says so in block 1', async () => {
-        const { app, click, text } = await show({ sources: { start: [{ id: 'source-1', name: { pt: 'Minha', en: 'Mine' }, version: 1, definition: BY_OWN }] } })
+        const { app, click, text, act } = await show({ sources: { start: [{ id: 'source-1', name: { pt: 'Minha', en: 'Mine' }, version: 1, definition: BY_OWN }] } })
         await click('[data-own-source="source-1"]')
         expect(app.querySelector('[data-own-source="source-1"]')!.closest('button')!.getAttribute('aria-pressed')).toBe('true')
         expect(app.querySelector('[data-own-gone]')).toBeNull()
-        expect(text('[data-preview="series"]')).toContain('the order of this own source is in the preview of its own screen')
+        // UAT-343: the preview orders by the chosen own source (here: the owner's places first), on the series of its own screen
+        await act(async () => { await new Promise((done) => setTimeout(done, 20)) })
+        expect(text('[data-preview="series"]')).toContain('The order below is the one of this own source')
+        expect(text('[data-preview="series"]')).not.toContain('orders by Spotify')
+        const taken = (id: string) => [...app.querySelectorAll(`[data-preview-album="${id}"] .rcp-pvr`)].map((row) => row.querySelector('.tt')?.firstChild?.textContent)
+        expect(taken('okc').slice(0, 3)).toEqual(['Paranoid Android', 'Let Down', 'Exit Music (For a Film)'])
     })
 })
 

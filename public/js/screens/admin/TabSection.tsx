@@ -54,31 +54,41 @@ function TitlePair({ id, identity, blank }: { id: 'entryTitle' | 'panelTitle'; i
     )
 }
 
-/** One band per tab (TAB-01): what tab it is, its title in the two languages, and the sample. */
+/** One band per tab (TAB-01): what tab it is, its title in the two languages, and the sample. Each is a card of the screen (UAT-338), so the card says the tab. */
 function Band({ id, children }: { id: 'app' | 'entry' | 'panel'; children: ReactNode }) {
-    return <section className="cms-band" data-band={id} aria-label={t(`admin.tab.band.${id}`)}><h3>{t(`admin.tab.band.${id}`)}</h3>{children}</section>
+    return <section className="cms-band" data-band={id} aria-label={t(`admin.tab.band.${id}`)}>{children}</section>
 }
 
-/** Card 1, «Título da aba»: the three tabs (the app, the entry page, this Painel), each with its title and its sample. */
-export function TabTitle({ panel, identity, deps }: { panel: Panel; identity: Identity; deps: RowDeps }) {
+/** The title a blank entry title leaves on the tab: the entry page's own (a copy of `meta.title` of public/splash/copy.js, kept equal by test/screens/admin/TabSection.test.tsx: importing the whole dictionary of that page would weigh the site). */
+const ENTRY_PAGE_TITLE: Record<Locale, string> = { en: 'The Album Blender — for people who listen to whole albums', pt: 'The Album Blender — para quem ouve álbuns inteiros' }
+const entryPageTitle = (locale: Locale): string => ENTRY_PAGE_TITLE[locale]
+const BLOCK = { app: 'tab-app', entry: 'tab-entry', panel: 'tab-panel' } as const
+
+/** Cards 1 to 3, one per tab (the app, the entry page, this Painel), each with its title and its sample; the first holds the screen's save keys. */
+export function TabCard({ which, panel, identity, deps }: { which: 'app' | 'entry' | 'panel'; panel: Panel; identity: Identity; deps: RowDeps }) {
     const icon = identity.value.icon || ICON
     const app = (locale: Locale) => textOf(panel.values, TAB_TITLE, locale)
     return (
-        <div data-block="tab-title">
-            <SaveBar panel={panel} extra={extraOf(identity)} />
-            <IdentityMessage identity={identity} />
-            <Band id="app">
-                <NamedFields texts={[{ key: TAB_TITLE, label: t('admin.tab.titleBlock') }]} panel={panel} deps={deps} />
-                {LOCALES.map((locale) => <TabSample key={locale} locale={locale} icon={icon} title={app(locale)} />)}
-            </Band>
-            <Band id="entry">
-                <TitlePair id="entryTitle" identity={identity} blank={t('admin.tab.blank.entry')} />
-                {LOCALES.map((locale) => <TabSample key={locale} locale={locale} icon={icon} title={identity.value.entryTitle[locale] || t('admin.tab.blank.entry')} />)}
-            </Band>
-            <Band id="panel">
-                <TitlePair id="panelTitle" identity={identity} blank={t('admin.tab.blank.panel')} />
-                {LOCALES.map((locale) => <TabSample key={locale} locale={locale} icon={icon} title={identity.value.panelTitle[locale] || app(locale)} />)}
-            </Band>
+        <div data-block={BLOCK[which]}>
+            {which === 'app' && <><SaveBar panel={panel} extra={extraOf(identity)} /><IdentityMessage identity={identity} /></>}
+            {which === 'app' && (
+                <Band id="app">
+                    <NamedFields texts={[{ key: TAB_TITLE, label: t('admin.tab.titleBlock') }]} panel={panel} deps={deps} />
+                    {LOCALES.map((locale) => <TabSample key={locale} locale={locale} icon={icon} title={app(locale)} />)}
+                </Band>
+            )}
+            {which === 'entry' && (
+                <Band id="entry">
+                    <TitlePair id="entryTitle" identity={identity} blank={t('admin.tab.blank.entry')} />
+                    {LOCALES.map((locale) => <TabSample key={locale} locale={locale} icon={icon} title={identity.value.entryTitle[locale] || entryPageTitle(locale)} />)}
+                </Band>
+            )}
+            {which === 'panel' && (
+                <Band id="panel">
+                    <TitlePair id="panelTitle" identity={identity} blank={t('admin.tab.blank.panel')} />
+                    {LOCALES.map((locale) => <TabSample key={locale} locale={locale} icon={icon} title={identity.value.panelTitle[locale] || app(locale)} />)}
+                </Band>
+            )}
         </div>
     )
 }

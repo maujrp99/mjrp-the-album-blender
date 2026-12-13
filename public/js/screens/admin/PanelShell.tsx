@@ -20,7 +20,7 @@ import { IdentityMark, IdentityName, IdentityPlaces } from './IdentitySection'
 import { MenuNames, MenuOrder, MenuPreview } from './MenuSection'
 import { RecipesRule, RecipesSection, RecipesSource } from './RecipesPanel'
 import { SwitchesSection, switchesOn } from './SwitchesSection'
-import { TabIcon, TabTitle, TabWhen } from './TabSection'
+import { TabCard, TabIcon, TabWhen } from './TabSection'
 import { SaveBar } from './SaveBar'
 import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
 import { screenName } from './TextsNav'
@@ -60,7 +60,7 @@ const pieceOf = (id: string, title: string, menuTitle: string, subtitle?: string
 const CARDS: Partial<Record<typeof MENU[number], ReadonlyArray<readonly [string, string, string?]>>> = {
     file: [['file-download', 'admin.file.download.title'], ['file-upload', 'admin.file.upload.title', 'admin.file.upload.hint']],
     identity: [['app-name', 'admin.identity.name.title', 'admin.identity.name.hint'], ['name-places', 'admin.identity.places.title'], ['mark', 'admin.identity.mark.title', 'admin.identity.mark.hint']],
-    tab: [['tab-title', 'admin.tab.titleBlock', 'admin.tab.titleHint'], ['tab-icon', 'admin.tab.icon.title', 'admin.tab.icon.hint'], ['tab-when', 'admin.tab.when.title']],
+    tab: [['tab-app', 'admin.tab.band.app'], ['tab-entry', 'admin.tab.band.entry'], ['tab-panel', 'admin.tab.band.panel'], ['tab-icon', 'admin.tab.icon.title', 'admin.tab.icon.hint'], ['tab-when', 'admin.tab.when.title']],
     menu: [['menu-order', 'admin.menu.order.title', 'admin.menu.order.hint'], ['menu-names', 'admin.menu.names.title', 'admin.menu.names.hint'], ['menu-preview', 'admin.menu.preview.title', 'admin.menu.preview.hint']],
 }
 
@@ -141,7 +141,8 @@ const savedOr = (changed: boolean): AreaState => (changed ? { state: '', badge: 
 function textsArea({ panel, waiting }: AreaAt): AreaState {
     const count = panel.unsaved.length
     const state = count ? tPlural('admin.bar.unsaved', count, { count }) : ''
-    if (waiting) return { state, badge: tPlural('admin.overview.area.waiting', waiting, { count: waiting }) }
+    // the state is always said, and the badge for what waits sits next to it (UAT-338)
+    if (waiting) return { state: state || t('admin.overview.area.texts', { count: Object.keys(panel.values).length }), badge: tPlural('admin.overview.area.waiting', waiting, { count: waiting }) }
     return { state: state || t('admin.overview.area.allApproved') }
 }
 /** What an area of the Painel is at, in a few words, and what asks for attention in it (the overview's OVW-03). */
@@ -165,8 +166,10 @@ function Areas({ at, onOpen }: { at: AreaAt; onOpen: (id: string) => void }) {
                 return (
                     <li key={id} className="cms-area" data-area={id}>
                         <b>{t(`admin.nav.${id}`)}</b>
-                        <span className="cms-area-state">{area.state}</span>
-                        {area.badge && <em className="ak-badge warn" data-area-badge="">{area.badge}</em>}
+                        <span className="cms-area-what">
+                            <span className="cms-area-state">{area.state}</span>
+                            {area.badge && <em className="ak-badge warn" data-area-badge="">{area.badge}</em>}
+                        </span>
                         <button type="button" className="cms-lnk" data-act="open-area" onClick={() => onOpen(id)}>{t('admin.overview.area.open')}</button>
                     </li>
                 )
@@ -222,6 +225,9 @@ function Foot({ signOut }: { signOut?: () => void }) {
     )
 }
 
+/** Whether the «own source» screen is on, in place of the builder (the phone draws no section header over it, UAT-340). */
+const ownScreenOpen = (section: Place, recipes: Recipes, own: { open: boolean }): boolean => section === 'recipes' && recipes.phase === 'ready' && Boolean(recipes.builder) && own.open
+
 export function PanelShell(props: PanelProps) {
     const locale = useLocale() // draws again when the language or the published texts change
     const panel = usePanel(props)
@@ -273,7 +279,9 @@ export function PanelShell(props: PanelProps) {
         'app-name': first(<IdentityName panel={panel} identity={identity} deps={rows} />),
         'name-places': rest(<IdentityPlaces panel={panel} locale={language} onOpen={openTexts} />),
         mark: rest(<IdentityMark identity={identity} />),
-        'tab-title': first(<TabTitle panel={panel} identity={identity} deps={rows} />),
+        'tab-app': first(<TabCard which="app" panel={panel} identity={identity} deps={rows} />),
+        'tab-entry': rest(<TabCard which="entry" panel={panel} identity={identity} deps={rows} />),
+        'tab-panel': rest(<TabCard which="panel" panel={panel} identity={identity} deps={rows} />),
         'tab-icon': rest(<TabIcon identity={identity} />),
         'tab-when': rest(<TabWhen />),
         'menu-order': first(<MenuOrder panel={panel} identity={identity} />),
@@ -328,7 +336,8 @@ export function PanelShell(props: PanelProps) {
     const [textsLink, setTextsLink] = useState<Element | null>(null)
     useLayoutEffect(() => setTextsLink(root?.querySelector('.ak-nav a[href$="/texts"]') ?? null), [root])
     return (
-        <div ref={setRoot} className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}>
+        <div ref={setRoot} className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}
+            data-own-source={ownScreenOpen(section, recipes, own) ? '' : undefined}>
             <TopBarContext.Provider value={bar}>
                 <KitApp schema={schema} ports={ports} brand={{ name: t('admin.shell.brand'), small: `${t('admin.shell.small')} · ${window.location.host}` }} group={t('admin.shell.group')}
                     foot={<Foot signOut={props.signOut} />} overview={{ title: t('admin.overview.title'), subtitle: t('admin.overview.subtitle'), lead }}

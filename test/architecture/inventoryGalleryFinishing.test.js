@@ -32,4 +32,8 @@ describe('the gallery of the inventory on the phone, finished', () => {
         const block = css.slice(css.indexOf(`${selector}{`)).split('}')[0]
         expect(block).toMatch(/scroll-margin-bottom:calc\(var\(--phone-tabbar-h\)\+var\(--phone-safe-bottom\)\+8px\);/)
     })
+
+    it('reserves the two lines of the title, so the value and the bar of neighbours align (UAT-280)', () => {
+        expect(css).toMatch(/\.inv-tile__title\{[^}]*min-height:40px;/)
+    })
 })

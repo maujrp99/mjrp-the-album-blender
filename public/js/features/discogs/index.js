@@ -27,7 +27,7 @@ extendPublishedReserve(en)
 export { pieces } from './pieces.tsx'
 
 /** What the feature gives the inventory's controller: the rules of a read value and of a run, and what the run says. */
-export { value, run } from './parts.js'
+export { value, run, command } from './parts.js'
 
 const API_BASE = window.__api_base || '/api'
 

@@ -307,12 +307,12 @@ export class InventoryController {
 
     /** "Update values" and "Read them now" (F75, REQ-09). */
     handleUpdateValues(options) {
-        return this.values.updateAll(options)
+        return this.values.command()?.updateAll(this.values, options)
     }
 
     /** "Stop". */
     handleStopValues() {
-        this.values.stop()
+        this.values.command()?.stop(this.values)
     }
 
     _item(itemId) {
@@ -341,7 +341,7 @@ export class InventoryController {
     /** "Read the value now", "Read again", "Look again". */
     async handleReadValue(itemId) {
         const item = this._item(itemId)
-        if (item) await this.values.readOne(item)
+        if (item) await this.values.command()?.readOne(this.values, item)
     }
 
     /**

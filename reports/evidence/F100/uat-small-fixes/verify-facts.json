@@ -1,0 +1,170 @@
+{
+  "chromium 1280 overview": {
+    "open": {
+      "color": "rgb(249, 115, 22)",
+      "textDecorationLine": "none"
+    },
+    "last": {
+      "borderTopWidth": "1px",
+      "paddingTop": "10px"
+    },
+    "textsRow": "Textos\n2359 textos\n12 esperam você\nAbrir →"
+  },
+  "chromium 1280 switches": {
+    "tags": [
+      {
+        "tag": "on",
+        "color": "rgb(74, 222, 128)",
+        "background": "rgba(74, 222, 128, 0.14)"
+      },
+      {
+        "tag": "on",
+        "color": "rgb(74, 222, 128)",
+        "background": "rgba(74, 222, 128, 0.14)"
+      },
+      {
+        "tag": "off",
+        "color": "rgb(160, 160, 168)",
+        "background": "rgb(28, 28, 34)"
+      }
+    ],
+    "later": {
+      "borderTopStyle": "dashed",
+      "borderTopWidth": "1px"
+    },
+    "laterBold": "Candidatas a ganhar chave depois"
+  },
+  "chromium 1280 menu": {
+    "names": [
+      "Criar",
+      "Álbuns",
+      "Mistura",
+      "Playlists",
+      "Acervo"
+    ],
+    "draggable": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "true"
+    ],
+    "samplePill": {
+      "borderTopWidth": "0px",
+      "borderTopLeftRadius": "0px"
+    }
+  },
+  "chromium 1280 tab": {
+    "cards": [
+      "A aba do app",
+      "A aba da página de entrada",
+      "A aba deste Painel",
+      "O ícone",
+      "Quando vale"
+    ],
+    "entrySample": "The Album Blender — para quem ouve álbuns inteiros"
+  },
+  "chromium 1280 identity": [
+    88,
+    88,
+    94
+  ],
+  "chromium 1280 key": "albums.more.other",
+  "chromium 1280 texts": {
+    "first": {
+      "state": "invalid",
+      "top": 88,
+      "visible": true
+    },
+    "second": {
+      "state": "invalid",
+      "visible": true
+    },
+    "scrollBefore": 2340,
+    "scrollAfter": 2340
+  },
+  "chromium 390 overview": {
+    "open": {
+      "color": "rgb(249, 115, 22)",
+      "textDecorationLine": "none"
+    },
+    "last": {
+      "borderTopWidth": "1px",
+      "paddingTop": "10px"
+    },
+    "textsRow": "Textos\n2359 textos\n12 esperam você\nAbrir →"
+  },
+  "chromium 390 switches": {
+    "tags": [
+      {
+        "tag": "on",
+        "color": "rgb(74, 222, 128)",
+        "background": "rgba(74, 222, 128, 0.14)"
+      },
+      {
+        "tag": "on",
+        "color": "rgb(74, 222, 128)",
+        "background": "rgba(74, 222, 128, 0.14)"
+      },
+      {
+        "tag": "off",
+        "color": "rgb(160, 160, 168)",
+        "background": "rgb(28, 28, 34)"
+      }
+    ],
+    "later": {
+      "borderTopStyle": "dashed",
+      "borderTopWidth": "1px"
+    },
+    "laterBold": "Candidatas a ganhar chave depois"
+  },
+  "chromium 390 menu": {
+    "names": [
+      "Criar",
+      "Álbuns",
+      "Mistura",
+      "Playlists",
+      "Acervo"
+    ],
+    "draggable": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "true"
+    ],
+    "samplePill": {
+      "borderTopWidth": "0px",
+      "borderTopLeftRadius": "0px"
+    }
+  },
+  "chromium 390 tab": {
+    "cards": [
+      "A aba do app",
+      "A aba da página de entrada",
+      "A aba deste Painel",
+      "O ícone",
+      "Quando vale"
+    ],
+    "entrySample": "The Album Blender — para quem ouve álbuns inteiros"
+  },
+  "chromium 390 identity": [
+    88,
+    88,
+    94
+  ],
+  "chromium 390 key": "albums.more.other",
+  "chromium 390 texts": {
+    "first": {
+      "state": "invalid",
+      "top": 124,
+      "visible": true
+    },
+    "second": {
+      "state": "invalid",
+      "visible": true
+    },
+    "scrollBefore": 4085,
+    "scrollAfter": 4085
+  }
+}

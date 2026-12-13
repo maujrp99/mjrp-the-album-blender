@@ -3,10 +3,11 @@
  * at once. Then: saving, «saved and live» with what changed, refused by the check, failed with the reason, and the conflict
  * between two devices (as it was, the other, yours).
  */
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useContext, useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { t, tPlural } from '../../i18n/t.js'
 import type { Locale } from './model'
-import { TopKeys } from './TopKeys'
+import { TopBarContext, TopKeys } from './TopKeys'
 import type { Identity } from './useIdentity'
 import type { Panel, SaveState } from './usePanel'
 
@@ -65,20 +66,22 @@ export function FailedMessage({ reason, detail, onRetry }: { reason: string; det
 }
 
 /**
- * What a save said, brought to where the person is (F105, the judge's P1): «Salvar» is in the top bar, which follows the page, and the
- * message opens at the top of the content; with no step in between, an end the person does not see is an end not said. The wrapper
- * draws no box of its own.
+ * What a save said (F105, UAT-349, UAT-350): «Salvar» is in the top bar, which follows the page, so the message is fixed by the top
+ * bar too (drawn in it, under it, over the content) and the page does not move: the person keeps the text being edited in sight.
+ * `mark` is what the save answered; each answer is a new message (the same refusal said twice is shown again, not left as it was).
+ * Without a shell the message stays where it is written.
  */
-export function Said({ step, children }: { step: string; children: ReactNode }) {
-    const ref = useRef<HTMLDivElement>(null)
-    useEffect(() => {
-        if (step !== 'idle' && step !== 'saving') ref.current?.firstElementChild?.scrollIntoView?.({ block: 'center' })
-    }, [step])
-    return <div ref={ref} style={{ display: 'contents' }}>{children}</div>
+export function Said({ step, mark, children }: { step: string; mark?: unknown; children: ReactNode }) {
+    const bar = useContext(TopBarContext)
+    const said = useRef({ mark, count: 0 })
+    if (said.current.mark !== mark) said.current = { mark, count: said.current.count + 1 }
+    if (step === 'idle') return null
+    const box = <div className="cms-said" key={said.current.count}>{children}</div>
+    return bar ? createPortal(box, bar) : box
 }
 
 function Message({ panel }: { panel: Panel }) {
-    return <Said step={panel.save.step}><Told panel={panel} /></Said>
+    return <Said step={panel.save.step} mark={panel.save}><Told panel={panel} /></Said>
 }
 
 function Told({ panel }: { panel: Panel }) {
@@ -103,7 +106,7 @@ export const extraOf = (identity: Identity): ExtraSave => ({
 
 /** What the save of the identity is doing or how it ended, at the top of the content. */
 export function IdentityMessage({ identity }: { identity: Identity }) {
-    return <Said step={identity.save.step}><IdentityTold identity={identity} /></Said>
+    return <Said step={identity.save.step} mark={identity.save}><IdentityTold identity={identity} /></Said>
 }
 
 function IdentityTold({ identity }: { identity: Identity }) {

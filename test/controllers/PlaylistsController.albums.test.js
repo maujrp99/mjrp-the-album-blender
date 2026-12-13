@@ -20,6 +20,8 @@ vi.mock('../../public/js/stores/toasts.js', () => {
 })
 
 import { PlaylistsController } from '../../public/js/controllers/PlaylistsController.js'
+import { OwnSourceUnavailable } from '../../public/js/models/ownSources.js'
+import { t } from '../../public/js/i18n/t.js'
 import { albumSeriesStore } from '../../public/js/stores/albumSeries.js'
 import { albumsStore } from '../../public/js/stores/albums.js'
 import toast from '../../public/js/stores/toasts.js'
@@ -139,6 +141,16 @@ describe('PlaylistsController and the album load', () => {
 
             expect(toast.error).toHaveBeenCalledWith('None of the 2 albums could be loaded: ...')
             expect(toast.success).not.toHaveBeenCalled()
+        })
+
+        it('UAT-342: a recipe whose own source cannot be read gets the sentence of the Blend, without the id of the source', async () => {
+            mocks.regenerate.mockRejectedValue(new OwnSourceUnavailable('own:abc123'))
+
+            await controller.handleGenerate({ algorithmId: 'x' })
+
+            expect(toast.error).toHaveBeenCalledWith(t('blend.sourceUnavailable'))
+            expect(toast.error.mock.calls.at(-1)[0]).toContain('could not be read now')
+            expect(toast.error.mock.calls.at(-1)[0]).not.toContain('abc123')
         })
 
         it('says nothing when the person left the screen meanwhile', async () => {

@@ -112,6 +112,9 @@ describe('«Texto em arquivo (.md)» in the Painel (F100, REQ-04)', () => {
         const { app, click, send, props } = await show()
         await send('album-blender-texts.md', edited('albums.title', 'pt', 'Álbuns', 'Os álbuns') + '\n### ghost.key\n- en: "Boo"\n')
         expect(app.querySelector('[data-block="file-review"] header p')?.textContent).toContain('1 text changes')
+        // UAT-338: the review is inside «Enviar», not a card inside the card
+        expect(app.querySelector('[data-block="file-upload"] [data-block="file-review"]')).not.toBeNull()
+        expect(app.querySelector('.ak-blk .ak-blk')).toBeNull()
         expect(app.querySelector('[data-change="albums.title@pt"] del')?.textContent).toBe('Álbuns')
         expect(app.querySelector('[data-change="albums.title@pt"] ins')?.textContent).toBe('Os álbuns')
         expect([...app.querySelectorAll('[data-refused-reason]')].map((entry) => entry.getAttribute('data-refused-reason'))).toEqual(['unknown_key'])
