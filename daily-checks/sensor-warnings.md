@@ -119,7 +119,7 @@
 | 2026-11-24 | [status_sync] S-71 deveria estar «In progress» pelas features que o importam, mas não tem `points_to` e a trava do grafo cobra a partir de «Ready»: falta apontar o estado observável (mjrp-writing-reqs); o status_sync não gravou |
 | 2026-11-24 | [status_sync] S-72 deveria estar «Done» pelas features que o importam, mas não tem `points_to` e a trava do grafo cobra a partir de «Ready»: falta apontar o estado observável (mjrp-writing-reqs); o status_sync não gravou |
 | 2026-11-24 | [status_sync] S-75 deveria estar «In progress» pelas features que o importam, mas não tem `points_to` e a trava do grafo cobra a partir de «Ready»: falta apontar o estado observável (mjrp-writing-reqs); o status_sync não gravou |
-| 2026-11-30 | [status_sync] 8 issue(s) estão fixed (UAT-330, UAT-331, UAT-332, UAT-333…) e a F100 segue In Progress: a issue está à frente da feature |
+| 2026-11-30 | [status_sync] 9 issue(s) estão fixed (UAT-330, UAT-331, UAT-332, UAT-333…) e a F100 segue In Progress: a issue está à frente da feature |
 | 2026-11-30 | [status_sync] S-76 deveria estar «Done» pelas features que o importam, mas não tem `points_to` e a trava do grafo cobra a partir de «Ready»: falta apontar o estado observável (mjrp-writing-reqs); o status_sync não gravou |
 | 2026-11-30 | [status_sync] S-81 deveria estar «In progress» pelas features que o importam, mas não tem `points_to` e a trava do grafo cobra a partir de «Ready»: falta apontar o estado observável (mjrp-writing-reqs); o status_sync não gravou |
 | 2026-11-30 | [status_sync] S-82 deveria estar «In progress» pelas features que o importam, mas não tem `points_to` e a trava do grafo cobra a partir de «Ready»: falta apontar o estado observável (mjrp-writing-reqs); o status_sync não gravou |
@@ -127,8 +127,11 @@
 | 2026-12-12 | [status_sync] 2 issue(s) estão fixed (UAT-347, UAT-348) e a F101 segue In Progress: a issue está à frente da feature |
 | 2026-12-12 | [status_sync] 4 issue(s) estão fixed (UAT-303, UAT-304, UAT-305, UAT-306) e a F81 segue In Progress: a issue está à frente da feature |
 | 2026-12-12 | [status_sync] 1 issue(s) estão fixed (UAT-261) e a F87 segue In Progress: a issue está à frente da feature |
-| 2026-12-12 | [status_sync] 1 issue(s) estão fixed (UAT-274) e a F89 segue In Progress: a issue está à frente da feature |
+| 2026-12-12 | [status_sync] 2 issue(s) estão fixed (UAT-274, UAT-280) e a F89 segue In Progress: a issue está à frente da feature |
 | 2026-12-12 | [status_sync] 4 issue(s) estão fixed (UAT-309, UAT-310, UAT-311, UAT-312) e a F95 segue In Progress: a issue está à frente da feature |
+| 2026-12-13 | [status_sync] 2 issue(s) estão fixed (UAT-349, UAT-350) e a F105 segue In Progress: a issue está à frente da feature |
+| 2026-12-13 | [status_sync] 3 issue(s) estão fixed (UAT-344, UAT-345, UAT-346) e a F93 segue In Progress: a issue está à frente da feature |
+| 2026-12-13 | [status_sync] 3 issue(s) estão fixed (UAT-340, UAT-341, UAT-342) e a F99 segue In Progress: a issue está à frente da feature |
 
 **Resolvidos (ultimos 20)**
 
