@@ -4,6 +4,24 @@
 
 
 
+## [2026-12-13 11:12] session — fecho do orquestrador: as 13 issues das 27 features consertadas, mescladas e publicadas
+Branch: main
+Session: [The ALBUM BLENDER] Orchestrator (fork)
+
+**Executive Summary.** O MJRP pediu «conserte as 13 agora e foque em deixar o doctor verde». As 13 issues P2 abertas nas 27 features em «Pronto para UAT» foram consertadas (12) ou fechadas (UAT-193), mescladas e publicadas (site e servidor da main fcadca8). O doctor ficou verde depois da F405 do harness.
+
+**Decisões.**
+- UAT-193 fechada pelo MJRP («1. fechar»): a edição de série já usa o seletor único.
+- UAT-339: as quatro partes feitas («termine as 4 partes e feche»).
+- UAT-343: nome sugerido pela IA no servidor («mude o servidor»); lado B descartado («descarte esse conceito de lado B»), trocado por «as mais longas primeiro».
+- Teto do orçamento de peso +1 KB («1. sim prossiga»).
+- Criticidade 1 nos consertos («a criticidade do que está fazendo é 1»); F99 e F100 na via rápida («Sem trava visual eu sou o juiz»).
+- Publicar e salvar o contexto («2. publica 3. save context depois da publicacao funcionar»).
+
+**Next Session.** Nada em curso. Pendências do MJRP no `## Now`.
+
+**Key Data.** Merges: 1cc1cbc (11 consertos), d37da32 (UAT-339), fcadca8 (UAT-343). Kernel: 268a779, e600e50. Site: main-CLFOnckL.js. Servidor: mjrp-proxy-00223-8km (volta para 00222-w4l).
+
 ## [2026-12-13 10:52] step — a prova de navegador da UAT-343 entra no ramo
 Branch: fix/f99-uat-343-suggested-names
 
