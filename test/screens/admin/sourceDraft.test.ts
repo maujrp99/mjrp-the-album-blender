@@ -18,12 +18,17 @@ const ok = (data: object) => ({ status: 200, body: { data, outcome: 'ok' } })
 describe('the draft port', () => {
     it('posts the message and, when there is one, the rule of now; a drafted definition comes back as the validator writes it', async () => {
         const asked: Array<{ path: string; body: unknown }> = []
-        const post = async (path: string, body: unknown) => { asked.push({ path, body }); return ok({ status: 'drafted', definition, explanation: 'The longest first.', reads: ['duration'], waitsFor: [] }) }
+        const post = async (path: string, body: unknown) => { asked.push({ path, body }); return ok({ status: 'drafted', definition, explanation: 'The longest first.', suggestedName: 'The longest first', reads: ['duration'], waitsFor: [] }) }
         const answer = await draftSource({ post }, { message: 'the longest first', draft: written(definition) })
         expect(asked).toEqual([{ path: '/api/admin/ranking-sources/draft', body: { message: 'the longest first', draft: written(definition) } }])
-        expect(answer).toEqual({ kind: 'drafted', definition: written(definition), explanation: 'The longest first.' })
+        expect(answer).toEqual({ kind: 'drafted', definition: written(definition), explanation: 'The longest first.', name: 'The longest first' })
         await draftSource({ post }, { message: 'first message' })
         expect(asked[1].body).toEqual({ message: 'first message' })
+    })
+
+    it('an answer with no name (or a name that is not text) has the name \'\': the owner names it', () => {
+        expect(answerOf(ok({ status: 'drafted', definition, explanation: 'x' }).body)).toMatchObject({ kind: 'drafted', name: '' })
+        expect(answerOf(ok({ status: 'drafted', definition, explanation: 'x', suggestedName: 7 }).body)).toMatchObject({ kind: 'drafted', name: '' })
     })
 
     it('a «drafted» answer whose definition does not pass HERE is a refusal, never a preview: not of the language, or a later version', () => {

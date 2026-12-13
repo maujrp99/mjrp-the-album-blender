@@ -4,10 +4,25 @@
 
 
 
+## [2026-12-13 10:52] step — a prova de navegador da UAT-343 entra no ramo
+Branch: fix/f99-uat-343-suggested-names
+
+- As capturas e o `browser-proof.txt` da prova Playwright (41 de 43; as 2 falhas são da tela de receitas, fora deste conserto) em `reports/evidence/F99/uat343/`.
+
+## [2026-12-13 10:42] decision — F99 passa à via rápida: o MJRP é o juiz da tela
+Branch: fix/f99-uat-343-suggested-names
+
+- MJRP: «Sem trava visual eu sou o juiz». A trava visual pede o Touch ID ou a passkey dele no merge, no lugar da reconferência por agente.
+
 ## [2026-12-13 10:42] decision — F100 passa à via rápida: o MJRP é o juiz da tela
 Branch: fix/f100-uat-339-remaining
 
 - MJRP: «Sem trava visual eu sou o juiz». A trava visual pede o Touch ID ou a passkey dele no merge, no lugar da reconferência por agente.
+
+## [2026-12-13 10:16] decision — criticidade 1 dada pelo MJRP aos consertos de hoje (F99)
+Branch: fix/f99-uat-343-suggested-names
+
+- MJRP: «ok a criticidade do que está fazendo é 1». Complexidade 2, dada pelo integrador (o nome sugerido pela IA no servidor e na tela; lado B descartado). Ramo rebaseado na main; o commit do conserto passou a 2819e4f.
 
 ## [2026-12-13 10:06] decision — criticidade 1 dada pelo MJRP aos consertos de hoje (F100)
 Branch: fix/f100-uat-339-remaining
@@ -36,6 +51,18 @@ UAT-339 set to fixed with the five commits and the tests; the proof in a real br
 Branch: fix/f100-uat-339-remaining
 
 Part 1 restructured to stay inside the weight budget: public/splash/menu.js is bundled by the app too, so the order rules moved to public/splash/menuOrder.js (menu.js is byte for byte what it was) and the bar is painted again by the story of each stop after menu.js painted (paintByStory, from the --p the bar wrote). Part 4: the computer's names are the five texts shell.nav.start|albums|blend|playlists|inventory (four were dead legacy keys of the old top bar; their words are now the ones the bar shows today, «Blend» and «Mistura»; «albums» is new), so nothing changes on screen until the owner changes one. publication-budget: main 208,658 B, after the first screen 286,491 B, sum 495,149 B against the cap 495,167 B (main at e0c7096 measures 495,117 B, which already has less than the margin of 150 B); bundle-budget.mjs: inside the budget. Browser: reports/evidence/F100/uat-339-remaining/verify-proof.txt (41 of 41, chromium 1280 and 390).
+
+## [2026-12-13 09:37] step — UAT-343: o nome da fonte vem sugerido pela IA; o lado B sai
+
+Branch: fix/f99-uat-343-suggested-names
+
+Pedido do MJRP em 2026-12-13 («mude o servidor», «descarte esse conceito de lado B»). A rota de rascunho devolve `suggestedName` (curto, na língua em que o dono escreveu; ausente ou fora da forma vira ''); o cartão da regra leva o nome como título (sem nome, «Versão N») e o campo de nome da língua do site vem preenchido, editável, sem trocar o que ele digitou. O exemplo «as faixas que abrem o lado B» sai; entra «as mais longas primeiro». Prova no navegador: reports/evidence/F99/uat343/proof.mjs (a parte final do roteiro, que preenche `#recipe-builder-name-en`, é da tela de receitas e não desta mudança).
+
+## [2026-12-13 09:37] step — UAT-343 fechada no uat.md
+
+Branch: fix/f99-uat-343-suggested-names
+
+UAT-343 em `fixed (F99: 0adffb5 · …)`; o lado B foi descartado pelo MJRP em 2026-12-13.
 
 ## [2026-12-13 09:32] step — F100 UAT-339 part 4: the names of the stops are separate for the computer and the phone
 

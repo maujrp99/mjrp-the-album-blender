@@ -20,7 +20,7 @@ export type FailedReason = 'session' | 'notAdmin' | 'notConfigured' | 'credit' |
 export interface Fault { field: string; reason: string; message: string }
 
 export type DraftAnswer =
-    | { kind: 'drafted'; definition: SourceDefinition; explanation: string }
+    | { kind: 'drafted'; definition: SourceDefinition; explanation: string; name: string }
     | { kind: 'refused'; why: RefusedWhy; from: RefusedFrom; errors: Fault[]; unmet: string[]; explanation: string }
     | { kind: 'failed'; reason: FailedReason }
 
@@ -56,7 +56,7 @@ export function failureOf(status: number, body: unknown): FailedReason {
 /** A definition the route sent, judged here by the one validator: it reaches the preview only if it passes. */
 function drafted(data: Record<string, unknown>): DraftAnswer {
     const checked = validateRankingSource(data.definition) as { ok: boolean; definition?: SourceDefinition; errors?: Fault[] }
-    if (checked.ok && checked.definition) return { kind: 'drafted', definition: checked.definition, explanation: text(data.explanation) }
+    if (checked.ok && checked.definition) return { kind: 'drafted', definition: checked.definition, explanation: text(data.explanation), name: text(data.suggestedName) }
     const errors = checked.errors ?? []
     const later = errors.some((error) => error.reason === REASON_UNKNOWN_VERSION)
     return { kind: 'refused', why: later ? 'unknown_version' : 'not_in_language', from: 'answer', errors, unmet: [], explanation: '' }

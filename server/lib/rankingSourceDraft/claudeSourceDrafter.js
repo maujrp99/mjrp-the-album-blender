@@ -59,12 +59,14 @@ function draftAnswerSchema (language) {
   return {
     type: 'object',
     additionalProperties: false,
-    required: ['outcome', 'definition', 'explanation', 'unmet'],
+    required: ['outcome', 'definition', 'explanation', 'unmet', 'suggestedName'],
     properties: {
       outcome: { type: 'string', enum: [OUTCOME_DEFINITION, OUTCOME_OUT_OF_LANGUAGE] },
       definition: { anyOf: [definition, { type: 'null' }] },
       explanation: { type: 'string' },
-      unmet: { type: 'array', items: { type: 'string' } }
+      unmet: { type: 'array', items: { type: 'string' } },
+      // A short name for the source, in the language the owner wrote in; empty when there is no definition to name
+      suggestedName: { type: 'string' }
     }
   }
 }
@@ -93,6 +95,7 @@ function systemPrompt (language) {
     'Answer:',
     `- If the whole request fits the language: "outcome": "${OUTCOME_DEFINITION}", "definition": the definition, "unmet": [].`,
     `- If any part of it does not fit: "outcome": "${OUTCOME_OUT_OF_LANGUAGE}", "definition": null, and in "unmet" one short sentence for each thing asked that the language cannot say. Do not write a definition that quietly leaves a part out, and never stand a different signal in for one the app does not have.`,
+    '- "suggestedName": a short name for the rule (two to five words, no quotes, no "version"), in the language he wrote in, such as "My ranking, then Spotify". Write "" when "outcome" is "out_of_language".',
     '- "explanation": two or three short plain sentences, in the language he wrote in, with no code and no field names of the language: what the order does, key by key, or what is missing and what he could ask instead. Name the signals in his words ("the place in the acclaim ranking"), not by their identifiers.'
   ].join('\n')
 }
@@ -117,7 +120,7 @@ function buildDraftRequest ({ message, draft, model, language }) {
 
 const isMap = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
 
-/** What the model wrote, as a map with the four fields, or null. Whether the definition is one is NOT judged here. */
+/** What the model wrote, as a map with the four fields (`suggestedName` may be missing: the service reads it), or null. Whether the definition is one is NOT judged here. */
 function answerOf (text) {
   let answer
   try { answer = JSON.parse(text) } catch { return null }
@@ -140,7 +143,7 @@ function createClaudeSourceDrafter ({ env = process.env, sdk, logger = console, 
 
   /**
    * @param {{ message: string, draft?: Object|null, language: Object }} ask - already validated (rankingSourceDraftService.js)
-   * @returns {Promise<{ ok: true, answer: { outcome: string, definition: *, explanation: string, unmet: Array } } | Object>}
+   * @returns {Promise<{ ok: true, answer: { outcome: string, definition: *, explanation: string, unmet: Array, suggestedName: string } } | Object>}
    */
   async function draft ({ message, draft: current = null, language }) {
     const asked = await claude.ask(() => buildDraftRequest({ message, draft: current, model: env.RANKING_DRAFT_MODEL || DEFAULT_MODEL, language }))

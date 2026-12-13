@@ -6,6 +6,7 @@
  * conversation writes the same source again, its version one up.
  */
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { getLocale } from '../../i18n/t.js'
 import type { DraftAnswer, DraftAsk, FailedReason, Fault, RefusedFrom, RefusedWhy } from './sourceDraft'
 import type { SourceDefinition, SourceStrategy } from './sourceModel'
 import type { OwnSource, SourcesRead, SourcesStore } from './sourcesStore'
@@ -25,7 +26,7 @@ export type ChatFailure = FailedReason | 'preview'
 
 export type ChatItem =
     | { k: 'me'; text: string }
-    | { k: 'rule'; v: number; definition: SourceDefinition; explanation: string }
+    | { k: 'rule'; v: number; definition: SourceDefinition; explanation: string; name: string }
     | { k: 'refused'; why: RefusedWhy; from: RefusedFrom; errors: Fault[]; unmet: string[]; explanation: string }
     | { k: 'failed'; reason: ChatFailure; message: string }
     | { k: 'saved'; name: string; v: number; at: number }
@@ -44,6 +45,8 @@ export interface Chat {
     before: Version | null
     take: number
     name: { pt: string; en: string }
+    /** The name the AI last suggested, which the name field still holds if the owner did not touch it. */
+    suggested: string
     save: SaveStep
     /** The source this conversation saved, and at which version of the conversation. */
     saved: { source: OwnSource; v: number } | null
@@ -68,12 +71,24 @@ export interface OwnSources {
     restart: () => void
 }
 
-const EMPTY: Chat = { items: [], versions: [], busy: false, current: null, before: null, take: 3, name: { pt: '', en: '' }, save: 'idle', saved: null, askingRestart: false }
+const EMPTY: Chat = { items: [], versions: [], busy: false, current: null, before: null, take: 3, name: { pt: '', en: '' }, suggested: '', save: 'idle', saved: null, askingRestart: false }
 
 const isRefusedByRules = (error: unknown): boolean => /permission|insufficient/i.test(String((error as { code?: unknown } | null)?.code ?? (error as Error | null)?.message ?? ''))
 
 /** The chat with one more version: the new one is the current, the one that was is the one before. */
 const withVersion = (chat: Chat, version: Version, items: ChatItem[]): Chat => ({ ...chat, items, versions: [...chat.versions, version], current: version, before: chat.current, busy: false, save: 'idle' })
+
+/**
+ * The name field the AI's suggestion goes to: the one of the language the site speaks (he wrote in it), only while it is empty or
+ * still holds the earlier suggestion - what he typed is never overwritten. The other field is his.
+ */
+function prefilled(chat: Chat, suggestion: string): Pick<Chat, 'name' | 'suggested'> {
+    if (!suggestion) return { name: chat.name, suggested: chat.suggested }
+    const field = getLocale() === 'en' ? 'en' : 'pt'
+    const held = chat.name[field].trim()
+    if (held !== '' && held !== chat.suggested) return { name: chat.name, suggested: chat.suggested }
+    return { name: { ...chat.name, [field]: suggestion }, suggested: suggestion }
+}
 
 export function useSources(deps: SourcesDeps): OwnSources {
     const [read, setRead] = useState<SourcesRead | null>(null)
@@ -103,7 +118,7 @@ export function useSources(deps: SourcesDeps): OwnSources {
             const made = await strategy(answer.definition)
             if (turn !== talk.current) return
             const v = live.current.versions.length + 1
-            setChat((was) => withVersion(was, { v, definition: answer.definition, strategy: made }, [...was.items, { k: 'rule', v, definition: answer.definition, explanation: answer.explanation }]))
+            setChat((was) => ({ ...withVersion(was, { v, definition: answer.definition, strategy: made }, [...was.items, { k: 'rule', v, definition: answer.definition, explanation: answer.explanation, name: answer.name }]), ...prefilled(was, answer.name) }))
         } catch {
             if (turn === talk.current) setChat((was) => ({ ...was, busy: false, items: [...was.items, { k: 'failed', reason: 'preview', message }] }))
         }
@@ -132,8 +147,8 @@ export function useSources(deps: SourcesDeps): OwnSources {
         const earlier = live.current.versions.find((version) => version.v === v)
         if (!earlier || live.current.busy) return
         const next = live.current.versions.length + 1
-        const explanation = (live.current.items.find((item) => item.k === 'rule' && item.v === v) as { explanation?: string } | undefined)?.explanation ?? ''
-        setChat((was) => withVersion(was, { ...earlier, v: next }, [...was.items, { k: 'rule', v: next, definition: earlier.definition, explanation }]))
+        const before = live.current.items.find((item) => item.k === 'rule' && item.v === v) as { explanation?: string; name?: string } | undefined
+        setChat((was) => withVersion(was, { ...earlier, v: next }, [...was.items, { k: 'rule', v: next, definition: earlier.definition, explanation: before?.explanation ?? '', name: before?.name ?? '' }]))
     }, [])
 
     const saveSource = useCallback(() => {

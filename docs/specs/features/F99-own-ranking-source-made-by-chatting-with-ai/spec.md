@@ -1,6 +1,8 @@
 ---
 status: In Progress
-lane: standard
+lane: fast
+complexity: 2
+criticality: 1
 solution_type: feature
 imports: ["[[S-81-create-a-ranking-source-by-chatting-with-ai]]"]
 planned_for: "[[ROADMAP#^REL-41]]"

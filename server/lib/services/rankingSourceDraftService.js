@@ -9,7 +9,7 @@
  *            asked, and only the validated copy travels
  *
  * The answer is always judged by the one validator of the language (shared/content/rankingSource.js):
- *   success({ status: 'drafted', definition, explanation, reads, waitsFor })
+ *   success({ status: 'drafted', definition, explanation, suggestedName, reads, waitsFor })
  *       definition  as the validator wrote it (every default written)
  *       explanation what the order does, in plain words (the model's)
  *       reads       the signals it reads; waitsFor: the enrichments whoever generates must wait for
@@ -29,6 +29,8 @@ const MAX_MESSAGE_CHARS = 2000
 // A definition at the limits of the language is under 1000 characters: more than this is not one
 const MAX_DRAFT_CHARS = 4000
 const MAX_EXPLANATION_CHARS = 1000
+// The fields of a name in the Painel hold 80 characters
+const MAX_NAME_CHARS = 80
 const MAX_UNMET = 6
 const MAX_UNMET_CHARS = 300
 
@@ -71,6 +73,8 @@ function refusalOf (body) {
 }
 
 const cut = (text, max) => String(text).trim().slice(0, max)
+/** The name the model suggests: text cut to the size of the field, or '' (an answer may lack it). */
+const nameOf = (answer) => (typeof answer.suggestedName === 'string' ? cut(answer.suggestedName, MAX_NAME_CHARS) : '')
 
 /**
  * @param {Object} deps
@@ -122,6 +126,7 @@ function createRankingSourceDraftService ({ drafter, loadLanguage }) {
       status: 'drafted',
       definition: judged.definition,
       explanation,
+      suggestedName: nameOf(answer),
       reads: language.signalsReadBy(judged.definition),
       waitsFor: language.enrichmentSourcesOf(judged.definition)
     })
@@ -130,4 +135,4 @@ function createRankingSourceDraftService ({ drafter, loadLanguage }) {
   return { draft }
 }
 
-module.exports = { createRankingSourceDraftService, MAX_MESSAGE_CHARS, MAX_DRAFT_CHARS, MAX_EXPLANATION_CHARS, MAX_UNMET, REASONS, WHY }
+module.exports = { createRankingSourceDraftService, MAX_MESSAGE_CHARS, MAX_DRAFT_CHARS, MAX_EXPLANATION_CHARS, MAX_NAME_CHARS, MAX_UNMET, REASONS, WHY }
