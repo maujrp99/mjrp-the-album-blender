@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 22:59] step — F99: the unavailable own-source warning shows by the chosen recipe card (UAT-341)
+
+Branch: fix/f99-own-source-small-fixes
+
+O aviso sai junto dos cartões de receita (passo 2), não na área de resultados.
+
 ## [2026-12-12 22:59] step — F99: on the phone the own-source screen hides the section header (UAT-340)
 
 Branch: fix/f99-own-source-small-fixes

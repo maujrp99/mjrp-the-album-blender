@@ -193,6 +193,9 @@ function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series
             <div id="blend-recipe-cards">
                 <RecipeCards recipes={recipes} selectedId={recipeId} onSelect={onSelect} />
             </div>
+            {recipes.find(candidate => candidate.id === recipeId)?.unavailable ? (
+                <p role="alert" data-own-source-unavailable className="mt-4 flex items-center gap-2 text-red-400 font-semibold"><Icon name="AlertCircle" className="w-5 h-5 shrink-0" />{t('blend.sourceUnavailable')}</p>
+            ) : null}
         </section>
     )
 }
@@ -419,8 +422,7 @@ export function Blend({ visit, catalog = siteCatalog }: Props) {
         const start = recipes.find(candidate => candidate.id === next.id)?.start
         if (start && Object.keys(start).length) setChoices(now => ({ ...now, ...start }))
         startOver()
-        // F99: a recipe whose own ranking source this visit could not read says so at once, and is never generated with another order
-        if (recipes.find(candidate => candidate.id === next.id)?.unavailable) setResults({ kind: 'error', message: t('blend.sourceUnavailable') })
+        // F99: a recipe whose own ranking source this visit could not read says so at once (by its card, in step 2), and is never generated with another order
     }
     const change = (next: Choices) => { setChoices(next); drawnAnew() }
 

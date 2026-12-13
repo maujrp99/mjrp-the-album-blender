@@ -122,4 +122,15 @@ describe('the Blend screen with the recipes the owner configured (F102)', () => 
         expect(asked()).not.toHaveProperty('adjustableTake')
         expect(asked()).not.toHaveProperty('adjustableSource')
     })
+
+    it('UAT-341: choosing a recipe whose own source cannot be read says so by the cards, not in the results area below', async () => {
+        await open({ 'deep-cuts': entryOf({ shown: ['skip'], definition: { source: 'own:gone', direction: 'top', skip: 0, take: 3 } }) })
+        await click('[data-recipe-id="deep-cuts"]')
+        const note = $('#blend-recipe-cards [data-own-source-unavailable], [data-own-source-unavailable]')!
+        expect(note.textContent).toContain('could not be read now')
+        expect(note.closest('section')).toBe($('#blend-recipe-cards')!.closest('section'))
+        expect($('#blend-results')!.textContent).toBe('')
+        await click('[data-recipe-id="top-n-popular"]')
+        expect($('[data-own-source-unavailable]')).toBeNull()
+    })
 })
