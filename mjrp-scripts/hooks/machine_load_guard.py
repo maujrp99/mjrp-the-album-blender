@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
-"""machine_load_guard.py - the PreToolUse(Bash) hook behind «uma suíte pesada por vez» (F293, S-245, orchestrator rule 44).
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+"""machine_load_guard.py - the PreToolUse(Bash) hook behind the heavy-suite queue (one per project, N on the machine) (F293, S-245, orchestrator rule 44).
 
 It refuses (exit 2, one line on stderr that goes back to the agent) a simple command that is a heavy suite - the full doctor, the whole
 pytest battery, the whole front suite (`machine_load.heavy_label`) - when it is not already under `machine_load.py run`. The line gives the
 wrapped command to run instead and says who holds the machine now. A narrow run (one test file, `-k`) and every other command pass.
-A failure of the guard itself passes (exit 0) and says so on stderr: the semaphore inside the doctor still holds the line.
+The line says who runs in THIS project (cwd). A failure of the guard itself passes (exit 0) and says so on stderr: the queue inside the doctor still holds the line.
 """
 import json
+import os
 import re
 import sys
 
@@ -43,9 +44,9 @@ def judge(command):
             continue
         label = ml.heavy_label(argv)
         if label:
-            h = ml.holder()
-            now = f" Agora roda {ml.describe(h)}." if h else " A máquina está livre agora."
-            return (f"machine-load-guard: «{label}» é suíte pesada e a máquina roda uma por vez (regra 44).{now} "
+            h = ml.holder(os.getcwd())
+            now = f" Agora roda neste projeto {ml.describe(h)}." if h else " Este projeto não tem bateria rodando agora."
+            return (f"machine-load-guard: «{label}» é suíte pesada: uma por projeto e no máximo {ml.slots()} na máquina (regra 44).{now} "
                     f"Rode na fila: {ml.wrap(command, label)}")
     return None
 

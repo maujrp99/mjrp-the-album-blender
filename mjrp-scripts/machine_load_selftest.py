@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
-"""machine_load_selftest.py - proves the one-heavy-suite-at-a-time semaphore (machine_load.py, hooks/machine_load_guard.py, the doctor's turn; F293).
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+"""machine_load_selftest.py - proves the heavy-suite queue: one battery per project, a ceiling of N on the machine (machine_load.py, hooks/machine_load_guard.py, the doctor's turn; F293, F407).
 
 Incident behind it (2026-11-18): 40+ doctors ran together and the load went past 50. Each case fails if the trava is removed: the second
 holder must wait and say who runs and for how long; a dead owner must be retaken; the guard must refuse a bare full suite and pass a narrow
@@ -101,7 +101,9 @@ with tempfile.TemporaryDirectory() as tmp:
     fd4 = ml.acquire("doctor", "x", wait=1)
     r = subprocess.run([sys.executable, str(HERE / "machine_load.py"), "run", "--wait", "1", "--", sys.executable, "-c", "print('ran')"],
                        capture_output=True, text=True)
-    case("`run` com a máquina ocupada não roda o comando e sai 75", r.returncode == 75 and "ran" not in r.stdout, r)
+    case("`run` com o projeto ocupado não roda o comando e sai 75", r.returncode == 75 and "ran" not in r.stdout, r)
+    ml.release(fd4)
+    fd4 = ml.acquire("doctor", "x", wait=1, project=tmp)    # the doctor below checks `tmp`: that is the project it queues on
 
     # the doctor queues behind the holder (it takes the turn before it runs)
     d = subprocess.Popen([sys.executable, str(HERE / "doctor.py"), tmp], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
@@ -115,6 +117,90 @@ with tempfile.TemporaryDirectory() as tmp:
         d.kill()
         err = "(não terminou)"
     case("o doctor espera a vez com a máquina ocupada e roda quando ela libera", waiting and "fila: doctor" in err, (waiting, err[-200:]))
+
+# F407 (UAT-723): one battery per project, a ceiling of N on the machine; a project does not block another
+def git(*a, cwd):
+    subprocess.run(["git", *a], cwd=cwd, check=True, capture_output=True)
+
+
+with tempfile.TemporaryDirectory() as tmp2:
+    os.environ["MJRP_MACHINE_HOME"] = str(Path(tmp2) / "home")
+    os.environ["MJRP_HEAVY_SLOTS"] = "2"
+    repos = {}
+    for n in ("a", "b", "c"):
+        repos[n] = Path(tmp2).resolve() / n
+        repos[n].mkdir()
+        git("init", "-q", cwd=repos[n])
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "i", cwd=repos[n])
+    wt = Path(tmp2).resolve() / "a-wt"
+    git("worktree", "add", "-q", "-b", "side", str(wt), cwd=repos["a"])
+    sub = repos["a"] / "deep"
+    sub.mkdir()
+    case("o worktree e uma subpasta contam como o MESMO projeto", ml.project_key(wt) == ml.project_key(repos["a"]) == ml.project_key(sub)
+         and ml.project_key(repos["a"]) != ml.project_key(repos["b"]))
+    case("fora de qualquer repositório é o projeto «sem-projeto»", ml.project_key(Path(tmp2).resolve().parent)[0] == ml.NO_PROJECT)
+
+    ta = ml.acquire("doctor", "a", wait=1, project=repos["a"])
+    t0 = time.monotonic()
+    tb = ml.acquire("pytest", "b", wait=1, project=repos["b"])
+    case("dois projetos rodam juntos, sem esperar", ta is not None and tb is not None and time.monotonic() - t0 < 0.8)
+    case("status mostra os dois projetos rodando", sum("roda:" in l for l in ml.status_lines()[0]) == 2 and ml.slots_in_use() == 2, ml.status_lines())
+    out = io.StringIO()
+    case("o mesmo projeto espera (e pelo worktree também)", ml.acquire("x", "x", wait=1.5, out=out, project=repos["a"]) is None
+         and ml.acquire("y", "y", wait=1.5, project=wt) is None)
+    case("a espera diz que é o projeto que está ocupado", "vaga deste projeto" in out.getvalue(), out.getvalue())
+    # ceiling full (2 of 2): a third project holds the project lock but waits for a machine slot
+    waiter = subprocess.Popen([sys.executable, "-c", "import sys;sys.path.insert(0,%r);import machine_load as m;t=m.acquire('c1','x',wait=60,project=%r);"
+                               "print('got',flush=True);m.release(t)" % (str(HERE), str(repos["c"]))], stdout=subprocess.PIPE, text=True, env=dict(os.environ))
+    time.sleep(2.5)
+    case("com o teto cheio o terceiro projeto espera", waiter.poll() is None and ml.slots_in_use() == 2)
+    case("status diz que espera pelo teto da máquina", any("espera uma vaga da máquina" in l for l in ml.status_lines()[0]), ml.status_lines())
+    ml.release(ta)
+    waiter.stdout.readline()
+    waiter.wait(timeout=30)
+    case("liberada uma vaga da máquina, o terceiro roda", waiter.returncode == 0)
+    ml.release(tb)
+
+    # a waiter for a BUSY project must not take a machine slot (fairness): A runs, a second A waits; B and C then fill the 2 slots? no: only A's slot is used
+    ta = ml.acquire("a1", "x", wait=1, project=repos["a"])
+    w2 = subprocess.Popen([sys.executable, "-c", "import sys;sys.path.insert(0,%r);import machine_load as m;t=m.acquire('a2','x',wait=60,project=%r);"
+                           "print('got',flush=True);m.release(t)" % (str(HERE), str(repos["a"]))], stdout=subprocess.PIPE, text=True, env=dict(os.environ))
+    time.sleep(1.5)
+    case("quem espera um projeto ocupado não ocupa vaga da máquina", w2.poll() is None and ml.slots_in_use() == 1, ml.slots_in_use())
+    tb = ml.acquire("b1", "x", wait=1, project=repos["b"])
+    case("então o outro projeto ainda acha vaga", tb is not None)
+    ml.release(tb)
+    ml.release(ta)
+    w2.stdout.readline()
+    w2.wait(timeout=30)
+    case("liberado o projeto, o segundo dele roda", w2.returncode == 0)
+
+    # a dead owner frees BOTH locks (project and slot): SIGKILL, no cleanup runs
+    os.environ["MJRP_HEAVY_SLOTS"] = "1"
+    code = ("import sys,time;sys.path.insert(0,%r);import machine_load as m;t=m.acquire('d','x',wait=1,project=%r);print('held',flush=True);time.sleep(60)"
+            % (str(HERE), str(repos["a"])))
+    pd = subprocess.Popen([sys.executable, "-c", code], stdout=subprocess.PIPE, text=True, env=dict(os.environ))
+    pd.stdout.readline()
+    case("dono vivo segura o projeto e a única vaga", ml.slots_in_use() == 1 and ml.holder(repos["a"]) is not None)
+    os.kill(pd.pid, signal.SIGKILL)
+    pd.wait()
+    case("o dono morto libera as duas travas", ml.slots_in_use() == 0 and ml.holder() is None)
+    t_other = ml.acquire("z", "x", wait=2, project=repos["b"])
+    t_same = ml.acquire("z", "x", wait=2, project=repos["a"]) if t_other is None else None
+    case("e outro projeto e o mesmo projeto voltam a pegar a vez", t_other is not None or t_same is not None)
+    ml.release(t_other)
+    os.environ.pop("MJRP_HEAVY_SLOTS", None)
+
+    # the child of a holder passes, whatever its project
+    ta = ml.acquire("a1", "x", wait=1, project=repos["a"])
+    os.environ["MJRP_HEAVY_HELD"] = str(os.getpid())
+    with ml.heavy("filho", "x", wait=1, project=repos["a"]):
+        pass
+    os.environ.pop("MJRP_HEAVY_HELD", None)
+    case("o filho de um dono não entra na fila de novo (MJRP_HEAVY_HELD)", True)
+    ml.release(ta)
+os.environ["MJRP_MACHINE_HOME"] = tmp_home_guard = tempfile.mkdtemp(prefix="machine-load-selftest-late-")
+os.environ.pop("MJRP_HEAVY_SLOTS", None)
 
 # the reader: which commands are a heavy suite
 hl = ml.heavy_label
@@ -195,6 +281,7 @@ case("o guarda deixa o ls passar", guard("ls -la").returncode == 0)
 
 import shutil
 shutil.rmtree(GUARD_HOME, ignore_errors=True)
+shutil.rmtree(tmp_home_guard, ignore_errors=True)
 
 if failures:
     print("machine_load_selftest: FALHOU — " + "; ".join(failures))

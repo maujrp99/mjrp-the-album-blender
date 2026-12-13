@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 doctor.py - the computational sensor of the harness.
 
@@ -249,7 +249,7 @@ def main():
         sys.exit(2)
 
     t0 = time.time()
-    try:   # F293 (regra 44): one heavy suite at a time on the machine; the turn is taken before the run, and a child inherits it
+    try:   # F293/F407 (regra 44): one heavy suite per project, N on the machine; the turn is taken before the run, and a child inherits it
         import machine_load
     except ImportError:
         machine_load = None
@@ -257,7 +257,7 @@ def main():
         rep, code = run(root, a.skip_sensors)
     else:
         try:
-            turn = machine_load.heavy("doctor", f"doctor.py {root.name}")
+            turn = machine_load.heavy("doctor", f"doctor.py {root.name}", project=root)
             turn.__enter__()
         except TimeoutError as exc:
             print(f"doctor: {exc}: não rodou (exit 2)", file=sys.stderr)

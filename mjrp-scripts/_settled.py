@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _settled.py - what is closed stays closed: a rule holds only for what is born or changes after it reached the project (F401, UAT-714).
 
@@ -19,7 +19,7 @@ ONE rule, shared by the sensors that judge per artifact:
   - the CLOSING DATE of an artifact: a feature (`closings`): the day its spec.md reached its current Done/Accepted status (the git history of
     the status line; an edit that keeps the status does not reopen it, a reopening does); a report or any dated file (`born_on`): the date at
     the head of its name, else its first commit. An artifact git does not know (new, uncommitted) has no closing date: it is judged.
-  - an artifact CLOSED BEFORE the cutoff is skipped and COUNTED (`Ledger`): the sensor prints one line `[já foi] ...` with the count, and
+  - an artifact CLOSED ON OR BEFORE the cutoff DAY (the day the rule arrived counts as «já foi»; days in America/Sao_Paulo) is skipped and COUNTED (`Ledger`): the sensor prints one line `[já foi] ...` with the count, and
     `conformance_check.py --check-note` repeats it - visible, never silent.
   - `changed_since`: the files of a set of globs born or changed after a date (git, plus what is uncommitted) - for an item judged per project
     (a wireframe, an approved visual reference, an architecture critique): with nothing changed since the cutoff, the item has nothing new
@@ -32,7 +32,8 @@ Stdlib only; travels to every child with the kernel (a support module: leading u
 import fnmatch
 import json
 import re
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from pathlib import Path
 
 import _fm
@@ -53,11 +54,28 @@ class Unreadable(Exception):
     """The date a rule needs could not be read: «não avaliável», never a pass."""
 
 
+TZ_NAME = "America/Sao_Paulo"   # the calendar day of every date this module compares (F405: «o dia», never the instant)
+_GIT_DAY = ("--date=format-local:%Y-%m-%d", "%cd")
+_GIT_ENV = {"TZ": TZ_NAME}
+
+
 def _as_date(v):
+    """A calendar day. A timestamp with an offset or `Z` is converted to the day in America/Sao_Paulo; a plain date or a naive timestamp
+    keeps the day written."""
+    if isinstance(v, datetime):
+        v = v.isoformat()
     if isinstance(v, date):
         return v
+    text = str(v).strip()
+    if len(text) > 10 and re.search(r"(Z|[+-]\d{2}:?\d{2})$", text):
+        try:
+            dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+            if dt.tzinfo is not None:
+                return dt.astimezone(ZoneInfo(TZ_NAME)).date()
+        except (ValueError, ZoneInfoNotFoundError):
+            pass
     try:
-        return date.fromisoformat(str(v).strip()[:10])
+        return date.fromisoformat(text[:10])
     except ValueError:
         return None
 
@@ -93,7 +111,7 @@ def _first_commit(root, path):
         # `--follow` loses such a file, so it is only the second try, for a renamed one)
         days = []
         for extra in ((), ("--follow",)):
-            r = _git.run(root, "log", *extra, "--format=%cs", "--", str(path))
+            r = _git.run(root, "log", *extra, _GIT_DAY[0], f"--format={_GIT_DAY[1]}", "--", str(path), env=_GIT_ENV)
             days = r.out.split() if r.code == 0 else []
             if days:
                 break
@@ -148,11 +166,11 @@ def _status(text):
 
 def _status_events(root, rel, follow=False):
     """[(day, path relative to root, status written)] of the commits that changed a `status:` line under `rel`, newest first."""
-    args = ["log", "--relative", "-p", "-U0", "--no-color", "--no-ext-diff", f"--format={_COMMIT}%cs", "-G^status:"]
+    args = ["log", "--relative", "-p", "-U0", "--no-color", "--no-ext-diff", _GIT_DAY[0], f"--format={_COMMIT}{_GIT_DAY[1]}", "-G^status:"]
     if follow:
         args.append("--follow")
     try:
-        r = _git.run(root, *args, "--", str(rel))
+        r = _git.run(root, *args, "--", str(rel), env=_GIT_ENV)
     except _git.GitError as e:
         raise Unreadable(f"o git não respondeu ({e})")
     events, day, path = [], None, None
@@ -247,11 +265,16 @@ class Ledger:
             self._cutoff = rule_cutoff(self.root, self.item, self.version, cfg=self.cfg)
         return self._cutoff
 
+    def is_settled(self, closed_on):
+        """The bare comparison, uncounted: closed on or before the cutoff day."""
+        return _as_date(closed_on) <= self.cutoff
+
     def settled(self, closed_on, what):
-        """True (and counted) when `closed_on` is before the cutoff; an artifact with no closing date is judged."""
+        """True (and counted) when `closed_on` is on or before the cutoff DAY (the day the rule arrived counts as «já foi»; F405, UAT-721);
+        an artifact with no closing date is judged. Days, never instants."""
         if closed_on is None:
             return False
-        if closed_on < self.cutoff:
+        if self.is_settled(closed_on):
             self.skipped.append(what)
             return True
         return False
@@ -262,5 +285,5 @@ class Ledger:
             return None
         shown = ", ".join(self.skipped[:5]) + (f" e mais {len(self.skipped) - 5}" if len(self.skipped) > 5 else "")
         rule = f"{self.item}@{self.version or 1}"
-        return (f"{MARK} {len(self.skipped)} {kind} fechado(s) antes de {self.cutoff.isoformat()} (o dia em que a regra de {rule} chegou ao "
+        return (f"{MARK} {len(self.skipped)} {kind} fechado(s) até {self.cutoff.isoformat()} (o dia em que a regra de {rule} chegou ao "
                 f"projeto) não julgado(s): o que já foi já foi ({shown})")

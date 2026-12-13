@@ -4,7 +4,7 @@ item: data-model
 from: 1
 to: 2
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0054 · data-model@1 → data-model@2
 
 ## Por que

@@ -7,7 +7,7 @@ status: vivo
 atualizado: 2026-12-12
 fontes: []
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 
@@ -106,17 +106,22 @@ fica como está e nunca é erro nem lacuna.
   referência visual, crítica de arquitetura), se algum arquivo dos globs dele (`settled_unless_changed`) nasceu ou mudou depois do corte.
 - **O fechado antes do corte é pulado e contado:** o sensor imprime uma linha `[já foi] <n> ...` e o `--check-note` a repete — visível,
   nunca calado. O artefato que o git não conhece (novo, sem commit) é julgado.
+- **O dia da chegada também é «já foi»:** o corte conta por dia de calendário em America/Sao_Paulo, e o que fechou no próprio dia em que a regra chegou ao projeto, ou antes, não se julga; só o fechado depois desse dia (F405, UAT-721).
 - **«Não avaliável» nunca é aprovação:** o dia que não se lê (sem carimbo, sem nota no git, sem `since`; git que não responde) é exit 2.
 - **Uma regra só, no `mjrp-scripts/_settled.py`:** `rule_cutoff`, `closings`, `born_on`, `changed_since` e o `Ledger` que conta. Os
   sensores que julgam por artefato o usam — `record_shapes_check`, `sdd_shape_check`, `report_types_check` (e a cláusula de nome com
   `settled_item`), `evidence_folder_check`, `pdlc_vocabulary_check`, `requirements_graph_check`, `test_coverage_check` (a suíte parada
   desde o corte: as lacunas viram aviso sem prazo até a próxima mudança) — e o `conformance_check` (os itens `wireframes`,
-  `visual-sensor` e `arch-critique`). O `board_states_check` dá como nota a spec já fechada na `main` sem passagem gravada; o doctor
+  `visual-sensor` e `arch-critique`). O `board_states_check` dá como nota a spec já fechada na `main` sem passagem gravada e a feature que o registro dá como «Pronto para UAT» (ou adiante) desde antes do corte, já no ar, com a spec ainda `In progress` ou em `Draft` (a que o gate do commit recusou marcar; o dia é o da passagem gravada pelo merge; depois do corte, a spec `Draft` ou `In progress` dada como pronta segue achado; F405, UAT-721) Também nota contada: o aceite assinado pelo MJRP (commit carimbado) gravado antes do corte sobre um estado sem caminho no grafo até ele — a passagem que falta é passado e não se grava com data antiga; depois do corte, ou sem assinatura, segue achado.; o doctor
   não pede sensores de lint, test e build a um acervo de conteúdo (`profile: content`).
 - **Regra nova que julga artefato** nasce usando o `_settled.py`, não uma constante de data própria (as velhas `SINCE`, `RULE_SINCE`,
   `SINCE_FEATURE` eram a data do harness, a mesma em todo filho).
 
 ## History
+- **2026-12-13 00:58** · o corte pulava só o fechado estritamente antes da data de chegada da regra, e a feature fechada no mesmo dia (F08, F09 e F10 do Planner) era julgada → o dia da chegada conta como «já foi», por dia de calendário em America/Sao_Paulo; só o fechado depois dele é julgado (F405, UAT-721)
+- **2026-12-12 23:26** · o aceite assinado pelo MJRP gravado sobre um estado sem caminho até «Aceito» (a passagem anterior nunca gravada) era sempre achado → antes do corte de `process-sensors@21` é nota contada, porque a passagem que falta é passado e o aceite dele já é a decisão; depois do corte, ou sem assinatura, segue achado (F405, UAT-721; caso F134 do Mauctus Sites)
+- **2026-12-12 22:53** · a spec em `Draft` dada como «Pronto para UAT» era sempre achado (a passagem seria do MJRP) → antes do corte de `process-sensors@21` é nota contada, como a `In progress`: a feature feita, mesclada e no ar desde antes, cuja spec o gate do commit recusou marcar (F405, UAT-721; MJRP: «a f91 do album blender está pronta»); depois do corte segue achado
+- **2026-12-12 22:49** · o `board_states_check` só pulava a spec já `Done`/`Accepted` sem passagem; a feature já no ar, dada como «Pronto para UAT» ou adiante no registro, com a spec ainda `In progress`, era achado e fechá-la pedia o trabalho retroativo → é nota contada (`[já foi]`) quando a passagem é anterior ao corte de `process-sensors@21`; depois do corte, e com a spec em `Draft`, segue achado (F405, UAT-721)
 - **2026-12-12 15:36** · **A auditoria de conteúdo roda uma única vez, por escolha do humano — `content-audit@14` (CM-0179; F398, UAT-711).** O MJRP: «nao é pra rodar todo conform, é pra rodar uma unica fez, se já rodou conform, nao tem que rodar, a nao ser que o humano peça explicitamente», e a regra geral «o que já foi já foi» (nada é retroativo: nota ou sensor vale só para o que nasce ou muda depois dela). O `content_audit_check.py` perde os dois pisos de data (`audit_before_note`, e o `judge_file_invalid` por data): o relatório que existe e passou vale para sempre, e refresh do kernel ou nota nova não o expira. `audit_row_missing` e `anchor_aging` viram só aviso: item novo do catálogo não reabre a auditoria feita; quem nunca rodou segue com `audit_missing`. A `mjrp-pdlc-bootstrap` (modo conform) deixa de rodar a auditoria sozinha: pergunta com AskUserQuestion se faz completa, parcial (quais itens) ou nenhuma, com «nenhuma» como padrão quando já rodou; sai também o veredito por nota aplicada (o check da nota basta). As notas de `content-audit` pendentes nos filhos fecham com o relatório que já existe. Esta decisão substitui, nesta página, as de 2026-10-18 00:05 («todo conform que traz notas pede auditoria nova») e 2026-10-17 23:33 («roda em todo filho»).
 - **2026-12-12 18:31** · A cor do projeto era exigência de conformidade (`project-palette@2`, aviso se faltasse `project_palette`) → é opcional: `project-palette@3` (CM-0191) aposenta o item (sem perfil, check que sempre passa); o filho sem cor não tem lacuna, aviso nem nota pendente, e nada a fazer; o doctor segue conferindo a forma de uma cor declarada e as skills `mjrp-defining-design-systems` e `mjrp-pdlc-bootstrap` só oferecem a pergunta (MJRP, 2026-12-12; F404, UAT-720). Um item aposentado fica no catálogo com `applies_to.profiles` vazio.
 - **2026-12-12 17:32** · o corte era o dia em que a versão corrente do item chegou ao projeto (cada subida isentava de novo tudo o que fechou antes) → é o dia da versão em que a exigência nasceu: `record-shapes@1`, `process-sensors@1`, `evidence-folder@2`, `report-names@2/3/4` por exigência, `@1` nos itens julgados por projeto (decisão do MJRP, «a segunda»; F401, UAT-714)

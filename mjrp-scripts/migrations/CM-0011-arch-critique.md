@@ -4,7 +4,7 @@ item: arch-critique
 from: 0
 to: 1
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0011 · arch-critique@0 → arch-critique@1
 
 ## Por que

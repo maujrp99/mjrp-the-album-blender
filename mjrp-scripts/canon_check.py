@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """canon_check.py - the design canon is applied while the screen is made, not caught afterwards by the critique.
 
 The incident (2026-12-07, mjrp-video-ccenter): the v6 prototype of the vccenter was approved and built with ten visual

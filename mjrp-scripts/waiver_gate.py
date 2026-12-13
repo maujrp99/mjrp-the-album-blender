@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 waiver_gate.py - what every Claude Code hook asks before it refuses (F385, CC-ADR-0070): a valid waiver of the MJRP, proven by his Touch ID,
 for THIS gate and THIS exact action. The action is the Bash command, or for another tool its input as canonical JSON (what

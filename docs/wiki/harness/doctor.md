@@ -6,7 +6,7 @@ tags: [harness, sensores, verificacao]
 status: em formação
 atualizado: 2026-11-30
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 O **doctor** é o sensor do harness: um script que lê a instância e devolve verde,
@@ -58,6 +58,7 @@ Erro (vermelho) nas letras C, I, F e A (I6 é a 12ª e última vaga de erro do t
 
 ## History
 
+- **2026-12-12 23:35** · a passada agendada media só o checkout principal do harness → nenhum agendamento roda a passada (o MJRP, 2026-12-12: de madrugada os agentes também trabalham): o botão «Rodar o sensor» do Control Center roda `daily_doctor.py run --all --force` (todos os projetos visíveis da lista, um por vez, pela fila da máquina; um que falha não impede os outros; código de saída 1 se algum não gravou) ou `run --project <id> --force` (um projeto) (F406, UAT-722); `run --root` segue medindo um projeto só
 - **2026-12-12 17:01** · o W11 conferia o inventário do protótipo e o catálogo cobrava linhas `UI-xx` → o inventário é opcional: sem a seção o W11 fica calado, com ela é só aviso, e nenhuma checagem reprova a falta dele; o que se cobra é o `info-arch.md` em dia (F400, UAT-713; o MJRP: «inventário é importante ter, deveria na verdade atualizar no info-arch.md, isso sim é crítico, a atualizacao do info-arch.md, nao precisa de um inventário, ali deve estar contido o necessário»)
 - **2026-12-12 17:24** · o A1 reprovava o contrato sem sensores em qualquer perfil → num acervo de conteúdo (`profile: content`) é nota: lint, test e build não se aplicam a conteúdo; e o `sdd_shape` pula a feature fechada antes do dia em que `record-shapes` chegou ao projeto (F401, UAT-714; [[conformance-notes|O que já foi já foi]])
 

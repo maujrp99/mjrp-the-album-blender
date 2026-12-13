@@ -1,4 +1,4 @@
-// cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+// cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 // The kit's contract with the projects that consume it — versioned (architecture audit of ADR-0017, 2026-10-12,
 // finding 7). The kit is vendored into a child that IMPORTS it (the Control Center's judge imports rules.mjs and
 // judge.mjs), so its surface is a contract like any other.

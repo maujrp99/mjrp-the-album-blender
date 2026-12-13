@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """requirements_graph_check.py -- checks the requirements graph of a project against its single declaration,
 requirements_graph_rules.json (S-63, kernel page requirements-graph).
 
@@ -1922,7 +1922,7 @@ class Graph:
                 # `target_exists` only for a task's `implements` (the record's own form); a broken edge to an epic or a release is never
                 # a retroactive demand and stays judged
                 own = r in self.SETTLED_RULES and (r != "target_exists" or "—implements→" in m)
-                if own and d in dirs and closed_on.get(d) and closed_on[d] < self.ledger.cutoff:
+                if own and d in dirs and closed_on.get(d) and self.ledger.is_settled(closed_on[d]):
                     if d not in seen:
                         seen.add(d)
                         self.ledger.skipped.append(d)

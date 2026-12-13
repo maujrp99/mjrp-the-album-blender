@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 board_states_check.py - the judge of the single graph of states and of the board's record (F275, UAT-592).
 
@@ -18,7 +18,13 @@ feature whose spec left `Draft` at `main` has no record (it started, or was deli
 What is closed stays closed (F401, UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): a feature whose spec at `main` is already
 `Done` or `Accepted` and whose passage the record never got (no record, or a record in another state) is a NOTE, printed and counted, never
 a finding: the sensor writes nothing by itself (an acceptance is the MJRP's stamp, and nobody forges it), and the closed spec stands. A spec
-`In progress` merged and live with no passage stays a finding. The wiki's drawings of the graph
+`In progress` merged and live with no passage stays a finding.
+The same for the delivered feature whose spec stayed `In progress` (F405, UAT-721): the record gives it as «Pronto para UAT» or further, the
+passage was written (by the merge) before the day `process-sensors@21` reached the project - a counted note (`[já foi]`), because moving the
+spec to `Done` asks for the retroactive work the rule forbids; the same for a spec left in `Draft` (the commit gate refused to mark it). After
+that day, a `Draft` or `In progress` spec given as ready, or a record with no passage at all, is still a finding.
+Also F405: an acceptance SIGNED by the MJRP (a stamped commit) written before that day over a state with no graph path to it is a counted
+note - the missing passage is past and cannot be dated back, and his acceptance is the decision; after that day, or unsigned, a finding. The wiki's drawings of the graph
 (`docs/wiki/graphs/`, where the repository has them) must be the ones `board_move.py graphs` writes.
 
 Exit 0 clean | 1 findings | 2 not evaluable (no graph, git did not answer). Stdlib only; prose in Portuguese.
@@ -35,6 +41,7 @@ import pathlib as _pl, sys as _sys  # noqa: E401
 _sys.path[:0] = [d for d in [str(_pl.Path(__file__).resolve().parent)] if d not in _sys.path]
 import _boot  # noqa: F401, E402
 import _fm  # noqa: E402
+import _settled  # noqa: E402
 import board_move as bm  # noqa: E402
 
 # mirror of the Control Center's itemboard/model.py CATEGORIES (the scripts cannot import the app, ADR-0015)
@@ -212,7 +219,7 @@ def stage_problems(rel, graph, lines, top="."):
     return out
 
 
-def record_problems(top, rel, graph, events):
+def record_problems(top, rel, graph, events, accept_ledger=None):
     """The findings of the record as it stands: each item's CURRENT passage is judged (a line later passages left behind is history,
     and a sensor that stays red over history no one can rewrite is a sensor nobody reads); a stamp is worth one passage."""
     out, previous, newest, uses = [], {}, {}, {}
@@ -238,6 +245,9 @@ def record_problems(top, rel, graph, events):
             out.append(f"{where}: a passagem diz que saiu de «{bm.label(graph, frm)}», e a linha anterior o deixou em "
                        f"«{bm.label(graph, before)}»")
         edge = bm.edge(graph, frm or graph["initial"], to)
+        if (accept_ledger is not None and actor == "signed" and to == "accepted" and (e.get("outside") or edge is None)
+                and accept_ledger.settled(_settled._as_date(e.get("at")), item)):
+            continue  # F405: the MJRP's signed acceptance, written before the rule; the missing passage is past and cannot be dated back
         if e.get("outside"):
             out.append(f"{where}: o MJRP decidiu «{bm.label(graph, to)}» com o item em «{bm.label(graph, frm)}»: a passagem antes "
                        f"desta não foi gravada (grave a que falta e a dele de novo, ou siga com a próxima passagem)")
@@ -270,10 +280,22 @@ def record_problems(top, rel, graph, events):
 
 
 CLOSED_SPEC = {"done", "accepted"}  # F401: a spec already closed at main whose passage was never recorded is a note, not a finding
+READY_OR_BEYOND = {"ready", "accepted", "closed"}  # F405: the states of a feature already delivered (merged); «Pronto para UAT» and after
+RULE_ITEM, RULE_VERSION = "process-sensors", 21    # the demand of «o que já foi já foi» was born in process-sensors@21 (F401)
 
 
-def feature_problems(top, rel, graph, recorded, notes=None):
-    """The findings of the features against the record. `notes` (a list) receives the closed specs with no recorded passage (F401)."""
+def entered_day(event):
+    """The day the record wrote the passage into the feature's current state (the merge train writes «Pronto para UAT» at the merge itself,
+    so it is the day the feature entered `main`); None for a migration `seed` line (it says when the record began, not when the work
+    landed) or an unreadable `at`."""
+    if not event or event.get("actor") == "seed":
+        return None
+    return _settled._as_date(event.get("at"))
+
+
+def feature_problems(top, rel, graph, recorded, notes=None, ledger=None):
+    """The findings of the features against the record. `notes` (a list) receives the closed specs with no recorded passage (F401);
+    `ledger` (a `_settled.Ledger`) counts the features delivered before the cutoff whose spec stayed `In progress` (F405, UAT-721)."""
     out = []
     notes = [] if notes is None else notes
     for fid, folder in sorted(bm.features_of(top, rel).items(), key=lambda kv: int(kv[0][1:])):
@@ -295,13 +317,17 @@ def feature_problems(top, rel, graph, recorded, notes=None):
         if status.casefold() in CLOSED_SPEC:
             notes.append(f"{rel}: {fid} está `{status}` na `main` e em «{bm.label(graph, state)}» no registro")
             continue
+        if (ledger is not None and status.casefold() in IN_FLIGHT_SPEC and state in READY_OR_BEYOND
+                and ledger.settled(entered_day(recorded.get(fid)), fid)):
+            continue  # F405: delivered before the rule reached the project; the spec stays as it was (no retroactive work)
         out.append(f"{rel}: {fid} está em «{bm.label(graph, state)}» no registro e `{status}` na `main` (o registro diz "
                    f"`{' ou '.join(spec_statuses(graph['states'][state]))}`): a passagem não foi gravada")
     return out
 
 
-def problems(root, graph_only=False, graph=None, notes=None):
-    """[finding] - empty when clean; raises bm.NotEvaluable. `notes` (a list) receives the F401 notes (closed specs, no passage)."""
+def problems(root, graph_only=False, graph=None, notes=None, ledger=None, accept_ledger=None):
+    """[finding] - empty when clean; raises bm.NotEvaluable. `notes` (a list) receives the F401 notes (closed specs, no passage);
+    `ledger` (a `_settled.Ledger`, see `new_ledger`) counts the F405 ones (delivered before the cutoff, spec still `In progress`)."""
     graph = graph or bm.load_graph()
     out = graph_problems(graph)
     if graph_only or out:
@@ -315,9 +341,14 @@ def problems(root, graph_only=False, graph=None, notes=None):
         if not path.exists():
             continue  # a project not migrated yet (`board_move.py seed`): nothing recorded to judge
         events = bm.read_events(path)
-        out += record_problems(top, rel, graph, events)
-        out += feature_problems(top, rel, graph, bm.current(events), notes)
+        out += record_problems(top, rel, graph, events, accept_ledger)
+        out += feature_problems(top, rel, graph, bm.current(events), notes, ledger)
     return out
+
+
+def new_ledger(root, cutoff=None):
+    """The ledger of F405: the cutoff is the day process-sensors@21 reached the project (read only when a feature asks for it)."""
+    return _settled.Ledger(bm.top_of(root), RULE_ITEM, RULE_VERSION, cutoff=cutoff)
 
 
 def main(argv=None):
@@ -326,15 +357,22 @@ def main(argv=None):
     ap.add_argument("--graph-only", action="store_true")
     args = ap.parse_args(argv)
     notes = []
+    ledger = accept_ledger = None
     try:
-        found = problems(args.root, args.graph_only, notes=notes)
-    except bm.NotEvaluable as exc:
+        ledger = None if args.graph_only else new_ledger(args.root)
+        accept_ledger = None if args.graph_only else new_ledger(args.root)
+        found = problems(args.root, args.graph_only, notes=notes, ledger=ledger, accept_ledger=accept_ledger)
+    except (bm.NotEvaluable, _settled.Unreadable) as exc:
         print(f"board_states_check: não avaliável: {exc}", file=sys.stderr)
         return 2
+    if ledger is not None and ledger.line("feature(s) já no ar com a spec em andamento"):
+        print(ledger.line("feature(s) já no ar com a spec em andamento"))
     if notes:
         shown = "; ".join(notes[:5]) + (f"; e mais {len(notes) - 5}" if len(notes) > 5 else "")
         print(f"[já foi] {len(notes)} feature(s) já fechada(s) na `main` cuja passagem nunca foi gravada no registro: nota, não achado — "
               f"o sensor não grava nada sozinho; o aceite é do MJRP ({shown})")
+    if accept_ledger is not None and accept_ledger.line("aceite(s) assinado(s) pelo MJRP sem a passagem anterior"):
+        print(accept_ledger.line("aceite(s) assinado(s) pelo MJRP sem a passagem anterior"))
     if not found:
         print("board_states_check: o grafo e o registro conferem")
         return 0

@@ -1,16 +1,25 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
-"""machine_load.py - one heavy suite at a time on the machine (F293, S-245, orchestrator rules 37 and 44).
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+"""machine_load.py - the heavy-suite queue: one battery per PROJECT, a ceiling of N on the machine (F293, F407; orchestrator rules 37 and 44).
 
-Incident (2026-11-18): more than 40 doctors ran together, the load went past 50 and the machine stopped answering; the rule «uma bateria
-por vez» lived only in the orchestrator's memory. This is the semaphore the doctor and the heavy test batteries take before they run.
+Incident (2026-11-18): more than 40 doctors ran together, the load went past 50 and the machine stopped answering. F293 answered with ONE
+global slot; on 2026-12-12 that slot held 14 jobs of different projects, and a child project's tests waited half an hour behind the
+harness doctor («um projeto sendo travado pelo outro», UAT-723, F407). The rule is now two locks, taken in this order:
 
-The lock is an `flock` on `<home>/heavy-suite.lock` held by the owner PROCESS: the kernel drops it when that process dies, so a dead owner is
-retaken by construction (no stale file to judge). The owner writes who it is (pid, label, command, start) to `heavy-suite.owner.json` so the
-waiting one can say «quem está rodando e há quanto tempo». `<home>` is `$MJRP_MACHINE_HOME`, else `~/.mjrp`.
+  1. the PROJECT lock (`heavy-project-<name>-<hash>.lock`): at most one heavy battery per project. The project is the git toplevel of the
+     command's cwd, and the worktrees of a repository count as the SAME project (the main checkout, found through the common git dir), so
+     a project's five worktrees never run five batteries; a path outside any repository is the single project «sem-projeto».
+  2. a MACHINE slot (`heavy-slot-<i>.lock`, i < N): at most N batteries on the whole machine, N = `MJRP_HEAVY_SLOTS`, default 3. Reasoning
+     for this Mac (15 cores, 24 GB): each battery is already capped to 2 workers at low priority (F323), so 3 batteries are ~6 busy
+     workers on 15 cores and the service answering the human keeps its cores; the incident was 40+ at once, not 3. The ceiling is what keeps it.
+A job waiting for its project NEVER holds a machine slot (it takes the project lock first, then a slot): a busy project cannot starve others.
+
+Every lock is an `flock` held by the owner PROCESS: the kernel drops both when it dies, so a dead owner is retaken by construction (no stale
+file to judge). The owner writes who it is (pid, label, command, start, project, slot) to `heavy-project-<key>.owner.json` so the waiting one
+can say «quem está rodando e há quanto tempo». `<home>` is `$MJRP_MACHINE_HOME`, else `~/.mjrp`.
 
     python3 mjrp-scripts/machine_load.py run [--label L] [--wait SECONDS] -- <command...>   waits its turn, runs, releases
-    python3 mjrp-scripts/machine_load.py status                                              who holds it now (exit 0 free, 1 held)
+    python3 mjrp-scripts/machine_load.py status                                              per project: who runs, who waits and why (exit 0 nobody runs, 1 someone does)
 
 A child of a holder inherits `MJRP_HEAVY_HELD=<owner pid>` and does not queue again (the doctor under `run`, a selftest under the doctor).
 Waiting has a ceiling (`--wait`, default 3600 s): past it the command is NOT run and the exit is 75 - «não conferido nunca é aprovação».
@@ -23,8 +32,10 @@ from __future__ import annotations
 
 import contextlib
 import fcntl
+import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -34,6 +45,9 @@ from pathlib import Path
 
 ENV_HELD = "MJRP_HEAVY_HELD"
 ENV_HOME = "MJRP_MACHINE_HOME"
+ENV_SLOTS = "MJRP_HEAVY_SLOTS"        # the machine ceiling N (F407)
+DEFAULT_SLOTS = 3
+NO_PROJECT = "sem-projeto"
 DEFAULT_WAIT = 3600
 POLL = 1.0
 REPORT_EVERY = 30
@@ -52,25 +66,96 @@ def _home() -> Path:
     return h
 
 
-def _owner_file() -> Path:
-    return _home() / "heavy-suite.owner.json"
+def slots() -> int:
+    """The machine ceiling N (`MJRP_HEAVY_SLOTS`, default 3; garbage or < 1 falls back to the default)."""
+    raw = str(os.environ.get(ENV_SLOTS, "")).strip()
+    return int(raw) if raw.isdigit() and int(raw) >= 1 else DEFAULT_SLOTS
 
 
-def holder() -> dict | None:
-    """The owner record while the lock is really held (the file alone proves nothing: a dead owner leaves it behind); None when free."""
-    fd = os.open(_home() / "heavy-suite.lock", os.O_RDWR | os.O_CREAT, 0o600)
+# ---- the project: the git toplevel, worktrees folded into the main checkout --------------------------------------------------------------
+
+def project_of(path=None) -> Path | None:
+    """The project root of `path` (default cwd): the main checkout of its repository, so every worktree maps to the same project; None
+    outside any repository. Reads the common git dir, which a worktree shares with the main checkout."""
+    p = Path(path) if path else Path.cwd()
+    while not p.exists() and p != p.parent:
+        p = p.parent
+    if p.is_file():
+        p = p.parent
+    try:
+        out = subprocess.run(["git", "-C", str(p), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                             capture_output=True, text=True, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    common = out.stdout.strip()
+    if out.returncode != 0 or not common:
+        return None
+    c = Path(common).resolve()
+    return c.parent if c.name == ".git" else c           # a bare repository is its own project
+
+
+def project_key(path=None) -> tuple[str, str]:
+    """(key for the lock file name, readable name) of the project of `path`."""
+    root = project_of(path)
+    if root is None:
+        return NO_PROJECT, NO_PROJECT
+    name = re.sub(r"[^A-Za-z0-9._-]+", "-", root.name)[:40] or "p"
+    return f"{name}-{hashlib.sha1(str(root).encode()).hexdigest()[:8]}", root.name
+
+
+def _project_lock(key: str) -> Path:
+    return _home() / f"heavy-project-{key}.lock"
+
+
+def _project_owner(key: str) -> Path:
+    return _home() / f"heavy-project-{key}.owner.json"
+
+
+def _slot_lock(i: int) -> Path:
+    return _home() / f"heavy-slot-{i}.lock"
+
+
+def _is_held(path: Path) -> bool:
+    """True when some live process holds the flock on `path` (the file alone proves nothing)."""
+    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o600)
     try:
         try:
             fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
-            try:
-                return json.loads(_owner_file().read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                return {"pid": None, "label": "?", "started": None, "cmd": "(dono sem registro)"}
+            return True
         fcntl.flock(fd, fcntl.LOCK_UN)
-        return None
+        return False
     finally:
         os.close(fd)
+
+
+def holders() -> list[dict]:
+    """The batteries holding a project lock right now, one record each (with `project`, `key`, `slot`: None while it still waits for a machine slot)."""
+    out = []
+    for f in sorted(_home().glob("heavy-project-*.lock")):
+        key = f.name[len("heavy-project-"):-len(".lock")]
+        if not _is_held(f):
+            continue
+        try:
+            rec = json.loads(_project_owner(key).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            rec = {"pid": None, "label": "?", "started": None, "cmd": "(dono sem registro)"}
+        rec.setdefault("key", key)
+        rec.setdefault("project", key)
+        rec.setdefault("slot", None)
+        out.append(rec)
+    return out
+
+
+def holder(project=None) -> dict | None:
+    """A battery that is RUNNING (holds a machine slot): the one of `project` when given, else any; None when none. The file alone proves nothing."""
+    key = project_key(project)[0] if project is not None else None
+    run = [h for h in holders() if h.get("slot") is not None and (key is None or h["key"] == key)]
+    return run[0] if run else None
+
+
+def slots_in_use() -> int:
+    return sum(_is_held(_slot_lock(i)) for i in range(slots()))
 
 
 def _queue_dir() -> Path:
@@ -80,8 +165,8 @@ def _queue_dir() -> Path:
 
 
 def queue() -> list[dict]:
-    """The waiting tickets in arrival order (one file per request: arrival time + pid). Each waiter holds an `flock` on its own ticket, so a
-    ticket nobody holds belongs to a dead process (pid reuse cannot fool it) and leaves by itself."""
+    """The waiting tickets in arrival order (one file per request: arrival time + pid + project). Each waiter holds an `flock` on its own
+    ticket, so a ticket nobody holds belongs to a dead process (pid reuse cannot fool it) and leaves by itself."""
     out = []
     for f in sorted(_queue_dir().glob("*.json")):
         try:
@@ -116,69 +201,121 @@ def _since(started) -> str:
 
 
 def describe(h: dict) -> str:
-    return f"{h.get('label', '?')} (pid {h.get('pid')}) rodando {_since(h.get('started'))}: {h.get('cmd', '')}".strip()
+    where = f" em {h['project_name']}" if h.get("project_name") else ""
+    return f"{h.get('label', '?')}{where} (pid {h.get('pid')}) rodando {_since(h.get('started'))}: {h.get('cmd', '')}".strip()
 
 
-def acquire(label: str, cmd: str = "", wait: float = DEFAULT_WAIT, out=None):
-    """Takes the lock, waiting its turn; returns the open fd, or None when `wait` seconds passed. Says who holds it every REPORT_EVERY s."""
+class Turn:
+    """What `acquire` hands out: the open project lock and machine slot, released together by `release`."""
+    def __init__(self, key, project_fd, slot, slot_fd):
+        self.key, self.project_fd, self.slot, self.slot_fd = key, project_fd, slot, slot_fd
+
+
+def _take_slot() -> tuple[int, int] | None:
+    """(slot index, open fd) of the first free machine slot, or None when the ceiling is reached."""
+    for i in range(slots()):
+        fd = os.open(_slot_lock(i), os.O_RDWR | os.O_CREAT, 0o600)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return i, fd
+        except OSError:
+            os.close(fd)
+    return None
+
+
+def _write_owner(key: str, rec: dict) -> None:
+    tmp = _project_owner(key).with_suffix(".tmp")
+    tmp.write_text(json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, _project_owner(key))
+
+
+def acquire(label: str, cmd: str = "", wait: float = DEFAULT_WAIT, out=None, project=None):
+    """Takes the turn - the project lock, then a machine slot - waiting its place; returns a `Turn`, or None when `wait` seconds passed. Says
+    why it waits (project busy, or the machine ceiling) every REPORT_EVERY s. `project` is any path inside the project (default: cwd)."""
     out = out or sys.stderr
-    fd = os.open(_home() / "heavy-suite.lock", os.O_RDWR | os.O_CREAT, 0o600)
+    key, pname = project_key(project)
+    pfd = os.open(_project_lock(key), os.O_RDWR | os.O_CREAT, 0o600)
     name = f"{time.time_ns():020d}-{os.getpid()}-{os.urandom(3).hex()}"
     tmp, ticket = _queue_dir() / (name + ".tmp"), _queue_dir() / (name + ".json")
     tfd = os.open(tmp, os.O_RDWR | os.O_CREAT, 0o600)
     fcntl.flock(tfd, fcntl.LOCK_EX)                      # held while waiting: this is the «alive» mark
-    os.write(tfd, (json.dumps({"pid": os.getpid(), "label": label, "cmd": cmd[:300],
+    os.write(tfd, (json.dumps({"pid": os.getpid(), "label": label, "cmd": cmd[:300], "key": key, "project": pname,
                                "arrived": datetime.now(timezone.utc).isoformat(timespec="seconds")}) + "\n").encode())
     os.replace(tmp, ticket)                              # appears whole, never half written
-    deadline, last = time.monotonic() + wait, 0.0
+    deadline, last, have_project, taken = time.monotonic() + wait, 0.0, False, None
     try:
         while True:
-            q = queue()
-            first = bool(q) and q[0]["_file"] == ticket
-            if first or not any(t["_file"] == ticket for t in q):   # only the first alive ticket tries the lock (arrival order)
-                try:
-                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            if not have_project:
+                q = [t for t in queue() if t.get("key", key) == key]
+                first = bool(q) and q[0]["_file"] == ticket
+                if first or not any(t["_file"] == ticket for t in q):   # only the first alive ticket OF THIS PROJECT tries its lock (arrival order)
+                    try:
+                        fcntl.flock(pfd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        have_project = True
+                        _write_owner(key, {"pid": os.getpid(), "label": label, "cmd": cmd[:300], "project": pname, "slot": None,
+                                           "started": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                        with contextlib.suppress(OSError):
+                            ticket.unlink()              # the place in line is the project lock now; waiting for a slot is shown by `slot: None`
+                    except OSError:
+                        pass
+            if have_project:
+                taken = _take_slot()                     # only now, never while waiting for the project
+                if taken:
                     break
-                except OSError:
-                    pass
             now = time.monotonic()
             if now >= deadline:
-                os.close(fd)
-                fd = None
+                os.close(pfd)                            # drops the project lock too
+                with contextlib.suppress(OSError):
+                    _project_owner(key).unlink()
                 return None
             if now - last >= REPORT_EVERY or last == 0.0:
-                h = holder()
-                pos = next((i for i, t in enumerate(q) if t["_file"] == ticket), 0) + 1
-                print(f"[machine_load] fila: {label} é o {pos}º a esperar a vez; agora roda {describe(h) if h else 'outra suíte (acabando)'}", file=out, flush=True)
+                _report(label, key, have_project, ticket, out)
                 last = now
             time.sleep(POLL)
     finally:
         with contextlib.suppress(OSError):
             ticket.unlink()
         os.close(tfd)
-    rec = {"pid": os.getpid(), "label": label, "cmd": cmd[:300], "started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-    _owner_file().write_text(json.dumps(rec, ensure_ascii=False) + "\n", encoding="utf-8")
-    return fd
+    rec = {"pid": os.getpid(), "label": label, "cmd": cmd[:300], "project": pname, "slot": taken[0],
+           "started": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    _write_owner(key, rec)
+    return Turn(key, pfd, taken[0], taken[1])
 
 
-def release(fd) -> None:
+def _report(label, key, have_project, ticket, out) -> None:
+    if have_project:
+        print(f"[machine_load] fila: {label} tem a vaga do projeto e espera uma vaga da máquina (teto de {slots()} baterias); "
+              f"rodam {', '.join(h.get('label', '?') + ' em ' + h.get('project', '?') for h in holders() if h.get('slot') is not None) or 'nenhuma (acabando)'}",
+              file=out, flush=True)
+        return
+    mine = [t for t in queue() if t.get("key", key) == key]
+    pos = next((i for i, t in enumerate(mine) if t["_file"] == ticket), 0) + 1
+    h = next((x for x in holders() if x["key"] == key), None)
+    print(f"[machine_load] fila: {label} é o {pos}º a esperar a vaga deste projeto; agora roda {describe(h) if h else 'outra suíte (acabando)'}",
+          file=out, flush=True)
+
+
+def release(turn) -> None:
+    if turn is None:
+        return
     with contextlib.suppress(OSError):
-        _owner_file().unlink()
-    with contextlib.suppress(OSError):
-        fcntl.flock(fd, fcntl.LOCK_UN)
-    with contextlib.suppress(OSError):
-        os.close(fd)
+        _project_owner(turn.key).unlink()
+    for fd in (turn.slot_fd, turn.project_fd):          # the slot first: the machine frees before the project's next waiter looks for one
+        with contextlib.suppress(OSError):
+            fcntl.flock(fd, fcntl.LOCK_UN)
+        with contextlib.suppress(OSError):
+            os.close(fd)
 
 
 @contextlib.contextmanager
-def heavy(label: str, cmd: str = "", wait: float = DEFAULT_WAIT, lower: bool = True):
-    """`with heavy("doctor"):` - the turn of one heavy suite. A child of a holder passes (it is already inside the turn). Raises TimeoutError
-    when the wait ran out: the caller must not run the suite."""
+def heavy(label: str, cmd: str = "", wait: float = DEFAULT_WAIT, lower: bool = True, project=None):
+    """`with heavy("doctor", project=root):` - the turn of one heavy suite. A child of a holder passes (it is already inside the turn). Raises
+    TimeoutError when the wait ran out: the caller must not run the suite. `project`: any path inside the project it serves (default cwd)."""
     if os.environ.get(ENV_HELD):
         yield
         return
-    fd = acquire(label, cmd or " ".join(sys.argv), wait)
-    if fd is None:
+    turn = acquire(label, cmd or " ".join(sys.argv), wait, project=project)
+    if turn is None:
         raise TimeoutError(f"a fila não andou em {int(wait)} s")
     os.environ[ENV_HELD] = str(os.getpid())
     if lower:                                             # `run` lowers the CHILD instead (once, not twice)
@@ -189,7 +326,7 @@ def heavy(label: str, cmd: str = "", wait: float = DEFAULT_WAIT, lower: bool = T
         yield
     finally:
         os.environ.pop(ENV_HELD, None)
-        release(fd)
+        release(turn)
 
 
 # ---- low priority and few workers (F323) -----------------------------------------------------------------------------------------------
@@ -311,17 +448,37 @@ def wrap(command: str, label: str = "") -> str:
     return f"python3 mjrp-scripts/machine_load.py run{lab} -- bash -c {json.dumps(command)}"
 
 
+def status_lines() -> tuple[list[str], bool]:
+    """The `status` text: per project, who runs and who waits and why (project busy, or the machine ceiling)."""
+    hs, q, used, n = holders(), queue(), slots_in_use(), slots()
+    running = {h["key"]: h for h in hs if h.get("slot") is not None}
+    lines = [f"[machine_load] máquina: {used} de {n} vagas em uso" + (" (teto cheio)" if used >= n else "")]
+    keys = list(dict.fromkeys([h["key"] for h in hs] + [t.get("key", NO_PROJECT) for t in q]))
+    if not keys:
+        lines[0] += "; livre"
+    for key in keys:
+        name = next((x.get("project") for x in [*hs, *q] if x.get("key", NO_PROJECT) == key and x.get("project")), key)
+        lines.append(f"[machine_load] projeto {name}:")
+        h = next((x for x in hs if x["key"] == key), None)
+        if h and h.get("slot") is not None:
+            lines.append(f"[machine_load]   roda: {describe(h)} (vaga {h['slot'] + 1})")
+        elif h:
+            lines.append(f"[machine_load]   tem a vaga do projeto e espera uma vaga da máquina (teto): {h.get('label')} (pid {h.get('pid')})")
+        for i, t in enumerate([t for t in q if t.get("key", NO_PROJECT) == key], 1):
+            why = "o projeto está ocupado" if (h or i > 1) else ("o teto da máquina está cheio" if used >= n else "a vez dele está chegando")
+            lines.append(f"[machine_load]   fila {i}º: {t.get('label')} (pid {t.get('pid')}) chegou {_since(t.get('arrived'))}; espera porque {why}")
+    return lines, bool(running)
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] not in ("run", "status"):
         print(__doc__)
         return 0
     if argv[0] == "status":
-        h = holder()
-        print("[machine_load] livre" if h is None else f"[machine_load] ocupada: {describe(h)}")
-        for i, t in enumerate(queue(), 1):
-            print(f"[machine_load]   fila {i}º: {t.get('label')} (pid {t.get('pid')}) chegou {_since(t.get('arrived'))}")
-        return 0 if h is None else 1
+        lines, busy = status_lines()
+        print("\n".join(lines))
+        return 1 if busy else 0
     rest = argv[1:]
     label, wait = "suite", float(DEFAULT_WAIT)
     while rest and rest[0] != "--":
