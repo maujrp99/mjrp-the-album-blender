@@ -32,11 +32,12 @@
     "mainToday": 301437,
     "reactVendor": 72000,
     "screen": 30000,
-    "background": 121724,
+    "background": 121730,
     "//uat352": "F80, UAT-352 (2026-11-30, the CSS crate of the entry page): the fix adds nothing to the app's scripts (the entry page's script is not in the main script nor in what comes after the first screen), but main itself now measures 208,492 B and 285,133 B on the publication-shaped build (node scripts/publication-budget.mjs), 82 B and 54 B under its ceilings, less than the margin. Measured on this branch: main script 208,492 B, after the first screen 285,133 B (sum 493,625 B). Ceilings by the rule (measured + 150): main 208642, background 120338 so the cap (mainToday + reactVendor + background) is 493775 B.",
     "//uat358": "F80, UAT-358 (2026-12-01, the entry page's crate on the first load): the fix is in the entry page's own script and style, outside the main script, but the 3D crate's lazy file names that script by its hash and gzipped 1 B more, so what comes after the first screen measured 286,112 B (main at 462d614: 286,111 B) and the main script 208,525 B (unchanged) on the publication-shaped build (node scripts/publication-budget.mjs), sum 494,637 B, 1 B under the margin. Ceilings by the rule (measured + 150): main 208675 (unchanged), background 121350 so the cap (mainToday + reactVendor + background) is 494787 B.",
     "//f100-admin-link": "F100 (2026-12-12, the link to the Painel in the account panel, only for the administrator's account: the owner asked it): a small hook in the panel and the wiring of the real check in app.js; the check itself comes down in its own file. Measured on this branch (node scripts/publication-budget.mjs): main script 208,810 B (before: 208,534 B), after the first screen 286,201 B, sum 495,011 B. Ceilings by the rule (measured + 150): main 208960, background 121724 so the cap is 495161 B.",
     "//uat347-348": "F101, UAT-347 and UAT-348 (2026-12-01, the boxes to tick and the room of the phone sheet in «Textos»): the fix is two lines of public/css/admin-skin.css, which goes only into the Painel's own stylesheet (adminPanel-*.css, outside the main script), but the main script names that file by its hash in the preload map and gzipped 9 B more, and what comes after the first screen 17 B less. Measured on this branch (node scripts/publication-budget.mjs): main script 208,534 B (main at 760ed1b: 208,525 B), after the first screen 286,095 B (main: 286,112 B), sum 494,629 B. Ceilings by the rule (measured + 150): main 208684, background 121342 so the cap (mainToday + reactVendor + background) is 494779 B.",
+    "//f100-small-fixes": "F100 small fixes of the Painel (2026-12-12, UAT-338, 339, 344 to 346, 349, 350): the command of the Discogs round moved from the controller into the feature's module (counted after the first screen), the Painel's own pieces changed (allowed.adminPanel), and the main script names the Painel's stylesheet by its hash. Measured with `node scripts/publication-budget.mjs`: main script 208,645 B (before: 208,810 B), after the first screen 286,372 B (before: 286,201 B), sum 495,017 B. Ceilings by the rule (measured + 150): main 208960 stays (only goes down), background 121730 (+6 B) so the cap (mainToday + reactVendor + background) is 495167 B.",
     "reactAtStart": true,
     "allowed": {
         "posthogAdapter": "F77: the measurement adapter (PostHog), 129,204 B; downloaded only when the build has a project key and nobody turned the measurement off",
@@ -51,8 +52,6 @@
             "VITE_SPLASH_COVERS": 4,
             "VITE_USAGE_MEASUREMENT": 3
         },
-        "measured": {
-            "main": 208810, "afterFirstScreen": 286201
-        }
+        "measured": { "main": 208645, "afterFirstScreen": 286372 }
     }
 }

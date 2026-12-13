@@ -4,6 +4,30 @@
 
 
 
+## [2026-12-13 00:01] step — MEMORY: the pending blocks stamped for the branch of the small fixes
+
+Branch: fix/f100-painel-small-fixes
+
+Pending on Agent e on Human recebem o carimbo de agora e a linha do ramo fix/f100-painel-small-fixes: integrar; a UAT-339 espera a decisão do MJRP sobre quatro partes; o erro board_states da F109 é da main.
+
+## [2026-12-12 23:53] step — the architecture tests, the budget and the grammar of UAT-339 after the doctor
+
+Branch: fix/f100-painel-small-fixes
+
+O doctor achou: a complexidade de updateAll (11, agora com endRun à parte), a frase em português no código da aba (liberada em interfaceInEnglish, igual ao copy.js por teste), o nome de bloco montado em TabSection (tabela fixa), o Status da UAT-339 fora da gramática (volta a «fixing (F100)», o que foi feito vai em «Feito 2026-12-12») e a margem de 6 B do teto (background 121730, nota em scripts/bundle-budget.json). Sem mexer em priority.md.
+
+## [2026-12-12 23:36] step — UAT-338, 339, 344 to 346, 349, 350: the rows of the UAT in uat.md
+
+Branch: fix/f100-painel-small-fixes
+
+UAT-338, 344, 345, 346, 349 e 350 ficam fixed, com o sha do conserto e o teste; a UAT-339 segue fixing: entrou a alça de arrastar, ficam quatro partes para o MJRP decidir (ver a entrada anterior). Orçamento medido com node scripts/publication-budget.mjs: main 208,653 B (teto 208,960 B), depois da primeira tela 286,357 B, soma 495,010 B (teto 495,161 B): dentro, sem subir teto.
+
+## [2026-12-12 23:19] step — UAT-339: the drag handle of the menu order; the blank entry title kept light; evidence of the small fixes
+
+Branch: fix/f100-painel-small-fixes
+
+Das cinco partes: entra a alça de arrastar da ordem do menu (as linhas se arrastam e se soltam sobre outra) e «Funções · depois» já não existe (a F93 entregou a seção; o menu a leva à tela). Ficam de fora, com a razão, o menu da página de entrada pela ordem salva, os cartões numerados de Textos, Caixa e Receitas, o instante antes dos textos publicados e os nomes de computador e celular separados. A aba em branco da página de entrada mostra o título dela sem importar o dicionário da página (peso). Evidência: reports/evidence/F100/uat-small-fixes/.
+
 ## [2026-12-12 23:05] step — F99: UAT-340, 341 and 342 marked fixed; UAT-343 part 1 done, parts 2 and 3 left
 
 Branch: fix/f99-own-source-small-fixes
@@ -16,6 +40,12 @@ Branch: fix/f99-own-source-small-fixes
 
 O aviso de fonte indisponível rola até aparecer junto dos cartões; verify.mjs (chromium e webkit, 390 e 1280, 20 de 20) e as capturas em reports/evidence/F99/uat-small-fixes/.
 
+## [2026-12-12 23:04] step — UAT-338: the small differences of form of the new Painel screens
+
+Branch: fix/f100-painel-small-fixes
+
+Visão geral (Abrir laranja, Última publicação num cartão, Textos diz o estado e o selo fica junto), Identidade (lugares de mesmo nome distintos pela chave, selos do tamanho do texto no celular), Ícone e aba (um cartão por aba; aba em branco mostra o título real da página de entrada), Topo e menu (nomes em português, a prévia como barra), Texto em arquivo (revisão dentro de «Enviar», rótulo acima do texto). Testes: test/screens/admin/*.
+
 ## [2026-12-12 23:02] step — F99: the builder's preview orders by the chosen own source (UAT-343, part 1)
 
 Branch: fix/f99-own-source-small-fixes
@@ -27,6 +57,12 @@ A prévia do construtor de receitas usa a ordem da fonte própria escolhida, na 
 Branch: fix/f57-f89-small-fixes
 
 UAT-193: the series side was already done (F57 one picker, `AlbumPickerPanel` in Edit Series; the busy «Saving…» button tested in `SeriesEdit.test.tsx`; UAT-191 fixed). What stays open is the playlist investigation and the decision, MJRP's.
+
+## [2026-12-12 23:00] step — UAT-349 and UAT-350: the save's message sits fixed by the top bar, the page does not move
+
+Branch: fix/f100-painel-small-fixes
+
+Decisão do MJRP: a mensagem do salvar fica junto da barra de cima (sobre o conteúdo) e a página não rola até ela; cada resposta do salvar é uma mensagem nova, então a segunda recusa também aparece. Testes: test/screens/admin/TextsPanel.test.tsx.
 
 ## [2026-12-12 22:59] step — F99: «gerar de novo» with an unavailable own source says the Blend's sentence (UAT-342)
 
@@ -46,11 +82,23 @@ Branch: fix/f99-own-source-small-fixes
 
 O cabeçalho da seção do Painel não é desenhado no celular enquanto a tela da fonte própria está aberta; só a seta e o título dela.
 
+## [2026-12-12 22:59] step — UAT-345 and UAT-346: green «on in production», dashed box for the candidates
+
+Branch: fix/f100-painel-small-fixes
+
+A etiqueta de estado ganha cor por `data-switch-tag` (verde ligada, cinza desligada); a linha das candidatas vira caixa de borda tracejada com o título em negrito. Testes: test/screens/admin/shellSkin.test.ts, test/screens/admin/SwitchesSection.test.tsx.
+
 ## [2026-12-12 22:58] step — fix(UAT-280): the gallery title reserves two lines, so neighbours' value and bar align
 
 Branch: fix/f57-f89-small-fixes
 
 `.inv-tile__title` gets `min-height: 40px` (inventory.css). Test: `test/architecture/inventoryGalleryFinishing.test.js`. Real-browser check at 390 px with the real CSS: `reports/evidence/F89/uat-280/`.
+
+## [2026-12-12 22:58] step — UAT-344: the command of the round of «Update values» moves behind the Discogs switch
+
+Branch: fix/f100-painel-small-fixes
+
+O comando da rodada (updateAll, readOne, stop) saiu de controllers/InventoryValues.js para o módulo da função (features/discogs/parts.js, `command`); com a chave desligada o controlador não tem comando. Teste: test/features/discogs/roundCommand.test.js.
 
 ## [2026-12-12 18:26] session — fecho do orquestrador: link do Admin, conform e info-arch no ar
 

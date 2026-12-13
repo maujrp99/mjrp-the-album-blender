@@ -1,0 +1,24 @@
+PASS chromium 1280 UAT-338 «Abrir →» is orange, not underlined — {"color":"rgb(249, 115, 22)","textDecorationLine":"none"}
+PASS chromium 1280 UAT-338 «Última publicação» is a card — {"borderTopWidth":"1px","paddingTop":"10px"}
+PASS chromium 1280 UAT-345 «on in production» and «off in production» do not look the same — {"on":{"tag":"on","color":"rgb(74, 222, 128)","background":"rgba(74, 222, 128, 0.14)"},"off":{"tag":"off","color":"rgb(160, 160, 168)","background":"rgb(28, 28, 34)"}}
+PASS chromium 1280 UAT-346 the candidates are a dashed box with a bold title — {"borderTopStyle":"dashed","borderTopWidth":"1px"} Candidatas a ganhar chave depois
+PASS chromium 1280 UAT-338 stop names in Portuguese — Criar,Álbuns,Mistura,Playlists,Acervo
+PASS chromium 1280 UAT-339 the rows of the order are draggable — true,true,true,true,true
+PASS chromium 1280 UAT-339 dragging a stop onto another moves it — home albums blend playlists inventory -> inventory home albums blend playlists
+PASS chromium 1280 UAT-338 one card per tab, the blank entry title shows the page's own — {"cards":["A aba do app","A aba da página de entrada","A aba deste Painel","O ícone","Quando vale"],"entrySample":"The Album Blender — para quem ouve álbuns inteiros"}
+PASS chromium 1280 UAT-349 a refusal is in the window, the first time and the second — {"first":{"state":"invalid","top":88,"visible":true},"second":{"state":"invalid","visible":true},"scrollBefore":2340,"scrollAfter":2340}
+PASS chromium 1280 UAT-350 the page did not move to the message — 2340 -> 2340
+PASS chromium 1280 no error in the console
+PASS chromium 390 UAT-338 «Abrir →» is orange, not underlined — {"color":"rgb(249, 115, 22)","textDecorationLine":"none"}
+PASS chromium 390 UAT-338 «Última publicação» is a card — {"borderTopWidth":"1px","paddingTop":"10px"}
+PASS chromium 390 UAT-345 «on in production» and «off in production» do not look the same — {"on":{"tag":"on","color":"rgb(74, 222, 128)","background":"rgba(74, 222, 128, 0.14)"},"off":{"tag":"off","color":"rgb(160, 160, 168)","background":"rgb(28, 28, 34)"}}
+PASS chromium 390 UAT-346 the candidates are a dashed box with a bold title — {"borderTopStyle":"dashed","borderTopWidth":"1px"} Candidatas a ganhar chave depois
+PASS chromium 390 UAT-338 stop names in Portuguese — Criar,Álbuns,Mistura,Playlists,Acervo
+PASS chromium 390 UAT-339 the rows of the order are draggable — true,true,true,true,true
+PASS chromium 390 UAT-338 one card per tab, the blank entry title shows the page's own — {"cards":["A aba do app","A aba da página de entrada","A aba deste Painel","O ícone","Quando vale"],"entrySample":"The Album Blender — para quem ouve álbuns inteiros"}
+PASS chromium 390 UAT-338 the badges are the size of their text, not the width of the row — 88,88,94
+PASS chromium 390 UAT-349 a refusal is in the window, the first time and the second — {"first":{"state":"invalid","top":124,"visible":true},"second":{"state":"invalid","visible":true},"scrollBefore":4085,"scrollAfter":4085}
+PASS chromium 390 UAT-350 the page did not move to the message — 4085 -> 4085
+PASS chromium 390 no error in the console
+
+22 of 22 pass

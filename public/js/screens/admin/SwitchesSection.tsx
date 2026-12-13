@@ -63,11 +63,17 @@ function Card({ id, switches }: { id: SwitchId; switches: Switches }) {
     )
 }
 
+/** The candidates, in a dashed box with the title in bold (UAT-346): the text is «title: what», cut at the first colon. */
+function Later() {
+    const [title, ...rest] = t('admin.switches.candidates').split(': ')
+    return <p className="cms-feat-later"><b>{title}</b>{rest.length > 0 && `: ${rest.join(': ')}`}</p>
+}
+
 export function SwitchesSection({ switches }: { switches: Switches }) {
     return (
         <div className="cms-feats">
             {SWITCH_LIST.map((id) => <Card key={id} id={id} switches={switches} />)}
-            <p className="cms-feat-later">{t('admin.switches.candidates')}</p>
+            <Later />
         </div>
     )
 }
