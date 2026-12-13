@@ -1,4 +1,4 @@
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # O kit de paridade visual
 
 Compara a tela do produto com a **referência visual aprovada** dela, na mesma tela, no mesmo estado e nas mesmas

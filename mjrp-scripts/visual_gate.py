@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """visual_gate.py -- a screen feature is merged with the independent visual recheck's report: evaluated, with no P0.
 
 Born 2026-10-12 (ADR-0017 of the harness, revised after its architecture audit; decision of the MJRP): the Control
@@ -337,22 +337,66 @@ def _projects_of(root, rev, files):
     return groups
 
 
-def branch_lanes(root, rev, changed):
-    """({fast feature ids}, {other feature ids}): the features whose spec.md the branch changed, split by the `lane:` of the spec
-    at `rev`. The branch is on the fast lane when the first set is not empty and the second is."""
-    fast, other = set(), set()
-    for path in changed:
+# The branch convention (rules/delivery.py BRANCH / AGENT_BRANCH): the feature ids a branch name carries. Only a pointer to the
+# spec: the lane and the solution type always come from the spec itself, never from the name (F413, UAT-729).
+NAMED_BRANCH = re.compile(r"^(?:feat|fix)/(?P<id>f\d{2,})(?:-r\d+)?-")
+NAMED_AGENT_BRANCH = re.compile(r"^claude/(?P<ids>f\d{2,}(?:-f\d{2,})*)-")
+HEX_REV = re.compile(r"^[0-9a-f]{7,40}$")
+
+
+def branch_feature_ids(name):
+    """{'F413', ...}: the feature ids in a branch name that follows the branch convention (feat/fNN-, fix/fNN-, claude/fNN-[fMM-]);
+    empty when the name carries none."""
+    name = (name or "").strip()
+    m = NAMED_BRANCH.match(name)
+    if m:
+        return {m.group("id").upper()}
+    m = NAMED_AGENT_BRANCH.match(name)
+    return {i.upper() for i in m.group("ids").split("-")} if m else set()
+
+
+def _branch_name(root, rev, label):
+    """The branch name of the merged revision: the label when it is a name, else (a bare sha, as MERGE_HEAD gives) the local branch
+    that points at it."""
+    label = (label or "").strip()
+    if label and not HEX_REV.match(label):
+        return label
+    _, out = _git(root, "for-each-ref", "--points-at", rev, "--format=%(refname:short)", "refs/heads/")
+    for n in out.split():
+        if branch_feature_ids(n):
+            return n
+    return label
+
+
+def _feature_specs(root, rev, changed, branch=None):
+    """[(feature id, spec path)]: the feature specs the branch changed; when it changed none (with `tracking_writer` on the branch
+    never writes a spec), the specs of the features its name carries, found at `rev` (F413, UAT-729)."""
+    found = [(m.group(2), path) for path in changed for m in [FEATURE_SPEC.search(path)] if m]
+    if found or not branch_feature_ids(branch):
+        return found
+    ids = branch_feature_ids(branch)
+    _, tree = _git(root, "ls-tree", "-r", "--name-only", rev)
+    for path in tree.splitlines():
         m = FEATURE_SPEC.search(path)
-        if not m:
-            continue
-        (fast if spec_lane(_show(root, rev, path)) == "fast" else other).add(m.group(2))
+        if m and m.group(2) in ids and re.search(rf"(^|/)docs/specs/features/{m.group(2)}-[^/]*/spec\.md$", path):
+            found.append((m.group(2), path))
+    return found
+
+
+def branch_lanes(root, rev, changed, branch=None):
+    """({fast feature ids}, {other feature ids}): the features whose spec.md the branch changed - or, when it changed none, the ones its
+    name carries - split by the `lane:` of the spec at `rev`. The branch is on the fast lane when the first set is not empty and the
+    second is."""
+    fast, other = set(), set()
+    for fid, path in _feature_specs(root, rev, changed, branch):
+        (fast if spec_lane(_show(root, rev, path)) == "fast" else other).add(fid)
     return fast, other
 
 
-def branch_fix_only(root, rev, changed):
-    """Whether every feature spec the branch changed says `solution_type: fix` at `rev` (and there is at least one): the branch is
-    a bug fix, and the fix's own browser test on the compiled site is its visual recheck (F273)."""
-    kinds = [spec_solution_type(_show(root, rev, p)) for p in changed if FEATURE_SPEC.search(p)]
+def branch_fix_only(root, rev, changed, branch=None):
+    """Whether every feature spec of the branch (changed by it, or named by it) says `solution_type: fix` at `rev` (and there is at
+    least one): the branch is a bug fix, and the fix's own browser test on the compiled site is its visual recheck (F273)."""
+    kinds = [spec_solution_type(_show(root, rev, p)) for _f, p in _feature_specs(root, rev, changed, branch)]
     return bool(kinds) and all(k == "fix" for k in kinds)
 
 
@@ -504,9 +548,10 @@ def judge_full(root, rev, base="HEAD", ask=None, label_of_branch=None):
     changed = [l for l in out.splitlines() if l]
     _, order = _git(root, "rev-list", "--topo-order", f"{mb}..{rev}")
     position = {c: i for i, c in enumerate(order.split())}          # 0 = the newest commit of the branch
-    fast, other = branch_lanes(root, rev, changed)
+    branch = _branch_name(root, rev, label_of_branch)
+    fast, other = branch_lanes(root, rev, changed, branch)
     fast_lane = bool(fast) and not other
-    fix_only = branch_fix_only(root, rev, changed)
+    fix_only = branch_fix_only(root, rev, changed, branch)
     problems, notes, waiting = [], [], []
     for prefix, rels in _projects_of(root, rev, changed).items():
         profile, declared = contract_fields(_show(root, rev, f"{prefix}.mjrp-project.yml"))

@@ -7,7 +7,7 @@ status: em formação
 atualizado: 2026-10-12
 fontes: [2026-claude-code-auto-memory]
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 O registro do que o harness **não pegou** e do que se aprendeu com isso. Achado e lição moram
@@ -1213,6 +1213,8 @@ deixando o ponteiro. Lição que só mora aqui é lição que ninguém aplica.
   linhas, não 34.
 - **2026-09-07** · O gerador do PDF do VISION **não está no repositório**; enquanto estiver fora,
   nada que o Zé marcar na capa é encontrável por busca no repo.
+
+- **2026-12-13 09:36 · Video CCenter e Planner: worktrees de entregas mescladas ficam, e a limpeza vira caça.** A sessão que atualizou o kernel tirou 12 à mão; o `_safe.py discard` barrou em `node_modules`, `.firebase/hosting.*.cache`, `web/dist(-cloud)`, `.venv`, caches, `*-debug.log`, `.env*.local` e `_backups` rotativos. Pedido do MJRP: fechar o worktree no fim de cada entrega mesclada. **Lição:** a lista de derivados do kernel precisa cobrir o que os filhos geram, e o fim do trem do filho precisa limpar como o do harness. Issue: UAT-732 (F415).
 
 ## Lições do loop
 

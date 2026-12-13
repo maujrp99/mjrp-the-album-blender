@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _pathclass.py - the four classes of a path, decided by machine (ADR-0023 § 1; F74 TASK-03; the engine of `_safe.py discard`
 and of the deletion guard hook).
@@ -40,6 +40,7 @@ in its `_backups/`, the unstaged rewrite of a tracked file declared in `rewritte
 
 Stdlib only: this module travels to the child projects with the kernel (VENDORED_FILES, the `_*.py` rule).
 """
+import filecmp
 import fnmatch
 import json
 import os
@@ -193,6 +194,9 @@ class Declared:
         self.releasable = releasable              # callable(abs_path) -> bool: a rotating copy the judge of a merged worktree releases
         self.released_sources = [e["source"] for e in project["released_copies"]["project"] if isinstance(e.get("source"), str)] if top else []
         self.derived_rel = _entry_globs(project["derived"]["project"]) if top else []
+        # F415 (UAT-732): a derived entry with `"same_as_main": true` is derived ONLY while the file is byte-identical to the one at the same
+        # path in the main checkout (a local copy of a config the main already holds, e.g. `.env.local`); otherwise it is the MJRP's data (class 1).
+        self.same_as_main_rel = _entry_globs([e for e in project["derived"]["project"] if e.get("same_as_main") is True]) if top else []
         self.rotating_rel = _entry_globs(project["rotating"]["project"]) if top else []
         self.rewritten_rel = _entry_globs(project["rewritten_traces"]["project"]) if top else []
         self.derived_abs = [f for g in _entry_globs(glob_rules["derived"]["global"]) for f in expand_global(g)]
@@ -213,13 +217,33 @@ class Declared:
             except ValueError:
                 parts_rel = None
         for kind, rel, absolute in ((ROTATING, self.rotating_rel, self.rotating_abs), (DERIVED, self.derived_rel, self.derived_abs)):
-            if parts_rel and any(glob_covers(g, parts_rel, is_dir) for g in rel):
+            matched = [g for g in rel if parts_rel and glob_covers(g, parts_rel, is_dir)]
+            if kind == DERIVED and matched and all(g in self.same_as_main_rel for g in matched) and not self._same_as_main(abs_path, is_dir):
+                matched = []                    # a conditional entry whose condition fails: no declaration covers it (class 1)
+            if matched:
                 if kind == ROTATING and self.releasable and not is_dir and self.releasable(Path(abs_path)):
                     return DERIVED
                 return kind
             if any(glob_covers(g, parts_abs, is_dir) for g in absolute):
                 return kind
         return None
+
+    def _same_as_main(self, abs_path, is_dir):
+        """True when the FILE `abs_path` of a linked worktree is byte-identical to the file at the same path in the main checkout. Anything else
+        (a folder, a link, the main checkout itself, a missing counterpart, git not answering, a read error) is False: the safe side."""
+        try:
+            p = Path(abs_path)
+            if is_dir or p.is_symlink() or not self.top or not is_linked_worktree(self.top):
+                return False
+            main = main_checkout(self.top)
+            if main is None or Path(os.path.realpath(main)) == Path(os.path.realpath(self.top)):
+                return False
+            twin = main / p.relative_to(self.top)
+            if twin.is_symlink() or not twin.is_file():
+                return False
+            return filecmp.cmp(p, twin, shallow=False)
+        except (OSError, ValueError):
+            return False
 
     def rewritten(self, abs_path):
         """True when a tracked file at `abs_path` is a trace a tool rewrites in place (`rewritten_traces`, F207)."""
