@@ -5,15 +5,17 @@
  */
 import { afterEach, describe, expect, it } from 'vitest'
 import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
-import { STOP_KEY, STOP_KEYS, moved, takenTo } from '../../../public/js/screens/admin/MenuSection'
+import { DESK_KEY, DESK_KEYS, STOP_KEY, STOP_KEYS, moved, takenTo } from '../../../public/js/screens/admin/MenuSection'
 import { PHONE_TABS, tabsIn } from '../../../public/js/shell/phoneTabs'
 import { STOPS } from '../../../shared/content/identity.js'
 import { renderScreen, type RenderedScreen } from '../../support/renderScreen'
 import { CODE, identityRead, panelProps, stored, type, type PropsOptions } from './support'
 
 const NAMES = {
-    en: { 'shell.phone.tabStart': 'Create', 'shell.phone.tabAlbums': 'Albums', 'shell.phone.tabBlend': 'Blend', 'shell.phone.tabPlaylists': 'Playlists', 'shell.phone.tabInventory': 'Inventory' },
-    pt: { 'shell.phone.tabStart': 'Criar', 'shell.phone.tabAlbums': 'Álbuns', 'shell.phone.tabBlend': 'Mistura', 'shell.phone.tabPlaylists': 'Playlists', 'shell.phone.tabInventory': 'Acervo' },
+    en: { 'shell.phone.tabStart': 'Create', 'shell.phone.tabAlbums': 'Albums', 'shell.phone.tabBlend': 'Blend', 'shell.phone.tabPlaylists': 'Playlists', 'shell.phone.tabInventory': 'Inventory',
+        'shell.nav.start': 'Create', 'shell.nav.albums': 'Albums', 'shell.nav.blend': 'Blend', 'shell.nav.playlists': 'Playlists', 'shell.nav.inventory': 'Inventory' },
+    pt: { 'shell.phone.tabStart': 'Criar', 'shell.phone.tabAlbums': 'Álbuns', 'shell.phone.tabBlend': 'Mistura', 'shell.phone.tabPlaylists': 'Playlists', 'shell.phone.tabInventory': 'Acervo',
+        'shell.nav.start': 'Criar', 'shell.nav.albums': 'Álbuns', 'shell.nav.blend': 'Mistura', 'shell.nav.playlists': 'Playlists', 'shell.nav.inventory': 'Acervo' },
 }
 const WITH = { en: { ...CODE.en, ...NAMES.en }, pt: { ...CODE.pt, ...NAMES.pt } }
 const start = () => stored({ sources: { code: WITH, published: { en: {}, pt: {} }, approved: Object.keys(WITH.en) } })
@@ -27,7 +29,7 @@ async function show(options: PropsOptions = {}) {
     const app = open.app
     const act = open.act
     const click = (selector: string) => act(async () => { (app.querySelector(selector) as HTMLElement).click(); await Promise.resolve() })
-    const bar = (locale: string) => [...app.querySelectorAll(`[data-bar-lang="${locale}"] li`)].map((item) => item.textContent)
+    const bar = (locale: string, kind = 'desk') => [...app.querySelectorAll(`[data-bar-lang="${locale}"][data-bar-kind="${kind}"] li`)].map((item) => item.textContent)
     const order = () => app.querySelector('.cms-order')?.getAttribute('data-order')
     return { props, app, act, click, bar, order }
 }
@@ -37,6 +39,8 @@ describe('the order of the stops (F100, REQ-05)', () => {
         expect(Object.keys(STOP_KEY)).toEqual([...STOPS])
         expect(Object.keys(STOP_KEY)).toEqual(PHONE_TABS.map((tab) => tab.id))
         expect([...STOP_KEYS]).toEqual(PHONE_TABS.map((tab) => tab.labelKey))
+        expect([...DESK_KEYS]).toEqual(PHONE_TABS.map((tab) => tab.deskKey))
+        expect(Object.keys(DESK_KEY)).toEqual([...STOPS])
         expect(tabsIn(['inventory', 'home', 'albums', 'blend', 'playlists']).map((tab) => tab.id)).toEqual(['inventory', 'home', 'albums', 'blend', 'playlists'])
         for (const bad of [['home'], ['home', 'home', 'albums', 'blend', 'playlists'], ['home', 'albums', 'blend', 'playlists', 'admin'], []]) expect(tabsIn(bad)).toBe(PHONE_TABS)
     })
@@ -101,8 +105,10 @@ describe('the names of the stops (F100, REQ-05)', () => {
         const { app } = await show()
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Top and menu')
         const fields = [...app.querySelectorAll('[data-block="menu-names"] [data-field]')]
-        expect(fields.map((field) => field.getAttribute('data-field'))).toEqual([...STOP_KEYS])
-        expect(fields.map((field) => field.querySelector('.cms-named-h b')?.textContent)).toEqual(['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Acervo']) // UAT-338: the stop's name in Portuguese, not «Stop «Create»»
+        // UAT-339: one field for the computer's bar and one for the phone's, for each stop, in the order of the menu
+        expect(fields.map((field) => field.getAttribute('data-field'))).toEqual(['home', 'albums', 'blend', 'playlists', 'inventory'].flatMap((stop) => [DESK_KEY[stop], STOP_KEY[stop]]))
+        expect(fields.map((field) => field.querySelector('.cms-named-h b')?.textContent)).toEqual(
+            ['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Acervo'].flatMap((name) => [`${name} · on the computer`, `${name} · on the phone`])) // UAT-338: the stop's name in Portuguese, not «Stop «Create»»
         expect(app.querySelector('[data-block="menu-names"]')?.textContent).not.toContain('shell.phone')
         expect(app.querySelectorAll('.cms-bar')).toHaveLength(1)
     })
@@ -110,10 +116,29 @@ describe('the names of the stops (F100, REQ-05)', () => {
     it('a new name shows on the bar sample at once and is saved as the published text it is by one click on «Save», which says «saved and live» (F105)', async () => {
         const { app, act, click, bar, props } = await show()
         await act(() => type(app.querySelector('[data-field="shell.phone.tabInventory"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'Coleção'))
-        expect(bar('pt')).toEqual(['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Coleção'])
+        expect(bar('pt', 'phone')).toEqual(['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Coleção'])
+        expect(bar('pt')).toEqual(['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Acervo']) // the computer's bar did not change (UAT-339)
         await click('[data-act="save"]')
         expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'shell.phone.tabInventory': 'Coleção' } }])
         expect(app.querySelector('[data-state="saved"] b')?.textContent).toBe('✓ Saved and live: 1 text.')
         expect(props.identity.store.saves).toEqual([])
+    })
+})
+
+describe('a name for the computer and a name for the phone (UAT-339)', () => {
+    it('the name of the computer is its own text: changing it does not touch the phone, and both bars of both languages show on «Como fica»', async () => {
+        const { app, act, click, bar, props } = await show()
+        await act(() => type(app.querySelector('[data-field="shell.nav.blend"] [data-lang="pt"] input.ak-input') as HTMLInputElement, 'Misturar'))
+        expect(bar('pt')).toEqual(['Criar', 'Álbuns', 'Misturar', 'Playlists', 'Acervo'])
+        expect(bar('pt', 'phone')).toEqual(['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Acervo'])
+        expect(bar('en')).toEqual(['Create', 'Albums', 'Blend', 'Playlists', 'Inventory'])
+        expect([...app.querySelectorAll('[data-bar-lang]')].map((list) => list.getAttribute('aria-label'))).toEqual(['English · Computer', 'Portuguese · Computer', 'English · Phone', 'Portuguese · Phone'])
+        await click('[data-act="save"]')
+        expect(props.store.saves).toEqual([{ locale: 'pt', loadedRev: 5, edits: { 'shell.nav.blend': 'Misturar' } }])
+    })
+
+    it('the names of the computer belong to this screen in «Textos» (one owner per text) and each stop of the code has both', () => {
+        for (const stop of STOPS) { expect(DESK_KEY[stop]).toMatch(/^shell\.nav\./); expect(STOP_KEY[stop]).toMatch(/^shell\.phone\.tab/) }
+        expect(new Set([...DESK_KEYS, ...STOP_KEYS]).size).toBe(10)
     })
 })

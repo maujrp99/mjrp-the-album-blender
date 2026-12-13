@@ -71,6 +71,7 @@ export type OwnerSection = 'menu' | 'tab' | 'identity'
  */
 export const OWNED: Readonly<Record<string, OwnerSection>> = {
     'shell.phone.tabStart': 'menu', 'shell.phone.tabAlbums': 'menu', 'shell.phone.tabBlend': 'menu', 'shell.phone.tabPlaylists': 'menu', 'shell.phone.tabInventory': 'menu',
+    'shell.nav.start': 'menu', 'shell.nav.albums': 'menu', 'shell.nav.blend': 'menu', 'shell.nav.playlists': 'menu', 'shell.nav.inventory': 'menu',
     'shell.tab.title': 'tab',
     'shell.logo.title': 'identity', 'shell.phone.appName': 'identity',
 }

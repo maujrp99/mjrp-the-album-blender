@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-13 09:32] step — F100 UAT-339 part 4: the names of the stops are separate for the computer and the phone
+
+Branch: fix/f100-uat-339-remaining
+
+Each stop has a name for the computer's top bar (new texts shell.nav.*, read by shell/BarMenu.tsx) and one for the phone's bar (shell.phone.tab*), both starting as the same word, each in English and Portuguese; «Topo e menu» shows both fields per stop («Criar · no computador», «Criar · no celular») and «Como fica» draws both bars in both languages. The five new texts belong to «Topo e menu» in «Textos» (one owner per text). «Funções · depois» no longer exists (the F93 delivered «Funções»; the menu has no disabled item), so the Enter-key part has nothing left to fix: checked in a browser. Tests: test/screens/admin/MenuSection.test.tsx, test/shell/Menu.test.tsx, test/screens/admin/TextsOrganized.test.tsx.
+
 ## [2026-12-13 09:31] step — F100 UAT-339 part 2: Textos, Caixa and Receitas have the numbered cards and «Nesta tela»
 
 Branch: fix/f100-uat-339-remaining

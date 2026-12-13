@@ -12,17 +12,20 @@ import { t } from '../i18n/t.js'
 
 export interface PhoneTab {
     id: string
+    /** The name on the phone's bar (the owner may change it apart from the computer's). */
     labelKey: string
+    /** The name on the computer's top bar. */
+    deskKey: string
     route: string
     under: readonly string[]
 }
 
 export const PHONE_TABS: readonly PhoneTab[] = Object.freeze([
-    { id: 'home', labelKey: 'shell.phone.tabStart', route: 'start', under: ['/start'] },
-    { id: 'albums', labelKey: 'shell.phone.tabAlbums', route: 'albums', under: ['/albums', '/album-series', '/series', '/artists', '/genres', '/tracks'] },
-    { id: 'blend', labelKey: 'shell.phone.tabBlend', route: 'blend', under: ['/blend'] },
-    { id: 'playlists', labelKey: 'shell.phone.tabPlaylists', route: 'saved-playlists', under: ['/saved-playlists', '/playlist-series', '/playlists'] },
-    { id: 'inventory', labelKey: 'shell.phone.tabInventory', route: 'inventory', under: ['/inventory'] }
+    { id: 'home', labelKey: 'shell.phone.tabStart', deskKey: 'shell.nav.start', route: 'start', under: ['/start'] },
+    { id: 'albums', labelKey: 'shell.phone.tabAlbums', deskKey: 'shell.nav.albums', route: 'albums', under: ['/albums', '/album-series', '/series', '/artists', '/genres', '/tracks'] },
+    { id: 'blend', labelKey: 'shell.phone.tabBlend', deskKey: 'shell.nav.blend', route: 'blend', under: ['/blend'] },
+    { id: 'playlists', labelKey: 'shell.phone.tabPlaylists', deskKey: 'shell.nav.playlists', route: 'saved-playlists', under: ['/saved-playlists', '/playlist-series', '/playlists'] },
+    { id: 'inventory', labelKey: 'shell.phone.tabInventory', deskKey: 'shell.nav.inventory', route: 'inventory', under: ['/inventory'] }
 ])
 
 /** The stops in the order the owner published (services/content/publishedIdentity.js); the order of the code when that order is not every stop, once. */
