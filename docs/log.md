@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 22:58] step — fix(UAT-280): the gallery title reserves two lines, so neighbours' value and bar align
+
+Branch: fix/f57-f89-small-fixes
+
+`.inv-tile__title` gets `min-height: 40px` (inventory.css). Test: `test/architecture/inventoryGalleryFinishing.test.js`. Real-browser check at 390 px with the real CSS: `reports/evidence/F89/uat-280/`.
+
 ## [2026-12-12 18:26] session — fecho do orquestrador: link do Admin, conform e info-arch no ar
 
 Branch: main
