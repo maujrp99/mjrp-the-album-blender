@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-13 10:42] decision — F100 passa à via rápida: o MJRP é o juiz da tela
+Branch: fix/f100-uat-339-remaining
+
+- MJRP: «Sem trava visual eu sou o juiz». A trava visual pede o Touch ID ou a passkey dele no merge, no lugar da reconferência por agente.
+
 ## [2026-12-13 10:06] decision — criticidade 1 dada pelo MJRP aos consertos de hoje (F100)
 Branch: fix/f100-uat-339-remaining
 

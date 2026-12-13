@@ -1,6 +1,6 @@
 ---
 status: In Progress
-lane: standard
+lane: fast
 complexity: 2
 criticality: 1
 solution_type: feature
