@@ -295,8 +295,21 @@ function List({ recipes, open, onOpen, tab, onTab }: { recipes: Recipes; open: s
     )
 }
 
-export function RecipesSection({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
-    // which recipe is open and on which tab: kept while the builder is on screen, so «Mudar os blocos» comes back to the recipe it left
+/** What the list of the recipes keeps while it is on screen: which recipe is open and on which tab, and the field a message asked to go to. */
+export interface RecipesView {
+    open: string | null
+    tab: Group
+    setTab: (group: Group) => void
+    setWanted: (id: string | null) => void
+    /** Opens a recipe on a tab (the first one when none is said). */
+    openAt: (id: string | null, group?: Group) => void
+}
+
+/**
+ * The state of the list, for the two cards of the section («As receitas» and «Nova receita», UAT-339: the kit draws each card, so it lives
+ * above them); kept while the builder is on screen, so «Mudar os blocos» comes back to the recipe it left.
+ */
+export function useRecipesView(): RecipesView {
     const [open, setOpen] = useState<string | null>(null)
     const [tab, setTab] = useState<Group>('ing')
     const [wanted, setWanted] = useState<string | null>(null)
@@ -309,14 +322,34 @@ export function RecipesSection({ recipes, own }: { recipes: Recipes; own?: OwnSo
         field?.focus({ preventScroll: true })
         setWanted(null)
     }, [wanted])
-    if (recipes.builder) return <><RecipesBar recipes={recipes} inBuilder /><RecipeBuilder recipes={recipes} own={own} onKept={(id) => openAt(id)} /></>
+    return { open, tab, setTab, setWanted, openAt }
+}
+
+/** The builder of a recipe, and the bar of the top over it; the section has no cards while it is on screen. */
+export function RecipesBuilding({ recipes, own, view }: { recipes: Recipes; own?: OwnSources; view: RecipesView }) {
+    return <><RecipesBar recipes={recipes} inBuilder /><RecipeBuilder recipes={recipes} own={own} onKept={(id) => view.openAt(id)} /></>
+}
+
+/** Card 1, «As receitas»: the bar, the rule, what the Blend shows now, the list with its messages. */
+export function RecipesListCard({ recipes, view }: { recipes: Recipes; view: RecipesView }) {
     return (
-        <>
+        <div data-block="recipes-list">
             <RecipesBar recipes={recipes} />
-            <InvalidNotice recipes={recipes} open={open} onGo={(id, fieldId) => { openAt(id, 'txt'); setWanted(fieldId) }} />
+            {/* F106: the rule «base e ajuste» is the first thing of the section, right under the bar of its title */}
+            <RecipesRule />
+            <RecipesSource recipes={recipes} />
+            <InvalidNotice recipes={recipes} open={view.open} onGo={(id, fieldId) => { view.openAt(id, 'txt'); view.setWanted(fieldId) }} />
             {recipes.guard && <div className="ak-notice err" role="alert" data-guard>{t('admin.recipes.guard')}</div>}
-            <List recipes={recipes} open={open} onOpen={(id) => openAt(id)} tab={tab} onTab={setTab} />
+            <List recipes={recipes} open={view.open} onOpen={(id) => view.openAt(id)} tab={view.tab} onTab={view.setTab} />
             <Said recipes={recipes} />
+        </div>
+    )
+}
+
+/** Card 2, «Nova receita»: from blocks, or an own source made by chatting with the AI. */
+export function RecipesNewCard({ recipes, own }: { recipes: Recipes; own?: OwnSources }) {
+    return (
+        <div data-block="recipes-new">
             <div className="rcp-addrow">
                 <button type="button" className="ak-btn pri" data-act="new-recipe" onClick={() => recipes.build({ from: 'blank' })}><Icon name="Plus" className="w-4 h-4" />{t('admin.recipes.add')}</button>
                 <span className="ak-hint">{t('admin.recipes.addHint')}</span>
@@ -327,6 +360,6 @@ export function RecipesSection({ recipes, own }: { recipes: Recipes; own?: OwnSo
                 {/* the chat lives over the builder (F99): a new recipe opens under it, and the source saved there comes back chosen in its block 1 */}
                 <div><button type="button" className="ak-btn" data-act="list-to-own-source" disabled={!own} onClick={() => { recipes.build({ from: 'blank' }); own?.show() }}>{t('admin.recipes.later.button')}</button></div>
             </section>
-        </>
+        </div>
     )
 }

@@ -7,7 +7,10 @@
 
 **Abertos**
 
-_nenhum aberto no momento._
+| Desde | Item |
+|---|---|
+| 2026-12-13 | [F1] MEMORY.md: o ## Now para em 2026-12-13 00:01, a última entrada do docs/log.md é de 2026-12-13 08:15 — atualize o ## Now com o estado de agora (S-61) |
+| 2026-12-13 | [A1] sensor 'admin_kit' reprovou (exit 1): Node.js v26.11.1 |
 
 **Resolvidos (ultimos 20)**
 

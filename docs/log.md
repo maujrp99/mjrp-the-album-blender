@@ -14,10 +14,43 @@ Branch: fix/f99-uat-343-suggested-names
 
 - MJRP: «Sem trava visual eu sou o juiz». A trava visual pede o Touch ID ou a passkey dele no merge, no lugar da reconferência por agente.
 
+## [2026-12-13 10:42] decision — F100 passa à via rápida: o MJRP é o juiz da tela
+Branch: fix/f100-uat-339-remaining
+
+- MJRP: «Sem trava visual eu sou o juiz». A trava visual pede o Touch ID ou a passkey dele no merge, no lugar da reconferência por agente.
+
 ## [2026-12-13 10:16] decision — criticidade 1 dada pelo MJRP aos consertos de hoje (F99)
 Branch: fix/f99-uat-343-suggested-names
 
 - MJRP: «ok a criticidade do que está fazendo é 1». Complexidade 2, dada pelo integrador (o nome sugerido pela IA no servidor e na tela; lado B descartado). Ramo rebaseado na main; o commit do conserto passou a 2819e4f.
+
+## [2026-12-13 10:06] decision — criticidade 1 dada pelo MJRP aos consertos de hoje (F100)
+Branch: fix/f100-uat-339-remaining
+
+- MJRP: «ok a criticidade do que está fazendo é 1». Complexidade 2, dada pelo integrador (as quatro partes restantes da UAT-339). Pontos 2: via direta.
+
+## [2026-12-13 09:46] decision — teto do orçamento de peso da publicação sobe 1 KB (UAT-339)
+Branch: fix/f100-uat-339-remaining
+
+- MJRP aprovou («1. sim prossiga»): `background` 121730 -> 122754 em `scripts/bundle-budget.json`; o teto da soma vai a 496191 B. Medido: soma 495149 B, a folga volta acima dos 150 B. A main já estava com 50 B de folga.
+
+## [2026-12-13 09:44] step — uat.md: UAT-339 set to fixed (F100) and UAT-193 to closed by MJRP
+
+Branch: fix/f100-uat-339-remaining
+
+The previous entry's commit carried the evidence and the log but the rows of docs/specs/uat.md missed it (the script stopped on the row's ending); this one has them: UAT-339 → fixed (F100: 6d63a37, e967c2d, 25bc281, fe45ed2, 58ec6cb · the tests · the browser proof), UAT-193 → closed, MJRP, 2026-12-13. No other row touched.
+
+## [2026-12-13 09:43] step — F100 UAT-339: fixed (the four remaining parts); UAT-193 closed by MJRP
+
+Branch: fix/f100-uat-339-remaining
+
+UAT-339 set to fixed with the five commits and the tests; the proof in a real browser is reports/evidence/F100/uat-339-remaining/ (verify.mjs, verify-proof.txt: 41 of 41, chromium 1280 and 390, the network held, no production Firebase, no Apple or Spotify). UAT-193 closed on the word of MJRP (2026-12-13): Edit Series already uses the one album picker and shows «Saving…». Open for the owner: the dead keys shell.series.* and shell.drawer.* are still in the dictionary; the weight margin of the publication budget was already below 150 B on main (50 B) and is 18 B here.
+
+## [2026-12-13 09:43] step — F100 UAT-339: the entry page's order lives in its own module, and the desktop names reuse the legacy keys shell.nav.*
+
+Branch: fix/f100-uat-339-remaining
+
+Part 1 restructured to stay inside the weight budget: public/splash/menu.js is bundled by the app too, so the order rules moved to public/splash/menuOrder.js (menu.js is byte for byte what it was) and the bar is painted again by the story of each stop after menu.js painted (paintByStory, from the --p the bar wrote). Part 4: the computer's names are the five texts shell.nav.start|albums|blend|playlists|inventory (four were dead legacy keys of the old top bar; their words are now the ones the bar shows today, «Blend» and «Mistura»; «albums» is new), so nothing changes on screen until the owner changes one. publication-budget: main 208,658 B, after the first screen 286,491 B, sum 495,149 B against the cap 495,167 B (main at e0c7096 measures 495,117 B, which already has less than the margin of 150 B); bundle-budget.mjs: inside the budget. Browser: reports/evidence/F100/uat-339-remaining/verify-proof.txt (41 of 41, chromium 1280 and 390).
 
 ## [2026-12-13 09:37] step — UAT-343: o nome da fonte vem sugerido pela IA; o lado B sai
 
@@ -30,6 +63,30 @@ Pedido do MJRP em 2026-12-13 («mude o servidor», «descarte esse conceito de l
 Branch: fix/f99-uat-343-suggested-names
 
 UAT-343 em `fixed (F99: 0adffb5 · …)`; o lado B foi descartado pelo MJRP em 2026-12-13.
+
+## [2026-12-13 09:32] step — F100 UAT-339 part 4: the names of the stops are separate for the computer and the phone
+
+Branch: fix/f100-uat-339-remaining
+
+Each stop has a name for the computer's top bar (new texts shell.nav.*, read by shell/BarMenu.tsx) and one for the phone's bar (shell.phone.tab*), both starting as the same word, each in English and Portuguese; «Topo e menu» shows both fields per stop («Criar · no computador», «Criar · no celular») and «Como fica» draws both bars in both languages. The five new texts belong to «Topo e menu» in «Textos» (one owner per text). «Funções · depois» no longer exists (the F93 delivered «Funções»; the menu has no disabled item), so the Enter-key part has nothing left to fix: checked in a browser. Tests: test/screens/admin/MenuSection.test.tsx, test/shell/Menu.test.tsx, test/screens/admin/TextsOrganized.test.tsx.
+
+## [2026-12-13 09:31] step — F100 UAT-339 part 2: Textos, Caixa and Receitas have the numbered cards and «Nesta tela»
+
+Branch: fix/f100-uat-339-remaining
+
+Each of the three screens is now cards the kit draws, with the kit's own index: Textos «Achar um texto» and «Os textos» (the state lives above the cards: useTexts), Caixa «Lado A», «Lado B» and «Adicionar um álbum», Receitas «As receitas» and «Nova receita» (useRecipesView). A section that has nothing to show yet, and the recipes while a recipe is built, stay one piece with no cards (panelSchema(plain)). The prototype draws cards only for Caixa and Receitas (CRT-01, RCP-01): the two cards of Textos are the agent's reading of «numbered cards like the other screens». Tests: test/screens/admin/TextsPanel.test.tsx › «Nesta tela». Browser: reports/evidence/F100/uat-339-remaining/verify-proof.txt.
+
+## [2026-12-13 09:18] step — F100 UAT-339 part 3: the entry page no longer flashes the file's title, icon, mark and menu order
+
+Branch: fix/f100-uat-339-remaining
+
+The page keeps what the last read of the published identity found (albumblender:entry-identity; the app's copy is the second place) and puts it on the page when the script starts, before the read answers (public/splash/publishedIdentity.js seedIdentity, copyOfIdentity, keepIdentity; splash.js). The read starts at once, not after the load, and only corrects. A first visit with no copy holds only the mark (html.ident-wait, 900 ms at most; no inline script, the page is never hidden). An image the owner took back returns to the file's own. Residual: on a first visit the tab's title and icon are the file's until the read answers. Tests: test/splash/publishedIdentity.test.js › no flash of the file's own identity.
+
+## [2026-12-13 09:16] step — F100 UAT-339 part 1: the entry page's menu follows the order saved in Topo e menu
+
+Branch: fix/f100-uat-339-remaining
+
+The top bar, the phone's bar and the footer of the entry page take the places the owner gave the stops (public/splash/menu.js applyMenuOrder, applied after the read of the published identity in splash.js). The story keeps the page's order; each stop lights its own stretch of the bar (stretchRead); the ⟲ of the story is hidden when the order is not the story's. Test: test/splash/menu.test.js › the order the owner published. The seed against the flash of the old order is part 3.
 
 ## [2026-12-13 00:01] step — MEMORY: the pending blocks stamped for the branch of the small fixes
 

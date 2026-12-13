@@ -1,9 +1,10 @@
 /**
  * «Topo e menu» (F100, REQ-05; the prototype's TOP-02 to TOP-04): the ORDER of the five stops of the app's menu, their names
- * in English and Portuguese, and how the bar reads with what is on screen now. The bar of the computer and the bar at the
- * foot of the phone are one list (shell/phoneTabs.ts): one order and one name per stop, for both.
+ * in English and Portuguese, and how the bars read with what is on screen now. The bar of the computer and the bar at the
+ * foot of the phone are one list of stops (shell/phoneTabs.ts): ONE order for both, the entry page's too; but each bar has its own
+ * name for a stop (UAT-339: «Português · computador», «Português · celular»), both starting as the same word.
  *
- * The names are published texts (`shell.phone.tab*`); the order is the `order` of the published identity
+ * The names are published texts (`shell.nav.*` for the computer, `shell.phone.tab*` for the phone); the order is the `order` of the published identity
  * (shared/content/identity.js; `published/identity`), which the bars read. One «Descartar · Salvar», in the top bar, for both.
  */
 import { useState } from 'react'
@@ -20,8 +21,14 @@ import type { Panel } from './usePanel'
 export const STOP_KEY: Record<string, string> = {
     home: 'shell.phone.tabStart', albums: 'shell.phone.tabAlbums', blend: 'shell.phone.tabBlend', playlists: 'shell.phone.tabPlaylists', inventory: 'shell.phone.tabInventory',
 }
-/** The names of the stops, in the order of the code. */
+/** The text that names each stop on the computer's top bar (shell/BarMenu.tsx writes the same keys), by the stop's id. */
+export const DESK_KEY: Record<string, string> = {
+    home: 'shell.nav.start', albums: 'shell.nav.albums', blend: 'shell.nav.blend', playlists: 'shell.nav.playlists', inventory: 'shell.nav.inventory',
+}
+/** The names of the stops on the phone, in the order of the code. */
 export const STOP_KEYS = Object.values(STOP_KEY)
+/** The names of the stops on the computer, in the order of the code. */
+export const DESK_KEYS = Object.values(DESK_KEY)
 
 /** The order with one stop moved one place up or down; the same order when it is at the end. */
 export function moved(order: readonly string[], stop: string, by: -1 | 1): string[] {
@@ -84,21 +91,26 @@ export function MenuOrder({ panel, identity }: { panel: Panel; identity: Identit
     )
 }
 
-/** Card 2, «Os nomes»: a stop is named by the name the code gave it: «Create», «Albums»… */
+/** Card 2, «Os nomes»: a stop has a name on the computer's bar and one on the phone's, each in English and Portuguese. */
 export function MenuNames({ panel, identity, deps }: { panel: Panel; identity: Identity; deps: RowDeps }) {
-    const stops = identity.value.order.map((stop) => ({ key: STOP_KEY[stop], label: panel.stored?.sources.code.pt?.[STOP_KEY[stop]] ?? panel.stored?.sources.code.en[STOP_KEY[stop]] ?? stop }))
+    const code = panel.stored?.sources.code
+    const called = (key: string, stop: string) => code?.pt?.[key] ?? code?.en[key] ?? stop
+    const stops = identity.value.order.flatMap((stop) => [
+        { key: DESK_KEY[stop], label: t('admin.menu.names.desk', { name: called(STOP_KEY[stop], stop) }) },
+        { key: STOP_KEY[stop], label: t('admin.menu.names.phone', { name: called(STOP_KEY[stop], stop) }) },
+    ])
     return <div data-block="menu-names"><NamedFields texts={stops} panel={panel} deps={deps} /></div>
 }
 
-/** Card 3, «Como fica»: the bar with the order and the names on screen now. */
+/** Card 3, «Como fica»: the two bars, the computer's and the phone's, in each language, with the order and the names on screen now. */
 export function MenuPreview({ panel, identity }: { panel: Panel; identity: Identity }) {
     return (
         <div className="cms-barsample" data-block="menu-preview">
-            {LOCALES.map((locale) => (
-                <ol key={locale} data-bar-lang={locale} aria-label={t(`admin.lang.${locale}`)}>
-                    {identity.value.order.map((stop) => <li key={stop}>{textOf(panel.values, STOP_KEY[stop], locale)}</li>)}
+            {(['desk', 'phone'] as const).flatMap((kind) => LOCALES.map((locale) => (
+                <ol key={`${kind}-${locale}`} data-bar-lang={locale} data-bar-kind={kind} aria-label={`${t(`admin.lang.${locale}`)} · ${t(`admin.menu.preview.${kind}`)}`}>
+                    {identity.value.order.map((stop) => <li key={stop}>{textOf(panel.values, (kind === 'desk' ? DESK_KEY : STOP_KEY)[stop], locale)}</li>)}
                 </ol>
-            ))}
+            )))}
         </div>
     )
 }

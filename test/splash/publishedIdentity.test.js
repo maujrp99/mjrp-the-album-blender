@@ -4,7 +4,7 @@
  * validator; nothing published, a failed read or a document that does not pass leaves the page as its HTML has it.
  */
 import { describe, it, expect, vi } from 'vitest'
-import { IDENTITY_DOCUMENT, applyIdentity, identityOfAnswer, readPublishedIdentity, startPublishedIdentity } from '../../public/splash/publishedIdentity.js'
+import { APP_COPY_KEY, ENTRY_COPY_KEY, HOLD_MS, IDENTITY_DOCUMENT, applyIdentity, copyOfIdentity, identityOfAnswer, keepIdentity, readPublishedIdentity, seedIdentity, startPublishedIdentity } from '../../public/splash/publishedIdentity.js'
 import { BATCH_GET_URL } from '../../public/splash/publishedCrate.js'
 import { codeIdentity } from '../../shared/content/identity.js'
 
@@ -42,7 +42,7 @@ describe('the identity on the entry page', () => {
         applyIdentity(doc, { ...codeIdentity(), entryTitle: { en: 'Whole albums', pt: '' }, icon: PNG }, 'pt')
         expect(seen(doc)).toEqual({ title: "The page's own", icon: PNG, mark: '/splash/wordmark.jpg' })
         applyIdentity(doc, { ...codeIdentity(), entryTitle: { en: 'Whole albums', pt: '' }, mark: PNG }, 'en')
-        expect(seen(doc)).toEqual({ title: 'Whole albums', icon: PNG, mark: PNG })
+        expect(seen(doc)).toEqual({ title: 'Whole albums', icon: '/favicon.png', mark: PNG }) // the identity is whole: the icon of the first is no longer there
         applyIdentity(page(), null, 'en')
         expect(seen(document)).toEqual({ title: "The page's own", icon: '/favicon.png', mark: '/splash/wordmark.jpg' })
     })
@@ -57,11 +57,76 @@ describe('the identity on the entry page', () => {
         expect(await readPublishedIdentity({ setTimeout, clearTimeout })).toBeNull()
     })
 
-    it('after the load, reads and puts it on the page, in the language the page is in', async () => {
+    it('reads and puts it on the page, in the language the page is in', async () => {
         const doc = page()
         const win = { document: doc, fetch: async () => ({ ok: true, json: async () => answerOf({ entryTitle: { en: 'Whole albums', pt: 'Álbuns inteiros' }, icon: PNG }) }), setTimeout, clearTimeout, AbortController, addEventListener: () => {} }
         const identity = await startPublishedIdentity(win, () => 'pt')
         expect(identity.entryTitle.pt).toBe('Álbuns inteiros')
         expect(seen(doc)).toEqual({ title: 'Álbuns inteiros', icon: PNG, mark: '/splash/wordmark.jpg' })
+    })
+
+    it('an identity the owner took back returns the page to its own icon and mark', () => {
+        const doc = page()
+        applyIdentity(doc, { ...codeIdentity(), icon: PNG, mark: PNG }, 'pt')
+        expect(seen(doc)).toMatchObject({ icon: PNG, mark: PNG })
+        applyIdentity(doc, codeIdentity(), 'pt')
+        expect(seen(doc)).toEqual({ title: "The page's own", icon: '/favicon.png', mark: '/splash/wordmark.jpg' })
+    })
+
+    it('nothing published is an answer: the code\'s identity, so a visit that kept something lets it go; a failure is still null', async () => {
+        const win = { fetch: async () => ({ ok: true, json: async () => [{ missing: IDENTITY_DOCUMENT }] }), setTimeout, clearTimeout, AbortController }
+        expect(await readPublishedIdentity(win)).toEqual(codeIdentity())
+    })
+})
+
+describe('no flash of the file\'s own identity (UAT-339)', () => {
+    const store = (kept = {}) => ({ getItem: (key) => (key in kept ? kept[key] : null), setItem: (key, text) => { kept[key] = text }, kept })
+    const win = (storage, over = {}) => {
+        const w = { document: page(), localStorage: storage, setTimeout: (fn) => { w.timers.push(fn); return 1 }, clearTimeout, timers: [], ...over }
+        return w
+    }
+
+    it('reads back the page\'s own copy, else the app\'s, through the one validator; what does not pass is no copy', () => {
+        const mine = { ...codeIdentity(), icon: PNG, order: ['blend', 'home', 'albums', 'playlists', 'inventory'] }
+        expect(copyOfIdentity(store({ [ENTRY_COPY_KEY]: JSON.stringify(mine) }))).toEqual({ identity: mine, known: true })
+        const app = { order: mine.order, entryTitle: { en: 'Whole albums', pt: '' }, panelTitle: { en: '', pt: '' } }
+        expect(copyOfIdentity(store({ [APP_COPY_KEY]: JSON.stringify(app) }))).toEqual({ identity: { ...codeIdentity(), ...app }, known: false })
+        expect(copyOfIdentity(store({ [ENTRY_COPY_KEY]: JSON.stringify({ ...mine, icon: 'https://evil.example/i.png' }) })).identity).toBeNull()
+        expect(copyOfIdentity(store({ [ENTRY_COPY_KEY]: '{not json' })).identity).toBeNull()
+        expect(copyOfIdentity(null)).toEqual({ identity: null, known: false })
+    })
+
+    it('puts the copy on the page at once, before any read, and does not hold the mark when the copy is the page\'s own', () => {
+        const mine = { ...codeIdentity(), icon: PNG, mark: PNG, entryTitle: { en: 'Whole albums', pt: 'Álbuns inteiros' } }
+        const w = win(store({ [ENTRY_COPY_KEY]: JSON.stringify(mine) }))
+        const seed = seedIdentity(w, () => 'pt')
+        expect(seen(w.document)).toEqual({ title: 'Álbuns inteiros', icon: PNG, mark: PNG })
+        expect(seed.identity).toEqual(mine)
+        expect(w.document.documentElement.classList.contains('ident-wait')).toBe(false)
+    })
+
+    it('a first visit holds the mark, never the page, until the read ends or the moment passes', () => {
+        const w = win(store())
+        const seed = seedIdentity(w, () => 'pt')
+        expect(seed.identity).toBeNull()
+        expect(w.document.documentElement.classList.contains('ident-wait')).toBe(true)
+        expect(seen(w.document).mark).toBe('/splash/wordmark.jpg')
+        seed.release()
+        expect(w.document.documentElement.classList.contains('ident-wait')).toBe(false)
+        const second = win(store())
+        seedIdentity(second, () => 'pt')
+        expect(HOLD_MS).toBeLessThanOrEqual(1000)
+        second.timers.forEach(fn => fn())
+        expect(second.document.documentElement.classList.contains('ident-wait')).toBe(false)
+    })
+
+    it('what the read finds is kept for the next visit, and handed to the menu', async () => {
+        const storage = store()
+        const w = win(storage, { fetch: async () => ({ ok: true, json: async () => answerOf({ mark: PNG, order: ['inventory', 'home', 'albums', 'blend', 'playlists'] }) }), AbortController })
+        const handed = []
+        await startPublishedIdentity(w, () => 'pt', (identity) => handed.push(identity.order))
+        expect(handed).toEqual([['inventory', 'home', 'albums', 'blend', 'playlists']])
+        expect(copyOfIdentity(storage)).toMatchObject({ known: true, identity: { mark: PNG } })
+        keepIdentity(null, codeIdentity())
     })
 })

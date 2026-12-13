@@ -3,7 +3,7 @@ id: S-82
 aliases: [S-82]
 type: requirement
 format: story
-status: Backlog
+status: In progress
 epic: "[[prd#^EP-10]]"
 planned_for: "[[ROADMAP#^REL-41]]"
 ---

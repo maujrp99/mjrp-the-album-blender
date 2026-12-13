@@ -18,6 +18,8 @@ nav.ms,.top nav.ms{position:relative;display:grid;gap:0;grid-template-columns:re
 .ms .stop.cur{color:var(--orange-text)}
 .ms .flipmark{position:absolute;z-index:2;left:59%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;width:12px;height:24px;color:var(--faint);text-decoration:none;font-size:14px;border-radius:6px}
 .ms .flipmark.on{color:var(--orange-text)}
+/* the owner gave the stops another order than the page's story (F100, UAT-339): the ⟲ of the story has no place between them */
+.ms[data-order="custom"] .flipmark{display:none}
 .eqbar{position:absolute;left:0;right:0;display:flex;align-items:flex-end;gap:2px;pointer-events:none}
 .eqbar i{flex:1 1 0;min-width:1px;border-radius:1px 1px 0 0;background:rgba(255,255,255,.2);height:var(--h);transform-origin:center bottom}
 .eqbar i.on{background:linear-gradient(0deg,#dc2626,#f97316 60%,#fbbf24)}

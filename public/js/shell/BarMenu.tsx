@@ -76,7 +76,7 @@ function Stop({ tab, current, icons, onStop }: { tab: PhoneTab; current: boolean
     return (
         <a className={`stop${current ? ' cur' : ''}`} href={`/${tab.route}`} data-link="" data-tab={tab.id} data-for={tab.id} aria-current={current ? 'page' : undefined} onClick={onStop ? (event) => onStop(event, tab) : undefined}>
             {icons ? <StopIcon id={tab.id} /> : null}
-            <span className="lb">{t(tab.labelKey)}</span>
+            <span className="lb">{t(icons ? tab.labelKey : `shell.nav.${tab.id === 'home' ? 'start' : tab.id}`)}</span>
         </a>
     )
 }

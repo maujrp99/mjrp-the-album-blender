@@ -21,8 +21,7 @@ const DOWN = <svg width="16" height="16" viewBox="0 0 24 24" {...LINE}><path d="
 /** The side of a cover in the lists, in CSS pixels; the image asked for is twice that, for a sharp screen. */
 const COVER = 56
 
-/** The id of a side's heading and the name of «add to that side», written whole (no name is glued at run time). */
-const HEADING: Record<Side, string> = { a: 'cms-side-a', b: 'cms-side-b' }
+/** The name of «add to that side», written whole (no name is glued at run time). */
 const ADD: Record<Side, string> = { a: 'add-a', b: 'add-b' }
 
 const sideName = (side: Side): string => t(`admin.crate.side.${side}`)
@@ -58,7 +57,7 @@ function Row({ crate, side, index, album, onAct }: { crate: Crate; side: Side; i
     )
 }
 
-function SideList({ crate, side }: { crate: Crate; side: Side }) {
+export function SideList({ crate, side }: { crate: Crate; side: Side }) {
     const list = crate.sides[side]
     const { min, max } = limitsOf(side)
     const state = crate.counts[side]
@@ -82,12 +81,11 @@ function SideList({ crate, side }: { crate: Crate; side: Side }) {
         setFocus({ id: album.id, index, act })
     }
     return (
-        <section className="cms-side" data-side={side} data-count={list.length} data-count-state={state} aria-labelledby={HEADING[side]} ref={box}>
+        <section className="cms-side" data-side={side} data-count={list.length} data-count-state={state} aria-label={sideName(side)} ref={box}>
+            {/* the name of the side and its line are the card's (the kit draws them, UAT-339); the count and the limits stay here */}
             <header className="cms-side-h">
-                <h2 id={HEADING[side]}>{sideName(side)}</h2>
                 <span className={state === 'ok' ? 'ak-badge' : 'ak-badge err'} data-count-tag>{counted(list.length)} · {t('admin.crate.limits', { min, max })}</span>
             </header>
-            <p className="cms-soft">{t(`admin.crate.side.hint.${side}`)}</p>
             {state !== 'ok' && <p className="ak-err-t" role="alert" data-count-problem={state}>{t(`admin.crate.${state}`, { side: sideName(side), min, max })}</p>}
             {!canTake(crate.sides, side) && state === 'ok' && <p className="cms-full" role="status" data-side-full>{t('admin.crate.full', { side: sideName(side), max })}</p>}
             <ol className="cms-albums">
@@ -125,12 +123,11 @@ function Found({ crate }: { crate: Crate }) {
     return <ul className="cms-albums" data-search="found" aria-label={t('admin.crate.add.results')}>{found.albums.map((album) => <Result key={album.id} crate={crate} album={album} />)}</ul>
 }
 
-function Add({ crate }: { crate: Crate }) {
+export function Add({ crate }: { crate: Crate }) {
     const [query, setQuery] = useState('')
     const submit = (event: FormEvent) => { event.preventDefault(); crate.seek(query) }
     return (
-        <section className="cms-side cms-add" aria-labelledby="cms-add-t">
-            <header className="cms-side-h"><h2 id="cms-add-t">{t('admin.crate.add.title')}</h2></header>
+        <section className="cms-side cms-add" aria-label={t('admin.crate.add.title')}>
             <form className="cms-tools" role="search" onSubmit={submit}>
                 <label className="ak-vh" htmlFor="cms-crate-q">{t('admin.crate.add.label')}</label>
                 <input id="cms-crate-q" type="search" className="ak-input" placeholder={t('admin.crate.add.label')} value={query} autoComplete="off" maxLength={300} onChange={(event) => setQuery(event.target.value)} />
@@ -199,7 +196,7 @@ function BarInfo({ crate }: { crate: Crate }) {
 }
 
 /** The save bar of the crate: the same bar as the texts', saying the crate. */
-function CrateBar({ crate }: { crate: Crate }) {
+export function CrateBar({ crate }: { crate: Crate }) {
     const busy = crate.save.step === 'saving'
     const held = busy || crate.save.step === 'conflict'
     const canSave = crate.unsaved && crate.valid && !held
@@ -226,17 +223,5 @@ export function CrateSource({ crate }: { crate: Crate }) {
         <p className="cms-site" data-crate-source={source}>
             <span className="cms-soft">{t('admin.crate.source.label')}:</span> <b>{t(`admin.crate.source.${source}`)}</b>
         </p>
-    )
-}
-
-export function CrateSection({ crate }: { crate: Crate }) {
-    return (
-        <>
-            <CrateBar crate={crate} />
-            <div className="cms-crate">
-                {SIDES.map((side) => <SideList key={side} crate={crate} side={side} />)}
-            </div>
-            <Add crate={crate} />
-        </>
     )
 }

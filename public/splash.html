@@ -134,6 +134,8 @@ html:not(.crate-ready) .crate-css,html:not(.crate-ready) #who,html:not(.crate-re
 
 /* side B: the CTA */
 .final .ctas{margin-top:8px}
+/* a first visit, no copy of the owner's identity yet: the file's mark waits for the read, a moment at most (public/splash/publishedIdentity.js seedIdentity) */
+html.ident-wait img.logo{visibility:hidden}
 footer{border-top:1px solid var(--line);padding:32px 0 calc(40px + env(safe-area-inset-bottom));color:var(--faint);font-size:14px}
 footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
 footer nav{display:flex;gap:4px;flex-wrap:wrap}
@@ -614,7 +616,7 @@ html:not(.moving) .v4-motif *,html:not(.moving) .v4-motif *::before{animation-pl
 </main>
 
 <footer><div class="wrap">
-  <div class="row"><span>The Album Blender</span><nav aria-label="" data-i18n-aria="footer.aria"><a class="only-out" href="/start" data-i18n="openapp"></a><a class="only-out" href="/start?signin" data-i18n="signin"></a><a class="only-in" href="/start" data-i18n="m.start"></a><a class="only-in" href="/albums" data-i18n="m.albums"></a><a class="only-in" href="/blend" data-i18n="m.blend"></a><a class="only-in" href="/saved-playlists" data-i18n="m.playlists"></a><a class="only-in" href="/inventory" data-i18n="m.inventory"></a><a href="/admin" data-i18n="m.admin"></a></nav></div>
+  <div class="row"><span>The Album Blender</span><nav aria-label="" data-i18n-aria="footer.aria"><a class="only-out" href="/start" data-i18n="openapp"></a><a class="only-out" href="/start?signin" data-i18n="signin"></a><a class="only-in" href="/start" data-stop="start" data-i18n="m.start"></a><a class="only-in" href="/albums" data-stop="albums" data-i18n="m.albums"></a><a class="only-in" href="/blend" data-stop="blend" data-i18n="m.blend"></a><a class="only-in" href="/saved-playlists" data-stop="playlists" data-i18n="m.playlists"></a><a class="only-in" href="/inventory" data-stop="inventory" data-i18n="m.inventory"></a><a href="/admin" data-i18n="m.admin"></a></nav></div>
   <!--splash:credit-->
 </div></footer>
 

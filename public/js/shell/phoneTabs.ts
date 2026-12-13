@@ -12,6 +12,7 @@ import { t } from '../i18n/t.js'
 
 export interface PhoneTab {
     id: string
+    /** The name on the phone's bar (the owner may change it apart from the computer's). */
     labelKey: string
     route: string
     under: readonly string[]
