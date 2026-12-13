@@ -423,7 +423,7 @@ export function startSplash(win) {
     view.layoutCss('a1'); view.caption('a1'); onScroll(); wake()
     language.start()
 
-    startMenuBar(win)
+    const bar = startMenuBar(win)
     startAmbient(win)
     startShelf(win)
     // the account: a visitor until the browser says otherwise; on the phone the visitor's «Criar» opens the app from the first moment (F96)
@@ -441,7 +441,7 @@ export function startSplash(win) {
     const waits = readsPublishedCrate(win, crate.imgs)
     // the title of the tab, the icon and the mark the owner published (F100), after the load too; a page that does not ask the database
     // for the crate (the fictional albums, a browser with no fetch) does not ask for this either
-    if (waits) startPublishedIdentity(win, () => lang).then((identity) => { page.identity = identity }, () => {})
+    if (waits) startPublishedIdentity(win, () => lang).then((identity) => { page.identity = identity; if (identity && bar) bar.reorder(win, identity.order) }, () => {})
     page.published = startPublishedCrate(win, crate, (next) => swapCrate(win, page, crate, view, () => lang, next)).catch(() => 'failed')
     // the crate, its caption and the phone's row show once (UAT-358): when the read has ended, or at the ceiling; at once when nothing is read
     const show = () => H.classList.add('crate-ready')

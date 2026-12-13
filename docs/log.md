@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-13 09:16] step — F100 UAT-339 part 1: the entry page's menu follows the order saved in Topo e menu
+
+Branch: fix/f100-uat-339-remaining
+
+The top bar, the phone's bar and the footer of the entry page take the places the owner gave the stops (public/splash/menu.js applyMenuOrder, applied after the read of the published identity in splash.js). The story keeps the page's order; each stop lights its own stretch of the bar (stretchRead); the ⟲ of the story is hidden when the order is not the story's. Test: test/splash/menu.test.js › the order the owner published. The seed against the flash of the old order is part 3.
+
 ## [2026-12-13 00:01] step — MEMORY: the pending blocks stamped for the branch of the small fixes
 
 Branch: fix/f100-painel-small-fixes

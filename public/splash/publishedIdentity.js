@@ -5,8 +5,9 @@
  * validator, and only then put on the page. Nothing published, a read that fails or is late, or a document that does not pass
  * the check leaves the page as its own HTML has it: nothing here ever throws to the page.
  *
- * The MENU of this page does not follow the published order: its stops are the chapters of the page's own story, in the order
- * the page is written (splash.js ORDER, the two sides of the crate).
+ * The MENU of this page follows the published order (UAT-339; menu.js applyMenuOrder): the stops of the top bar, of the phone's bar
+ * and the links of the footer take the places the owner gave them. The story keeps the page's own order (splash.js ORDER, the two
+ * sides of the crate): each stop lights when ITS story is read.
  */
 import { readIdentityDocument } from '@shared/content/identity.js'
 import { BATCH_GET_URL, FIRESTORE_PROJECT, READ_TIMEOUT_MS, plainOf } from './publishedCrate.js'

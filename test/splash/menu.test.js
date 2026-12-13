@@ -5,7 +5,7 @@
  * public/splash/visitorDoor.js, test/splash/phoneEntryPage.test.js.
  */
 import { describe, it, expect, beforeEach } from 'vitest'
-import { MENU, SLOTS, menuHref, barProgress, stopIndex, applyAccount } from '../../public/splash/menu.js'
+import { MENU, SLOTS, menuHref, barProgress, stopIndex, applyAccount, applyMenuOrder, menuIn, stretchRead } from '../../public/splash/menu.js'
 import { ORDER, TRACKS } from '../../public/splash/splash.js'
 
 describe('the menu', () => {
@@ -78,5 +78,47 @@ describe('signed in or out', () => {
         expect(document.documentElement.classList.contains('in')).toBe(false)
         expect([...document.querySelectorAll('.stop')].map(a => a.getAttribute('href')))
             .toEqual(['#start', '#albums', '#blend', '#playlists', '#inventory'])
+    })
+})
+
+describe('the order the owner published (F100, UAT-339)', () => {
+    const page = () => {
+        document.body.innerHTML = `<nav class="ms" id="ms"><a class="stop" data-for="start"></a><a class="stop" data-for="albums"></a><a class="stop" data-for="blend"></a><a class="stop" data-for="playlists"></a><a class="stop" data-for="inventory"></a><a class="flipmark"></a><div id="eqbar"></div></nav>
+            <footer><nav><a class="only-out" href="/start"></a><a class="only-in" data-stop="start"></a><a class="only-in" data-stop="albums"></a><a class="only-in" data-stop="blend"></a><a class="only-in" data-stop="playlists"></a><a class="only-in" data-stop="inventory"></a><a href="/admin"></a></nav></footer>`
+        return document
+    }
+    const bar = (doc) => [...doc.querySelectorAll('#ms .stop')].map(a => a.getAttribute('data-for'))
+    const foot = (doc) => [...doc.querySelectorAll('footer nav a')].map(a => a.getAttribute('data-stop') || a.getAttribute('href'))
+
+    it('the app\'s ids are this page\'s (home is start); an order that is not every stop once is the page\'s own', () => {
+        expect(menuIn(['inventory', 'home', 'blend', 'albums', 'playlists']).map(m => m.id)).toEqual(['inventory', 'start', 'blend', 'albums', 'playlists'])
+        expect(menuIn(['home', 'albums']).map(m => m.id)).toEqual(MENU.map(m => m.id))
+        expect(menuIn(['home', 'home', 'blend', 'albums', 'playlists']).map(m => m.id)).toEqual(MENU.map(m => m.id))
+        expect(menuIn(undefined)).toBe(MENU)
+    })
+
+    it('the stops of the bar and the links of the footer take the order, the other links stay where they were', () => {
+        const doc = page()
+        expect(applyMenuOrder(doc, ['playlists', 'home', 'albums', 'inventory', 'blend'])).toBe(true)
+        expect(bar(doc)).toEqual(['playlists', 'start', 'albums', 'inventory', 'blend'])
+        expect(doc.getElementById('ms').lastElementChild.id).toBe('eqbar')
+        expect(doc.querySelector('#ms .flipmark').nextElementSibling.id).toBe('eqbar')
+        expect(foot(doc)).toEqual(['/start', 'playlists', 'start', 'albums', 'inventory', 'blend', '/admin'])
+        expect(doc.getElementById('ms').getAttribute('data-order')).toBe('custom')
+    })
+
+    it('the order of the story is the page as it was: no mark, and the owner can go back to it', () => {
+        const doc = page()
+        applyMenuOrder(doc, ['inventory', 'blend', 'albums', 'home', 'playlists'])
+        expect(applyMenuOrder(doc, ['home', 'albums', 'blend', 'playlists', 'inventory'])).toBe(false)
+        expect(bar(doc)).toEqual(['start', 'albums', 'blend', 'playlists', 'inventory'])
+        expect(foot(doc)).toEqual(['/start', 'start', 'albums', 'blend', 'playlists', 'inventory', '/admin'])
+        expect(doc.getElementById('ms').hasAttribute('data-order')).toBe(false)
+    })
+
+    it('each stop lights its own stretch of the bar: its story read, wherever it stands', () => {
+        expect([0.1, 0.5, 0.9].map(p => MENU.map((m, i) => stretchRead(p, i)))).toEqual([
+            [0.5, 0, 0, 0, 0].map(n => expect.closeTo(n)), [1, 1, 0.5, 0, 0].map(n => expect.closeTo(n)), [1, 1, 1, 1, 0.5].map(n => expect.closeTo(n))
+        ])
     })
 })
