@@ -217,7 +217,8 @@ export class PlaylistsController {
         } catch (err) {
             if (err?.name === 'BlendCancelledError') return null // the person left the screen
             console.error('[PlaylistsController] Generation failed:', err)
-            toast.error(err.message)
+            // F99: a recipe whose own source cannot be read says what the Blend says, in the person's language, never the internal refusal with the id
+            toast.error(err?.name === 'OwnSourceUnavailable' ? t('blend.sourceUnavailable') : err.message)
             return null
         } finally {
             this._showGenerating(false)

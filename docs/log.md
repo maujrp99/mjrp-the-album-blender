@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 22:59] step — F99: «gerar de novo» with an unavailable own source says the Blend's sentence (UAT-342)
+
+Branch: fix/f99-own-source-small-fixes
+
+O toast usa blend.sourceUnavailable (localizada, sem id) em vez da recusa interna em inglês.
+
 ## [2026-12-12 22:59] step — F99: the unavailable own-source warning shows by the chosen recipe card (UAT-341)
 
 Branch: fix/f99-own-source-small-fixes
