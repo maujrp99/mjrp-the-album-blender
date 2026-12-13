@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-13 09:44] step — uat.md: UAT-339 set to fixed (F100) and UAT-193 to closed by MJRP
+
+Branch: fix/f100-uat-339-remaining
+
+The previous entry's commit carried the evidence and the log but the rows of docs/specs/uat.md missed it (the script stopped on the row's ending); this one has them: UAT-339 → fixed (F100: 6d63a37, e967c2d, 25bc281, fe45ed2, 58ec6cb · the tests · the browser proof), UAT-193 → closed, MJRP, 2026-12-13. No other row touched.
+
 ## [2026-12-13 09:43] step — F100 UAT-339: fixed (the four remaining parts); UAT-193 closed by MJRP
 
 Branch: fix/f100-uat-339-remaining
