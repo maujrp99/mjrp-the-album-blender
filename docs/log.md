@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 22:59] step — F99: on the phone the own-source screen hides the section header (UAT-340)
+
+Branch: fix/f99-own-source-small-fixes
+
+O cabeçalho da seção do Painel não é desenhado no celular enquanto a tela da fonte própria está aberta; só a seta e o título dela.
+
 ## [2026-12-12 18:26] session — fecho do orquestrador: link do Admin, conform e info-arch no ar
 
 Branch: main

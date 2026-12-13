@@ -4,6 +4,7 @@
  * said in words and shown in the preview, the version before kept, the three kinds of refusal, each named failure with «try again»,
  * starting over, saving, and the saved source back in the builder, chosen. The AI is a list of answers: the route is never called.
  */
+import fs from 'node:fs'
 import { describe, it, expect, afterEach } from 'vitest'
 import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
 import { PREVIEW_KEY, setLocale } from '../../../public/js/i18n/t.js'
@@ -55,6 +56,17 @@ describe('the way in, from the builder (REQ-04)', () => {
         expect(app.querySelector('[data-source-screen]')).not.toBeNull()
         expect(text('[data-source-screen] h1')).toBe('A ranking source, made with AI')
         expect(app.querySelector('[data-builder]')).toBeNull()
+    })
+
+    it('while the screen is open the root says so, and on the phone the skin hides the section header (UAT-340)', async () => {
+        const { app, click } = await show()
+        const root = app.querySelector('.cms') as HTMLElement
+        expect(root.hasAttribute('data-own-source')).toBe(false)
+        await click('[data-act="to-own-source"]')
+        expect(root.hasAttribute('data-own-source')).toBe(true)
+        expect(fs.readFileSync('public/css/admin-skin.css', 'utf8')).toMatch(/\.cms\[data-own-source\] \.ak-top \{ display: none; \}/)
+        await click('[data-act="source-to-builder"]')
+        expect(root.hasAttribute('data-own-source')).toBe(false)
     })
 
     it('the way back keeps the builder as it was', async () => {

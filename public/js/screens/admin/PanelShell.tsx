@@ -328,7 +328,8 @@ export function PanelShell(props: PanelProps) {
     const [textsLink, setTextsLink] = useState<Element | null>(null)
     useLayoutEffect(() => setTextsLink(root?.querySelector('.ak-nav a[href$="/texts"]') ?? null), [root])
     return (
-        <div ref={setRoot} className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}>
+        <div ref={setRoot} className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}
+            data-own-source={section === 'recipes' && recipes.phase === 'ready' && recipes.builder && own.open ? '' : undefined}>
             <TopBarContext.Provider value={bar}>
                 <KitApp schema={schema} ports={ports} brand={{ name: t('admin.shell.brand'), small: `${t('admin.shell.small')} · ${window.location.host}` }} group={t('admin.shell.group')}
                     foot={<Foot signOut={props.signOut} />} overview={{ title: t('admin.overview.title'), subtitle: t('admin.overview.subtitle'), lead }}
