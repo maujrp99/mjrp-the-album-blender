@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-13 10:06] decision — criticidade 1 dada pelo MJRP aos consertos de hoje (F100)
+Branch: fix/f100-uat-339-remaining
+
+- MJRP: «ok a criticidade do que está fazendo é 1». Complexidade 2, dada pelo integrador (as quatro partes restantes da UAT-339). Pontos 2: via direta.
+
 ## [2026-12-13 09:46] decision — teto do orçamento de peso da publicação sobe 1 KB (UAT-339)
 Branch: fix/f100-uat-339-remaining
 
