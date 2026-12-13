@@ -7,7 +7,7 @@ status: firme
 atualizado: 2026-12-12
 fontes: [conventionalcommits.org, mjrp-deployer (aposentada, S-76), 1999-fowler-refactoring]
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 **Regra master** (MJRP, 2026-11-05 09:11): se o MJRP pedir para quebrar uma regra, todo agente aceita, inclusive os juízes: diz o que quebra, segue e registra no log com as palavras dele. Não alcança o que a máquina recusa (hook, Touch ID, classificador), que volta a ele sem contorno.
 
@@ -82,7 +82,10 @@ spec, plan e tasks em esboço, com a via e o tipo declarados — `lane` e `solut
   **não** serve: guarda as linhas e perde a ordem das datas. Os drivers só agem com as duas peças: a linha do `.gitattributes`
   que liga o arquivo (versionada; o refresh do kernel a escreve) e a configuração do clone (`merge_train.py install-driver`,
   que só diz «instalado» quando o `git check-attr` confirma a ligação). O I5 do doctor cobra a ligação.
-- **Id de UAT:** `merge_train.py next-uat-id --reserve` (main + ramos abertos + reservas dos worktrees). Se mesmo assim
+- **Id de UAT:** com a chave `tracking_writer` ligada, só o orquestrador reserva, no checkout principal com a `main` no HEAD:
+  `merge_train.py next-uat-id --reserve` lê só a `main` (sem ramos nem reservas de worktree), e a sessão relata a issue achada
+  (`tracking_report.py report <item> issue_found`), cujo id nasce no `apply`. Com a chave desligada, qualquer sessão reserva com
+  `merge_train.py next-uat-id --reserve` (main + ramos abertos + reservas dos worktrees). Se mesmo assim
   colidir, o integrador renumera o segundo e abre uma linha NOVA no log — entrada antiga nunca se edita.
 - **Merge aberto de outra sessão:** o `commit-msg` avisa (nunca bloqueia) quando há `MERGE_HEAD` e o commit não é o merge.
 
@@ -91,7 +94,7 @@ spec, plan e tasks em esboço, com a via e o tipo declarados — `lane` e `solut
 Um trem é um branch temporário que junta vários branches de feature, é verificado uma vez só e entra na `main` em um único merge.
 
 1. **Worktree próprio.** O integrador cria o branch `integrate/<data>-<nome>-onto-main` a partir da `main`, numa pasta separada. O checkout principal fica na `main`, porque é dele que o Control Center e o arraste leem.
-2. **Merge de cada feature**, com `--no-ff`, em ordem: primeiro aquilo de que as outras dependem. É o `merge_train.py merge <branch>`, que confere antes se há merge aberto ou trava, faz o merge e confere os ids do registro de issues.
+2. **Merge de cada feature**, com `--no-ff`, em ordem: primeiro aquilo de que as outras dependem. É o `merge_train.py merge <branch>`, que confere antes se há merge aberto ou trava, faz o merge e confere os ids do registro de issues. Antes, ele escolhe o trem do branch pelos pontos (complexidade 1 a 3, da IA, vezes criticidade 1 a 5, do humano; sem valor, 3): 1 a 5 **via direta** (os autotestes das peças tocadas e as checagens do pre-commit, fora da fila pesada), 6 a 10 **trem leve** (mais a suíte rápida do projeto), 11 a 15 **trem completo** (os autotestes do kernel, como sempre). O que o branch toca só sobe o trem: trava, hook ou sensor, kernel que viaja, catálogo, migração ou contrato de dados, no mínimo o leve; várias features no branch, o completo. A regra inteira: merge-train.
 3. **Conflitos, por tipo de arquivo:**
    - log: juntam-se as entradas;
    - `uat.md`: `uat-merge`, que junta linhas e renumera ids;
@@ -214,7 +217,8 @@ clean` passam. Se o próprio hook falha, sai 0 com «nao avaliou». Portas que e
   **Sem a lista não há trava** (F173, UAT-480): um projeto sem `docs/specs/priority.md` não tem ordem nenhuma (o app lê o arquivo ausente
   como lista vazia), e o `priority_gate_check.py` deixa passar os commits dele. Com a lista, a trilha Humano só começa o que está nela, e o que já começou quando ela existe segue
   (não é recusado). O refresh do kernel não cria a lista nem liga a trava. O primeiro arraste dele cria a lista com a ordem que ele deu, com o título `# Prioridade` (emenda à CC-ADR-0029 § 3, aceita pelo MJRP como CC-ADR-0040): o commit de ordem leva o arquivo novo, e a lista passa a existir.
-- **O começo é a reserva da sessão, não o commit** (F265, UAT-582, CC-ADR-0055; o MJRP, 2026-11-16): o lease da sessão (`session_lease.py`, registrado e renovado pelo hook `SessionStart`/`Stop`) reserva a feature que o branch do worktree nomeia pela `branch-convention@2`, ou a que o `session_lease.py claim --feature FNN` declara. O board (`rules/sessions.py`) e o `priority_next.py` leem os leases de todos os worktrees (`git worktree list`): a feature da «Priorizada» com sessão ativa está «Em andamento» desde o primeiro turno; a de sessão encerrada ou 12 h sem sinal, sem commit, fica na «Priorizada» com «parou sem entregar». Fora da lista a reserva não começa nada. A trava do pre-commit acima e a recusa do arraste seguem julgando pelo git.
+- **O começo é o movimento do orquestrador, com a chave ligada** (F397, a regra fundamental do board): com `tracking_writer: on`, a feature começa quando o orquestrador a move a «Em andamento» (`board_move.py move FNN in_progress`, na `main` do checkout principal) e grava o commit de início na `main`, antes de abrir a sessão. O board e o `priority_next.py` leem só a `main` e o registro do board (`.mjrp/board.jsonl` do checkout principal): nem o lease nem o nome do branch reservam. O lease de presença continua como aviso de sessão viva. Com a chave desligada, vale o parágrafo seguinte.
+- **O começo é a reserva da sessão, não o commit** (com a chave desligada; F265, UAT-582, CC-ADR-0055; o MJRP, 2026-11-16): o lease da sessão (`session_lease.py`, registrado e renovado pelo hook `SessionStart`/`Stop`) reserva a feature que o branch do worktree nomeia pela `branch-convention@2`, ou a que o `session_lease.py claim --feature FNN` declara. O board (`rules/sessions.py`) e o `priority_next.py` leem os leases de todos os worktrees (`git worktree list`): a feature da «Priorizada» com sessão ativa está «Em andamento» desde o primeiro turno; a de sessão encerrada ou 12 h sem sinal, sem commit, fica na «Priorizada» com «parou sem entregar». Fora da lista a reserva não começa nada. A trava do pre-commit acima e a recusa do arraste seguem julgando pelo git.
 - **`pre-commit` e a tela compilada (F57, CC-ADR-0027):** recusa qualquer entrada do índice sob `apps/control-center/web/dist/`,
   que não é versionada (o serviço compila a tela). Num merge de ramo anterior à F57, `merge_train.py dist-resolve` mantém a
   remoção (`git rm --cached`; o disco fica, derivado).
@@ -225,6 +229,9 @@ clean` passam. Se o próprio hook falha, sai 0 com «nao avaliou». Portas que e
 
 ## History
 
+- **2026-12-12 17:48** · um trem só, completo, para todo branch → o `merge_train.py merge` escolhe o trem pelos pontos (complexidade × criticidade: via direta, trem leve ou trem completo) e pelo piso do que o branch toca, com a verificação diária da `main` como rede (F403, UAT-719).
+- **2026-12-12 18:30** · kernel que viaja, catálogo ou contrato de dados davam o piso do trem completo → dão o piso do trem leve; só várias features no branch dão o completo (ordem do MJRP, para agilizar os merges; ver merge-train).
+- **2026-12-12 15:42** · o id de UAT e o começo de uma feature diziam só o caminho da sessão (ela reserva o id; ela se reserva pelo lease ou pelo branch) → dizem o que vale com `tracking_writer: on` (o orquestrador reserva e move; a sessão relata) e guardam o caminho antigo como «com a chave desligada» (F397, segunda passada)
 - **2026-11-17 09:09** · **O trem prepara o branch antes de pedir a aprovação do iPhone** (F263, UAT-510): a assinatura é do commit exato, então trazer a `main` depois da aprovação a perdia e o MJRP aprovava duas vezes. `merge_train.py approve` (e o `merge`, com o ouvinte no ar) traz a `main` ao branch primeiro e abre o pedido para a ponta resultante. O que a passkey assina não mudou. Aviso no iPhone: só com a tela aberta (leitura ao voltar à página); push de verdade fica como proposta, pois exige serviço externo.
 - **2026-11-16 12:16** · **«Em andamento» pela reserva da sessão** (F265, UAT-582, CC-ADR-0055; pedido do MJRP pelo MJRP Personal: «em andamento nao pode depender de um commit, pq vc nao começa comitando»). O primeiro passo de quem começa deixou de ser o commit de início e passou a ser a reserva: o branch do worktree com o nome da convenção, ou o `claim`; o lease vira automático por hook e o board lê os de todos os worktrees.
 - **2026-11-08 22:22** · **O trem, passo a passo** (pedido do MJRP: o texto da explicação técnica vai ao material de CI/CD): a nova seção descreve os oito passos, por que existe e o custo.

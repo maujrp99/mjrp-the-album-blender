@@ -7,7 +7,7 @@ status: firme
 atualizado: 2026-10-30
 fontes: [wiki/sources/2026-10-07-mjrp-loop-engineering-handbook.md, pasquadev-harness-e-loop-engineering, waldemar-neto-loop-engineering-500k-linhas, google-cloud-tech-graph-engineering-101, google-cloud-tech-ai-agents-explained, karpathy-no-priors-skill-issue, austin-marchese-karpathy-method]
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 **Loop engineering** é projetar o ciclo que roda **sem você**: o agente raciocina, age, observa e
@@ -170,7 +170,7 @@ N voltas) e **rota clara para o humano**. O ciclo da IBM — objetivo → ação
 *act → observe → decide → repeat* — diferem num ponto: no segundo, o *decide* é do harness.
 
 **LLM como juiz:** evitar um segundo modelo como **juiz único** — modelos compartilham pontos cegos. Onde não existe
-verificador determinístico (UX, conteúdo), o juiz é o humano, com o LLM de apoio (o juiz de UX do MJRP é isso).
+verificador determinístico (UX, conteúdo), o juiz é o humano, com o LLM de apoio (o juiz de UX do MJRP é isso: opcional, e sempre perguntado a ele se o caso precisa).
 
 ## How MJRP uses it
 
@@ -215,7 +215,7 @@ Os tipos de eval têm os nomes da seção «Evals» logo abaixo: **regras** (not
 |---|---|---|---|---|
 | **Intake** | a demanda → a triagem: serve a qual resultado? qual via? | a demanda numa via, ou rejeitada com motivo | o humano aprova o brief (`mjrp-structuring-requests`) | **humano**: o brief reconhecido antes de qualquer trabalho; o retrabalho depois da entrega é o sinal de que a triagem errou. Não há eval automática da triagem |
 | **Discovery** | Explorar ⇄ Enquadrar | a premissa mais arriscada decidida: avançar, iterar ou pivotar; a arquitetura enquadrada | o humano, com o crítico de arquitetura (LLM de apoio, nunca juiz único) | **LLM como juiz** (os quatro riscos como teste; a crítica da ADR por regra, P0/P1/P2) + **regras** (o sensor do grafo de requisitos) |
-| **Design** | Desenhar → Criticar → Ver na tela, a cada versão do protótipo | o protótipo julgado sem P0 e aprovado, os requisitos Ready; sai pelo «Pronto para construir» | o juiz de UX (`mjrp-critiquing-ux-ui`) e o humano, que vê a tela | **LLM como juiz** (o cânone de design, por id) + **regras** (os sensores do inventário, W11, e do protótipo × info-arch × wireframes, W14) + **humano** (o olho na tela) |
+| **Design** | Desenhar → Criticar → Ver na tela, a cada versão do protótipo | o protótipo aprovado (e, se ele pediu o juiz de UX, sem P0), os requisitos Ready; sai pelo «Pronto para construir» | o juiz de UX (`mjrp-critiquing-ux-ui`) e o humano, que vê a tela | **LLM como juiz** (o cânone de design, por id) + **regras** (os sensores do inventário, W11, e do protótipo × info-arch × wireframes, W14) + **humano** (o olho na tela) |
 | **Delivery** | Spec → Plano → Tasks → Executar/QA; executor → juiz → integrador | o verificador passa, o juiz (um por lote) sem P0, o integrador junta | o juiz, que não fez (`mjrp-ensuring-quality`, `mjrp-ensuring-sdd`, `mjrp-assessing-code-quality`) | **regras** (o `doctor` e os sensores, que dão 0 ou 1) + **execução** (os testes; a reconferência visual, que captura os dois lados e dá 0 ou 1 por regra) + **LLM como juiz** (a rubrica de qualidade); cada critério aponta o teste que o prova (`verified_by`) |
 | **↳ Executar ⇄ Verificar** (aninhado no Delivery) | uma task: implementar ⇄ rodar o verificador | o `--until` dá exit 0, ou o teto de 3 rodadas, a falta de progresso ou o orçamento de tokens | o verificador, uma máquina (`loop.py`) | **regras** e **execução**: o código de saída do comando declarado; sem critério, o loop recusa começar (II.4) |
 | **Release** | Homologação → Aceito → Deploy | Aceito (o OK do humano), ou Fechado pela reconferência independente; a issue achada volta ao Intake | o humano, no que há para ele ver, decidir ou de segurança; senão a reconferência independente | **humano** (ele usa o entregue) ou **LLM como juiz** (a reconferência independente: outro agente confere o entregue contra a evidência) |
@@ -360,6 +360,7 @@ Verified, o URL de WebArena, OSWorld e BrowseComp, e a magnitude exata dos viese
 
 ## History
 
+- **2026-12-12 16:27** · **O juiz de UX passa a ser opcional, mas sempre perguntado** (UAT-712; decisão do MJRP, 2026-12-12: «o juiz de UX deveria ser askUser se para aquele/contexto cenário do momento deveria precisar de juiz, ou seja, passa a ser opcional, mas SEMPRE perguntado para o humano se precisa de juiz»; a aprovação dele do protótipo já é o julgamento, e nos ajustes que ele pede nenhum juiz de UX revisa o pedido). Antes de o protótipo chegar a ele — via padrão, via rápida e protótipo rápido —, o agente pergunta com AskUserQuestion se este caso precisa do juiz de UX (sim, rode / não, eu mesmo julgo); nunca pula a pergunta, nunca decide sozinho. A resposta fica numa linha datada no nó do requisito (onde ia `ux-audit: passa`) e no registro do protótipo; «não precisa, MJRP, <data>» satisfaz o que a auditoria satisfazia. O momento Delivery da `mjrp-critiquing-ux-ui` (a tela entregue, §I.12) não muda.
 - **2026-10-30 23:43** · **O Release passa a Homologação → Aceito → Deploy** (ADR-0029; decisão do MJRP de 2026-10-30 23:40): o OK do humano autoriza a publicação. O desenho do ciclo (v13) e a linha «Release» da tabela dos loops trocam a ordem. Antes: «Homologação → Deploy → Aceito».
 - **2026-10-30 21:59** · **A seção «Evals»** (UAT-421; o MJRP, 2026-10-30 21:15, sobre a pesquisa `reports/research/2026-10-30-evals-for-agents.md`): a definição, os tipos (regras, LLM como juiz com os vieses e a mitigação, execução, humano, red teaming e injeção de prompt), as evals de agente (resultado, trajetória, `pass@k` e `pass^k`), a prática (o golden set, o CI, a barra de erro) e a tabela «tipo de eval → onde o harness já tem → lacuna», com as lacunas **a revisar**, não como plano. A coluna «a eval» da tabela dos loops passa a usar os mesmos nomes de tipo; antes dizia «determinística», «rubrica com juiz separado», «mista» e «pelo humano».
 - **2026-10-30 21:38** · **«How MJRP uses it» ganha o desenho do ciclo (v13) e a tabela de todos os loops, com a eval de cada um** (UAT-421; o MJRP, 2026-10-30 21:15: «cinco loops» e a coluna «a eval»). A seção «Evals» — os tipos, as fontes e as lacunas — espera o relatório de pesquisa `reports/research/2026-10-30-evals-for-agents.md` e **não foi escrita só com o que o MJRP passou**. Até aqui a página tinha só os quatro bullets de como o MJRP usa o conceito (o `loop.py`, o critério de saída, o `doctor`, a distinção loop fixo × criador) e não dizia quais são os loops do harness.

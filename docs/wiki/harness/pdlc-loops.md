@@ -7,7 +7,7 @@ status: em formação
 atualizado: 2026-11-01
 fontes: [kernel/ways-of-working/product-discovery, kernel/ways-of-working/loop-engineering-concept, kernel/design/sketch-vs-prototype, kernel/roadmap/requirements-graph, wiki/sources/2026-10-07-mjrp-product-discovery-handbook.md, wiki/sources/2026-10-07-mjrp-loop-engineering-handbook.md, wiki/sources/2026-10-07-mjrp-agentic-ai-handbook.md]
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 # PDLC em loops — Intake, Discovery, Design, Delivery, Release, Learn
 
@@ -130,7 +130,7 @@ confere: `merge_train.py session-check <worktree>` sai 0 «pode arquivar» ou 1 
 
 ## 3. Os loops Discovery e Design — o que construir e como fica
 
-Interativos; o avaliador é o humano, com o juiz de UX. Pelas fontes de produto (Cagan, Torres, Perri, Olsen), descobrir e desenhar são
+Interativos; o avaliador é o humano, com o juiz de UX **quando ele o pede** (opcional, mas sempre perguntado). Pelas fontes de produto (Cagan, Torres, Perri, Olsen), descobrir e desenhar são
 da mesma família, mas **cada um é um loop**, com a sua volta e o seu critério de saída (decisão do MJRP, 2026-10-30; antes, o
 Desenhar era a terceira etapa da Discovery).
 
@@ -158,7 +158,7 @@ enquadrada e julgada. **Verificador:** o humano e o crítico de arquitetura (LLM
 
 3. **Desenhar** — a tela e a descrição dela convergem juntas (`info-arch.md`, com o inventário completo e as lacunas) ·
    o sistema visual (`design-system.md`), aplicado quando a estrutura assentou · o protótipo (`design/prototypes/`).
-4. **Criticar** — a auditoria de UX sem P0 (`mjrp-critiquing-ux-ui`, passada separada da que desenhou): o protótipo julgado.
+4. **Criticar** — **opcional, sempre perguntado:** antes de o protótipo chegar ao humano, o agente pergunta (AskUserQuestion) se este caso precisa do juiz de UX. Se sim, a auditoria de UX sem P0 (`mjrp-critiquing-ux-ui`, passada separada da que desenhou); se não, «não precisa, MJRP, <data>» num registro datado, que satisfaz o que a auditoria satisfazia. A aprovação dele é o julgamento (decisão do MJRP, 2026-12-12).
 5. **Ver na tela** — o humano vê o protótipo rodando e reage; o que ele acha volta ao Desenhar.
 
 **Uma volta por versão do protótipo:** o Design gira Desenhar → Criticar → Ver na tela a cada versão, até o humano aprovar. Se o
@@ -167,10 +167,10 @@ que se aprende pede outro problema ou outra arquitetura, a seta fina volta à Di
 O Discovery e o Design são **do tamanho da novidade** na via padrão: um resultado novo percorre os dois loops inteiros; uma feature
 nova num resultado que já existe faz só o que falta (explorar liga por padrão e pode pular).
 
-**Saída:** requisitos Ready que cobrem o inventário do protótipo — todo item com destino (coberto, evoluído, cortado com
+**Saída:** requisitos Ready que cobrem a tela descrita no `info-arch.md` — todo elemento com destino (requisito, ou cortado com
 motivo) — e, quando há UI, o `design-system.md` com a identidade que o protótipo aprovado usa; a saída passa pelo portão
-**Pronto para construir** (§4). **Verificador:** o humano, o juiz de UX (LLM de apoio, nunca juiz único) + os sensores do
-inventário (W11), do protótipo × info-arch × wireframes (W14, `commit-msg`), do grafo e do sistema visual.
+**Pronto para construir** (§4). **Verificador:** o humano, o juiz de UX, quando ele o pede (LLM de apoio, nunca juiz único) + os sensores do
+inventário (W11, só onde o projeto ainda o tem), do protótipo × info-arch × wireframes (W14, `commit-msg`), do grafo e do sistema visual.
 
 ## 4. O portão «Pronto para construir» — a saída do Design
 
@@ -393,6 +393,9 @@ concluída**.
 
 ## History
 
+- **2026-12-12 16:27** · **O juiz de UX passa a ser opcional, mas sempre perguntado** (UAT-712; decisão do MJRP, 2026-12-12: «o juiz de UX deveria ser askUser se para aquele/contexto cenário do momento deveria precisar de juiz, ou seja, passa a ser opcional, mas SEMPRE perguntado para o humano se precisa de juiz»; a aprovação dele do protótipo já é o julgamento, e nos ajustes que ele pede nenhum juiz de UX revisa o pedido). Antes de o protótipo chegar a ele — via padrão, via rápida e protótipo rápido —, o agente pergunta com AskUserQuestion se este caso precisa do juiz de UX (sim, rode / não, eu mesmo julgo); nunca pula a pergunta, nunca decide sozinho. A resposta fica numa linha datada no nó do requisito (onde ia `ux-audit: passa`) e no registro do protótipo; «não precisa, MJRP, <data>» satisfaz o que a auditoria satisfazia. O momento Delivery da `mjrp-critiquing-ux-ui` (a tela entregue, §I.12) não muda.
+- **2026-12-12 17:01** · a saída do Desenhar cobria o inventário do protótipo, item a item → cobre a tela descrita no `info-arch.md` em dia; o inventário que um projeto já tem é tolerado (F400, UAT-713; o MJRP: «inventário é importante ter, deveria na verdade atualizar no info-arch.md, isso sim é crítico, a atualizacao do info-arch.md, nao precisa de um inventário, ali deve estar contido o necessário»)
+- **2026-12-12 17:24** · a via rápida fechada antes de 2026-10-26 (a data do harness, a mesma em todo filho) só avisava e a de depois era erro → a fechada antes do dia em que o sensor chegou ao projeto não deve o passo retroativo: pula e conta (`[já foi]`); a de depois segue cobrada (F401, UAT-714, CM-0190; [[conformance-notes|O que já foi já foi]])
 - **2026-11-17 16:21** · **No conserto de bug, o teste de navegador do bug vale como reconferência; a reconferência usa a tela** (F273, UAT-589; decisão do MJRP de 2026-11-17 14:57, proposta do MJRP Personal): a trava visual (`visual_gate.py`) aceita o relatório `…-bug-browser-test` no branch só de conserto, e as skills de qualidade e de design pedem o teste de interação de todo requisito de tela.
 - **2026-11-05 18:55** · **A conferência de fecho casa a sessão pelo ramo** (§ «O fechamento da sessão»; F198, UAT-516): o `session-check` pedia o id do app (`local_<id>`), que a sessão não conhece, e reprovava sempre. Agora a entrada de fechamento vale se traz `Session:` e o `Branch: <ramo>` do worktree; o `--session` fica opcional. Decidido pelo agente, revisável pelo MJRP.
 - **2026-11-02 00:24** · **A dispensa do aceite sai** (`acceptance_waived:`, a linha de 2026-11-01 23:02): a reconferência a reprovou com um P1, porque é uma válvula do humano que um agente escreve numa linha (`apps/control-center/reports/audits/2026-11-02-recheck-f159-closures.md`). O humano decide de manhã.

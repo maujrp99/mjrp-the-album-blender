@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 record_shapes_check.py - do the records the harness's skills write follow the shape of their templates? The judge of the
 `record-shapes` catalog item (record-shapes@1, CM-0034).
@@ -24,7 +24,10 @@ What is a gap (exit 1):
   History (the `## History` section of docs/wiki/**/*.md and docs/specs/*.md):
   - history_line_shape: a line dated on or after SINCE that does not open with `- **AAAA-MM-DD HH:MM**`.
 Records older than SINCE are not judged: a record is not rewritten to satisfy a template that did not exist when it was
-written. A project with none of these records has nothing to prove: exit 0. Exit 2: not evaluable (no project, no
+written. F401 (UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): the cut is also the day `record-shapes@1`, where these shapes
+were born, reached THIS project (`_settled.rule_cutoff`) - a feature closed (Done/Accepted) before it, a report dated before it and a History line
+dated before it are skipped and counted (`[já foi] ...`), never judged; what is open, new or closed after it is judged. The day cannot be
+read: exit 2. A project with none of these records has nothing to prove: exit 0. Exit 2: not evaluable (no project, no
 contract, not a code-app).
 
 Usage:
@@ -40,6 +43,7 @@ import pathlib as _pl, sys as _sys  # noqa: E401  (F73 GV-06: this script's fold
 _sys.path[:0] = [d for d in [str(_pl.Path(__file__).resolve().parent)] if d not in _sys.path]
 import _boot  # noqa: F401  (the scripts folder on sys.path, F73 R17)
 from _fm import block as _frontmatter   # the raw YAML block, one reader (F73 R4)
+import _settled  # noqa: E402  (F401: what is closed stays closed)
 
 SINCE = "2026-10-17"            # the day the standard began; records dated before it are not judged
 FEATURES_DIR = "docs/specs/features"
@@ -88,9 +92,10 @@ def _status(spec_text):
     return m.group(1).strip().strip("'\"").lower() if m else ""
 
 
-def _features(root, gaps, add):
+def _features(root, gaps, add, ledger):
     base = root / FEATURES_DIR
     folders = sorted(p for p in base.iterdir() if p.is_dir() and _FOLDER.match(p.name)) if base.is_dir() else []
+    closed_on = _settled.closings(root, FEATURES_DIR) if folders else {}
     seen = 0
     for folder in folders:
         spec = folder / "spec.md"
@@ -98,6 +103,8 @@ def _features(root, gaps, add):
             continue
         status = _status(_read(spec))
         if status in _NOT_STARTED:
+            continue
+        if ledger.settled(closed_on.get(folder.name), folder.name):
             continue
         seen += 1
         rel = f"{FEATURES_DIR}/{folder.name}"
@@ -124,7 +131,7 @@ def _report_type(stem):
     return None
 
 
-def _reports(root, gaps, add):
+def _reports(root, gaps, add, ledger):
     base = root / "reports"
     seen = 0
     if not base.is_dir():
@@ -135,6 +142,8 @@ def _reports(root, gaps, add):
             continue
         token = _report_type(f.stem)
         if not token:
+            continue
+        if ledger.settled(_settled.born_on(root, f.relative_to(root).as_posix()), f.relative_to(root).as_posix()):
             continue
         seen += 1
         owner, shapes = REPORT_SHAPES[token]
@@ -153,7 +162,9 @@ def _reports(root, gaps, add):
     return seen
 
 
-def _history(root, gaps, add):
+def _history(root, gaps, add, ledger=None):
+    """`ledger` None (the kernel refresh, `new_project_kernel.kernel_history_problems`, over the harness's own pages): every dated line is
+    judged, nothing is skipped."""
     files = sorted((root / "docs" / "wiki").rglob("*.md")) if (root / "docs" / "wiki").is_dir() else []
     files += sorted((root / "docs" / "specs").glob("*.md")) if (root / "docs" / "specs").is_dir() else []
     seen = 0
@@ -171,6 +182,8 @@ def _history(root, gaps, add):
                 continue
             d = _DATE.search(line)
             if d and d.group(0) >= SINCE:
+                if ledger is not None and ledger.settled(_settled._as_date(d.group(0)), f"{f.relative_to(root).as_posix()} · {d.group(0)}"):
+                    continue
                 seen += 1
                 if not _HISTORY_LINE.match(line):
                     bad.append(line[:60])
@@ -181,16 +194,18 @@ def _history(root, gaps, add):
     return seen
 
 
-def check(root):
-    """{"gaps": [...], "counts": {...}} of a code-app project."""
+def check(root, ledger=None):
+    """{"gaps": [...], "counts": {...}, "settled": <the [já foi] line or None>} of a code-app project. Raises _settled.Unreadable."""
     root = Path(root)
     gaps = []
+    ledger = ledger or _settled.Ledger(root, "record-shapes", 1)    # the shapes were born in record-shapes@1 (CM-0034)
 
     def add(bucket, code, file, message, owner):
         bucket.append({"code": code, "file": file, "message": message, "owner": owner})
 
-    counts = {"features": _features(root, gaps, add), "reports": _reports(root, gaps, add), "history_lines": _history(root, gaps, add)}
-    return {"gaps": gaps, "warnings": [], "counts": counts}
+    counts = {"features": _features(root, gaps, add, ledger), "reports": _reports(root, gaps, add, ledger),
+              "history_lines": _history(root, gaps, add, ledger)}
+    return {"gaps": gaps, "warnings": [], "counts": counts, "settled": ledger.line("registro(s)"), "skipped": len(ledger.skipped)}
 
 
 def main(argv):
@@ -207,13 +222,19 @@ def main(argv):
     if profile != "code-app":
         print(f"record_shapes_check: {root.name} tem perfil `{profile or '?'}` - só um code-app entrega features; não avaliável", file=sys.stderr)
         return 2
-    r = check(root)
+    try:
+        r = check(root)
+    except _settled.Unreadable as e:
+        print(f"record_shapes_check: não avaliável - {e}", file=sys.stderr)
+        return 2
     if as_json:
         print(json.dumps({"project": root.name, "ok": not r["gaps"], **r}, ensure_ascii=False, indent=2))
     else:
         print(f"record_shapes_check: {root.name} - " + ("VERDE: os registros têm a forma dos modelos" if not r["gaps"] else f"VERMELHO: {len(r['gaps'])} lacuna(s)"))
         for g in r["gaps"]:
             print(f"  {g['file']}: {g['message']} -> {g['owner']}")
+        if r["settled"]:
+            print(f"  {r['settled']}")
     return 1 if r["gaps"] else 0
 
 

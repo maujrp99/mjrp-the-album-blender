@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """requirements_graph_check.py -- checks the requirements graph of a project against its single declaration,
 requirements_graph_rules.json (S-63, kernel page requirements-graph).
 
@@ -61,6 +61,12 @@ stand by feature_closure.py -- the rule the Control Center's board and acceptanc
 closed_by_fits, and the mark that sends a feature to him anyway (`needs_human:`) is judged by needs_human_shape. The stories of a
 closed feature keep their evidence: a Done feature.
 
+What is closed stays closed (F401, UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): the findings of a feature's own record -- a REQ
+without verified_by, a task with no REQ, a REQ no task implements, a repeated task id, an open box in a closed feature (SETTLED_RULES) -- are
+not asked of a feature that CLOSED before the day this sensor reached its project (`process-sensors@1`, `_settled.rule_cutoff`; the closing
+day is when its spec reached Done/Accepted, `_settled.closings`): they are counted (`[já foi] ...`), never findings. A feature open, or
+closed after it, is judged as before. The day cannot be read: not evaluable (exit 2 under --strict).
+
 Board configuration (F134, ADR-0025 § 6, ADR-0026): board_defaults.json (next to this script) merged with the project's
 docs/specs/board.json is judged by _board.py -- every shape refusal and a phase x category pair of a board that falls in no
 column or in two is `board_config_shape`; a file the disk does not let read is not evaluable (exit 2 under --strict and --staged).
@@ -117,6 +123,7 @@ from requirement_evidence import _WIDE_REQ_BODY, INLINE_FIELD, WIDE_REQ, spec_re
 # who closes a feature, the MJRP's acceptance or the independent recheck: one rule, shared with the Control Center's board and
 # acceptance (F139, S-206)
 import feature_closure  # noqa: E402
+import _settled  # noqa: E402  (F401: what is closed stays closed)
 import priority_next  # noqa: E402  (the one predicate of a start, shared with the «Priorizada» gate; F161)
 import uat_tracks_check  # noqa: E402
 # the IDs a feature's spec.md defines for itself: REQ-01, REQ-F-05 and the NFR of the feature (NFR-F-02, a letter segment
@@ -1897,6 +1904,35 @@ class Graph:
             if sub.name not in known:
                 self.find("node_folder", f"requirements/{sub.name}/: pasta que nenhum épico declara")
 
+    # F401: the rules about a feature's own record; a feature closed before the cutoff is not asked them again
+    SETTLED_RULES = {"edge_verified_by", "done_feature_complete", "spec_req_implemented", "edge_implements", "task_id_unique", "target_exists"}
+
+    def settle(self, findings):
+        """The findings minus those of SETTLED_RULES about a feature closed before the cutoff (counted in self.ledger)."""
+        self.ledger = _settled.Ledger(self.root, "process-sensors", 1)
+        self.settled_unevaluable = None
+        dirs = {ft["dir"] for ft in self.features.values()}
+        if not any(r in self.SETTLED_RULES and re.split(r"[:/ ]", m, maxsplit=1)[0] in dirs for r, m in findings):
+            return findings
+        try:
+            closed_on = _settled.closings(self.root, self.rules["paths"].get("features", "docs/specs/features"))
+            keep, seen = [], set()
+            for r, m in findings:
+                d = re.split(r"[:/ ]", m, maxsplit=1)[0]
+                # `target_exists` only for a task's `implements` (the record's own form); a broken edge to an epic or a release is never
+                # a retroactive demand and stays judged
+                own = r in self.SETTLED_RULES and (r != "target_exists" or "—implements→" in m)
+                if own and d in dirs and closed_on.get(d) and closed_on[d] < self.ledger.cutoff:
+                    if d not in seen:
+                        seen.add(d)
+                        self.ledger.skipped.append(d)
+                    continue
+                keep.append((r, m))
+            return keep
+        except _settled.Unreadable as e:
+            self.settled_unevaluable = str(e)
+            return findings
+
     def run(self):
         self.load()
         self.check_id_unique()
@@ -1917,6 +1953,7 @@ class Graph:
         self.check_story_form()
         self.check_story_title()
         self.check_closure()
+        self.findings = self.settle(self.findings)
         return self.findings
 
     @staticmethod
@@ -2287,6 +2324,12 @@ def main(argv):
     if g.board_unevaluable:
         findings_text = "NÃO AVALIÁVEL" if not findings else "além disso, NÃO AVALIÁVEL"
         print(f"[requirements_graph] {findings_text} — a configuração do board: {g.board_unevaluable}")
+    if g.ledger.line():
+        print(f"[requirements_graph] {g.ledger.line('feature(s)')}")
+    if g.settled_unevaluable:
+        findings_text = "NÃO AVALIÁVEL" if not findings else "além disso, NÃO AVALIÁVEL"
+        print(f"[requirements_graph] {findings_text} — o dia em que a regra chegou ao projeto (F401): {g.settled_unevaluable}")
+        return 2 if strict else 0
     if not findings and not g.unreachable and not g.legacy_unevaluable and not g.acceptance_unevaluable and not g.board_unevaluable:
         print(f"[requirements_graph] VERDE — {n_nodes} nó(s), {len(g.features)} feature(s), nenhuma regra violada")
         return 0

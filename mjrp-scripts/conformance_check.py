@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 # GENERATED - do not edit (GERADO - não edite). Edit the fragments in mjrp-scripts/conformance/ and run
 # `python3 mjrp-scripts/gen_conformance_check.py`; the sensor `--check` fails when this file drifts from them.
 """
@@ -101,7 +101,7 @@ CLAUSES = {
     "contains": ({"pattern"}, {"path", "paths", "label", "min"}),
     "frontmatter_key": ({"glob", "key"}, {"min", "if", "label"}),
     "contract_key": ({"key"}, set()),
-    "name_pattern": ({"glob"}, {"regex", "deny_words", "deny_suffixes", "allow_words", "skip", "label"}),
+    "name_pattern": ({"glob"}, {"regex", "deny_words", "deny_suffixes", "allow_words", "skip", "label", "settled_item"}),
     "delegated": ({"code", "requires"}, set()),
     "script": ({"script"}, {"label"}),
 }
@@ -236,6 +236,9 @@ def _catalog_from_doc(raw):
         if js is not None and not (isinstance(js, str) and SKILL_NAME.match(js)):
             raise CatalogError(f"item '{iid}': judge_skill é o nome de uma skill (mjrp-...) ou null (só a forma)")
         validate_check(it["check"], f"item '{iid}'")
+        su = it.get("settled_unless_changed")
+        if su is not None and not (isinstance(su, list) and su and all(isinstance(g, str) and g for g in su)):
+            raise CatalogError(f"item '{iid}': settled_unless_changed é uma lista não vazia de globs (F401)")
         sup = it.get("superseded", [])
         if not isinstance(sup, list):
             raise CatalogError(f"item '{iid}': superseded é lista")
@@ -622,22 +625,87 @@ def _not_english_token(stem, deny, suffixes, allow):
     return None
 
 
+# F401 (UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): the `[já foi]` lines of the last run - the artifacts a clause or a script
+# skipped because they closed before the rule reached the project. `check_note` empties it, runs, and prints what it holds: never silent.
+SETTLED_NOTES = []
+
+
+def _settled_lib():
+    """The shared rule (`_settled.py`, next to this file). Imported lazily: the Control Center copies this file alone into its tests."""
+    sys.path.insert(0, str(HERE))
+    import _settled
+    return _settled
+
+
+def _expand_globs(globs, cfg):
+    """The globs of `settled_unless_changed`; `@screen` is the contract's `screen:` list (the default web/ and src/ when absent)."""
+    out = []
+    for g in globs:
+        if g == "@screen":
+            declared = (cfg or {}).get("screen")
+            ds = [declared] if isinstance(declared, str) else (declared if isinstance(declared, list) else [])
+            out += [str(d).rstrip("/") + "/*" for d in ds] or ["web/*", "src/*"]
+        else:
+            out.append(str(g))
+    return out
+
+
+def settled_item_note(it, root, cfg):
+    """F401: for an item judged per project (a wireframe, an approved visual reference, an architecture critique) that declares
+    `settled_unless_changed: [globs]`, the `[já foi]` note when nothing of those globs was born or changed since the item reached the
+    project: the item has nothing new to judge. None when it does not declare it, when something changed, or outside git (no history:
+    judged). Raises Unknown when the day cannot be read (never a pass)."""
+    globs = it.get("settled_unless_changed")
+    if not globs:
+        return None
+    st = _settled_lib()
+    try:
+        if not st._in_repo(root):
+            return None
+        cutoff = st.rule_cutoff(root, it["id"], 1, cfg=cfg)    # wireframes, the approved visual reference, the critique: born in @1
+        changed = st.changed_since(root, _expand_globs(globs, cfg), cutoff)
+    except st.Unreadable as e:
+        raise Unknown(f"{it['id']}: o dia em que a regra chegou ao projeto não se lê ({e})")
+    if changed:
+        return None
+    return (f"{st.MARK} {it['id']}: nada de {', '.join(globs)} nasceu ou mudou desde {cutoff.isoformat()} (o dia em que a regra chegou ao "
+            "projeto) - o que já foi já foi; a regra vale para a próxima mudança")
+
+
 def c_name_pattern(root, cfg, c):
     deny, skip = set(c.get("deny_words", [])), set(c.get("skip", []))
     suffixes, allow = tuple(c.get("deny_suffixes", [])), set(c.get("allow_words", []))
     rx = re.compile(c["regex"]) if c.get("regex") else None
+    ledger = None
+    if c.get("settled_item"):      # F401: a file written before the item reached the project keeps its name
+        st = _settled_lib()
+        item, _, born = str(c["settled_item"]).partition("@")       # `<item>` or `<item>@<the version the demand was born in>`
+        ledger = st.Ledger(root, item, int(born) if born.isdigit() else 1, cfg=cfg)
     bad = []
     for p in _glob(root, c["glob"]):                     # an empty glob PASSES: there is no name to violate
         if p.name in skip:
             continue
         token = _not_english_token(p.stem, deny, suffixes, allow)
+        if (rx and not rx.match(p.name)) or token:
+            if ledger is not None:
+                try:
+                    if ledger.settled(ledger_born(root, p), str(p.relative_to(root))):
+                        continue
+                except _settled_lib().Unreadable as e:
+                    raise Unknown(f"{c['settled_item']}: o dia em que a regra chegou ao projeto não se lê ({e})")
         if rx and not rx.match(p.name):
             bad.append(str(p.relative_to(root)))
         elif token:
             bad.append(f"{p.relative_to(root)} (`{token}`)")
+    if ledger is not None and ledger.line():
+        SETTLED_NOTES.append(ledger.line("arquivo(s)"))
     if not bad:
         return []
     return [f"{len(bad)} arquivo(s) com nome fora do padrão ou que não está em inglês: {', '.join(bad[:4])}{'...' if len(bad) > 4 else ''}"]
+
+
+def ledger_born(root, p):
+    return _settled_lib().born_on(root, Path(p).relative_to(root).as_posix())
 
 
 def c_script(root, cfg, c):
@@ -651,11 +719,12 @@ def c_script(root, cfg, c):
                            timeout=SCRIPT_TIMEOUT)
     except (OSError, subprocess.TimeoutExpired) as e:
         raise ScriptUnknown(f"{c['script']} não rodou ({e.__class__.__name__})")
+    SETTLED_NOTES.extend(l.strip() for l in p.stdout.splitlines() if l.strip().startswith("[já foi]"))   # F401: what it skipped, visible
     if p.returncode == 0:
         return []
     if p.returncode == 1:
         lines = [l.strip() for l in p.stdout.splitlines() if l.strip()]
-        head, detail = (lines[0] if lines else c["script"]), [l for l in lines[1:] if not l.startswith("[aviso]")][:SCRIPT_LINES]   # a warning is never the reason for a gap
+        head, detail = (lines[0] if lines else c["script"]), [l for l in lines[1:] if not l.startswith(("[aviso]", "[já foi]"))][:SCRIPT_LINES]   # a warning is never the reason for a gap
         more = f"; lista inteira: `python3 mjrp-scripts/{c['script']} .`"
         return [f"{c.get('label') or head}: " + " | ".join(detail or [head]) + more]
     why = (p.stderr or p.stdout).strip().splitlines()
@@ -740,10 +809,14 @@ def check_note(root, cfg, note_id, items, notes, gates=None):
     chk = check_of_version(it, n["to"]) if it else None
     if chk is None:
         return 2, f"conformance_check: {note_id}: o catálogo não guarda o check de {n['item']}@{n['to']}"
+    del SETTLED_NOTES[:]
     try:
-        why = run_check(chk, root, cfg)
+        settled = settled_item_note(it, root, cfg)          # F401: nothing new to judge since the item reached the project
+        why = [] if settled else run_check(chk, root, cfg)
     except Unknown as e:
         return 2, f"{note_id} ({it['id']}@{n['from']}→{n['to']}): não avaliável — {e}"
+    if settled:
+        SETTLED_NOTES.append(settled)
     gates = {k: v for k, v in (gates or {}).items() if MIGRATION_ID.match(str(k)) and isinstance(v, str)}      # `_about` is prose
     script = gates.get(note_id)
     extra = []
@@ -770,9 +843,10 @@ def check_note(root, cfg, note_id, items, notes, gates=None):
             if not e["problem"] and e["path"] not in every:
                 extra.append(f"[obsoleta] conformance.asked: {e['path']} já não avisa - tire a entrada do contrato (a pergunta foi respondida ou o arquivo mudou)")
     lines = [f"{note_id} ({it['id']}@{n['from']}→{n['to']}): " + ("passou" if not why else "reprovou — " + "; ".join(why))] + extra
+    lines += list(dict.fromkeys(SETTLED_NOTES))       # F401: the closed artifacts it skipped, with the count - never silent
     if n["to"] != it["version"]:
         try:
-            cur = run_check(it["check"], root, cfg)
+            cur = [] if settled else run_check(it["check"], root, cfg)
         except Unknown as e:
             cur = [f"não avaliável ({e})"]
         lines.append(f"versão atual ({it['id']}@{it['version']}): " + ("passou" if not cur else "reprovou — " + "; ".join(cur)))
@@ -960,6 +1034,10 @@ def evaluate(root, cfg, today, items=None, has_screen=None, notes_dir=None, trai
             out.append({**res, "status": "waived", "reasons": [f"dispensado até {waiver.get('until')}: {waiver.get('reason')}"]})
             continue
         try:
+            settled = settled_item_note(it, root, cfg)      # F401: an item judged per project with nothing new since it arrived
+            if settled:
+                out.append({**res, "status": "ok", "settled": settled})
+                continue
             res["reasons"] = list(dict.fromkeys(run_check(it["check"], root, cfg, res["delegated"])))
         except Unknown as e:
             out.append({**res, "status": "unknown", "reasons": [str(e)], "warn": isinstance(e, ScriptUnknown)})

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """state_first_check_selftest.py - proves «o estado primeiro» (F295, orchestrator rule 39) on throwaway repositories in $TMPDIR, with the REAL PreToolUse hook and
 the REAL pre-commit: a write in a feature's linked worktree is refused while the card is not «Em andamento» (with the command that moves it) and passes
 once it is; an «Esperando…» card passes; the main checkout, a branch that carries no feature, a file outside a repository, a project with no board record and
@@ -188,8 +188,8 @@ def main():
         git(r.parent, "init", "-q", "-b", "main", str(r))
         brief = HERE / "delegation_brief.py"
 
-        def run(*a):
-            return subprocess.run([sys.executable, str(brief), "F77", "--root", str(r), *a], capture_output=True, text=True, env=ENV)
+        def run(*a, tracking="off"):
+            return subprocess.run([sys.executable, str(brief), "F77", "--root", str(r), "--tracking", tracking, *a], capture_output=True, text=True, env=ENV)
 
         b = run("--task", "faça a coisa", "--done", "o teste X verde")
         out = b.stdout
@@ -202,6 +202,20 @@ def main():
         check("the kernel's self-tests only come with `--kernel`", "_boot_selftest.py" not in out and "_boot_selftest.py" in run("--kernel").stdout)
         miss = subprocess.run([sys.executable, str(brief), "F99", "--root", str(r)], capture_output=True, text=True, env=ENV)
         check("an unknown feature is exit 2", miss.returncode == 2, miss.stdout + miss.stderr)
+        # F397 (S-268): with the single writer on, the session writes no tracking - the orchestrator already moved the card, the end is the report
+        on = run("--task", "faça a coisa", tracking="on").stdout
+        check("switch on: the first step says the orchestrator already moved the card", "o orquestrador já moveu o card" in on.casefold() and on.index("já moveu o card") < on.index("faça a coisa"), on)
+        check("switch on: no claim, no board_move move, no closing log entry, no ## Now, no release",
+              not any(k in on for k in ("session_lease.py claim", "board_move.py move", "entrada de fechamento no `docs/log.md`", "carimbado com ela", "session_lease.py release`,")), on)
+        check("switch on: the end is the `delivered` report, with the evidence", "tracking_report.py report F77 delivered --evidence" in on, on)
+        check("switch on: the waits and the closed tasks are reports", "waiting_human|waiting_agent --text" in on and "task_done --tasks" in on, on)
+        check("switch on: the session-check and the model stay", "session-check" in on and "sonnet" in on, on)
+        (r / ".mjrp-project.yml").write_text("mjrp_harness:\n  tracking_writer: on\n")
+        auto = subprocess.run([sys.executable, str(brief), "F77", "--root", str(r)], capture_output=True, text=True, env=ENV).stdout
+        check("without `--tracking` the brief follows the contract's switch (on)", "tracking_report.py report F77 delivered" in auto, auto)
+        (r / ".mjrp-project.yml").write_text("mjrp_harness:\n  tracking_writer: off\n")
+        auto = subprocess.run([sys.executable, str(brief), "F77", "--root", str(r)], capture_output=True, text=True, env=ENV).stdout
+        check("without `--tracking` and the switch off: today's brief", "board_move.py move F77 in_progress" in auto and "tracking_report.py" not in auto, auto)
     print("state_first_check_selftest: " + ("todos os casos passaram" if not fails else f"{fails} caso(s) falharam"))
     return 1 if fails else 0
 

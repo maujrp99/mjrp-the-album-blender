@@ -4,7 +4,7 @@ item: report-names
 from: 6
 to: 7
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0131 · report-names@6 → report-names@7
 
 ## Por que

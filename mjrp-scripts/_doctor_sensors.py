@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _doctor_sensors.py - the doctor's checks that RUN the sensors the contract declares, and the visual sensor's
 declaration (A1, A2), with the cache of their results and the fingerprint that says which state of the repository a result
@@ -192,6 +192,11 @@ def a1_sensors(root, cfg, rep, skip):
     inc_map = ("2026-10-12, crítica da ADR-0017 (achados 2 e 3): um sensor-mapa sem `cmd` virava `sh(\"\")`, que sai "
                "0 — verde sem rodar nada; e o `when` tirava qualquer sensor do A1, calado")
     sensors = cfg.get("sensors") or {}
+    if not sensors and cfg.get("profile") == "content":
+        # F401 (UAT-714, 2026-12-12): a content collection (a vault, dossiers) has no code to lint, test or build; the demand of the
+        # {lint, test, build} sensors is a code-app's. Nothing declared is a note here, never an error.
+        rep.note("A1", "acervo de conteúdo (`profile: content`): sem sensores de lint, test e build — não se aplica a conteúdo")
+        return
     if not sensors:
         rep.fail("A1", "contrato sem sensores declarados — não há o que medir, só opinião", inc)
         return

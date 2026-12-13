@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 priority_next.py - what the MJRP prioritized and nobody started: the «Priorizada» column as a command (F125, UAT-407; any item, F134).
 
@@ -38,6 +38,10 @@ The rules are MIRRORS of the Control Center's (stdlib only, ADR-0015: the script
                              `main` touches only Discovery artifacts is not a start, unless the spec of the feature at its head started
   - the ticked tasks ....... `rules/delivery.py` `ticked_tasks` (only under `## Implementation…` and `## Verification…`)
   - the track of a feature . `rules/tracks.py` `issue_track` (see `is_agent_track`)
+F397 (S-268), the single writer of the tracking: with the contract's `tracking_writer: on` (the main checkout's) the reader reads ONLY what
+the orchestrator wrote on `main` - the main checkout's folders and the board record (`<main checkout>/<project>/.mjrp/board.jsonl`, the
+`board_move.py` passages): a feature started when its spec on `main` says so or its recorded state is past «Priorizada» (`board_started`).
+No lease, no branch: a session's branch or reservation is not tracking. With the switch off, as before.
 Stdlib only; vendored into every child with the kernel.
 """
 import re
@@ -281,6 +285,38 @@ def branch_features(root):
     return out
 
 
+NOT_STARTED_STATES = {"prep", "queued"}   # board_states.json: Backlog and «Priorizada»; any other recorded state is work begun (or ended)
+
+
+def board_features(main, found):
+    """F397 (S-268): the feature numbers whose newest passage in the board record of their project (in the main checkout) left Backlog and
+    «Priorizada». The record the orchestrator alone writes with the switch on; a record that does not read is NotEvaluable, never «nothing»."""
+    import board_move
+    out = set()
+    for project in found:
+        try:
+            rel = Path(project).resolve().relative_to(Path(main).resolve()).as_posix() or "."
+        except ValueError:
+            rel = "."
+        try:
+            events = board_move.read_events(board_move.store_of(main, rel))
+        except board_move.NotEvaluable as exc:
+            raise NotEvaluable(str(exc)) from exc
+        for item, event in board_move.current(events).items():
+            if re.fullmatch(r"F\d{2,}", item) and event.get("to") not in NOT_STARTED_STATES:
+                out.add(int(item[1:]))
+    return out
+
+
+def single_writer_root(root):
+    """The main checkout when the single writer is on for the repository of `root` (F397), else None."""
+    try:
+        import _tracking
+    except ImportError:   # a kernel copy without the single writer: the switch is off
+        return None
+    return _tracking.main_checkout(root) if _tracking.enabled(root) else None
+
+
 def session_features(root):
     """F265 (UAT-582, CC-ADR-0055): the feature numbers a live session reserves (`session_lease.py claimed`: an active lease that names
     it, or whose worktree's branch names it). The board shows such a feature of the «Priorizada» «Em andamento» from the session's start;
@@ -494,10 +530,13 @@ def unstarted(project, branches, order=None, items=None):
 def all_unstarted(root):
     """[(project label, [(id, type, title)])] for every project with a column, only those with something unstarted."""
     root = toplevel(root)
+    main = single_writer_root(root)
+    if main is not None:   # F397: only what the orchestrator wrote on main - its folders and the board record, no lease, no branch
+        root = Path(main)
     found = projects(root)
     if not found:
         return []
-    branches = branch_features(root) | session_features(root)
+    branches = board_features(root, found) if main is not None else branch_features(root) | session_features(root)
     out = []
     for p in found:
         rows = unstarted(p, branches)

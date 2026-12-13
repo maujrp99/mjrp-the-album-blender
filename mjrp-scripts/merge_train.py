@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 merge_train.py - the tools of the integrator's train (F60, S-161): the mechanical parts of merging
 several branches into main, so that the integrator decides instead of retyping.
@@ -32,6 +32,9 @@ Subcommands
                              another bug fix goes in; the rest waits for the push), the retroactive step of the fast-lane features the branch takes to Done
                              (F101: refused before the merge starts), `merge --no-ff`, and the check of the UAT ids when it went in
                              clean; on a conflict, lists each conflicted file with the subcommand that resolves it (F60 TASK-10).
+  train-of BRANCH            prints the train the branch would take (F403): complexity x criticality = points, the band, the machine's floor
+                             by what it touched, and the higher of the two; `merge` runs that train (direct lane, light train, full train).
+  push-ready                 exit 1 while the daily full verification of main (main_daily_verify.py, F403) is red: the push is not asked for.
   approve BRANCH             the iPhone's approval, opened by the train (F263, UAT-510): for a branch that needs the MJRP's OK on the screen, brings
                              `main` INTO the branch first, and only then opens the remote approval request for the tip that results, so a later
                              `main` never costs the MJRP a second approval. The signature stays the exact commit's (nothing here touches what the
@@ -823,7 +826,10 @@ def preflight(cwd=None, retire=False, min_age=120):
         subj = body.splitlines()[0] if body else "?"
         findings.append(f"merge aberto neste checkout ({subj}): não é seu - veja de quem é antes de commitar")
     for p in find_locks(cwd):
-        age = int(dt.datetime.now().timestamp() - p.stat().st_mtime)
+        try:
+            age = int(dt.datetime.now().timestamp() - p.stat().st_mtime)
+        except FileNotFoundError:   # F403: the lock vanished between the listing and the stat (its git finished): no lock
+            continue
         if age < min_age:
             findings.append(f"trava presente: {p} ({age}s) - alguém está no git; espere")
         elif retire and _live_git(cwd):
@@ -831,7 +837,10 @@ def preflight(cwd=None, retire=False, min_age=120):
             findings.append(f"trava velha com git vivo: {p} ({age}s) - o processo {pid} ({args[:60]}) pode ser o dono; não aposentada")
         elif retire:
             new = unique_orphan_name(p)
-            p.rename(new)
+            try:
+                p.rename(new)
+            except FileNotFoundError:   # F403: gone before the rename - nothing left to retire
+                continue
             findings.append(f"trava órfã aposentada: {p.name} -> {new.name} ({age}s)")
         else:
             findings.append(f"trava órfã: {p} ({age}s) - use --retire-orphans (renomeia, não apaga)")
@@ -1631,6 +1640,278 @@ def fix_wait_gate(branch, cwd=None):
             f"A válvula é do MJRP: pedir para quebrar a regra."], 1
 
 
+# --------------------------------------------------------------------------------------------- the train by points (F403, UAT-719)
+# The MJRP, 2026-12-12: each feature declares `complexity` (1..3, the AI's, a technical human may change it) and `criticality` (1..5, the human's
+# only; 1 is the highest urgency). points = complexity x criticality picks the train; what the branch touched sets a floor the points cannot go
+# under; the train run is the higher of the two. The bands are the orchestrator's, revisable by the MJRP: they live here and only here.
+TRAIN_BANDS = ((5, "direct"), (10, "light"), (15, "full"))     # (highest points of the band, train); equal bands, the MJRP 2026-12-12 17:43
+TRAIN_RANK = {"direct": 0, "light": 1, "full": 2}
+TRAIN_NAME = {"direct": "via direta", "light": "trem leve", "full": "trem completo"}
+COMPLEXITY_RANGE = (1, 3)
+CRITICALITY_RANGE = (1, 5)
+COMPLEXITY_DEFAULT = 3          # a spec without the field counts as high
+CRITICALITY_DEFAULT = 3         # the middle of the scale, until the human gives it
+COMPLEXITY_WORDS = {"low": 1, "medium": 2, "high": 3}
+FLOOR_FULL_PREFIXES = ("docs/wiki/kernel/", "mjrp-scripts/migrations/")
+FLOOR_FULL_FILES = ("mjrp-scripts/canonical_catalog.json", "mjrp-scripts/process_sensors.json")
+FLOOR_LIGHT_FILES = ("merge_train.py", "doctor.py")
+LANE_PRE_COMMIT_CHECKS = ("conflict_marker_check.py", "structure_check.py")   # the pre-commit's content checks, run over the branch's whole diff
+QUICK_SUITE_DEFAULT = ("_boot_selftest.py",)                                # the light train's quick suite when the contract names none
+_SPEC_PATH = re.compile(r"(?:^|/)docs/specs/features/F(\d+)-[^/]+/spec\.md$")
+_BRANCH_FEATURE = re.compile(r"^(?:claude|feat|fix)/f(\d+)-", re.I)
+
+
+class PointsError(ValueError):
+    """A declared complexity or criticality outside its scale: the train refuses, it never guesses."""
+
+
+def _fm_value(text, key):
+    """The scalar of `key:` in the frontmatter of `text`, or None."""
+    m = re.match(r"^---\n(.*?)\n---", text or "", re.S)
+    if not m:
+        return None
+    v = re.search(rf"^{re.escape(key)}:[ \t]*(.*?)[ \t]*$", m.group(1), re.M)
+    if not v:
+        return None
+    raw = re.sub(r"\s+#.*$", "", v.group(1)).strip().strip("\"'").strip()
+    return raw or None
+
+
+def parse_scale(value, key, low, high, words=None):
+    """int in [low, high] from a frontmatter value; None when absent. Raises PointsError out of the scale."""
+    if value is None:
+        return None
+    s = str(value).strip().lower()
+    if words and s in words:
+        return words[s]
+    if not re.fullmatch(r"\d+", s) or not low <= int(s) <= high:
+        raise PointsError(f"`{key}: {value}` fora da escala ({low} a {high}" + (", ou " + "/".join(words) if words else "") + ")")
+    return int(s)
+
+
+def band_of(points):
+    for top, train in TRAIN_BANDS:
+        if points <= top:
+            return train
+    return TRAIN_BANDS[-1][1]
+
+
+def floor_of(changed, n_features):
+    """(train, why): what the branch touched says the least train it may take."""
+    # the MJRP 2026-12-12: the kernel that travels, the catalog, a migration note and a data contract are a floor of the LIGHT train; the only
+    # floor of the full train is a branch that joins several features (the full train is otherwise reached by points)
+    kernel = [p for p in changed if p.startswith(FLOOR_FULL_PREFIXES) or p in FLOOR_FULL_FILES
+              or p.endswith("data-model.md") or p.endswith(".schema.json")]
+    if n_features > 1:
+        return "full", f"o branch junta {n_features} features"
+    if kernel:
+        return "light", f"toca o kernel que viaja, o catálogo ou um contrato de dados ({kernel[0]}" + (f" e mais {len(kernel) - 1}" if len(kernel) > 1 else "") + ")"
+    light = [p for p in changed if p.startswith("mjrp-scripts/hooks/") or p == ".claude/settings.json"
+             or os.path.basename(p).endswith("_check.py") or os.path.basename(p) in FLOOR_LIGHT_FILES]
+    if light:
+        return "light", f"toca uma trava, um hook ou um sensor ({light[0]}" + (f" e mais {len(light) - 1}" if len(light) > 1 else "") + ")"
+    return "direct", "não toca trava, hook, sensor nem kernel"
+
+
+def _changed_since_fork(branch, cwd=None):
+    """(base, [paths]) the branch changed since it forked from HEAD; base '' when there is no common ancestor."""
+    r = git(["merge-base", "HEAD", branch], cwd=cwd, check=False)
+    base = r.stdout.strip() if r.returncode == 0 else ""
+    if not base:
+        return "", []
+    d = git(["-c", "core.quotePath=false", "diff", "--name-only", "--no-renames", base, branch], cwd=cwd, check=False)
+    return base, [p for p in d.stdout.splitlines() if p]
+
+
+def branch_feature_specs(branch, changed, cwd=None):
+    """{feature number: spec text}: the specs the branch changes (read at its tip) and, since with the single writer a branch does not touch
+    feature folders, the spec on HEAD (`main`) of the feature its name carries (`fix/f403-...`)."""
+    specs = {}
+    for p in changed:
+        m = _SPEC_PATH.search(p)
+        if m:
+            r = git(["show", f"{branch}:{p}"], cwd=cwd, check=False)
+            if r.returncode == 0:
+                specs[int(m.group(1))] = r.stdout
+    m = _BRANCH_FEATURE.match(branch)
+    if m and int(m.group(1)) not in specs:
+        num = int(m.group(1))
+        tree = git(["-c", "core.quotePath=false", "ls-tree", "-r", "--name-only", "HEAD"], cwd=cwd, check=False).stdout.splitlines()
+        for p in sorted(tree):
+            sm = _SPEC_PATH.search(p)
+            if sm and int(sm.group(1)) == num:
+                specs[num] = show("HEAD", p, cwd) or ""
+                break
+        else:
+            specs[num] = ""          # named by the branch, no spec found: it counts with the defaults
+    return specs
+
+
+def declared_points(specs):
+    """(complexity, cx_default, criticality, cr_default, points, feature) of the feature with the most points; defaults when there is none.
+    Raises PointsError on a value out of its scale."""
+    best = None
+    for num, text in sorted(specs.items()):
+        cx = parse_scale(_fm_value(text, "complexity"), "complexity", *COMPLEXITY_RANGE, words=COMPLEXITY_WORDS)
+        cr = parse_scale(_fm_value(text, "criticality"), "criticality", *CRITICALITY_RANGE)
+        row = (cx or COMPLEXITY_DEFAULT, cx is None, cr or CRITICALITY_DEFAULT, cr is None)
+        row = row + ((row[0] * row[2]), f"F{num:02d}")
+        if best is None or row[4] > best[4]:
+            best = row
+    if best is None:
+        return COMPLEXITY_DEFAULT, True, CRITICALITY_DEFAULT, True, COMPLEXITY_DEFAULT * CRITICALITY_DEFAULT, None
+    return best
+
+
+def choose_train(branch, cwd=None):
+    """(lines, train, code): the train the branch takes, and why. code 1 when a declared value is out of its scale (nothing merged)."""
+    base, changed = _changed_since_fork(branch, cwd)
+    if not base:
+        return [f"trem de {branch}: sem ancestral comum com a main; roda o trem completo"], "full", 0
+    specs = branch_feature_specs(branch, changed, cwd)
+    try:
+        cx, cx_def, cr, cr_def, points, feat = declared_points(specs)
+    except PointsError as exc:
+        return [f"{branch}: {exc}; nada foi mesclado. Corrija o valor na spec (a complexidade é da IA, a criticidade só do humano)"], None, 1
+    band = band_of(points)
+    floor, floor_why = floor_of(changed, len(specs))
+    train = floor if TRAIN_RANK[floor] > TRAIN_RANK[band] else band
+    who = f"{feat}: " if feat else "nenhuma feature no branch: "
+    why = "os pontos" if train == band else "o piso da máquina"
+    return [f"trem de {branch}: {who}complexidade {cx}{' (padrão: sem o campo)' if cx_def else ''} × criticidade {cr}"
+            f"{' (padrão: o humano não deu)' if cr_def else ''} = {points} pontos -> {TRAIN_NAME[band]}; piso da máquina: "
+            f"{TRAIN_NAME[floor]} ({floor_why}); roda o {TRAIN_NAME[train]} (decide {why})"], train, 0
+
+
+def touched_selftests(changed, tree):
+    """The selftests of the pieces the branch touched, that exist in `tree`: a changed `*_selftest.py`, or the `<stem>_selftest.py` beside a
+    changed script (or in `mjrp-scripts/` for a hook's)."""
+    out = []
+    for p in changed:
+        if not p.endswith(".py"):
+            continue
+        folder, name = os.path.split(p)
+        stem = name[:-3]
+        cands = [p] if stem.endswith("_selftest") else [os.path.join(folder, f"{stem}_selftest.py"), f"mjrp-scripts/{stem}_selftest.py"]
+        for c in cands:
+            if os.path.isfile(os.path.join(tree, c)) and c not in out:
+                out.append(c)
+                break
+    return out
+
+
+def quick_suite(tree):
+    """The project's quick suite: `merge_train: quick_suite: [...]` in the contract (script names under `mjrp-scripts/`), else the default."""
+    names = list(QUICK_SUITE_DEFAULT)
+    contract = os.path.join(tree, ".mjrp-project.yml")
+    if os.path.isfile(contract):
+        try:
+            import _contract
+            cfg = ((_contract.read_yaml(Path(contract).read_text(encoding="utf-8")) or {}).get("mjrp_harness") or {}).get("merge_train") or {}
+            if isinstance(cfg.get("quick_suite"), list):
+                names = [str(x) for x in cfg["quick_suite"]]
+        except Exception:  # noqa: BLE001 - an unreadable contract keeps the default; the doctor judges the contract
+            pass
+    return [f"mjrp-scripts/{n}" for n in names if os.path.isfile(os.path.join(tree, "mjrp-scripts", n))]
+
+
+def lane_checks_gate(branch, train, cwd=None, timeout=KERNEL_SELFTEST_TIMEOUT):
+    """The verification of the direct lane and of the light train, in a throwaway worktree whose tree is the branch's and whose index holds the
+    branch's whole diff against the fork (so the pre-commit's `--staged` checks see all of it): the selftests of the pieces touched, the pre-commit
+    content checks and - light train - the project's quick suite. The direct lane does not enter the heavy-suite queue; the light train does.
+    Returns (lines, code): 0 green, 1 red (the merge does not start), 2 not checked (never an approval)."""
+    base, changed = _changed_since_fork(branch, cwd)
+    if train == "light":
+        wait = float(os.environ.get("MJRP_KERNEL_SELFTEST_WAIT") or KERNEL_SELFTEST_WAIT)
+        try:
+            with machine_load.heavy("light-train", f"merge_train light train {branch}", wait=wait):
+                return _run_lane_checks(branch, train, base, changed, cwd, timeout)
+        except TimeoutError as e:
+            return [f"a máquina não liberou a vez do trem leve de {branch} ({e}): NÃO foi conferido; não comecei o merge"], 2
+    return _run_lane_checks(branch, train, base, changed, cwd, timeout)
+
+
+def _light_kernel_checks(changed, wt):
+    """The cheap extra checks the light train runs for a branch that touches the catalog, a migration, a conformance piece or the kernel's
+    wiki pages: the digest gate, the catalog check and the kernel-history shape check. Never the long selftests nor the doctor."""
+    sc = os.path.join(wt, "mjrp-scripts")
+    out = []
+    conf = os.path.join(sc, "conformance_check.py")
+    catalog = [p for p in changed if p in ("mjrp-scripts/canonical_catalog.json",) or p.startswith("mjrp-scripts/migrations/")
+               or os.path.basename(p).startswith("conformance_check")]
+    if catalog:
+        if os.path.isfile(conf):
+            out.append(("conformance_check.py --digest-gate", [sys.executable, conf, wt, "--digest-gate"]))
+        if os.path.isfile(os.path.join(sc, "gen_catalog.py")):
+            out.append(("gen_catalog.py --check", [sys.executable, os.path.join(sc, "gen_catalog.py"), "--check"]))
+    if any(p.startswith("docs/wiki/kernel/") for p in changed) and os.path.isfile(os.path.join(sc, "new_project_kernel.py")):
+        code = ("import sys; sys.dont_write_bytecode = True; sys.path.insert(0, sys.argv[1]); import new_project_kernel as n; "
+                "bad = n.kernel_history_problems(); [print('  FAIL', pg, msg) for pg, msg in bad]; sys.exit(1 if bad else 0)")
+        out.append(("kernel_history_problems", [sys.executable, "-c", code, sc]))
+    return out
+
+
+def _run_lane_checks(branch, train, base, changed, cwd, timeout):
+    parent = tempfile.mkdtemp(prefix="cc-lane-checks-")
+    wt = os.path.join(parent, "tree")
+    try:
+        made = git(["worktree", "add", "--detach", "-q", wt, branch], cwd=cwd, check=False)
+        if made.returncode != 0:
+            return [f"não consegui abrir uma cópia de {branch} para a verificação do {TRAIN_NAME[train]} "
+                    f"({(made.stderr or made.stdout).strip()[:200]}); não comecei o merge"], 2
+        if base:
+            git(["reset", "-q", "--soft", base], cwd=wt, check=False)
+        # a selftest the branch deleted or moved, or a quick-suite script it took away, that HEAD (`main`) still has: red, never skipped (the
+        # way to dodge the gate, as in the kernel's - UAT-619 recheck P1-1/P1-2)
+        gone = sorted({p for p in changed if p.endswith("_selftest.py") and not os.path.isfile(os.path.join(wt, p))}
+                      | ({f"mjrp-scripts/{n}" for n in QUICK_SUITE_DEFAULT} if train == "light" else set()))
+        dodged = [p for p in gone if not os.path.isfile(os.path.join(wt, p))
+                  and git(["cat-file", "-e", f"HEAD:{p}"], cwd=cwd, check=False).returncode == 0]
+        if dodged:
+            return [f"o {TRAIN_NAME[train]} de {branch} ficou vermelho; não comecei o merge:"] + [
+                f"  {p} existe na main e não existe no branch (apagado ou movido): o autoteste não sai do caminho do merge" for p in dodged], 1
+        runs = [(p, [sys.executable, os.path.join(wt, p)]) for p in touched_selftests(changed, wt)]
+        runs += [(c, [sys.executable, os.path.join(wt, "mjrp-scripts", c), wt, "--staged"]) for c in LANE_PRE_COMMIT_CHECKS
+                 if os.path.isfile(os.path.join(wt, "mjrp-scripts", c))]
+        if train == "light":
+            runs += [(p, [sys.executable, os.path.join(wt, p)]) for p in quick_suite(wt) if p not in [r[0] for r in runs]]
+        if train == "light":
+            runs += _light_kernel_checks(changed, wt)
+        env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+        red, ran = [], []
+        for label, argv in runs:
+            try:
+                run = subprocess.run(argv, cwd=wt, capture_output=True, text=True, timeout=timeout, env=env)
+            except subprocess.TimeoutExpired:
+                return [f"{label} passou de {timeout} s no {TRAIN_NAME[train]} de {branch}: NÃO foi conferido; não comecei o merge"], 2
+            except Exception as e:  # noqa: BLE001 - «not checked» is exit 2, never a crash that reads as a refusal
+                return [f"{label} não pôde rodar no {TRAIN_NAME[train]} de {branch} ({type(e).__name__}: {str(e)[:120]}): NÃO foi conferido"], 2
+            ran.append(label)
+            if run.returncode == 1:
+                tail = [ln for ln in (run.stdout + run.stderr).splitlines() if "FAIL" in ln or "Traceback" in ln or "Error" in ln][:3]
+                red.append(f"  {label} saiu 1" + "".join(f"\n    {ln[:200]}" for ln in tail))
+            elif run.returncode != 0:
+                return [f"{label} saiu {run.returncode} no {TRAIN_NAME[train]} de {branch} (não avaliável): NÃO foi conferido; não comecei o merge"], 2
+        if red:
+            return [f"o {TRAIN_NAME[train]} de {branch} ficou vermelho; não comecei o merge. Conserte no branch:"] + red, 1
+        return [f"  {TRAIN_NAME[train]}: rodou {', '.join(ran) if ran else 'nada a rodar (nenhuma peça com autoteste)'}; sem o doctor e sem os autotestes do kernel"], 0
+    finally:
+        git(["worktree", "remove", "--force", wt], cwd=cwd, check=False)
+        try:
+            os.rmdir(parent)
+        except OSError:
+            pass
+
+
+def daily_verify_push_gate(cwd=None):
+    """(lines, code) of the daily full verification of `main` (main_daily_verify.py): 1 while it is red - the push is not asked for."""
+    try:
+        import main_daily_verify
+    except ImportError:
+        return [], 0
+    return main_daily_verify.push_gate(toplevel(cwd))
+
+
 def train_merge(branch, message=None, cwd=None, remote=True):
     """One call per branch: `preflight` (an open merge, a lock, a dirty daily-checks stop it), `git merge --no-ff`, and - when the
     merge went in - the ids check. On a conflict the merge stays open and the output says what resolves each file. Returns (lines, code).
@@ -1643,13 +1924,23 @@ def train_merge(branch, message=None, cwd=None, remote=True):
     waited, code = fix_wait_gate(branch, cwd)   # F318: first, before any gate spends time on a branch that cannot enter now
     if code:
         return waited, code
+    chosen, train, code = choose_train(branch, cwd)   # F403: the train of the branch's points, never under the machine's floor
+    if code:
+        return chosen, code
     notes, code = retro_gate(branch, cwd)
     if code:
-        return notes, code
-    for gate in (catalog_gate, copy_retype_gate, adr_gate, kernel_selftests_gate):
+        return chosen + notes, code
+    notes = chosen + notes
+    gates = (catalog_gate, copy_retype_gate, adr_gate) + ((kernel_selftests_gate,) if train == "full" else ())
+    for gate in gates:
         refused, code = gate(branch, cwd)
         if code:
-            return refused, code
+            return chosen + refused, code
+    if train != "full":
+        checked, code = lane_checks_gate(branch, train, cwd)
+        if code:
+            return chosen + checked, code
+        notes += checked
     if remote:   # F263: the train opens the iPhone's request itself, for a tip that already has `main` in it
         stopped, code = approve_branch(branch, cwd, explicit=False)
         if code is not None and code != 0:
@@ -1679,6 +1970,8 @@ def train_merge(branch, message=None, cwd=None, remote=True):
         except Exception as exc:  # noqa: BLE001
             lines.append(f"  a pendência da feature mesclada não foi conferida ({type(exc).__name__}: {exc})")
         lines += end_of_train_cleanup(cwd)
+        held, _ = daily_verify_push_gate(cwd)   # F403: a red daily verification of main holds the push request, never the merge
+        lines += [f"  PUSH ESPERA: {x}" for x in held]
         return lines, 1 if findings or built else 0
     unmerged = unmerged_paths(cwd)
     if unmerged:
@@ -1934,6 +2227,8 @@ def main(argv=None):
     p = sub.add_parser("merge"); p.add_argument("branch"); p.add_argument("--message", help="the merge commit's subject (default: merge: <branch>)")
     p.add_argument("--touch-id", action="store_true", help="skip the iPhone's request (F263): the merge asks for the finger at the Mac, as before")
     p = sub.add_parser("approve"); p.add_argument("branch")
+    p = sub.add_parser("train-of"); p.add_argument("branch")
+    sub.add_parser("push-ready")
     p = sub.add_parser("session-check"); p.add_argument("worktree"); p.add_argument("--session", help="an id the closing entry may name instead of the branch (F198), and the lease must carry")
     p.add_argument("--base", default="main", help="the integration branch (default main)")
     p = sub.add_parser("dist-resolve")
@@ -2040,6 +2335,14 @@ def main(argv=None):
     if a.cmd == "merge":
         lines, code = train_merge(a.branch, a.message, remote=not a.touch_id)
         print("\n".join(lines))
+        return code
+    if a.cmd == "train-of":
+        lines, _train, code = choose_train(a.branch)
+        print("\n".join(lines))
+        return code
+    if a.cmd == "push-ready":
+        lines, code = daily_verify_push_gate()
+        print("\n".join(lines) if lines else "push-ready: a verificação diária da main não está vermelha; o push pode ser pedido")
         return code
     if a.cmd == "approve":
         lines, code = approve_branch(a.branch, explicit=True)

@@ -6,7 +6,7 @@ tags: [harness, sensores, verificacao]
 status: em formação
 atualizado: 2026-11-30
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 O **doctor** é o sensor do harness: um script que lê a instância e devolve verde,
@@ -21,7 +21,7 @@ Erro (vermelho) nas letras C, I, F e A (I6 é a 12ª e última vaga de erro do t
 | ID | O que confere |
 |---|---|
 | C1 | skills instaladas × fonte |
-| I1 | schema do contrato e `environment`; de `project_palette` (e `control_center.portfolio_palette`) confere só a forma — um dicionário com `light` e/ou `dark` —, nunca os IDs, que a biblioteca de paletas julga |
+| I1 | schema do contrato e `environment`; de `project_palette` (e `control_center.portfolio_palette`) confere só a forma — um dicionário com `light` e/ou `dark` —, nunca os IDs, que a biblioteca de paletas julga; a ausência de `project_palette` não acusa nada (a cor é opcional desde 2026-12-12) |
 | I2 | caminhos declarados existem |
 | I3 | links relativos e wikilinks. Os campos inline `violates::`, `slows::` e `fixes:` levam **IDs**, não links de navegação: `F09`, `UAT-12`, `OUT-01` e `NFR-08` resolvem como ID (o `id:` da feature, a linha do `uat.md`, a âncora do ROADMAP, o nó) e não precisam abrir no Obsidian. O link de prosa fora desses campos segue a regra do nome inteiro que o `link_stem` do sensor do grafo cobra |
 | I4 | `AGENTS.md` canônico |
@@ -42,7 +42,7 @@ Erro (vermelho) nas letras C, I, F e A (I6 é a 12ª e última vaga de erro do t
 | W8 | deriva do Cowork |
 | W9 | estrutura por natureza |
 | W10 | sessões concorrentes |
-| W11 | inventário do protótipo |
+| W11 | inventário do protótipo (só de projeto que ainda tem a seção; sem ela, calado; tolerado desde 2026-12-12) |
 | W12 | nomes de skill aposentada |
 | W13 | a cópia diária de todos os projetos (ADR-0024): reprova com a última cópia verificada acima de 24 h, sem nenhuma ou com um projeto `failed` (a 13ª vaga de erro, decisão do MJRP); avisa do disco externo acima de 2 dias; sem destino aqui (a ponte, o Cowork) é nota. A mensagem cita `python3 mjrp-scripts/daily_backup.py run` |
 | W14 | protótipo × `info-arch.md` × wireframes (a tela que o gate aceitou por trailer conta como em dia) |
@@ -57,6 +57,9 @@ Erro (vermelho) nas letras C, I, F e A (I6 é a 12ª e última vaga de erro do t
 | W23 | o board acumulou fora do «Pronto para UAT»: mais de 3 features ou 3 issues em «Esperando», mais de 10 features ou 10 issues em «Preparação» (o backlog), ou item da «Priorizada» sem começar com vaga livre (quatro correndo por vez; quem espera o MJRP não ocupa vaga) (`pile_up_check.py`, F222; aviso, nunca erro: a trava é a de fim de turno do orquestrador; lê a medida guardada, sem ela é nota) |
 
 ## History
+
+- **2026-12-12 17:01** · o W11 conferia o inventário do protótipo e o catálogo cobrava linhas `UI-xx` → o inventário é opcional: sem a seção o W11 fica calado, com ela é só aviso, e nenhuma checagem reprova a falta dele; o que se cobra é o `info-arch.md` em dia (F400, UAT-713; o MJRP: «inventário é importante ter, deveria na verdade atualizar no info-arch.md, isso sim é crítico, a atualizacao do info-arch.md, nao precisa de um inventário, ali deve estar contido o necessário»)
+- **2026-12-12 17:24** · o A1 reprovava o contrato sem sensores em qualquer perfil → num acervo de conteúdo (`profile: content`) é nota: lint, test e build não se aplicam a conteúdo; e o `sdd_shape` pula a feature fechada antes do dia em que `record-shapes` chegou ao projeto (F401, UAT-714; [[conformance-notes|O que já foi já foi]])
 
 - **2026-11-30 12:12** · cada autoteste declarado rodava sozinho e de novo dentro de «todos os autotestes», e a passada levava 1542,7 s → cada um roda uma vez só e a passada leva 770,9 s (F341, S-257; decidido pelo agente, revisável pelo MJRP: o agregado `run_selftests.py` roda primeiro e grava, num arquivo que só o doctor lhe indica, o que rodou e com que saída; o autoteste declarado sozinho leva dali o veredito e, ausente dali, roda sozinho; o tempo de cada sensor vai ao `.mjrp/sensors.json` e os cinco mais demorados ao relatório; a auditoria das aprovações de longe só julga o merge que pode gerar o aviso)
 - **2026-11-08 10:50** · **O W23 e a trava do orquestrador cobram o acúmulo do board** (F222, S-227; o MJRP, 2026-11-07 16:58: «vamos deixar acumular apenas no pronto pra UAT, aí eu sou o gargalo»). O incidente (ADR-0002): a F150 ficou dias «esperando o MJRP» sem ir à `main`. O `pile_up_check.py` mede o board que o app serve (`cc snapshot`), features e issues à parte: mais de 3 em «Esperando» ou no backlog, ou item da «Priorizada» sem começar com vaga livre (quatro por vez, `AGENTS.md` § «Priorizada», 2026-11-08; quem espera o MJRP não ocupa vaga) sai 1; sem servidor ou sem contrato do board sai 2. Só do harness (o filho não tem o servidor). Limites e vaga: decididos pelo orquestrador, revisáveis pelo MJRP.

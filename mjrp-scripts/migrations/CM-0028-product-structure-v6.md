@@ -4,7 +4,7 @@ item: product-structure
 from: 5
 to: 6
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0028 · product-structure@5 → product-structure@6
 
 ## Por que

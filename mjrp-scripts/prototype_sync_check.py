@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """prototype_sync_check.py -- a prototype, its screen inventory and its wireframes move together.
 
 09/10/2026 19:36 (MJRP): the Control Center v3.5 changed after approval and its data went stale, but only 3 of its
@@ -146,7 +146,7 @@ def drift(proj):
                         f"se declara no info-arch.md com <!-- wireframe-retired: <tela> -->)")
         ia = proj / INFO_ARCH
         if not ia.is_file():
-            gaps.append(f"{rel}: sem {INFO_ARCH} (o inventário da tela)")
+            gaps.append(f"{rel}: sem {INFO_ARCH} (a descrição da tela)")
         elif path.name not in ia.read_text(encoding="utf-8"):
             gaps.append(f"{INFO_ARCH} não cita o protótipo mais novo ({path.name})")
         t = _ctime(proj, path)
@@ -261,7 +261,7 @@ def staged_gaps(root, msg_text="", notes=None, accepted=None, amend=False):
         prefix, name, ver = m["proj"], pm["name"], pm["ver"]
         proj = root / prefix if prefix else root
         if f"{prefix}{INFO_ARCH.as_posix()}" not in staged:
-            gaps.append(f"{s}: o commit não traz {prefix}{INFO_ARCH.as_posix()} (o inventário acompanha o protótipo)")
+            gaps.append(f"{s}: o commit não traz {prefix}{INFO_ARCH.as_posix()} (a descrição acompanha o protótipo)")
         versions = prototypes(proj)
         need = required(proj, name, ver, versions.get(name, [(ver, None)]))
         wf = f"{prefix}{WIREFRAMES.as_posix()}/{name}-v{ver}-"

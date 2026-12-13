@@ -7,7 +7,7 @@ status: em formação
 atualizado: 2026-11-17
 fontes: [originals/product-discovery-handbook/2026-10-07-handbook-v0.md, originals/product-discovery-handbook/2026-10-07-handbook-v1.md, wiki/sources/2026-10-07-mjrp-product-discovery-handbook.md, kernel/roadmap/requirements-graph, kernel/design/sketch-vs-prototype]
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 # Product Discovery — do problema à decisão (Rapid × Full)
 
@@ -34,9 +34,9 @@ PM escolhe no início). É uma etapa aberta: o processo oferece, o PM decide qua
   15 min) são padrão recomendado e ajustável.
 - **Quem decide.** O PM decide o modo, as técnicas, quanto basta em cada passo e a decisão final. O agente propõe, pergunta,
   registra e lembra — não fixa número de rodadas, fidelidade nem condição de parada.
-- **A entrada principal é o protótipo aprovado e o seu inventário** — escrito pela `mjrp-designing-ui` na mesma rodada
-  da tela (`info-arch.md` § *Inventário do protótipo*, com os wireframes em `design/wireframes/`). O coach lê, manda
-  escrever se faltar, e cada item termina numa função do produto (do `VISION.md`) ou num resultado, ou é cortado pelo PM
+- **A entrada principal é o protótipo aprovado e a sua descrição** — o `info-arch.md`, escrito pela `mjrp-designing-ui` na mesma rodada
+  da tela (com os wireframes em `design/wireframes/`; sem inventário à parte desde 2026-12-12). O coach lê, manda
+  escrever se faltar, e cada elemento da tela termina numa função do produto (do `VISION.md`) ou num resultado, ou é cortado pelo PM
   com motivo. O resultado e a medida cobrem o que o protótipo aprovado mostra. Pular isso é
   escrever resultados e requisitos que deixam de fora o que o PM já aprovou (o furo de 2026-10-07).
 - **Um tema por vez, com candidatos.** Em cada passo o coach traz perguntas ou respostas candidatas, tiradas do que já existe
@@ -145,7 +145,7 @@ Não é portão: é o que o processo recomenda ter claro antes de seguir para o 
 5. Cada épico serve exatamente um resultado (`serves::`).
 6. O fora de escopo está explícito — a "coisa principal" separada do resto.
 7. Existe um critério para abortar, combinado antes.
-8. Todo item do inventário do protótipo aprovado tem destino: ligado a uma função do produto ou a um resultado (e, depois, a um requisito) ou cortado com motivo.
+8. Todo elemento da tela aprovada (como o `info-arch.md` a descreve) tem destino: ligado a uma função do produto ou a um resultado (e, depois, a um requisito) ou cortado com motivo.
 
 Quando o produto vai **escalar** para outras pessoas, entram também: a amostra de um superada (entrevistas fora do PM), o
 problema qualificado na matriz (Vencedores ou Nicho) e a usabilidade testada com o público.
@@ -162,7 +162,7 @@ problema qualificado na matriz (Vencedores ou Nicho) e a usabilidade testada com
 | Premissas e desenho do teste | `docs/specs/inception-notes.md` e `docs/log.md` | `mjrp-coaching-pm` |
 | Decisão (matar · iterar · avançar) | `docs/log.md`, com data e hora | o PM decide, o agente registra |
 | Épicos e fora de escopo | `docs/specs/prd.md` | `mjrp-coaching-pm` |
-| Inventário do protótipo aprovado | `docs/specs/info-arch.md` § *Inventário do protótipo* | `mjrp-designing-ui`, na mesma rodada do protótipo; o coach lê e liga cada item |
+| Descrição do protótipo aprovado | `docs/specs/info-arch.md` (telas, estados com block ID, Content Map) | `mjrp-designing-ui`, na mesma rodada do protótipo; o coach lê e liga cada elemento |
 | Requisitos | `docs/specs/requirements/` | `mjrp-writing-reqs` (no nível do problema aqui; Ready no «Pronto para construir») |
 
 ## 7. Discovery-lite — o incômodo sobre o que já existe
@@ -205,6 +205,7 @@ aberta passa por cima, com uma linha no log.
 
 ## History
 
+- **2026-12-12 17:01** · a entrada do coach era o protótipo aprovado e o seu inventário → é o protótipo aprovado e o `info-arch.md` em dia, sem inventário à parte; as linhas de 2026-10-09 abaixo falam do inventário de então (F400, UAT-713; o MJRP: «inventário é importante ter, deveria na verdade atualizar no info-arch.md, isso sim é crítico, a atualizacao do info-arch.md, nao precisa de um inventário, ali deve estar contido o necessário»)
 - **2026-11-17 21:10** · O Discovery-lite (§7, F276, S-243): o incômodo sobre o que já existe, do sinal à feature pronta numa conversa, conduzido pela `mjrp-coaching-pm`; a etapa de linguagem como contrato com a `mjrp-copywriting`; nenhum build com pergunta aberta. Origem: o procedimento extraído no MJRPpersonal (`reports/research/2026-11-17-discovery-lite-procedure.md`), «yes do it pls» do MJRP à proposta.
 - **2026-10-29 20:19** · A medida do resultado é opcional (ordem do MJRP, UAT-409, F127): o passo 2 pede hoje → alvo só quando há medida; sem ela a linha diz `sem medida` ([[conformance-notes]]).
 - **2026-10-13 19:00** · A linha *Épicos e fora de escopo* perde a exceção do subprojeto (ADR-0020): o app dentro do harness tem épicos próprios.

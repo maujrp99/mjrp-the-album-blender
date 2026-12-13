@@ -1,4 +1,4 @@
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # Esboço vs. protótipo — desenhar para descobrir
 
 > Kernel · página conceitual · criada 2026-09-21 19:00 · atualizada 2026-10-09 · fonte: Buxton, *Sketching User Experiences* (2007)
@@ -20,7 +20,7 @@ pode fazer com o resultado (referenciar num spec? levar a um gate?).
   telas — o `commit-msg` recusa sem eles), mas sem passada da `mjrp-critiquing-ux-ui`.
   O humano detalha requisito olhando. O resultado fica em `design/inception/`.
 - **Discovery · Desenhar**, o passo do protótipo (`mjrp-designing-ui`), produz o protótipo *julgado* §I.13: com
-  `info-arch.md` consolidado, passado pela `mjrp-critiquing-ux-ui` e aprovado pelo humano, referenciado pelo `spec.md`.
+  `info-arch.md` consolidado, passado pela `mjrp-critiquing-ux-ui` quando o humano pede o juiz (sempre perguntado) e aprovado por ele, referenciado pelo `spec.md`.
 - O protótipo do Explorar que ficou bom **não é descartado**: é o ponto de partida do protótipo do Desenhar — ou,
   se o humano julgar que basta, dispensa esse passo — não o sistema visual: a identidade que o protótipo usa vai para o
   `design-system.md` antes do «Pronto para construir». Na **via rápida**, o protótipo é opcional e vem depois da execução (só se o MJRP pedir): o protótipo rápido sobre o design system que
@@ -60,9 +60,10 @@ termina num de quatro estados:
 Só é falha o item que **sumiu sem decisão**. A conferência no build pergunta "foi coberto?",
 nunca "ficou igual?".
 
-**O mapa é vivo.** Ele mora no `info-arch.md` (seção *Inventário do protótipo*) e evolui com o
+**O mapa é vivo.** Ele mora no `info-arch.md` (a tela no Sitemap, os estados com block ID, o Content Map) e evolui com o
 produto — é o mapa do produto, não a fotografia da v1 do protótipo. Versão nova do protótipo
-acrescenta ou muda itens; não recomeça o inventário.
+acrescenta ou muda o `info-arch.md`; não o recomeça. **Não há inventário à parte** (MJRP, 2026-12-12): o que se cobra é o
+`info-arch.md` em dia com o que está no ar; uma seção *Inventário do protótipo* que o projeto já tem é tolerada, nunca exigida.
 
 **Depois do inventário, as lacunas.** O protótipo aprovado valida sensação, densidade e mecânica —
 não completude. A mesma passada confere o que *deveria* existir e não existe ([[design-canon]]
@@ -71,6 +72,8 @@ o que falta.
 
 ## History
 
+- **2026-12-12 16:27** · **O juiz de UX passa a ser opcional, mas sempre perguntado** (UAT-712; decisão do MJRP, 2026-12-12: «o juiz de UX deveria ser askUser se para aquele/contexto cenário do momento deveria precisar de juiz, ou seja, passa a ser opcional, mas SEMPRE perguntado para o humano se precisa de juiz»; a aprovação dele do protótipo já é o julgamento, e nos ajustes que ele pede nenhum juiz de UX revisa o pedido). Antes de o protótipo chegar a ele — via padrão, via rápida e protótipo rápido —, o agente pergunta com AskUserQuestion se este caso precisa do juiz de UX (sim, rode / não, eu mesmo julgo); nunca pula a pergunta, nunca decide sozinho. A resposta fica numa linha datada no nó do requisito (onde ia `ux-audit: passa`) e no registro do protótipo; «não precisa, MJRP, <data>» satisfaz o que a auditoria satisfazia. O momento Delivery da `mjrp-critiquing-ux-ui` (a tela entregue, §I.12) não muda.
+- **2026-12-12 17:01** · o mapa do protótipo era um inventário `UI-xx` à parte, na seção *Inventário do protótipo* do `info-arch.md` → o `info-arch.md` em dia (telas, estados com block ID, Content Map) é o que conta, sem inventário à parte; o que já existe é tolerado (F400, UAT-713; o MJRP: «inventário é importante ter, deveria na verdade atualizar no info-arch.md, isso sim é crítico, a atualizacao do info-arch.md, nao precisa de um inventário, ali deve estar contido o necessário»; item `info-arch` v3, CM-0182)
 - **2026-10-09 20:55** · Revisão geral de 2026-10-09: no Explorar cada versão já vem com o `info-arch.md` e os wireframes (o `commit-msg` recusa sem eles); o protótipo do Explorar que basta dispensa o Desenhar, mas não o `design-system.md` (a lacuna do Control Center); a regra de status passa a ser a crítica sem P0 e a aprovação registrada.
 - **2026-10-07 20:29** · Onda E do PDLC em loops (`design/proposals/pdlc-loops-migration-plan.md`): a numeração antiga de fases deu lugar às estações e ao contrato de [[pdlc-loops]] §11.
 - **2026-10-02 19:04** · **A volta: o mapeamento reverso.** Parecer vindo do brainstorming do YouTube Control Center,

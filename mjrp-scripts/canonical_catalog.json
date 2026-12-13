@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
   "version": "2026-10-14",
   "default_grace_days": 30,
   "open_warning_notes": {
@@ -628,7 +628,7 @@
     },
     {
       "id": "evidence-folder",
-      "version": 4,
+      "version": 5,
       "title": "reports/evidence/<TASK-ID>/ (a evidência de cada feature mora ali, não só a pasta)",
       "path": "reports/evidence/",
       "applies_to": {
@@ -644,7 +644,7 @@
       },
       "since": "2026-10-13",
       "grace_days": 30,
-      "born_of": "auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes)",
+      "born_of": "auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes) · v5 (2026-12-12): F401 (UAT-714): a feature fechada antes do dia em que esta versão chegou ao projeto não deve pasta, ponteiro nem evidência por task: pula e conta (`[já foi]`); o check é o mesmo",
       "owner_skill": "mjrp-implementing-tasks",
       "judge_skill": "mjrp-ensuring-quality",
       "check": {
@@ -658,9 +658,9 @@
       ],
       "pattern_digest": {
         "mjrp-skills/mjrp-sw-factory/builder/mjrp-specifying-sdd-artifacts/reference/feature-artifacts.md": "sha256:1294d74fa3480f937322f8e18f68c4c93a7b10b6ec6d0959db6733289b6dcfbb",
-        "mjrp-scripts/evidence_folder_check.py": "sha256:c8b8811fee165d356078ecd977bfb122889f8dd648fae6612e2d3cb23896c808"
+        "mjrp-scripts/evidence_folder_check.py": "sha256:c0365574a63041e18d18afaa50253bfc2251014a233b1705baa78b46fbb770a2"
       },
-      "migration": "CM-0080",
+      "migration": "CM-0186",
       "superseded": [
         {
           "version": 1,
@@ -684,6 +684,15 @@
         {
           "version": 3,
           "migration": "CM-0068",
+          "check": {
+            "kind": "script",
+            "script": "evidence_folder_check.py",
+            "label": "a evidência não mora em reports/evidence/<TASK-ID>/"
+          }
+        },
+        {
+          "version": 4,
+          "migration": "CM-0080",
           "check": {
             "kind": "script",
             "script": "evidence_folder_check.py",
@@ -728,7 +737,7 @@
     },
     {
       "id": "visual-sensor",
-      "version": 12,
+      "version": 13,
       "title": "sensors.visual no contrato (paridade visual)",
       "path": ".mjrp-project.yml",
       "applies_to": {
@@ -744,7 +753,7 @@
       },
       "since": "2026-10-13",
       "grace_days": 30,
-      "born_of": "ADR-0017 do harness, 2026-10-12 (o Control Center 1.0 chegou ao UAT longe do protótipo, com todos os sensores verdes) · v10 (2026-11-17): F273 (UAT-589, decisão do MJRP de 2026-11-17 14:57): no ramo de conserto de bug (`solution_type: fix` em todas as specs mudadas), o relatório do teste de navegador do próprio bug no site compilado (`…-bug-browser-test.md`, com `site: compiled` e `test:`) vale como reconferência visual; o check é o mesmo · v11 (2026-11-20): F316 (S-248, MJRP 2026-11-20 17:01): o juiz visual julga em 5 minutos (3 num conserto de bug); o veredito `not-checked` (estourou o teto) é recusado pelo portão como `incomplete`, e `duration_s` é gravado no relatório e não lido; o check é o mesmo · v12 (2026-11-21): F280 (UAT-589, CC-ADR-0058, MJRP 2026-11-17 20:31): o portão confere a passkey única do conserto de bug (`fix-release`: `main == base` e a árvore do merge igual à da ponta) e grava a nota e o carimbo `merge`; o check é o mesmo",
+      "born_of": "ADR-0017 do harness, 2026-10-12 (o Control Center 1.0 chegou ao UAT longe do protótipo, com todos os sensores verdes) · v10 (2026-11-17): F273 (UAT-589, decisão do MJRP de 2026-11-17 14:57): no ramo de conserto de bug (`solution_type: fix` em todas as specs mudadas), o relatório do teste de navegador do próprio bug no site compilado (`…-bug-browser-test.md`, com `site: compiled` e `test:`) vale como reconferência visual; o check é o mesmo · v11 (2026-11-20): F316 (S-248, MJRP 2026-11-20 17:01): o juiz visual julga em 5 minutos (3 num conserto de bug); o veredito `not-checked` (estourou o teto) é recusado pelo portão como `incomplete`, e `duration_s` é gravado no relatório e não lido; o check é o mesmo · v12 (2026-11-21): F280 (UAT-589, CC-ADR-0058, MJRP 2026-11-17 20:31): o portão confere a passkey única do conserto de bug (`fix-release`: `main == base` e a árvore do merge igual à da ponta) e grava a nota e o carimbo `merge`; o check é o mesmo · v13 (2026-12-12): F401 (UAT-714): `settled_unless_changed: [@screen]` — sem nenhum arquivo de tela nascido ou mudado desde o dia em que a regra chegou, a tela já entregue não deve referência visual aprovada; a próxima mudança de tela a pede",
       "owner_skill": "mjrp-pdlc-bootstrap",
       "judge_skill": "mjrp-ensuring-quality",
       "check": [
@@ -775,7 +784,7 @@
       "pattern_digest": {
         "mjrp-scripts/visual_gate.py": "sha256:785d9f330633e831e2ee244123679c72eaca9c608f4bb0cc7734c80012207896"
       },
-      "migration": "CM-0166",
+      "migration": "CM-0188",
       "superseded": [
         {
           "version": 10,
@@ -1062,13 +1071,42 @@
               ]
             }
           ]
+        },
+        {
+          "version": 12,
+          "migration": "CM-0166",
+          "check": [
+            {
+              "kind": "contract_key",
+              "key": "sensors.visual"
+            },
+            {
+              "kind": "delegated",
+              "code": "A2",
+              "requires": [
+                {
+                  "kind": "contract_key",
+                  "key": "screen"
+                },
+                {
+                  "kind": "contains",
+                  "pattern": "Aprovado por:",
+                  "label": "sem referência visual aprovada (`Aprovado por:`)",
+                  "path": "docs/specs/info-arch.md"
+                }
+              ]
+            }
+          ]
         }
+      ],
+      "settled_unless_changed": [
+        "@screen"
       ]
     },
     {
       "id": "info-arch",
-      "version": 2,
-      "title": "info-arch.md (inventário da UI, estados com block ID)",
+      "version": 3,
+      "title": "info-arch.md (a descrição viva da tela: sitemap, estados com block ID, protótipos aprovados)",
       "path": "docs/specs/info-arch.md",
       "applies_to": {
         "profiles": [
@@ -1083,7 +1121,7 @@
       },
       "since": "2026-10-13",
       "grace_days": 30,
-      "born_of": "auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes); sem ele, cinco requisitos do fin-control (S-48, S-49, S-50, S-57, S-58) não avançam · v2 (2026-11-07): a F214 (S-222) pôs no modelo o esquema de organização de cada nó do Sitemap, a seção de rótulos e a de busca (IA-01 a IA-05 do cânone, Rosenfeld, Morville e Arango), a organização em partes de um produto com mais de um site e a página de leitura gerada pelo `build_info_arch_page.py` da skill",
+      "born_of": "auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes); sem ele, cinco requisitos do fin-control (S-48, S-49, S-50, S-57, S-58) não avançam · v2 (2026-11-07): a F214 (S-222) pôs no modelo o esquema de organização de cada nó do Sitemap, a seção de rótulos e a de busca (IA-01 a IA-05 do cânone, Rosenfeld, Morville e Arango), a organização em partes de um produto com mais de um site e a página de leitura gerada pelo `build_info_arch_page.py` da skill · v3 (2026-12-12): F400 (UAT-713; o MJRP: «inventário é importante ter, deveria na verdade atualizar no info-arch.md, isso sim é crítico, a atualizacao do info-arch.md, nao precisa de um inventário, ali deve estar contido o necessário»): o inventário separado de elementos (`UI-xx`) deixa de ser pedido; o que se cobra é o `info-arch.md` em dia com o que está no ar; um inventário que já existe é tolerado, nunca lacuna",
       "owner_skill": "mjrp-designing-ui",
       "judge_skill": "mjrp-critiquing-ux-ui",
       "check": [
@@ -1092,25 +1130,37 @@
           "paths": [
             "docs/specs/info-arch.md"
           ]
-        },
-        {
-          "kind": "contains",
-          "pattern": "^\\|\\s*UI-\\d+",
-          "label": "sem nenhuma linha de inventário `UI-xx`",
-          "path": "docs/specs/info-arch.md"
         }
       ],
       "pattern_sources": [
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/info-arch.md"
       ],
       "pattern_digest": {
-        "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/info-arch.md": "sha256:eebf41cdf96742b543cf7161f1e5fb5c45e616d0241886e083d7880a28bc2f03"
+        "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/info-arch.md": "sha256:8d67ecf62430c7aa8b9d5375095b43551d662f9ff38024d0c45f52ed38213526"
       },
-      "migration": "CM-0126",
+      "migration": "CM-0182",
       "superseded": [
         {
           "version": 1,
           "migration": "CM-0008",
+          "check": [
+            {
+              "kind": "exists",
+              "paths": [
+                "docs/specs/info-arch.md"
+              ]
+            },
+            {
+              "kind": "contains",
+              "pattern": "^\\|\\s*UI-\\d+",
+              "label": "sem nenhuma linha de inventário `UI-xx`",
+              "path": "docs/specs/info-arch.md"
+            }
+          ]
+        },
+        {
+          "version": 2,
+          "migration": "CM-0126",
           "check": [
             {
               "kind": "exists",
@@ -1130,7 +1180,7 @@
     },
     {
       "id": "wireframes",
-      "version": 1,
+      "version": 2,
       "title": "design/wireframes/ (wireframes por tela)",
       "path": "design/wireframes/",
       "applies_to": {
@@ -1146,7 +1196,7 @@
       },
       "since": "2026-10-13",
       "grace_days": 30,
-      "born_of": "MJRP, 2026-10-09: protótipo, info-arch e wireframes andam juntos; auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes)",
+      "born_of": "MJRP, 2026-10-09: protótipo, info-arch e wireframes andam juntos; auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes) · v2 (2026-12-12): F401 (UAT-714): `settled_unless_changed: [@screen]` — sem nenhum arquivo de tela nascido ou mudado desde o dia em que a regra chegou, a tela já entregue não deve wireframe; a próxima mudança de tela o pede",
       "owner_skill": "mjrp-designing-ui",
       "judge_skill": "mjrp-critiquing-ux-ui",
       "check": [
@@ -1172,8 +1222,33 @@
       "pattern_digest": {
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/prototype-inventory.md": "sha256:99a7aea57fc7968f47c6d8093428ba6c15640343c31e321c38fa68d8cd8e50ee"
       },
-      "migration": "CM-0009",
-      "superseded": []
+      "migration": "CM-0187",
+      "superseded": [
+        {
+          "version": 1,
+          "migration": "CM-0009",
+          "check": [
+            {
+              "kind": "glob",
+              "pattern": "design/wireframes/**/*.png",
+              "min": 1
+            },
+            {
+              "kind": "delegated",
+              "code": "W14",
+              "requires": {
+                "kind": "exists",
+                "paths": [
+                  "docs/specs/info-arch.md"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "settled_unless_changed": [
+        "@screen"
+      ]
     },
     {
       "id": "design-system",
@@ -1401,7 +1476,7 @@
     },
     {
       "id": "arch-critique",
-      "version": 1,
+      "version": 2,
       "title": "crítica de arquitetura (relatório de auditoria)",
       "path": "reports/audits/",
       "applies_to": {
@@ -1416,7 +1491,7 @@
       },
       "since": "2026-10-13",
       "grace_days": 30,
-      "born_of": "a regra da ADR no AGENTS.md (crítica antes do aceite); auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes)",
+      "born_of": "a regra da ADR no AGENTS.md (crítica antes do aceite); auditoria de lacunas do fin-control, 2026-10-13 (kernel instalado, doctor verde, artefatos canônicos ausentes) · v2 (2026-12-12): F401 (UAT-714): `settled_unless_changed` (arch.md, data-model.md, ADRs) — sem mudança de arquitetura desde o dia em que a regra chegou, não se pede crítica retroativa; a próxima decisão de arquitetura a pede",
       "owner_skill": "mjrp-critiquing-architecture",
       "judge_skill": null,
       "check": {
@@ -1430,8 +1505,23 @@
       "pattern_digest": {
         "mjrp-skills/mjrp-sw-factory/reviewer/mjrp-critiquing-architecture/templates/architecture-audit.md": "sha256:768c998394ea0a2d9b401907fbbdef2bfd59bc8ee413a01837d95c19d2b481b1"
       },
-      "migration": "CM-0011",
-      "superseded": []
+      "migration": "CM-0189",
+      "superseded": [
+        {
+          "version": 1,
+          "migration": "CM-0011",
+          "check": {
+            "kind": "glob",
+            "pattern": "reports/audits/*architecture-audit*.md",
+            "min": 1
+          }
+        }
+      ],
+      "settled_unless_changed": [
+        "docs/specs/arch.md",
+        "docs/specs/data-model.md",
+        "docs/decisions/*.md"
+      ]
     },
     {
       "id": "adr-names",
@@ -2488,7 +2578,7 @@
     },
     {
       "id": "report-names",
-      "version": 11,
+      "version": 12,
       "title": "relatórios com nome AAAA-MM-DD-<projeto>-<tipo>, com `type:` da lista de tipos do harness (e `status:` nas críticas) e pareceres em `reports/harness-feedback/` com o nome na regra",
       "path": "reports/",
       "applies_to": {
@@ -2505,7 +2595,7 @@
       },
       "since": "2026-10-17",
       "grace_days": 30,
-      "born_of": "decisão do MJRP (2026-10-13, aceite da ADR-0019): a data vem primeiro, como os modelos das skills do harness já prescrevem; o fin-control usava tipo primeiro; decisão do MJRP (2026-10-17 22:48, «sim, siga com as três»): relatório sempre com tipo — a lista única no harness, os modelos com `type:`, o `report-names` cobrando (o fin-control tinha seis relatórios sem tema no Control Center) · v3 (2026-10-18): o nome em reports/harness-feedback/ segue a regra (data, projeto, inglês; só aviso, em qualquer data); a nota só se aplica sem aviso em aberto — cada aviso que sobra vira pergunta ao MJRP em conformance.asked; auditoria do pedroso-incorp, 2026-10-18, pontos 6 e 7 · v4 (2026-10-18): os tipos de crítica (ux-audit, architecture-audit) trazem o status: que a tela exige — declarar o tipo sem ele é erro em qualquer data (o type: sozinho em 17 relatórios do pedroso-incorp os fez ilegíveis no Control Center, 2026-10-18) · v5 (2026-10-18): decisão do MJRP de 2026-10-18 (vinda do pedroso-incorp): o tipo `data-reconciliation` entra na lista — a conferência dos dados importados contra a fonte (o `…-migration-reconciliation.md` do pedroso-incorp não cabia em nenhum tipo); o check é o mesmo · v6 (2026-11-04): F176 (UAT-484), a skill que julga a tela passa a se chamar mjrp-critiquing-ux-ui; o item só leva o nome novo · v7 (2026-11-07): decisão do MJRP na S-224 (F216): o tipo `skill-critique` entra na lista — a crítica de uma skill antes do uso, pela mjrp-critiquing-skills, e o modelo dela (`templates/skill-critique.md`) entra nas fontes do padrão; o check é o mesmo · v8 (2026-11-17): F266 (UAT-584, achado do MJRP Personal): os lotes do Agent Proposals (`reports/proposals/`, `proposal-batch@1`) e as pesquisas (`type: research`, `reports/research/`) entram na lista; o check é o mesmo · v9 (2026-11-17): F273 (UAT-589): o tipo `bug-browser-test` entra na lista — o teste de navegador do bug no site compilado, que a trava visual lê no ramo de conserto; o check é o mesmo · v10 (2026-11-18): F297 (UAT-603): o modelo do relatório desse tipo, `templates/bug-browser-test.md` da mjrp-ensuring-quality, entra nas fontes do padrão — ficara sem dono e o learn-gate reprovava a main; o check é o mesmo · v11 (2026-11-20): F316 (S-248): o modelo `templates/bug-browser-test.md` ganha `duration_s` e o veredito `not-checked`; o check é o mesmo",
+      "born_of": "decisão do MJRP (2026-10-13, aceite da ADR-0019): a data vem primeiro, como os modelos das skills do harness já prescrevem; o fin-control usava tipo primeiro; decisão do MJRP (2026-10-17 22:48, «sim, siga com as três»): relatório sempre com tipo — a lista única no harness, os modelos com `type:`, o `report-names` cobrando (o fin-control tinha seis relatórios sem tema no Control Center) · v3 (2026-10-18): o nome em reports/harness-feedback/ segue a regra (data, projeto, inglês; só aviso, em qualquer data); a nota só se aplica sem aviso em aberto — cada aviso que sobra vira pergunta ao MJRP em conformance.asked; auditoria do pedroso-incorp, 2026-10-18, pontos 6 e 7 · v4 (2026-10-18): os tipos de crítica (ux-audit, architecture-audit) trazem o status: que a tela exige — declarar o tipo sem ele é erro em qualquer data (o type: sozinho em 17 relatórios do pedroso-incorp os fez ilegíveis no Control Center, 2026-10-18) · v5 (2026-10-18): decisão do MJRP de 2026-10-18 (vinda do pedroso-incorp): o tipo `data-reconciliation` entra na lista — a conferência dos dados importados contra a fonte (o `…-migration-reconciliation.md` do pedroso-incorp não cabia em nenhum tipo); o check é o mesmo · v6 (2026-11-04): F176 (UAT-484), a skill que julga a tela passa a se chamar mjrp-critiquing-ux-ui; o item só leva o nome novo · v7 (2026-11-07): decisão do MJRP na S-224 (F216): o tipo `skill-critique` entra na lista — a crítica de uma skill antes do uso, pela mjrp-critiquing-skills, e o modelo dela (`templates/skill-critique.md`) entra nas fontes do padrão; o check é o mesmo · v8 (2026-11-17): F266 (UAT-584, achado do MJRP Personal): os lotes do Agent Proposals (`reports/proposals/`, `proposal-batch@1`) e as pesquisas (`type: research`, `reports/research/`) entram na lista; o check é o mesmo · v9 (2026-11-17): F273 (UAT-589): o tipo `bug-browser-test` entra na lista — o teste de navegador do bug no site compilado, que a trava visual lê no ramo de conserto; o check é o mesmo · v10 (2026-11-18): F297 (UAT-603): o modelo do relatório desse tipo, `templates/bug-browser-test.md` da mjrp-ensuring-quality, entra nas fontes do padrão — ficara sem dono e o learn-gate reprovava a main; o check é o mesmo · v11 (2026-11-20): F316 (S-248): o modelo `templates/bug-browser-test.md` ganha `duration_s` e o veredito `not-checked`; o check é o mesmo · v12 (2026-12-12): F401 (UAT-714): o relatório escrito antes do dia em que esta versão chegou ao projeto (a data do nome, senão o primeiro commit) não é erro nem aviso do report_types_check.py nem do padrão de nome: pula e conta (`[já foi]`); a cláusula de nome ganha `settled_item`",
       "owner_skill": "mjrp-syncing-docs",
       "judge_skill": "mjrp-auditing-docs",
       "check": [
@@ -2515,7 +2605,8 @@
           "regex": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+([-.][a-z0-9]+)*\\.md$",
           "skip": [
             "folder-index.md"
-          ]
+          ],
+          "settled_item": "report-names"
         },
         {
           "kind": "script",
@@ -2534,10 +2625,10 @@
         "mjrp-skills/mjrp-sw-factory/reviewer/mjrp-critiquing-architecture/templates/architecture-audit.md": "sha256:768c998394ea0a2d9b401907fbbdef2bfd59bc8ee413a01837d95c19d2b481b1",
         "mjrp-skills/mjrp-sw-factory/reviewer/mjrp-ensuring-quality/templates/bug-browser-test.md": "sha256:1b1a5bf8e0ba8f105376d302a6e561c41d5330dee014157ea3d86488097e13b4",
         "mjrp-skills/mjrp-sw-factory/reviewer/mjrp-critiquing-skills/templates/skill-critique.md": "sha256:9d7fd73eb7bad38e58303715e1f200b10760c51950cf99031482c84361642c21",
-        "mjrp-scripts/report_types_check.py": "sha256:9480a3f7b6fc193f48fe31e0d7cf06a97615f76bc52547cbf66b138ebc56cb51",
+        "mjrp-scripts/report_types_check.py": "sha256:218aef8b441bfd47db6e1ae5a12a1bb978eb0312d457a0c2d8b626b8f676a313",
         "mjrp-scripts/report_types.json": "sha256:ace52a14a0d9820938f50c01cbb2e018e07db720fef7e1e937239f13aaa8ee68"
       },
-      "migration": "CM-0163",
+      "migration": "CM-0184",
       "superseded": [
         {
           "version": 10,
@@ -2721,19 +2812,35 @@
               "label": "relatório fora da regra do `report_types_check.py` (`type:` da lista, `status:` da crítica, nome do parecer; mjrp-scripts/report_types.json)"
             }
           ]
+        },
+        {
+          "version": 11,
+          "migration": "CM-0163",
+          "check": [
+            {
+              "kind": "name_pattern",
+              "glob": "reports/audits/*.md",
+              "regex": "^\\d{4}-\\d{2}-\\d{2}-[a-z0-9]+([-.][a-z0-9]+)*\\.md$",
+              "skip": [
+                "folder-index.md"
+              ]
+            },
+            {
+              "kind": "script",
+              "script": "report_types_check.py",
+              "label": "relatório fora da regra do `report_types_check.py` (`type:` da lista, `status:` da crítica, nome do parecer; mjrp-scripts/report_types.json)"
+            }
+          ]
         }
       ]
     },
     {
       "id": "project-palette",
-      "version": 2,
-      "title": "project_palette: no contrato (a cor do projeto no portfólio)",
+      "version": 3,
+      "title": "project_palette: aposentado, a cor do projeto no portfólio é opcional",
       "path": ".mjrp-project.yml",
       "applies_to": {
-        "profiles": [
-          "code-app",
-          "content"
-        ],
+        "profiles": [],
         "process_levels": [
           "minimal",
           "standard",
@@ -2744,21 +2851,31 @@
       "since": "2026-10-13",
       "grace_days": 30,
       "max_severity": "warning",
-      "born_of": "ADR-0022 do harness; UAT-107 do Control Center, 2026-10-13 20:42 (os pares escolhidos pelo MJRP) · v2 (2026-10-18): decisão do MJRP de 2026-10-18 (a escolha da paleta é decisão de design): o dono do conteúdo passa da mjrp-pdlc-bootstrap para a mjrp-defining-design-systems; a bootstrap só escreve a linha no contrato",
+      "born_of": "ADR-0022 do harness; UAT-107 do Control Center, 2026-10-13 20:42 (os pares escolhidos pelo MJRP) · v2 (2026-10-18): decisão do MJRP de 2026-10-18 (a escolha da paleta é decisão de design): o dono do conteúdo passa da mjrp-pdlc-bootstrap para a mjrp-defining-design-systems; a bootstrap só escreve a linha no contrato · v3 (2026-12-12): aposentado por decisão do MJRP (F404, UAT-720) — a cor do projeto não é exigência de conformidade; o catálogo não tem forma de aposentar um item, então o item fica como histórico, sem perfil (applies_to.profiles vazio), e o check da v3 sempre passa (existe o contrato)",
       "owner_skill": "mjrp-defining-design-systems",
       "judge_skill": "mjrp-critiquing-ux-ui",
       "check": {
-        "kind": "contract_key",
-        "key": "project_palette"
+        "kind": "exists",
+        "paths": [
+          ".mjrp-project.yml"
+        ]
       },
       "pattern_sources": [
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-defining-design-systems/SKILL.md#Procedure — the palette question"
       ],
       "pattern_digest": {
-        "mjrp-skills/mjrp-sw-factory/designer/mjrp-defining-design-systems/SKILL.md#Procedure — the palette question": "sha256:78e91897e1ae0624084ab4ab5b8cacad759e640f0ff31aa8f9f787de2e529dd0"
+        "mjrp-skills/mjrp-sw-factory/designer/mjrp-defining-design-systems/SKILL.md#Procedure — the palette question": "sha256:813807783f9529818d6197b80f95abe50c5bc18bf65760512cb17f87488a64c8"
       },
-      "migration": "CM-0055",
+      "migration": "CM-0191",
       "superseded": [
+        {
+          "version": 2,
+          "migration": "CM-0055",
+          "check": {
+            "kind": "contract_key",
+            "key": "project_palette"
+          }
+        },
         {
           "version": 1,
           "migration": "CM-0018",
@@ -3261,7 +3378,7 @@
     },
     {
       "id": "record-shapes",
-      "version": 3,
+      "version": 4,
       "title": "os registros das skills na forma dos modelos (plan, tasks e Test plan de cada feature, relatórios por tipo, linhas do History)",
       "path": "docs/specs/features/",
       "applies_to": {
@@ -3277,7 +3394,7 @@
       },
       "since": "2026-10-17",
       "grace_days": 30,
-      "born_of": "decisão do MJRP de 2026-10-16 11:27 (commit 85cd8f7e, a fila `awaiting_item` do catálogo): «Artefato SDD deve existir segundo nosso PDLC. (plan, tasks) · Artefato para nosso PDLC. (coverage-report, history-section) · Artefato para o nosso harness. (os demais modelos de relatório)» · v3 (2026-11-04): F176 (UAT-484), a skill que julga a tela passa a se chamar mjrp-critiquing-ux-ui; o item só leva o nome novo",
+      "born_of": "decisão do MJRP de 2026-10-16 11:27 (commit 85cd8f7e, a fila `awaiting_item` do catálogo): «Artefato SDD deve existir segundo nosso PDLC. (plan, tasks) · Artefato para nosso PDLC. (coverage-report, history-section) · Artefato para o nosso harness. (os demais modelos de relatório)» · v3 (2026-11-04): F176 (UAT-484), a skill que julga a tela passa a se chamar mjrp-critiquing-ux-ui; o item só leva o nome novo · v4 (2026-12-12): F401 (UAT-714, a regra do MJRP «o que já foi já foi»): o record_shapes_check.py e o sdd_shape_check.py não julgam a feature fechada (Done/Accepted) antes do dia em que esta versão chegou ao projeto, nem o relatório ou a linha do History datados antes dele — pulam e contam (`[já foi]`), pelo `_settled.py`; o check é o mesmo",
       "owner_skill": "mjrp-pdlc-bootstrap",
       "judge_skill": "mjrp-ensuring-sdd",
       "check": {
@@ -3311,9 +3428,9 @@
         "mjrp-skills/mjrp-sw-factory/reviewer/mjrp-assessing-code-quality/templates/code-quality-report.md": "sha256:5a1bbf8d4282a3d952119779b4e9651600aa31b3223714346568da6d962013fd",
         "mjrp-skills/mjrp-sw-factory/guardian/mjrp-ensuring-sdd/templates/coverage-report.md": "sha256:39cb31b3278f99fdadf248e3219515b66323642fd1fc3a9914aa81fe040e741b",
         "mjrp-skills/mjrp-sw-factory/fixer/mjrp-syncing-docs/templates/history-section.md": "sha256:e2bdd06f41575bc8340b358803ac3b97d9ab84a9908b05d2b3da24e6c90f578b",
-        "mjrp-scripts/record_shapes_check.py": "sha256:8762cecc68e1614227b3793f06690b1d8df804b6fdeb2d1ff64fc4a0bac5cc08"
+        "mjrp-scripts/record_shapes_check.py": "sha256:3e822e77cc7e2477fcd7a371dc85b50d75a477514924cc281072f6b69e26f87f"
       },
-      "migration": "CM-0109",
+      "migration": "CM-0183",
       "superseded": [
         {
           "version": 1,
@@ -3327,6 +3444,15 @@
         {
           "version": 2,
           "migration": "CM-0044",
+          "check": {
+            "kind": "script",
+            "script": "record_shapes_check.py",
+            "label": "os registros não têm a forma dos modelos"
+          }
+        },
+        {
+          "version": 3,
+          "migration": "CM-0109",
           "check": {
             "kind": "script",
             "script": "record_shapes_check.py",
@@ -3508,7 +3634,7 @@
     },
     {
       "id": "requirement-nodes",
-      "version": 4,
+      "version": 5,
       "title": "os nós de requisito com id, type e status no frontmatter",
       "path": "docs/specs/requirements/",
       "applies_to": {
@@ -3552,13 +3678,13 @@
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-use-case.md"
       ],
       "pattern_digest": {
-        "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-ears.md": "sha256:cf81af7f25dbd436956409dd84589783a928e921d528dd2b00cd0f8539531c0f",
+        "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-ears.md": "sha256:4a09bf75a26f2eb1536b78bc2db6066e6a10ebbd650c6d4acff9b6fb26a47187",
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-nfr.md": "sha256:ad177e4eae1df6c6be1e572e452807171af49ad55e33b37386f4e4767e31a617",
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-story-backlog.md": "sha256:0b0008fc4c0bf0df3f902b75d677a66f808c92e88c75dc8ef38aff2eeb579d16",
-        "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-story-ready.md": "sha256:894da629df8dc08e544868779d9d15b7b8b97c2201241bdc63cbd141fce92159",
-        "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-use-case.md": "sha256:3460d56680fe6a91c1c457d8485bb4d541e9af8e1801215f48907315d61ddba4"
+        "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-story-ready.md": "sha256:81d41088c32a00fee4adb6d133b1f06b62a4e05b5f7bef31777d47c3c8b669d7",
+        "mjrp-skills/mjrp-sw-factory/designer/mjrp-writing-reqs/templates/req-use-case.md": "sha256:ba66a17cb245ea560335bdbecb41802c1d8d701b52edc080d1916bf3d3ed3871"
       },
-      "migration": "CM-0102",
+      "migration": "CM-0180",
       "superseded": [
         {
           "version": 3,
@@ -3622,12 +3748,33 @@
               "key": "status"
             }
           ]
+        },
+        {
+          "version": 4,
+          "migration": "CM-0102",
+          "check": [
+            {
+              "kind": "frontmatter_key",
+              "glob": "docs/specs/requirements/*/*.md",
+              "key": "id"
+            },
+            {
+              "kind": "frontmatter_key",
+              "glob": "docs/specs/requirements/*/*.md",
+              "key": "type"
+            },
+            {
+              "kind": "frontmatter_key",
+              "glob": "docs/specs/requirements/*/*.md",
+              "key": "status"
+            }
+          ]
         }
       ]
     },
     {
       "id": "info-arch-sections",
-      "version": 3,
+      "version": 4,
       "title": "as seções do info-arch.md que o desenho da tela escreve (Protótipos aprovados, Flow, Content Map)",
       "path": "docs/specs/info-arch.md",
       "applies_to": {
@@ -3672,11 +3819,11 @@
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/content-map.md"
       ],
       "pattern_digest": {
-        "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/prototype-record.md": "sha256:1732d4166310a643d9c43a6886752d0e3a09feb92162077fc1ded65560c00deb",
+        "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/prototype-record.md": "sha256:25f3aa56339f8dc23ce2267388f3568f9eff00171ddc457b0be834ccc4bb1c20",
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/flow.md": "sha256:2065c76fc4adc33e8e7a0d8ec5327574d9e62389cff41c4684d931a37972585a",
         "mjrp-skills/mjrp-sw-factory/designer/mjrp-designing-ui/templates/content-map.md": "sha256:86bea6e3681b3aa619af9431e78414869f480abac8ff1e24971f730cbc018d3c"
       },
-      "migration": "CM-0127",
+      "migration": "CM-0181",
       "superseded": [
         {
           "version": 1,
@@ -3705,6 +3852,30 @@
         {
           "version": 2,
           "migration": "CM-0119",
+          "check": [
+            {
+              "kind": "contains",
+              "pattern": "^##\\s+Prot[óo]tipos aprovados\\b",
+              "label": "sem a seção `## Protótipos aprovados` (uma entrada por versão aprovada: ferramenta, referência, `shows::`, `Aprovado por:`)",
+              "path": "docs/specs/info-arch.md"
+            },
+            {
+              "kind": "contains",
+              "pattern": "^#{2,3}\\s+(?:\\d+\\.\\s*)?(?:Flow|Fluxos?|Jornadas?)\\b",
+              "label": "sem nenhum fluxo (`## Flow: <nome>` — entrada, objetivo, caminho feliz, caminhos de erro, bordas)",
+              "path": "docs/specs/info-arch.md"
+            },
+            {
+              "kind": "contains",
+              "pattern": "^##\\s+Content Map\\b",
+              "label": "sem nenhum `## Content Map — <tela>` (definição, como ler, referência, o que fazer, posição, estado vazio/erro)",
+              "path": "docs/specs/info-arch.md"
+            }
+          ]
+        },
+        {
+          "version": 3,
+          "migration": "CM-0127",
           "check": [
             {
               "kind": "contains",
@@ -4174,7 +4345,7 @@
     },
     {
       "id": "content-audit",
-      "version": 13,
+      "version": 14,
       "title": "auditoria de conteúdo do conform (relatório com o veredito de conteúdo item por item e nenhum P0 aberto)",
       "path": "reports/audits/",
       "applies_to": {
@@ -4191,7 +4362,7 @@
       },
       "since": "2026-10-17",
       "grace_days": 30,
-      "born_of": "decisão do MJRP de 2026-10-17 23:25: os arquivos canônicos que a bootstrap gerou nos filhos «não ficaram bons» e o check de forma não vê; a auditoria de conteúdo roda em todo filho, pela skill que julga cada item (`judge_skill`), mesmo com o conform em dia · v2 (2026-10-18): o arquivo que o contrato declara para o item conta como âncora do juiz (sensors.visual.config do visual-sensor) e o arquivo âncora com commit depois do judged do juiz avisa (anchor_aging); auditoria do pedroso-incorp, 2026-10-18, pontos 3 e 5 · v3 (2026-10-18): decisão do MJRP de 2026-10-18 (as perguntas da auditoria têm forma fixa e marca de resposta, lidas pela tela do Control Center): o `content_audit_check.py` traz o parse único da seção `## Perguntas para o MJRP` — a forma é aviso até o filho aplicar a CM-0063 e lacuna depois (cláusula `audit_questions_check.py`, com rótulo próprio: o relatório antigo não é «auditoria não feita»); marca sem entrada `decision` no log é sempre aviso · v4 (2026-10-18): decisão do MJRP de 2026-10-18 (ele não pode ser o gargalo de perguntas; o pedroso-incorp recebeu 22 perguntas e o fin-control uma lista de «o que fica aberto», quase todas técnicas ou reversíveis): cada pergunta aberta da auditoria declara `classe: b|c` (e a `c` o «por que o agente não podia»); a `classe: a` não é pergunta — o agente decide, corrige e registra «decidido pelo agente — revisável». A cláusula das perguntas conta a classe (aviso até o filho aplicar a CM-0066, lacuna depois); o relatório declara no frontmatter `avoidable_questions` e `bent_rules` (os achados abertos da auditoria, como o `content_p0`) e o conform não fecha com nenhum acima de 0; a decisão em si é a regra da `mjrp-pdlc-bootstrap` (decide, registra, revisável; a regra antes do código) · v5 (2026-10-18): o item novo que o filho recebeu e ainda não aplicou, dentro da própria carência, não pede linha na tabela da auditoria — a carência de um item novo pode acabar depois da do `content-audit`, e o filho não fecharia o conform nem aplicando a nota (achado do juiz do `tech-stack`, 2026-10-18); a linha que existe continua sendo julgada · v7 (2026-11-03): as perguntas da auditoria ganham o enunciado `Contexto:` e `Pergunta:`, porque o MJRP não entendia as perguntas (F170, UAT-475); a cláusula `questions_text` do `content_audit_check.py` julga a pergunta aberta (aviso até a CM-0101, erro depois), e a leitura a frio (`question_cold_read.py`) pede a um juiz que nunca viu o projeto se a pergunta se entende · v10 (2026-11-04): F176 (UAT-484), a skill que julga a tela passa a se chamar mjrp-critiquing-ux-ui; o item só leva o nome novo · v11 (2026-11-05): F192 (UAT-488), o `content_audit_check.py` rejeita a âncora cujo trecho entre crases é só espaços (ele \"está\" em qualquer linha e fechava o mínimo de âncoras sem leitura); o check do item não muda · v12 (2026-11-07): F209 (UAT-488), o aviso `anchor_line_moved` ganha fim: `content_audit_check.py <projeto> --fix-hints` reescreve, no arquivo do juiz, a linha da âncora que seguiu o trecho (o trecho, o texto e o `judged:` ficam); o check do item não muda · v13 (2026-11-16): F262 (UAT-532), o `--fix-hints` reescreve a âncora pela linha dica e pelo trecho, não só pela linha: duas âncoras na mesma linha, uma movida e outra certa, faziam o aviso `anchor_line_moved` oscilar e nunca sumir; o check do item não muda",
+      "born_of": "decisão do MJRP de 2026-10-17 23:25: os arquivos canônicos que a bootstrap gerou nos filhos «não ficaram bons» e o check de forma não vê; a auditoria de conteúdo roda em todo filho, pela skill que julga cada item (`judge_skill`), mesmo com o conform em dia · v2 (2026-10-18): o arquivo que o contrato declara para o item conta como âncora do juiz (sensors.visual.config do visual-sensor) e o arquivo âncora com commit depois do judged do juiz avisa (anchor_aging); auditoria do pedroso-incorp, 2026-10-18, pontos 3 e 5 · v3 (2026-10-18): decisão do MJRP de 2026-10-18 (as perguntas da auditoria têm forma fixa e marca de resposta, lidas pela tela do Control Center): o `content_audit_check.py` traz o parse único da seção `## Perguntas para o MJRP` — a forma é aviso até o filho aplicar a CM-0063 e lacuna depois (cláusula `audit_questions_check.py`, com rótulo próprio: o relatório antigo não é «auditoria não feita»); marca sem entrada `decision` no log é sempre aviso · v4 (2026-10-18): decisão do MJRP de 2026-10-18 (ele não pode ser o gargalo de perguntas; o pedroso-incorp recebeu 22 perguntas e o fin-control uma lista de «o que fica aberto», quase todas técnicas ou reversíveis): cada pergunta aberta da auditoria declara `classe: b|c` (e a `c` o «por que o agente não podia»); a `classe: a` não é pergunta — o agente decide, corrige e registra «decidido pelo agente — revisável». A cláusula das perguntas conta a classe (aviso até o filho aplicar a CM-0066, lacuna depois); o relatório declara no frontmatter `avoidable_questions` e `bent_rules` (os achados abertos da auditoria, como o `content_p0`) e o conform não fecha com nenhum acima de 0; a decisão em si é a regra da `mjrp-pdlc-bootstrap` (decide, registra, revisável; a regra antes do código) · v5 (2026-10-18): o item novo que o filho recebeu e ainda não aplicou, dentro da própria carência, não pede linha na tabela da auditoria — a carência de um item novo pode acabar depois da do `content-audit`, e o filho não fecharia o conform nem aplicando a nota (achado do juiz do `tech-stack`, 2026-10-18); a linha que existe continua sendo julgada · v7 (2026-11-03): as perguntas da auditoria ganham o enunciado `Contexto:` e `Pergunta:`, porque o MJRP não entendia as perguntas (F170, UAT-475); a cláusula `questions_text` do `content_audit_check.py` julga a pergunta aberta (aviso até a CM-0101, erro depois), e a leitura a frio (`question_cold_read.py`) pede a um juiz que nunca viu o projeto se a pergunta se entende · v10 (2026-11-04): F176 (UAT-484), a skill que julga a tela passa a se chamar mjrp-critiquing-ux-ui; o item só leva o nome novo · v11 (2026-11-05): F192 (UAT-488), o `content_audit_check.py` rejeita a âncora cujo trecho entre crases é só espaços (ele \"está\" em qualquer linha e fechava o mínimo de âncoras sem leitura); o check do item não muda · v12 (2026-11-07): F209 (UAT-488), o aviso `anchor_line_moved` ganha fim: `content_audit_check.py <projeto> --fix-hints` reescreve, no arquivo do juiz, a linha da âncora que seguiu o trecho (o trecho, o texto e o `judged:` ficam); o check do item não muda · v13 (2026-11-16): F262 (UAT-532), o `--fix-hints` reescreve a âncora pela linha dica e pelo trecho, não só pela linha: duas âncoras na mesma linha, uma movida e outra certa, faziam o aviso `anchor_line_moved` oscilar e nunca sumir; o check do item não muda · v14 (2026-12-12): F398 (UAT-711), decisão do MJRP: «nao é pra rodar todo conform, é pra rodar uma unica fez, se já rodou conform, nao tem que rodar, a nao ser que o humano peça explicitamente» e «o que já foi já foi»: o relatório de auditoria que existe e passou vale para sempre; o `content_audit_check.py` não expira mais o relatório nem o arquivo do juiz por data (refresh do kernel, nota nova), e `audit_row_missing` vira só aviso (um item novo do catálogo não reabre a auditoria feita). Quem nunca rodou segue com a lacuna `audit_missing`; o conform pergunta ao humano se audita (completa, parcial ou nenhuma). O check do item não muda",
       "owner_skill": "mjrp-pdlc-bootstrap",
       "judge_skill": null,
       "check": [
@@ -4211,11 +4382,27 @@
         "mjrp-scripts/audit_questions_check.py"
       ],
       "pattern_digest": {
-        "mjrp-scripts/content_audit_check.py": "sha256:9993ac38ca295b87e5a8da278669f655e408f9b7315d93bdd9e0cd8fb4bfa945",
+        "mjrp-scripts/content_audit_check.py": "sha256:439ab47a5512744994f1265a47b1d032cbda94945cac1fe1b30d537cf8649883",
         "mjrp-scripts/audit_questions_check.py": "sha256:552212ce898dda81bf921b929be1055f57b8b6b6c5eb0ed3bc69ba49509453a7"
       },
-      "migration": "CM-0138",
+      "migration": "CM-0179",
       "superseded": [
+        {
+          "version": 13,
+          "migration": "CM-0138",
+          "check": [
+            {
+              "kind": "script",
+              "script": "content_audit_check.py",
+              "label": "a auditoria de conteúdo do conform não foi feita (relatório com uma linha de conteúdo por item, nenhum P0 aberto e, com a CM-0066 aplicada, nenhuma pergunta evitável nem regra dobrada aberta)"
+            },
+            {
+              "kind": "script",
+              "script": "audit_questions_check.py",
+              "label": "perguntas da auditoria fora da forma P-NN, sem `classe: b|c` ou com o enunciado sem `Contexto:` e `Pergunta:` legíveis (`### P-NN · item: <id> · <assunto>`, uma opção por linha; só reprova no filho que aplicou a CM-0063, a classe só no que aplicou a CM-0066 e o enunciado só no que aplicou a CM-0101)"
+            }
+          ]
+        },
         {
           "version": 12,
           "migration": "CM-0122",
@@ -4519,7 +4706,7 @@
     },
     {
       "id": "process-sensors",
-      "version": 20,
+      "version": 21,
       "title": "os sensores do processo que o filho herda (`mjrp-scripts/process_sensors.json`) rodam no filho: o contrato declara os que só rodam declarados",
       "path": ".mjrp-project.yml",
       "applies_to": {
@@ -4535,7 +4722,7 @@
       },
       "since": "2026-11-04",
       "grace_days": 30,
-      "born_of": "UAT-489 (MJRPpersonal, 2026-11-04): o contrato do harness declara 73 sensores e o do MJRPpersonal, 6; o pdlc_vocabulary_check chegava ao filho e nada o rodava, e as travas do fecho vinham sem o registro e os moldes que julgam; cinco features de via rápida entraram na main sem o passo retroativo com o doctor verde. O MJRP, 2026-11-04: o sensor do processo é parte do kernel · v2 (2026-11-07): F200 (S-215): chega o design_system_mirror_check.py, o juiz que a mjrp-defining-design-systems roda antes de publicar o design system no Claude, e o manifesto ganha o lugar `skill` (o sensor que a skill dona roda à mão); o check não muda · v3 (2026-11-07): F220 (S-226): chega o returned_check.py, o sensor do que o MJRP devolve pelo iPhone sem ação além do prazo (`returned_deadline_hours` do contrato, padrão 24 h), que o doctor (W22) e a trava de fim de turno do orquestrador importam; o check não muda · v4 (2026-11-08): F222 (S-227): chega o pile_up_check.py, o sensor do acúmulo do board, só do harness (`harness_only`: o filho não tem o servidor do board); o check não muda · v6 (2026-11-17): F275 (UAT-592): chegam o grafo único dos estados do board, o board_move.py que grava cada passagem e o board_states_check.py, sensor do contrato (`sensors.board_states`); o check pede a chave · v7 (2026-11-18): F289 (UAT-599): chega o schema_bump_check.py, a trava do pre-commit que recusa a subida de versão de um schema do bundle sem os testes de compatibilidade no mesmo commit; o check não muda · v8 (2026-11-18): F291 (S-245, regra 47 do orquestrador): chegam o hooks_map_check.py, sensor do contrato (`sensors.hooks_map`) que reprova o hook do disco fora do mapa, e o mapa `hooks-catalog.json`; o check pede a chave · v9 (2026-11-18): F297 (UAT-603): chega o template_catalog_check.py, a trava do pre-commit que recusa o modelo novo numa skill sem o catálogo canônico no mesmo commit — só do harness (`harness_only`); o check não muda · v10 (2026-11-18): F306 (UAT-618): o manifesto ganha `taught_by` — toda trava que um hook git do kernel capaz de recusar roda declara a skill que ensina o passo que ela cobra, ou `none:` com o motivo, e o autoteste do kernel reprova o que falta; nenhum sensor novo chega ao filho; o check não muda · v11 (2026-11-18): F305 (UAT-617): chega o conflict_marker_check.py, a trava do pre-commit e do pre-merge-commit que recusa marcador de conflito do git no que o commit traz; o check não muda · v12 (2026-11-19): F295 (S-245, regras 39 e 40 do orquestrador): chegam o state_first_check.py, a trava do pre-commit (e o juiz do hook PreToolUse state_first_guard.py) que recusa a escrita e o commit num worktree de feature com o card fora de «Em andamento», e o delegation_brief.py, que gera o brief de delegação; o check não muda · v13 (2026-11-19): F295 (decisão do MJRP, D-03 no Harness Remote): a trava `adr_on_main.py` (F300) declara em `taught_by` a skill que a ensina, `mjrp-recording-decisions`; o check não muda · v14 (2026-11-23): F332 TASK-11 (CC-ADR-0068): o manifesto ganha `kit_sensors`, os sensores que viajam com um kit e não com o kernel — hoje o `check.mjs` do kit do admin, que chega a `tools_path` e roda em `sensors.admin_kit`, cobrado pelo I5 do doctor; o check não muda · v19 (2026-12-10): chega o canon_check.py, o juiz do cânone de design que a mjrp-designing-ui roda à mão no filho antes de mostrar uma tela (`runs: skill`); faltava no manifesto desde 2026-12-07 e o autoteste do kernel ficou vermelho; o check não muda · v20 (2026-12-12): F397 (S-268): chega ao manifesto o tracking_writer_check.py, a trava do escritor único do tracking, como `harness_only` (o filho a ganha no passo dos filhos, com a palavra do MJRP) e com `taught_by: mjrp-integrating-branches`; o check não muda",
+      "born_of": "UAT-489 (MJRPpersonal, 2026-11-04): o contrato do harness declara 73 sensores e o do MJRPpersonal, 6; o pdlc_vocabulary_check chegava ao filho e nada o rodava, e as travas do fecho vinham sem o registro e os moldes que julgam; cinco features de via rápida entraram na main sem o passo retroativo com o doctor verde. O MJRP, 2026-11-04: o sensor do processo é parte do kernel · v2 (2026-11-07): F200 (S-215): chega o design_system_mirror_check.py, o juiz que a mjrp-defining-design-systems roda antes de publicar o design system no Claude, e o manifesto ganha o lugar `skill` (o sensor que a skill dona roda à mão); o check não muda · v3 (2026-11-07): F220 (S-226): chega o returned_check.py, o sensor do que o MJRP devolve pelo iPhone sem ação além do prazo (`returned_deadline_hours` do contrato, padrão 24 h), que o doctor (W22) e a trava de fim de turno do orquestrador importam; o check não muda · v4 (2026-11-08): F222 (S-227): chega o pile_up_check.py, o sensor do acúmulo do board, só do harness (`harness_only`: o filho não tem o servidor do board); o check não muda · v6 (2026-11-17): F275 (UAT-592): chegam o grafo único dos estados do board, o board_move.py que grava cada passagem e o board_states_check.py, sensor do contrato (`sensors.board_states`); o check pede a chave · v7 (2026-11-18): F289 (UAT-599): chega o schema_bump_check.py, a trava do pre-commit que recusa a subida de versão de um schema do bundle sem os testes de compatibilidade no mesmo commit; o check não muda · v8 (2026-11-18): F291 (S-245, regra 47 do orquestrador): chegam o hooks_map_check.py, sensor do contrato (`sensors.hooks_map`) que reprova o hook do disco fora do mapa, e o mapa `hooks-catalog.json`; o check pede a chave · v9 (2026-11-18): F297 (UAT-603): chega o template_catalog_check.py, a trava do pre-commit que recusa o modelo novo numa skill sem o catálogo canônico no mesmo commit — só do harness (`harness_only`); o check não muda · v10 (2026-11-18): F306 (UAT-618): o manifesto ganha `taught_by` — toda trava que um hook git do kernel capaz de recusar roda declara a skill que ensina o passo que ela cobra, ou `none:` com o motivo, e o autoteste do kernel reprova o que falta; nenhum sensor novo chega ao filho; o check não muda · v11 (2026-11-18): F305 (UAT-617): chega o conflict_marker_check.py, a trava do pre-commit e do pre-merge-commit que recusa marcador de conflito do git no que o commit traz; o check não muda · v12 (2026-11-19): F295 (S-245, regras 39 e 40 do orquestrador): chegam o state_first_check.py, a trava do pre-commit (e o juiz do hook PreToolUse state_first_guard.py) que recusa a escrita e o commit num worktree de feature com o card fora de «Em andamento», e o delegation_brief.py, que gera o brief de delegação; o check não muda · v13 (2026-11-19): F295 (decisão do MJRP, D-03 no Harness Remote): a trava `adr_on_main.py` (F300) declara em `taught_by` a skill que a ensina, `mjrp-recording-decisions`; o check não muda · v14 (2026-11-23): F332 TASK-11 (CC-ADR-0068): o manifesto ganha `kit_sensors`, os sensores que viajam com um kit e não com o kernel — hoje o `check.mjs` do kit do admin, que chega a `tools_path` e roda em `sensors.admin_kit`, cobrado pelo I5 do doctor; o check não muda · v19 (2026-12-10): chega o canon_check.py, o juiz do cânone de design que a mjrp-designing-ui roda à mão no filho antes de mostrar uma tela (`runs: skill`); faltava no manifesto desde 2026-12-07 e o autoteste do kernel ficou vermelho; o check não muda · v20 (2026-12-12): F397 (S-268): chega ao manifesto o tracking_writer_check.py, a trava do escritor único do tracking, como `harness_only` (o filho a ganha no passo dos filhos, com a palavra do MJRP) e com `taught_by: mjrp-integrating-branches`; o check não muda · v21 (2026-12-12): F401 (UAT-714): chega o `_settled.py`, a regra única «o que já foi já foi»; o pdlc_vocabulary_check.py, o requirements_graph_check.py e o sdd_shape_check.py pulam e contam a feature fechada antes do dia em que o sensor chegou ao projeto, e o board_states_check.py dá como nota, não achado, a spec já fechada na `main` cuja passagem nunca foi gravada; o check é o mesmo",
       "owner_skill": "mjrp-pdlc-bootstrap",
       "judge_skill": null,
       "check": [
@@ -4566,7 +4753,7 @@
       "pattern_digest": {
         "mjrp-scripts/process_sensors.json": "sha256:5fb9256c6e599a494fcd313c1af445c798dc8206d9672f10c0b70ee197e763b2"
       },
-      "migration": "CM-0177",
+      "migration": "CM-0190",
       "superseded": [
         {
           "version": 17,
@@ -5013,6 +5200,32 @@
               "key": "sensors.hooks_map"
             }
           ]
+        },
+        {
+          "version": 20,
+          "migration": "CM-0177",
+          "check": [
+            {
+              "kind": "contract_key",
+              "key": "sensors.pdlc_vocabulary"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.sdd_shape"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.requirements_graph_check"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.board_states"
+            },
+            {
+              "kind": "contract_key",
+              "key": "sensors.hooks_map"
+            }
+          ]
         }
       ]
     },
@@ -5053,7 +5266,7 @@
     },
     {
       "id": "test-coverage",
-      "version": 1,
+      "version": 2,
       "title": "o arquivo de cobertura de testes do projeto (`docs/specs/test-coverage.md`), gerado de uma rodada medida da suíte — categorias, tipos por caso, tempo por linha — e o orçamento da suíte no contrato (`test_coverage:`)",
       "path": "docs/specs/test-coverage.md",
       "applies_to": {
@@ -5069,7 +5282,7 @@
       },
       "since": "2026-12-01",
       "grace_days": 30,
-      "born_of": "F387 (S-261), 2026-12-01: o push de um filho levou ~9 min na trava antes do push e o MJRP perguntou se o número de testes não era absurdo; a primeira tabela por categoria e tipo saiu dos nomes dos arquivos e de um classificador por palavra-chave, com números inventados (o kaizen de 2026-12-01 08:53). Decisões do MJRP no dia: cada projeto gera o próprio arquivo de cobertura de uma rodada medida («SEM INVENTAR»), com o tempo medido por linha; declara o orçamento da suíte no contrato; a `mjrp-ensuring-quality` é dona do custo da suíte; um sensor confere que o arquivo existe, está em dia e cabe no orçamento",
+      "born_of": "F387 (S-261), 2026-12-01: o push de um filho levou ~9 min na trava antes do push e o MJRP perguntou se o número de testes não era absurdo; a primeira tabela por categoria e tipo saiu dos nomes dos arquivos e de um classificador por palavra-chave, com números inventados (o kaizen de 2026-12-01 08:53). Decisões do MJRP no dia: cada projeto gera o próprio arquivo de cobertura de uma rodada medida («SEM INVENTAR»), com o tempo medido por linha; declara o orçamento da suíte no contrato; a `mjrp-ensuring-quality` é dona do custo da suíte; um sensor confere que o arquivo existe, está em dia e cabe no orçamento · v2 (2026-12-12): F401 (UAT-714): o projeto cuja suíte não mudou desde o dia em que a regra chegou não deve a rodada medida nem o arquivo agora — as lacunas viram aviso sem prazo até a próxima mudança da suíte; o check é o mesmo",
       "owner_skill": "mjrp-ensuring-quality",
       "judge_skill": "mjrp-ensuring-quality",
       "check": {
@@ -5082,11 +5295,21 @@
         "mjrp-scripts/test_coverage.py"
       ],
       "pattern_digest": {
-        "mjrp-scripts/test_coverage_check.py": "sha256:eb366179c5e4eacae905ddce5e48fe4e05848af8b6dfc83e620600c52265325d",
+        "mjrp-scripts/test_coverage_check.py": "sha256:8cd1dd0b0f44adaeb6cd76cb59d3c2b5dcbca735a494b41e6d6386ea8293046f",
         "mjrp-scripts/test_coverage.py": "sha256:14a69063f9d2a2c40bb20a2c34a667759a679168bf10b205a09a8922b48a902b"
       },
-      "migration": "CM-0174",
-      "superseded": []
+      "migration": "CM-0185",
+      "superseded": [
+        {
+          "version": 1,
+          "migration": "CM-0174",
+          "check": {
+            "kind": "script",
+            "script": "test_coverage_check.py",
+            "label": "o projeto não tem o arquivo de cobertura de testes medido, ou o contrato não declara o orçamento da suíte, ou a suíte passou do orçamento"
+          }
+        }
+      ]
     },
     {
       "id": "session-close",
@@ -6660,6 +6883,86 @@
     {
       "at": "2026-12-12 09:43",
       "change": "session-close: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 16:48",
+      "change": "requirement-nodes: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 16:48",
+      "change": "info-arch-sections: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 15:00",
+      "change": "content-audit: v13 → v14 (CM-0179, F398, UAT-711) — a auditoria roda uma única vez: sem piso de data, linha de item novo só aviso; v13 em superseded"
+    },
+    {
+      "at": "2026-12-12 15:35",
+      "change": "content-audit: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 12:00",
+      "change": "info-arch v3 (CM-0182, F400, UAT-713) — o `info-arch.md` deixa de exigir as linhas de inventário `UI-xx`; basta existir e estar em dia; um inventário existente é tolerado; o dono (mjrp-designing-ui) escreve estados e block IDs no `info-arch.md`, sem inventário à parte"
+    },
+    {
+      "at": "2026-12-12 17:15",
+      "change": "info-arch: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 18:31",
+      "change": "project-palette: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 18:35",
+      "change": "project-palette: v3 (CM-0191, F404, UAT-720) — a cor do projeto deixa de ser exigência de conformidade; o item fica como histórico, sem perfil, com check que sempre passa; pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:23",
+      "change": "evidence-folder: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:23",
+      "change": "report-names: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:23",
+      "change": "record-shapes: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:23",
+      "change": "test-coverage: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:23",
+      "change": "wireframes: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:23",
+      "change": "visual-sensor: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:23",
+      "change": "arch-critique: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:23",
+      "change": "process-sensors: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:32",
+      "change": "record-shapes: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:32",
+      "change": "report-names: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 17:32",
+      "change": "evidence-folder: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-12 20:32",
+      "change": "record-shapes: pattern_digest reestampado"
     }
   ]
 }

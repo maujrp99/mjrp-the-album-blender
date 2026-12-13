@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 report_types_check.py - does every report under `reports/` declare a `type:` from the harness's list? The judge of the
 type half of the `report-names` catalog item (report-names@2, CM-0043).
@@ -34,6 +34,12 @@ What it judges (the reports are the `*.md` files under `reports/`; the sub-folde
     the Control Center reads it as a critique and fails it (the same failure as the declared type without `status:`).
   Every item carries its `kind` (`type`, `status`, `critique_header`, `name`); the summary line and each message say which.
 
+What is closed stays closed (F401, UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): a report written before the day the version of
+`report-names` in which its demand was BORN reached the project (`_settled.rule_cutoff`; KIND_BORN: the `type:` in report-names@2, the name of
+a feedback in @3, the `status:` of a critique in @4; the day a report was written is the date its name begins with, else its first commit,
+`_settled.born_on`) is neither an error nor a warning: it is skipped and counted (`[já foi] ...`). A later bump of the item does not exempt it
+again. Renaming or retyping an old report would break its triage; a new report is judged as before. The day cannot be read: exit 2.
+
 Exit: 0 passes (warnings may be printed), 1 an error, 2 not evaluable (no project, no contract, the list missing or broken).
 
 Usage:
@@ -51,6 +57,7 @@ import pathlib as _pl, sys as _sys  # noqa: E401  (F73 GV-06: this script's fold
 _sys.path[:0] = [d for d in [str(_pl.Path(__file__).resolve().parent)] if d not in _sys.path]
 import _boot  # noqa: F401  (the scripts folder on sys.path, F73 R17)
 from _fm import block as _frontmatter   # the raw YAML block, one reader (F73 R4)
+import _settled  # noqa: E402  (F401: what is closed stays closed)
 
 HERE = Path(__file__).resolve().parent
 LIST_FILE = HERE / "report_types.json"
@@ -238,10 +245,17 @@ def _has_header(fm):
     return bool(re.search(r"^[A-Za-z_][\w-]*:", fm, re.M))
 
 
-def check(root, lst=None):
-    """{"errors": [...], "warnings": [...], "counts": {...}} of the reports of a project. Every item carries its `kind`
-    (KINDS), so the messages and the summary say WHICH failure it is."""
+# F401: the version of `report-names` in which each demand was born (the MJRP, 2026-12-12: «a segunda»)
+KIND_BORN = {"type": 2, "name": 3, "status": 4, "critique_header": 4}
+
+
+def check(root, lst=None, ledger=None):
+    """{"errors": [...], "warnings": [...], "counts": {...}, "settled": <the [já foi] line or None>} of the reports of a project. Every
+    item carries its `kind` (KINDS), so the messages and the summary say WHICH failure it is. Raises _settled.Unreadable."""
     root = Path(root)
+    ledgers = {v: _settled.Ledger(root, "report-names", v) for v in sorted(set(KIND_BORN.values()))}
+    if ledger is not None:                     # a caller's single ledger stands for every kind
+        ledgers = {v: ledger for v in ledgers}
     lst = lst or load_list()
     types, since, skip = lst["types"], lst["required_since"], lst["by_folder"]
     named = lst.get("name_rule", set())
@@ -299,8 +313,21 @@ def check(root, lst=None):
         what = ("sem `type:` no cabeçalho" if not declared else f"`type: {declared}` não está na lista de tipos")
         item = {"kind": "type", "file": rel, "declared": declared, "date": day, "message": f"{what} — {near}"}
         (errors if day and day >= since else warnings).append(item)
+    # F401: a report written before the rule reached the project stays as it is (read only for the files with a finding: git per file)
+    old, born = {}, {}
+    for e in errors + warnings:
+        key = (e["file"], e["kind"])
+        if key not in old:
+            if e["file"] not in born:
+                born[e["file"]] = _settled.born_on(root, e["file"])
+            old[key] = ledgers[KIND_BORN.get(e["kind"], 2)].settled(born[e["file"]], e["file"])
+    errors = [e for e in errors if not old[(e["file"], e["kind"])]]
+    warnings = [e for e in warnings if not old[(e["file"], e["kind"])]]
+    unique = list(dict.fromkeys(led for led in ledgers.values()))
+    counts["settled"] = sum(len(led.skipped) for led in unique)
+    lines = [led.line("relatório(s)") for led in unique if led.line()]
     counts["by_kind"] = {k: sum(1 for e in errors + warnings if e["kind"] == k) for k in KINDS}
-    return {"errors": errors, "warnings": warnings, "counts": counts}
+    return {"errors": errors, "warnings": warnings, "counts": counts, "settled": " · ".join(lines) or None}
 
 
 def _profile_ok(root):
@@ -322,7 +349,11 @@ def main(argv):
     except ListError as e:
         print(f"report_types_check: {e} - não avaliável", file=sys.stderr)
         return 2
-    r = check(root, lst)
+    try:
+        r = check(root, lst)
+    except _settled.Unreadable as e:
+        print(f"report_types_check: não avaliável - {e}", file=sys.stderr)
+        return 2
     ok = not r["errors"]
     if as_json:
         print(json.dumps({"project": root.name, "ok": ok, "required_since": lst["required_since"], **r}, ensure_ascii=False, indent=2))
@@ -341,6 +372,8 @@ def main(argv):
             print(f"  {e['file']}: [{k}] {e['message']}")
         for e in wa:
             print(f"  [aviso] {e['file']}: [{k}] {e['message']}")
+    if r["settled"]:
+        print(f"  {r['settled']}")
     return 0 if ok else 1
 
 

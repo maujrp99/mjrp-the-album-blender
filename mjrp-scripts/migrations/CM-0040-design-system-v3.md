@@ -4,7 +4,7 @@ item: design-system
 from: 2
 to: 3
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0040 · design-system@2 → design-system@3
 
 ## Por que

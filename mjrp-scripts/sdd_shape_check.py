@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 sdd_shape_check.py - do the features follow the SDD templates? The sensor of the SHAPE of `spec.md`, `plan.md` and `tasks.md` (F95, 2026-10-26).
 
@@ -25,6 +25,10 @@ What it does, by the feature's `status:`:
   - Done / Accepted (closed): a missing or empty section, a missing file or frontmatter key is an ERROR (exit 1);
   - Draft / Ready / In Progress (open): the same gaps are only a WARNING - the fast lane documents afterwards, but before the close;
   - Cancelled / Deferred: not judged; any other word is an ERROR (a feature graded by another word would escape the gate).
+F401 (UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): in the whole-repository mode a feature CLOSED before the day this sensor was born in the
+project (`process-sensors@1`, the version that brought it to a child) (`_settled.rule_cutoff`; the closing day is when its spec reached
+the current Done/Accepted status, `_settled.closings`) is skipped and counted (`[já foi] ...`): it was judged when it closed, by the pre-commit.
+The `--staged` mode is unchanged: what a commit adds or changes is judged. The day cannot be read: exit 2.
 Features numbered below SINCE_FEATURE are not judged: a record is not rewritten to satisfy a template its author did not follow (the acervo of
 F43 to F94 was brought to the shape by F95 TASK-03; before F43 the specs already carried the shape).
 
@@ -54,6 +58,7 @@ import _boot  # noqa: F401,E402
 import _clock  # noqa: E402
 import _fm  # noqa: E402
 import _git  # noqa: E402
+import _settled  # noqa: E402  (F401: what is closed stays closed)
 
 HERE = Path(__file__).resolve().parent
 TEMPLATES_REL = Path("mjrp-skills") / "mjrp-sw-factory" / "builder" / "mjrp-specifying-sdd-artifacts" / "templates"
@@ -285,15 +290,22 @@ def read(path):
         return None
 
 
-def findings(root, shapes=None, since=SINCE_FEATURE, pending_error_from=PENDING_ERROR_FROM):
-    """[(level, path of the feature folder, kind, message)] for the whole repository (the working tree)."""
+def findings(root, shapes=None, since=SINCE_FEATURE, pending_error_from=PENDING_ERROR_FROM, ledgers=None):
+    """[(level, path of the feature folder, kind, message)] for the whole repository (the working tree). `ledgers` (a list) receives one
+    `_settled.Ledger` per project: the features closed before the cutoff, skipped. Raises _settled.Unreadable."""
     shapes = shapes or load_shapes(root)
     out = []
     for pre, proj in projects_of(root):
         mapped = legacy_numbers(read(proj / RECORD_REL))
+        ledger = _settled.Ledger(proj, "process-sensors", 1)    # the sensor reached a child with process-sensors@1
+        closed_on = _settled.closings(proj, FEATURES_REL)
+        if ledgers is not None:
+            ledgers.append(ledger)
         for d in sorted(x for x in (proj / FEATURES_REL).iterdir() if x.is_dir() and _FEATURE_DIR.match(x.name)):
             num = int(_FEATURE_DIR.match(d.name).group(1))
             if num < since:
+                continue
+            if ledger.settled(closed_on.get(d.name), f"{pre}{d.name.split('-')[0]}"):
                 continue
             texts = {k: read(d / f"{k}.md") for k in KINDS}
             if texts["spec"] is None:
@@ -395,8 +407,11 @@ def _grouped(found, level):
     return [(f, k, m) for (f, k), m in out.items()]
 
 
-def report(found, staged):
+def report(found, staged, ledgers=()):
     """Prints the findings, one line per file (errors first); returns the exit code."""
+    for led in ledgers:
+        if led.line():
+            print(f"  {led.line('feature(s)')}")
     errors = _grouped(found, "error")
     warns = _grouped(found, "warn")
     for folder, kind, msgs in errors:
@@ -428,8 +443,12 @@ def main(argv):
     if not root.is_dir():
         print(f"sdd_shape_check: {root}: não é uma pasta - não avaliável", file=sys.stderr)
         return 2
+    ledgers = []
     try:
-        found = staged_findings(root) if staged else findings(root)
+        found = staged_findings(root) if staged else findings(root, ledgers=ledgers)
+    except _settled.Unreadable as exc:
+        print(f"sdd_shape_check: não avaliável - {exc}", file=sys.stderr)
+        return 2
     except TemplatesMissing as exc:
         if staged:   # ONLY a repository that does not version the templates (a throwaway repository, a project without the harness's skills)
             print(f"sdd_shape_check: {exc}; o commit NÃO foi conferido contra os moldes (este repositório não os versiona)", file=sys.stderr)
@@ -442,7 +461,7 @@ def main(argv):
     if as_json:
         print(json.dumps([{"level": a, "folder": b, "kind": c, "message": d} for a, b, c, d in found], ensure_ascii=False, indent=1))
         return 1 if any(f[0] == "error" for f in found) else 0
-    return report(found, staged)
+    return report(found, staged, ledgers)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 board_move.py - the one way a work item changes state on the board (F275, UAT-592): it checks the passage on the single graph
 (`board_states.json`) and records it; the board draws only what this recorded (the Jira principle: the state changes by an

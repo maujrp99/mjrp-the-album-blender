@@ -7,7 +7,7 @@ status: vivo
 atualizado: 2026-09-18
 fontes: []
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 
@@ -28,7 +28,7 @@ skill (e reempacotar/republicar no Cowork). Agora a skill só aponta pra cá —
 editar esta página, sem tocar em nenhuma skill.
 
 **A biblioteca também dá a cor do projeto no portfólio.** O Control Center mostra cada projeto em uma cor fixa, um par desta
-biblioteca (uma paleta clara e uma escura) declarado no contrato do projeto como `project_palette: {light, dark}`; não é a pele
+biblioteca (uma paleta clara e uma escura) declarado no contrato do projeto como `project_palette: {light, dark}`; opcional (nenhum item de conformidade a exige); não é a pele
 do produto, que o `design-system.md` do projeto decide.
 
 ## Quem consome esta página

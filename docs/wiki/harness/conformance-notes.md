@@ -4,10 +4,10 @@ aliases: [conformance-notes, nota de migração, nota CM, executar nota de confo
 summary: como a skill dona de um item do catálogo canônico executa uma nota de migração (CM-NNNN) de um filho — o check do catálogo é o juiz, o conteúdo do projeto é editado no lugar, o que é do humano é perguntado e quem registra é o modo conform da bootstrap
 tags: [harness, conformidade, catalogo, skills]
 status: vivo
-atualizado: 2026-10-18
+atualizado: 2026-12-12
 fontes: []
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 
@@ -54,7 +54,7 @@ dela; **esta página é o que vale para todas**.
 |---|---|
 | a skill dona | o conteúdo do artefato, pelo procedimento dela |
 | o modo *conform* (bootstrap) | a ordem das notas, o check de cada uma, `conformance.applied`, o commit por pathspec, a parada em três rodadas |
-| o auditor (agente separado) | no fim do *conform*, lê o resultado nota a nota — sólida, fraca ou errada — num relatório em `reports/audits/`; os achados voltam como uma rodada de correção |
+| o auditor (agente separado) | só quando o humano escolhe (ou pede) a auditoria de conteúdo, uma única vez: lê os itens escolhidos num relatório em `reports/audits/`; os achados voltam como uma rodada de correção. Não há veredito por nota aplicada: o check da nota é o juiz dela |
 | o humano | as decisões que são dele, `waived`, os trailers `Conformance-waiver:` e `Catalog-editorial:` |
 | o script (`conformance_check.py`) | o juiz — `--pending`, `--gaps`, `--check-note CM-NNNN` |
 
@@ -92,7 +92,35 @@ entra com a linha aqui e o teste, ou com a frase «sem check do harness» e o po
 `counts.py`, `capabilities.py`, `workspace.py`. As lacunas **não foram construídas**: a lista é o ponto de partida; o `doctor` ainda não
 cobra que ela cubra todos os arquivos de `repo_fs/` (proposta de 18:03, no `harness-kaizen`).
 
+## O que já foi já foi
+
+A regra geral do MJRP (2026-12-12; F401, UAT-714): «só não peça pra fazerem prototipos e wireframes de coisas passadas, se preciso, mudemos
+essas regras»; «sem testes e juizes excessivos para coisas passadas»; «o que já foi já foi». **Uma nota de migração e um sensor valem só
+para o que nasce ou muda depois deles.** O que já foi fechado — a feature `Done`/`Accepted`, o relatório já escrito, a tela já entregue —
+fica como está e nunca é erro nem lacuna.
+
+- **O corte de cada regra** é o dia em que chegou ao projeto a versão do item em que aquela exigência **nasceu** — nunca a versão corrente: uma subida futura não isenta de novo o que fechou antes dela, só a exigência nova ganha corte próprio (o MJRP, 2026-12-12, «a segunda»). Cada sensor diz a versão de nascimento da exigência que aplica. A data: o carimbo `conformance.received` do refresh, senão o
+  primeiro commit da nota de migração no repositório do projeto (no harness, o dia do commit da nota), senão o `since` da versão 1.
+- **A data de fechamento do artefato:** a feature, o dia em que a spec chegou ao status fechado de agora (editar sem mudar o status não
+  reabre; reabrir, sim); o relatório, a data do começo do nome, senão o primeiro commit; o item julgado por projeto (wireframe,
+  referência visual, crítica de arquitetura), se algum arquivo dos globs dele (`settled_unless_changed`) nasceu ou mudou depois do corte.
+- **O fechado antes do corte é pulado e contado:** o sensor imprime uma linha `[já foi] <n> ...` e o `--check-note` a repete — visível,
+  nunca calado. O artefato que o git não conhece (novo, sem commit) é julgado.
+- **«Não avaliável» nunca é aprovação:** o dia que não se lê (sem carimbo, sem nota no git, sem `since`; git que não responde) é exit 2.
+- **Uma regra só, no `mjrp-scripts/_settled.py`:** `rule_cutoff`, `closings`, `born_on`, `changed_since` e o `Ledger` que conta. Os
+  sensores que julgam por artefato o usam — `record_shapes_check`, `sdd_shape_check`, `report_types_check` (e a cláusula de nome com
+  `settled_item`), `evidence_folder_check`, `pdlc_vocabulary_check`, `requirements_graph_check`, `test_coverage_check` (a suíte parada
+  desde o corte: as lacunas viram aviso sem prazo até a próxima mudança) — e o `conformance_check` (os itens `wireframes`,
+  `visual-sensor` e `arch-critique`). O `board_states_check` dá como nota a spec já fechada na `main` sem passagem gravada; o doctor
+  não pede sensores de lint, test e build a um acervo de conteúdo (`profile: content`).
+- **Regra nova que julga artefato** nasce usando o `_settled.py`, não uma constante de data própria (as velhas `SINCE`, `RULE_SINCE`,
+  `SINCE_FEATURE` eram a data do harness, a mesma em todo filho).
+
 ## History
+- **2026-12-12 15:36** · **A auditoria de conteúdo roda uma única vez, por escolha do humano — `content-audit@14` (CM-0179; F398, UAT-711).** O MJRP: «nao é pra rodar todo conform, é pra rodar uma unica fez, se já rodou conform, nao tem que rodar, a nao ser que o humano peça explicitamente», e a regra geral «o que já foi já foi» (nada é retroativo: nota ou sensor vale só para o que nasce ou muda depois dela). O `content_audit_check.py` perde os dois pisos de data (`audit_before_note`, e o `judge_file_invalid` por data): o relatório que existe e passou vale para sempre, e refresh do kernel ou nota nova não o expira. `audit_row_missing` e `anchor_aging` viram só aviso: item novo do catálogo não reabre a auditoria feita; quem nunca rodou segue com `audit_missing`. A `mjrp-pdlc-bootstrap` (modo conform) deixa de rodar a auditoria sozinha: pergunta com AskUserQuestion se faz completa, parcial (quais itens) ou nenhuma, com «nenhuma» como padrão quando já rodou; sai também o veredito por nota aplicada (o check da nota basta). As notas de `content-audit` pendentes nos filhos fecham com o relatório que já existe. Esta decisão substitui, nesta página, as de 2026-10-18 00:05 («todo conform que traz notas pede auditoria nova») e 2026-10-17 23:33 («roda em todo filho»).
+- **2026-12-12 18:31** · A cor do projeto era exigência de conformidade (`project-palette@2`, aviso se faltasse `project_palette`) → é opcional: `project-palette@3` (CM-0191) aposenta o item (sem perfil, check que sempre passa); o filho sem cor não tem lacuna, aviso nem nota pendente, e nada a fazer; o doctor segue conferindo a forma de uma cor declarada e as skills `mjrp-defining-design-systems` e `mjrp-pdlc-bootstrap` só oferecem a pergunta (MJRP, 2026-12-12; F404, UAT-720). Um item aposentado fica no catálogo com `applies_to.profiles` vazio.
+- **2026-12-12 17:32** · o corte era o dia em que a versão corrente do item chegou ao projeto (cada subida isentava de novo tudo o que fechou antes) → é o dia da versão em que a exigência nasceu: `record-shapes@1`, `process-sensors@1`, `evidence-folder@2`, `report-names@2/3/4` por exigência, `@1` nos itens julgados por projeto (decisão do MJRP, «a segunda»; F401, UAT-714)
+- **2026-12-12 17:24** · a nota e o sensor julgavam tudo o que o filho tinha, inclusive o fechado meses antes → valem só para o que nasce ou muda depois do dia em que a regra chegou ao projeto; o fechado antes é pulado e contado (F401, UAT-714; a regra do MJRP «o que já foi já foi»; notas CM-0183 a CM-0190; seção «O que já foi já foi»)
 - **2026-11-04 21:14** · **Referência a documento é link — `product-structure@15` (CM-0106; F175, UAT-483).** O resumo da F43 dizia «o relatório está em `reports/audits/`»: texto em crase, que aponta a pasta e não abre. A forma é `palavras comuns`, o arquivo exato (o Control Center resolve os relatórios de `reports/` por nome ou caminho e o clique abre o relatório na tela). O `product_structure_check.py` avisa (`feature_summary_path`, nunca muda o exit) de caminho em crase no `## Summary` de feature em andamento; o aviso vira lacuna quando a regra tiver chegado aos filhos. Decidido pelo agente, revisável pelo MJRP.
 - **2026-11-04 21:58** · **A skill que julga a tela passa a se chamar `mjrp-critiquing-ux-ui` — `content-audit@10` (CM-0108), `record-shapes@3` (CM-0109) e `report-names@6` (CM-0110); F176, UAT-484.** O nome antigo (`mjrp-critiquing-ux`) escondia que ela julga também cor e tipografia; o MJRP aprovou manter **uma** skill e renomear. Os três itens levam só o nome novo (a dona do `ux-audit`, o cabeçalho de `review` do molde, o `judge_skill` do catálogo). O `content_audit_check.py` passa a aceitar, no arquivo do juiz e na linha da tabela da auditoria, o nome da skill **ou** um nome antigo que o `retired_skills.json` aponta para ela: o filho não reescreve o que o juiz já escreveu (reescrever fingiria uma releitura) e o juiz relê na próxima rodada com o nome novo. Até o refresh nada quebra (decidido pelo agente, revisável pelo MJRP).
 - **2026-11-04 17:10** · **A âncora de juiz segue o trecho, não a linha — `content-audit@9` (CM-0105; F179, UAT-486).** Uma rodada nova no topo do `uat.md` descia as linhas e o `content_audit_check.py`, que conferia linha e trecho juntos, reprovava com o trecho intacto; no `MJRPpersonal` os agentes puseram issues na rodada errada para escapar. Agora a linha é dica: o trecho que existe **uma vez** no arquivo vale onde estiver (aviso `anchor_line_moved`, um por arquivo de juiz); o que **sumiu** reprova, o juiz relê; o que **se repete** e não está na linha citada reprova também, porque só a linha dizia qual cópia o juiz leu (decidido pelo agente, revisável pelo MJRP). O caso `anchor_moved_by_approval` da CM-0103 fica como estava.

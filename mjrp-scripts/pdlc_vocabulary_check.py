@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """pdlc_vocabulary_check.py - the skills and the kernel speak the PDLC of today (v12), and a fast-lane feature closes with its record.
 
 Two checks in one sensor, both about the same failure: the process changed and the text that teaches it did not.
@@ -32,8 +32,11 @@ Two checks in one sensor, both about the same failure: the process changed and t
           asked for a Quick Prototype (`**Prototype**: quick - <who asked>` or `none - <who said so>` in spec.md, both accepted).
      What it does NOT read: whether the text is true or good (that is mjrp-auditing-docs), a screen text kept outside
      the contract's `screen:` list, a feature whose commits do not cite its id.
-     A feature whose spec.md entered git before RULE_SINCE only WARNS (it closed before the rule existed - ADR-0002's
-     "warning with a turning date"); from RULE_SINCE on a missing piece is an error.
+     F401 (UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): a feature that CLOSED before the day the rule reached its project
+     (`process-sensors@1`, `_settled.rule_cutoff`; the closing day is when its spec reached Done/Accepted, `_settled.closings`) is skipped
+     and counted - one line `[já foi] ...`, never a warning to fix; from that day on a missing piece is an error. (Until F401, a constant
+     RULE_SINCE, the harness's date, the same in every child: a child that got the rule a month later was asked to rewrite a month of
+     closed features.) The day cannot be read: exit 2.
 
 Incident (ADR-0002 asks for one): 2026-10-25. The agent repeated "feature Fix" (a word the v12 retired) on the fast lane
 because 12 of 24 skills still taught the old lanes (audit 2026-10-24, reports/audits/2026-10-24-factory-skills-vs-pdlc-v12.md),
@@ -55,9 +58,10 @@ import _boot  # noqa: F401  (the scripts folder on sys.path, F73 R17)
 import _fm  # noqa: E402
 import _git  # noqa: E402
 import visual_gate  # noqa: E402
+import _settled  # noqa: E402  (F401: what is closed stays closed)
 from _contract import read_yaml  # noqa: E402
 
-RULE_SINCE = "2026-10-26"   # a fast-lane feature whose spec.md entered git before this day only warns
+RULE_ITEM, RULE_VERSION = "process-sensors", 1   # F401: the catalog item that brings this sensor to a child; its arrival is the cutoff
 SKILL_DIR = "mjrp-skills"
 KERNEL_DIR = "docs/wiki/kernel"
 SKIP_PARTS = ("_archive", "_backups", "node_modules", "dist", ".git")
@@ -256,8 +260,9 @@ def feature_paths(top, fid):
     return {line.strip() for line in out.splitlines() if line.strip()}
 
 
-def fast_lane_findings(root):
-    """(errors, warnings): each (relative path of the feature, what is missing)."""
+def fast_lane_findings(root, ledgers=None):
+    """(errors, warnings): each (relative path of the feature, what is missing). `ledgers` (a list) receives one `_settled.Ledger` per
+    project: the features closed before the cutoff, skipped. Raises _settled.Unreadable."""
     root = Path(root)
     errors, warnings = [], []
     for proj in projects(root):
@@ -267,6 +272,11 @@ def fast_lane_findings(root):
         top = _git.toplevel(proj)
         if top is None:
             continue
+        ledger = _settled.Ledger(proj, RULE_ITEM, RULE_VERSION)
+        closed_on = _settled.closings(proj)
+        if ledgers is not None:
+            ledgers.append(ledger)
+        features = [(f, s) for f, s in features if not ledger.settled(closed_on.get(f.name), f.relative_to(root).as_posix())]
         prefix = proj.resolve().relative_to(Path(top).resolve()).as_posix()
         prefix = "" if prefix == "." else prefix + "/"
         globs = screen_globs(proj)
@@ -290,17 +300,17 @@ def fast_lane_findings(root):
             if not missing:
                 continue
             rel = folder.relative_to(root).as_posix()
-            day = first_commit_day(top, f"{prefix}{spec.relative_to(proj).as_posix()}")
-            (warnings if day and day < RULE_SINCE else errors).extend((rel, m) for m in missing)
+            errors.extend((rel, m) for m in missing)
     return errors, warnings
 
 
 def main(argv):
     root = Path(argv[0]) if argv else Path(".")
     vocab = vocabulary_findings(root)
+    ledgers = []
     try:
-        errors, warnings = fast_lane_findings(root)
-    except _git.GitError as e:
+        errors, warnings = fast_lane_findings(root, ledgers)
+    except (_git.GitError, _settled.Unreadable) as e:
         print(f"pdlc_vocabulary_check: {e} - não avaliável (exit 2)")
         return 2
     for rel, n, why, line in vocab:
@@ -308,7 +318,10 @@ def main(argv):
     for rel, what in errors:
         print(f"  ✗ {rel}: via rápida fechada sem o registro - {what}")
     for rel, what in warnings:
-        print(f"  ! {rel}: via rápida fechada antes da regra ({RULE_SINCE}) - {what}")
+        print(f"  ! {rel}: {what}")
+    for led in ledgers:
+        if led.line():
+            print(f"  {led.line('via(s) rápida(s)')}")
     bad = len(vocab) + len(errors)
     print(f"pdlc_vocabulary_check: {len(vocab)} termo(s) do PDLC antigo, {len(errors)} via rápida sem registro, {len(warnings)} aviso(s)")
     return 1 if bad else 0

@@ -1,9 +1,9 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
  "version": 1,
  "about": "O mapa dos hooks (F291, S-245): por hook, o que recusa, avisa, informa ou grava, e a regra do orquestrador que ele garante. O que é verdade sobre o hook (evento, matcher, script, onde roda) é lido do disco por hooks_map.py; aqui só entra o que o disco não diz. Chave: `agent:<script> <arg>` ou `git:<hook>`. O filho pode somar `hooks-catalog.local.json`.",
  "rule_guards": {
-  "40": "o brief gerado, `delegation_brief.py` (não é hook: o orquestrador o roda antes de abrir cada sessão e cola o texto, que traz o movimento no board como primeiro passo e o critério de saída)",
+  "40": "o brief gerado, `delegation_brief.py` (não é hook: o orquestrador o roda antes de abrir cada sessão e cola o texto, que traz o primeiro passo da chave `tracking_writer` (ligada: o card já movido pelo orquestrador e o fim no relato `delivered`; desligada: o movimento no board) e o critério de saída)",
   "46": "o supervisor fora do agente, `supervisor.py` (launchd `com.mjrp.supervisor`, a cada 60 s; o MJRP o instala com `python3 mjrp-scripts/supervisor.py install`): não é hook, porque a sessão morta não roda hook; avisa pela espera do orquestrador (`orchestrator_wait.py`) e pela notificação do macOS",
   "47": "o juiz deste mapa, `hooks_map_check.py` (declarado como sensor no contrato; reprova o hook que falta no mapa)"
  },

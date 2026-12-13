@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 admin_kit_copy_check.py - the pre-commit gate of the admin kit copy (F332, REQ-03, CC-ADR-0068): the kit is edited only in the harness, so a
 commit in a project that declares `admin_kit:` may not edit the copy there. It reads the INDEX (what the commit will hold) against HEAD:

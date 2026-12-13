@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """prototype_inventory.py -- every item of the prototype inventory ends in a destination.
 
 02/10/2026 (EP-07, reverse mapping): when `docs/specs/info-arch.md` has the section
@@ -14,6 +14,10 @@ Both are accepted; the node IDs are the graph's own (requirements_graph_check), 
 05/10/2026 (S-77): extracted from SDD_chain_artifacts_check.py, retired when every child moved to the
 requirements graph (S-79). The REQs now live in `docs/specs/features/<F-ID>-<slug>/spec.md`; a flat
 `docs/specs/spec.md` is still read while a project has one.
+
+12/12/2026 (F400, UAT-713; MJRP: no separate screen inventory -- what matters is info-arch.md up to date): the inventory is
+OPTIONAL. A project with no `## Inventário do protótipo` section gets None (nothing to check, W11 silent); one that still has
+it is tolerated -- its gaps stay warnings, never errors, and the canonical item `info-arch` no longer asks for `UI-xx` lines.
 
 Used by doctor.py (W11). Standalone: python3 mjrp-scripts/prototype_inventory.py [root] -- prints the
 gaps, always exits 0 (informative).

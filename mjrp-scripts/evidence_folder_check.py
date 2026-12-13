@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 evidence_folder_check.py - does the evidence of a delivery really live in `reports/evidence/<TASK-ID>/`? The judge of
 the `evidence-folder` catalog item (evidence-folder@2, CM-0026).
@@ -24,6 +24,10 @@ What is a warning (printed, never changes the exit code):
     missing before the work that produces it is done; once the task is checked the pointer must resolve.
   - evidence_feature_without_folder: a feature with every task done and no subfolder of its own with a file (its evidence
     may live under another subject - a UAT round, a visual recheck - but then the tasks should cite where).
+F401 (UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): a feature CLOSED (Done/Accepted) before the day `evidence-folder@2`, where
+this demand was born, reached the project (`_settled.rule_cutoff`, `_settled.closings`) is skipped and counted (`[já foi] ...`): no evidence
+folder, pointer or task box of it is asked afterwards. A project whose every feature closed before it has nothing to prove: exit 0. The day
+cannot be read: exit 2.
 A project with no feature has nothing to prove: exit 0. Exit 2: not evaluable (no project, no contract, not a code-app).
 
 Usage:
@@ -34,6 +38,10 @@ import json
 import re
 import sys
 from pathlib import Path
+
+import pathlib as _pl, sys as _sys  # noqa: E401  (this script's folder on sys.path even when it is loaded by path)
+_sys.path[:0] = [d for d in [str(_pl.Path(__file__).resolve().parent)] if d not in _sys.path]
+import _settled  # noqa: E402  (F401: what is closed stays closed)
 
 FEATURES_DIR = "docs/specs/features"
 EVIDENCE_DIR = "reports/evidence"
@@ -76,16 +84,20 @@ def _files(folder):
     return [p for p in folder.rglob("*") if p.is_file() and p.name not in _NOT_EVIDENCE]
 
 
-def check(root):
-    """{"gaps": [...], "warnings": [...], "counts": {...}} of a code-app project."""
+def check(root, ledger=None):
+    """{"gaps": [...], "warnings": [...], "counts": {...}, "settled": <the [já foi] line or None>} of a code-app project.
+    Raises _settled.Unreadable."""
     root = Path(root)
     gaps, warnings = [], []
+    ledger = ledger or _settled.Ledger(root, "evidence-folder", 2)    # the folder per task was born in evidence-folder@2 (CM-0026)
 
     def add(bucket, code, file, message):
         bucket.append({"code": code, "file": file, "message": message, "owner": OWNER})
 
     base = root / FEATURES_DIR
     folders = sorted(p for p in base.iterdir() if p.is_dir() and _FOLDER.match(p.name)) if base.is_dir() else []
+    closed_on = _settled.closings(root, FEATURES_DIR) if folders else {}
+    folders = [p for p in folders if not ledger.settled(closed_on.get(p.name), p.name.split("-")[0])]
     finished, started, pointers = [], [], []   # pointers: (file, path, claims_done)
     for folder in folders:
         done, total = _tasks(folder / "tasks.md")
@@ -109,14 +121,18 @@ def check(root):
                     claims_done = box if name == "tasks.md" and box is not None else feature_done
                     for m in _POINTER.finditer(line):
                         pointers.append((f.relative_to(root).as_posix(), m.group(0).rstrip(".,;:/-"), claims_done))
-    counts = {"features": len(folders), "started": len(started), "finished": len(finished), "keyed_folders": 0}
+    counts = {"features": len(folders), "started": len(started), "finished": len(finished), "keyed_folders": 0,
+              "settled": len(ledger.skipped)}
+
+    def done():
+        return {"gaps": gaps, "warnings": warnings, "counts": counts, "settled": ledger.line("feature(s)")}
     if not folders:
-        return {"gaps": gaps, "warnings": warnings, "counts": counts}
+        return done()
     evidence = root / EVIDENCE_DIR
     if not evidence.is_dir():
         add(gaps, "evidence_dir_missing", EVIDENCE_DIR, "o projeto tem features e não tem `reports/evidence/`: a prova de cada task vai em "
             "`reports/evidence/<TASK-ID>/` (a regra `screenshots` do structure_rules.json)")
-        return {"gaps": gaps, "warnings": warnings, "counts": counts}
+        return done()
     for p in sorted(evidence.iterdir()):
         if p.is_file() and p.name not in _NOT_EVIDENCE:
             add(gaps, "evidence_loose_file", p.relative_to(root).as_posix(), "arquivo solto em `reports/evidence/`: a evidência mora numa pasta "
@@ -142,7 +158,7 @@ def check(root):
             else:
                 add(warnings, "evidence_pointer_future", src, f"cita `{ptr}`, que ainda não está no disco: a task que a produz não está feita; "
                     "quando for marcada, o ponteiro tem que resolver")
-    return {"gaps": gaps, "warnings": warnings, "counts": counts}
+    return done()
 
 
 def main(argv):
@@ -159,7 +175,11 @@ def main(argv):
     if profile != "code-app":
         print(f"evidence_folder_check: {root.name} tem perfil `{profile or '?'}` - só um code-app entrega features; não avaliável", file=sys.stderr)
         return 2
-    r = check(root)
+    try:
+        r = check(root)
+    except _settled.Unreadable as e:
+        print(f"evidence_folder_check: não avaliável - {e}", file=sys.stderr)
+        return 2
     if as_json:
         print(json.dumps({"project": root.name, "ok": not r["gaps"], **r}, ensure_ascii=False, indent=2))
     else:
@@ -168,6 +188,8 @@ def main(argv):
             print(f"  {g['file']}: {g['message']} -> {g['owner']}")
         for w in r["warnings"]:
             print(f"  [aviso] {w['file']}: {w['message']} -> {w['owner']}")
+        if r["settled"]:
+            print(f"  {r['settled']}")
     return 1 if r["gaps"] else 0
 
 

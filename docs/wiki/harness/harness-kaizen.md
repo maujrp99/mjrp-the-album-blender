@@ -7,7 +7,7 @@ status: em formação
 atualizado: 2026-10-12
 fontes: [2026-claude-code-auto-memory]
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 O registro do que o harness **não pegou** e do que se aprendeu com isso. Achado e lição moram
@@ -1228,3 +1228,49 @@ deixando o ponteiro. Lição que só mora aqui é lição que ninguém aplica.
 - **2026-11-21 11:47** · **O processo do harness tirou a agilidade do Album Blender V0; o jeito de 20/11 é o modelo da via rápida.** O MJRP, pelo orquestrador do V0: «parece que vc entrou no processo do harness agora, que está te atrapalhando, ontem vc estava mais agil e colocando as coisas em prod, mais rápido»; «a agilidade do seu trabalho de ontem deve ser o modelo para o fast lane do harness passe esse feedback para o master agent considerar isso na F350 da v2.0 do harness». O jeito de 20/11: uma conversa só com ele, e o orquestrador o único a tocar a `main`; o pedido vira feature em esboço na hora; tela nova passa por protótipos no comparador, e ele escolhe com uma frase; o que ele não responde o agente decide e registra como revisável; um agente interno por feature, em worktree próprio, com brief completo e teste primeiro; um segundo agente faz a reconferência visual; o orquestrador junta, roda a suíte e o build, confere no navegador e publica com a palavra dele. Resultado: a Home nova e a página de entrada foram do protótipo à produção em cerca de 12 horas. O que travou em 21/11, com sessões por feature: (1) a fila da máquina com 16 a 17 trabalhos, quase todos do harness: uma publicação esperou uma hora e saiu sem rodar; (2) cada sessão repassa ao orquestrador, espera a mesma fila e roda a conferência geral por conta própria; (3) a trava de nomes recusou três branches sem número de feature; (4) a regra de só conserto antes do push segurou os branches; (5) o Remote não carregava. **Lição:** a via rápida precisa caber num orquestrador com agentes internos, sem fila compartilhada com outro projeto e sem conferência geral por sessão. Entrada do Board 2.0 (F350) e da versão 2.0 do harness.
 
 - **2026-11-21 18:56** · **O juiz visual confere no Chrome simulando celular, e o MJRP vê no iPhone, com o motor do Safari.** No Album Blender V0, um defeito do menu no iPhone passou pelo construtor e pelo juiz, que conferiram só no Chrome com a tela de celular; o MJRP o viu no aparelho. **Lição:** a reconferência de uma tela que vai ao iPhone roda também no motor do Safari (o WebKit do Playwright, perfil de iPhone). Entrada para a skill de reconferência visual (`mjrp-ensuring-quality`) e para o Board 2.0.
+
+### 2026-12-12 14:43 · O conform cobra trabalho retroativo (Gestão de Obras 2.0, depois do refresh do kernel da F397)
+
+O MJRP: «só não peça pra fazerem prototipos e wireframes de coisas passadas, se preciso, mudemos essas regras»; «tb, sem testes e juizes excessivos para coisas passadas», «o que já foi já foi». O filho aplicou 123 de 136 notas e listou quatro regras que pedem trabalho retroativo, para o harness mudar:
+
+1. **A auditoria de conteúdo envelhece a cada refresh do kernel** (`content_audit_check.py`, cláusulas `audit_before_note` e `judge_file_invalid`): cada refresh invalida o relatório e os sete arquivos de juiz e pede refazer a auditoria inteira sobre artefatos que não mudaram. Prende 13 notas e é a única lacuna do filho.
+2. **Um veredito de juiz por nota aplicada** (`mjrp-pdlc-bootstrap`, `conformance-audit-report.md`, passo 9).
+3. **Juiz de UX antes de uma história ir a «Pronto para construir»** (`mjrp-writing-reqs`, Momento 2; `mjrp-designing-ui`, modo converge), mesmo com o protótipo já aprovado pelo MJRP olhando.
+4. **O carimbo `Human-accepted:` da tela de aceite** cobrado pelo sensor `acceptance_stamped` do grafo para uma ADR que ele já aceitou por palavra ou Touch ID.
+
+**Lição:** refresh do kernel e conform não podem reabrir julgamento do que já foi aprovado; a regra nova vale daqui para a frente. Mudança das quatro regras: a decidir com o MJRP.
+
+### 2026-12-12 15:22 · Mais regras que cobram trabalho retroativo no conform (Video CCenter, Planner e Bonina)
+
+Listadas pelas sessões de conform, sem produzir nada (limites do MJRP de 2026-12-12):
+
+- **Cobertura de testes** (`test-coverage`, nota CM-0174): pede o arquivo de cobertura e uma rodada medida da suíte para o que já existe.
+- **Sensor visual** (notas CM-0007 a CM-0166 no Planner) e **inventário de tela** (aviso W11, itens UI-01 a UI-35 do Video CCenter; UI-16 do Bonina): referência visual e inventário de telas já construídas.
+- **Info-arch e wireframes** (notas CM-0008, CM-0126, CM-0038, CM-0119, CM-0127, CM-0009; o `pdlc_vocabulary` cobrando info-arch retroativo numa feature fechada).
+- **Plano de testes em plan.md de feature fechada** (`record-shapes`, notas CM-0034, CM-0044, CM-0109).
+- **Teste para requisito de feature já concluída** e forma nova de tasks em features fechadas (`requirements_graph_check.py`, Bonina).
+- **Contrato sem sensores de lint, test e build** num acervo de conteúdo (A1, raiz do Video CCenter).
+
+**Lição:** falta uma regra geral: nota de migração e sensor valem para o que nasce ou muda depois dela; o que já foi fechado fica como está («o que já foi já foi»). Mudança a mapear junto das três regras já decididas.
+
+### 2026-12-12 15:23 · Do conform do Album Blender: dois defeitos do harness e as mesmas regras retroativas
+
+- **O sensor de fronteira do kit do admin** (`admin_kit`) recusa `kit.css` e `required.css` importados em `adminPanel.ts`, que o próprio `react.ts` do kit manda importar. O conserto é do harness.
+- **O aviso W14 (o protótipo mais novo)** acusa capturas antigas como mais novas que o html; o Gestão de Obras relatou o mesmo sensor ordenando pelo nome do arquivo.
+- **Retroativas, de novo:** inventário de tela (info-arch, notas CM-0008 e CM-0126), a auditoria de conteúdo, a cobertura de testes (nota CM-0174).
+- **O `board_states` com 37 achados:** o board diz «Pronto para UAT» e as specs dizem outra coisa; pede o carimbo do MJRP ou o fecho de cada feature. Candidato à regra «o que já foi já foi».
+
+### 2026-12-12 16:35 · Dos conforms do Mauctus Sites, de saúde e do Video CCenter
+
+- **Relatórios antigos fora da lista de tipos e de nomes** (`report-names`, notas CM-0139, CM-0143, CM-0152, CM-0163): 37 arquivos no Mauctus Sites; renomear os pareceres quebraria a triagem. Retroativo: cai na regra «o que já foi já foi» (UAT-714).
+- **Passagens de aceite antigas do MJRP sem registro no board** (`board_states`): seis features no Mauctus Sites, 37 no Album Blender, uma no Planner e uma no Video CCenter. Gravar pede o carimbo dele; ninguém forjou.
+- **A trava do fim de turno não reconhece «só erro herdado»** (saúde): o doctor escreve `[ERRO  I6]` com dois espaços e a trava espera um. Defeito do harness.
+- **Acervo de conteúdo cobrado por sensores de lint, test e build** (A1, raiz do Video CCenter); e 82 links quebrados de um índice que o próprio app gera.
+- **Fechei a F397 com peças do mapa pendentes** (o orquestrador, 14:03): o MJRP mandou reabrir. Lição no `## Ways of Working`.
+
+### 2026-12-12 19:50 · Do Gestão de Obras 2.0: a trava de fim de turno e o branch de tarefa; e um dia de fila no trem
+
+- **A trava de fim de turno acusa branch de tarefa já juntado ao branch da feature** como «sessão que entregou o branch e parou sem a entrada de fechamento». A conferência lê o log do worktree do branch, não o da `main`; trazer a `main` faz o `session-check` cobrar as tasks dos outros branches; e a limpeza de worktrees recusa o que está contido no branch da feature e não na `main`. Sugestão de lá: branch cujo topo é ancestral de outro branch aberto da mesma feature conta como entregue. O orquestrador do harness viu o mesmo defeito hoje com os branches dos subagentes, que com o escritor único nem podem escrever a entrada de fechamento.
+- **O `new_feature.py` não vem no kernel do filho**, e a skill de artefatos manda usá-lo.
+- **A trava da «Priorizada» cobra a priorização da feature que conserta uma issue de UAT aberta pelo MJRP** (o orquestrador, hoje): recusou fechar as tasks de seis features já na `main`. A regra diz que issue de UAT aberta não espera a «Priorizada».
+- **O trem completo para tudo custou uma tarde:** seis branches prontos ficaram horas na fila de testes pesados, atrás de doctors de trabalhos já entregues. Saída do MJRP: o trem por pontos (merge-train) e o piso do kernel no trem leve. Lições: o trem roda em worktree próprio, nunca no checkout principal (ele prendia o registro); o agente que entrega encerra o que deixou rodando.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 board_states_check.py - the judge of the single graph of states and of the board's record (F275, UAT-592).
 
@@ -14,7 +14,11 @@ The record (`<main checkout>/<project>/.mjrp/board.jsonl`, `board_move.py`), jud
 starts an item and is exempt; a `signed` line marked `outside` is the MJRP's decision over a passage nobody recorded before it,
 and is named); a `signed` line cites a commit that does not carry the edge's stamp, does not decide that item, or signs a second passage of it; an `order` line has no words of the MJRP; a
 feature whose spec left `Draft` at `main` has no record (it started, or was delivered, without a passage); a feature's spec at
-`main` says a state the record does not (the merge done with no passage, a spec closed by hand). The wiki's drawings of the graph
+`main` says a state the record does not (the merge done with no passage, a spec closed by hand).
+What is closed stays closed (F401, UAT-714, the MJRP's «o que já foi já foi», 2026-12-12): a feature whose spec at `main` is already
+`Done` or `Accepted` and whose passage the record never got (no record, or a record in another state) is a NOTE, printed and counted, never
+a finding: the sensor writes nothing by itself (an acceptance is the MJRP's stamp, and nobody forges it), and the closed spec stands. A spec
+`In progress` merged and live with no passage stays a finding. The wiki's drawings of the graph
 (`docs/wiki/graphs/`, where the repository has them) must be the ones `board_move.py graphs` writes.
 
 Exit 0 clean | 1 findings | 2 not evaluable (no graph, git did not answer). Stdlib only; prose in Portuguese.
@@ -265,15 +269,22 @@ def record_problems(top, rel, graph, events):
     return list(dict.fromkeys(out))
 
 
-def feature_problems(top, rel, graph, recorded):
+CLOSED_SPEC = {"done", "accepted"}  # F401: a spec already closed at main whose passage was never recorded is a note, not a finding
+
+
+def feature_problems(top, rel, graph, recorded, notes=None):
+    """The findings of the features against the record. `notes` (a list) receives the closed specs with no recorded passage (F401)."""
     out = []
+    notes = [] if notes is None else notes
     for fid, folder in sorted(bm.features_of(top, rel).items(), key=lambda kv: int(kv[0][1:])):
         status = spec_at_main(top, rel, folder)
         if status is None:
             continue  # not at main yet: born on a branch
         state = recorded.get(fid, {}).get("to")
         if state is None:
-            if status.casefold() != "draft":
+            if status.casefold() in CLOSED_SPEC:
+                notes.append(f"{rel}: {fid} está `{status}` na `main` sem passagem no registro")
+            elif status.casefold() != "draft":
                 out.append(f"{rel}: {fid} está `{status}` na `main` e não tem registro no board: passou sem passagem")
             continue
         wanted = [w.casefold() for w in spec_statuses(graph["states"].get(state, {}))]
@@ -281,13 +292,16 @@ def feature_problems(top, rel, graph, recorded):
             continue
         if set(wanted) & IN_FLIGHT_SPEC and status.casefold() in IN_FLIGHT_SPEC:
             continue
+        if status.casefold() in CLOSED_SPEC:
+            notes.append(f"{rel}: {fid} está `{status}` na `main` e em «{bm.label(graph, state)}» no registro")
+            continue
         out.append(f"{rel}: {fid} está em «{bm.label(graph, state)}» no registro e `{status}` na `main` (o registro diz "
                    f"`{' ou '.join(spec_statuses(graph['states'][state]))}`): a passagem não foi gravada")
     return out
 
 
-def problems(root, graph_only=False, graph=None):
-    """[finding] - empty when clean; raises bm.NotEvaluable."""
+def problems(root, graph_only=False, graph=None, notes=None):
+    """[finding] - empty when clean; raises bm.NotEvaluable. `notes` (a list) receives the F401 notes (closed specs, no passage)."""
     graph = graph or bm.load_graph()
     out = graph_problems(graph)
     if graph_only or out:
@@ -302,7 +316,7 @@ def problems(root, graph_only=False, graph=None):
             continue  # a project not migrated yet (`board_move.py seed`): nothing recorded to judge
         events = bm.read_events(path)
         out += record_problems(top, rel, graph, events)
-        out += feature_problems(top, rel, graph, bm.current(events))
+        out += feature_problems(top, rel, graph, bm.current(events), notes)
     return out
 
 
@@ -311,11 +325,16 @@ def main(argv=None):
     ap.add_argument("root", nargs="?", default=".")
     ap.add_argument("--graph-only", action="store_true")
     args = ap.parse_args(argv)
+    notes = []
     try:
-        found = problems(args.root, args.graph_only)
+        found = problems(args.root, args.graph_only, notes=notes)
     except bm.NotEvaluable as exc:
         print(f"board_states_check: não avaliável: {exc}", file=sys.stderr)
         return 2
+    if notes:
+        shown = "; ".join(notes[:5]) + (f"; e mais {len(notes) - 5}" if len(notes) > 5 else "")
+        print(f"[já foi] {len(notes)} feature(s) já fechada(s) na `main` cuja passagem nunca foi gravada no registro: nota, não achado — "
+              f"o sensor não grava nada sozinho; o aceite é do MJRP ({shown})")
     if not found:
         print("board_states_check: o grafo e o registro conferem")
         return 0

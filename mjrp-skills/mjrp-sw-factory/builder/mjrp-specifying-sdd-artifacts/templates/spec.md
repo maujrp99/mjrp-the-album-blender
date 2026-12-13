@@ -4,10 +4,14 @@ lane: standard          # standard | fast — the PDLC lane the feature runs (pd
 solution_type: feature  # feature | fix — fix pays a debt (`fixes:` issues, or an NFR by `violates::`); feature delivers a new requirement
 imports: ["[[S-xx-<slug>]]"]
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 <!-- docs/specs/features/Fxx-slug/spec.md — the folder is the feature (Fxx, two digits).
      status: born Draft; the status is tracking, written only by the orchestrator, on main (In progress while the cycle runs; Done when every task is closed and every REQ has verified_by).
      imports: the requirement nodes this feature delivers (1..n), each Ready, each in no other open feature.
+     complexity: 1 low | 2 medium | 3 high (the words are accepted) — the AI's, given when the feature is born (`new_feature.py --complexity`,
+     with the reason in `complexity_why:`); a technical human may change it. criticality: 1..5, 1 the highest urgency — the HUMAN's only,
+     never written by the agent for him. complexity × criticality = the points that pick the merge train (1–5 direct lane, 6–10 light
+     train, 11–15 full train; merge-train); a missing value counts as 3, and what the branch touches can only raise the train.
      A transversal NFR node constrains every feature (review it with constitution.md), so a product feature does not import
      it. The exception is an engineering feature (a refactor planned by an ADR, infrastructure): `solution_type: fix`, `fixes: [UAT-xx]` of the
      debt issues (required: the card takes its release from them), and `imports:` only the NFR it serves, named by a

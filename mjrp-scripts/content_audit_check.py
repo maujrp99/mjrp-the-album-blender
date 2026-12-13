@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 075fe0cbc · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-12 · fonte 5963f9164 · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 r"""
 content_audit_check.py - did the conform's CONTENT audit really run on this project? The judge of the `content-audit`
 catalog item (content-audit@4: CM-0052, CM-0057, CM-0063, CM-0066; F179, UAT-486).
@@ -55,9 +55,13 @@ file); gone, it is `judge_anchor_missing` as before (the judge re-reads); sittin
 `judge_anchor_missing` - which one the judge read cannot be known, and the message lists the lines. The line still counts when it holds.
 The files that count as the item's own include the one the contract itself declares for it (`sensors.visual.config` for `visual-sensor`).
 
-What is a gap (exit 1): audit_missing · audit_future (a date after now) · audit_before_note (judged before the newest `received`
-stamp of ANY note, or before the last commit of the catalog = the last refresh) · audit_no_who · audit_p0_open ·
-audit_row_missing · judge_file_missing · judge_file_invalid · judge_anchor_missing · (CM-0066 applied) audit_policy_count · audit_policy_unrecognized · audit_avoidable_open ·
+F398 (UAT-711, the MJRP 2026-12-12: «o que já foi já foi»; the audit runs ONCE): a report that exists and passed is valid forever. There is no date
+floor: neither a kernel refresh nor a newer note expires it (the old `audit_before_note`, and the by-date `judge_file_invalid`, are gone). A
+catalog item born after the audit has no row: `audit_row_missing` is only a warning (`--json` `warnings`), never a gap. A project that NEVER ran
+the audit still shows `audit_missing`. Re-running it is the human's explicit request.
+
+What is a gap (exit 1): audit_missing · audit_future (a date after now) · audit_no_who · audit_p0_open ·
+judge_file_missing · judge_file_invalid (not by date) · judge_anchor_missing · (CM-0066 applied) audit_policy_count · audit_policy_unrecognized · audit_avoidable_open ·
 audit_bent_rule_open. Exit 2: not evaluable. `--quiet`: gap lines only.
 `--fix-hints` (UAT-488): rewrites, in the judge files, the line of each anchor that followed its passage, so the `anchor_line_moved`
 aviso ends without a new judge (only the line changes; the passage, the text and `judged:` stay).
@@ -124,11 +128,6 @@ def _now(cc):
     return cc._brasilia_now().replace(tzinfo=None)
 
 
-def _last_refresh(root):
-    """When the catalog was last committed in the project (the refresh-kernel), Brasília time; None without git or history."""
-    return _last_commit(root, "mjrp-scripts/canonical_catalog.json")
-
-
 def _last_commit(root, rel, lines=None):
     """When `rel` was last committed in the project (`git log -1 --format=%cI -- rel`), Brasília time; None without git or history.
     With `lines=(a, z)`: when THAT RANGE last changed (`git log -L a,z:rel`, which follows the lines through the history) - a file
@@ -142,19 +141,6 @@ def _last_commit(root, rel, lines=None):
     except ValueError:
         return None
     return _clock.to_naive(dt)
-
-
-def _newest_received(cfg):
-    r = (cfg.get("conformance") or {}).get("received") or {}
-    ds = []
-    for v in (r.values() if isinstance(r, dict) else []):
-        if isinstance(v, date) and not isinstance(v, datetime):
-            ds.append(v)
-        else:
-            s = _stamp(str(v))
-            if s:
-                ds.append(s.date())
-    return max(ds) if ds else None
 
 
 def newest_report(root):
@@ -329,7 +315,7 @@ def _moved_by_approval(root, it, text, when, log_text, cfg=None):
     return (rel, a, z), changed, approved
 
 
-def _judge_file(root, name, it, floor, last_refresh, now, row_verdict, cfg=None, warnings=None, hints=None):
+def _judge_file(root, name, it, now, row_verdict, cfg=None, warnings=None, hints=None):
     """(gaps, open_p0) for one judge file read for one item. `warnings` (a list, optional) receives the AGING anchors and the
     anchors moved by the MJRP's approval (`anchor_moved_by_approval`). `hints` (a list, optional) receives (judge file, hinted
     (rel, a, z), where the passage is now, the quoted passage) for each anchor that followed its passage - what `--fix-hints` rewrites.
@@ -353,10 +339,6 @@ def _judge_file(root, name, it, floor, last_refresh, now, row_verdict, cfg=None,
     else:
         if when > now + SLACK:
             bad(f"`judged: {fm.get('judged')}` está no futuro")
-        if floor and when.date() < floor:
-            bad(f"`judged: {fm.get('judged')}` é anterior à chegada da nota ({floor.isoformat()})")
-        if last_refresh and when + SLACK < last_refresh:
-            bad(f"`judged: {fm.get('judged')}` é anterior ao último refresh do kernel ({last_refresh.strftime('%Y-%m-%d %H:%M')})")
     items = re.findall(r"[\w-]+", fm.get("items", ""))
     if it["id"] not in items:
         bad(f"`items:` não traz `{it['id']}`")
@@ -887,17 +869,11 @@ def problems(root, warnings=None, hints=None):
     if path is None:
         return [f"audit_missing: nenhum {AUDITS}/AAAA-MM-DD-<projeto>-conformance-audit.md - a auditoria de conteúdo do conform não rodou"], None
     out, rel = [], path.relative_to(root).as_posix()
-    floor, last_refresh = _newest_received(cfg), _last_refresh(root)
     if judged > now + SLACK:
         out.append(f"audit_future: {rel} é de {judged.strftime('%Y-%m-%d %H:%M')}, depois de agora")
     m = re.match(r"^(\d{4}-\d{2}-\d{2})-", path.name)
     if m and date.fromisoformat(m.group(1)) > now.date():
         out.append(f"audit_future: o nome de {rel} traz uma data depois de hoje")
-    if floor and judged.date() < floor:
-        out.append(f"audit_before_note: {rel} é de {judged.strftime('%Y-%m-%d %H:%M')}, anterior à nota mais nova que o projeto recebeu ({floor.isoformat()}) - "
-                   f"cada conform que traz notas pede uma auditoria nova")
-    if last_refresh and judged + SLACK < last_refresh:
-        out.append(f"audit_before_note: {rel} é anterior ao último refresh do kernel ({last_refresh.strftime('%Y-%m-%d %H:%M')}) - rode a auditoria de novo")
     if not fm.get("who_judged", "").startswith("separate-agent"):
         out.append(f"audit_no_who: {rel} sem `who_judged: separate-agent` no frontmatter")
     text = path.read_text(encoding="utf-8", errors="replace")
@@ -917,18 +893,23 @@ def problems(root, warnings=None, hints=None):
                                 f"a linha dele na tabela só é cobrada depois da nota ou do fim da carência")
             continue
         if not mine:
-            out.append(f"audit_row_missing: {rel} sem linha do item `{it['id']}` na tabela item por item")
+            # F398 (UAT-711): a new catalog item does not reopen an audit already done - the missing row is only information.
+            if warnings is not None:
+                warnings.append(f"audit_row_missing: {rel} sem linha do item `{it['id']}` na tabela item por item - a auditoria feita não reabre; "
+                                f"o item entra se o MJRP pedir uma auditoria de novo")
             continue
         row = " ".join(mine)
         judge = it.get("judge_skill")
         if not judge:
-            if "só a forma" not in row.lower():
-                out.append(f"audit_row_missing: a linha de `{it['id']}` (sem juiz no catálogo) não diz «só a forma»")
+            if "só a forma" not in row.lower() and warnings is not None:
+                warnings.append(f"audit_row_missing: a linha de `{it['id']}` (sem juiz no catálogo) não diz «só a forma»")
             continue
         v = _VERDICT.search(row)
         files = JUDGE_FILE.findall(row)
         if not v or not any(re.search(rf"(?<![\w-]){re.escape(n)}(?![\w-])", row) for n in _judge_names(judge)):
-            out.append(f"audit_row_missing: a linha de `{it['id']}` não traz o veredito de conteúdo (sólida/fraca/errada) de `{judge}`")
+            if warnings is not None:
+                warnings.append(f"audit_row_missing: a linha de `{it['id']}` não traz o veredito de conteúdo (sólida/fraca/errada) de `{judge}`")
+            continue
         if not files:
             out.append(f"judge_file_missing: a linha de `{it['id']}` não cita o arquivo do juiz (`AAAA-MM-DD-<projeto>-content-<juiz>.md`) - "
                        f"veredito sem rastro não vale, nem «sólida»")
@@ -936,7 +917,7 @@ def problems(root, warnings=None, hints=None):
         gaps, p0 = [], 0
         for name in dict.fromkeys(files):
             aging, moved = [], []
-            g, p0 = _judge_file(root, name, it, floor, last_refresh, now, v.group(0) if v else None, cfg, aging, moved)
+            g, p0 = _judge_file(root, name, it, now, v.group(0) if v else None, cfg, aging, moved)
             gaps = g
             if not g:
                 if warnings is not None:
