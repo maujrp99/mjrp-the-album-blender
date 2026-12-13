@@ -654,6 +654,7 @@ export const admin = {
     'admin.file.lead': "Download every text as one file, change it and send it back; the file is checked and you see what changes before it goes live.",
     'admin.overview.areas': "The areas of the Panel",
     'admin.overview.area.open': "Open →",
+    'admin.overview.area.texts': "{count} texts",
     'admin.overview.area.file': "{count} texts in one file",
     'admin.overview.area.allApproved': "All approved",
     'admin.overview.area.waiting.one': "{count} waits for you",

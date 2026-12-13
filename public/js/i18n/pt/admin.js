@@ -653,6 +653,7 @@ export const admin = {
     'admin.file.lead': "Baixe todos os textos num arquivo, mude onde quiser e envie de volta; o arquivo é conferido e você vê o que muda antes de pôr no ar.",
     'admin.overview.areas': "As áreas do Painel",
     'admin.overview.area.open': "Abrir →",
+    'admin.overview.area.texts': "{count} textos",
     'admin.overview.area.file': "{count} textos num arquivo",
     'admin.overview.area.allApproved': "Tudo aprovado",
     'admin.overview.area.waiting.one': "{count} espera você",

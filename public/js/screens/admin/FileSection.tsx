@@ -9,7 +9,6 @@
  */
 import { useMemo, useState } from 'react'
 import { t, tPlural } from '../../i18n/t.js'
-import { Card } from './NamedFields'
 import { SaveBar } from './SaveBar'
 import type { RowDeps } from './TextRow'
 import { FILE_NAME, readTextsFile, reviewFile, writeTextsFile, type FileChange, type FileReview } from './textsFile'
@@ -39,7 +38,8 @@ function Review({ sent, picks, onPick, onApply, onCancel }: {
     const waiting = changes.filter((change) => change.both && !picks[idOf(change)]).length
     const going = changes.filter((change) => !change.both || picks[idOf(change)] === 'file').length
     return (
-        <Card id="file-review" n={3} title={t('admin.file.review.title')} hint={`${tPlural('admin.file.review.count', changes.length, { count: changes.length })} · ${sent.name}`}>
+        <div className="cms-review" data-block="file-review">
+            <header><h3>{t('admin.file.review.title')}</h3><p>{`${tPlural('admin.file.review.count', changes.length, { count: changes.length })} · ${sent.name}`}</p></header>
             {!changes.length && <div className="ak-notice" data-review="nothing">{t('admin.file.review.nothing')}</div>}
             <div className="cms-rows">
                 {changes.map((change) => (
@@ -76,7 +76,7 @@ function Review({ sent, picks, onPick, onApply, onCancel }: {
                 <button type="button" className="ak-btn" data-act="file-cancel" onClick={onCancel}>{t('admin.file.review.cancel')}</button>
                 {waiting > 0 && <span className="ak-hint" data-waiting-picks={waiting}>{tPlural('admin.file.review.pickFirst', waiting, { count: waiting })}</span>}
             </div>
-        </Card>
+        </div>
     )
 }
 

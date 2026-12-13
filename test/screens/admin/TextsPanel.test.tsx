@@ -368,7 +368,9 @@ describe('the overview of the Painel on the shell of the kit (F100, REQ-01)', ()
         const area = (id: string) => [...(app.querySelector(`[data-area="${id}"]`)?.children ?? [])].map((part) => part.textContent)
         expect([...app.querySelectorAll('[data-area] b')].map((row) => row.textContent)).toEqual(['Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts', 'Crate', 'Blend recipes', 'Switches'])
         expect(area('file')).toEqual(['Texts as a file (.md)', '4 texts in one file', 'Open →'])
-        expect(area('texts')).toEqual(['Texts', '', '2 wait for you', 'Open →'])
+        // UAT-338: the row says its state, and the badge sits with it
+        expect(area('texts')).toEqual(['Texts', '4 texts2 wait for you', 'Open →'])
+        expect([...(app.querySelector('[data-area="texts"] .cms-area-what')?.children ?? [])].map((part) => part.textContent)).toEqual(['4 texts', '2 wait for you'])
         expect(area('crate')).toEqual(['Crate', 'All saved', 'Open →'])
         expect(area('switches')).toEqual(['Switches', '1 on', 'Open →']) // F93: the measurement follows the build unless turned off
         await click('[data-act="approve-in-texts"]')
@@ -460,7 +462,7 @@ describe('«Nesta tela»: the kit draws the numbered cards of the new screens an
         const expected = {
             file: ['1 Download', '2 Send'],
             identity: ["1 The app's name", '2 Where the name shows', '3 The mark'],
-            tab: ['1 Title of the tab', '2 The icon', '3 When it counts'],
+            tab: ["1 The app's tab", "2 The entry page's tab", "3 This Panel's tab", '4 The icon', '5 When it counts'],
             menu: ['1 The order of the menu', '2 The names', '3 How it reads'],
         }
         for (const [section, titles] of Object.entries(expected)) {

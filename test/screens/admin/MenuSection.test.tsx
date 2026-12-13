@@ -92,7 +92,7 @@ describe('the names of the stops (F100, REQ-05)', () => {
         expect(app.querySelector('.ak-nav a[aria-current="page"]')?.textContent).toBe('Top and menu')
         const fields = [...app.querySelectorAll('[data-block="menu-names"] [data-field]')]
         expect(fields.map((field) => field.getAttribute('data-field'))).toEqual([...STOP_KEYS])
-        expect(fields.map((field) => field.querySelector('.cms-named-h b')?.textContent)).toEqual(['Stop «Create»', 'Stop «Albums»', 'Stop «Blend»', 'Stop «Playlists»', 'Stop «Inventory»'])
+        expect(fields.map((field) => field.querySelector('.cms-named-h b')?.textContent)).toEqual(['Criar', 'Álbuns', 'Mistura', 'Playlists', 'Acervo']) // UAT-338: the stop's name in Portuguese, not «Stop «Create»»
         expect(app.querySelector('[data-block="menu-names"]')?.textContent).not.toContain('shell.phone')
         expect(app.querySelectorAll('.cms-bar')).toHaveLength(1)
     })

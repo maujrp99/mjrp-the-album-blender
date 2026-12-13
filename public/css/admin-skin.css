@@ -414,6 +414,10 @@ small.lock .rcp-lock-i { width: 12px; height: 12px; }
 .cms-tabsample { display: grid; gap: 4px; margin-top: 10px; }
 .cms-when { display: grid; gap: 4px; margin: 0; padding-left: 18px; color: var(--ak-soft); }
 /* «Texto em arquivo» (F100): one change per card, the site's text struck and the file's below; the refused ones and why. */
+.cms-review { display: grid; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--ak-line); }
+.cms-review > header h3 { margin: 0; font: 600 17px var(--ak-display); }
+.cms-review > header p { margin: 2px 0 0; color: var(--ak-soft); font-size: 12.5px; }
+.cms-filechange .cms-lbl { display: block; margin: 4px 0 2px; }
 .cms-filechange { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
 .cms-filechange del { color: var(--ak-soft); }
 .cms-filechange ins { text-decoration: none; font-weight: 600; }
@@ -425,8 +429,8 @@ small.lock .rcp-lock-i { width: 12px; height: 12px; }
 .cms-refused li { display: grid; gap: 2px; }
 /* «Topo e menu» (F100): the two bars as they read, one row per language. */
 .cms-barsample { display: grid; gap: 6px; margin-top: 10px; }
-.cms-barsample ol { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 8px; list-style: none; background: var(--ak-panel-2); border-radius: var(--ak-radius); }
-.cms-barsample li { padding: 4px 10px; border: 1px solid var(--ak-line); border-radius: 999px; font-weight: 600; font-size: 13px; }
+.cms-barsample ol { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 10px 14px; list-style: none; background: var(--ak-bg, #0c0c10); border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-barsample li { padding: 2px 0; font-weight: 600; font-size: 13px; }
 /* UAT-330: on the Painel the kit's shell is the whole screen, as the approved prototype: the bars of the app (top, phone top, phone foot) and
    the site's footer are not drawn there, so the drawer of the phone is never under them. The way back is «Ver o site» and «Sair», at the menu's foot. */
 body:has(.cms[data-admin-skin]) #header-container, body:has(.cms[data-admin-skin]) #footer-container,
@@ -457,12 +461,15 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms-wait .ak-btn { justify-self: start; }
 .cms .ak-map { display: none; }
 .cms-areas { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.cms-area { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--ak-panel); border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-area { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) auto; align-items: center; gap: 12px; padding: 12px 14px; background: var(--ak-panel); border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
 .cms-area b { font: 600 16px var(--ak-display); }
+.cms-area-what { display: flex; align-items: center; gap: 4px 10px; min-width: 0; flex-wrap: wrap; }
+.cms-area .cms-lnk { color: var(--ak-accent); text-decoration: none; white-space: nowrap; }
 .cms-area-state { color: var(--ak-soft); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 720px) {
     .cms-area { grid-template-columns: minmax(0, 1fr) auto; }
-    .cms-area-state { grid-column: 1 / -1; white-space: normal; }
+    .cms-area-what { grid-column: 1 / -1; }
+    .cms-area-state { white-space: normal; }
     .cms .ak-top > .cms-bar { flex-wrap: wrap; width: 100%; justify-content: space-between; }
     .cms .ak-top > .cms-bar .cms-bar-info { text-align: left; }
     .cms-wait-big { font-size: 19px; }
@@ -474,7 +481,7 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms-order-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ak-panel-2); font: 600 12px var(--ak-mono); }
 .cms-order-name small { display: block; color: var(--ak-soft); font-size: 12.5px; }
 .cms-order-row .ak-btn { min-width: 44px; min-height: 44px; }
-.cms-last { margin: 0 0 14px; color: var(--ak-soft); font-size: 13.5px; }
+.cms-last { margin: 0 0 14px; padding: 10px 14px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); color: var(--ak-soft); font-size: 13.5px; }
 .cms-last b { color: var(--ak-text, inherit); font-weight: 600; }
 .cms-image-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .cms-image-acts .ak-hint, .cms-image-acts .ak-err-t { flex-basis: 100%; }
@@ -487,6 +494,7 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 @media (max-width: 720px) {
     .cms-places li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .cms-places li > span { white-space: normal; }
+    .cms-places li > .ak-badge, .cms-places li > .ak-btn { justify-self: start; }
     .cms-mark { flex-wrap: wrap; }
     .cms-order-row { grid-template-columns: 28px minmax(0, 1fr); }
     .cms-order-row .cms-acts { grid-column: 2; }

@@ -40,3 +40,13 @@ describe('the skin of the Painel on the shell of the kit', () => {
         expect(css).toMatch(/\.cms-feat-later b \{/)
     })
 })
+
+describe('the small differences of form of the new screens (UAT-338)', () => {
+    it('«Abrir →» is orange without underline, «Última publicação» is a card, the badges of a place keep the size of their text on the phone, the bar sample is a bar', () => {
+        expect(css).toMatch(/\.cms-area \.cms-lnk \{[^}]*color: var\(--ak-accent\); text-decoration: none/)
+        expect(css).toMatch(/\.cms-last \{[^}]*border: 1px solid var\(--ak-line\)/)
+        expect(css).toMatch(/\.cms-places li > \.ak-badge[^{]*\{ justify-self: start; \}/)
+        expect(css).not.toMatch(/\.cms-barsample li \{[^}]*border-radius: 999px/)
+        expect(css).toMatch(/\.cms-review \{/)
+    })
+})

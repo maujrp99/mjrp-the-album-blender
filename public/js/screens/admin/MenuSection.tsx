@@ -69,7 +69,7 @@ export function MenuOrder({ panel, identity }: { panel: Panel; identity: Identit
 
 /** Card 2, «Os nomes»: a stop is named by the name the code gave it: «Create», «Albums»… */
 export function MenuNames({ panel, identity, deps }: { panel: Panel; identity: Identity; deps: RowDeps }) {
-    const stops = identity.value.order.map((stop) => ({ key: STOP_KEY[stop], label: t('admin.menu.stop', { name: panel.stored?.sources.code.en[STOP_KEY[stop]] ?? stop }) }))
+    const stops = identity.value.order.map((stop) => ({ key: STOP_KEY[stop], label: panel.stored?.sources.code.pt?.[STOP_KEY[stop]] ?? panel.stored?.sources.code.en[STOP_KEY[stop]] ?? stop }))
     return <div data-block="menu-names"><NamedFields texts={stops} panel={panel} deps={deps} /></div>
 }
 

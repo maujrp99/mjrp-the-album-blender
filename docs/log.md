@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 23:04] step — UAT-338: the small differences of form of the new Painel screens
+
+Branch: fix/f100-painel-small-fixes
+
+Visão geral (Abrir laranja, Última publicação num cartão, Textos diz o estado e o selo fica junto), Identidade (lugares de mesmo nome distintos pela chave, selos do tamanho do texto no celular), Ícone e aba (um cartão por aba; aba em branco mostra o título real da página de entrada), Topo e menu (nomes em português, a prévia como barra), Texto em arquivo (revisão dentro de «Enviar», rótulo acima do texto). Testes: test/screens/admin/*.
+
 ## [2026-12-12 23:00] step — UAT-349 and UAT-350: the save's message sits fixed by the top bar, the page does not move
 
 Branch: fix/f100-painel-small-fixes

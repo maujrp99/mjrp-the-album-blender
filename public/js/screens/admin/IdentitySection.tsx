@@ -68,6 +68,8 @@ export function IdentityPlaces({ panel, locale, onOpen }: { panel: Panel; locale
     const [all, setAll] = useState(false)
     const places = useMemo(() => handWritten(panel.values, panel.saved, locale), [panel.values, panel.saved, locale])
     const shown = all ? places : places.slice(0, SHOWN)
+    // two places of one screen share its name: the key tells them apart (UAT-338)
+    const same = (screen: string) => places.filter((place) => place.screen === screen).length > 1
     const count = NAME_KEYS.length + places.length + CODE_PLACES.length
     return (
         <div data-block="name-places">
@@ -78,7 +80,7 @@ export function IdentityPlaces({ panel, locale, onOpen }: { panel: Panel; locale
                 ))}
                 {shown.map((place) => (
                     <li key={place.key} data-place={place.key} data-how="hand">
-                        <b>{t(`admin.screens.${place.screen}`)}</b><span>{place.text}</span><em className="ak-badge warn">{t('admin.identity.how.hand')}</em>
+                        <b>{t(`admin.screens.${place.screen}`)}{same(place.screen) ? ` · ${place.key}` : ''}</b><span>{place.text}</span><em className="ak-badge warn">{t('admin.identity.how.hand')}</em>
                         <button type="button" className="ak-btn sm" data-act="swap-name" disabled={!swappable(panel, place.key)} title={t('admin.identity.swap.hint')} onClick={() => swapName(panel, place.key)}>{t('admin.identity.swap')}</button>
                         <button type="button" className="cms-lnk" data-act="open-place" onClick={() => onOpen(place.screen)}>{t('admin.identity.openInTexts')}</button>
                     </li>
