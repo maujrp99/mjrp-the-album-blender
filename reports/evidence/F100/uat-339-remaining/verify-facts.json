@@ -1,0 +1,450 @@
+{
+  "chromium 1280 entry first visit, before the read": {
+    "title": "The Album Blender — para quem ouve álbuns inteiros",
+    "icon": "/assets/favicon-DVBstM4o.png",
+    "mark": "/assets/wordmark-Be3agGGp.jpg",
+    "bar": [
+      "start",
+      "albums",
+      "blend",
+      "playlists",
+      "inventory"
+    ],
+    "foot": [
+      "start",
+      "albums",
+      "blend",
+      "playlists",
+      "inventory"
+    ],
+    "waiting": true,
+    "logoVisibility": "hidden",
+    "flip": "flex",
+    "custom": null
+  },
+  "chromium 1280 entry first visit, after the read": {
+    "title": "Álbuns inteiros",
+    "icon": "data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "mark": "data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "bar": [
+      "inventory",
+      "start",
+      "albums",
+      "blend",
+      "playlists"
+    ],
+    "foot": [
+      "inventory",
+      "start",
+      "albums",
+      "blend",
+      "playlists"
+    ],
+    "waiting": false,
+    "logoVisibility": "visible",
+    "flip": "none",
+    "custom": "custom"
+  },
+  "chromium 1280 entry fill": {
+    "lit": [
+      0,
+      20,
+      10,
+      0,
+      0
+    ],
+    "per": 21,
+    "cur": "albums",
+    "on": [
+      "start",
+      "albums"
+    ]
+  },
+  "chromium 1280 entry second visit, read still going": {
+    "title": "Álbuns inteiros",
+    "icon": "data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "mark": "data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "bar": [
+      "inventory",
+      "start",
+      "albums",
+      "blend",
+      "playlists"
+    ],
+    "foot": [
+      "inventory",
+      "start",
+      "albums",
+      "blend",
+      "playlists"
+    ],
+    "waiting": false,
+    "logoVisibility": "visible",
+    "flip": "none",
+    "custom": "custom"
+  },
+  "chromium 1280 entry values ever seen": {
+    "titles": [
+      "Álbuns inteiros"
+    ],
+    "marks": [
+      "data:image/png;base64,iVBORw0KGgoAAAANSU"
+    ],
+    "icons": [
+      "data:image/png;base64,iVBORw0KGgoAAAANSU"
+    ],
+    "frames": 200
+  },
+  "chromium 390 entry first visit, before the read": {
+    "title": "The Album Blender — para quem ouve álbuns inteiros",
+    "icon": "/assets/favicon-DVBstM4o.png",
+    "mark": "/assets/wordmark-Be3agGGp.jpg",
+    "bar": [
+      "start",
+      "albums",
+      "blend",
+      "playlists",
+      "inventory"
+    ],
+    "foot": [
+      "start",
+      "albums",
+      "blend",
+      "playlists",
+      "inventory"
+    ],
+    "waiting": true,
+    "logoVisibility": "hidden",
+    "flip": "none",
+    "custom": null
+  },
+  "chromium 390 entry first visit, after the read": {
+    "title": "Álbuns inteiros",
+    "icon": "data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "mark": "data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "bar": [
+      "inventory",
+      "start",
+      "albums",
+      "blend",
+      "playlists"
+    ],
+    "foot": [
+      "inventory",
+      "start",
+      "albums",
+      "blend",
+      "playlists"
+    ],
+    "waiting": false,
+    "logoVisibility": "visible",
+    "flip": "none",
+    "custom": "custom"
+  },
+  "chromium 390 entry fill": {
+    "lit": [
+      0,
+      13,
+      7,
+      0,
+      0
+    ],
+    "per": 13,
+    "cur": "albums",
+    "on": [
+      "start",
+      "albums"
+    ]
+  },
+  "chromium 390 entry second visit, read still going": {
+    "title": "Álbuns inteiros",
+    "icon": "data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "mark": "data:image/png;base64,iVBORw0KGgoAAAANSU",
+    "bar": [
+      "inventory",
+      "start",
+      "albums",
+      "blend",
+      "playlists"
+    ],
+    "foot": [
+      "inventory",
+      "start",
+      "albums",
+      "blend",
+      "playlists"
+    ],
+    "waiting": false,
+    "logoVisibility": "visible",
+    "flip": "none",
+    "custom": "custom"
+  },
+  "chromium 390 entry values ever seen": {
+    "titles": [
+      "Álbuns inteiros"
+    ],
+    "marks": [
+      "data:image/png;base64,iVBORw0KGgoAAAANSU"
+    ],
+    "icons": [
+      "data:image/png;base64,iVBORw0KGgoAAAANSU"
+    ],
+    "frames": 201
+  },
+  "chromium 1280 texts": {
+    "cards": [
+      "1 Achar um texto",
+      "2 Os textos"
+    ],
+    "index": [
+      "Achar um texto",
+      "Os textos"
+    ],
+    "heading": "Nesta telaAchar um textoOs textos"
+  },
+  "chromium 1280 crate": {
+    "cards": [
+      "1 Lado A",
+      "2 Lado B",
+      "3 Adicionar um álbum"
+    ],
+    "index": [
+      "Lado A",
+      "Lado B",
+      "Adicionar um álbum"
+    ],
+    "heading": "Nesta telaLado ALado BAdicionar um álbum"
+  },
+  "chromium 1280 recipes": {
+    "cards": [
+      "1 As receitas",
+      "2 Nova receita"
+    ],
+    "index": [
+      "As receitas",
+      "Nova receita"
+    ],
+    "heading": "Nesta telaAs receitasNova receita"
+  },
+  "chromium 1280 recipes builder": {
+    "index": 0,
+    "cards": 0
+  },
+  "chromium 1280 menu names": {
+    "fields": [
+      "shell.nav.start",
+      "shell.phone.tabStart",
+      "shell.nav.albums",
+      "shell.phone.tabAlbums",
+      "shell.nav.blend",
+      "shell.phone.tabBlend",
+      "shell.nav.playlists",
+      "shell.phone.tabPlaylists",
+      "shell.nav.inventory",
+      "shell.phone.tabInventory"
+    ],
+    "labels": [
+      "Criar · no computador",
+      "Criar · no celular",
+      "Álbuns · no computador",
+      "Álbuns · no celular",
+      "Mistura · no computador",
+      "Mistura · no celular",
+      "Playlists · no computador",
+      "Playlists · no celular",
+      "Acervo · no computador",
+      "Acervo · no celular"
+    ],
+    "bars": [
+      "desk/en",
+      "desk/pt",
+      "phone/en",
+      "phone/pt"
+    ]
+  },
+  "chromium 1280 menu preview": {
+    "desk": [
+      "Criar",
+      "Álbuns",
+      "O Menu de Mistura",
+      "Playlists",
+      "Acervo"
+    ],
+    "phone": [
+      "Criar",
+      "Álbuns",
+      "Mistura",
+      "Playlists",
+      "Acervo"
+    ]
+  },
+  "chromium 1280 nav": [
+    {
+      "text": "Visão geral",
+      "disabled": null
+    },
+    {
+      "text": "Texto em arquivo (.md)",
+      "disabled": null
+    },
+    {
+      "text": "Identidade e marca",
+      "disabled": null
+    },
+    {
+      "text": "Ícone e aba",
+      "disabled": null
+    },
+    {
+      "text": "Topo e menu",
+      "disabled": null
+    },
+    {
+      "text": "Textos12",
+      "disabled": null
+    },
+    {
+      "text": "Caixa",
+      "disabled": null
+    },
+    {
+      "text": "Receitas da Mistura",
+      "disabled": null
+    },
+    {
+      "text": "Funções",
+      "disabled": null
+    }
+  ],
+  "chromium 390 texts": {
+    "cards": [
+      "1 Achar um texto",
+      "2 Os textos"
+    ],
+    "index": [
+      "Achar um texto",
+      "Os textos"
+    ],
+    "heading": "Nesta telaAchar um textoOs textos"
+  },
+  "chromium 390 crate": {
+    "cards": [
+      "1 Lado A",
+      "2 Lado B",
+      "3 Adicionar um álbum"
+    ],
+    "index": [
+      "Lado A",
+      "Lado B",
+      "Adicionar um álbum"
+    ],
+    "heading": "Nesta telaLado ALado BAdicionar um álbum"
+  },
+  "chromium 390 recipes": {
+    "cards": [
+      "1 As receitas",
+      "2 Nova receita"
+    ],
+    "index": [
+      "As receitas",
+      "Nova receita"
+    ],
+    "heading": "Nesta telaAs receitasNova receita"
+  },
+  "chromium 390 recipes builder": {
+    "index": 0,
+    "cards": 0
+  },
+  "chromium 390 menu names": {
+    "fields": [
+      "shell.nav.start",
+      "shell.phone.tabStart",
+      "shell.nav.albums",
+      "shell.phone.tabAlbums",
+      "shell.nav.blend",
+      "shell.phone.tabBlend",
+      "shell.nav.playlists",
+      "shell.phone.tabPlaylists",
+      "shell.nav.inventory",
+      "shell.phone.tabInventory"
+    ],
+    "labels": [
+      "Criar · no computador",
+      "Criar · no celular",
+      "Álbuns · no computador",
+      "Álbuns · no celular",
+      "Mistura · no computador",
+      "Mistura · no celular",
+      "Playlists · no computador",
+      "Playlists · no celular",
+      "Acervo · no computador",
+      "Acervo · no celular"
+    ],
+    "bars": [
+      "desk/en",
+      "desk/pt",
+      "phone/en",
+      "phone/pt"
+    ]
+  },
+  "chromium 390 menu preview": {
+    "desk": [
+      "Criar",
+      "Álbuns",
+      "O Menu de Mistura",
+      "Playlists",
+      "Acervo"
+    ],
+    "phone": [
+      "Criar",
+      "Álbuns",
+      "Mistura",
+      "Playlists",
+      "Acervo"
+    ]
+  },
+  "chromium 390 nav": [
+    {
+      "text": "Visão geral",
+      "disabled": null
+    },
+    {
+      "text": "Texto em arquivo (.md)",
+      "disabled": null
+    },
+    {
+      "text": "Identidade e marca",
+      "disabled": null
+    },
+    {
+      "text": "Ícone e aba",
+      "disabled": null
+    },
+    {
+      "text": "Topo e menu",
+      "disabled": null
+    },
+    {
+      "text": "Textos12",
+      "disabled": null
+    },
+    {
+      "text": "Caixa",
+      "disabled": null
+    },
+    {
+      "text": "Receitas da Mistura",
+      "disabled": null
+    },
+    {
+      "text": "Funções",
+      "disabled": null
+    }
+  ],
+  "chromium 1280 app bar blend": [
+    "The Blending Menu"
+  ],
+  "chromium 390 app bar blend": [
+    "Mix"
+  ]
+}

@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-13 09:43] step — F100 UAT-339: fixed (the four remaining parts); UAT-193 closed by MJRP
+
+Branch: fix/f100-uat-339-remaining
+
+UAT-339 set to fixed with the five commits and the tests; the proof in a real browser is reports/evidence/F100/uat-339-remaining/ (verify.mjs, verify-proof.txt: 41 of 41, chromium 1280 and 390, the network held, no production Firebase, no Apple or Spotify). UAT-193 closed on the word of MJRP (2026-12-13): Edit Series already uses the one album picker and shows «Saving…». Open for the owner: the dead keys shell.series.* and shell.drawer.* are still in the dictionary; the weight margin of the publication budget was already below 150 B on main (50 B) and is 18 B here.
+
 ## [2026-12-13 09:43] step — F100 UAT-339: the entry page's order lives in its own module, and the desktop names reuse the legacy keys shell.nav.*
 
 Branch: fix/f100-uat-339-remaining
