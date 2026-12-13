@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-13 10:52] step — a prova de navegador da UAT-343 entra no ramo
+Branch: fix/f99-uat-343-suggested-names
+
+- As capturas e o `browser-proof.txt` da prova Playwright (41 de 43; as 2 falhas são da tela de receitas, fora deste conserto) em `reports/evidence/F99/uat343/`.
+
 ## [2026-12-13 10:42] decision — F99 passa à via rápida: o MJRP é o juiz da tela
 Branch: fix/f99-uat-343-suggested-names
 
