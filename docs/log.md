@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 22:59] step — UAT-345 and UAT-346: green «on in production», dashed box for the candidates
+
+Branch: fix/f100-painel-small-fixes
+
+A etiqueta de estado ganha cor por `data-switch-tag` (verde ligada, cinza desligada); a linha das candidatas vira caixa de borda tracejada com o título em negrito. Testes: test/screens/admin/shellSkin.test.ts, test/screens/admin/SwitchesSection.test.tsx.
+
 ## [2026-12-12 22:58] step — UAT-344: the command of the round of «Update values» moves behind the Discogs switch
 
 Branch: fix/f100-painel-small-fixes

@@ -116,3 +116,12 @@ describe('the switches as the Painel reads them', () => {
         expect(switchesOf({ exists: true, data: { rev: 4, switches: { portugueseForAll: true, madeUp: true } } })).toEqual({ states: { discogsValues: 'off', usageMeasurement: 'on', portugueseForAll: 'on' }, rev: 4 })
     })
 })
+
+describe('the candidates line (UAT-346)', () => {
+    it('has the title in bold, apart from the list of candidates', async () => {
+        const { app } = await show()
+        const later = app.querySelector('.cms-feat-later') as HTMLElement
+        expect(later.querySelector('b')?.textContent).toBe('Candidates for a switch later')
+        expect(later.textContent).toContain(': ')
+    })
+})

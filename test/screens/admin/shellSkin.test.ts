@@ -32,4 +32,11 @@ describe('the skin of the Painel on the shell of the kit', () => {
     it('the keys of the save sit in the top bar, not stuck to the content (UAT-331)', () => {
         expect(css).toMatch(/\.cms \.ak-top > \.cms-bar \{ position: static;/)
     })
+
+    it('«on in production» is green and «off in production» grey (UAT-345); the candidates are a dashed box with a bold title (UAT-346)', () => {
+        expect(css).toMatch(/\.cms-feat h3 \[data-switch-tag="on"\] \{[^}]*var\(--ak-ok-soft\)[^}]*var\(--ak-ok\)/)
+        expect(css).toMatch(/\.cms-feat h3 \[data-switch-tag="off"\] \{[^}]*var\(--ak-soft\)/)
+        expect(css).toMatch(/\.cms-feat-later \{[^}]*border: 1px dashed/)
+        expect(css).toMatch(/\.cms-feat-later b \{/)
+    })
 })
