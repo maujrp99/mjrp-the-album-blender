@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 23:19] step — UAT-339: the drag handle of the menu order; the blank entry title kept light; evidence of the small fixes
+
+Branch: fix/f100-painel-small-fixes
+
+Das cinco partes: entra a alça de arrastar da ordem do menu (as linhas se arrastam e se soltam sobre outra) e «Funções · depois» já não existe (a F93 entregou a seção; o menu a leva à tela). Ficam de fora, com a razão, o menu da página de entrada pela ordem salva, os cartões numerados de Textos, Caixa e Receitas, o instante antes dos textos publicados e os nomes de computador e celular separados. A aba em branco da página de entrada mostra o título dela sem importar o dicionário da página (peso). Evidência: reports/evidence/F100/uat-small-fixes/.
+
 ## [2026-12-12 23:04] step — UAT-338: the small differences of form of the new Painel screens
 
 Branch: fix/f100-painel-small-fixes

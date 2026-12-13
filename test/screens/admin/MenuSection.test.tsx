@@ -5,7 +5,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest'
 import { PanelShell, type PanelProps } from '../../../public/js/screens/admin/PanelShell'
-import { STOP_KEY, STOP_KEYS, moved } from '../../../public/js/screens/admin/MenuSection'
+import { STOP_KEY, STOP_KEYS, moved, takenTo } from '../../../public/js/screens/admin/MenuSection'
 import { PHONE_TABS, tabsIn } from '../../../public/js/shell/phoneTabs'
 import { STOPS } from '../../../shared/content/identity.js'
 import { renderScreen, type RenderedScreen } from '../../support/renderScreen'
@@ -46,6 +46,16 @@ describe('the order of the stops (F100, REQ-05)', () => {
         expect(moved(STOPS, 'albums', 1)).toEqual(['home', 'blend', 'albums', 'playlists', 'inventory'])
         expect(moved(STOPS, 'home', -1)).toEqual([...STOPS])
         expect(moved(STOPS, 'inventory', 1)).toEqual([...STOPS])
+    })
+
+    it('a stop dragged to the place of another takes it, and the rows have the handle to drag (UAT-339)', async () => {
+        expect(takenTo(STOPS, 'inventory', 'albums')).toEqual(['home', 'inventory', 'albums', 'blend', 'playlists'])
+        expect(takenTo(STOPS, 'home', 'playlists')).toEqual(['albums', 'blend', 'playlists', 'home', 'inventory'])
+        expect(takenTo(STOPS, 'blend', 'blend')).toEqual([...STOPS])
+        const { app } = await show()
+        const rows = [...app.querySelectorAll('.cms-order-row')]
+        expect(rows).toHaveLength(5)
+        for (const row of rows) { expect(row.getAttribute('draggable')).toBe('true'); expect(row.querySelector('[data-act="stop-grip"]')).not.toBeNull() }
     })
 
     it('shows the order that is live, each stop with its place and its name in Portuguese and English, ↑ off at the top and ↓ off at the foot', async () => {

@@ -97,3 +97,12 @@ describe('«Ícone e aba» (F100, REQ-03)', () => {
         expect([...app.querySelectorAll('[data-when]')].map((line) => line.getAttribute('data-when'))).toEqual(['title', 'icon', 'others'])
     })
 })
+
+describe('the title a blank entry tab shows (UAT-338)', () => {
+    it('is the title of the entry page itself, in both languages', async () => {
+        const { COPY } = await import('../../../public/splash/copy.js')
+        const { sample } = await show()
+        expect(sample('entry', 'pt')).toBe(COPY.pt['meta.title'])
+        expect(sample('entry', 'en')).toBe(COPY.en['meta.title'])
+    })
+})

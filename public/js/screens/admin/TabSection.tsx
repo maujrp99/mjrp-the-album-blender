@@ -7,7 +7,6 @@
  */
 import { textOf } from '../../ui/admin-kit/index'
 import { t } from '../../i18n/t.js'
-import { t as entryText } from '../../../splash/copy.js'
 import siteIconUrl from '../../../favicon.png'
 import { NamedFields } from './NamedFields'
 import type { ReactNode } from 'react'
@@ -60,8 +59,9 @@ function Band({ id, children }: { id: 'app' | 'entry' | 'panel'; children: React
     return <section className="cms-band" data-band={id} aria-label={t(`admin.tab.band.${id}`)}>{children}</section>
 }
 
-/** The title a blank entry title leaves on the tab: the entry page's own (the page's dictionary, not a sentence about it). */
-const entryPageTitle = (locale: Locale): string => entryText('meta.title', locale)
+/** The title a blank entry title leaves on the tab: the entry page's own (a copy of `meta.title` of public/splash/copy.js, kept equal by test/screens/admin/TabSection.test.tsx: importing the whole dictionary of that page would weigh the site). */
+const ENTRY_PAGE_TITLE: Record<Locale, string> = { en: 'The Album Blender — for people who listen to whole albums', pt: 'The Album Blender — para quem ouve álbuns inteiros' }
+const entryPageTitle = (locale: Locale): string => ENTRY_PAGE_TITLE[locale]
 
 /** Cards 1 to 3, one per tab (the app, the entry page, this Painel), each with its title and its sample; the first holds the screen's save keys. */
 export function TabCard({ which, panel, identity, deps }: { which: 'app' | 'entry' | 'panel'; panel: Panel; identity: Identity; deps: RowDeps }) {

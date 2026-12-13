@@ -476,8 +476,10 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 }
 /* «Topo e menu» (F100, TOP-02): the order of the stops: the place, the name in the two languages, ↑ ↓; a stop out of its saved place is marked. */
 .cms-order { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.cms-order-row { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-order-row { display: grid; grid-template-columns: 16px 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
 .cms-order-row.moved { border-color: var(--ak-accent); background: var(--ak-accent-soft); }
+.cms-order-grip { color: var(--ak-soft); cursor: grab; user-select: none; text-align: center; }
+.cms-order-grip::before { content: "⠿"; }
 .cms-order-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ak-panel-2); font: 600 12px var(--ak-mono); }
 .cms-order-name small { display: block; color: var(--ak-soft); font-size: 12.5px; }
 .cms-order-row .ak-btn { min-width: 44px; min-height: 44px; }
@@ -496,8 +498,8 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
     .cms-places li > span { white-space: normal; }
     .cms-places li > .ak-badge, .cms-places li > .ak-btn { justify-self: start; }
     .cms-mark { flex-wrap: wrap; }
-    .cms-order-row { grid-template-columns: 28px minmax(0, 1fr); }
-    .cms-order-row .cms-acts { grid-column: 2; }
+    .cms-order-row { grid-template-columns: 16px 28px minmax(0, 1fr); }
+    .cms-order-row .cms-acts { grid-column: 3; }
 }
 /* «Funções» (F93; the approved prototype, «Funções (liga e desliga)»): one card per switch, the switch at the right,
    the second lock and the question under the two. */
@@ -773,5 +775,9 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms .ak-top { position: sticky; }
 .cms .ak-top > .cms-said { position: absolute; top: 100%; left: 0; right: 0; z-index: 4; display: grid; padding: 8px 16px; max-height: 60vh; overflow-y: auto; pointer-events: none; }
 .cms .ak-top > .cms-said > .cms-msg { pointer-events: auto; border: 1px solid var(--ak-line); box-shadow: 0 6px 18px rgb(0 0 0 / .18); animation: cms-said-in .25s ease-out; }
+.cms .ak-top > .cms-said > .cms-msg { background-color: var(--ak-panel); }
+.cms .ak-top > .cms-said > .cms-msg.ok { background-image: linear-gradient(var(--ak-ok-soft), var(--ak-ok-soft)); }
+.cms .ak-top > .cms-said > .cms-msg.fail { background-image: linear-gradient(var(--ak-err-soft), var(--ak-err-soft)); }
+.cms .ak-top > .cms-said > .cms-msg:not(.ok):not(.fail) { background-color: var(--ak-panel-2); }
 @keyframes cms-said-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cms .ak-top > .cms-said > .cms-msg { animation: none; } }
