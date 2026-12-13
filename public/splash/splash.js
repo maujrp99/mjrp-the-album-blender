@@ -22,13 +22,13 @@
 import { VIEWS, PAGE_VIEW, recordAt } from './framing.js'
 import { t } from './copy.js'
 import { chooseLanguage, readStoredLanguage, storeLanguage, pageStorage, applyLanguage } from './lang.js'
-import { startMenuBar, applyAccount, threadBarStyle } from './menu.js'
+import { startMenuBar, applyAccount, applyMenuOrder, threadBarStyle } from './menu.js'
 import { hasAccount } from './gate.js'
 import { startAmbient } from './ambient.js'
 import { startShelf } from './shelf.js'
 import { applyDoor } from './visitorDoor.js'
 import { startPublishedCrate, shelfItemOf, readsPublishedCrate } from './publishedCrate.js'
-import { applyIdentity, startPublishedIdentity } from './publishedIdentity.js'
+import { applyIdentity, seedIdentity, startPublishedIdentity } from './publishedIdentity.js'
 
 export { threadBarStyle }
 
@@ -417,11 +417,16 @@ export function startSplash(win) {
     // the page writes its own title at each change of language; the title the owner published (F100) comes back over it
     const language = languageControl(win, (next) => { lang = next; view.caption(phone ? 'a1' : page.state.track); applyIdentity(D, page.identity, lang) })
     lang = language.current()
+    // what an earlier visit kept of the owner's identity goes on the page now, before the read answers: no flash of the file's own (UAT-339)
+    const seed = seedIdentity(win, () => lang)
+    page.identity = seed.identity
     const onScroll = watchTracks(win, page, scene, view)
     win.addEventListener('scroll', () => { onScroll(); wake() }, { passive: true })
     win.addEventListener('resize', onScroll)
     view.layoutCss('a1'); view.caption('a1'); onScroll(); wake()
     language.start()
+    applyIdentity(D, page.identity, lang)
+    applyMenuOrder(D, page.identity?.order)
 
     const bar = startMenuBar(win)
     startAmbient(win)
@@ -441,7 +446,10 @@ export function startSplash(win) {
     const waits = readsPublishedCrate(win, crate.imgs)
     // the title of the tab, the icon and the mark the owner published (F100), after the load too; a page that does not ask the database
     // for the crate (the fictional albums, a browser with no fetch) does not ask for this either
-    if (waits) startPublishedIdentity(win, () => lang).then((identity) => { page.identity = identity; if (identity && bar) bar.reorder(win, identity.order) }, () => {})
+    if (waits) {
+        startPublishedIdentity(win, () => lang, (identity) => { page.identity = identity; if (bar) bar.reorder(win, identity.order) })
+            .then(seed.release, seed.release)
+    } else seed.release()
     page.published = startPublishedCrate(win, crate, (next) => swapCrate(win, page, crate, view, () => lang, next)).catch(() => 'failed')
     // the crate, its caption and the phone's row show once (UAT-358): when the read has ended, or at the ceiling; at once when nothing is read
     const show = () => H.classList.add('crate-ready')

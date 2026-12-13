@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-13 09:18] step — F100 UAT-339 part 3: the entry page no longer flashes the file's title, icon, mark and menu order
+
+Branch: fix/f100-uat-339-remaining
+
+The page keeps what the last read of the published identity found (albumblender:entry-identity; the app's copy is the second place) and puts it on the page when the script starts, before the read answers (public/splash/publishedIdentity.js seedIdentity, copyOfIdentity, keepIdentity; splash.js). The read starts at once, not after the load, and only corrects. A first visit with no copy holds only the mark (html.ident-wait, 900 ms at most; no inline script, the page is never hidden). An image the owner took back returns to the file's own. Residual: on a first visit the tab's title and icon are the file's until the read answers. Tests: test/splash/publishedIdentity.test.js › no flash of the file's own identity.
+
 ## [2026-12-13 09:16] step — F100 UAT-339 part 1: the entry page's menu follows the order saved in Topo e menu
 
 Branch: fix/f100-uat-339-remaining
