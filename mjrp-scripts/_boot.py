@@ -1,4 +1,4 @@
-# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 _boot.py - the one place that puts the scripts' folder on `sys.path` (F73 R17, audit 2026-10-25).
 

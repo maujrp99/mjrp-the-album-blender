@@ -7,7 +7,7 @@ status: vivo
 atualizado: 2026-10-25
 fontes: [pragmatic-programmer, clean-code, clean-architecture, refactoring]
 ---
-<!-- kernel do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- kernel do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · cópia derivada: não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 
 ## Definition
 O **cânone** é o corpo de referência que fundamenta os princípios de engenharia do MJRP: *The

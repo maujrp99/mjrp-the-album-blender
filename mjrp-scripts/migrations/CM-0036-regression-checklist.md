@@ -4,7 +4,7 @@ item: regression-checklist
 from: 0
 to: 1
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0036 · regression-checklist@0 → regression-checklist@1
 
 ## Por que

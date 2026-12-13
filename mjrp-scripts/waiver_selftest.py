@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 waiver_selftest.py - the MJRP's waiver (F385, CC-ADR-0070), gate by gate: no waiver refuses as before; a valid one passes once and is
 logged; expired, spent, of another gate, of another command, of another HEAD, or with a signature that does not check, refuses.
@@ -436,6 +436,92 @@ def _raises(fn):
     return False
 
 
+def _reset_watcher_state():
+    for d in ("pending", "presented", "declined", "granted", "notes", "expired"):
+        for path in list((waiver.home() / d).glob("*.json")) if (waiver.home() / d).is_dir() else []:
+            path.unlink()
+    (waiver.home() / "dialogs.json").unlink(missing_ok=True)
+
+
+def uat731_cases(ok_sign, no_sign, shown):
+    """UAT-731: six dialogs he SIGNED in an hour spent the cap, and the seventh request waited in silence while he was at the Mac."""
+    _reset_watcher_state()
+    t = 30_000_000
+    shown.clear()
+    for i in range(waiver.MAX_DIALOGS_PER_HOUR):
+        waiver.request(["deletion"], "x", command=f"echo s{i}", now=t + i * 10)
+        waiver.watch_once(sign=ok_sign, now=t + i * 10 + 1)
+    push = waiver.request(["human-valves"], "o push", command="git push origin main", now=t + 100)
+    shown.clear()
+    done = waiver.watch_once(sign=ok_sign, now=t + 101)
+    check("UAT-731: os diálogos que ele assinou não gastam o teto da hora: o pedido seguinte abre o diálogo",
+          done == [push["id"]] and len(shown) == 1)
+
+    # the cap still holds the dialogs he did not sign, and now says so: in the log, in a note, in `wait`
+    _reset_watcher_state()
+    for i in range(waiver.MAX_DIALOGS_PER_HOUR):
+        waiver.request(["deletion"], "x", command=f"echo n{i}", now=t + i * 10)
+        waiver.watch_once(sign=no_sign, now=t + i * 10 + 1)
+    held = waiver.request(["human-valves"], "o push", command="git push origin main", now=t + 2000)
+    heard = []
+    shown.clear()
+    done = waiver.watch_once(sign=ok_sign, now=t + 2001, say=lambda rid, kind, text: heard.append((rid, kind, text)))
+    check("UAT-731: os recusados ainda enchem o teto", done == [] and not shown)
+    check("UAT-731: o pedido visto vai ao log", any(r == held["id"] and k == "seen" for r, k, _ in heard))
+    check("UAT-731: o pedido em espera pelo teto vai ao log com a hora em que abre",
+          any(r == held["id"] and k == "held" and "abre às" in x for r, k, x in heard))
+    state, detail = waiver.wait(held["id"], 0, now=t + 2002)
+    check("UAT-731: o wait mostra ao agente por que o diálogo não abriu", state == "aberto" and "teto" in detail)
+    err = io.StringIO()
+    say = waiver.deduped_say()
+    with contextlib.redirect_stderr(err):
+        waiver.watch_once(sign=ok_sign, now=t + 2003, say=say)
+        waiver.watch_once(sign=ok_sign, now=t + 2005, say=say)
+    lines = [ln for ln in err.getvalue().splitlines() if "em espera" in ln]
+    check("UAT-731: a linha do log tem data e hora e não se repete a cada volta do laço",
+          len(lines) == 1 and lines[0].startswith("[20") and held["id"] in lines[0])
+    shown.clear()
+    waiver.watch_once(sign=ok_sign, now=t + 3700)
+    check("UAT-731: aberto o diálogo, a nota de espera sai", not waiver.note_of(held["id"]) and len(shown) == 1)
+
+    # a refusal and a Mac failure with the iPhone's card open are logged; the failure reaches `wait`
+    _reset_watcher_state()
+    r = waiver.request(["human-valves"], "x", command="echo recusa", now=t + 4000)
+    heard.clear()
+    waiver.watch_once(sign=no_sign, now=t + 4001, say=lambda rid, kind, text: heard.append((rid, kind, text)))
+    check("UAT-731: a recusa no Mac vai ao log", any(rr == r["id"] and k == "declined" for rr, k, _ in heard))
+    orig_remote = waiver.remote_state
+    waiver.remote_state = lambda _rid: "open"
+    try:
+        f = waiver.request(["human-valves"], "x", command="echo falha", now=t + 4010)
+        heard.clear()
+        waiver.watch_once(sign=lambda _r, _d: (3, "a tela está bloqueada"), now=t + 4011,
+                          say=lambda rid, kind, text: heard.append((rid, kind, text)))
+    finally:
+        waiver.remote_state = orig_remote
+    check("UAT-731: a falha do diálogo do Mac vai ao log com o motivo",
+          any(rr == f["id"] and k == "mac_failed" and "tela está bloqueada" in x for rr, k, x in heard))
+    state, detail = waiver.request_state(f["id"], t + 4012)
+    check("UAT-731: o wait mostra a falha do diálogo do Mac", state == "aberto" and "tela está bloqueada" in detail)
+
+    # no watcher: `wait` says so instead of an empty «aberto»
+    _reset_watcher_state()
+    (waiver.home() / "watcher.heartbeat").unlink(missing_ok=True)
+    lone = waiver.request(["human-valves"], "x", command="echo sozinho", now=t + 5000)
+    check("UAT-731: sem vigia, o wait diz que o diálogo não abre sozinho",
+          "vigia do Mac não está de pé" in waiver.request_state(lone["id"], t + 5001)[1])
+
+    # the request never promises «em poucos segundos» when the cap holds the dialog
+    _reset_watcher_state()
+    real_now = int(waiver.time.time())
+    waiver._write_json(waiver.home() / "dialogs.json", {"shown": [real_now - 60] * waiver.MAX_DIALOGS_PER_HOUR})
+    waiver.beat(now=real_now)
+    out = _request_output("echo teto cheio")
+    check("UAT-731: com o teto cheio, o request diz a hora em que o diálogo abre",
+          "abre às" in out and "poucos segundos" not in out)
+    _reset_watcher_state()
+
+
 def _request_output(command):
     out = io.StringIO()
     with contextlib.redirect_stdout(out):
@@ -515,7 +601,9 @@ def main():
         ("human_valves_guard", "human-valves", {"tool_name": "Bash", "tool_input": {"command": "git push origin main"}}),
         ("catalog_marks_guard", "catalog-marks", {"tool_name": "Bash", "cwd": str(tmp),
                                                   "tool_input": {"command": "curl -X POST http://127.0.0.1:2181/acceptances"}}),
-        ("deletion_guard", "deletion", {"tool_name": "Bash", "cwd": str(HERE.parent), "tool_input": {"command": "rm -rf docs"}}),
+        # F414: the target is the account's home (class 1 wherever the suite runs), never `docs` of this copy: the train runs the selftests in
+        # a worktree under $TMPDIR, where `docs` is derived and the guard rightly lets it go. The hook only judges; nothing is removed.
+        ("deletion_guard", "deletion", {"tool_name": "Bash", "cwd": str(HERE.parent), "tool_input": {"command": f"rm -rf {Path.home()}"}}),
         ("machine_load_guard", "machine-load", None),
         ("state_first_guard", "state-first", None),
         ("archive_guard", "archive", None),
@@ -768,6 +856,8 @@ def main():
     waiver.watch()
     waiver.own_stamp = orig_stamp
     check("UAT-660: o vigia sai sozinho quando o arquivo muda (o launchd reabre)", len(calls) >= 2 and not exited)
+
+    uat731_cases(ok_sign, no_sign, shown)
 
     passkey_cases(tmp)
 

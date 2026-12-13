@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 session_close.py - the close of a page session, in the harness and in every child (F206, S-218).
 
@@ -26,7 +26,7 @@ A page session works in a linked worktree and declares it is done with its closi
                      `--apply`, each one torn down through `_safe.discard`; the others stay, with the reason (F120, F123, F207).
   pending            the marks of sessions that did not archive themselves.
   upkeep             the merged features still open and the delivered sessions with no closing entry (F290), as the orchestrator sees them.
-  post-merge         the `post-merge` hook: the features the merge touched that are still open after it (F290; a child has no train).
+  post-merge         the `post-merge` hook: the features the merge touched that are still open after it (F290; a child has no train), then the merged, clean worktrees are torn down (F415).
 
 Nothing is deleted outside `_safe`. Comments and docstrings are English; what the human reads is Portuguese.
 """
@@ -856,6 +856,22 @@ def post_merge_lines(root):
              "(passo retroativo, tasks marcadas, spec em `Done`):"] + [f"  - {x}" for x in found]) if found else []
 
 
+def post_merge_cleanup_lines(root):
+    """F415 (UAT-732): the end of a delivery in a child, which has no merge train: when a merge lands on the trunk, the merged, clean worktrees are
+    torn down by the same `clean_worktrees` the harness's train runs. What is not derived stays, with the reason (`clean-worktrees` lists it).
+    Never raises: the merge is already made."""
+    try:
+        trunk = next((b for b in ("main", "master") if _git.run(root, "rev-parse", "--verify", "-q", f"refs/heads/{b}").code == 0), None)
+        if trunk is None or _git.run(root, "symbolic-ref", "--short", "-q", "HEAD").out.strip() != trunk:
+            return []
+        lines, failures = clean_worktrees(cwd=root, apply=True)
+    except Exception as e:                                     # noqa: BLE001 - a hook never fails the merge
+        return [f"session_close: a limpeza dos worktrees mesclados não rodou ({type(e).__name__}: {e}); rode `session_close.py clean-worktrees --apply`"]
+    gone = [x for x in lines if x.startswith("saiu") or x.startswith("FALHOU")]
+    return ([f"session_close: limpeza dos worktrees mesclados no fim da entrega ({failures} falhou(aram))" if failures
+             else "session_close: limpeza dos worktrees mesclados no fim da entrega"] + [f"  {x}" for x in gone]) if gone else []
+
+
 def upkeep_lines(root, spared=None):
     """What the orchestrator still owes, as lines (state read from git each time): the merged features short of `Done` or with open tasks,
     and the page sessions that delivered and stopped with no closing entry. Empty when there is nothing."""
@@ -1086,7 +1102,7 @@ def main(argv=None):
             lines = upkeep_lines(root)
             print("\n".join(lines) if lines else "session_close: nada em aberto na manutenção das sessões")
         else:
-            for x in post_merge_lines(root):
+            for x in post_merge_lines(root) + post_merge_cleanup_lines(root):
                 print(x)
         return 0
     if a.cmd == "clean-worktrees":

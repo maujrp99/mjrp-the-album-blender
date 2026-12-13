@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """machine_load.py - the heavy-suite queue: one battery per PROJECT, a ceiling of N on the machine (F293, F407; orchestrator rules 37 and 44).
 
 Incident (2026-11-18): more than 40 doctors ran together, the load went past 50 and the machine stopped answering. F293 answered with ONE

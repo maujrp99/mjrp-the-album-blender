@@ -4,7 +4,7 @@ item: process-sensors
 from: 18
 to: 19
 ---
-<!-- cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
+<!-- cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel` -->
 # CM-0176 · process-sensors@18 → process-sensors@19
 
 ## Por que

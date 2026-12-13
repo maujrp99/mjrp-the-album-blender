@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
   "_about": "The single declaration of structure by nature (ADR-0014). Vendored to every project with the kernel; structure_check.py, the doctor (W9), the pre-commit and the PreToolUse hook all read THIS file. Edit here, in the harness, never in a copy.",
   "version": "2026-10-09",
   "rule_of_thumb": "agente precisa ler para saber o que é verdade → docs/ · resultado de olhar o projeto → reports/ · ainda sendo decidido ou mostrado → design/ · não é texto para gente → data/",
@@ -365,6 +365,47 @@
         "glob": "**/web/dist/",
         "owner": "npm run build (the screen's check, test:server and visual build first) and merge_train.py dist-resolve",
         "why": "the Control Center's built screen, not versioned since F57 (CC-ADR-0027 § 1): rebuilt from web/src; a file git still tracks there (a branch older than F57) is class 2"
+      },
+      {
+        "glob": "**/web/dist-cloud/",
+        "owner": "npm run build (the cloud build of a child's web app)",
+        "why": "the cloud build output, not versioned: rebuilt from web/src (F415, UAT-732); a file git tracks there is class 2"
+      },
+      {
+        "glob": "**/.firebase/hosting.*.cache",
+        "owner": "firebase deploy / firebase hosting",
+        "why": "the Firebase CLI's upload cache of the last hosting deploy, drawn again by the next deploy (F415, UAT-732)"
+      },
+      {
+        "glob": "**/*-debug.log",
+        "owner": "the Firebase CLI, npm and the build tools (firebase-debug.log, npm-debug.log)",
+        "why": "the debug log of the last run of a tool, rewritten by the next one (F415, UAT-732)"
+      },
+      {
+        "glob": "**/.eslintcache",
+        "owner": "eslint --cache",
+        "why": "the linter's own cache, rebuilt on the next run (F415)"
+      },
+      {
+        "glob": "**/.vite/",
+        "owner": "vite",
+        "why": "the bundler's own cache, rebuilt on the next run (F415)"
+      },
+      {
+        "glob": "**/.turbo/",
+        "owner": "turbo",
+        "why": "the build tool's own cache, rebuilt on the next run (F415)"
+      },
+      {
+        "glob": "**/.parcel-cache/",
+        "owner": "parcel",
+        "why": "the bundler's own cache, rebuilt on the next run (F415)"
+      },
+      {
+        "glob": "**/.env*.local",
+        "same_as_main": true,
+        "owner": "the dev who copies the main checkout's local config into a worktree to run the app there",
+        "why": "derived ONLY while the file is byte-identical to the same file in the main checkout (the main keeps the original); any difference is the MJRP's data, class 1 (F415, UAT-732)"
       }
     ],
     "global": [

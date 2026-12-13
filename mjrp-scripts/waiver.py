@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
+# cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode `new_project.py --refresh-kernel`
 """
 waiver.py - the MJRP's waiver (F385, CC-ADR-0070): his order to break a rule, proven by his Touch ID, lets ONE action through ONE gate.
 
@@ -624,6 +624,10 @@ def prune(now=None):
                 if sub == "pending" and rec.get("id") and not any((home() / d / path.name).exists() for d in ("expired", "declined", "granted")):
                     _write_json(home() / "expired" / path.name, dict(rec, closed=now_text(), closed_at=int(end), closed_why="venceu"))
                 path.unlink(missing_ok=True)
+    folder = home() / "notes"                        # UAT-731: a note lives as long as the request it explains could
+    for path in folder.glob("*.json") if folder.is_dir() else []:
+        if int((_read_json(path) or {}).get("at", 0)) + VALID_SECONDS + EXPIRED_KEPT_SECONDS < now:
+            path.unlink(missing_ok=True)
     folder = home() / "expired"
     for path in folder.glob("*.json") if folder.is_dir() else []:
         rec = _read_json(path) or {}
@@ -647,7 +651,13 @@ def request_state(rid, now=None):
         return "vencido", ""
     pending = _read_json(home() / "pending" / f"{rid}.json")
     if pending:
-        return ("vencido", "") if pending.get("asked", 0) + VALID_SECONDS < now else ("aberto", "")
+        if pending.get("asked", 0) + VALID_SECONDS < now:
+            return "vencido", ""
+        if note_of(rid):                             # UAT-731: why the Mac's dialog did not open, said by the watcher
+            return "aberto", note_of(rid)
+        if not watcher_alive(now):
+            return "aberto", f"o vigia do Mac não está de pé: o diálogo não abre sozinho (o MJRP aprova com `waiver.py grant {rid}` ou pelo iPhone)"
+        return "aberto", ""
     return "inexistente", "nenhum registro deste pedido nesta máquina"
 
 
@@ -700,10 +710,38 @@ def watcher_lock():
 
 
 def dialogs_left(now):
-    """Dialogs the watcher may still show in this hour; a shown one is counted before it opens."""
+    """Dialogs the watcher may still show in this hour; a shown one is counted before it opens. A dialog he signed gives its slot back
+    (`release_dialog`, UAT-731): the cap bounds the dialogs that wear the finger down (refused, cancelled, timed out), not his own yeses."""
     rec = _read_json(home() / "dialogs.json") or {}
     recent = [t for t in rec.get("shown", []) if isinstance(t, int) and now - 3600 < t <= now]
     return MAX_DIALOGS_PER_HOUR - len(recent), recent
+
+
+def release_dialog(at):
+    """UAT-731: the dialog shown at `at` was signed: its slot in the hour's cap is given back (one occurrence)."""
+    rec = _read_json(home() / "dialogs.json") or {}
+    shown = [t for t in rec.get("shown", []) if isinstance(t, int)]
+    if at in shown:
+        shown.remove(at)
+        _write_json(home() / "dialogs.json", {"shown": shown})
+
+
+def next_dialog_text(recent):
+    """When the first slot of the hour's cap frees, as HH:MM local."""
+    return datetime.fromtimestamp(min(recent) + 3600).astimezone().strftime("%H:%M") if recent else "agora"
+
+
+def note(rid, text, now=None):
+    """UAT-731: why the Mac's dialog did not open (or failed) for a request still open; `wait` and `request_state` show it."""
+    _write_json(home() / "notes" / f"{rid}.json", {"id": rid, "at": int(now or time.time()), "text": text})
+
+
+def note_of(rid):
+    return (_read_json(home() / "notes" / f"{rid}.json") or {}).get("text", "")
+
+
+def _silent(_rid, _kind, _text):
+    return None
 
 
 def watcher_alive(now=None):
@@ -729,10 +767,12 @@ def grant_and_log(rid, sign=None, now=None):
     return p
 
 
-def watch_once(*, sign=None, now=None, one=False):
+def watch_once(*, sign=None, now=None, one=False, say=None):
     """Presents each pending request once, oldest first, one dialog at a time; returns the ids shown. An expired one is skipped;
     a presented one is marked BEFORE the dialog, so a crash, a cancel or a timeout never pops it again (`request` is how to ask
-    again); his refusal or an unavailable Touch ID moves it to `declined/`. Only a signature writes a waiver."""
+    again); his refusal or an unavailable Touch ID moves it to `declined/`. Only a signature writes a waiver.
+    `say(rid, kind, text)` hears each request seen and each outcome (UAT-731: the watcher's log line; `watch` dedupes it)."""
+    say = say or _silent
     now = int(now or time.time())
     adopt_passkey(now)                                   # UAT-658: what the iPhone answered first is not put up on the Mac
     folder = home() / "pending"
@@ -743,33 +783,48 @@ def watch_once(*, sign=None, now=None, one=False):
     for path in folder.glob("*.json"):
         rec = _read_json(path)
         if rec and REQUEST_ID.match(str(rec.get("id", ""))):
-            rows.append((rec.get("asked", 0), rec["id"]))
-    for asked, rid in sorted(rows):
+            rows.append((rec.get("asked", 0), rec["id"], rec.get("gates") if isinstance(rec.get("gates"), list) else []))
+    for asked, rid, gates in sorted(rows):
         if any((home() / d / f"{rid}.json").exists() for d in ("presented", "declined", "granted")):
             continue                                 # shown, refused or granted once: deleting a marker never reopens it
         if asked > now + FUTURE_SLACK:
             continue                                 # an `asked` from the future never expires: it is never shown
         if asked + VALID_SECONDS < now:
             _close(rid, "expired", "venceu sem ser mostrado")  # keeps the record: `wait` says vencido
+            say(rid, "expired", f"pedido {rid} venceu sem ser mostrado")
             continue
+        say(rid, "seen", f"pedido {rid} visto ({', '.join(map(str, gates))})")
         left, recent = dialogs_left(now)
-        if left <= 0:
-            break                                    # the hour's dialogs are spent: the rest waits (and may expire)
+        if left <= 0:                                # the hour's dialogs are spent: the rest waits (and may expire)
+            why = (f"o teto de {MAX_DIALOGS_PER_HOUR} diálogos sem resposta por hora no Mac está cheio; "
+                   f"o diálogo do Touch ID abre às {next_dialog_text(recent)} (ou o MJRP responde pelo iPhone)")
+            note(rid, why, now)                      # UAT-731: never silent: `wait` shows it and the log says it
+            say(rid, "held", f"pedido {rid} em espera: {why}")
+            break
         _write_json(home() / "dialogs.json", {"shown": recent + [now]})
         _write_json(home() / "presented" / f"{rid}.json", {"id": rid, "at": now})
         shown.append(rid)
+        (home() / "notes" / f"{rid}.json").unlink(missing_ok=True)   # the dialog is up now: an old «em espera» no longer holds
+        say(rid, "dialog", f"pedido {rid}: diálogo do Touch ID aberto no Mac")
         try:
             grant_and_log(rid, sign=sign, now=now)
+            release_dialog(now)                      # UAT-731: his yes does not spend the hour's cap
+            say(rid, "granted", f"pedido {rid}: dado no Mac, com o Touch ID")
         except NoWaiver as e:
             if (home() / "granted" / f"{rid}.json").exists():
+                say(rid, "granted", f"pedido {rid}: dado pelo iPhone enquanto o diálogo estava aberto")
                 continue                             # the iPhone gave it while the dialog was up
             if remote_state(rid) in ("open", "signed"):
                 # UAT-658: no finger on the Mac (he is away, the screen locked) leaves the iPhone's card standing until it expires
                 ledger({"event": "mac_failed", "id": rid, "why": str(e), "at": now_text()})
+                note(rid, f"o diálogo do Mac não deu a dispensa ({e}); o pedido segue aberto no iPhone", now)
+                say(rid, "mac_failed", f"pedido {rid}: o diálogo do Mac não deu a dispensa ({e}); segue aberto no iPhone")
             else:
                 _close(rid, "declined", str(e))
+                say(rid, "declined", f"pedido {rid}: recusado no Mac ({e})")
         except Exception as e:  # noqa: BLE001 - one bad request never stops the watcher
             _close(rid, "declined", f"erro: {e}")
+            say(rid, "error", f"pedido {rid}: erro ao abrir o diálogo ({e})")
         if one:
             break
     return shown
@@ -787,23 +842,40 @@ def own_stamp():
     return tuple(out)
 
 
+def log(text):
+    """One dated line in the watcher's log (the LaunchAgent sends stderr to ~/Library/Logs/mjrp-waiver-watch.log)."""
+    print(f"[{now_text()}] waiver watch: {text}", file=sys.stderr, flush=True)
+
+
+def deduped_say(said=None):
+    """UAT-731: a `say` for `watch_once` that logs each (request, kind, text) once, so a request held by the cap is not logged every poll."""
+    said = set() if said is None else said
+
+    def say(rid, kind, text):
+        if (rid, kind, text) not in said:
+            said.add((rid, kind, text))
+            log(text)
+    return say
+
+
 def watch(sign=None):
     """The loop. Never raises: a LaunchAgent that dies is only restarted, and the `grant` fallback is still there."""
     if watcher_lock() is None:
-        print("waiver watch: já há um vigia de pé", file=sys.stderr, flush=True)
+        log("já há um vigia de pé")
         return
-    last, mine = 0, own_stamp()
+    last, mine, say = 0, own_stamp(), deduped_say()
+    log(f"de pé (pid {os.getpid()}, pedidos em {home() / 'pending'})")
     while True:
         if own_stamp() != mine:                      # UAT-660: this file changed under the watcher (a merge): leave, and launchd reopens it new
-            print("waiver watch: waiver.py mudou; saindo para o launchd reabrir", file=sys.stderr, flush=True)
+            log("waiver.py mudou; saindo para o launchd reabrir")
             return
         try:
             if time.time() - last >= HEARTBEAT_SECONDS:
                 beat()
                 last = time.time()
-            watch_once(sign=sign, one=True)
+            watch_once(sign=sign, one=True, say=say)
         except Exception as e:  # noqa: BLE001
-            print(f"waiver watch: {e}", file=sys.stderr, flush=True)
+            log(f"erro no laço: {e}")
         time.sleep(POLL_SECONDS)
 
 
@@ -862,7 +934,11 @@ def main(argv=None):
                 print(f"  o iPhone não recebe este pedido ({why}): só o Touch ID no Mac o dispensa.")
             print(f"  agente: espere o fim com `python3 mjrp-scripts/waiver.py wait {p['id']} --timeout 600` (exit 0 respondido, 1 recusado, "
                   f"4 vencido, 5 ainda aberto; vencido: `waiver.py renew {p['id']}` pede de novo). O pedido vale 30 minutos.")
-            if watcher_alive():
+            left, recent = dialogs_left(int(time.time()))
+            if watcher_alive() and left <= 0:          # UAT-731: never promise «em poucos segundos» when the cap holds the dialog
+                print(f"  o teto de {MAX_DIALOGS_PER_HOUR} diálogos sem resposta por hora no Mac está cheio: o diálogo do Touch ID abre às "
+                      f"{next_dialog_text(recent)}; até lá, o MJRP responde pelo iPhone. Sem o dedo, nada é gravado.")
+            elif watcher_alive():
                 print("  o diálogo do Touch ID abre sozinho no Mac do MJRP em poucos segundos; sem o dedo, nada é gravado. Para pedir de novo, rode request outra vez.")
             else:
                 print("  o vigia do Mac não está de pé (o MJRP roda o ops/install-service.sh); enquanto isso, ele aprova com o dedo: "

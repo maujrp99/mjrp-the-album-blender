@@ -1,5 +1,5 @@
 {
-  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 191db6fac · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
+  "_vendored": "cópia carimbada do MJRP Harness · versão 2026-12-13 · fonte 37ba7f7eb · não edite aqui — edite no harness e rode new_project.py --refresh-kernel",
   "version": "2026-10-14",
   "default_grace_days": 30,
   "open_warning_notes": {
@@ -737,7 +737,7 @@
     },
     {
       "id": "visual-sensor",
-      "version": 13,
+      "version": 14,
       "title": "sensors.visual no contrato (paridade visual)",
       "path": ".mjrp-project.yml",
       "applies_to": {
@@ -753,7 +753,7 @@
       },
       "since": "2026-10-13",
       "grace_days": 30,
-      "born_of": "ADR-0017 do harness, 2026-10-12 (o Control Center 1.0 chegou ao UAT longe do protótipo, com todos os sensores verdes) · v10 (2026-11-17): F273 (UAT-589, decisão do MJRP de 2026-11-17 14:57): no ramo de conserto de bug (`solution_type: fix` em todas as specs mudadas), o relatório do teste de navegador do próprio bug no site compilado (`…-bug-browser-test.md`, com `site: compiled` e `test:`) vale como reconferência visual; o check é o mesmo · v11 (2026-11-20): F316 (S-248, MJRP 2026-11-20 17:01): o juiz visual julga em 5 minutos (3 num conserto de bug); o veredito `not-checked` (estourou o teto) é recusado pelo portão como `incomplete`, e `duration_s` é gravado no relatório e não lido; o check é o mesmo · v12 (2026-11-21): F280 (UAT-589, CC-ADR-0058, MJRP 2026-11-17 20:31): o portão confere a passkey única do conserto de bug (`fix-release`: `main == base` e a árvore do merge igual à da ponta) e grava a nota e o carimbo `merge`; o check é o mesmo · v13 (2026-12-12): F401 (UAT-714): `settled_unless_changed: [@screen]` — sem nenhum arquivo de tela nascido ou mudado desde o dia em que a regra chegou, a tela já entregue não deve referência visual aprovada; a próxima mudança de tela a pede",
+      "born_of": "ADR-0017 do harness, 2026-10-12 (o Control Center 1.0 chegou ao UAT longe do protótipo, com todos os sensores verdes) · v10 (2026-11-17): F273 (UAT-589, decisão do MJRP de 2026-11-17 14:57): no ramo de conserto de bug (`solution_type: fix` em todas as specs mudadas), o relatório do teste de navegador do próprio bug no site compilado (`…-bug-browser-test.md`, com `site: compiled` e `test:`) vale como reconferência visual; o check é o mesmo · v11 (2026-11-20): F316 (S-248, MJRP 2026-11-20 17:01): o juiz visual julga em 5 minutos (3 num conserto de bug); o veredito `not-checked` (estourou o teto) é recusado pelo portão como `incomplete`, e `duration_s` é gravado no relatório e não lido; o check é o mesmo · v12 (2026-11-21): F280 (UAT-589, CC-ADR-0058, MJRP 2026-11-17 20:31): o portão confere a passkey única do conserto de bug (`fix-release`: `main == base` e a árvore do merge igual à da ponta) e grava a nota e o carimbo `merge`; o check é o mesmo · v13 (2026-12-12): F401 (UAT-714): `settled_unless_changed: [@screen]` — sem nenhum arquivo de tela nascido ou mudado desde o dia em que a regra chegou, a tela já entregue não deve referência visual aprovada; a próxima mudança de tela a pede · v14 (2026-12-13): F413 (UAT-729): o portão lê a via rápida pelo nome do ramo (feat/fix/claude + fNN) quando o ramo não muda spec de feature (com `tracking_writer` ligado nunca muda), e a `lane:` vem sempre da spec na revisão julgada; o check é o mesmo",
       "owner_skill": "mjrp-pdlc-bootstrap",
       "judge_skill": "mjrp-ensuring-quality",
       "check": [
@@ -782,9 +782,9 @@
         "mjrp-scripts/visual_gate.py"
       ],
       "pattern_digest": {
-        "mjrp-scripts/visual_gate.py": "sha256:785d9f330633e831e2ee244123679c72eaca9c608f4bb0cc7734c80012207896"
+        "mjrp-scripts/visual_gate.py": "sha256:2d4072d12bb1726d9e278ecf5c4f5a4d70fe81455eadbd83ade3a615d68cf344"
       },
-      "migration": "CM-0188",
+      "migration": "CM-0192",
       "superseded": [
         {
           "version": 10,
@@ -5313,7 +5313,7 @@
     },
     {
       "id": "session-close",
-      "version": 12,
+      "version": 13,
       "title": "a sessão de página que fecha verde se arquiva sozinha, e o checkout principal tira os worktrees mesclados (os dois hooks do `session_close.py`)",
       "path": ".claude/settings.json",
       "applies_to": {
@@ -5329,7 +5329,7 @@
       },
       "since": "2026-11-07",
       "grace_days": 30,
-      "born_of": "o MJRP, 2026-11-07 08:52 (S-218, F206): «tem como termos um mecanismo para os harness e filhos no kernel para encerrar as sessoes finalizada e arquivá-las automáticamente, depois do processo completado?»; o harness tinha 33 worktrees e o MJRPpersonal 49, e só o trem do harness limpava · v5 (2026-11-17): F275 (UAT-592): o fecho verde grava no registro do board a passagem a «Esperando o merge» (board_move.py); o check não muda · v6 (2026-11-18): F290 (UAT-600, o MJRP: «o Harness deveria garantir a manutenção das sessões devidamente»): o aviso pós-merge roda o session-check e só manda arquivar o fecho verde, a sessão calada é cobrada, o Done depois do merge vira pendência; o filho recebe o hook post-merge · v10 (2026-11-28): F353 (UAT-607): a lista de sessões que pararam sem a entrada de fechamento poupa a sessão com lease vivo ou commit de trabalho recente e a nomeia pelo ramo · v12 (2026-12-12): F397 (S-268): com a chave `tracking_writer: on` no contrato do checkout principal, o fecho da sessão de página deixa de ser a entrada de fechamento no log do branch e passa a ser o relato `delivered` aplicado pelo orquestrador (`tracking_report.py`); desligada (o padrão), nada muda; o check não muda",
+      "born_of": "o MJRP, 2026-11-07 08:52 (S-218, F206): «tem como termos um mecanismo para os harness e filhos no kernel para encerrar as sessoes finalizada e arquivá-las automáticamente, depois do processo completado?»; o harness tinha 33 worktrees e o MJRPpersonal 49, e só o trem do harness limpava · v5 (2026-11-17): F275 (UAT-592): o fecho verde grava no registro do board a passagem a «Esperando o merge» (board_move.py); o check não muda · v6 (2026-11-18): F290 (UAT-600, o MJRP: «o Harness deveria garantir a manutenção das sessões devidamente»): o aviso pós-merge roda o session-check e só manda arquivar o fecho verde, a sessão calada é cobrada, o Done depois do merge vira pendência; o filho recebe o hook post-merge · v10 (2026-11-28): F353 (UAT-607): a lista de sessões que pararam sem a entrada de fechamento poupa a sessão com lease vivo ou commit de trabalho recente e a nomeia pelo ramo · v12 (2026-12-12): F397 (S-268): com a chave `tracking_writer: on` no contrato do checkout principal, o fecho da sessão de página deixa de ser a entrada de fechamento no log do branch e passa a ser o relato `delivered` aplicado pelo orquestrador (`tracking_report.py`); desligada (o padrão), nada muda; o check não muda · v13 (2026-12-13): F415 (UAT-732, o MJRP: «deixam o lixo?» — «deve»): o `post-merge` do filho, que não tem trem, tira os worktrees mesclados e limpos no fim da entrega, como o fim do trem do harness; o check não muda",
       "owner_skill": "mjrp-pdlc-bootstrap",
       "judge_skill": null,
       "check": [
@@ -5356,9 +5356,9 @@
         "mjrp-scripts/session_close.py"
       ],
       "pattern_digest": {
-        "mjrp-scripts/session_close.py": "sha256:a9d23ba5e7947dab355e44cdb2b6c7460f3b4af927530d3fe43aa41668a018f0"
+        "mjrp-scripts/session_close.py": "sha256:b48834be3cfb69aa780895dc3ed3cea2e2ac53d20f1f6e514678f71f9fb8b34e"
       },
-      "migration": "CM-0178",
+      "migration": "CM-0193",
       "superseded": [
         {
           "version": 1,
@@ -5573,6 +5573,30 @@
         {
           "version": 11,
           "migration": "CM-0173",
+          "check": [
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*\\bstop-hook\\b",
+              "label": "sem o hook `Stop` do `session_close.py stop-hook` no `.claude/settings.json` (o refresh do kernel o traz)",
+              "path": ".claude/settings.json"
+            },
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*\\bsession-start\\b",
+              "label": "sem o hook `SessionStart` do `session_close.py session-start` no `.claude/settings.json`",
+              "path": ".claude/settings.json"
+            },
+            {
+              "kind": "contains",
+              "pattern": "session_close\\.py.*post-merge",
+              "label": "sem o hook `mjrp-scripts/hooks/post-merge` (o refresh do kernel o traz: F290)",
+              "path": "mjrp-scripts/hooks/post-merge"
+            }
+          ]
+        },
+        {
+          "version": 12,
+          "migration": "CM-0178",
           "check": [
             {
               "kind": "contains",
@@ -6963,6 +6987,14 @@
     {
       "at": "2026-12-12 20:32",
       "change": "record-shapes: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-13 09:05",
+      "change": "visual-sensor: pattern_digest reestampado"
+    },
+    {
+      "at": "2026-12-13 09:44",
+      "change": "session-close: pattern_digest reestampado"
     }
   ]
 }
