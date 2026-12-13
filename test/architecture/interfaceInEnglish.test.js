@@ -25,6 +25,7 @@ const ALLOWED = [
     'electrónica', // the same, in Spanish
     "Zé's", // the owner's name, in the name of his recipes ("Zé's Balanced Playlists")
     "Zé\\'s", // the same, as the source writes it inside single quotes
+    'para quem ouve álbuns inteiros', // the title of the entry page in Portuguese, shown by «Ícone e aba» as the tab's title when the owner left it blank (UAT-338; kept equal to public/splash/copy.js by test/screens/admin/TabSection.test.tsx)
     'Português' // the name of the language in the language selector (F81): each language is written in its own language, in both dictionaries
 ]
 

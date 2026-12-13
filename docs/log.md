@@ -4,6 +4,18 @@
 
 
 
+## [2026-12-12 23:53] step — the architecture tests, the budget and the grammar of UAT-339 after the doctor
+
+Branch: fix/f100-painel-small-fixes
+
+O doctor achou: a complexidade de updateAll (11, agora com endRun à parte), a frase em português no código da aba (liberada em interfaceInEnglish, igual ao copy.js por teste), o nome de bloco montado em TabSection (tabela fixa), o Status da UAT-339 fora da gramática (volta a «fixing (F100)», o que foi feito vai em «Feito 2026-12-12») e a margem de 6 B do teto (background 121730, nota em scripts/bundle-budget.json). Sem mexer em priority.md.
+
+## [2026-12-12 23:36] step — UAT-338, 339, 344 to 346, 349, 350: the rows of the UAT in uat.md
+
+Branch: fix/f100-painel-small-fixes
+
+UAT-338, 344, 345, 346, 349 e 350 ficam fixed, com o sha do conserto e o teste; a UAT-339 segue fixing: entrou a alça de arrastar, ficam quatro partes para o MJRP decidir (ver a entrada anterior). Orçamento medido com node scripts/publication-budget.mjs: main 208,653 B (teto 208,960 B), depois da primeira tela 286,357 B, soma 495,010 B (teto 495,161 B): dentro, sem subir teto.
+
 ## [2026-12-12 23:19] step — UAT-339: the drag handle of the menu order; the blank entry title kept light; evidence of the small fixes
 
 Branch: fix/f100-painel-small-fixes

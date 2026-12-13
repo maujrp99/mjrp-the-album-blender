@@ -27,6 +27,17 @@ const oneReadEvent = (outcome) => (outcome.reading
 
 const RUN_IDLE = Object.freeze({ busy: false, text: null, count: null })
 
+/** How a run ended: the event, the switch seen off, and what the toast says. */
+function endRun(values, count) {
+    track('inventory_values_read', { scope: 'all', count: count.read, outcome: run.valuesRunOutcome(count) })
+    if (values.leaving.aborted) return
+    if (count.stopped === 'off') values.source = SourceState.OFF
+    const outcome = run.texts.valuesOutcome(count)
+    if (outcome.ok) values.toast.success(outcome.text)
+    else values.toast.error(outcome.text)
+    values.host.changed()
+}
+
 /**
  * The command of a round (UAT-344, NFR-03): what the buttons do. Each function takes the controller's `values`
  * (controllers/InventoryValues.js), which keeps the readings, the progress and what the screen shows of the run.
@@ -67,13 +78,7 @@ export const command = Object.freeze({
             values._stop = null
             values.run = RUN_IDLE
         }
-        track('inventory_values_read', { scope: 'all', count: count.read, outcome: run.valuesRunOutcome(count) })
-        if (values.leaving.aborted) return
-        if (count.stopped === 'off') values.source = SourceState.OFF
-        const outcome = run.texts.valuesOutcome(count)
-        if (outcome.ok) values.toast.success(outcome.text)
-        else values.toast.error(outcome.text)
-        values.host.changed()
+        endRun(values, count)
     },
 
     /** "Stop": the run ends after the album it is reading. */

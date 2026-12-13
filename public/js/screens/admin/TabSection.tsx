@@ -62,13 +62,14 @@ function Band({ id, children }: { id: 'app' | 'entry' | 'panel'; children: React
 /** The title a blank entry title leaves on the tab: the entry page's own (a copy of `meta.title` of public/splash/copy.js, kept equal by test/screens/admin/TabSection.test.tsx: importing the whole dictionary of that page would weigh the site). */
 const ENTRY_PAGE_TITLE: Record<Locale, string> = { en: 'The Album Blender — for people who listen to whole albums', pt: 'The Album Blender — para quem ouve álbuns inteiros' }
 const entryPageTitle = (locale: Locale): string => ENTRY_PAGE_TITLE[locale]
+const BLOCK = { app: 'tab-app', entry: 'tab-entry', panel: 'tab-panel' } as const
 
 /** Cards 1 to 3, one per tab (the app, the entry page, this Painel), each with its title and its sample; the first holds the screen's save keys. */
 export function TabCard({ which, panel, identity, deps }: { which: 'app' | 'entry' | 'panel'; panel: Panel; identity: Identity; deps: RowDeps }) {
     const icon = identity.value.icon || ICON
     const app = (locale: Locale) => textOf(panel.values, TAB_TITLE, locale)
     return (
-        <div data-block={`tab-${which}`}>
+        <div data-block={BLOCK[which]}>
             {which === 'app' && <><SaveBar panel={panel} extra={extraOf(identity)} /><IdentityMessage identity={identity} /></>}
             {which === 'app' && (
                 <Band id="app">
