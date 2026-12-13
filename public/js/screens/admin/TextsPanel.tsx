@@ -263,7 +263,28 @@ function useFilter(areas: readonly AreaEntry[], values: Panel['values']) {
     return { query, setQuery, onlyPending, setOnlyPending, across, groups, hits, clear: () => { setQuery(''); setOnlyPending(false) } }
 }
 
-export function Texts({ props, panel }: { props: PanelProps; panel: Panel }) {
+/** What the section of the texts keeps while it is on screen: the screen on view, the filter, the open row, what is picked. */
+export interface TextsState {
+    props: PanelProps
+    panel: Panel
+    filter: ReturnType<typeof useFilter>
+    total: number
+    of: ListOf
+    listOf: ListProps
+    list: RefObject<HTMLElement | null>
+    pick: RefObject<HTMLButtonElement | null>
+    current: ScreenEntry | undefined
+    sheet: boolean
+    openSheet: () => void
+    closeSheet: () => void
+    go: (id: string) => void
+}
+
+/**
+ * The state of the section, one for its two cards («Achar um texto» and «Os textos», UAT-339: the kit draws each card, so the state
+ * lives above them). It is let go when the owner leaves the section (`active` false), as the section's own state was when it was one piece.
+ */
+export function useTexts(props: PanelProps, panel: Panel, active: boolean): TextsState {
     const navigation = props.ports.navigation
     const areas = useMemo(() => arrange(panel.values), [panel.values])
     const screens = useMemo(() => areas.flatMap((area) => area.screens), [areas])
@@ -278,6 +299,11 @@ export function Texts({ props, panel }: { props: PanelProps; panel: Panel }) {
     const pick = useRef<HTMLButtonElement | null>(null)
     const on = current?.id ?? ''
     useListFit(list, on)
+    const { setQuery, setOnlyPending } = filter
+    useEffect(() => {
+        if (active) return
+        setQuery(''); setOnlyPending(false); setOpen(null); setPicked([]); setFolded({}); setLimits({}); setSheet(false)
+    }, [active, setQuery, setOnlyPending])
     const total = areas.reduce((sum, area) => sum + area.waiting, 0)
     const rejected = (key: string) => Object.fromEntries((['en', 'pt'] as const).map((locale) => [locale, props.siteState(locale).rejected.find((entry) => entry.key === key)?.reason]))
     // The Painel replaces its own address: «back» leaves the Painel (and asks first), it never redraws it over what was typed.
@@ -296,23 +322,39 @@ export function Texts({ props, panel }: { props: PanelProps; panel: Panel }) {
     )
     const of: ListOf = { panel, picked, limits, row, onMore: (id, limit) => setLimits((now) => ({ ...now, [id]: limit })) }
     const listOf: ListProps = { areas, current: on, hits: filter.hits, folded, onFold: (area, isFolded) => setFolded((now) => ({ ...now, [area]: isFolded })), onGo: go, onJump: jump }
+    return { props, panel, filter, total, of, listOf, list, pick, current, sheet, openSheet: () => setSheet(true), closeSheet, go }
+}
+
+/** Card 1, «Achar um texto»: the line about the site, the save bar, the search by a word and «só os que aguardam você». */
+export function TextsFind({ texts, site }: { texts: TextsState; site: SiteState }) {
+    const { panel, filter, total } = texts
     return (
-        <>
+        <div data-block="texts-find">
             <SaveBar panel={panel} />
+            <SiteLine state={site} />
             <div className="cms-tools">
                 <label className="ak-vh" htmlFor="cms-q">{t('admin.texts.search')}</label>
                 <input id="cms-q" type="search" className="ak-input" placeholder={t('admin.texts.search')} value={filter.query} autoComplete="off" onChange={(event) => filter.setQuery(event.target.value)} />
                 <label className="cms-only"><input type="checkbox" checked={filter.onlyPending} onChange={(event) => filter.setOnlyPending(event.target.checked)} /> {t('admin.texts.onlyPending', { count: total })}</label>
             </div>
+        </div>
+    )
+}
+
+/** Card 2, «Os textos»: the list of the screens beside the texts of the one on view, or what the search found across the screens. */
+export function TextsBody({ texts }: { texts: TextsState }) {
+    const { filter, of, listOf, list, pick, current, sheet, go } = texts
+    return (
+        <div data-block="texts-list">
             <div className="tx-split">
                 <ScreenList {...listOf} listRef={list} />
                 <div className="tx-body">
                     {filter.across
                         ? <Across groups={filter.groups} query={filter.query.trim()} of={of} onOpen={go} onClear={() => filter.setQuery('')} onShowAll={() => filter.setOnlyPending(false)} />
-                        : current && <OnScreen screen={current} of={of} onPick={() => setSheet(true)} pickRef={pick} />}
+                        : current && <OnScreen screen={current} of={of} onPick={texts.openSheet} pickRef={pick} />}
                 </div>
             </div>
-            {sheet && <ScreenSheet list={listOf} onClose={closeSheet} />}
-        </>
+            {sheet && <ScreenSheet list={listOf} onClose={texts.closeSheet} />}
+        </div>
     )
 }

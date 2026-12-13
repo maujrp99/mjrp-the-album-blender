@@ -20,6 +20,7 @@ vi.mock('../../public/js/utils/reloadApp.js', async () => ({ reloadApp: (await i
 import { BarMenu, BAR_REST_MS, wakeBars } from '../../public/js/shell/BarMenu'
 import { SubRow, subRowFor } from '../../public/js/shell/SubRow'
 import { PHONE_TABS } from '../../public/js/shell/phoneTabs'
+import { registerPublishedTexts } from '../../public/js/i18n/t.js'
 import { threadBarStyle } from '../../public/splash/menu.js'
 import { startOn } from '../support/renderShell'
 import { world, scopedIdLookup, user } from '../support/shellScenarios.js'
@@ -165,6 +166,21 @@ describe('the phone\'s bottom menu is this same bar (F88: «Os menus não eram p
         expect(first.querySelector('svg.ic line[x1="4"][x2="20"][y1="12"][y2="12"]')).not.toBeNull()
         expect(first.querySelector('svg.ic path, svg.ic circle')).toBeNull()
         expect(document.body.textContent).not.toMatch(/\bStart\b/)
+    })
+
+    it('a stop has a name for the computer and one for the phone, published apart (UAT-339), both starting as the same word', () => {
+        const names = () => [stops().map(text), (phoneBar('/blend'), stops().map(text))]
+        try {
+            registerPublishedTexts('en', { 'shell.nav.blend': 'The Blending Menu' })
+            bar('/blend')
+            expect(stops().map(text)).toEqual(['Create', 'Albums', 'The Blending Menu', 'Playlists', 'Inventory'])
+            phoneBar('/blend')
+            expect(stops().map(text)).toEqual(['Create', 'Albums', 'Blend', 'Playlists', 'Inventory'])
+            registerPublishedTexts('en', { 'shell.phone.tabBlend': 'Mix' })
+            expect(names()[1]).toEqual(['Create', 'Albums', 'Mix', 'Playlists', 'Inventory'])
+            bar('/blend')
+            expect(stops().map(text)).toEqual(['Create', 'Albums', 'Blend', 'Playlists', 'Inventory'])
+        } finally { registerPublishedTexts('en', {}) }
     })
 
     it('the computer\'s bar has no icons', () => {

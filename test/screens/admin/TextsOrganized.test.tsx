@@ -11,7 +11,7 @@ import { admin as adminPt } from '../../../public/js/i18n/pt/admin.js'
 import { arrange, bornApproved, isPending, toKitValues, type Dict } from '../../../public/js/screens/admin/model'
 import { AREAS, OWNED, PANEL_SCREENS, knownPanelParts, screenNameKey, screenOf } from '../../../public/js/screens/admin/textsMap'
 import { NAME_KEYS } from '../../../public/js/screens/admin/IdentitySection'
-import { STOP_KEYS } from '../../../public/js/screens/admin/MenuSection'
+import { DESK_KEYS, STOP_KEYS } from '../../../public/js/screens/admin/MenuSection'
 import { TAB_TITLE } from '../../../public/js/screens/admin/TabSection'
 import { en as siteEn } from '../../../public/js/i18n/en/index.js'
 import { renderScreen, type RenderedScreen } from '../../support/renderScreen'
@@ -312,9 +312,9 @@ describe('one owner per text: the texts of the menu and of the frame with a scre
     const menu = (approved = Object.keys(MENU_PT).filter((key) => key !== 'shell.phone.tabBlend')) => stored({ sources: { code: { en: MENU_EN, pt: MENU_PT }, published: { en: {}, pt: {} }, approved } })
 
     it('the list of the owned texts is exactly what «Top and menu», «Icon and tab» and «Identity and brand» edit, and every one is a text of the site', () => {
-        const edited = { ...Object.fromEntries(STOP_KEYS.map((key) => [key, 'menu'])), [TAB_TITLE]: 'tab', ...Object.fromEntries(NAME_KEYS.map((key) => [key, 'identity'])) }
+        const edited = { ...Object.fromEntries([...DESK_KEYS, ...STOP_KEYS].map((key) => [key, 'menu'])), [TAB_TITLE]: 'tab', ...Object.fromEntries(NAME_KEYS.map((key) => [key, 'identity'])) }
         expect(OWNED).toEqual(edited)
-        expect(Object.keys(OWNED).length).toBe(8)
+        expect(Object.keys(OWNED).length).toBe(13)
         expect(Object.keys(OWNED).filter((key) => !(key in siteEn))).toEqual([])
         expect(Object.keys(OWNED).filter((key) => screenOf(key) !== 'shell')).toEqual([])
     })

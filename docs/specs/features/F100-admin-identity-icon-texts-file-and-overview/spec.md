@@ -1,6 +1,8 @@
 ---
 status: In Progress
-lane: standard
+lane: fast
+complexity: 2
+criticality: 1
 solution_type: feature
 imports: ["[[S-82-manage-the-app-identity-from-the-admin]]"]
 planned_for: "[[ROADMAP#^REL-41]]"
