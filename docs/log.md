@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 23:00] step — uat.md: UAT-280 fixed (89b1ac7); UAT-193 stays open
+
+Branch: fix/f57-f89-small-fixes
+
+UAT-193: the series side was already done (F57 one picker, `AlbumPickerPanel` in Edit Series; the busy «Saving…» button tested in `SeriesEdit.test.tsx`; UAT-191 fixed). What stays open is the playlist investigation and the decision, MJRP's.
+
 ## [2026-12-12 22:58] step — fix(UAT-280): the gallery title reserves two lines, so neighbours' value and bar align
 
 Branch: fix/f57-f89-small-fixes
