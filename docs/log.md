@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-13 09:46] decision — teto do orçamento de peso da publicação sobe 1 KB (UAT-339)
+Branch: fix/f100-uat-339-remaining
+
+- MJRP aprovou («1. sim prossiga»): `background` 121730 -> 122754 em `scripts/bundle-budget.json`; o teto da soma vai a 496191 B. Medido: soma 495149 B, a folga volta acima dos 150 B. A main já estava com 50 B de folga.
+
 ## [2026-12-13 09:44] step — uat.md: UAT-339 set to fixed (F100) and UAT-193 to closed by MJRP
 
 Branch: fix/f100-uat-339-remaining
