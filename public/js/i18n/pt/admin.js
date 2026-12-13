@@ -903,6 +903,7 @@ export const admin = {
     'admin.recipes.builder.ownGone': "Fonte própria que este Painel não lê",
     'admin.recipes.builder.ownGoneHint': "A receita aponta para uma fonte própria que não está publicada ou que este Painel não lê. Com ela, a receita fica indisponível na tela da Mistura; escolha outra fonte.",
     'admin.recipes.builder.guideOwn': "O exemplo abaixo ordena pela popularidade no Spotify: a ordem desta fonte própria está na prévia da tela dela.",
+    'admin.recipes.builder.guideOwnOrder': "A ordem abaixo é a desta fonte própria, na série de exemplo da tela dela: as posições do seu ranking e do BestEverAlbums são de exemplo, inventadas.",
     'admin.recipes.group.label': "Grupos da receita",
     'admin.recipes.group.ing': "Ingredientes",
     'admin.recipes.group.ingBuilder': "Ingredientes · os blocos",

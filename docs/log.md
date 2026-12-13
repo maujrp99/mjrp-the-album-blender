@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 23:02] step — F99: the builder's preview orders by the chosen own source (UAT-343, part 1)
+
+Branch: fix/f99-own-source-small-fixes
+
+A prévia do construtor de receitas usa a ordem da fonte própria escolhida, na série de exemplo da tela dela. Partes 2 (nomes sugeridos pela IA) e 3 («lado B») não feitas: pedem mudar o contrato da IA e a linguagem (lang 2).
+
 ## [2026-12-12 22:59] step — F99: «gerar de novo» with an unavailable own source says the Blend's sentence (UAT-342)
 
 Branch: fix/f99-own-source-small-fixes

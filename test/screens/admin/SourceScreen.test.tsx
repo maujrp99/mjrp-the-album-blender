@@ -289,11 +289,16 @@ describe('starting over, and saving (REQ-04)', () => {
     })
 
     it('a recipe that points to an own source this Painel cannot read says so in block 1', async () => {
-        const { app, click, text } = await show({ sources: { start: [{ id: 'source-1', name: { pt: 'Minha', en: 'Mine' }, version: 1, definition: BY_OWN }] } })
+        const { app, click, text, act } = await show({ sources: { start: [{ id: 'source-1', name: { pt: 'Minha', en: 'Mine' }, version: 1, definition: BY_OWN }] } })
         await click('[data-own-source="source-1"]')
         expect(app.querySelector('[data-own-source="source-1"]')!.closest('button')!.getAttribute('aria-pressed')).toBe('true')
         expect(app.querySelector('[data-own-gone]')).toBeNull()
-        expect(text('[data-preview="series"]')).toContain('the order of this own source is in the preview of its own screen')
+        // UAT-343: the preview orders by the chosen own source (here: the owner's places first), on the series of its own screen
+        await act(async () => { await new Promise((done) => setTimeout(done, 20)) })
+        expect(text('[data-preview="series"]')).toContain('The order below is the one of this own source')
+        expect(text('[data-preview="series"]')).not.toContain('orders by Spotify')
+        const taken = (id: string) => [...app.querySelectorAll(`[data-preview-album="${id}"] .rcp-pvr`)].map((row) => row.querySelector('.tt')?.firstChild?.textContent)
+        expect(taken('okc').slice(0, 3)).toEqual(['Paranoid Android', 'Let Down', 'Exit Music (For a Film)'])
     })
 })
 

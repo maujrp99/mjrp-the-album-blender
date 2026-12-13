@@ -222,6 +222,9 @@ function Foot({ signOut }: { signOut?: () => void }) {
     )
 }
 
+/** Whether the «own source» screen is on, in place of the builder (the phone draws no section header over it, UAT-340). */
+const ownScreenOpen = (section: Place, recipes: Recipes, own: { open: boolean }): boolean => section === 'recipes' && recipes.phase === 'ready' && Boolean(recipes.builder) && own.open
+
 export function PanelShell(props: PanelProps) {
     const locale = useLocale() // draws again when the language or the published texts change
     const panel = usePanel(props)
@@ -329,7 +332,7 @@ export function PanelShell(props: PanelProps) {
     useLayoutEffect(() => setTextsLink(root?.querySelector('.ak-nav a[href$="/texts"]') ?? null), [root])
     return (
         <div ref={setRoot} className="cms" data-admin-skin="albumblender" data-phase={phase} data-section={section}
-            data-own-source={section === 'recipes' && recipes.phase === 'ready' && recipes.builder && own.open ? '' : undefined}>
+            data-own-source={ownScreenOpen(section, recipes, own) ? '' : undefined}>
             <TopBarContext.Provider value={bar}>
                 <KitApp schema={schema} ports={ports} brand={{ name: t('admin.shell.brand'), small: `${t('admin.shell.small')} · ${window.location.host}` }} group={t('admin.shell.group')}
                     foot={<Foot signOut={props.signOut} />} overview={{ title: t('admin.overview.title'), subtitle: t('admin.overview.subtitle'), lead }}
