@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 23:05] step — F99: UAT-340, 341 and 342 marked fixed; UAT-343 part 1 done, parts 2 and 3 left
+
+Branch: fix/f99-own-source-small-fixes
+
+Status em docs/specs/uat.md; (2) e (3) do UAT-343 ficam: mudam o contrato da IA e a linguagem fechada (lang 2).
+
 ## [2026-12-12 23:05] step — F99: the unavailable-source warning is brought into view; real-browser check of the small fixes (UAT-340, 341, 343)
 
 Branch: fix/f99-own-source-small-fixes
