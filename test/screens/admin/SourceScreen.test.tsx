@@ -20,7 +20,7 @@ afterEach(async () => { await open?.leave(); open = null; window.localStorage.re
 const written = (input: object): SourceDefinition => (validateRankingSource(input) as { definition: SourceDefinition }).definition
 const BY_OWN = written({ lang: 1, kind: 'order', keys: [{ signals: ['ownRank', 'spotifyPopularity'], direction: 'asc' }] })
 const BY_SPOTIFY = written({ lang: 1, kind: 'order', keys: [{ signals: ['spotifyPopularity'], direction: 'desc' }] })
-const drafted = (definition: SourceDefinition, explanation = 'It puts your favourites first.'): DraftAnswer => ({ kind: 'drafted', definition, explanation })
+const drafted = (definition: SourceDefinition, explanation = 'It puts your favourites first.', name = ''): DraftAnswer => ({ kind: 'drafted', definition, explanation, name })
 
 async function show(options: PropsOptions = {}) {
     const props = panelProps({ section: 'recipes', ...options })
@@ -101,6 +101,9 @@ describe('the first visit', () => {
         expect(app.querySelectorAll('[data-signals] li')).toHaveLength(7)
         expect(text('[data-signals]')).toContain('the ranking of who generates the playlist')
         expect(app.querySelectorAll('[data-example]')).toHaveLength(4)
+        // «side B» was discarded (MJRP, 2026-12-13): the language cannot say it, so it is not offered; the longest first it can
+        expect(text('[data-examples]')).toContain('the longest first')
+        expect(text('[data-examples]')).not.toMatch(/side b/i)
         expect(text('[data-preview-empty]')).toContain('No rule to show yet')
         expect(text('[data-preview-empty]')).toContain('OK Computer · 1997 · 12 tracks')
         expect(app.querySelector('[data-save-form]')).toBeNull()
@@ -254,6 +257,28 @@ describe('starting over, and saving (REQ-04)', () => {
         expect(app.querySelector('[data-rule]')).toBeNull()
         expect(app.querySelector('[data-preview-empty]')).not.toBeNull()
         expect(app.querySelectorAll('[data-example]')).toHaveLength(4)
+    })
+
+    it('the name the AI suggests is the title of the card and fills the name field of the site\'s language, still editable; one that was typed is never overwritten; no name keeps «Version N»', async () => {
+        const { app, click, text, say, act } = await show({ sources: { answers: [drafted(BY_OWN, 'x', 'My ranking first'), drafted(BY_SPOTIFY, 'x', 'Most played'), drafted(BY_OWN, 'x', 'Typed over'), drafted(BY_SPOTIFY)] } })
+        await click('[data-act="to-own-source"]')
+        await say('my ranking first')
+        expect(text('[data-rule="1"] .rule-h b')).toBe('My ranking first')
+        expect((app.querySelector('#src-name-en') as HTMLInputElement).value).toBe('My ranking first')
+        expect((app.querySelector('#src-name-pt') as HTMLInputElement).value).toBe('')
+        expect((app.querySelector('[data-act="save-source"]') as HTMLButtonElement).disabled).toBe(false)
+        // a new suggestion replaces the one he did not touch
+        await say('the most played')
+        expect((app.querySelector('#src-name-en') as HTMLInputElement).value).toBe('Most played')
+        // what he typed stays
+        await act(() => { type(app.querySelector('#src-name-en') as HTMLInputElement, 'Mine, by hand') })
+        await say('back to mine')
+        expect((app.querySelector('#src-name-en') as HTMLInputElement).value).toBe('Mine, by hand')
+        expect(text('[data-rule="3"] .rule-h b')).toBe('Typed over')
+        // an answer without a name: the card keeps its number, the field keeps what it had
+        await say('and Spotify again')
+        expect(text('[data-rule="4"] .rule-h b')).toBe('Version 4')
+        expect((app.querySelector('#src-name-en') as HTMLInputElement).value).toBe('Mine, by hand')
     })
 
     it('«Save source» asks for a name; saved, it writes ONE source, says so, and the source comes back in the builder as a chip, chosen', async () => {

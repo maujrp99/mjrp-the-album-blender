@@ -723,7 +723,7 @@ export const admin = {
     'admin.source.chat.signals': "Os dados que eu posso usar:",
     'admin.source.chat.examples': "Para começar, toque num exemplo ou escreva o seu:",
     'admin.source.chat.examplesLabel': "Exemplos para começar",
-    'admin.source.example.sideB': "as faixas que abrem o lado B",
+    'admin.source.example.longest': "as mais longas primeiro",
     'admin.source.example.balanced': "a minha equilibrada",
     'admin.source.example.mine': "o meu ranking, e o Spotify onde eu não ranqueei",
     'admin.source.example.apple': "as que eu mais toquei no Apple Music",

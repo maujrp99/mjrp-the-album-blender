@@ -19,7 +19,7 @@ import { SAMPLE_ALBUMS } from './sourceSample'
 import type { ChatItem, OwnSources } from './useSources'
 
 const SIGNAL_ICON: Record<SignalName, string> = { albumPosition: 'List', duration: 'Clock', ownRank: 'User', spotifyPopularity: 'TrendingUp', acclaimRank: 'Award', acclaimRating: 'Award', acclaimScore: 'Award' }
-const EXAMPLES = ['sideB', 'balanced', 'mine', 'apple'] as const
+const EXAMPLES = ['longest', 'balanced', 'mine', 'apple'] as const
 const TAKES = [2, 3, 4] as const
 const COVERS: Record<string, [string, string]> = { bends: ['#b4472f', '#2b3a67'], okc: ['#9fb4c7', '#2e4057'], kida: ['#d8d2c8', '#8a1f1f'] }
 const FAULTS = ['not_in_language', 'out_of_limits', 'repeated', 'unknown_field', 'unknown_version']
@@ -60,7 +60,7 @@ function Rule({ item, latest, onPreview }: { item: Extract<ChatItem, { k: 'rule'
         <>
             {item.explanation && <Ai><p data-ai-explanation>{item.explanation}</p></Ai>}
             <li className="rule" aria-label={t('admin.source.rule.label', { v: item.v })} data-rule={item.v}>
-                <div className="rule-h"><span className="k">{t('admin.source.rule.kicker', { v: item.v })}</span><b>{t('admin.source.rule.title', { v: item.v })}</b><span className="ak-badge ok"><Icon name="Check" className="src-i" />{t('admin.source.rule.checked')}</span></div>
+                <div className="rule-h"><span className="k">{t('admin.source.rule.kicker', { v: item.v })}</span><b>{item.name || t('admin.source.rule.title', { v: item.v })}</b><span className="ak-badge ok"><Icon name="Check" className="src-i" />{t('admin.source.rule.checked')}</span></div>
                 <p className="lead">{t('admin.source.rule.lead')}</p>
                 <ol className="steps" data-steps>{steps.map((step, index) => <li key={index}><span className="ak-num">{index + 1}</span><span>{step}</span></li>)}</ol>
                 <p className="line"><b>{t('admin.source.rule.tieLabel')}</b> {t('admin.source.rule.tie')}</p>

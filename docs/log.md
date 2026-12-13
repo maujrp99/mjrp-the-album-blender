@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-13 09:37] step — UAT-343: o nome da fonte vem sugerido pela IA; o lado B sai
+
+Branch: fix/f99-uat-343-suggested-names
+
+Pedido do MJRP em 2026-12-13 («mude o servidor», «descarte esse conceito de lado B»). A rota de rascunho devolve `suggestedName` (curto, na língua em que o dono escreveu; ausente ou fora da forma vira ''); o cartão da regra leva o nome como título (sem nome, «Versão N») e o campo de nome da língua do site vem preenchido, editável, sem trocar o que ele digitou. O exemplo «as faixas que abrem o lado B» sai; entra «as mais longas primeiro». Prova no navegador: reports/evidence/F99/uat343/proof.mjs (a parte final do roteiro, que preenche `#recipe-builder-name-en`, é da tela de receitas e não desta mudança).
+
 ## [2026-12-13 00:01] step — MEMORY: the pending blocks stamped for the branch of the small fixes
 
 Branch: fix/f100-painel-small-fixes
