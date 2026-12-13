@@ -23,45 +23,6 @@ export const MENU = Object.freeze([
 /** Where an item leads: its story signed out, its screen of the app signed in. */
 export const menuHref = (item, signedIn) => (signedIn ? item.app : `#${item.id}`)
 
-/** The app calls its first stop «home»; this page calls it «start»: the same stop. */
-const STOP_OF = Object.freeze({ home: 'start' })
-
-/**
- * The items in the order the owner published from the Painel (F100, UAT-339, REQ-05): `home albums blend playlists inventory` in the
- * app's ids. Every item once, or the order of the page's own story.
- */
-export function menuIn(order) {
-    const ids = Array.isArray(order) ? order.map(id => STOP_OF[id] || id) : []
-    const sorted = ids.map(id => MENU.find(item => item.id === id)).filter(Boolean)
-    return sorted.length === MENU.length && new Set(sorted).size === MENU.length ? sorted : MENU
-}
-
-/**
- * Puts the stops of the bar and the links of the footer in the published order (the one order of the top, the phone's bar and the
- * footer). The story does not move: only the places of the stops. The ⟲ (the flip of the story, between Blend and Playlists) has
- * no place when the order is not the story's, so the bar says so and the style hides it.
- * @param {Document} doc
- * @param {readonly string[]|undefined} order the ids of the app's stops, or nothing for the page's own order
- * @returns {boolean} true when the order is not the story's
- */
-export function applyMenuOrder(doc, order) {
-    const items = menuIn(order)
-    const custom = items.some((item, place) => item !== MENU[place])
-    const ms = doc.getElementById('ms')
-    if (ms) {
-        const flip = ms.querySelector('.flipmark')
-        items.forEach((item) => { const stop = ms.querySelector(`.stop[data-for="${item.id}"]`); if (stop) ms.insertBefore(stop, flip) })
-        if (custom) ms.setAttribute('data-order', 'custom'); else ms.removeAttribute('data-order')
-    }
-    const links = [...doc.querySelectorAll('footer nav a[data-stop]')]
-    if (links.length) {
-        const nav = links[0].parentNode
-        const end = links[links.length - 1].nextElementSibling // what comes after the stops (the link to the Painel)
-        items.forEach((item) => { const link = links.find(one => one.getAttribute('data-stop') === item.id); if (link) nav.insertBefore(link, end) })
-    }
-    return custom
-}
-
 /** Where each part of the page sits on the bar (0 to 1): the five items share it, the opening and the close are its two ends. */
 export const SLOTS = Object.freeze({
     a1: [0, 0], start: [0, 0.2], albums: [0.2, 0.4], blend: [0.4, 0.6], flip: [0.6, 0.6], playlists: [0.6, 0.8], inventory: [0.8, 1], end: [1, 1]
@@ -109,17 +70,9 @@ export function addStopIcons(doc) {
     })
 }
 
-/**
- * How much of each stop's stretch is lit: its own story read, 0 to 1, whatever the place the owner gave the stop. In the story's
- * order that is the bar as it always was; in another order each stop lights its own stretch.
- */
-export function stretchRead(p, storyIndex) {
-    return Math.max(0, Math.min(1, p * MENU.length - storyIndex))
-}
-
 /** The bar paints itself from the page's scroll: lit bars, the current stop, the flip mark. */
 function painter(D, ms, bar) {
-    const places = () => [...ms.querySelectorAll('.stop')].map(s => MENU.findIndex(item => item.id === s.getAttribute('data-for')))
+    const stops = [...ms.querySelectorAll('.stop')]
     const flipmark = ms.querySelector('.flipmark')
     const rows = Object.keys(SLOTS).map(id => ({ id, el: D.getElementById(id) }))
     let bars = [], last = -1
@@ -128,8 +81,7 @@ function painter(D, ms, bar) {
         win.innerHeight, win.innerHeight + win.scrollY >= D.documentElement.scrollHeight - 2)
     const mark = (p) => {
         const current = stopIndex(p)
-        ;[...ms.querySelectorAll('.stop')].forEach((s) => {
-            const i = MENU.findIndex(item => item.id === s.getAttribute('data-for'))
+        stops.forEach((s, i) => {
             s.classList.toggle('on', p > i / MENU.length + 1e-6)
             s.classList.toggle('cur', i === current)
             if (i === current) s.setAttribute('aria-current', 'step'); else s.removeAttribute('aria-current')
@@ -148,23 +100,9 @@ function painter(D, ms, bar) {
             const p = progress(win)
             if (!force && Math.abs(p - last) < 0.002) return
             last = p
-            const story = places()
-            const slot = bars.length / story.length
-            // the stretch of each place, lit by the story of the stop that stands there; the last bars of the stretch being read move
-            const front = story.reduce((best, j, place) => (stretchRead(p, j) > 0 && (best < 0 || j > story[best]) ? place : best), -1)
-            const end = (place) => Math.round(slot * (place + stretchRead(p, story[place])))
-            bars.forEach((b, k) => {
-                const place = Math.min(story.length - 1, Math.floor(k / slot))
-                const lit = k < end(place)
-                b.classList.toggle('on', lit)
-                b.classList.toggle('cur', lit && place === front && k >= end(front) - 4)
-            })
+            const lit = Math.round(p * bars.length)
+            bars.forEach((b, k) => { b.classList.toggle('on', k < lit); b.classList.toggle('cur', k < lit && k >= lit - 4) })
             mark(p)
-        },
-        /** The stops take the places the owner published (at once, with the bar painted again). */
-        reorder(win, order) {
-            applyMenuOrder(D, order)
-            this.paint(win, true)
         }
     }
 }

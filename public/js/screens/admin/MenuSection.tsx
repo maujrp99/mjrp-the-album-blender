@@ -21,7 +21,7 @@ import type { Panel } from './usePanel'
 export const STOP_KEY: Record<string, string> = {
     home: 'shell.phone.tabStart', albums: 'shell.phone.tabAlbums', blend: 'shell.phone.tabBlend', playlists: 'shell.phone.tabPlaylists', inventory: 'shell.phone.tabInventory',
 }
-/** The text that names each stop on the computer's top bar (shell/phoneTabs.ts `deskKey`), by the stop's id. */
+/** The text that names each stop on the computer's top bar (shell/BarMenu.tsx writes the same keys), by the stop's id. */
 export const DESK_KEY: Record<string, string> = {
     home: 'shell.nav.start', albums: 'shell.nav.albums', blend: 'shell.nav.blend', playlists: 'shell.nav.playlists', inventory: 'shell.nav.inventory',
 }

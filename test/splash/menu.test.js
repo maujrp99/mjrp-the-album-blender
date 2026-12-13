@@ -5,7 +5,8 @@
  * public/splash/visitorDoor.js, test/splash/phoneEntryPage.test.js.
  */
 import { describe, it, expect, beforeEach } from 'vitest'
-import { MENU, SLOTS, menuHref, barProgress, stopIndex, applyAccount, applyMenuOrder, menuIn, stretchRead } from '../../public/splash/menu.js'
+import { MENU, SLOTS, menuHref, barProgress, stopIndex, applyAccount } from '../../public/splash/menu.js'
+import { applyMenuOrder, menuIn, paintByStory, startMenuOrder, stretchRead } from '../../public/splash/menuOrder.js'
 import { ORDER, TRACKS } from '../../public/splash/splash.js'
 
 describe('the menu', () => {
@@ -120,5 +121,35 @@ describe('the order the owner published (F100, UAT-339)', () => {
         expect([0.1, 0.5, 0.9].map(p => MENU.map((m, i) => stretchRead(p, i)))).toEqual([
             [0.5, 0, 0, 0, 0].map(n => expect.closeTo(n)), [1, 1, 0.5, 0, 0].map(n => expect.closeTo(n)), [1, 1, 1, 1, 0.5].map(n => expect.closeTo(n))
         ])
+    })
+
+    it('the bar is lit by the story of each stop, in the place the stop stands: here Inventory first, and the page read to the middle of Albums', () => {
+        const doc = page()
+        doc.getElementById('eqbar').innerHTML = '<i></i>'.repeat(50)
+        applyMenuOrder(doc, ['inventory', 'home', 'albums', 'blend', 'playlists'])
+        paintByStory(doc, 0.3) // Create (the first story) is read, Albums half
+        const bars = [...doc.querySelectorAll('#eqbar i')]
+        const lit = (place) => bars.slice(place * 10, place * 10 + 10).filter(b => b.classList.contains('on')).length
+        expect([0, 1, 2, 3, 4].map(lit)).toEqual([0, 10, 5, 0, 0])
+        expect(bars.filter(b => b.classList.contains('cur')).length).toBe(4)
+        expect(bars.filter(b => b.classList.contains('cur')).every(b => bars.indexOf(b) >= 21 && bars.indexOf(b) < 25)).toBe(true)
+        expect([...doc.querySelectorAll('#ms .stop.on')].map(a => a.getAttribute('data-for'))).toEqual(['start', 'albums'])
+        expect(doc.querySelector('#ms .stop.cur').getAttribute('data-for')).toBe('albums')
+        expect(doc.querySelector('#ms .stop.cur').getAttribute('aria-current')).toBe('step')
+    })
+
+    it('is wired to the page: it paints again after the bar of the page did (the scroll), from the progress the bar wrote, and takes a new order at once', () => {
+        const doc = page()
+        doc.getElementById('eqbar').innerHTML = '<i></i>'.repeat(50)
+        doc.getElementById('ms').style.setProperty('--p', '50.00%')
+        const win = Object.assign(new EventTarget(), { document: doc, matchMedia: () => new EventTarget() })
+        win.addEventListener = EventTarget.prototype.addEventListener
+        const wired = startMenuOrder(win)
+        wired.set(['playlists', 'home', 'albums', 'blend', 'inventory'])
+        expect([...doc.querySelectorAll('#ms .stop')].map(a => a.getAttribute('data-for'))).toEqual(['playlists', 'start', 'albums', 'blend', 'inventory'])
+        expect([...doc.querySelectorAll('#eqbar i.on')].length).toBe(10 + 10 + 5) // Create and Albums are read (places 2 and 3), Blend, at place 4, half; Playlists, at place 1, not begun
+        doc.getElementById('ms').style.setProperty('--p', '100.00%')
+        win.dispatchEvent(new Event('scroll'))
+        expect([...doc.querySelectorAll('#eqbar i.on')].length).toBe(50)
     })
 })

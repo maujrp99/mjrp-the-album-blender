@@ -22,7 +22,8 @@
 import { VIEWS, PAGE_VIEW, recordAt } from './framing.js'
 import { t } from './copy.js'
 import { chooseLanguage, readStoredLanguage, storeLanguage, pageStorage, applyLanguage } from './lang.js'
-import { startMenuBar, applyAccount, applyMenuOrder, threadBarStyle } from './menu.js'
+import { startMenuBar, applyAccount, threadBarStyle } from './menu.js'
+import { startMenuOrder } from './menuOrder.js'
 import { hasAccount } from './gate.js'
 import { startAmbient } from './ambient.js'
 import { startShelf } from './shelf.js'
@@ -426,9 +427,10 @@ export function startSplash(win) {
     view.layoutCss('a1'); view.caption('a1'); onScroll(); wake()
     language.start()
     applyIdentity(D, page.identity, lang)
-    applyMenuOrder(D, page.identity?.order)
 
-    const bar = startMenuBar(win)
+    startMenuBar(win)
+    const menuOrder = startMenuOrder(win)
+    menuOrder.set(page.identity?.order)
     startAmbient(win)
     startShelf(win)
     // the account: a visitor until the browser says otherwise; on the phone the visitor's «Criar» opens the app from the first moment (F96)
@@ -447,7 +449,7 @@ export function startSplash(win) {
     // the title of the tab, the icon and the mark the owner published (F100), after the load too; a page that does not ask the database
     // for the crate (the fictional albums, a browser with no fetch) does not ask for this either
     if (waits) {
-        startPublishedIdentity(win, () => lang, (identity) => { page.identity = identity; if (bar) bar.reorder(win, identity.order) })
+        startPublishedIdentity(win, () => lang, (identity) => { page.identity = identity; menuOrder.set(identity.order) })
             .then(seed.release, seed.release)
     } else seed.release()
     page.published = startPublishedCrate(win, crate, (next) => swapCrate(win, page, crate, view, () => lang, next)).catch(() => 'failed')

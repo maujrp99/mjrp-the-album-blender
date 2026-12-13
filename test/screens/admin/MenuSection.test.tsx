@@ -39,7 +39,7 @@ describe('the order of the stops (F100, REQ-05)', () => {
         expect(Object.keys(STOP_KEY)).toEqual([...STOPS])
         expect(Object.keys(STOP_KEY)).toEqual(PHONE_TABS.map((tab) => tab.id))
         expect([...STOP_KEYS]).toEqual(PHONE_TABS.map((tab) => tab.labelKey))
-        expect([...DESK_KEYS]).toEqual(PHONE_TABS.map((tab) => tab.deskKey))
+        expect([...DESK_KEYS]).toEqual(['shell.nav.start', 'shell.nav.albums', 'shell.nav.blend', 'shell.nav.playlists', 'shell.nav.inventory'])
         expect(Object.keys(DESK_KEY)).toEqual([...STOPS])
         expect(tabsIn(['inventory', 'home', 'albums', 'blend', 'playlists']).map((tab) => tab.id)).toEqual(['inventory', 'home', 'albums', 'blend', 'playlists'])
         for (const bad of [['home'], ['home', 'home', 'albums', 'blend', 'playlists'], ['home', 'albums', 'blend', 'playlists', 'admin'], []]) expect(tabsIn(bad)).toBe(PHONE_TABS)
