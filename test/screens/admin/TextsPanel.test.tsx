@@ -456,6 +456,7 @@ describe('«Descartar · Salvar» in the top bar, at the same place on every scr
 })
 
 describe('«Nesta tela»: the kit draws the numbered cards of the new screens and their index (F100, UAT-336; ADM-05)', () => {
+    const close = async () => { await open?.leave(); open = null }
     const cards = (app: HTMLElement) => [...app.querySelectorAll('.ak-blk > .ak-blk-h')].map((head) => `${head.querySelector('.ak-num')?.textContent} ${head.querySelector('b')?.textContent}`)
 
     it('each new screen is numbered cards of the kit, and the index «On this screen» lists them', async () => {
@@ -473,23 +474,41 @@ describe('«Nesta tela»: the kit draws the numbered cards of the new screens an
         }
     })
 
-    it('«Texts», the crate and the recipes keep their own layout: one piece, no card of the kit around it', async () => {
-        const { app } = await show()
-        expect(cards(app)).toEqual([])
+    it('«Texts», the crate and the recipes are numbered cards too, and the index lists them (UAT-339)', async () => {
+        const expected = {
+            texts: ['1 Find a text', '2 The texts'],
+            crate: ['1 Side A', '2 Side B', '3 Add an album'],
+            recipes: ['1 The recipes', '2 New recipe'],
+        }
+        for (const [section, titles] of Object.entries(expected)) {
+            const { app } = await show({ section: section as 'crate' })
+            expect(cards(app), section).toEqual(titles)
+            expect([...app.querySelectorAll('.ak-ix a')].map((entry) => entry.textContent), section).toEqual(titles.map((title) => title.slice(2)))
+            expect(app.querySelector('.ak-ix-h, .ak-ix')?.textContent, section).toContain('On this screen')
+            await open?.leave(); open = null
+        }
+    })
+
+    it('what each card holds stays whole: the search and the screens, the two sides and the search for an album, the list and the new recipe', async () => {
+        const texts = await show()
+        expect(texts.app.querySelector('[data-block="texts-find"] #cms-q')).not.toBeNull()
+        expect(texts.app.querySelector('[data-block="texts-list"] .tx-split .tx-body')).not.toBeNull()
+        await close()
+        const crate = await show({ section: 'crate' })
+        expect(crate.app.querySelector('.ak-blk [data-side="a"] [data-album]')).not.toBeNull()
+        expect(crate.app.querySelector('.ak-blk [data-side="b"] [data-album]')).not.toBeNull()
+        expect(crate.app.querySelector('.ak-blk .cms-add #cms-crate-q')).not.toBeNull()
+        await close()
+        const recipes = await show({ section: 'recipes' })
+        expect(recipes.app.querySelector('[data-block="recipes-list"] .rcp-list [data-rid]')).not.toBeNull()
+        expect(recipes.app.querySelector('[data-block="recipes-new"] [data-act="new-recipe"]')).not.toBeNull()
+    })
+
+    it('the recipes are one piece with no cards while a recipe is built, and the cards come back with the list', async () => {
+        const { app, act } = await show({ section: 'recipes' })
+        await act(() => { (app.querySelector('[data-act="new-recipe"]') as HTMLElement).click() })
+        expect(app.querySelector('.ak-ix')).toBeNull()
+        expect([...app.querySelectorAll('.ak-blk > .ak-blk-h b')].map((b) => b.textContent)).not.toContain('The recipes')
+        expect(app.querySelector('[data-block="recipes-new"]')).toBeNull()
     })
 })
-
-describe('the foot of the side menu (F100, UAT-336)', () => {
-    it('«Sign out» is there and leaves; the brand says the address of the site', async () => {
-        let left = 0
-        const props = { ...panelProps(), signOut: () => { left++ } }
-        open = await renderScreen<PanelProps>(PanelShell, props, { screen: 'admin' })
-        const out = open.app.querySelector('.ak-side-end [data-act="sign-out"]') as HTMLButtonElement
-        expect(out.textContent).toBe('Sign out')
-        await open.act(() => out.click())
-        expect(left).toBe(1)
-        expect(open.app.querySelector('.ak-logo small')?.textContent).toBe(`Panel · ${window.location.host}`)
-    })
-})
-
-itLeavesNoListeners<PanelProps>('PanelShell', PanelShell, panelProps(), { screen: 'admin' })

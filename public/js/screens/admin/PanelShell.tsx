@@ -14,15 +14,15 @@ import { KitApp, type KitExtension } from '../../ui/admin-kit/react'
 import { t, tPlural } from '../../i18n/t.js'
 import { useLocale } from '../../react-bridge/useLocale'
 import { downloadFile } from '../../utils/downloadFile.js'
-import { CrateSection, CrateSource } from './CratePanel'
+import { Add, CrateBar, CrateSource, SideList } from './CratePanel'
 import { FileDownload, FileUpload } from './FileSection'
 import { IdentityMark, IdentityName, IdentityPlaces } from './IdentitySection'
 import { MenuNames, MenuOrder, MenuPreview } from './MenuSection'
-import { RecipesRule, RecipesSection, RecipesSource } from './RecipesPanel'
+import { RecipesBuilding, RecipesListCard, RecipesNewCard, useRecipesView } from './RecipesPanel'
 import { SwitchesSection, switchesOn } from './SwitchesSection'
 import { TabCard, TabIcon, TabWhen } from './TabSection'
 import { SaveBar } from './SaveBar'
-import { Gate, SiteLine, TEXTS_PATH, Texts, type PanelProps } from './TextsPanel'
+import { Gate, TEXTS_PATH, TextsBody, TextsFind, useTexts, type PanelProps } from './TextsPanel'
 import { screenName } from './TextsNav'
 import { TopBarContext } from './TopKeys'
 import type { LastSave } from './kitPorts'
@@ -61,6 +61,9 @@ const CARDS: Partial<Record<typeof MENU[number], ReadonlyArray<readonly [string,
     file: [['file-download', 'admin.file.download.title'], ['file-upload', 'admin.file.upload.title', 'admin.file.upload.hint']],
     identity: [['app-name', 'admin.identity.name.title', 'admin.identity.name.hint'], ['name-places', 'admin.identity.places.title'], ['mark', 'admin.identity.mark.title', 'admin.identity.mark.hint']],
     tab: [['tab-app', 'admin.tab.band.app'], ['tab-entry', 'admin.tab.band.entry'], ['tab-panel', 'admin.tab.band.panel'], ['tab-icon', 'admin.tab.icon.title', 'admin.tab.icon.hint'], ['tab-when', 'admin.tab.when.title']],
+    texts: [['texts-find', 'admin.texts.card.find', 'admin.texts.card.findHint'], ['texts-list', 'admin.texts.card.list', 'admin.texts.card.listHint']],
+    crate: [['crate-a', 'admin.crate.side.a', 'admin.crate.side.hint.a'], ['crate-b', 'admin.crate.side.b', 'admin.crate.side.hint.b'], ['crate-add', 'admin.crate.add.title']],
+    recipes: [['recipes-list', 'admin.recipes.card.list', 'admin.recipes.card.listHint'], ['recipes-new', 'admin.recipes.card.new']],
     menu: [['menu-order', 'admin.menu.order.title', 'admin.menu.order.hint'], ['menu-names', 'admin.menu.names.title', 'admin.menu.names.hint'], ['menu-preview', 'admin.menu.preview.title', 'admin.menu.preview.hint']],
 }
 
@@ -69,12 +72,16 @@ const cardsOf = (section: KitSection, cards: ReadonlyArray<readonly [string, str
     blocks: cards.map(([id, title, hint], index) => ({ id, number: String(index + 1), title: t(title), ...(hint ? { subtitle: t(hint) } : {}), elements: [{ kind: 'custom' as const, id }] })),
 })
 
-/** The schema the shell is built from: one entry per section, in the order of the menu. */
-export function panelSchema(): KitSchema {
+/**
+ * The schema the shell is built from: one entry per section, in the order of the menu. A section in `plain` is ONE piece with no cards:
+ * the one that has nothing to show yet (reading, could not read) and the recipes while the builder of a recipe is on screen.
+ */
+export function panelSchema(plain: readonly string[] = []): KitSchema {
     const sections = MENU.map((id) => {
         const name = t(`admin.nav.${id}`)
         const section = pieceOf(id, t(`admin.${id}.title`), name, t(`admin.${id}.lead`))
-        return CARDS[id] ? cardsOf(section, CARDS[id]) : section
+        const cards = CARDS[id]
+        return cards && !plain.includes(id) ? cardsOf(section, cards) : section
     })
     // The menu follows what the Painel read, not the kit's own content (empty here): the count is the Painel's.
     return { name: t('admin.nav.label'), languages: ['en'], states: {}, sections, arrange: () => sections }
@@ -106,11 +113,6 @@ function useShellPorts(ports: KitPorts): { ports: KitPorts; where: KitLocation }
 }
 
 const sectionOf = (where: KitLocation): Place => ((MENU as readonly string[]).includes(where.path) ? where.path as Place : 'overview')
-
-/** What the site shows now, at the top of a section (the line under the title is in the top bar). */
-function Lead({ children }: { children?: ReactNode }) {
-    return <header className="cms-head">{children}</header>
-}
 
 /** «Espera você»: the Portuguese texts that wait for the owner, by screen, and the way to approve them. */
 function Waiting({ screens, onOpen }: { screens: Array<{ id: string; waiting: number }>; onOpen: (screen: string) => void }) {
@@ -225,6 +227,11 @@ function Foot({ signOut }: { signOut?: () => void }) {
     )
 }
 
+/** The sections that are ONE piece with no cards now: the ones still reading, and the recipes while a recipe is built. */
+const plainSections = (texts: string, crate: string, recipes: string, building: boolean): string[] => [
+    ...(texts === 'ready' ? [] : ['texts']), ...(crate === 'ready' ? [] : ['crate']), ...(recipes === 'ready' && !building ? [] : ['recipes']),
+]
+
 /** Whether the «own source» screen is on, in place of the builder (the phone draws no section header over it, UAT-340). */
 const ownScreenOpen = (section: Place, recipes: Recipes, own: { open: boolean }): boolean => section === 'recipes' && recipes.phase === 'ready' && Boolean(recipes.builder) && own.open
 
@@ -263,7 +270,9 @@ export function PanelShell(props: PanelProps) {
     useEffect(() => guardLeave?.(() => draft.unsaved > 0), [guardLeave, draft])
     const screens = useMemo(() => (panel.phase === 'ready' ? screensOf(panel.values) : []), [panel.phase, panel.values])
     const waiting = screens.reduce((sum, entry) => sum + entry.waiting, 0)
-    const schema = panelSchema()
+    const texts = useTexts({ ...props, ports }, panel, section === 'texts')
+    const recipesView = useRecipesView()
+    const schema = panelSchema(plainSections(panel.phase, crate.phase, recipes.phase, Boolean(recipes.builder)))
     const language: Locale = locale === 'pt' ? 'pt' : 'en'
     // every section but the crate and the recipes works on the texts that were read
     const phase = section === 'crate' ? crate.phase : section === 'recipes' ? recipes.phase : section === 'switches' ? switches.phase : panel.phase
@@ -287,29 +296,23 @@ export function PanelShell(props: PanelProps) {
         'menu-order': first(<MenuOrder panel={panel} identity={identity} />),
         'menu-names': rest(<MenuNames panel={panel} identity={identity} deps={rows} />),
         'menu-preview': rest(<MenuPreview panel={panel} identity={identity} />),
-        texts: () => (
-            <>
-                <Lead>{panel.phase === 'ready' && <SiteLine state={props.siteState(language)} />}</Lead>
-                {panel.phase === 'ready' ? <Texts props={{ ...props, ports }} panel={panel} /> : <Gate panel={panel} />}
-            </>
-        ),
-        crate: () => (
-            <>
-                <Lead>{crate.phase === 'ready' && <CrateSource crate={crate} />}</Lead>
-                {crate.phase === 'ready' ? <CrateSection crate={crate} /> : <Gate panel={{ phase: crate.phase, read: crate.reread }} />}
-            </>
-        ),
+        // the three sections that were one piece have their cards too (UAT-339; the prototype's CRT-01, RCP-01); a section with nothing to show yet, or
+        // the builder of a recipe, is one piece with no cards (panelSchema)
+        'texts-find': () => <TextsFind texts={texts} site={props.siteState(language)} />,
+        'texts-list': () => <TextsBody texts={texts} />,
+        texts: () => <Gate panel={panel} />,
+        'crate-a': () => <><CrateBar crate={crate} /><CrateSource crate={crate} /><SideList crate={crate} side="a" /></>,
+        'crate-b': () => <SideList crate={crate} side="b" />,
+        'crate-add': () => <Add crate={crate} />,
+        crate: () => <Gate panel={{ phase: crate.phase, read: crate.reread }} />,
+        'recipes-list': () => <RecipesListCard recipes={recipes} view={recipesView} />,
+        'recipes-new': () => <RecipesNewCard recipes={recipes} own={own} />,
         recipes: () => (
-            <>
-                {/* the builder has its own way back and its own title (RecipeBuilder.tsx), as the prototype draws it */}
-                {/* F106: the rule «base e ajuste» is the first thing of the section, right under the bar of its title */}
-                {!recipes.builder && <RecipesRule />}
-                {!recipes.builder && <Lead>{recipes.phase === 'ready' && <RecipesSource recipes={recipes} />}</Lead>}
-                {/* the «own source» screen is reached from the builder and takes its place while it is open (F99) */}
-                {recipes.phase !== 'ready' ? <Gate panel={{ phase: recipes.phase, read: recipes.reread }} />
-                    : recipes.builder && own.open ? <SourceScreen own={own} crumbs={sourceCrumbs()} onBack={leaveSource} />
-                        : <RecipesSection recipes={recipes} own={own} />}
-            </>
+            // the builder has its own way back and its own title (RecipeBuilder.tsx), as the prototype draws it; the «own source» screen is reached from the builder
+            // and takes its place while it is open (F99)
+            recipes.phase !== 'ready' ? <Gate panel={{ phase: recipes.phase, read: recipes.reread }} />
+                : recipes.builder && own.open ? <SourceScreen own={own} crumbs={sourceCrumbs()} onBack={leaveSource} />
+                    : <RecipesBuilding recipes={recipes} own={own} view={recipesView} />
         ),
         switches: () => (switches.phase === 'ready' ? <SwitchesSection switches={switches} /> : <Gate panel={{ phase: switches.phase, read: switches.reread }} />),
     }

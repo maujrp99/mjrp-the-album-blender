@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-13 09:31] step — F100 UAT-339 part 2: Textos, Caixa and Receitas have the numbered cards and «Nesta tela»
+
+Branch: fix/f100-uat-339-remaining
+
+Each of the three screens is now cards the kit draws, with the kit's own index: Textos «Achar um texto» and «Os textos» (the state lives above the cards: useTexts), Caixa «Lado A», «Lado B» and «Adicionar um álbum», Receitas «As receitas» and «Nova receita» (useRecipesView). A section that has nothing to show yet, and the recipes while a recipe is built, stay one piece with no cards (panelSchema(plain)). The prototype draws cards only for Caixa and Receitas (CRT-01, RCP-01): the two cards of Textos are the agent's reading of «numbered cards like the other screens». Tests: test/screens/admin/TextsPanel.test.tsx › «Nesta tela». Browser: reports/evidence/F100/uat-339-remaining/verify-proof.txt.
+
 ## [2026-12-13 09:18] step — F100 UAT-339 part 3: the entry page no longer flashes the file's title, icon, mark and menu order
 
 Branch: fix/f100-uat-339-remaining

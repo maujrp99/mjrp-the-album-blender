@@ -120,11 +120,13 @@
 
 /* The «Caixa» section (F82 REQ-03; F95): the two sides of the entry page's crate side by side, each a numbered list of albums
    (the cover, the name, the artist and the year) with its buttons; under them, the search of an album to add. */
-.cms-crate { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
 .cms-side { display: grid; gap: 8px; min-width: 0; padding: 14px; border: 1px solid var(--ak-line); border-radius: var(--ak-radius); background: var(--ak-panel); }
 .cms-side[data-count-state="few"], .cms-side[data-count-state="many"] { border-color: var(--ak-err); }
 .cms-side-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
-.cms-side-h h2 { font: 700 20px/1.2 var(--ak-display); }
+/* a side of the crate and the search are inside a card the kit draws (UAT-339): the card is the box, the name and the line are its own */
+.ak-blk .cms-side { padding: 0; border: 0; background: none; }
+.ak-blk .cms-side[data-count-state="few"], .ak-blk .cms-side[data-count-state="many"] { border: 0; }
+.ak-blk .cms-side-h { justify-content: flex-start; }
 .cms-side > p { font-size: 13px; }
 .cms-full { padding: 6px 10px; border-radius: var(--ak-radius); background: var(--ak-new-soft); color: var(--ak-new); font-size: 13px; }
 .cms-albums { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -146,7 +148,6 @@
 .cms-album button:focus-visible, .cms-add button:focus-visible, .cms-add .ak-input:focus-visible { outline: 2px solid var(--ak-accent); outline-offset: 2px; }
 .cms-add .cms-tools .ak-btn { min-height: 44px; }
 @media (max-width: 1100px) {
-    .cms-crate { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 860px) {
     .cms-album .cms-cover, .cms-album .cms-album-n { grid-row: auto; }
