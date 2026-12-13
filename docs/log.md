@@ -4,11 +4,47 @@
 
 
 
+## [2026-12-12 23:05] step — F99: UAT-340, 341 and 342 marked fixed; UAT-343 part 1 done, parts 2 and 3 left
+
+Branch: fix/f99-own-source-small-fixes
+
+Status em docs/specs/uat.md; (2) e (3) do UAT-343 ficam: mudam o contrato da IA e a linguagem fechada (lang 2).
+
+## [2026-12-12 23:05] step — F99: the unavailable-source warning is brought into view; real-browser check of the small fixes (UAT-340, 341, 343)
+
+Branch: fix/f99-own-source-small-fixes
+
+O aviso de fonte indisponível rola até aparecer junto dos cartões; verify.mjs (chromium e webkit, 390 e 1280, 20 de 20) e as capturas em reports/evidence/F99/uat-small-fixes/.
+
+## [2026-12-12 23:02] step — F99: the builder's preview orders by the chosen own source (UAT-343, part 1)
+
+Branch: fix/f99-own-source-small-fixes
+
+A prévia do construtor de receitas usa a ordem da fonte própria escolhida, na série de exemplo da tela dela. Partes 2 (nomes sugeridos pela IA) e 3 («lado B») não feitas: pedem mudar o contrato da IA e a linguagem (lang 2).
+
 ## [2026-12-12 23:00] step — uat.md: UAT-280 fixed (89b1ac7); UAT-193 stays open
 
 Branch: fix/f57-f89-small-fixes
 
 UAT-193: the series side was already done (F57 one picker, `AlbumPickerPanel` in Edit Series; the busy «Saving…» button tested in `SeriesEdit.test.tsx`; UAT-191 fixed). What stays open is the playlist investigation and the decision, MJRP's.
+
+## [2026-12-12 22:59] step — F99: «gerar de novo» with an unavailable own source says the Blend's sentence (UAT-342)
+
+Branch: fix/f99-own-source-small-fixes
+
+O toast usa blend.sourceUnavailable (localizada, sem id) em vez da recusa interna em inglês.
+
+## [2026-12-12 22:59] step — F99: the unavailable own-source warning shows by the chosen recipe card (UAT-341)
+
+Branch: fix/f99-own-source-small-fixes
+
+O aviso sai junto dos cartões de receita (passo 2), não na área de resultados.
+
+## [2026-12-12 22:59] step — F99: on the phone the own-source screen hides the section header (UAT-340)
+
+Branch: fix/f99-own-source-small-fixes
+
+O cabeçalho da seção do Painel não é desenhado no celular enquanto a tela da fonte própria está aberta; só a seta e o título dela.
 
 ## [2026-12-12 22:58] step — fix(UAT-280): the gallery title reserves two lines, so neighbours' value and bar align
 

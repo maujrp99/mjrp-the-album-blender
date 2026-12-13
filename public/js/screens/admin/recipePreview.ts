@@ -10,11 +10,14 @@ import { selectByBlocks } from '../../algorithms/selectByBlocks.js'
 import { BlockRecipeAlgorithm } from '../../algorithms/BlockRecipeAlgorithm.js'
 import { createRankingStrategy } from '../../ranking/index.js'
 import type { Definition } from './recipesModel'
+import { SAMPLE_ALBUMS } from './sourceSample'
+import type { SourceStrategy } from './sourceModel'
 
 /** A track of a sample: its title, its length (m:ss) and its popularity (null: no data). */
 type SampleTrack = readonly [title: string, length: string, popularity: number | null]
 
-export interface SampleAlbum { id: string; name: string; tracks: readonly SampleTrack[] }
+/** `source` is the same album as the «own source» screen reads it (its signals), kept for a recipe made over an own source. */
+export interface SampleAlbum { id: string; name: string; tracks: readonly SampleTrack[]; source?: object }
 
 /** The sample series: three albums, one with a track with no data, one with very long tracks. */
 export const SAMPLE_SERIES: readonly SampleAlbum[] = [
@@ -39,6 +42,15 @@ export const SAMPLE_SERIES: readonly SampleAlbum[] = [
         ],
     },
 ]
+
+/**
+ * F99 (UAT-343): the series a recipe over an own source is previewed on - the three albums of the «own source» screen, whose tracks carry the
+ * signals a source reads (the owner's places, the BestEverAlbums ones, the popularity), as the recipe's own ones do not.
+ */
+export const OWN_SERIES: readonly SampleAlbum[] = SAMPLE_ALBUMS.map((album) => ({
+    id: album.id, name: `${album.title} · ${album.artist} (${album.year})`, source: album,
+    tracks: album.tracks.map((track) => [track.title, track.length, track.spotifyPopularity ?? null] as SampleTrack),
+}))
 
 /** What happens to a track: goes in, is skipped, is left out after the take, has no data, is too short, is too long. */
 export type Fate = 'in' | 'skip' | 'out' | 'nodata' | 'short' | 'long'
@@ -69,20 +81,27 @@ const secondsOf = (length: string): number => {
 const noCounts = (): Record<Fate, number> => ({ in: 0, skip: 0, out: 0, nodata: 0, short: 0, long: 0 })
 
 /** The tracks of a sample album as the engine takes them. */
-const tracksOf = (album: SampleAlbum) => album.tracks.map(([title, length, popularity], index) => ({
+const tracksOf = (album: SampleAlbum, own?: SourceStrategy) => {
+    const tracks = plainTracksOf(album)
+    if (!own || !album.source) return tracks
+    // the order of the own source, and whether a track has data of it, as the Blend's engine is handed them (selectByBlocks, `own:`)
+    const byId = new Map(tracks.map((track) => [track.id, track]))
+    return own.rank(album.source).map((ranked) => ({ ...byId.get(String(ranked.id))!, _hasSourceData: (ranked as { _hasSourceData?: boolean })._hasSourceData === true }))
+}
+const plainTracksOf = (album: SampleAlbum) => album.tracks.map(([title, length, popularity], index) => ({
     id: `${album.id}-${index + 1}`, title, length, popularity, spotifyPopularity: popularity, duration: secondsOf(length), position: index + 1,
 }))
 
 /** Why the engine never read a track: no data, or a length out of the bounds. */
-const unreadFate = (track: { popularity: number | null; duration: number }, definition: Definition): Fate => {
-    if (track.popularity === null) return 'nodata'
+const unreadFate = (track: { popularity: number | null; duration: number; _hasSourceData?: boolean }, definition: Definition): Fate => {
+    if (track._hasSourceData === false || (track._hasSourceData === undefined && track.popularity === null)) return 'nodata'
     return definition.minSeconds > 0 && track.duration < definition.minSeconds ? 'short' : 'long'
 }
 
 /** The whole order the engine gives for one album (a take as long as the album): what the blocks skip, take and leave. */
-export function previewOfAlbum(definition: Definition, album: SampleAlbum): AlbumPreview {
-    const tracks = tracksOf(album)
-    const blocks = { source: 'spotify', direction: definition.direction, skip: 0, take: tracks.length, minSeconds: definition.minSeconds, maxSeconds: definition.maxSeconds, countsTracksWithoutData: false }
+export function previewOfAlbum(definition: Definition, album: SampleAlbum, own?: SourceStrategy): AlbumPreview {
+    const tracks = tracksOf(album, own)
+    const blocks = { source: own ? 'own:preview' : 'spotify', direction: definition.direction, skip: 0, take: tracks.length, minSeconds: definition.minSeconds, maxSeconds: definition.maxSeconds, countsTracksWithoutData: false }
     const ordered = selectByBlocks(tracks, { tracks }, blocks) as typeof tracks
     const fateAt = (rank: number): Fate => (rank < definition.skip ? 'skip' : rank < definition.skip + definition.take ? 'in' : 'out')
     const read: PreviewRow[] = ordered.map((track, rank) => ({ title: track.title, length: track.length, popularity: track.popularity, fate: fateAt(rank), rank: rank + 1 }))
@@ -95,7 +114,9 @@ export function previewOfAlbum(definition: Definition, album: SampleAlbum): Albu
 }
 
 /** The playlist the recipe makes of the series, by the recipe itself (one playlist, its grouping). */
-function playlistOf(definition: Definition, series: readonly SampleAlbum[]): { tracks: number; seconds: number } {
+function playlistOf(definition: Definition, series: readonly SampleAlbum[], taken?: Array<{ duration: number }>): { tracks: number; seconds: number } {
+    // over an own source the engine's registry is not in the Painel: the playlist is what the albums take (the order inside it does not change the count)
+    if (taken) return { tracks: taken.length, seconds: taken.reduce((sum, track) => sum + track.duration, 0) }
     const recipe = new BlockRecipeAlgorithm({ definition: { ...definition, source: 'spotify' } })
     const albums = series.map((album) => ({ id: album.id, title: album.name, artist: album.name, tracks: tracksOf(album) }))
     type Made = { playlists: Array<{ tracks: Array<{ duration?: number }> }> }
@@ -105,11 +126,12 @@ function playlistOf(definition: Definition, series: readonly SampleAlbum[]): { t
 }
 
 /** The recipe on the sample series: each album, the counts of the series, and the playlist that comes out. */
-export function previewOf(definition: Definition, series: readonly SampleAlbum[] = SAMPLE_SERIES): SeriesPreview {
-    const albums = series.map((album) => previewOfAlbum(definition, album))
+export function previewOf(definition: Definition, series: readonly SampleAlbum[] = SAMPLE_SERIES, own?: SourceStrategy): SeriesPreview {
+    const albums = series.map((album) => previewOfAlbum(definition, album, own))
     const counts = noCounts()
     for (const album of albums) for (const fate of FATES) counts[fate] += album.counts[fate]
-    return { albums, counts, playlist: playlistOf(definition, series) }
+    const taken = own ? albums.flatMap((preview) => preview.rows.filter((row) => row.fate === 'in').map((row) => ({ duration: secondsOf(row.length) }))) : undefined
+    return { albums, counts, playlist: playlistOf(definition, series, taken) }
 }
 
 /** m:ss of a number of seconds. */

@@ -646,7 +646,9 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 [data-admin-skin="albumblender"] .srcs .ak-badge { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 [data-admin-skin="albumblender"] .srcs > .cms-msg, [data-admin-skin="albumblender"] .srcs .pane > .cms-msg { margin: 8px; }
 @media (max-width: 860px) {
-    [data-admin-skin="albumblender"] .srcs { height: calc(100vh - 208px); min-height: 440px; }
+    /* UAT-340: on the phone the screen of the source has its own back arrow and title, as the prototype: the section header is not drawn */
+    .cms[data-own-source] .ak-top { display: none; }
+    [data-admin-skin="albumblender"] .srcs { height: calc(100vh - 48px); min-height: 440px; }
     [data-admin-skin="albumblender"] .srcs .ai-top .crumb, [data-admin-skin="albumblender"] .srcs .ai-top p { display: none; }
     [data-admin-skin="albumblender"] .srcs .ai-top { flex-wrap: nowrap; gap: 8px; }
     [data-admin-skin="albumblender"] .srcs .ai-top h1 { font-size: 19px; }

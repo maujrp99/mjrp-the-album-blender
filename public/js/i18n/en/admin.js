@@ -904,6 +904,7 @@ export const admin = {
     'admin.recipes.builder.ownGone': "An own source this Painel cannot read",
     'admin.recipes.builder.ownGoneHint': "The recipe points to an own source that is not published or that this Painel cannot read. With it, the recipe is unavailable on the Blend screen; choose another source.",
     'admin.recipes.builder.guideOwn': "The example below orders by Spotify popularity: the order of this own source is in the preview of its own screen.",
+    'admin.recipes.builder.guideOwnOrder': "The order below is the one of this own source, on the example series of its own screen: the places of your ranking and of BestEverAlbums are example ones, made up.",
     'admin.recipes.group.label': "Groups of the recipe",
     'admin.recipes.group.ing': "Ingredients",
     'admin.recipes.group.ingBuilder': "Ingredients · the blocks",

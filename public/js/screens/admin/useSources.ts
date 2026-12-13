@@ -52,6 +52,8 @@ export interface Chat {
 
 export interface OwnSources {
     read: SourcesRead | null
+    /** The ranking strategy of a definition (the recipe builder's preview orders by the source chosen). */
+    strategy: (definition: SourceDefinition) => Promise<SourceStrategy>
     open: boolean
     chat: Chat
     show: () => void
@@ -152,7 +154,7 @@ export function useSources(deps: SourcesDeps): OwnSources {
     const restart = useCallback(() => { talk.current += 1; setChat((was) => ({ ...EMPTY, take: was.take })) }, [])
 
     return {
-        read, open, chat,
+        read, strategy, open, chat,
         show: useCallback(() => setOpen(true), []),
         hide: useCallback(() => setOpen(false), []),
         send, retry, reuse, saveSource, restart,

@@ -23,12 +23,13 @@
  * setup and the total duration are not blocks: a note says where they are.
  */
 import { useEffect, useRef, useState } from 'react'
+import type { SourceStrategy } from './sourceModel'
 import { RECIPE_GROUPINGS, RECIPE_MINIMUMS, RECIPE_SOURCES, ownSourceIdOf, ownSourceRef, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 import { t, tPlural } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
 import { GroupPanel, GroupTabs, TextAndLook, WhereItShows, marksOf, textFieldId } from './RecipeGroups'
 import { SubHead, lengthWords, priorityWords, wordsOf } from './RecipeQuestions'
-import { FATES, SAMPLE_SERIES, clockOf, lengthOf, previewOf, type AlbumPreview, type Fate, type SeriesPreview } from './recipePreview'
+import { FATES, OWN_SERIES, SAMPLE_SERIES, clockOf, lengthOf, previewOf, type AlbumPreview, type Fate, type SeriesPreview } from './recipePreview'
 import { LOCALES, builderProblem, hasNoName, type Definition, type Group, type RecipeDraft } from './recipesModel'
 import { nameOf, type Builder, type Recipes } from './useRecipes'
 import type { OwnSources } from './useSources'
@@ -131,14 +132,43 @@ function Counts({ preview, definition }: { preview: SeriesPreview; definition: D
     return <div className="rcp-pvcount">{shown.map((fate) => <span key={fate} className={`ak-badge ${FATE_TAG[fate]}`} data-count={fate}>{t(`admin.recipes.builder.count.${fate}`, { count: preview.counts[fate] })}</span>)}</div>
 }
 
+/** F99 (UAT-343): the own source a recipe is over, and its strategy (loaded late): the preview orders by it. `waiting`: chosen, not loaded yet. */
+function useOwnOrder(source: string, own?: OwnSources): { entry: OwnSource | undefined; strategy: SourceStrategy | undefined; waiting: boolean } {
+    const chosen = ownSourceIdOf(source)
+    const entry = chosen === null ? undefined : own?.read?.sources.find((one) => one.id === chosen)
+    const [made, setMade] = useState<{ id: string; version: number; strategy: SourceStrategy } | null>(null)
+    const strategyOf = own?.strategy
+    useEffect(() => {
+        if (!entry || !strategyOf) return undefined
+        let alive = true
+        strategyOf(entry.definition).then((strategy) => { if (alive) setMade({ id: entry.id, version: entry.version, strategy }) }, () => {})
+        return () => { alive = false }
+    }, [entry, strategyOf])
+    const strategy = entry && made?.id === entry.id && made.version === entry.version ? made.strategy : undefined
+    return { entry, strategy, waiting: Boolean(entry) && !strategy }
+}
+
+const previewFor = (definition: Definition, strategy: SourceStrategy | undefined, waiting: boolean): SeriesPreview | null => {
+    if (waiting || !validateRecipeDefinition(definition).ok) return null
+    return strategy ? previewOf(definition, OWN_SERIES, strategy) : previewOf(definition)
+}
+
+/** The line about the order of the preview, when the source is not Spotify's: a fixed source, the own source read, or the one gone. */
+const guideOf = (source: string, entry: OwnSource | undefined): string => {
+    if (source === 'spotify') return ''
+    const key = ownSourceIdOf(source) === null ? 'guideOther' : entry ? 'guideOwnOrder' : 'guideOwn'
+    return ` ${t(`admin.recipes.builder.${key}`)}`
+}
+
 /** The preview on a sample series (REQ-14): the playlist that comes out, then each album. */
-function Preview({ builder }: { builder: Builder }) {
+function Preview({ builder, own }: { builder: Builder; own?: OwnSources }) {
     const definition = builder.recipe.definition!
-    const preview = validateRecipeDefinition(definition).ok ? previewOf(definition) : null
+    const { entry, strategy, waiting } = useOwnOrder(definition.source, own)
+    const preview = previewFor(definition, strategy, waiting)
     return (
         <aside className="rcp-pv in-grp" aria-label={t('admin.recipes.builder.previewLabel')} data-preview="series">
             <h3>{t('admin.recipes.builder.preview')}</h3>
-            <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.builder.guide', { count: SAMPLE_SERIES.length })}{definition.source === 'spotify' ? '' : ` ${t(ownSourceIdOf(definition.source) === null ? 'admin.recipes.builder.guideOther' : 'admin.recipes.builder.guideOwn')}`}</p>
+            <p className="rcp-pvguide"><b>{t('admin.recipes.builder.howToRead')}</b> {t('admin.recipes.builder.guide', { count: SAMPLE_SERIES.length })}{guideOf(definition.source, entry)}</p>
             {preview ? (
                 <>
                     <p className="rcp-pvtotal" data-playlist-tracks={preview.playlist.tracks} data-playlist-seconds={preview.playlist.seconds}>
@@ -148,7 +178,7 @@ function Preview({ builder }: { builder: Builder }) {
                     <Counts preview={preview} definition={definition} />
                     {preview.albums.map((album) => <AlbumRows key={album.album.id} album={album} />)}
                 </>
-            ) : <p className="ak-err-t" data-preview-waits>{t('admin.recipes.builder.outOfBounds')}</p>}
+            ) : waiting ? null : <p className="ak-err-t" data-preview-waits>{t('admin.recipes.builder.outOfBounds')}</p>}
         </aside>
     )
 }
@@ -341,7 +371,7 @@ export function RecipeBuilder({ recipes, own, onKept }: { recipes: Recipes; own?
                             <Blocks recipes={recipes} own={own} />
                             <div className="rcp-fixed"><b>{t('admin.recipes.builder.fixedTitle')}</b> {t('admin.recipes.builder.fixed')}</div>
                         </div>
-                        <Preview builder={builder} />
+                        <Preview builder={builder} own={own} />
                     </div>
                 ) : <TextAndLook id={BUILDER} recipe={builder.recipe} missingName={missing} onChange={change} side={<WhereItShows id={BUILDER} recipe={{ ...builder.recipe, visible: true }} isRecommended={false} />} />}
             </GroupPanel>

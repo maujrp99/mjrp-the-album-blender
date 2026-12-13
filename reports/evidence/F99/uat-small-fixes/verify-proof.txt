@@ -1,0 +1,22 @@
+PASS chromium 390 UAT-343(1) the builder's preview orders by the chosen own source (the owner's places first), and says so — Paranoid Android | Let Down | Exit Music (For a Film)
+PASS chromium 390 UAT-340 on the phone the section header is not drawn: the screen starts at the top (was ~170 px down) — {"barShown":false,"screenTop":28,"scroll":true}
+PASS chromium 390 no error in the console
+PASS chromium 1280 UAT-343(1) the builder's preview orders by the chosen own source (the owner's places first), and says so — Paranoid Android | Let Down | Exit Music (For a Film)
+PASS chromium 1280 UAT-340 on the computer the section header stays — {"barShown":true,"screenTop":114,"scroll":true}
+PASS chromium 1280 no error in the console
+PASS chromium 390 UAT-341 the warning is by the chosen card, inside the visible screen, and the results area stays empty — {"noteTop":724,"noteBottom":844,"viewport":844,"results":""}
+PASS chromium 390 no error in the console
+PASS chromium 1280 UAT-341 the warning is by the chosen card, inside the visible screen, and the results area stays empty — {"noteTop":752,"noteBottom":800,"viewport":800,"results":""}
+PASS chromium 1280 no error in the console
+PASS webkit 390 UAT-343(1) the builder's preview orders by the chosen own source (the owner's places first), and says so — Paranoid Android | Let Down | Exit Music (For a Film)
+PASS webkit 390 UAT-340 on the phone the section header is not drawn: the screen starts at the top (was ~170 px down) — {"barShown":false,"screenTop":28,"scroll":true}
+PASS webkit 390 no error in the console
+PASS webkit 1280 UAT-343(1) the builder's preview orders by the chosen own source (the owner's places first), and says so — Paranoid Android | Let Down | Exit Music (For a Film)
+PASS webkit 1280 UAT-340 on the computer the section header stays — {"barShown":true,"screenTop":114,"scroll":true}
+PASS webkit 1280 no error in the console
+PASS webkit 390 UAT-341 the warning is by the chosen card, inside the visible screen, and the results area stays empty — {"noteTop":724,"noteBottom":844,"viewport":844,"results":""}
+PASS webkit 390 no error in the console
+PASS webkit 1280 UAT-341 the warning is by the chosen card, inside the visible screen, and the results area stays empty — {"noteTop":752,"noteBottom":800,"viewport":800,"results":""}
+PASS webkit 1280 no error in the console
+
+20 of 20 pass
