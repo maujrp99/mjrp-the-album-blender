@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-13 10:16] decision — criticidade 1 dada pelo MJRP aos consertos de hoje (F99)
+Branch: fix/f99-uat-343-suggested-names
+
+- MJRP: «ok a criticidade do que está fazendo é 1». Complexidade 2, dada pelo integrador (o nome sugerido pela IA no servidor e na tela; lado B descartado). Ramo rebaseado na main; o commit do conserto passou a 2819e4f.
+
 ## [2026-12-13 09:37] step — UAT-343: o nome da fonte vem sugerido pela IA; o lado B sai
 
 Branch: fix/f99-uat-343-suggested-names
