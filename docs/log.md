@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-13 10:42] decision — F99 passa à via rápida: o MJRP é o juiz da tela
+Branch: fix/f99-uat-343-suggested-names
+
+- MJRP: «Sem trava visual eu sou o juiz». A trava visual pede o Touch ID ou a passkey dele no merge, no lugar da reconferência por agente.
+
 ## [2026-12-13 10:16] decision — criticidade 1 dada pelo MJRP aos consertos de hoje (F99)
 Branch: fix/f99-uat-343-suggested-names
 
