@@ -173,7 +173,7 @@ function Conflict({ crate, a, b }: { crate: Crate; a: number; b: number }) {
 }
 
 function Message({ crate }: { crate: Crate }) {
-    return <Said step={crate.save.step}><Told crate={crate} /></Said>
+    return <Said step={crate.save.step} mark={crate.save}><Told crate={crate} /></Said>
 }
 
 function Told({ crate }: { crate: Crate }) {

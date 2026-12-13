@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 23:00] step — UAT-349 and UAT-350: the save's message sits fixed by the top bar, the page does not move
+
+Branch: fix/f100-painel-small-fixes
+
+Decisão do MJRP: a mensagem do salvar fica junto da barra de cima (sobre o conteúdo) e a página não rola até ela; cada resposta do salvar é uma mensagem nova, então a segunda recusa também aparece. Testes: test/screens/admin/TextsPanel.test.tsx.
+
 ## [2026-12-12 22:59] step — UAT-345 and UAT-346: green «on in production», dashed box for the candidates
 
 Branch: fix/f100-painel-small-fixes

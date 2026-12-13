@@ -198,18 +198,27 @@ describe('the save bar', () => {
         expect(text('.cms-bar-info b')).toBe('All saved')
     })
 
-    it('what the save said is brought to where the person is: «saved and live», and the refusal too (F105, the judge\'s P1)', async () => {
-        const brought: Array<string | null> = []
+    it('what the save said sits fixed by the top bar and the page does not move; every refusal shows it again (F105, UAT-349, UAT-350)', async () => {
+        const moved: Array<string | null> = []
         const proto = Element.prototype as unknown as { scrollIntoView?: () => void }
         const before = proto.scrollIntoView
-        proto.scrollIntoView = function (this: Element) { brought.push(this.getAttribute('data-state')) }
+        proto.scrollIntoView = function (this: Element) { moved.push(this.getAttribute('data-state')) }
         try {
-            const { edit, click } = await show()
+            const { edit, click, app } = await show()
             await edit('albums.count', 'pt', 'muitos álbuns')
             await click('[data-act="save"]')
+            const first = app.querySelector('[data-state="invalid"]') as HTMLElement
+            expect(first.closest('.cms-said')?.parentElement?.classList.contains('ak-top')).toBe(true)
+            await edit('albums.count', 'pt', 'ainda muitos álbuns')
+            await click('[data-act="save"]')
+            const second = app.querySelector('[data-state="invalid"]') as HTMLElement
+            // the same refusal said a second time is a new message: it is shown again, not left as it was
+            expect(second).not.toBe(first)
             await edit('albums.count', 'pt', '{count} álbuns seus')
             await click('[data-act="save"]')
-            expect(brought.filter(Boolean)).toEqual(['invalid', 'saved'])
+            expect(app.querySelector('[data-state="saved"]')?.closest('.cms-said')?.parentElement?.classList.contains('ak-top')).toBe(true)
+            // nothing took the page to the message
+            expect(moved).toEqual([])
         } finally {
             proto.scrollIntoView = before
         }
@@ -429,7 +438,7 @@ describe('«Descartar · Salvar» in the top bar, at the same place on every scr
         expect(text('.ak-top > .cms-bar .cms-bar-info b')).toBe('1 change not saved')
     })
 
-    it('the same place on the overview, on a new screen, on the crate and on the recipes; what the save says opens in the content', async () => {
+    it('the same place on the overview, on a new screen, on the crate and on the recipes; what the save says is fixed by the top bar, not in the content (UAT-350)', async () => {
         for (const section of ['', 'identity', 'tab', 'menu', 'file', 'crate', 'recipes'] as const) {
             const { app } = await show({ section })
             expect(keys(app), section).toEqual(['discard', 'save'])
@@ -439,8 +448,8 @@ describe('«Descartar · Salvar» in the top bar, at the same place on every scr
         const { app, click, edit } = await show()
         await edit('albums.title', 'en', 'Records')
         await click('.ak-top [data-act="save"]')
-        expect(app.querySelector('.ak-pad [data-state="saved"]')).not.toBeNull()
-        expect(app.querySelector('.ak-top [data-state="saved"]')).toBeNull()
+        expect(app.querySelector('.ak-top [data-state="saved"]')).not.toBeNull()
+        expect(app.querySelector('.ak-pad [data-state="saved"]')).toBeNull()
     })
 })
 
