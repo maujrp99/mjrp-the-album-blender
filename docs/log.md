@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 22:58] step — UAT-344: the command of the round of «Update values» moves behind the Discogs switch
+
+Branch: fix/f100-painel-small-fixes
+
+O comando da rodada (updateAll, readOne, stop) saiu de controllers/InventoryValues.js para o módulo da função (features/discogs/parts.js, `command`); com a chave desligada o controlador não tem comando. Teste: test/features/discogs/roundCommand.test.js.
+
 ## [2026-12-12 18:26] session — fecho do orquestrador: link do Admin, conform e info-arch no ar
 
 Branch: main
