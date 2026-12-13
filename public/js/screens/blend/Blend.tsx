@@ -179,6 +179,13 @@ function barNoteOf(chosen: Series | null, recipe: CatalogRecipe | null, choices:
     return t('blend.bar.ready', { recipe: recipeName(recipe), duration: choices.duration })
 }
 
+/** F99: the warning of a recipe whose own source could not be read, by the cards; the screen brings it into view when it shows. */
+function SourceUnavailable() {
+    const note = useRef<HTMLParagraphElement>(null)
+    useEffect(() => { note.current?.scrollIntoView?.({ block: 'nearest' }) }, [])
+    return <p ref={note} role="alert" data-own-source-unavailable className="mt-4 flex items-center gap-2 text-red-400 font-semibold"><Icon name="AlertCircle" className="w-5 h-5 shrink-0" />{t('blend.sourceUnavailable')}</p>
+}
+
 function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series | null; recipes: CatalogRecipe[]; recipeId: string | null; onSelect: (recipe: RecipeOfCard) => void }) {
     if (!chosen) {
         return (
@@ -193,9 +200,7 @@ function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series
             <div id="blend-recipe-cards">
                 <RecipeCards recipes={recipes} selectedId={recipeId} onSelect={onSelect} />
             </div>
-            {recipes.find(candidate => candidate.id === recipeId)?.unavailable ? (
-                <p role="alert" data-own-source-unavailable className="mt-4 flex items-center gap-2 text-red-400 font-semibold"><Icon name="AlertCircle" className="w-5 h-5 shrink-0" />{t('blend.sourceUnavailable')}</p>
-            ) : null}
+            {recipes.find(candidate => candidate.id === recipeId)?.unavailable ? <SourceUnavailable key={recipeId} /> : null}
         </section>
     )
 }

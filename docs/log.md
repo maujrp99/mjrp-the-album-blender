@@ -4,6 +4,12 @@
 
 
 
+## [2026-12-12 23:05] step — F99: the unavailable-source warning is brought into view; real-browser check of the small fixes (UAT-340, 341, 343)
+
+Branch: fix/f99-own-source-small-fixes
+
+O aviso de fonte indisponível rola até aparecer junto dos cartões; verify.mjs (chromium e webkit, 390 e 1280, 20 de 20) e as capturas em reports/evidence/F99/uat-small-fixes/.
+
 ## [2026-12-12 23:02] step — F99: the builder's preview orders by the chosen own source (UAT-343, part 1)
 
 Branch: fix/f99-own-source-small-fixes
