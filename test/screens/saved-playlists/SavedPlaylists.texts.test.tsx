@@ -82,8 +82,12 @@ describe('in Portuguese the screen speaks Portuguese', () => {
         expect(text).toContain('Adicionar playlists')
         expect(text).toContain('Abrir a série de álbuns')
         expect(text).toContain('Editar lote')
-        expect([...rendered.app.querySelectorAll('#genericSort option')].map(option => option.textContent)).toEqual(['Atualizadas recentemente', 'Nome (A-Z)', 'Nome (Z-A)'])
-        expect(rendered.app.querySelector('#filter-series option')!.textContent).toBe('Todas as séries de álbuns')
+        // F114: the order and the groups are in the panel of the funnel
+        expect(rendered.app.querySelector('#filtersButton')!.getAttribute('aria-label')).toBe('Filtros e ordem')
+        await rendered.act(() => { rendered.app.querySelector<HTMLElement>('#filtersButton')!.click() })
+        expect([...rendered.app.querySelectorAll('#filtersPanel [data-sort]')].map(option => option.textContent)).toEqual(['Atualizadas recentemente', 'Nome (A-Z)', 'Nome (Z-A)'])
+        expect(rendered.app.querySelector('#filtersPanel [data-group="series"] .filter-panel__heading')!.textContent).toBe('Série de álbuns')
+        await rendered.act(() => { rendered.app.querySelector<HTMLElement>('#filtersButton')!.click() })
 
         await rendered.act(() => { rendered.app.querySelector<HTMLElement>('.batch-header')!.click() })
         await rendered.act(() => { rendered.app.querySelector<HTMLElement>('.playlist-row .playlist-row-buttons button:last-child')!.click() })
