@@ -193,18 +193,23 @@ describe('the inventory screen: values (F75)', () => {
         })
 
         it('«Sort by» orders by value in the two directions, the item with no value last', async () => {
-            const select = document.getElementById('inventorySort')
-            const shown = () => [...document.querySelectorAll('.inventory-card-wrapper')].map(one => one.dataset.albumId)
-            expect([...select.options].map(option => option.textContent)).toEqual(expect.arrayContaining(['Value (↓)', 'Value (↑)']))
+            // F114: the order is in the panel of the funnel, and the computer shows one section per status: the order holds inside each
+            const sections = () => [...document.querySelectorAll('[data-status-section]')].map(section => [...section.querySelectorAll('.inventory-card-wrapper')].map(one => one.dataset.albumId))
+            const bySection = (order) => sections().map(section => order.filter(id => section.includes(id)))
+            const choose = async (value) => {
+                await press(() => { if (!document.getElementById('filtersPanel')) document.getElementById('filtersButton').click() })
+                await press(() => document.querySelector(`#filtersPanel [data-sort="${value}"]`).click())
+            }
+            await press(() => document.getElementById('filtersButton').click())
+            expect([...document.querySelectorAll('#filtersPanel [data-sort]')].map(option => option.textContent)).toEqual(expect.arrayContaining(['Value (↓)', 'Value (↑)']))
 
-            select.value = 'value'
-            await press(() => select.dispatchEvent(new Event('change', { bubbles: true })))
-            expect(shown()).toEqual(['written', 'owned', 'wanted', 'wished'])
+            await choose('value')
+            expect(view.controller.state.filteredAlbums.map(item => item.id)).toEqual(['written', 'owned', 'wanted', 'wished'])
+            expect(sections()).toEqual(bySection(['written', 'owned', 'wanted', 'wished']))
 
-            const again = document.getElementById('inventorySort')
-            again.value = 'value_asc'
-            await press(() => again.dispatchEvent(new Event('change', { bubbles: true })))
-            expect(shown()).toEqual(['wanted', 'owned', 'written', 'wished'])
+            await choose('value_asc')
+            expect(view.controller.state.filteredAlbums.map(item => item.id)).toEqual(['wanted', 'owned', 'written', 'wished'])
+            expect(sections()).toEqual(bySection(['wanted', 'owned', 'written', 'wished']))
         })
     })
 

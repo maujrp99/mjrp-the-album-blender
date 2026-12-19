@@ -26,6 +26,7 @@ import { inventoryParts } from '../../../public/js/screens/inventory/index'
 import { registerTexts } from '../../../public/js/i18n/t.js'
 import { SCENARIOS, keyOf, prepare, harness } from '../../support/inventoryScenarios.js'
 import before from '../../fixtures/inventoryBeforeF83.json'
+import { canonBar, chooseOnBar, groupOfList, sameFocus } from '../../support/filterBar'
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -60,6 +61,28 @@ export async function play(scenario: Scenario, raw = false): Promise<Record<stri
     }
     const snaps: Record<string, string | null> = {}
     const h = harness({ session, act: (work: () => Promise<void>) => act(work), phone, snaps })
+    // F114: the old lists of the computer's row are the Mauctus bar now (test/support/filterBar.ts), and the one switch of the view is two icons
+    const { select, click, clickText } = h
+    // the scenarios point at «the first card», «the second row»: the old screen's order, the order of the sort (the controller's list); the
+    // sections put the albums in another order on the page, so the n-th album of that list is found where the sections put it
+    const inOldOrder = (selector: string, index: number): [string, number] => {
+        const nodes = [...document.querySelectorAll<HTMLElement>(selector)]
+        const ids = nodes.map(node => node.closest<HTMLElement>('[data-album-id]')?.dataset.albumId)
+        if (!document.querySelector('.inv-sections') || ids.some(id => !id)) return [selector, index]
+        const order = (session.controller().state.filteredAlbums as { id: string }[]).map(item => item.id)
+        const wanted = [...nodes.keys()].sort((x, y) => order.indexOf(ids[x]!) - order.indexOf(ids[y]!))[index]
+        return [selector, wanted ?? index]
+    }
+    h.clickText = (selector: string, index = 0) => clickText(...inOldOrder(selector, index))
+    h.select = (selector: string, value: string, index = 0) => {
+        if (groupOfList(selector) && !document.querySelector('.inventory-view--phone')) return chooseOnBar(selector, value)
+        const [found, at] = inOldOrder(selector, index)
+        return select(found, value, at)
+    }
+    h.click = (selector: string, index = 0) => {
+        if (selector !== '#toggleViewMode' || !document.querySelector('#viewModeGrid')) return click(...inOldOrder(selector, index))
+        return click(document.querySelector('#viewModeGrid')!.getAttribute('aria-pressed') === 'true' ? '#viewModeList' : '#viewModeGrid')
+    }
     await session.enter()
     await h.settle()
     await scenario.run(h)
@@ -76,6 +99,47 @@ export function withoutF110(page: string | null): string | null {
     return page
         .replace(/<div class="inv-sheet__group"><button[^>]*id="buildSeriesBtn"[^>]*>.*?<\/button><p class="inv-sheet__note">[^<]*<\/p><\/div>/g, '')
         .replace(/<button[^>]*id="buildSeriesBtn"[^>]*>.*?<\/button>/g, '')
+}
+
+/**
+ * THE DECIDED DIFFERENCE of F114 on the computer (MJRP, 2026-12-19 19:02), besides the bar (test/support/filterBar.ts): the counts of the
+ * header are one segmented control «All · Owned · Not Owned · Wishlist»; the albums come in one section per status (Owned, Wishlist,
+ * Not Owned: the order of the sort inside each), each with a header that folds it; the bin of a card or a row is neutral. Both pages are put
+ * in one form before they are compared: the counts taken out, the sections undone into one grid (or list) and the old albums put in the
+ * same order of statuses (the status of each album is read from the section the new page put it in), the bins in one class. Everything else
+ * is compared to the letter. Inventory.mauctusBar.test.tsx proves the segmented control, the sections and «More actions» themselves.
+ */
+const STATUS_RANK: Record<string, number> = { owned: 0, wishlist: 1, 'not-owned': 2 }
+
+export function canonPair(now: string | null, then: string | null): [string | null, string | null] {
+    // the pages hold the text of a title as it is («Hejira <b>»): it is kept as text, not read as a tag, so both pages parse the same way
+    const open = (html: string) => { const box = document.createElement('div'); box.innerHTML = html.replace(/<(\/?)b>/g, '&lt;$1b&gt;'); return box }
+    if (!now || !then || !now.startsWith('<') || !then.startsWith('<')) return [now, then]
+    const a = open(now)
+    a.innerHTML = canonBar(a.innerHTML)!
+    const b = open(then)
+    b.innerHTML = canonBar(b.innerHTML)!
+    const statusOf = new Map<string, string>()
+    a.querySelectorAll<HTMLElement>('[data-status-section]').forEach(section => {
+        section.querySelectorAll<HTMLElement>('[data-album-id]').forEach(item => statusOf.set(item.dataset.albumId!, section.dataset.statusSection!))
+    })
+    for (const box of [a, b]) {
+        if (box.querySelector('.inventory-view--phone')) continue
+        box.querySelectorAll('.stats-row [role="group"]').forEach(group => group.remove())
+        box.querySelectorAll('.delete-album-btn').forEach(bin => bin.classList.remove('text-red-400', 'btn-trash'))
+    }
+    a.querySelectorAll('.inv-sections').forEach(sections => {
+        const lists = [...sections.querySelectorAll('.albums-grid, .albums-list')]
+        const one = (lists[0]?.cloneNode(false) as HTMLElement) ?? document.createElement('div')
+        lists.forEach(list => one.append(...list.childNodes))
+        sections.replaceWith(one)
+    })
+    b.querySelectorAll('#inventory-grid-container > .albums-grid, #inventory-grid-container > .albums-list').forEach(list => {
+        const items = [...list.children] as HTMLElement[]
+        const rank = (item: HTMLElement) => STATUS_RANK[statusOf.get(item.dataset.albumId ?? '') ?? ''] ?? 9
+        list.replaceChildren(...items.map((item, i) => ({ item, i })).sort((x, y) => rank(x.item) - rank(y.item) || x.i - y.i).map(({ item }) => item))
+    })
+    return [a.innerHTML, b.innerHTML]
 }
 
 describe('the inventory screen in React draws what the hand-made one drew', () => {
@@ -97,7 +161,10 @@ describe('the inventory screen in React draws what the hand-made one drew', () =
             if (process.env.F83_DUMP) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/${key.replace(/\W+/g, '_')}.json`, JSON.stringify(snaps))
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
-                expect(page, `${key} · ${label}`).toBe(captured[key][label])
+                if (label.startsWith('focus · ') && sameFocus(page, captured[key][label])) continue
+                const [now, then] = canonPair(page, captured[key][label])
+                if (process.env.F83_DUMP && now !== then) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/canon.json`, JSON.stringify({ label, now, then }))
+                expect(now, `${key} · ${label}`).toBe(then)
             }
         })
     }
@@ -114,7 +181,8 @@ describe('what F110 added is the only thing taken out (F110)', () => {
         const scenario = SCENARIOS.find(s => s.name === 'grid, values off, three statuses')!
         const page = (await play(scenario, true))['the cards']!
         expect(page.match(/id="buildSeriesBtn"/g)).toHaveLength(1)
-        expect(withoutF110(page)).toBe(captured[keyOf(scenario)]['the cards'])
+        const [now, then] = canonPair(withoutF110(page), captured[keyOf(scenario)]['the cards'])
+        expect(now).toBe(then)
     })
 
     it('the phone draws «Build series» first in the sheet of actions, with its words', async () => {

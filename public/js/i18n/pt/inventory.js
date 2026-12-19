@@ -16,6 +16,8 @@ export const inventory = {
     'inventory.format.vinyl': 'Vinil',
     'inventory.format.digital': 'Digital',
     'inventory.sort.label': 'Ordenar por',
+    'inventory.filter.format': 'Formato',
+    'inventory.more': 'Mais ações',
     'inventory.view.toggle': 'Alternar entre grade e lista',
 
     'inventory.action.series.label': 'Trazer ao acervo os álbuns das séries',

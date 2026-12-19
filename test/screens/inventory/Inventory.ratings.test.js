@@ -43,18 +43,19 @@ describe('the inventory screen: ratings and order (F71, S-56)', () => {
     })
 
     describe('the order', () => {
-        it('a select in the filters row offers each criterion in its two directions, with the arrow, by artist at first', async () => {
-            const select = document.getElementById('inventorySort')
+        // F114: the order is the first section of the panel the funnel of the bar opens (Mauctus `fbar`)
+        const orders = () => [...document.querySelectorAll('#filtersPanel [data-sort]')]
+        const openPanel = () => press(() => { if (!document.getElementById('filtersPanel')) document.getElementById('filtersButton').click() })
 
-            expect(select.tagName).toBe('SELECT')
-            expect(select.closest('.filters-row')).not.toBe(null)
-            expect(select.getAttribute('aria-label')).toBe('Sort by')
-            expect([...select.options].map(option => [option.value, option.textContent])).toEqual([
+        it('the panel of the funnel offers each criterion in its two directions, with the arrow, by artist at first', async () => {
+            await openPanel()
+            expect(document.getElementById('filtersButton').closest('.filters-row')).not.toBe(null)
+            expect(orders().map(option => [option.dataset.sort, option.textContent])).toEqual([
                 ['artist', 'Artist (A-Z)'], ['artist_desc', 'Artist (Z-A)'], ['averageRating', 'Avg Rating (↓)'], ['averageRating_asc', 'Avg Rating (↑)'],
                 ['averagePopularity', 'Avg Pop (↓)'], ['averagePopularity_asc', 'Avg Pop (↑)'], ['value', 'Value (↓)'], ['value_asc', 'Value (↑)'],
             ['addedToInventory', 'Newest'], ['addedToInventory_asc', 'Oldest']
             ])
-            expect(select.value).toBe('artist')
+            expect(orders().filter(option => option.getAttribute('aria-pressed') === 'true').map(option => option.dataset.sort)).toEqual(['artist'])
             expect(cards()).toEqual(['inv-never', 'inv-ten', 'inv-wall', 'inv-fragile'])
         })
 
@@ -66,11 +67,11 @@ describe('the inventory screen: ratings and order (F71, S-56)', () => {
             ['addedToInventory_asc', ['inv-wall', 'inv-ten', 'inv-fragile', 'inv-never']],
             ['artist_desc', ['inv-fragile', 'inv-wall', 'inv-ten', 'inv-never']]
         ])('choosing %s orders the cards, keeps the choice, and puts an item with no value last', async (value, expected) => {
-            const select = document.getElementById('inventorySort')
-            select.value = value
-            await press(() => select.dispatchEvent(new Event('change', { bubbles: true })))
+            await openPanel()
+            await press(() => document.querySelector(`#filtersPanel [data-sort="${value}"]`).click())
             expect(cards()).toEqual(expected)
-            expect(document.getElementById('inventorySort').value).toBe(value)
+            await openPanel()
+            expect(document.querySelector(`#filtersPanel [data-sort="${value}"]`).getAttribute('aria-pressed')).toBe('true')
         })
 
         it('works with the filters: the order goes on inside what the filter lets through', async () => {

@@ -22,6 +22,8 @@ export const inventory = {
     'inventory.format.vinyl': 'Vinyl',
     'inventory.format.digital': 'Digital',
     'inventory.sort.label': 'Sort by',
+    'inventory.filter.format': 'Format',
+    'inventory.more': 'More actions',
     'inventory.view.toggle': 'Toggle grid/list view',
 
     'inventory.action.series.label': 'Add the albums of my series',

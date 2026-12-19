@@ -17,7 +17,8 @@ import { useLocale } from '../../react-bridge/useLocale'
 import { usePhone } from '../../react-bridge/usePhone'
 import { Breadcrumb, inventoryTrail } from '../../ui/Breadcrumb'
 import { Filters } from './Filters'
-import { Grid } from './Grid'
+import { Grid, sectionsOnScreen } from './Grid'
+import { useFolding } from '../../ui/folding'
 import { Header } from './Header'
 import { useFeaturePieces } from '../../react-bridge/useFeaturePieces'
 import type { DiscogsPieces } from '../../features/discogs/pieces'
@@ -51,6 +52,8 @@ export function Inventory({ controller, bridge }: Props) {
     const sourceOn = state.value?.source === SourceState.ON
     // the pieces of the feature «Discogs values» (F93): none while it is not on, and then its places draw nothing
     const discogs = useFeaturePieces<DiscogsPieces>('discogsValues')
+    // F114: the computer's sections (one per status) fold one by one or all at once from the bar; kept here, above the box drawn anew
+    const folding = useFolding(sectionsOnScreen(state, phone))
 
     // the app says it uses the Discogs API while the Discogs values are on (the footer of the shell reads this small store); never while drawing
     useEffect(() => { showDiscogsNotice(sourceOn) }, [sourceOn])
@@ -93,12 +96,12 @@ export function Inventory({ controller, bridge }: Props) {
         <div className={`inventory-view container pb-20${pick.on ? ' is-picking' : ''}`}>
             <header className="view-header mb-8 fade-in">
                 <Breadcrumb crumbs={inventoryTrail()} onNavigate={navigate} />
-                <Header state={state} controller={controller} />
+                <Header state={state} controller={controller} segmented />
                 <Totals key={bridge.valuesKey()} known={state.value} controller={controller} />
                 <div id="inventoryNotices">{discogs ? <discogs.Notices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
-                <Filters state={state} controller={controller} pick={pick} />
+                <Filters state={state} controller={controller} pick={pick} folding={folding} />
             </header>
-            <div id="inventory-grid-container" key={bridge.gridKey()}><Grid state={state} bridge={bridge} actions={items} /></div>
+            <div id="inventory-grid-container" key={bridge.gridKey()}><Grid state={state} bridge={bridge} actions={items} folding={folding} /></div>
         </div>
         <PickBar pick={pick} items={state.albums} phone={false} />
         </PickContext.Provider>
