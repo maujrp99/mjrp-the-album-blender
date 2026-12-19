@@ -32,6 +32,15 @@ function requireAlbum(album) {
  * What a read of the album load adds to an item: the averages, and the cover when the item had
  * none. The cover is one field inside `albumData`: a dotted path, so the rest of it is untouched.
  */
+/** The genres the person wrote, as kept: up to 10 names of up to 60 characters; an empty list is null. */
+function writtenGenres(value) {
+    if (value === null) return null
+    if (!Array.isArray(value) || value.length > 10 || !value.every(name => typeof name === 'string' && name.trim() && name.length <= 60)) {
+        throw new Error('The genres written must be a list of up to 10 names')
+    }
+    return value.length > 0 ? value.map(name => name.trim()) : null
+}
+
 function readFacts(averages, coverUrl) {
     const data = {}
     // JSON round trip: a value that is undefined is left out, Firestore refuses it
@@ -95,16 +104,18 @@ export class InventoryRepository extends BaseRepository {
      * question (findByAlbumId reads the inventory when it has no answer kept).
      *
      * @param {Object[]} albums - each { id, title, artist, ... }; at most what one batch holds
+     * @param {Object} [options]
+     * @param {Function} [options.genreReadOf] - (album) => the genres the album brought (F111), or null
      * @returns {Promise<string[]>} the ids of the new items, in the order given
      * @throws when an album lacks its names or its id (nothing is written), and when the write fails
      */
-    async addBatch(albums) {
+    async addBatch(albums, { genreReadOf = () => null } = {}) {
         albums.forEach(requireAlbum)
-        return this.createMany(albums.map(album => this._itemFor(album, { format: null, currency: null })))
+        return this.createMany(albums.map(album => this._itemFor(album, { format: null, currency: null, genreRead: genreReadOf(album) })))
     }
 
     /** The item the inventory keeps for an album. `owned` is null (Not Owned) unless given. */
-    _itemFor(album, { format, currency, owned = null, purchasePrice, purchaseDate, condition, notes }) {
+    _itemFor(album, { format, currency, owned = null, purchasePrice, purchaseDate, condition, notes, genreRead = null }) {
         return {
             title: album.title,
             artist: album.artist,
@@ -116,6 +127,8 @@ export class InventoryRepository extends BaseRepository {
             purchaseDate: purchaseDate || null,
             condition: condition || null,
             notes: notes || '',
+            // The genres the album brought from the search (F111), only when it brought some: what was read, never what the person writes
+            ...(genreRead && { genreRead: JSON.parse(JSON.stringify(genreRead)) }),
             // Deep sanitize album data
             albumData: JSON.parse(JSON.stringify(album)),
             addedToInventory: this.getServerTimestamp()
@@ -137,6 +150,8 @@ export class InventoryRepository extends BaseRepository {
                 filtered[field] = updates[field]
             }
         })
+        // The genres the person wrote (F111): a short list of names, or null to go back to the read ones
+        if (updates.genresWritten !== undefined) filtered.genresWritten = writtenGenres(updates.genresWritten)
         // The value the person wrote (F75): checked here, the one door to the cloud
         if (updates.value !== undefined) filtered.value = writtenValue(updates.value)
 

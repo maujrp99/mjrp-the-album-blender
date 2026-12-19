@@ -1,0 +1,129 @@
+/**
+ * inventoryGenre - the genres of an inventory item, as pure rules (F111, S-85).
+ *
+ * An item keeps two things, apart, so that a reading never touches what the person wrote:
+ *   genreRead      what was read: { genres, styles, source: 'discogs' | 'apple' | null, discogs, readAt }
+ *                  `discogs` says what Discogs answered: 'found' | 'not_found' | 'off' | 'failed' | 'not_asked'
+ *   genresWritten  the genres the person wrote (a list), or null
+ * The genres shown are the written ones when there are any, else the read ones. Discogs comes first:
+ * an item read only from Apple Music is read again while Discogs did not say «no such album».
+ */
+
+export const GENRE_SOURCES = Object.freeze({ DISCOGS: 'discogs', APPLE: 'apple', YOU: 'you' })
+/** The filter that lets every item through. */
+export const ALL_GENRES = 'all'
+/** The filter, and the section, of the items with no genre yet. */
+export const NO_GENRE = 'none'
+
+const MAX_GENRES = 10
+const MAX_GENRE_CHARS = 60
+/** Apple Music adds «Music» to every album: it says nothing of the album. */
+const NOT_A_GENRE = new Set(['music'])
+
+const isText = (value) => typeof value === 'string' && value.trim().length > 0
+
+/** Trimmed, no empty ones, no repeats (case aside), at most MAX_GENRES, each cut to MAX_GENRE_CHARS. */
+function cleanNames(names) {
+    const seen = new Set()
+    const kept = []
+    for (const name of Array.isArray(names) ? names : []) {
+        if (!isText(name)) continue
+        const clean = name.trim().slice(0, MAX_GENRE_CHARS)
+        const key = clean.toLowerCase()
+        if (seen.has(key) || NOT_A_GENRE.has(key)) continue
+        seen.add(key)
+        kept.push(clean)
+        if (kept.length === MAX_GENRES) break
+    }
+    return kept
+}
+
+/**
+ * What the item keeps of the genres an album brought from the search (Apple Music's `genreNames`), when it is added.
+ * @param {Object} album - the album as the app has it: `genres`, or `raw.attributes.genreNames`, or `genreNames`
+ * @param {string} readAt - ISO time
+ * @returns {Object|null} a genreRead, or null when the album brought none
+ */
+export function genreReadFromAlbum(album, readAt) {
+    const names = album?.genres ?? album?.raw?.attributes?.genreNames ?? album?.genreNames
+    const genres = cleanNames(names)
+    return genres.length > 0 ? { genres, styles: [], source: GENRE_SOURCES.APPLE, discogs: 'not_asked', readAt } : null
+}
+
+/**
+ * What the item keeps of an answer of the server (POST /album-genres).
+ * @param {{ ok: boolean, outcome?: string, data?: Object }} result
+ * @param {string} readAt - ISO time
+ * @returns {Object|null} a genreRead; null when the answer is a failure (nothing is kept, the item is read again next time)
+ */
+export function genreReadFromAnswer(result, readAt) {
+    if (!result?.ok) return null
+    const data = result.data || {}
+    const discogs = isText(data.discogs) ? data.discogs : 'not_asked'
+    if (result.outcome !== 'found') return { genres: [], styles: [], source: null, discogs, readAt }
+    const source = data.source === GENRE_SOURCES.DISCOGS ? GENRE_SOURCES.DISCOGS : GENRE_SOURCES.APPLE
+    return { genres: cleanNames(data.genres), styles: cleanNames(data.styles), source, discogs, readAt }
+}
+
+/**
+ * The genres of an item as the screen shows them.
+ * @returns {{ genres: string[], styles: string[], source: 'you' | 'discogs' | 'apple' | null }}
+ */
+export function genresOfItem(item) {
+    const written = cleanNames(item?.genresWritten)
+    const read = item?.genreRead
+    if (written.length > 0) return { genres: written, styles: cleanNames(read?.styles), source: GENRE_SOURCES.YOU }
+    const genres = cleanNames(read?.genres)
+    return { genres, styles: cleanNames(read?.styles), source: genres.length > 0 ? read.source : null }
+}
+
+/**
+ * Whether «Read genres» reads this item: never one whose genres the person wrote; every one not read
+ * yet; and one read from Apple Music only, while Discogs did not answer «no such album».
+ */
+export function needsGenreRead(item) {
+    if (cleanNames(item?.genresWritten).length > 0) return false
+    const read = item?.genreRead
+    if (!read) return true
+    if (read.source === GENRE_SOURCES.DISCOGS) return false
+    return read.discogs !== 'not_found'
+}
+
+/**
+ * The genres the person wrote in the window, separated by commas.
+ * @param {string} text
+ * @returns {string[]} empty when nothing is written
+ */
+export function genresFromText(text) {
+    return cleanNames(String(text ?? '').split(','))
+}
+
+/** Does the item pass the genre filter? `all` lets every item through; `none`, the ones with no genre. */
+export function matchesGenre(item, genre = ALL_GENRES) {
+    if (!genre || genre === ALL_GENRES) return true
+    const { genres } = genresOfItem(item)
+    if (genre === NO_GENRE) return genres.length === 0
+    const wanted = genre.toLowerCase()
+    return genres.some(name => name.toLowerCase() === wanted)
+}
+
+/**
+ * The genres present in the items, for the filter: each with how many items have it, the biggest
+ * first (a tie in alphabetical order), and «no genre yet» last when some item has none.
+ * @returns {Array<{ genre: string, count: number }>}
+ */
+export function genreChoices(items) {
+    const counts = new Map()
+    let without = 0
+    for (const item of items || []) {
+        const { genres } = genresOfItem(item)
+        if (genres.length === 0) without += 1
+        genres.forEach(name => {
+            const key = name.toLowerCase()
+            const known = counts.get(key)
+            counts.set(key, known ? { ...known, count: known.count + 1 } : { genre: name, count: 1 })
+        })
+    }
+    const choices = [...counts.values()].sort((a, b) => b.count - a.count || a.genre.localeCompare(b.genre))
+    return without > 0 ? [...choices, { genre: NO_GENRE, count: without }] : choices
+}

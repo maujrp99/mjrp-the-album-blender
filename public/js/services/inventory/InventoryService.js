@@ -11,6 +11,10 @@ import { findInInventory, planSeriesAlbums } from '../../models/inventoryFromSer
 import { RATING_SOURCES, planAverages, queryOfItem, ratingsAskOf } from '../../models/inventoryRatings.js'
 import { ENRICHMENT_SOURCES } from '../../models/albumLoadState.js'
 import { track } from '../usage/track.js'
+import { genreReadFromAlbum } from '../../models/inventoryGenre.js'
+
+/** What the items of «add the albums of my series» keep of the genres their albums brought (F111). */
+const GENRES_OF_ALBUMS = Object.freeze({ genreReadOf: (album) => genreReadFromAlbum(album, new Date().toISOString()) })
 
 const ANONYMOUS = 'anonymous-user'
 
@@ -109,7 +113,8 @@ export class InventoryService {
 
         try {
             if (findInInventory(album, await this.repository.findAll())) throw new Error('Album already in inventory')
-            const id = await this.repository.addAlbum(album, format, options)
+            const genreRead = genreReadFromAlbum(album, new Date().toISOString())
+            const id = await this.repository.addAlbum(album, format, genreRead ? { ...options, genreRead } : options)
             await this.loadAlbums()
             track('inventory_albums_added', { from: 'one', count: 1 })
             return id
@@ -154,7 +159,7 @@ export class InventoryService {
 
         for (const part of partsOf(albums, SERIES_WRITE_SIZE)) {
             try {
-                await repository.addBatch(part)
+                await repository.addBatch(part, GENRES_OF_ALBUMS)
             } catch (failure) {
                 console.error(`[InventoryService] Adding the albums of the series stopped after ${added} of ${total}:`, failure)
                 error = failure?.message || String(failure)

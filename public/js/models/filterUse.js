@@ -18,7 +18,8 @@ const WHICH = Object.freeze({
     ownership: 'status',
     sort: 'sort',
     seriesId: 'series',
-    batchName: 'batch'
+    batchName: 'batch',
+    genre: 'genre'
 })
 
 const filters = (value) => value !== undefined && value !== null && value !== '' && value !== 'all'

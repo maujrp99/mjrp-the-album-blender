@@ -52,6 +52,12 @@ export async function viewItem(controller: InventoryController, bridge: Inventor
             onWrite: (text: string) => controller.handleWriteValue(albumId, text),
             onForget: () => controller.handleForgetValue(albumId),
             onRead: () => controller.handleReadValue(albumId)
+        },
+        genres: {
+            view: () => controller.genresViewOf(albumId),
+            onRead: () => controller.handleReadGenresOne(albumId),
+            onWrite: (text: string) => controller.handleWriteGenres(albumId, text),
+            onForget: () => controller.handleForgetGenres(albumId)
         }
     })
 }

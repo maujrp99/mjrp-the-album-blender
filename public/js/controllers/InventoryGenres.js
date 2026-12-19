@@ -1,0 +1,174 @@
+/**
+ * InventoryGenres - the part of the inventory controller that reads and keeps the genres of the albums
+ * (F111, S-85). The rules of a genre are the model's (models/inventoryGenre.js); the server answers the
+ * genres of one album (POST /api/album-genres: Discogs first, Apple Music when Discogs has none).
+ *
+ * A run starts ONLY when the person asks («Read genres», «Read them now»): opening the screen reads nothing.
+ * The run reads one album at a time (the server's queue to Discogs is one request a second), keeps each
+ * answer in its item as it comes (a «Stop» keeps what was read) and never touches a genre the person wrote.
+ * The host is the InventoryController. Nothing here touches the page.
+ */
+
+import { genreReadFromAnswer, genresFromText, needsGenreRead } from '../models/inventoryGenre.js'
+import { t } from '../i18n/t.js'
+import { track } from '../services/usage/track.js'
+
+export const GENRES_IDLE = Object.freeze({ busy: false, text: null, count: null })
+
+/** How a run ended, in the words of the usage events. */
+const runOutcome = ({ read, failed, stopped }) => (stopped ? 'stopped' : failed === 0 ? 'complete' : read > 0 ? 'partial' : 'failed')
+
+const isAppleId = (value) => /^\d{1,20}$/.test(String(value ?? ''))
+
+/** What the server is asked of an item: its names, and the edition and the Apple Music id when the item knows them. */
+export function genreAskOf(item) {
+    const album = item.albumData || {}
+    const ask = { artist: item.artist || album.artist, title: item.title || album.title }
+    const year = item.year ?? album.year
+    if (year !== null && year !== undefined && year !== '') ask.year = year
+    const releaseId = item.discogs?.releaseId
+    if (Number.isInteger(releaseId) && releaseId > 0) ask.releaseId = releaseId
+    const appleId = album.appleMusicId ?? (isAppleId(album.id) ? album.id : null)
+    if (isAppleId(appleId)) ask.appleMusicId = String(appleId)
+    return ask
+}
+
+export class InventoryGenres {
+    /**
+     * @param {Object} deps
+     * @param {Object} deps.api - api/valueApi.js: { albumGenres(album, { signal }) }
+     * @param {Object} deps.inventory - the InventoryService: { setItemFields, updateAlbum }
+     * @param {Object} deps.toast - { success, error, info }
+     * @param {Object} deps.host - { items(): Array, drawRun(), drawItem(id) }
+     * @param {AbortSignal} deps.leaving - aborted when the screen is left
+     * @param {Function} [deps.now] - () => ms
+     */
+    constructor({ api, inventory, toast, host, leaving, now = () => Date.now() }) {
+        this.api = api
+        this.inventory = inventory
+        this.toast = toast
+        this.host = host
+        this.leaving = leaving
+        this.now = now
+        this.run = GENRES_IDLE
+        this.reading = new Set() // the ids of the items being read now
+        this._stop = null
+    }
+
+    /** How many items «Read genres» would read now. */
+    waiting(items = this.host.items()) {
+        return items.filter(needsGenreRead).length
+    }
+
+    _show(run) {
+        this.run = run
+        this.host.drawRun()
+    }
+
+    /**
+     * «Read genres»: every item that needs a reading, one at a time. The answer of each is kept in it as it comes.
+     * @returns {Promise<{ read: number, notFound: number, failed: number, total: number, stopped: boolean }|null>} null when a run is under way
+     */
+    async readAll() {
+        if (this.run.busy) return null
+        const items = this.host.items().filter(needsGenreRead)
+        const total = items.length
+        if (total === 0) {
+            this.toast.info(t('inventory.genres.toast.nothing'))
+            return { read: 0, notFound: 0, failed: 0, total: 0, stopped: false }
+        }
+        const stop = new AbortController()
+        this._stop = stop
+        const leave = () => stop.abort()
+        this.leaving.addEventListener?.('abort', leave, { once: true })
+        const counts = { read: 0, notFound: 0, failed: 0, total, stopped: false }
+        try {
+            for (const [index, item] of items.entries()) {
+                if (stop.signal.aborted) { counts.stopped = true; break }
+                this._show({ busy: true, text: t('inventory.genres.progress', { done: index, total }), count: { done: index, total } })
+                const kept = await this._readOne(item, stop.signal)
+                if (stop.signal.aborted && kept === 'dropped') { counts.stopped = true; break }
+                if (kept === 'found') counts.read += 1
+                else if (kept === 'not_found') counts.notFound += 1
+                else counts.failed += 1
+            }
+        } finally {
+            this.leaving.removeEventListener?.('abort', leave)
+            this._stop = null
+            this._show(GENRES_IDLE)
+        }
+        if (!this.leaving.aborted) this._tell(counts)
+        track('inventory_genres_read', { scope: 'all', count: counts.read, outcome: runOutcome(counts) })
+        return counts
+    }
+
+    /** «Stop»: the album being read is let go; what was read is kept. */
+    stop() {
+        this._stop?.abort()
+    }
+
+    /** «Read again» in the window of one item. */
+    async readOne(item) {
+        if (this.run.busy) return null
+        const kept = await this._readOne(item, this.leaving)
+        if (kept !== 'dropped') track('inventory_genres_read', { scope: 'one', count: kept === 'found' ? 1 : 0, outcome: kept === 'failed' ? 'failed' : 'complete' })
+        if (kept === 'found') this.toast.success(t('inventory.genres.toast.readOne'))
+        else if (kept === 'not_found') this.toast.info(t('inventory.genres.toast.notFoundOne'))
+        else if (kept !== 'dropped') this.toast.error(t('inventory.genres.toast.failedOne'))
+        return kept
+    }
+
+    /** One item: asked, kept. 'found' | 'not_found' | 'failed' | 'dropped' */
+    async _readOne(item, signal) {
+        this.reading.add(item.id)
+        this.host.drawItem(item.id)
+        try {
+            const result = await this.api.albumGenres(genreAskOf(item), { signal })
+            if (!result.ok && result.code === 'dropped') return 'dropped'
+            const read = genreReadFromAnswer(result, new Date(this.now()).toISOString())
+            if (!read) return 'failed'
+            await this.inventory.setItemFields([{ id: item.id, data: { genreRead: read } }])
+            return read.genres.length > 0 ? 'found' : 'not_found'
+        } catch (error) {
+            console.error('[InventoryGenres] The genres could not be kept:', error)
+            return 'failed'
+        } finally {
+            this.reading.delete(item.id)
+            this.host.drawItem(item.id)
+        }
+    }
+
+    _tell({ read, notFound, failed, total, stopped }) {
+        const text = t(stopped ? 'inventory.genres.toast.stopped' : 'inventory.genres.toast.done', { read, total, notFound, failed })
+        if (failed > 0 && read === 0) this.toast.error(text)
+        else this.toast.success(text)
+    }
+
+    /**
+     * The person wrote the genres of an album, separated by commas: kept apart from the read ones,
+     * which a reading may change and these never. Nothing written goes back to the read genres.
+     * @returns {Promise<boolean>} whether it was saved
+     */
+    async write(item, text) {
+        const genres = genresFromText(text)
+        return this._save(item, genres.length > 0 ? genres : null, t('inventory.genres.toast.saved'))
+    }
+
+    /** «Use the genres read instead»: what the person wrote is taken away. */
+    async forget(item) {
+        return this._save(item, null, t('inventory.genres.toast.removed'))
+    }
+
+    async _save(item, genresWritten, done) {
+        try {
+            await this.inventory.updateAlbum(item.id, { genresWritten })
+        } catch (error) {
+            console.error('[InventoryGenres] The genres could not be saved:', error)
+            this.toast.error(t('inventory.genres.toast.notSaved'))
+            return false
+        }
+        this.toast.success(done)
+        track('inventory_genres_written')
+        return true
+    }
+}

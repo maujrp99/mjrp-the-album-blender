@@ -19,6 +19,8 @@ import { inventoryStore } from '../stores/inventory.js'
 import { inventoryService, readSeriesOfThePerson } from '../services/inventory/inventoryWiring.js'
 import { inventoryValues } from '../services/inventory/inventoryValueWiring.js'
 import { InventoryValues } from './InventoryValues.js'
+import { InventoryGenres } from './InventoryGenres.js'
+import { ALL_GENRES, genreChoices, genresOfItem } from '../models/inventoryGenre.js'
 import { optimizedAlbumLoader } from '../services/OptimizedAlbumLoader.js'
 import toast from '../stores/toasts.js'
 import { filterInventory, statusCountsFor } from '../models/inventoryFilter.js'
@@ -71,8 +73,11 @@ export class InventoryController {
             filters: {
                 search: '',
                 format: 'all', // all, vinyl, cd
-                ownership: 'all' // all, owned, not-owned, wishlist (models/inventoryStatus.js)
+                ownership: 'all', // all, owned, not-owned, wishlist (models/inventoryStatus.js)
+                genre: ALL_GENRES // all, none, or a genre's name (models/inventoryGenre.js, F111)
             },
+            // The genres (F111): the run of «Read genres», how many albums wait for one, the choices of the filter
+            genres: { run: { busy: false, text: null, count: null }, waiting: 0, choices: [] },
             // "Add the albums of my series": busy while it reads and writes, with what it is doing
             seriesAdd: SERIES_ADD_IDLE,
             // "Update ratings": busy while it reads the albums and saves the averages
@@ -105,6 +110,20 @@ export class InventoryController {
         })
         this.valuesOpened = Promise.resolve()
         this.state.value = this.values.view([], [])
+
+        // The genres of the albums (F111): read only when the person asks, one album at a time
+        this.genres = new InventoryGenres({
+            // the call to the server is loaded the first time the person reads genres, not with the screen
+            api: { albumGenres: async (album, options) => (await import('../services/inventory/inventoryGenreWiring.js')).genreApi.albumGenres(album, options) },
+            inventory: inventoryService,
+            toast,
+            leaving: this._leaving.signal,
+            host: {
+                items: () => this.state.albums,
+                drawRun: () => this._drawGenres(),
+                drawItem: (id) => this._drawGenres(id)
+            }
+        })
     }
 
     /** The album of an item as the album load has it now, for the window of the item. */
@@ -186,10 +205,10 @@ export class InventoryController {
      * Apply current filters and sorting to generate filteredAlbums
      */
     applyFiltersAndSort() {
-        // 0. The values (F75): of every item, and the totals of what the search and the format let
-        // through (like the three counts: choosing a status does not empty the other total)
-        const { search, format } = this.state.filters
-        this.state.value = this.values.view(this.state.albums, filterInventory(this.state.albums, { search, format }))
+        // 0. The values (F75): of every item, and the totals of what the search, the format and the
+        // genre let through (like the three counts: choosing a status does not empty the other total)
+        this.state.value = this.values.view(this.state.albums, filterInventory(this.state.albums, this._countedFilters()))
+        this.state.genres = this._genresView()
 
         // 1-3. Search, format and status (models/inventoryFilter.js)
         const result = filterInventory(this.state.albums, this.state.filters)
@@ -213,9 +232,32 @@ export class InventoryController {
      * @param {string} [itemId]
      */
     _drawValues(itemId = null) {
-        const { search, format } = this.state.filters
-        this.state.value = this.values.view(this.state.albums, filterInventory(this.state.albums, { search, format }))
+        this.state.value = this.values.view(this.state.albums, filterInventory(this.state.albums, this._countedFilters()))
         this.view.showValues?.(this.state, itemId)
+    }
+
+    /** The filters the totals and the counts are made of: every one but the status. */
+    _countedFilters() {
+        const { search, format, genre } = this.state.filters
+        return { search, format, genre }
+    }
+
+    /** What the screen draws of the genres (F111). */
+    _genresView() {
+        return { run: this.genres.run, waiting: this.genres.waiting(this.state.albums), choices: genreChoices(this.state.albums) }
+    }
+
+    /**
+     * A run of «Read genres» moved, or one album got its genres: the store already has them; the list,
+     * the filter and the sections follow. Drawn as the values are (the item in place when the view can).
+     * @param {string} [itemId]
+     */
+    _drawGenres(itemId = null) {
+        this.state.albums = inventoryStore.getAlbums()
+        this.applyFiltersAndSort()
+        this.calculateStats()
+        if (this.view.showGenres) this.view.showGenres(this.state, itemId)
+        else this.refresh()
     }
 
     /**
@@ -303,6 +345,40 @@ export class InventoryController {
     handleStatusCount(status) {
         const chosen = this.state.filters.ownership === status ? ALL_STATUSES : status
         this.handleFilterChange('ownership', chosen)
+    }
+
+    /** «Read genres» and «Read them now» (F111, REQ-03). */
+    handleReadGenres() {
+        return this.genres.readAll()
+    }
+
+    /** «Stop» of a run of «Read genres»: what was read is kept. */
+    handleStopGenres() {
+        this.genres.stop()
+    }
+
+    /** What the window of an item shows of its genres. */
+    genresViewOf(itemId) {
+        const item = this.state.albums.find(album => album.id === itemId)
+        return { ...genresOfItem(item), written: item?.genresWritten ?? null, reading: this.genres.reading.has(itemId), busy: this.genres.run.busy }
+    }
+
+    /** «Read again» in the window of one item. */
+    async handleReadGenresOne(itemId) {
+        const item = this.state.albums.find(album => album.id === itemId)
+        if (item) await this.genres.readOne(item)
+    }
+
+    /** The person wrote the genres of an item, separated by commas. */
+    async handleWriteGenres(itemId, text) {
+        const item = this.state.albums.find(album => album.id === itemId)
+        return item ? this.genres.write(item, text) : false
+    }
+
+    /** «Use the genres read instead». */
+    async handleForgetGenres(itemId) {
+        const item = this.state.albums.find(album => album.id === itemId)
+        return item ? this.genres.forget(item) : false
     }
 
     /** "Update values" and "Read them now" (F75, REQ-09). */
