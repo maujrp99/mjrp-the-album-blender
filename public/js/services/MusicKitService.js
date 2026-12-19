@@ -71,6 +71,10 @@ class MusicKitService {
         return musicKitCatalog.getArtistAlbums(artistName);
     }
 
+    async searchAlbumsByTitle(title, limit) {
+        return musicKitCatalog.searchAlbumsByTitle(title, limit);
+    }
+
     async findTrack(title, artist) {
         return musicKitCatalog.findTrack(title, artist);
     }

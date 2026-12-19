@@ -10,8 +10,8 @@
 import { Icon } from '../../ui/Icon'
 import { CoverImage } from '../../ui/CoverImage'
 import { t, tPlural } from '../../i18n/t.js'
-import { ScanStatus } from '../../models/scanState.js'
-import { PICKER_FILTERS, countByFilter, visibleAlbums } from '../../models/albumPicker.js'
+import { ScanStatus, SearchKind } from '../../models/scanState.js'
+import { PICKER_FILTERS, countByFilter } from '../../models/albumPicker.js'
 import { addAllLabel, typesLine, type SeriesAlbum } from './homeSeries'
 import { badgeWords, failureTitle, gestureWord, yearOf } from './text'
 import type { StartController } from './StartController'
@@ -28,11 +28,13 @@ interface CardProps {
     album: SeriesAlbum
     place: number
     phone: boolean
+    /** The Album side (F114): the albums are of many artists, so the card says whose. */
+    showArtist: boolean
     onPick: (id: string) => void
 }
 
 /** The card of an album: a button, so the keyboard and the screen reader reach it as one. Chosen: the ring and its place in the series. */
-function ResultCard({ album, place, phone, onPick }: CardProps) {
+function ResultCard({ album, place, phone, showArtist, onPick }: CardProps) {
     const year = yearOf(album)
     const badges = badgeWords(album)
     const cover = album.coverUrl ? album.coverUrl.replace('{w}', COVER_SIZE).replace('{h}', COVER_SIZE) : null
@@ -47,6 +49,7 @@ function ResultCard({ album, place, phone, onPick }: CardProps) {
                 <span className="home-card__mark" data-n={String(place)}>{place ? String(place) : <Icon name="Plus" className="home-card__plus" />}</span>
             </span>
             <span className="home-card__title">{album.title}</span>
+            {showArtist ? <span className="home-card__artist">{album.artist}</span> : null}
             <span className="home-card__year">{badges.length ? `${year} · ${badges.join(', ')}` : year}</span>
         </button>
     )
@@ -55,10 +58,13 @@ function ResultCard({ album, place, phone, onPick }: CardProps) {
 function Message({ controller, kind }: { controller: StartController; kind: 'empty' | 'failed' }) {
     const scan = controller.scan!
     if (kind === 'empty') {
+        const album = scan.kind === SearchKind.ALBUM
+        const other = album ? SearchKind.ARTIST : SearchKind.ALBUM
         return (
             <>
-                <strong>{t('start.empty.title', { query: scan.query })}</strong>
-                <span>{t('start.empty.hint')}</span>
+                <strong>{t(album ? 'start.empty.album.title' : 'start.empty.title', { query: scan.query })}</strong>
+                <span>{t(album ? 'start.empty.album.hint' : 'start.empty.hint')}</span>
+                <button type="button" className="home-btn" data-search-kind={other} onClick={() => { void controller.setSearchKind(other, scan.query) }}>{t(album ? 'start.empty.asArtist' : 'start.empty.asAlbum')}</button>
                 <button type="button" className="home-btn" data-home-mode="paste" onClick={() => controller.setMode('paste')}>{t('start.empty.paste')}</button>
             </>
         )
@@ -82,17 +88,28 @@ function readResults(controller: StartController) {
     const albums = controller.albums()
     const created = controller.isCreated()
     const results = scan.status === ScanStatus.RESULTS
-    const visible = results ? (visibleAlbums(scan.albums, filters) as SeriesAlbum[]) : []
+    // the Album side (F114) shows every album the catalog gave, of many artists: no type filters, no «Add all»
+    const byTitle = scan.kind === SearchKind.ALBUM
+    const visible = results ? (controller.picker.visible as SeriesAlbum[]) : []
     return {
-        scan, status, filters, created, visible,
+        scan, status, filters, created, visible, byTitle,
         counts: countByFilter(scan.albums) as Record<string, number>,
         places: new Map(albums.map((album, index) => [String(album.id), index + 1])),
-        addAll: results && !created ? addAllLabel(visible, albums.map(album => album.id), filters) : '',
-        line: results ? typesLine(filters, visible.length, scan.classifying) : ''
+        addAll: results && !created && !byTitle ? addAllLabel(visible, albums.map(album => album.id), filters) : '',
+        line: !results ? '' : byTitle ? titleLine(visible) : typesLine(filters, visible.length, scan.classifying)
     }
 }
 
 type ResultsRead = ReturnType<typeof readResults>
+
+/** The line under «Albums named …» (F114): how many albums, of how many artists, the closest first. */
+function titleLine(albums: SeriesAlbum[]): string {
+    const artists = new Set(albums.map(album => String(album.artist ?? '').toLowerCase())).size
+    return t('start.title.line', {
+        albums: tPlural('start.dock.albums', albums.length, { count: albums.length }),
+        artists: tPlural('start.dock.artists', artists, { count: artists })
+    })
+}
 
 function Chips({ controller, read }: { controller: StartController; read: ResultsRead }) {
     return (
@@ -122,7 +139,7 @@ function GridContent({ controller, read, phone }: { controller: StartController;
     return (
         <>
             {read.visible.map(album => (
-                <ResultCard key={album.id} album={album} place={read.created ? 0 : read.places.get(String(album.id)) || 0} phone={phone} onPick={(id) => controller.clickCard(id)} />
+                <ResultCard key={album.id} album={album} place={read.created ? 0 : read.places.get(String(album.id)) || 0} phone={phone} showArtist={read.byTitle} onPick={(id) => controller.clickCard(id)} />
             ))}
         </>
     )
@@ -159,10 +176,10 @@ export function Results({ controller, phone }: { controller: StartController; ph
             </div>
             <header id="homeArtist" className="home-artist" hidden={status !== ScanStatus.RESULTS}>
                 <div className="home-artist__t">
-                    <h2 id="homeArtistName">{scan.artist || scan.query}</h2>
+                    <h2 id="homeArtistName">{read.byTitle ? t('start.title.heading', { query: scan.query }) : scan.artist || scan.query}</h2>
                     <span id="statusArtistName" role="status" aria-live="polite">{read.line}</span>
                 </div>
-                <Chips controller={controller} read={read} />
+                {read.byTitle ? null : <Chips controller={controller} read={read} />}
                 <button type="button" id="btnAddAll" className="home-btn is-ghost home-addall" hidden={!read.addAll} onClick={() => controller.addAll()}>
                     {read.addAll ? <><Icon name="Plus" className="home-ico" />{` ${read.addAll}`}</> : null}
                 </button>

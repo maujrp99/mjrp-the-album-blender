@@ -28,8 +28,7 @@ import { isSignedIn } from '../../utils/isSignedIn.js'
 import { toAlbumQuery } from '../../models/albumQuery.js'
 import { decodeEntities } from '../../models/text.js'
 import { isPhone } from '../../utils/isPhone.js'
-import { ScanStatus } from '../../models/scanState.js'
-import { visibleAlbums } from '../../models/albumPicker.js'
+import { ScanStatus, SearchKind } from '../../models/scanState.js'
 import { readPastedList, toStagedAlbum, SkipReason } from '../../models/bulkPaste.js'
 import { t } from '../../i18n/t.js'
 import { countListener } from '../../react-bridge/listeners'
@@ -90,6 +89,8 @@ export interface Scan {
     status: string
     generation: number
     query: string
+    /** What the text named: an artist or an album (models/scanState.js SearchKind, F114). */
+    kind: string
     artist: string | null
     albums: SeriesAlbum[]
     classifying: boolean
@@ -181,7 +182,7 @@ export class StartController {
                 drawAlbums: () => { this.gridDraws += 1; this.touch() } // the covers are made again, as the old grid was
             },
             onPick: (album: unknown) => this.stagingController.addAlbum(album as SeriesAlbum),
-            emptyQueryMessage: () => t('start.field.typeAnArtist'),
+            emptyQueryMessage: (kind) => t(kind === SearchKind.ALBUM ? 'start.field.typeAnAlbum' : 'start.field.typeAnArtist'),
             warn: (message: string) => { toast.warning(message) }
         })
     }
@@ -225,7 +226,20 @@ export class StartController {
 
     search(text: string): Promise<void> | undefined {
         if (this.state.mode !== 'artist') this.setMode('artist')
-        return this.picker.searchArtist(text)
+        return this.picker.search(text)
+    }
+
+    /** The side of the search the field is on: an artist or an album (F114). */
+    get searchKind(): string {
+        return this.picker.kind
+    }
+
+    /** «Artist | Album» was turned: the text in the field is searched again on the new side (F114). */
+    setSearchKind(kind: string, text = ''): Promise<void> | undefined {
+        if (this.state.mode !== 'artist') this.setMode('artist')
+        const searched = this.picker.setKind(kind, text)
+        this.touch()
+        return searched
     }
 
     /** The picker says the scan changed: the stage, the line under the artist and the dock's note follow it. */
@@ -407,7 +421,7 @@ export class StartController {
         if (!this.scan) return
         if (this.isCreated()) this.startAnother()
         const before = this.stagingController.snapshot()
-        const n = this.stagingController.addMany(visibleAlbums(this.scan.albums, this.picker.filters))
+        const n = this.stagingController.addMany(this.picker.visible as SeriesAlbum[])
         if (n > 0) this.offerUndo({ kind: 'addall', before, n })
     }
 

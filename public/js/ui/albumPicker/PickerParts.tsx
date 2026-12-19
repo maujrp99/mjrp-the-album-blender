@@ -4,7 +4,7 @@
  * the markup and the classes the hand-made piece drew (the proof of wave 5b compares them); the words come from the dictionary (`ui.picker.*`).
  */
 import { t } from '../../i18n/t.js'
-import { CATALOG_DEADLINE_SECONDS, ScanFailure, ScanStatus } from '../../models/scanState.js'
+import { CATALOG_DEADLINE_SECONDS, ScanFailure, ScanStatus, SearchKind } from '../../models/scanState.js'
 import { badgeCodesOf } from '../../models/albumPicker.js'
 import { CoverImage } from '../CoverImage'
 import { Icon } from '../Icon'
@@ -40,7 +40,9 @@ export function ScanButton({ busy, onScan }: { busy: boolean; onScan: () => void
 export function statusLineOf(scan: Scan): string {
     switch (scan.status) {
         case ScanStatus.SCANNING: return t('ui.picker.scanning')
-        case ScanStatus.RESULTS: return t(scan.classifying ? 'ui.picker.status.confirming' : 'ui.picker.status.results', { artist: scan.artist ?? '' })
+        case ScanStatus.RESULTS:
+            if (scan.kind === SearchKind.ALBUM) return t('ui.picker.status.albums', { count: scan.albums.length, query: scan.query })
+            return t(scan.classifying ? 'ui.picker.status.confirming' : 'ui.picker.status.results', { artist: scan.artist ?? '' })
         case ScanStatus.EMPTY: return t('ui.picker.status.empty')
         case ScanStatus.FAILED: return t('ui.picker.status.failed')
         default: return ''
@@ -59,7 +61,7 @@ export function panelOf(scan: Scan): PanelText | null {
     switch (scan.status) {
         case ScanStatus.IDLE: return { kind: 'idle', title: t('ui.picker.idle.title'), detail: '', retry: false }
         case ScanStatus.SCANNING: return { kind: 'scanning', title: t('ui.picker.scanning.title', { query: scan.query }), detail: t('ui.picker.scanning.detail'), retry: false }
-        case ScanStatus.EMPTY: return { kind: 'empty', title: t('ui.picker.empty.title', { query: scan.query }), detail: t('ui.picker.empty.detail'), retry: false }
+        case ScanStatus.EMPTY: return { kind: 'empty', title: t(scan.kind === SearchKind.ALBUM ? 'ui.picker.empty.album' : 'ui.picker.empty.title', { query: scan.query }), detail: t('ui.picker.empty.detail'), retry: false }
         case ScanStatus.FAILED: return {
             kind: 'failed',
             title: scan.failure === ScanFailure.TIMEOUT ? t('ui.picker.failed.timeout', { seconds: CATALOG_DEADLINE_SECONDS }) : t('ui.picker.failed.error'),
@@ -92,7 +94,7 @@ export function ScanPanel({ panel, onRetry }: { panel: PanelText; onRetry: () =>
 const badgesOf = (album: PickerAlbum): string[] => (badgeCodesOf(album) as string[]).map(code => t(`ui.picker.badge.${code.toLowerCase()}`))
 
 /** The card of an album of the scan: it carries `data-action="pick-album"` and the id of its album. */
-export function PickerCard({ album, onPick }: { album: PickerAlbum; onPick: (id: string) => void }) {
+export function PickerCard({ album, onPick, showArtist = false }: { album: PickerAlbum; onPick: (id: string) => void; showArtist?: boolean }) {
     // an album the catalog gave no cover for shows the stand-in
     const cover = album.coverUrl ? album.coverUrl.replace('{w}', '300').replace('{h}', '300') : null
     return (
@@ -111,6 +113,7 @@ export function PickerCard({ album, onPick }: { album: PickerAlbum; onPick: (id:
             </div>
             <div className="mt-3 pl-1">
                 <h3 className="text-white font-bold text-sm leading-tight group-hover:text-orange-500 transition-colors line-clamp-2" title={album.title}>{album.title}</h3>
+                {showArtist ? <p className="text-gray-300 text-xs truncate mt-0.5">{album.artist}</p> : null}
                 <p className="text-gray-400 text-xs truncate mt-0.5">{album.year || t('ui.picker.yearUnknown')}</p>
             </div>
         </div>

@@ -16,6 +16,9 @@
  * that changed are in test/fixtures/albumWindowsAfterF109.json (reports/evidence/F109/album-windows-after.mjs) and are compared with THAT
  * file. A test below holds that, with what F109 added taken out, each of them is the page of before, and that nothing asked of the world
  * outside the window changed.
+ *
+ * F114 (REQ-03) adds «Artist | Album» above the field of the album picker on purpose: `withoutF114` takes that group out (only that), and
+ * the rest is compared to the letter; a test below holds that the window does hold it.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
@@ -45,6 +48,10 @@ const changedByF109 = afterF109 as Record<string, Record<string, string | null>>
 const captured: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(beforeF109).map(([key, labels]) => [key, { ...labels, ...(changedByF109[key] ?? {}) }]))
 
 type Scenario = (typeof SCENARIOS)[number]
+
+const KIND_GROUP = /<div aria-label="[^"]*" class="[^"]*" role="radiogroup"><button [^>]*data-search-kind="artist".*?<\/div>/
+/** A page with what F114 added taken out: the group «Artist | Album» above the field of the album picker. */
+const withoutF114 = (page: string | null): string | null => (page?.startsWith('<') ? page.replace(KIND_GROUP, '') : page)
 
 /** What the albums screen is to the windows: it holds them and draws their layer. */
 function Host({ api }: { api: MutableRefObject<AlbumWindows | null> }) {
@@ -110,7 +117,7 @@ describe('the windows of the albums screen in React do what the hand-made ones d
             if (process.env.F83_DUMP) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/${key.replace(/\W+/g, '_')}.json`, JSON.stringify(snaps))
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
-                expect(page, `${key} · ${label}`).toBe(captured[key][label])
+                expect(withoutF114(page), `${key} · ${label}`).toBe(captured[key][label])
             }
         })
     }
@@ -125,7 +132,7 @@ describe('the windows in the strict mode of React do the same (the notes without
             const snaps = await play(scenario, true)
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
-                expect(sameNote(page), `${key} · ${label}`).toBe(sameNote(captured[key][label]))
+                expect(sameNote(withoutF114(page)), `${key} · ${label}`).toBe(sameNote(captured[key][label]))
             }
         })
     }
@@ -234,5 +241,16 @@ describe('the proof catches a difference', () => {
         const snaps = await play(scenario)
         expect(snaps['focus · on the Save button']).toBe(captured[keyOf(scenario)]['focus · on the Save button'])
         expect('button.btn.btn-ghost[action=close-modal]').not.toBe(captured[keyOf(scenario)]['focus · on the Save button'])
+    })
+})
+
+describe('what F114 changed on purpose is «Artist | Album» above the field of the album picker', () => {
+    afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers(); vi.restoreAllMocks() })
+
+    it('the window to edit a series holds the group of the two sides, Artist chosen', async () => {
+        const scenario = SCENARIOS.find(s => keyOf(s) === 'computer · edit: opens with the series')!
+        const pages = Object.values(await play(scenario)).filter(page => String(page).startsWith('<'))
+        expect(pages.some(page => KIND_GROUP.test(String(page)))).toBe(true)
+        expect(pages.join('')).toContain('aria-checked="true"')
     })
 })

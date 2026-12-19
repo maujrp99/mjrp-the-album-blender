@@ -10,7 +10,9 @@
 import { useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react'
 import { Icon } from '../../ui/Icon'
 import { t } from '../../i18n/t.js'
-import { ScanStatus } from '../../models/scanState.js'
+import { ScanStatus, SearchKind } from '../../models/scanState.js'
+import { KindSwitch } from '../../ui/albumPicker/KindSwitch'
+import type { SearchKindValue } from '../../ui/albumPicker/pickerController'
 import { isPhone } from '../../utils/isPhone.js'
 import { Equalizer } from './Equalizer'
 import { PasteList } from './PasteList'
@@ -74,28 +76,45 @@ function WhatIsASeries({ phone, open, setOpen }: { phone: boolean; open: boolean
 /** The line under the field: there when it has its one link. */
 const hintShows = (paste: boolean, scan: string): boolean => hintLink({ paste, notFound: scan === ScanStatus.EMPTY && !paste }) !== null
 
-/** The one field: an artist; Enter or «Search» asks the catalog. The field is the browser's, not React's (see the top of the file). */
-function ArtistField({ controller, field, hidden, busy }: { controller: StartController; field: RefObject<HTMLInputElement | null>; hidden: boolean; busy: boolean }) {
+/** «Artist | Album» (F114): inside the field on the computer, above it on the phone. Turning it searches the text of the field again. */
+function SearchSide({ controller, field }: { controller: StartController; field: RefObject<HTMLInputElement | null> }) {
     return (
-        <div id="homeField" className="home-field" hidden={hidden}>
-            <Icon name="Search" className="home-field__ico" />
-            <input
-                ref={field} type="text" id="artistScanInput" autoComplete="off" spellCheck={false}
-                placeholder={t('start.field.placeholder')} aria-label={t('start.field.label')}
-                onKeyDown={(event) => { if (event.key === 'Enter') void controller.search(event.currentTarget.value) }}
-                onInput={() => controller.fieldChanged()}
-                onFocus={() => controller.fieldChanged()}
-                onBlur={() => controller.fieldChanged()}
-                onPaste={(event) => { if (controller.pasteIntoField(event.clipboardData?.getData('text') || '')) event.preventDefault() }}
-            />
-            <button
-                type="button" id="btnScanArtist" className={`home-btn${controller.flame() === 'search' ? ' is-flame' : ''}`}
-                disabled={busy} aria-busy={busy ? 'true' : undefined}
-                onClick={() => { void controller.search(field.current?.value ?? '') }}
-            >
-                {t(busy ? 'start.field.searching' : 'start.field.search')}
-            </button>
-        </div>
+        <KindSwitch
+            id="homeSearchKind" kind={controller.searchKind as SearchKindValue} label={t('start.kind.label')}
+            words={{ artist: t('start.kind.artist'), album: t('start.kind.album') }}
+            className="home-kind" buttonClassName={(on) => `home-kind__btn${on ? ' is-on' : ''}`} iconClassName="home-kind__ico"
+            onChange={(kind) => { void controller.setSearchKind(kind, field.current?.value ?? '') }}
+        />
+    )
+}
+
+/** The one field: an artist or an album; Enter or «Search» asks the catalog. The field is the browser's, not React's (see the top of the file). */
+function ArtistField({ controller, field, hidden, busy, phone }: { controller: StartController; field: RefObject<HTMLInputElement | null>; hidden: boolean; busy: boolean; phone: boolean }) {
+    const album = controller.searchKind === SearchKind.ALBUM
+    return (
+        <>
+            {phone && !hidden ? <div className="home-kind-row"><SearchSide controller={controller} field={field} /></div> : null}
+            <div id="homeField" className="home-field" hidden={hidden}>
+                {phone ? <Icon name="Search" className="home-field__ico" /> : <SearchSide controller={controller} field={field} />}
+                <input
+                    ref={field} type="text" id="artistScanInput" autoComplete="off" spellCheck={false}
+                    placeholder={t(album ? 'start.field.placeholder.album' : 'start.field.placeholder')}
+                    aria-label={t(album ? 'start.field.label.album' : 'start.field.label')}
+                    onKeyDown={(event) => { if (event.key === 'Enter') void controller.search(event.currentTarget.value) }}
+                    onInput={() => controller.fieldChanged()}
+                    onFocus={() => controller.fieldChanged()}
+                    onBlur={() => controller.fieldChanged()}
+                    onPaste={(event) => { if (controller.pasteIntoField(event.clipboardData?.getData('text') || '')) event.preventDefault() }}
+                />
+                <button
+                    type="button" id="btnScanArtist" className={`home-btn${controller.flame() === 'search' ? ' is-flame' : ''}`}
+                    disabled={busy} aria-busy={busy ? 'true' : undefined}
+                    onClick={() => { void controller.search(field.current?.value ?? '') }}
+                >
+                    {t(busy ? 'start.field.searching' : 'start.field.search')}
+                </button>
+            </div>
+        </>
     )
 }
 
@@ -133,7 +152,7 @@ export function Stage({ controller, phone }: { controller: StartController; phon
     return (
         <section id="homeStage" className={`home-stage ${big ? 'is-big' : 'is-small'}${calm ? ' is-calm' : ''}`}>
             <Hero phone={phone} big={big} />
-            <ArtistField controller={controller} field={field} hidden={paste} busy={busy} />
+            <ArtistField controller={controller} field={field} hidden={paste} busy={busy} phone={phone} />
             <PasteList controller={controller} hidden={!paste} />
             <p id="homeHint" className="home-hint" hidden={!hintShows(paste, scan.status)}><Hint controller={controller} paste={paste} notFound={scan.status === ScanStatus.EMPTY} /></p>
             <div id="homeGuestStage" className="home-guest-stage" hidden={!showGuest}>
