@@ -38,7 +38,7 @@ import type { InventoryBridge } from '../InventoryBridge'
 import type { InventoryController, InventoryItem, ItemValue, Money, ValueView } from '../types'
 import { statusText } from './PhoneRow'
 import { PickStart, type SeriesPick } from '../SeriesPick'
-import { ALL_GENRES } from '../../../models/inventoryGenre.js'
+import { ALL_GENRES, wantedGenres } from '../../../models/inventoryGenre.js'
 import { genreChoiceLabel } from '../GenreGroups'
 
 const STATUS_ORDER = [InventoryStatus.OWNED, InventoryStatus.NOT_OWNED, InventoryStatus.WISHLIST]
@@ -164,7 +164,7 @@ function FiltersBody({ controller }: { controller: InventoryController }) {
                     <Heading>{t('inventory.genre.label')}</Heading>
                     <div className="inv-choices" role="group" aria-label={t('inventory.genre.label')}>
                         {[{ genre: ALL_GENRES, count: state.albums.length }, ...state.genres.choices].map(({ genre, count }) => (
-                            <ChoiceRow key={genre} label={genreChoiceLabel(genre, count)} chosen={state.filters.genre === genre} onPick={choose(() => controller.handleFilterChange('genre', genre))} />
+                            <ChoiceRow key={genre} label={genreChoiceLabel(genre, count)} chosen={genre === ALL_GENRES ? wantedGenres(state.filters.genre).length === 0 : wantedGenres(state.filters.genre).includes(genre)} onPick={choose(() => controller.handleFilterChange('genre', genre))} />
                         ))}
                     </div>
                 </Group>

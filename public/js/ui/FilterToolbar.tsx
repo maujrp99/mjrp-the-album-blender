@@ -5,8 +5,9 @@
  * The computer: the filters that are on as chips with ✕ (and «Clear all» with two or more), then the search, folded into an icon and opened in
  * place (it stays open while it holds text), a funnel button with the number of filters on that opens a panel (the order and every group of
  * filters), the screen's own buttons (`extra`), Refresh and the two views as icon buttons. A group of up to eight values is a row of buttons;
- * a longer one is a field that finds and a list in alphabetical order with the chosen value on top (REQ-02). One value per group, as the
- * controllers keep it: a second press on the chosen value turns the group off.
+ * a longer one is a field that finds and a list in alphabetical order with the chosen values on top (REQ-02). Several values per group
+ * (MJRP, 2026-12-19 20:08): a press marks a value or lets it go; the group hands its screen one value as a text (as before) and two or
+ * more as a list, and 'all' when none is left. Each chosen value is a chip of its own.
  *
  * The phone (`filtersInSheet`): the search field, the funnel button with the count and the chips; the panel opens in the sheet from below.
  *
@@ -30,9 +31,11 @@ export interface FilterGroupProps {
     id: string
     title?: string
     label: string
-    value: string
+    /** 'all' (or empty) for none, one value, or a list of values. */
+    value: string | string[]
     options: FilterOption[]
-    onChange: (value: string) => void
+    /** 'all' for none, one value as a text, two or more as a list. */
+    onChange: (value: string | string[]) => void
     icon?: string
 }
 
@@ -64,7 +67,10 @@ export interface FilterToolbarProps {
 export const LONG_LIST = 8
 
 const OFF = new Set(['', 'all', 'null', 'undefined'])
-const isOn = (group: FilterGroupProps): boolean => !OFF.has(String(group.value ?? ''))
+/** The values a group has on now, as texts; none for 'all'. */
+export const valuesOf = (value: FilterGroupProps['value'] | null | undefined): string[] =>
+    (Array.isArray(value) ? value : [value]).map(item => String(item ?? '')).filter(item => !OFF.has(item))
+const isOn = (group: FilterGroupProps): boolean => valuesOf(group.value).length > 0
 const filterName = (group: FilterGroupProps): string => group.title || group.id.charAt(0).toUpperCase() + group.id.slice(1)
 const choices = (group: FilterGroupProps): FilterOption[] => group.options.filter(option => !OFF.has(String(option.value)))
 const byLabel = (a: FilterOption, b: FilterOption): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
@@ -73,20 +79,29 @@ const fold = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u
 interface Chosen {
     group: FilterGroupProps
     name: string
+    code: string
     value: string
 }
 
+/** Every value on, one entry each, in the order of the groups and of their options. */
 function activeFilters(groups: FilterGroupProps[]): Chosen[] {
-    return groups.filter(isOn).map(group => {
-        const option = group.options.find(item => String(item.value) === String(group.value))
-        return { group, name: filterName(group), value: option ? option.label : String(group.value) }
-    })
+    return groups.flatMap(group => valuesOf(group.value).map(code => {
+        const option = group.options.find(item => String(item.value) === code)
+        return { group, name: filterName(group), code, value: option ? option.label : code }
+    }))
 }
+
+/** What the group hands its screen for a set of values: 'all', one text, or a list. */
+const handOver = (values: string[]): string | string[] => (values.length === 0 ? 'all' : values.length === 1 ? values[0] : values)
 
 const clearFilters = (groups: FilterGroupProps[]): void => groups.filter(isOn).forEach(group => group.onChange('all'))
 
-/** A press on a value: it turns the group to that value, or off when the value was already the chosen one. */
-const press = (group: FilterGroupProps, value: string): void => group.onChange(String(group.value) === value ? 'all' : value)
+/** A press on a value: it marks it, or lets it go when it was marked; the others stay. */
+const press = (group: FilterGroupProps, value: string): void => {
+    const now = valuesOf(group.value)
+    group.onChange(handOver(now.includes(value) ? now.filter(item => item !== value) : [...now, value]))
+}
+const isChosen = (group: FilterGroupProps, value: string): boolean => valuesOf(group.value).includes(String(value))
 
 function Heading({ icon, children }: { icon?: string; children: ReactNode }) {
     return <p className="filter-panel__heading">{icon ? <Icon name={icon} className="filter-panel__heading-icon" /> : null}{children}</p>
@@ -96,7 +111,7 @@ function ButtonRow({ group }: { group: FilterGroupProps }) {
     return (
         <div className="filter-panel__options" role="group" aria-label={filterName(group)}>
             {choices(group).map(option => (
-                <button key={option.value} type="button" className="filter-panel__option" data-filter-group={group.id} data-value={option.value} aria-pressed={String(group.value) === String(option.value)} onClick={() => press(group, String(option.value))}>
+                <button key={option.value} type="button" className="filter-panel__option" data-filter-group={group.id} data-value={option.value} aria-pressed={isChosen(group, String(option.value))} onClick={() => press(group, String(option.value))}>
                     {option.label}
                 </button>
             ))}
@@ -107,11 +122,11 @@ function ButtonRow({ group }: { group: FilterGroupProps }) {
 /** A long group: a field that finds and a list in alphabetical order, the chosen value on top, scrolling inside the panel (REQ-02). */
 function LongList({ group }: { group: FilterGroupProps }) {
     const [query, setQuery] = useState('')
-    const chosen = String(group.value)
     const wanted = fold(query.trim())
+    const on = (option: FilterOption): number => Number(isChosen(group, String(option.value)))
     const shown = choices(group)
         .filter(option => !wanted || fold(option.label).includes(wanted))
-        .sort((a, b) => Number(String(b.value) === chosen) - Number(String(a.value) === chosen) || byLabel(a, b))
+        .sort((a, b) => on(b) - on(a) || byLabel(a, b))
     const name = filterName(group)
     return (
         <div className="filter-panel__long">
@@ -121,10 +136,10 @@ function LongList({ group }: { group: FilterGroupProps }) {
             </label>
             <div className="filter-panel__list" role="group" aria-label={name}>
                 {shown.length ? shown.map(option => {
-                    const on = String(option.value) === chosen
+                    const marked = isChosen(group, String(option.value))
                     return (
-                        <button key={option.value} type="button" className="filter-panel__row" data-filter-group={group.id} data-value={option.value} aria-pressed={on} onClick={() => press(group, String(option.value))}>
-                            <span className="filter-panel__box" aria-hidden="true">{on ? <Icon name="Check" className="filter-panel__box-icon" /> : null}</span>
+                        <button key={option.value} type="button" className="filter-panel__row" data-filter-group={group.id} data-value={option.value} aria-pressed={marked} onClick={() => press(group, String(option.value))}>
+                            <span className="filter-panel__box" aria-hidden="true">{marked ? <Icon name="Check" className="filter-panel__box-icon" /> : null}</span>
                             <span className="filter-panel__row-text">{option.label}</span>
                         </button>
                     )
@@ -162,8 +177,8 @@ function Chips({ chosen, groups }: { chosen: Chosen[]; groups: FilterGroupProps[
     if (chosen.length === 0) return null
     return (
         <div className="filters-chips">
-            {chosen.map(({ group, name, value }) => (
-                <button key={group.id} type="button" className="filters-chip" aria-label={t('ui.filter.removeChip', { name, value })} onClick={() => group.onChange('all')}>
+            {chosen.map(({ group, name, code, value }) => (
+                <button key={`${group.id}:${code}`} type="button" className="filters-chip" data-chip-group={group.id} data-chip-value={code} aria-label={t('ui.filter.removeChip', { name, value })} onClick={() => press(group, code)}>
                     <span className="filters-chip__text"><span className="filters-chip__name">{`${name}:`}</span>{` ${value}`}</span>
                     <Icon name="X" className="filters-chip__x" />
                 </button>

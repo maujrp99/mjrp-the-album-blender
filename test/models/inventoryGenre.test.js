@@ -75,6 +75,12 @@ describe('the filter and the sections by genre', () => {
         expect(items.filter(one => matchesGenre(one, ALL_GENRES))).toHaveLength(4)
     })
 
+    it('several genres at once (F114: a group of the funnel keeps several values): an item with any of them passes', () => {
+        expect(items.filter(one => matchesGenre(one, ['rock', NO_GENRE])).map(one => one.id)).toEqual(['rock', 'both', 'bare'])
+        expect(items.filter(one => matchesGenre(one, []))).toHaveLength(4)
+        expect(items.filter(one => matchesGenre(one, [ALL_GENRES]))).toHaveLength(4)
+    })
+
     it('the genre adds to the other filters and to the counts of the statuses', () => {
         expect(filterInventory(items, { genre: 'Jazz', ownership: 'owned' }).map(one => one.id)).toEqual(['jazz'])
         expect(statusCountsFor(items, { genre: 'Jazz' })).toMatchObject({ owned: 1, 'not-owned': 1 })

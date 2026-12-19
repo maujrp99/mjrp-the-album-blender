@@ -103,11 +103,20 @@ export function genresFromText(text) {
 
 /** Does the item pass the genre filter? `all` lets every item through; `none`, the ones with no genre. */
 export function matchesGenre(item, genre = ALL_GENRES) {
-    if (!genre || genre === ALL_GENRES) return true
+    const wanted = wantedGenres(genre)
+    if (wanted.length === 0) return true
     const { genres } = genresOfItem(item)
-    if (genre === NO_GENRE) return genres.length === 0
-    const wanted = genre.toLowerCase()
-    return genres.some(name => name.toLowerCase() === wanted)
+    const have = new Set(genres.map(name => name.toLowerCase()))
+    return wanted.some(one => (one === NO_GENRE ? genres.length === 0 : have.has(one.toLowerCase())))
+}
+
+/**
+ * The genres the filter asks for: none (every item passes) for «all», else one or several (F114: a group of the funnel keeps several values).
+ * @param {string|string[]} genre
+ * @returns {string[]}
+ */
+export function wantedGenres(genre) {
+    return (Array.isArray(genre) ? genre : [genre]).filter(one => typeof one === 'string' && one && one !== ALL_GENRES)
 }
 
 /**

@@ -10,7 +10,7 @@
  */
 import { useId, useState, type ReactNode } from 'react'
 import { t, tPlural } from '../../i18n/t.js'
-import { ALL_GENRES, NO_GENRE } from '../../models/inventoryGenre.js'
+import { ALL_GENRES, NO_GENRE, wantedGenres } from '../../models/inventoryGenre.js'
 import { groupByGenre, seriesItemsOfSection } from '../../models/inventoryGroups.js'
 import { totalText } from '../../models/inventoryCard.js'
 import { seriesAlbumsOfPick } from '../../models/inventorySeries.js'
@@ -131,13 +131,14 @@ export function genreChoiceLabel(genre: string, count: number): string {
 
 /**
  * The genre filter as a group of the funnel of the computer's bar (REQ-05; F114's FilterToolbar): «All genres» and each genre present, with how many
- * albums have it; a genre chosen that the inventory no longer has stays, so the choice can be seen and undone. No group before any genre.
+ * albums have it; several can be chosen (F114); a genre chosen that the inventory no longer has stays, so the choice can be seen and undone. No group
+ * before any genre.
  */
 export function genreFilterOptions(state: InventoryState): Array<{ value: string; label: string }> | null {
     const choices = state.genres?.choices ?? []
-    const chosen = state.filters.genre
-    if (choices.length === 0 && chosen === ALL_GENRES) return null
+    const chosen = wantedGenres(state.filters.genre) as string[]
+    if (choices.length === 0 && chosen.length === 0) return null
     const options = choices.map(({ genre, count }) => ({ value: genre, label: genreChoiceLabel(genre, count) }))
-    if (chosen !== ALL_GENRES && !choices.some(choice => choice.genre === chosen)) options.push({ value: chosen, label: genreName(chosen) })
+    for (const gone of chosen.filter(one => !choices.some(choice => choice.genre === one))) options.push({ value: gone, label: genreName(gone) })
     return [{ value: ALL_GENRES, label: t('inventory.genre.all') }, ...options]
 }

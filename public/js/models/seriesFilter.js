@@ -14,7 +14,12 @@ import { knownSources } from './albumFacts.js'
 
 export const ALL = 'all'
 
-const isSet = (value) => value !== undefined && value !== null && value !== '' && value !== ALL
+/** The values a filter asks for: a text is one value, a list is several (F114, several per group); 'all' or empty is none. */
+export const wantedOf = (value) => (Array.isArray(value) ? value : [value])
+    .filter(item => item !== undefined && item !== null && item !== '' && item !== ALL)
+    .map(String)
+const isSet = (value) => wantedOf(value).length > 0
+const asks = (value, actual) => wantedOf(value).includes(String(actual))
 
 /** The decade bucket of the year filter: '1960s' … '1990s', and '2000s' for 2000 onwards. */
 export function decadeOf(year) {
@@ -48,19 +53,17 @@ export function isFiltering(criteria = {}) {
     return isSet(criteria.search) || isSet(criteria.artist) || isSet(criteria.year) || isSet(criteria.source)
 }
 
-function matches(described, seriesName, criteria, ownRankedKeys) {
-    if (isSet(criteria.artist) && described.artist !== criteria.artist) return false
-    if (isSet(criteria.year) && decadeOf(described.year) !== criteria.year) return false
+function passesSource(described, source, ownRankedKeys) {
+    if (source === 'user') return ownRankedKeys.has(described.key)
+    if (source === 'pending') return !Object.values(described.sources).some(Boolean)
+    return Boolean(described.sources[source])
+}
 
-    if (isSet(criteria.source)) {
-        if (criteria.source === 'user') {
-            if (!ownRankedKeys.has(described.key)) return false
-        } else if (criteria.source === 'pending') {
-            if (Object.values(described.sources).some(Boolean)) return false
-        } else if (!described.sources[criteria.source]) {
-            return false
-        }
-    }
+function matches(described, seriesName, criteria, ownRankedKeys) {
+    if (isSet(criteria.artist) && !asks(criteria.artist, described.artist)) return false
+    if (isSet(criteria.year) && !asks(criteria.year, decadeOf(described.year))) return false
+    // several sources: the query passes when any of them answers for it
+    if (isSet(criteria.source) && !wantedOf(criteria.source).some(source => passesSource(described, source, ownRankedKeys))) return false
 
     if (isSet(criteria.search)) {
         const needle = String(criteria.search).toLowerCase().trim()
@@ -86,7 +89,7 @@ export function filterSeries(seriesList = [], criteria = {}, { ownRankedKeys = n
     const result = []
 
     seriesList.forEach(series => {
-        if (isSet(criteria.seriesId) && series.id !== criteria.seriesId) return
+        if (isSet(criteria.seriesId) && !asks(criteria.seriesId, series.id)) return
 
         const queries = (series.albumQueries || []).filter(query =>
             matches(describeQuery(query), series.name, criteria, ownRankedKeys))
@@ -112,7 +115,7 @@ const FACT_FILTERS = Object.freeze(['pending', 'acclaim', 'popularity'])
 
 /** True when this value of the source filter is answered from the facts written in the series. */
 export function readsFacts(source) {
-    return FACT_FILTERS.includes(source)
+    return wantedOf(source).some(value => FACT_FILTERS.includes(value))
 }
 
 /** The source filters that are one source: for them, "checked" is "that source answered". */
@@ -126,6 +129,9 @@ const ONE_SOURCE_FILTERS = Object.freeze(['acclaim', 'popularity'])
  * @param {string} [source] - the value of the source filter in use
  */
 export function countUnchecked(seriesList = [], source = null) {
+    const wanted = wantedOf(source)
+    // several sources: only «never checked» counts, since a query may be answered by any of them
+    source = wanted.length === 1 ? wanted[0] : null
     const answered = ONE_SOURCE_FILTERS.includes(source)
         ? (described) => typeof described.sources[source] === 'boolean'
         : () => true

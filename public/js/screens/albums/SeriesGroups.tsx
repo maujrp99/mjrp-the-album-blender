@@ -31,7 +31,7 @@ export interface GridProps {
     seriesList: Series[]
     scope: 'ALL' | 'SINGLE'
     layout: 'grid' | 'list'
-    context: { searchQuery: string; filters: Record<string, string | boolean | undefined> }
+    context: { searchQuery: string; filters: Record<string, string | string[] | boolean | undefined> }
     isLoading: boolean
     seriesStates: Record<string, SeriesState> | null
     expandedSeriesIds: string[]

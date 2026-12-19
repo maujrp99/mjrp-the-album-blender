@@ -206,7 +206,8 @@ export default class SeriesController {
         const isAll = this.state.currentScope === 'ALL';
         const source = this.state.filters?.source;
         const matching = filterSeries(sorted, {
-            seriesId: isAll ? null : this.state.targetSeriesId,
+            // all the series, or the ones the series filter marked (two or more: F114); one series is its own scope
+            seriesId: isAll ? (this.state.filters?.series ?? null) : this.state.targetSeriesId,
             artist: this.state.filters?.artist,
             year: this.state.filters?.year,
             source,

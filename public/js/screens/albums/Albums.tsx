@@ -56,12 +56,28 @@ const YEARS = ['1960s', '1970s', '1980s', '1990s']
 /** The series in the filter list go in alphabetical order, whatever order the screen shows them in (accents and case do not count). */
 const byLabel = (a: FilterGroupProps['options'][number], b: FilterGroupProps['options'][number]): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
 
+/**
+ * The series group: one series is the screen of that series, as before (its address); two or more are the screen of all the series
+ * with only those shown (F114, several values per group).
+ */
+function chooseSeries(controller: AlbumsController, value: FilterGroupProps['value']): void {
+    const state = controller.getState()
+    if (Array.isArray(value)) {
+        // a change of scope clears the filters (the controller's rule), so the series are marked once the page of every series is on
+        if (state.currentScope === 'ALL') controller.handleFilterChange('series', value)
+        else void controller.loadScope('ALL', null, false).then(() => controller.handleFilterChange('series', value))
+        return
+    }
+    if (state.filters.series && state.filters.series !== 'all') state.filters.series = 'all'
+    void controller.loadScope(value === 'all' ? 'ALL' : 'SINGLE', value === 'all' ? null : value, false)
+}
+
 function toolbarOf(controller: AlbumsController, state: ScreenState, route: AlbumsRoute, extra?: FilterToolbarProps['extra']): FilterToolbarProps {
     const activeSeries = albumSeriesStore.getActiveSeries()
     const allSeries = albumSeriesStore.getSeries()
     const filters = state.filters
     const labelOf = (name: string) => decodeEntities(name)
-    const group = (id: string, title: string, label: string, value: string, options: FilterGroupProps['options'], onChange: (value: string) => void, icon: string): FilterGroupProps => ({ id, title, label, value, options, onChange, icon })
+    const group = (id: string, title: string, label: string, value: FilterGroupProps['value'], options: FilterGroupProps['options'], onChange: FilterGroupProps['onChange'], icon: string): FilterGroupProps => ({ id, title, label, value, options, onChange, icon })
     return {
         searchQuery: state.searchQuery,
         onSearch: (query) => controller.handleSearch(query),
@@ -72,9 +88,9 @@ function toolbarOf(controller: AlbumsController, state: ScreenState, route: Albu
         currentSort: state.seriesSortMode,
         onSort: (key) => controller.handleSort(key),
         filterGroups: [
-            group('series', t('albums.filter.series'), t('albums.filter.allSeries'), state.currentScope === 'ALL' ? 'all' : (activeSeries ? activeSeries.id : 'all'),
+            group('series', t('albums.filter.series'), t('albums.filter.allSeries'), state.currentScope === 'ALL' ? (filters.series || 'all') : (activeSeries ? activeSeries.id : 'all'),
                 (allSeries as { id: string; name: string }[]).map(series => ({ value: series.id, label: labelOf(series.name) })).sort(byLabel),
-                (value) => { void controller.loadScope(value === 'all' ? 'ALL' : 'SINGLE', value === 'all' ? null : value, false) }, 'Layers'),
+                (value) => chooseSeries(controller, value), 'Layers'),
             group('artist', t('albums.filter.artist'), t('albums.filter.allArtists'), filters.artist || 'all',
                 (listArtists(allSeries) as string[]).map(artist => ({ value: artist, label: artist })), (value) => controller.handleFilterChange('artist', value), 'Mic'),
             group('year', t('albums.filter.year'), t('albums.filter.allYears'), filters.year || 'all',

@@ -115,7 +115,7 @@ export interface InventoryState {
     albums: InventoryItem[]
     filteredAlbums: InventoryItem[]
     stats: Stats
-    filters: { search: string; format: string; ownership: string; genre: string }
+    filters: { search: string; format: string | string[]; ownership: string; genre: string | string[] }
     genres: GenresView
     seriesAdd: ActionState
     ratings: ActionState
@@ -140,7 +140,7 @@ export interface InventoryController {
     dispose(): void
     refresh(): void
     updateStateFromStore(): void
-    handleFilterChange(type: string, value: string): void
+    handleFilterChange(type: string, value: string | string[]): void
     handleSortChoice(value: string): void
     handleViewModeChange(mode: string): void
     handleCurrencyChoice(code: string): void

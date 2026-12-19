@@ -7,6 +7,9 @@
 
 import { FilterUtils } from '../utils/FilterUtils.js'
 
+/** The values a dropdown asks for: a text is one, a list is several (F114); 'all' or empty is none. */
+const wanted = (value) => (Array.isArray(value) ? value : [value]).filter(item => item && item !== 'all').map(String)
+
 export const SavedPlaylistsFilterService = {
 
     /**
@@ -14,8 +17,8 @@ export const SavedPlaylistsFilterService = {
      * @param {Array} seriesList - List of Series objects
      * @param {Object} criteria - Filter criteria
      * @param {string} criteria.search - Search query
-     * @param {string} criteria.seriesId - Exact Series ID Match (Dropdown)
-     * @param {string} criteria.batchName - Exact Batch Name Match (Dropdown)
+     * @param {string|string[]} criteria.seriesId - Series ID match: one, or several (F114)
+     * @param {string|string[]} criteria.batchName - Batch name match: one, or several (F114)
      * @param {string} criteria.sort - Sort key ('updated_desc', 'name_asc', 'name_desc')
      * @returns {Array} Filtered and Sorted list
      */
@@ -36,15 +39,17 @@ export const SavedPlaylistsFilterService = {
         }
 
         // 2. Series Dropdown (Exact Match)
-        if (criteria.seriesId && criteria.seriesId !== 'all') {
-            filtered = filtered.filter(s => String(s.id) === String(criteria.seriesId))
+        const seriesIds = wanted(criteria.seriesId)
+        if (seriesIds.length) {
+            filtered = filtered.filter(s => seriesIds.includes(String(s.id)))
         }
 
         // 3. Batch Dropdown (Exact Match)
-        if (criteria.batchName && criteria.batchName !== 'all') {
-            // Check if series contains the batch
+        const batchNames = wanted(criteria.batchName)
+        if (batchNames.length) {
+            // Check if series contains one of the batches
             filtered = filtered.filter(s =>
-                s.batches && s.batches.some(b => b.name === criteria.batchName)
+                s.batches && s.batches.some(b => batchNames.includes(b.name))
             )
         }
 

@@ -29,13 +29,12 @@ export const KNOWN_ABOVE_THE_LIMIT = Object.freeze({
     'controllers/SeriesController.js:arrow function': 16, // no feature yet; 20 until F78 took the «recent» orders to shared/seriesOrder.js
     'models/Album.js:constructor': 16, // no feature yet: the constructor normalizes every shape an album or a track ever had
     'models/Track.js:constructor': 39, // no feature yet: the constructor normalizes every shape an album or a track ever had
-    'models/seriesFilter.js:matches': 14, // no feature yet: three filters of albums that should be one rule
     'ranking/BalancedRankingStrategy.js:arrow function': 14, // F62 holds this code (blend, playlists, export, Spotify)
     'ranking/BalancedRankingStrategy.js:arrow function#2': 27, // F62 holds this code (blend, playlists, export, Spotify)
     'ranking/BalancedRankingStrategy.js:arrow function#3': 12, // F62 holds this code (blend, playlists, export, Spotify)
     'ranking/SpotifyRankingStrategy.js:arrow function': 11, // F62 holds this code (blend, playlists, export, Spotify)
     'services/PlaylistsService.js:_writeCurrentBatch': 13, // F62 holds this code (blend, playlists, export, Spotify)
-    'services/SavedPlaylistsFilterService.js:filterSeries': 13, // F62 holds this code (blend, playlists, export, Spotify)
+    'services/SavedPlaylistsFilterService.js:filterSeries': 11, // F62 holds this code (blend, playlists, export, Spotify)
     'services/album-search/AlbumSearchService.js:search': 11, // F57 holds this code (album search, classification, series edit)
     'services/album-search/ScoreCalculator.js:calculate': 12, // F57 holds this code (album search, classification, series edit)
     'services/musickit/MusicKitCatalog.js:arrow function': 14, // no feature yet: the Apple Music catalog client

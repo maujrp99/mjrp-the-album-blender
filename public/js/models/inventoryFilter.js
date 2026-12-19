@@ -27,11 +27,12 @@ function matchesSearch(item, search) {
     return [item.title, item.artist, item.notes].some(text => lower(text).includes(wanted))
 }
 
-/** An item with no format (one that came from a series) is in no format, only in "all". */
+/** An item with no format (one that came from a series) is in no format, only in "all". Several formats (F114): any of them. */
 function matchesFormat(item, format) {
-    if (format === ALL_FORMATS) return true
+    const wanted = (Array.isArray(format) ? format : [format]).filter(value => value && value !== ALL_FORMATS)
+    if (wanted.length === 0) return true
     const stored = lower(item.format)
-    return (FORMAT_WORDS[format] || []).some(word => stored.includes(word)) || !Object.hasOwn(FORMAT_WORDS, format)
+    return wanted.some(one => (FORMAT_WORDS[one] || []).some(word => stored.includes(word)) || !Object.hasOwn(FORMAT_WORDS, one))
 }
 
 /**

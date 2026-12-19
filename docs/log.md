@@ -13,6 +13,11 @@ Branch: claude/project-thread-2087vw
 - Peso: script principal +368 B, depois da 1ª tela +6.279 B (medidos na nuvem contra a F110); tetos de `scripts/bundle-budget.json` pela regra. Medir no Mac antes do merge.
 - [revisável] decidido pelo agente: ver § Decisões do agente na spec da F111.
 
+## [2026-12-19 20:30] decision — F114: vários valores por grupo de filtro
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 20:08): «deixar marcar e desmacar vários» — desfaz a decisão revisável da entrada de 19:38 (um valor por grupo). REQ-10: a barra passa um valor como texto e dois ou mais como lista; os modelos de filtro aceitam os dois; cada valor é uma etiqueta. Em Album Series, uma série segue sendo a página dela; duas ou mais vão à página de todas com `filters.series`.
+
 ## [2026-12-19 19:38] decision — F114: a barra de filtros e os ícones Mauctus nas telas Playlists, Album Series e Acervo; a F113 absorvida
 Branch: claude/project-thread-6008rh
 
