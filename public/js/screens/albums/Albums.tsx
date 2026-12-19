@@ -52,6 +52,52 @@ const KEPT = '#series-toolbar-mount, #series-pager-top-mount, #series-pager-moun
 
 const YEARS = ['1960s', '1970s', '1980s', '1990s']
 
+/** The series in the filter list go in alphabetical order, whatever order the screen shows them in (accents and case do not count). */
+const byLabel = (a: FilterGroupProps['options'][number], b: FilterGroupProps['options'][number]): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
+
+/** Which series are folded: all of them from «Collapse all», with the ones opened one by one since as exceptions (and the other way round). */
+interface Folding {
+    all: boolean
+    except: ReadonlySet<string>
+}
+
+const isFolded = (folding: Folding, seriesId: string): boolean => folding.all !== folding.except.has(seriesId)
+
+function toggleOne(folding: Folding, seriesId: string): Folding {
+    const except = new Set(folding.except)
+    if (except.has(seriesId)) except.delete(seriesId)
+    else except.add(seriesId)
+    return { all: folding.all, except }
+}
+
+/** The folding of the series on screen: which are folded, one series turned, and the button over the groups for all at once. */
+function useFolding(scope: string, seriesList: { id: string }[]) {
+    const grouped = scope === 'ALL' && seriesList.length > 0
+    const [folding, setFolding] = useState<Folding>({ all: false, except: new Set() })
+    // the button says «Expand all» once every series on the page is folded, «Collapse all» while any is open
+    const allFolded = grouped && seriesList.every(series => isFolded(folding, series.id))
+    return {
+        grouped,
+        isFolded: (seriesId: string) => isFolded(folding, seriesId),
+        toggle: (seriesId: string) => setFolding(current => toggleOne(current, seriesId)),
+        allFolded,
+        toggleAll: () => setFolding({ all: !allFolded, except: new Set() })
+    }
+}
+
+/** The one button over the groups that folds or opens all the series at once. */
+function FoldAll({ shown, waiting, folded, onToggle }: { shown: boolean; waiting: boolean; folded: boolean; onToggle: () => void }) {
+    if (!shown || waiting) return null
+    const label = folded ? t('albums.series.expandAll') : t('albums.series.collapseAll')
+    return (
+        <div className="series-fold-all flex justify-end mb-4">
+            <button type="button" id="seriesFoldAll" className="btn btn-secondary btn-sm flex items-center gap-2" aria-pressed={folded} title={label} onClick={onToggle}>
+                <Icon name={folded ? 'ChevronDown' : 'UpChevron'} className="w-4 h-4" /><span>{label}</span>
+            </button>
+        </div>
+    )
+}
+
 function toolbarOf(controller: AlbumsController, state: ScreenState, route: AlbumsRoute): FilterToolbarProps {
     const activeSeries = albumSeriesStore.getActiveSeries()
     const allSeries = albumSeriesStore.getSeries()
@@ -69,7 +115,7 @@ function toolbarOf(controller: AlbumsController, state: ScreenState, route: Albu
         onSort: (key) => controller.handleSort(key),
         filterGroups: [
             group('series', t('albums.filter.series'), t('albums.filter.allSeries'), state.currentScope === 'ALL' ? 'all' : (activeSeries ? activeSeries.id : 'all'),
-                allSeries.map((series: { id: string; name: string }) => ({ value: series.id, label: labelOf(series.name) })),
+                (allSeries as { id: string; name: string }[]).map(series => ({ value: series.id, label: labelOf(series.name) })).sort(byLabel),
                 (value) => { void controller.loadScope(value === 'all' ? 'ALL' : 'SINGLE', value === 'all' ? null : value, false) }, 'Layers'),
             group('artist', t('albums.filter.artist'), t('albums.filter.allArtists'), filters.artist || 'all',
                 (listArtists(allSeries) as string[]).map(artist => ({ value: artist, label: artist })), (value) => controller.handleFilterChange('artist', value), 'Mic'),
@@ -166,6 +212,7 @@ export function Albums({ controller, bridge, route }: Props) {
     // F79: while the first read of the series is out and none is known the list area says it is loading, never «No albums in library»
     const waiting = controller.getListState() === ListState.LOADING
     const showEmpty = !waiting && emptyStateShows(paging.totalSeries, bridge.albums.length, bridge.isLoading)
+    const folding = useFolding(state.currentScope, seriesList)
 
     return (
         <div className="albums-view container">
@@ -185,6 +232,7 @@ export function Albums({ controller, bridge, route }: Props) {
                 <div id="series-toolbar-mount"><FilterToolbar {...toolbarOf(controller, state, route)} /></div>
             </header>
             <div id="series-pager-top-mount"><Pager {...pagerProps} place="top" /></div>
+            <FoldAll shown={folding.grouped} waiting={waiting} folded={folding.allFolded} onToggle={folding.toggleAll} />
             <div id="series-grid-mount" className={waiting ? 'relative' : undefined} style={waiting ? { visibility: 'hidden' } : undefined}>
                 {waiting ? <LoadingSlot phone={phone} /> : null}
                 <div id="series-grid-inner" className="pb-8" key={notices}>
@@ -197,6 +245,7 @@ export function Albums({ controller, bridge, route }: Props) {
                         isLoading={bridge.isLoading}
                         seriesStates={controller.getSeriesStates()}
                         expandedSeriesIds={bridge.expansion.list()}
+                        isFolded={folding.isFolded}
                         phone={phone}
                         act={act}
                         actions={{
@@ -208,7 +257,8 @@ export function Albums({ controller, bridge, route }: Props) {
                             },
                             edit: (seriesId) => windows.openEdit(seriesId),
                             remove: (seriesId) => { void windows.openDelete(seriesId) },
-                            more: openSeriesSheet
+                            more: openSeriesSheet,
+                            fold: folding.toggle
                         }}
                     />
                 </div>

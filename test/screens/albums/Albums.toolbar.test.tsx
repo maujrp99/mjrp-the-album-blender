@@ -119,6 +119,17 @@ describe('the albums screen gives its pieces what the state says', () => {
             expect(select('filter-artist').value).toBe('all')
         })
 
+        it('lists the series in alphabetical order, whatever order the screen shows them in', async () => {
+            await open({ series: () => [
+                { id: 's1', name: 'rock nacional', createdAt: DAY(1), albumQueries: [{ artist: 'Artist A', title: 'Album One' }] },
+                { id: 's2', name: 'Zeppelin', createdAt: DAY(2), albumQueries: [{ artist: 'Artist B', title: 'Album Two' }] },
+                { id: 's3', name: 'Álbuns de 1970', createdAt: DAY(3), albumQueries: [{ artist: 'Artist C', title: 'Album Three' }] },
+                { id: 's4', name: 'Best of', createdAt: DAY(4), albumQueries: [{ artist: 'Artist D', title: 'Album Four' }] }
+            ] })
+
+            expect(options('#filter-series').slice(1).map(option => option.label)).toEqual(['Álbuns de 1970', 'Best of', 'rock nacional', 'Zeppelin'])
+        })
+
         it('offers the decades, the sources and the orders, none chosen at first', async () => {
             await open()
 
@@ -166,6 +177,35 @@ describe('the albums screen gives its pieces what the state says', () => {
             await open()
             expect(document.querySelector('#series-grid-mount .all-series-container .series-group[data-series-id="s1"] .albums-grid')).not.toBeNull()
             expect(document.querySelector('.expanded-album-card')).toBeNull()
+        })
+
+        it('folds and opens all the series at once, and one series by its own chevron', async () => {
+            await open()
+            const all = () => document.querySelector<HTMLButtonElement>('#seriesFoldAll')!
+            const grid = () => document.querySelector('.series-group[data-series-id="s1"] .albums-grid')
+            const click = async (element: HTMLElement) => { await act(async () => { element.click(); for (let i = 0; i < 5; i++) await tick() }) }
+
+            expect(all().textContent).toBe('Collapse all')
+            expect(grid()).not.toBeNull()
+
+            await click(all())
+            expect(grid()).toBeNull()
+            expect(document.querySelector('.series-group[data-series-id="s1"] .series-group-header__name')!.textContent).toBe('My Series')
+            expect(all().textContent).toBe('Expand all')
+
+            await click(document.querySelector<HTMLElement>('[data-action="fold-series"][data-series-id="s1"]')!)
+            expect(grid()).not.toBeNull()
+            expect(all().textContent).toBe('Collapse all')
+
+            await click(document.querySelector<HTMLElement>('[data-action="fold-series"][data-series-id="s1"]')!)
+            expect(all().textContent).toBe('Expand all')
+            await click(all())
+            expect(grid()).not.toBeNull()
+        })
+
+        it('has no «Collapse all» on the page of one series', async () => {
+            await open({ address: '/albums/s1', params: { seriesId: 's1' } })
+            expect(document.querySelector('#seriesFoldAll')).toBeNull()
         })
 
         it('is the list for the expanded view', async () => {
