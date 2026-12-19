@@ -1,0 +1,43 @@
+/**
+ * The texts of grouping the inventory by genre (F111), in Portuguese. Kept apart from inventory.js so they travel with the inventory screen and not
+ * in the first download of the site: i18n/genreTexts.js registers them when the screen, its controller or the window of an album is loaded.
+ */
+export const inventoryGenres = {
+    'inventory.sheet.filters.genre': 'Por gênero',
+    'inventory.genre.label': 'Gênero',
+    'inventory.genre.all': 'Todos os gêneros',
+    'inventory.genre.none': 'Sem gênero ainda',
+    'inventory.genre.choice': '{genre} ({count})',
+    'inventory.genres.read': 'Ler gêneros',
+    'inventory.genres.stop': 'Parar',
+    'inventory.genres.progress': 'Lendo gêneros… {done} de {total}',
+    'inventory.genres.waiting.one': '{count} álbum ainda não tem gênero.',
+    'inventory.genres.waiting.other': '{count} álbuns ainda não têm gênero.',
+    'inventory.genres.readNow': 'Ler agora',
+    'inventory.genres.toast.nothing': 'Todos os álbuns já têm os seus gêneros.',
+    'inventory.genres.toast.done': 'Gêneros lidos para {read} de {total} álbuns. Não encontrados: {notFound}. Não lidos: {failed}.',
+    'inventory.genres.toast.stopped': 'Parado. Gêneros lidos para {read} de {total} álbuns; o resto espera a próxima leitura.',
+    'inventory.genres.toast.readOne': 'Gêneros lidos',
+    'inventory.genres.toast.notFoundOne': 'Nem o Discogs nem o Apple Music acharam este álbum.',
+    'inventory.genres.toast.failedOne': 'Não deu para ler os gêneros. Tente de novo.',
+    'inventory.genres.toast.saved': 'Gêneros guardados',
+    'inventory.genres.toast.removed': 'Os seus gêneros foram tirados',
+    'inventory.genres.toast.notSaved': 'Não deu para guardar os gêneros.',
+    'inventory.genres.window.title': 'Gêneros',
+    'inventory.genres.window.styles': 'Estilos',
+    'inventory.genres.window.none': 'Sem gênero ainda.',
+    'inventory.genres.window.from.first': 'Do Discogs',
+    'inventory.genres.window.from.second': 'Do Apple Music',
+    'inventory.genres.window.from.you': 'Escritos por você. Ler os gêneros nunca muda estes.',
+    'inventory.genres.window.reading': 'Lendo gêneros…',
+    'inventory.genres.window.readAgain': 'Ler de novo',
+    'inventory.genres.window.write': 'Escreva os seus gêneros, separados por vírgula',
+    'inventory.genres.window.save': 'Guardar gêneros',
+    'inventory.genres.window.useRead': 'Usar os gêneros lidos',
+    'inventory.view.genre': 'Por gênero',
+    'inventory.group.count.one': '{count} álbum',
+    'inventory.group.count.other': '{count} álbuns',
+    'inventory.group.createSeries': 'Criar uma série',
+    'inventory.group.createSeriesHint': 'Levar os álbuns de {genre} que você tem para uma série nova',
+    'inventory.group.noOwned': 'Você ainda não tem nenhum álbum de {genre}: a série leva os da lista de desejos e os que você não tem.'
+}

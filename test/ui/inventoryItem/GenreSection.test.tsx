@@ -20,13 +20,13 @@ async function type(box: HTMLElement, value: string) {
     })
 }
 
-const READ: GenreView = { genres: ['Rock'], styles: ['Prog Rock', 'Psychedelic Rock'], source: 'discogs', written: null, reading: false, busy: false }
+const READ: GenreView = { genres: ['Rock'], styles: ['Prog Rock', 'Psychedelic Rock'], source: 'first', written: null, reading: false, busy: false }
 
 function hostWith(view: GenreView): GenreHost & { current: GenreView } {
     const host = {
         current: view,
         view: () => host.current,
-        onRead: vi.fn(async () => { host.current = { ...host.current, genres: ['Rock'], source: 'discogs' } }),
+        onRead: vi.fn(async () => { host.current = { ...host.current, genres: ['Rock'], source: 'first' } }),
         onWrite: vi.fn(async (text: string) => { host.current = { ...host.current, genres: text.split(',').map(name => name.trim()), written: text.split(',').map(name => name.trim()), source: 'you' }; return true }),
         onForget: vi.fn(async () => { host.current = { ...READ } })
     }

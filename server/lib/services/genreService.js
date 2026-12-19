@@ -5,9 +5,10 @@
  * value of the CD; Apple Music when Discogs does not find the album, is switched off for who asks,
  * or fails (one genre, broad: Rock, Alternative). The answer says which one it came from:
  *
- *   found      `data` is { genres: string[], styles: string[], source: 'discogs' | 'apple', discogs }
- *              where `discogs` says what happened there: 'found' | 'not_found' | 'off' | 'failed'
- *   not_found  neither found the album; `data` is { discogs }
+ *   found      `data` is { genres: string[], styles: string[], source: 'first' | 'second', catalog }
+ *              where `source` is 'first' for Discogs and 'second' for Apple Music (the app's code names neither: F93)
+ *              where `catalog` says what happened at Discogs, the first catalogue: 'found' | 'not_found' | 'off' | 'failed'
+ *   not_found  neither found the album; `data` is { catalog }
  *   failure    invalid_request; or, when Discogs failed and Apple Music could not answer either, the
  *              failure of Discogs (upstream_busy with its wait, upstream_timeout, ...)
  *
@@ -21,6 +22,9 @@ const { loadAlbumIdentity } = require('../albumIdentity')
 const GENRE_BUDGET_MS = 20000
 const MAX_TEXT = 300
 const APPLE_STOREFRONT = 'us'
+/** The sources of an answer: Discogs, the first catalogue asked; Apple Music, the second. */
+const FIRST = 'first'
+const SECOND = 'second'
 const APPLE_SEARCH_LIMIT = 10
 /** Apple Music adds «Music» to every album: it says nothing of the album. */
 const NOT_A_GENRE = new Set(['music'])
@@ -29,16 +33,24 @@ const isText = (value) => typeof value === 'string' && value.trim().length > 0 &
 const isReleaseId = (value) => Number.isInteger(value) && value > 0
 const isAppleId = (value) => typeof value === 'string' && /^\d{1,20}$/.test(value)
 
+const given = (value) => value !== undefined && value !== null
+const isYear = (value) => typeof value === 'number' || typeof value === 'string'
+
+/** The optional fields the app may send, each kept only when it is usable. */
+function extrasOf (body) {
+  const appleId = given(body.appleMusicId) ? String(body.appleMusicId) : null
+  return {
+    ...(isYear(body.year) && { year: body.year }),
+    ...(isReleaseId(body.releaseId) && { releaseId: body.releaseId }),
+    ...(appleId && isAppleId(appleId) && { appleMusicId: appleId })
+  }
+}
+
 /** What the app sent; null when it is unusable. */
 function albumOf (body) {
   if (!body || !isText(body.artist) || !isText(body.title)) return null
-  if (body.releaseId !== undefined && body.releaseId !== null && !isReleaseId(body.releaseId)) return null
-  const album = { artist: body.artist.trim(), title: body.title.trim() }
-  if (typeof body.year === 'number' || typeof body.year === 'string') album.year = body.year
-  if (isReleaseId(body.releaseId)) album.releaseId = body.releaseId
-  const appleId = body.appleMusicId === undefined || body.appleMusicId === null ? null : String(body.appleMusicId)
-  if (appleId && isAppleId(appleId)) album.appleMusicId = appleId
-  return album
+  if (given(body.releaseId) && !isReleaseId(body.releaseId)) return null
+  return { artist: body.artist.trim(), title: body.title.trim(), ...extrasOf(body) }
 }
 
 /**
@@ -114,19 +126,19 @@ function createGenreService ({ discogs, apple, switches, loadIdentity = loadAlbu
 
     const discogsRead = (await discogsOn(user)) ? await fromDiscogs(album, newBudget()) : { outcome: 'off' }
     if (discogsRead.outcome === 'found') {
-      return success({ genres: discogsRead.genres, styles: discogsRead.styles, source: 'discogs', discogs: 'found' }, 'found')
+      return success({ genres: discogsRead.genres, styles: discogsRead.styles, source: FIRST, catalog: 'found' }, 'found')
     }
 
     const appleRead = await fromApple(album)
     if (appleRead.outcome === 'found') {
-      return success({ genres: appleRead.genres, styles: [], source: 'apple', discogs: discogsRead.outcome }, 'found')
+      return success({ genres: appleRead.genres, styles: [], source: SECOND, catalog: discogsRead.outcome }, 'found')
     }
     if (discogsRead.outcome === 'failed') {
       const err = discogsRead.error
       return failure(err.code, { retryAfterSeconds: err.retryAfterMs > 0 ? Math.ceil(err.retryAfterMs / 1000) : null })
     }
     if (appleRead.outcome === 'failed') return failure('upstream_failed')
-    return success({ discogs: discogsRead.outcome }, 'not_found')
+    return success({ catalog: discogsRead.outcome }, 'not_found')
   }
 
   return { albumGenres }

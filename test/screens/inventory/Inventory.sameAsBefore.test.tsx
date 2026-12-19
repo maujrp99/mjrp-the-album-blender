@@ -64,7 +64,7 @@ export async function play(scenario: Scenario, raw = false): Promise<Record<stri
     await h.settle()
     await scenario.run(h)
     if (document.getElementById('app')) await session.leave()
-    return raw ? snaps : Object.fromEntries(Object.entries(snaps).map(([label, page]) => [label, withoutF110(page)]))
+    return raw ? snaps : Object.fromEntries(Object.entries(snaps).map(([label, page]) => [label, withoutF111(withoutF110(page))]))
 }
 
 /**
@@ -76,6 +76,20 @@ export function withoutF110(page: string | null): string | null {
     return page
         .replace(/<div class="inv-sheet__group"><button[^>]*id="buildSeriesBtn"[^>]*>.*?<\/button><p class="inv-sheet__note">[^<]*<\/p><\/div>/g, '')
         .replace(/<button[^>]*id="buildSeriesBtn"[^>]*>.*?<\/button>/g, '')
+}
+
+/**
+ * The page without what F111 added (grouping the inventory by genre): the genre filter and «By genre» in the computer's row of filters, the line that
+ * offers to read the genres, and on the phone the third view and the genre choices of the filters sheet.
+ */
+export function withoutF111(page: string | null): string | null {
+    if (page === null) return page
+    return page
+        .replace(/<div class="filter-dropdown relative"><select[^>]*id="genreFilter"[^>]*>.*?<\/select><\/div>/g, '')
+        .replace(/<button[^>]*id="toggleGenreView"[^>]*>.*?<\/button>/g, '')
+        .replace(/<div[^>]*data-role="genre-run"[^>]*>.*?<\/div>/g, '')
+        .replace(/<button[^>]*data-view="genre"[^>]*>.*?<\/button>/g, '')
+        .replace(/<div class="inv-sheet__group"><p class="inv-sheet__heading">Genre<\/p><div aria-label="Genre"[^>]*>.*?<\/div><\/div>/g, '')
 }
 
 describe('the inventory screen in React draws what the hand-made one drew', () => {
@@ -114,14 +128,39 @@ describe('what F110 added is the only thing taken out (F110)', () => {
         const scenario = SCENARIOS.find(s => s.name === 'grid, values off, three statuses')!
         const page = (await play(scenario, true))['the cards']!
         expect(page.match(/id="buildSeriesBtn"/g)).toHaveLength(1)
-        expect(withoutF110(page)).toBe(captured[keyOf(scenario)]['the cards'])
+        expect(withoutF111(withoutF110(page))).toBe(captured[keyOf(scenario)]['the cards'])
     })
 
     it('the phone draws «Build series» first in the sheet of actions, with its words', async () => {
         const scenario = SCENARIOS.find(s => s.name.startsWith('the actions sheet'))!
         const page = (await play(scenario, true))['the sheet']!
         expect(page).toMatch(/id="buildSeriesBtn"[^>]*>.*Build series<\/span><\/button><p class="inv-sheet__note">Pick albums of your inventory/)
-        expect(withoutF110(page)).toBe(captured[keyOf(scenario)]['the sheet'])
+        expect(withoutF111(withoutF110(page))).toBe(captured[keyOf(scenario)]['the sheet'])
+    })
+})
+
+describe('what F111 added is the only thing taken out (F111)', () => {
+    afterEach(() => {
+        document.body.innerHTML = ''
+        document.querySelectorAll('.sheet').forEach(node => node.remove())
+        vi.restoreAllMocks()
+    })
+
+    it('the computer draws the genre filter, «By genre» and the offer to read the genres, and they are all that is taken out', async () => {
+        const scenario = SCENARIOS.find(s => s.name === 'grid, values off, three statuses')!
+        const page = (await play(scenario, true))['the cards']!
+        expect(page.match(/id="genreFilter"/g)).toHaveLength(1)
+        expect(page.match(/id="toggleGenreView"/g)).toHaveLength(1)
+        expect(page).toMatch(/data-role="genre-run"[^>]*><span[^>]*>5 albums have no genre yet\.<\/span>/)
+        expect(withoutF111(withoutF110(page))).toBe(captured[keyOf(scenario)]['the cards'])
+    })
+
+    it('the phone offers «By genre» as a third view and the genres in the filters sheet', async () => {
+        const scenario = SCENARIOS.find(s => s.name.startsWith('the filters sheet: view'))!
+        const page = (await play(scenario, true))['the sheet']!
+        expect(page).toMatch(/data-view="genre"[^>]*>.*?<span>By genre<\/span>/)
+        expect(page).toContain('<p class="inv-sheet__heading">Genre</p>')
+        expect(withoutF111(withoutF110(page))).toBe(captured[keyOf(scenario)]['the sheet'])
     })
 })
 

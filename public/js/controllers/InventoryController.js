@@ -33,6 +33,7 @@ import {
     confirmationText, nothingToAddText, outcomeText, progressText, ratingsOutcome, ratingsProgressText, ratingsQuestion, statusChangeMessage
 } from '../i18n/inventoryTexts.js'
 import { VIEW_STORAGE_KEY, isViewMode } from '../models/inventoryViewMode.js'
+import '../i18n/genreTexts.js'
 
 /** A status as the measurement of use writes it (F77): 'not-owned' -> 'not_owned'. */
 const usageStatus = (status) => String(status).replace('-', '_')

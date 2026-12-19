@@ -28,7 +28,7 @@ export interface InventoryItem {
     hasUserRanking?: boolean
     userRanking?: unknown[]
     /** What was read of the genres (F111): models/inventoryGenre.js */
-    genreRead?: { genres: string[]; styles: string[]; source: string | null; discogs: string; readAt: string } | null
+    genreRead?: { genres: string[]; styles: string[]; source: string | null; catalog: string; readAt: string } | null
     /** The genres the person wrote (F111), or null */
     genresWritten?: string[] | null
     [name: string]: unknown
@@ -45,7 +45,7 @@ export interface GenresView {
 export interface ItemGenres {
     genres: string[]
     styles: string[]
-    source: 'you' | 'discogs' | 'apple' | null
+    source: string | null
     written: string[] | null
     reading: boolean
     busy: boolean
@@ -99,6 +99,8 @@ export interface ValueView {
     lowestShown: boolean
     sellerSettingsMissing: boolean
     run: ActionState
+    /** The value of an item in USD, or null (F75; the sum of a section by genre, F111) */
+    usdOf?: (item: InventoryItem) => number | null
 }
 
 export interface Stats {

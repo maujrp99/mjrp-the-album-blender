@@ -28,3 +28,13 @@ export function groupByGenre(items, usdOf = () => null) {
 }
 
 export { NO_GENRE }
+
+/**
+ * The albums of a section that go to its series (REQ-07): the ones the person owns, in the order shown; with none owned, every album of the section.
+ * @param {Array<Object>} items - the items of the section
+ * @returns {{ items: Object[], ownedOnly: boolean }}
+ */
+export function seriesItemsOfSection(items) {
+    const owned = (items || []).filter(item => item?.owned === true)
+    return owned.length > 0 ? { items: owned, ownedOnly: true } : { items: [...(items || [])], ownedOnly: false }
+}

@@ -7,11 +7,13 @@
  * list, which is what the phone had before the gallery existed. Pure: values in, a value out.
  */
 
+import { GENRE_VIEW, VIEW_STORAGE_KEY } from './inventoryViewKey.js'
+
 /** Where the choice is kept: the key the computer has always used. */
-export const VIEW_STORAGE_KEY = 'mjrp_inventory_view_mode'
+export { VIEW_STORAGE_KEY }
 
 /** The three views, as they are kept: «grid» is the gallery of covers; «genre» the sections by genre (F111). */
-export const ViewMode = Object.freeze({ GRID: 'grid', LIST: 'list', GENRE: 'genre' })
+export const ViewMode = Object.freeze({ GRID: 'grid', LIST: 'list', GENRE: GENRE_VIEW })
 
 /** Is this one of the three views (a stored value may be anything)? */
 export const isViewMode = (value) => value === ViewMode.GRID || value === ViewMode.LIST || value === ViewMode.GENRE

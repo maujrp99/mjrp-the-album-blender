@@ -5,6 +5,7 @@ type: requirement
 format: story
 status: Backlog
 epic: "[[prd#^EP-01]]"
+planned_for: "[[ROADMAP#^REL-40]]"
 ---
 # S-50 · Montar uma série a partir de um gênero ou de uma vibe
 

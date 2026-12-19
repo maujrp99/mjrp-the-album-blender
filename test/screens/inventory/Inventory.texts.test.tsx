@@ -25,10 +25,12 @@ import { en } from '../../../public/js/i18n/en/index.js'
 import { inventory as ownEn } from '../../../public/js/i18n/en/inventory.js'
 import { inventory as ownPt } from '../../../public/js/i18n/pt/inventory.js'
 import { en as featureEn, pt as featurePt } from '../../../public/js/features/discogs/texts.js'
+import { inventoryGenres as genresEn } from '../../../public/js/i18n/en/inventoryGenres.js'
+import { inventoryGenres as genresPt } from '../../../public/js/i18n/pt/inventoryGenres.js'
 
-// the texts of the inventory, and the ones the feature «Discogs values» brings with it (F93)
-const inventoryEn: Record<string, string> = { ...ownEn, ...featureEn }
-const inventoryPt: Record<string, string> = { ...ownPt, ...featurePt }
+// the texts of the inventory, the ones the feature «Discogs values» brings with it (F93), and the genres, loaded with the screen (F111)
+const inventoryEn: Record<string, string> = { ...ownEn, ...featureEn, ...genresEn }
+const inventoryPt: Record<string, string> = { ...ownPt, ...featurePt, ...genresPt }
 import { countTsx } from '../../../scripts/lib/stringSites.mjs'
 import { openInventory, press } from '../../support/inventoryHost'
 import { ITEMS, world, outside } from '../../support/inventoryStandIns.js'
@@ -52,7 +54,7 @@ describe('no text is written in the files of the screen', () => {
 
 describe('every key the screen asks for is in the dictionary, in both languages', () => {
     const asked = new Set<string>()
-    const files = [...sources(ROOT), 'public/js/controllers/InventoryController.js', 'public/js/controllers/InventoryValues.js', 'public/js/features/discogs/runTexts.js']
+    const files = [...sources(ROOT), 'public/js/controllers/InventoryController.js', 'public/js/controllers/InventoryValues.js', 'public/js/controllers/InventoryGenres.js', 'public/js/ui/inventoryItem/GenreSection.tsx', 'public/js/features/discogs/runTexts.js']
     for (const file of files) {
         for (const match of fs.readFileSync(file, 'utf8').matchAll(/\bt(?:Plural)?\(\s*'(inventory\.[A-Za-z.]+)'/g)) asked.add(match[1])
     }

@@ -25,7 +25,7 @@ vi.mock('firebase/firestore', () => firestore)
 import { InventoryRepository } from '../../shared/data/InventoryRepository.js'
 import { firestoreStore } from '../../public/js/repositories/firestoreStore.js'
 
-const READ = { genres: ['Rock'], styles: [], source: 'apple', discogs: 'not_asked', readAt: '2026-12-19T12:00:00.000Z' }
+const READ = { genres: ['Rock'], styles: [], source: 'second', catalog: 'not_asked', readAt: '2026-12-19T12:00:00.000Z' }
 const build = () => new InventoryRepository(firestoreStore({}), { get: vi.fn(async () => null), set: vi.fn(), invalidate: vi.fn() }, 'user-1')
 const ALBUM = { id: '1065973699', title: 'The Dark Side of the Moon', artist: 'Pink Floyd' }
 

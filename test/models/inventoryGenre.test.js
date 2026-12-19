@@ -5,29 +5,29 @@ import { groupByGenre } from '../../public/js/models/inventoryGroups.js'
 import { filterInventory, statusCountsFor } from '../../public/js/models/inventoryFilter.js'
 
 const AT = '2026-12-19T12:00:00.000Z'
-const read = (genres, source = 'discogs', discogs = 'found', styles = []) => ({ genres, styles, source, discogs, readAt: AT })
+const read = (genres, source = 'first', catalog = 'found', styles = []) => ({ genres, styles, source, catalog, readAt: AT })
 const item = (id, extra = {}) => ({ id, title: id, artist: 'A', owned: true, ...extra })
 
 describe('what an item keeps of the genres', () => {
     it('the album brought Apple Music genres: kept without «Music», as read from Apple Music, Discogs not asked yet', () => {
-        expect(genreReadFromAlbum({ raw: { attributes: { genreNames: ['Rock', 'Music'] } } }, AT)).toEqual(read(['Rock'], 'apple', 'not_asked'))
-        expect(genreReadFromAlbum({ genres: ['Jazz'] }, AT)).toMatchObject({ genres: ['Jazz'], source: 'apple' })
+        expect(genreReadFromAlbum({ raw: { attributes: { genreNames: ['Rock', 'Music'] } } }, AT)).toEqual(read(['Rock'], 'second', 'not_asked'))
+        expect(genreReadFromAlbum({ genres: ['Jazz'] }, AT)).toMatchObject({ genres: ['Jazz'], source: 'second' })
         expect(genreReadFromAlbum({ title: 'x' }, AT)).toBeNull()
     })
 
     it('an answer of the server: found, not found (kept, so it is not asked again), or a failure (nothing kept)', () => {
-        expect(genreReadFromAnswer({ ok: true, outcome: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'discogs', discogs: 'found' } }, AT))
-            .toEqual(read(['Rock'], 'discogs', 'found', ['Prog Rock']))
-        expect(genreReadFromAnswer({ ok: true, outcome: 'not_found', data: { discogs: 'not_found' } }, AT)).toEqual({ genres: [], styles: [], source: null, discogs: 'not_found', readAt: AT })
+        expect(genreReadFromAnswer({ ok: true, outcome: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found' } }, AT))
+            .toEqual(read(['Rock'], 'first', 'found', ['Prog Rock']))
+        expect(genreReadFromAnswer({ ok: true, outcome: 'not_found', data: { catalog: 'not_found' } }, AT)).toEqual({ genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT })
         expect(genreReadFromAnswer({ ok: false, code: 'upstream_busy' }, AT)).toBeNull()
     })
 })
 
 describe('the genres shown and who reads them again', () => {
     it('what the person wrote wins; else what was read', () => {
-        expect(genresOfItem(item('a', { genreRead: read(['Rock'], 'discogs', 'found', ['Prog Rock']), genresWritten: ['Art Rock'] })))
+        expect(genresOfItem(item('a', { genreRead: read(['Rock'], 'first', 'found', ['Prog Rock']), genresWritten: ['Art Rock'] })))
             .toEqual({ genres: ['Art Rock'], styles: ['Prog Rock'], source: 'you' })
-        expect(genresOfItem(item('a', { genreRead: read(['Rock']) }))).toEqual({ genres: ['Rock'], styles: [], source: 'discogs' })
+        expect(genresOfItem(item('a', { genreRead: read(['Rock']) }))).toEqual({ genres: ['Rock'], styles: [], source: 'first' })
         expect(genresOfItem(item('a'))).toEqual({ genres: [], styles: [], source: null })
     })
 
@@ -35,10 +35,10 @@ describe('the genres shown and who reads them again', () => {
         expect(needsGenreRead(item('a'))).toBe(true)
         expect(needsGenreRead(item('a', { genresWritten: ['Rock'] }))).toBe(false)
         expect(needsGenreRead(item('a', { genreRead: read(['Rock']) }))).toBe(false)
-        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'apple', 'not_asked') }))).toBe(true)
-        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'apple', 'failed') }))).toBe(true)
-        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'apple', 'not_found') }))).toBe(false)
-        expect(needsGenreRead(item('a', { genreRead: { genres: [], styles: [], source: null, discogs: 'not_found', readAt: AT } }))).toBe(false)
+        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'second', 'not_asked') }))).toBe(true)
+        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'second', 'failed') }))).toBe(true)
+        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'second', 'not_found') }))).toBe(false)
+        expect(needsGenreRead(item('a', { genreRead: { genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT } }))).toBe(false)
     })
 
     it('what the person writes: separated by commas, trimmed, no repeats', () => {

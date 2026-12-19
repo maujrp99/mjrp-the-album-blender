@@ -38,11 +38,13 @@ import type { InventoryBridge } from '../InventoryBridge'
 import type { InventoryController, InventoryItem, ItemValue, Money, ValueView } from '../types'
 import { statusText } from './PhoneRow'
 import { PickStart, type SeriesPick } from '../SeriesPick'
+import { ALL_GENRES } from '../../../models/inventoryGenre.js'
+import { genreChoiceLabel } from '../GenreGroups'
 
 const STATUS_ORDER = [InventoryStatus.OWNED, InventoryStatus.NOT_OWNED, InventoryStatus.WISHLIST]
 const FORMATS = ['all', 'cd', 'vinyl', 'digital']
 /** The two views of the list, each with the icon the computer's switch uses (F89). */
-const VIEWS: Array<[string, string, string]> = [[ViewMode.GRID, 'gallery', 'Grid'], [ViewMode.LIST, 'list', 'List']]
+const VIEWS: Array<[string, string, string]> = [[ViewMode.GRID, 'gallery', 'Grid'], [ViewMode.LIST, 'list', 'List'], [ViewMode.GENRE, 'genre', 'Layers']]
 
 const Heading = ({ children }: { children: ReactNode }) => <p className="inv-sheet__heading">{children}</p>
 const Note = ({ children }: { children: ReactNode }) => <p className="inv-sheet__note">{children}</p>
@@ -157,6 +159,16 @@ function FiltersBody({ controller }: { controller: InventoryController }) {
                     ))}
                 </div>
             </Group>
+            {state.genres?.choices.length ? (
+                <Group>
+                    <Heading>{t('inventory.genre.label')}</Heading>
+                    <div className="inv-choices" role="group" aria-label={t('inventory.genre.label')}>
+                        {[{ genre: ALL_GENRES, count: state.albums.length }, ...state.genres.choices].map(({ genre, count }) => (
+                            <ChoiceRow key={genre} label={genreChoiceLabel(genre, count)} chosen={state.filters.genre === genre} onPick={choose(() => controller.handleFilterChange('genre', genre))} />
+                        ))}
+                    </div>
+                </Group>
+            ) : null}
             <Group>
                 <Heading>{t('inventory.sheet.filters.sort')}</Heading>
                 <div className="inv-choices" role="group" aria-label={t('inventory.sheet.filters.sort')}>

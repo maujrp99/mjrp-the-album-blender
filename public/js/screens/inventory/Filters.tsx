@@ -14,6 +14,7 @@ import { sortOptions } from '../../i18n/inventoryTexts.js'
 import { CollectionActions } from './CollectionActions'
 import type { InventoryController, InventoryState } from './types'
 import { PickStart, type SeriesPick } from './SeriesPick'
+import { GenreFilter } from './GenreGroups'
 
 /** The field of the search, for the computer's row and the phone's bar: the same behaviour, the two drawings differ in what they put around it. */
 export function useSearchField(controller: InventoryController, search: string) {
@@ -54,6 +55,7 @@ export function Filters({ state, controller, pick }: { state: InventoryState; co
                     </select>
                     <Chevron />
                 </div>
+                <GenreFilter state={state} controller={controller} />
                 <div className="filter-dropdown relative">
                     <select id="inventorySort" className="form-control appearance-none cursor-pointer pr-8" aria-label={t('inventory.sort.label')} value={choiceOf(state.sorting)} onChange={(event) => controller.handleSortChoice(event.target.value)}>
                         {sortOptions().map(({ value, label }: { value: string; label: string }) => <option key={value} value={value}>{label}</option>)}
@@ -62,6 +64,9 @@ export function Filters({ state, controller, pick }: { state: InventoryState; co
                 </div>
                 <button type="button" id="toggleViewMode" className={`btn ${viewMode === 'grid' ? 'btn-primary' : 'btn-secondary'}`} title={t('inventory.view.toggle')} onClick={() => controller.handleViewModeChange(viewMode === 'grid' ? 'list' : 'grid')}>
                     <Icon name={viewMode === 'grid' ? 'Grid' : 'List'} className="w-5 h-5" />
+                </button>
+                <button type="button" id="toggleGenreView" className={`btn ${viewMode === 'genre' ? 'btn-primary' : 'btn-secondary'} flex items-center gap-2 whitespace-nowrap`} aria-pressed={viewMode === 'genre'} onClick={() => controller.handleViewModeChange(viewMode === 'genre' ? 'grid' : 'genre')}>
+                    <Icon name="Layers" className="w-5 h-5" /><span>{t('inventory.view.genre')}</span>
                 </button>
                 {pick ? <PickStart pick={pick} /> : null}
                 <CollectionActions state={state} controller={controller} />

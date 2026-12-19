@@ -152,18 +152,23 @@ describe('the inventory on the phone, the gallery and the list (F89)', () => {
         view = await open(many(3))
         await press(document.querySelector('[data-phone-action="filters"]'))
         const choices = [...sheet().querySelectorAll('[data-view]')]
-        expect(choices.map(text)).toEqual(['Gallery', 'List'])
-        expect(choices.map(choice => choice.getAttribute('aria-pressed'))).toEqual(['false', 'true'])
+        expect(choices.map(text)).toEqual(['Gallery', 'List', 'By genre'])
+        expect(choices.map(choice => choice.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false'])
 
         await press(sheet().querySelector('[data-view="grid"]'))
         expect(tiles()).toHaveLength(3)
         expect(rows()).toHaveLength(0)
         expect(localStorage.getItem('mjrp_inventory_view_mode')).toBe('grid')
-        expect([...sheet().querySelectorAll('[data-view]')].map(choice => choice.getAttribute('aria-pressed'))).toEqual(['true', 'false'])
+        expect([...sheet().querySelectorAll('[data-view]')].map(choice => choice.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false'])
 
         await press(sheet().querySelector('[data-view="list"]'))
         expect(rows()).toHaveLength(3)
         expect(localStorage.getItem('mjrp_inventory_view_mode')).toBe('list')
+
+        await press(sheet().querySelector('[data-view="genre"]'))
+        expect(rows()).toHaveLength(3)
+        expect(document.querySelectorAll('[data-role="genre-section"]').length).toBeGreaterThan(0)
+        expect(localStorage.getItem('mjrp_inventory_view_mode')).toBe('genre')
     })
 
     it('the view chosen is the one the screen opens on next time, and the switch does not count as a filter', async () => {

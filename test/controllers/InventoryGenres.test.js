@@ -8,7 +8,7 @@ vi.mock('../../public/js/services/usage/track.js', () => ({ track: vi.fn() }))
 
 import { InventoryGenres, genreAskOf } from '../../public/js/controllers/InventoryGenres.js'
 
-const FOUND = { ok: true, outcome: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'discogs', discogs: 'found' } }
+const FOUND = { ok: true, outcome: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found' } }
 const item = (id, extra = {}) => ({ id, title: `Title ${id}`, artist: 'Artist', albumData: { id: `10${id.length}` }, ...extra })
 
 function build(items, answer = async () => FOUND) {
@@ -21,21 +21,21 @@ function build(items, answer = async () => FOUND) {
 }
 
 describe('what the server is asked of an item', () => {
-    it('the names, the year, the Discogs edition and the Apple Music id when the item knows them', () => {
-        expect(genreAskOf(item('a', { year: 1973, discogs: { releaseId: 5012948 }, albumData: { id: '1065973699' } })))
-            .toEqual({ artist: 'Artist', title: 'Title a', year: 1973, releaseId: 5012948, appleMusicId: '1065973699' })
+    it('the names, the year and the Apple Music id when the item knows it', () => {
+        expect(genreAskOf(item('a', { year: 1973, albumData: { id: '1065973699' } })))
+            .toEqual({ artist: 'Artist', title: 'Title a', year: 1973, appleMusicId: '1065973699' })
         expect(genreAskOf(item('a', { albumData: { id: 'pink-floyd_animals' } }))).toEqual({ artist: 'Artist', title: 'Title a' })
     })
 })
 
 describe('«Read genres»', () => {
     it('reads only the items that need it, keeps each answer as it comes and says how it went', async () => {
-        const items = [item('a'), item('b', { genresWritten: ['Jazz'] }), item('c', { genreRead: { genres: ['Rock'], styles: [], source: 'discogs', discogs: 'found' } }), item('d')]
+        const items = [item('a'), item('b', { genresWritten: ['Jazz'] }), item('c', { genreRead: { genres: ['Rock'], styles: [], source: 'first', catalog: 'found' } }), item('d')]
         const { genres, api, inventory, toast } = build(items)
         const counts = await genres.readAll()
         expect(api.albumGenres).toHaveBeenCalledTimes(2)
         expect(inventory.setItemFields).toHaveBeenCalledTimes(2)
-        expect(inventory.setItemFields.mock.calls[0][0]).toEqual([{ id: 'a', data: { genreRead: { genres: ['Rock'], styles: ['Prog Rock'], source: 'discogs', discogs: 'found', readAt: '2026-12-19T12:00:00.000Z' } } }])
+        expect(inventory.setItemFields.mock.calls[0][0]).toEqual([{ id: 'a', data: { genreRead: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found', readAt: '2026-12-19T12:00:00.000Z' } } }])
         expect(counts).toEqual({ read: 2, notFound: 0, failed: 0, total: 2, stopped: false })
         expect(toast.success).toHaveBeenCalled()
         expect(genres.run.busy).toBe(false)

@@ -97,6 +97,16 @@ const isElectronicGenre = (name) => {
  * @param {string[]} genreNames - as the catalog gives them
  * @returns {boolean} true when one of them is an electronic genre
  */
+/**
+ * The genres the catalog gives an album (F111: what an inventory item keeps when the album is added), as given; the one place that reads them.
+ * @param {Object} album - { genres?, genreNames?, raw: { attributes: { genreNames } } }
+ * @returns {string[]} empty when the album brought none
+ */
+export function catalogGenresOf(album) {
+    const names = album?.genres ?? album?.raw?.attributes?.genreNames ?? album?.genreNames
+    return Array.isArray(names) ? names : []
+}
+
 export function isElectronic(genreNames) {
     return Array.isArray(genreNames) && genreNames.some(isElectronicGenre)
 }

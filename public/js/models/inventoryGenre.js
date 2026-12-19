@@ -2,14 +2,18 @@
  * inventoryGenre - the genres of an inventory item, as pure rules (F111, S-85).
  *
  * An item keeps two things, apart, so that a reading never touches what the person wrote:
- *   genreRead      what was read: { genres, styles, source: 'discogs' | 'apple' | null, discogs, readAt }
- *                  `discogs` says what Discogs answered: 'found' | 'not_found' | 'off' | 'failed' | 'not_asked'
+ *   genreRead      what was read: { genres, styles, source: 'first' | 'second' | null, catalog, readAt }
+ *                  `source`: 'first' is the first catalogue asked, Discogs (genres and styles); 'second' is Apple Music (one broad genre)
+ *                  `catalog` says what the first catalogue (Discogs) answered: 'found' | 'not_found' | 'off' | 'failed' | 'not_asked'
  *   genresWritten  the genres the person wrote (a list), or null
  * The genres shown are the written ones when there are any, else the read ones. Discogs comes first:
  * an item read only from Apple Music is read again while Discogs did not say «no such album».
  */
 
-export const GENRE_SOURCES = Object.freeze({ DISCOGS: 'discogs', APPLE: 'apple', YOU: 'you' })
+import { catalogGenresOf } from './albumType.js'
+
+/** Where the genres shown came from: the first catalogue asked (genres and styles), the second (one broad genre), or the person. */
+export const GENRE_SOURCES = Object.freeze({ FIRST: 'first', SECOND: 'second', YOU: 'you' })
 /** The filter that lets every item through. */
 export const ALL_GENRES = 'all'
 /** The filter, and the section, of the items with no genre yet. */
@@ -45,9 +49,8 @@ function cleanNames(names) {
  * @returns {Object|null} a genreRead, or null when the album brought none
  */
 export function genreReadFromAlbum(album, readAt) {
-    const names = album?.genres ?? album?.raw?.attributes?.genreNames ?? album?.genreNames
-    const genres = cleanNames(names)
-    return genres.length > 0 ? { genres, styles: [], source: GENRE_SOURCES.APPLE, discogs: 'not_asked', readAt } : null
+    const genres = cleanNames(catalogGenresOf(album))
+    return genres.length > 0 ? { genres, styles: [], source: GENRE_SOURCES.SECOND, catalog: 'not_asked', readAt } : null
 }
 
 /**
@@ -59,10 +62,10 @@ export function genreReadFromAlbum(album, readAt) {
 export function genreReadFromAnswer(result, readAt) {
     if (!result?.ok) return null
     const data = result.data || {}
-    const discogs = isText(data.discogs) ? data.discogs : 'not_asked'
-    if (result.outcome !== 'found') return { genres: [], styles: [], source: null, discogs, readAt }
-    const source = data.source === GENRE_SOURCES.DISCOGS ? GENRE_SOURCES.DISCOGS : GENRE_SOURCES.APPLE
-    return { genres: cleanNames(data.genres), styles: cleanNames(data.styles), source, discogs, readAt }
+    const catalog = isText(data.catalog) ? data.catalog : 'not_asked'
+    if (result.outcome !== 'found') return { genres: [], styles: [], source: null, catalog, readAt }
+    const source = data.source === GENRE_SOURCES.FIRST ? GENRE_SOURCES.FIRST : GENRE_SOURCES.SECOND
+    return { genres: cleanNames(data.genres), styles: cleanNames(data.styles), source, catalog, readAt }
 }
 
 /**
@@ -85,8 +88,8 @@ export function needsGenreRead(item) {
     if (cleanNames(item?.genresWritten).length > 0) return false
     const read = item?.genreRead
     if (!read) return true
-    if (read.source === GENRE_SOURCES.DISCOGS) return false
-    return read.discogs !== 'not_found'
+    if (read.source === GENRE_SOURCES.FIRST) return false
+    return read.catalog !== 'not_found'
 }
 
 /**

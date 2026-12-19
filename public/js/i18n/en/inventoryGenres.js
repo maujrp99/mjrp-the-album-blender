@@ -1,0 +1,43 @@
+/**
+ * The texts of grouping the inventory by genre (F111), in English. Kept apart from inventory.js so they travel with the inventory screen and not
+ * in the first download of the site: i18n/genreTexts.js registers them when the screen, its controller or the window of an album is loaded.
+ */
+export const inventoryGenres = {
+    'inventory.sheet.filters.genre': 'By genre',
+    'inventory.genre.label': 'Genre',
+    'inventory.genre.all': 'All genres',
+    'inventory.genre.none': 'No genre yet',
+    'inventory.genre.choice': '{genre} ({count})',
+    'inventory.genres.read': 'Read genres',
+    'inventory.genres.stop': 'Stop',
+    'inventory.genres.progress': 'Reading genres… {done} of {total}',
+    'inventory.genres.waiting.one': '{count} album has no genre yet.',
+    'inventory.genres.waiting.other': '{count} albums have no genre yet.',
+    'inventory.genres.readNow': 'Read them now',
+    'inventory.genres.toast.nothing': 'Every album already has its genres.',
+    'inventory.genres.toast.done': 'Genres read for {read} of {total} albums. Not found: {notFound}. Not read: {failed}.',
+    'inventory.genres.toast.stopped': 'Stopped. Genres read for {read} of {total} albums; the rest wait for the next run.',
+    'inventory.genres.toast.readOne': 'Genres read',
+    'inventory.genres.toast.notFoundOne': 'Neither Discogs nor Apple Music found this album.',
+    'inventory.genres.toast.failedOne': 'The genres could not be read. Try again.',
+    'inventory.genres.toast.saved': 'Genres saved',
+    'inventory.genres.toast.removed': 'Your genres were removed',
+    'inventory.genres.toast.notSaved': 'The genres could not be saved.',
+    'inventory.genres.window.title': 'Genres',
+    'inventory.genres.window.styles': 'Styles',
+    'inventory.genres.window.none': 'No genre yet.',
+    'inventory.genres.window.from.first': 'From Discogs',
+    'inventory.genres.window.from.second': 'From Apple Music',
+    'inventory.genres.window.from.you': 'Written by you. Reading genres never changes them.',
+    'inventory.genres.window.reading': 'Reading genres…',
+    'inventory.genres.window.readAgain': 'Read again',
+    'inventory.genres.window.write': 'Write your own genres, separated by commas',
+    'inventory.genres.window.save': 'Save genres',
+    'inventory.genres.window.useRead': 'Use the genres read instead',
+    'inventory.view.genre': 'By genre',
+    'inventory.group.count.one': '{count} album',
+    'inventory.group.count.other': '{count} albums',
+    'inventory.group.createSeries': 'Create a series',
+    'inventory.group.createSeriesHint': 'Take the albums of {genre} you own to a new series',
+    'inventory.group.noOwned': 'You own no album of {genre} yet: the series takes the albums of your wishlist and the ones you do not own.'
+}

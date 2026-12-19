@@ -57,6 +57,7 @@ import { openLoginWindow } from './stores/loginWindow.js'
 import { prefetchScreensAfterTheFirstScreen } from './utils/prefetchScreens.js'
 import { checkAppleWhenIdle } from './shell/appleState.ts'
 import { screenName } from './shell/phoneTabs.ts'
+import { GENRE_VIEW, VIEW_STORAGE_KEY as INVENTORY_VIEW_KEY } from './models/inventoryViewKey.js'
 
 // The account panel's link to the Painel asks the real administrator check (F100): its file comes down only when somebody signed in opens the panel
 setAdminCheck(() => import('./services/content/adminCheck.js').then(m => m.isAdministratorNow()))
@@ -178,7 +179,12 @@ const comingSoonRoute = (kind) => async () => {
     return comingSoonView(kind)
 }
 router.register('/artists', comingSoonRoute('artists'))
-router.register('/genres', comingSoonRoute('genres'))
+// Series by genre (F111): the inventory by genre, where each genre makes a series of its albums; the view is kept as the person's choice
+router.register('/genres', () => {
+    try { localStorage.setItem(INVENTORY_VIEW_KEY, GENRE_VIEW) } catch { /* a browser that keeps nothing still shows the inventory */ }
+    router.redirect('/inventory')
+    return null
+})
 router.register('/tracks', comingSoonRoute('tracks'))
 // The Blend screen (F83 wave 7b, in React): its file comes when the route asks for it and in the background. The controller that generates
 // (controllers/BlendingController.js, hand-written) is shared with the playlists screen: the bundler makes it a file of its own.

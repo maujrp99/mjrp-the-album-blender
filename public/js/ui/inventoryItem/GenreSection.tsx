@@ -9,12 +9,14 @@
 import { useState, type FormEvent } from 'react'
 import { t } from '../../i18n/t.js'
 import { BOX, HEADING, SMALL, TAG } from './valueParts'
+import { GENRE_SOURCES } from '../../models/inventoryGenre.js'
+import '../../i18n/genreTexts.js'
 
 /** What the window shows of the genres of the item (controllers/InventoryController.js `genresViewOf`). */
 export interface GenreView {
     genres: string[]
     styles: string[]
-    source: 'you' | 'discogs' | 'apple' | null
+    source: string | null
     written: string[] | null
     reading: boolean
     busy: boolean
@@ -29,9 +31,9 @@ export interface GenreHost {
 }
 
 const FROM: Record<string, string> = {
-    discogs: 'inventory.genres.window.from.discogs',
-    apple: 'inventory.genres.window.from.apple',
-    you: 'inventory.genres.window.from.you'
+    [GENRE_SOURCES.FIRST]: 'inventory.genres.window.from.first',
+    [GENRE_SOURCES.SECOND]: 'inventory.genres.window.from.second',
+    [GENRE_SOURCES.YOU]: 'inventory.genres.window.from.you'
 }
 
 const BUTTON = 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-white/10 bg-white/5 text-white hover:bg-white/10 disabled:opacity-50'

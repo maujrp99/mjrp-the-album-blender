@@ -31,6 +31,7 @@ import type { PhoneActions } from './phone/PhoneRow'
 import { usePhoneSheets } from './phone/Sheets'
 import type { InventoryController } from './types'
 import { PickBar, PickContext, useSeriesPick } from './SeriesPick'
+import { GenreRun } from './GenreGroups'
 
 interface Props {
     controller: InventoryController
@@ -77,6 +78,7 @@ export function Inventory({ controller, bridge }: Props) {
                     <div id="inventoryNotices">{discogs ? <discogs.PhoneNotices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
                 </header>
                 <PhoneBar state={state} controller={controller} actions={{ onJump: sheets.openJump, onFilters: sheets.openFilters, onActions: sheets.openActions }} />
+                <GenreRun state={state} controller={controller} />
                 <div id="inventory-grid-container" key={bridge.gridKey()}><PhoneList state={state} bridge={bridge} controller={controller} actions={rows} /></div>
                 {/* keyed with the box of the list (its own prefix: siblings never share a key): the hand-made screen rebuilt the notice on every draw; a notice that stays mounted under a box that is remounted is the anchor of Chromium's scroll anchoring, and «Show 50 more» throws the page to the end of the new chunk */}
                 {sourceOn && discogs ? <discogs.ScreenNotice key={`notice.${bridge.gridKey()}`} /> : null}
@@ -97,6 +99,7 @@ export function Inventory({ controller, bridge }: Props) {
                 <Totals key={bridge.valuesKey()} known={state.value} controller={controller} />
                 <div id="inventoryNotices">{discogs ? <discogs.Notices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
                 <Filters state={state} controller={controller} pick={pick} />
+                <GenreRun state={state} controller={controller} />
             </header>
             <div id="inventory-grid-container" key={bridge.gridKey()}><Grid state={state} bridge={bridge} actions={items} /></div>
         </div>

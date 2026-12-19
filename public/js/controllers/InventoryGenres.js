@@ -18,19 +18,30 @@ export const GENRES_IDLE = Object.freeze({ busy: false, text: null, count: null 
 /** How a run ended, in the words of the usage events. */
 const runOutcome = ({ read, failed, stopped }) => (stopped ? 'stopped' : failed === 0 ? 'complete' : read > 0 ? 'partial' : 'failed')
 
+/** Which count an album of a run goes to. */
+const COUNTED = Object.freeze({ found: 'read', not_found: 'notFound', failed: 'failed' })
+
 const isAppleId = (value) => /^\d{1,20}$/.test(String(value ?? ''))
 
-/** What the server is asked of an item: its names, and the edition and the Apple Music id when the item knows them. */
+const isYear = (value) => value !== null && value !== undefined && value !== ''
+
+/** The Apple Music id an item knows: the one its album keeps, or the album's own id when it is one. */
+function appleIdOfItem(album) {
+    const id = album.appleMusicId ?? album.id
+    return isAppleId(id) ? String(id) : null
+}
+
+/** What the server is asked of an item: its names, its year, and the Apple Music id when the item knows it. */
 export function genreAskOf(item) {
     const album = item.albumData || {}
-    const ask = { artist: item.artist || album.artist, title: item.title || album.title }
     const year = item.year ?? album.year
-    if (year !== null && year !== undefined && year !== '') ask.year = year
-    const releaseId = item.discogs?.releaseId
-    if (Number.isInteger(releaseId) && releaseId > 0) ask.releaseId = releaseId
-    const appleId = album.appleMusicId ?? (isAppleId(album.id) ? album.id : null)
-    if (isAppleId(appleId)) ask.appleMusicId = String(appleId)
-    return ask
+    const appleMusicId = appleIdOfItem(album)
+    return {
+        artist: item.artist || album.artist,
+        title: item.title || album.title,
+        ...(isYear(year) && { year }),
+        ...(appleMusicId && { appleMusicId })
+    }
 }
 
 export class InventoryGenres {
@@ -81,17 +92,9 @@ export class InventoryGenres {
         this._stop = stop
         const leave = () => stop.abort()
         this.leaving.addEventListener?.('abort', leave, { once: true })
-        const counts = { read: 0, notFound: 0, failed: 0, total, stopped: false }
+        let counts
         try {
-            for (const [index, item] of items.entries()) {
-                if (stop.signal.aborted) { counts.stopped = true; break }
-                this._show({ busy: true, text: t('inventory.genres.progress', { done: index, total }), count: { done: index, total } })
-                const kept = await this._readOne(item, stop.signal)
-                if (stop.signal.aborted && kept === 'dropped') { counts.stopped = true; break }
-                if (kept === 'found') counts.read += 1
-                else if (kept === 'not_found') counts.notFound += 1
-                else counts.failed += 1
-            }
+            counts = await this._readEach(items, stop.signal)
         } finally {
             this.leaving.removeEventListener?.('abort', leave)
             this._stop = null
@@ -99,6 +102,19 @@ export class InventoryGenres {
         }
         if (!this.leaving.aborted) this._tell(counts)
         track('inventory_genres_read', { scope: 'all', count: counts.read, outcome: runOutcome(counts) })
+        return counts
+    }
+
+    /** The albums of a run, one at a time, until the end or a «Stop». */
+    async _readEach(items, signal) {
+        const total = items.length
+        const counts = { read: 0, notFound: 0, failed: 0, total, stopped: false }
+        for (const [index, item] of items.entries()) {
+            this._show({ busy: true, text: t('inventory.genres.progress', { done: index, total }), count: { done: index, total } })
+            const kept = signal.aborted ? 'dropped' : await this._readOne(item, signal)
+            if (kept === 'dropped') { counts.stopped = true; break }
+            counts[COUNTED[kept]] += 1
+        }
         return counts
     }
 

@@ -16,6 +16,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { en } from '../../public/js/i18n/en/index.js'
 import { pt } from '../../public/js/i18n/pt/index.js'
+import { inventoryGenres as genresEn } from '../../public/js/i18n/en/inventoryGenres.js'
+import { inventoryGenres as genresPt } from '../../public/js/i18n/pt/inventoryGenres.js'
 import { listSourceFiles } from './support/parseSource.js'
 
 const placeholders = (text) => [...text.matchAll(/\{(\w+)\}/g)].map(match => match[1]).sort()
@@ -43,6 +45,11 @@ describe('the dictionaries agree', () => {
     it('en and pt have the same keys and placeholders, no empty value, no HTML', () => {
         expect(Object.keys(en).length).toBeGreaterThan(5)
         expect(disagreements(en, pt)).toEqual([])
+    })
+
+    it('the genres of the inventory, kept out of the first download (F111), agree too and use no key of the site', () => {
+        expect(disagreements(genresEn, genresPt)).toEqual([])
+        expect(Object.keys(genresEn).filter(key => key in en)).toEqual([])
     })
 
     it('a key in one language only, a different placeholder, an empty text and an HTML text are accused (the wrong examples)', () => {

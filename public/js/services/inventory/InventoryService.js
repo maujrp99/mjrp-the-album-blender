@@ -11,10 +11,22 @@ import { findInInventory, planSeriesAlbums } from '../../models/inventoryFromSer
 import { RATING_SOURCES, planAverages, queryOfItem, ratingsAskOf } from '../../models/inventoryRatings.js'
 import { ENRICHMENT_SOURCES } from '../../models/albumLoadState.js'
 import { track } from '../usage/track.js'
-import { genreReadFromAlbum } from '../../models/inventoryGenre.js'
 
-/** What the items of «add the albums of my series» keep of the genres their albums brought (F111). */
-const GENRES_OF_ALBUMS = Object.freeze({ genreReadOf: (album) => genreReadFromAlbum(album, new Date().toISOString()) })
+/**
+ * The genres an album brought, as its item keeps them (F111). The rule comes when an album is added, not with the first download of the site.
+ * A file that does not come down never stops the add: the genres are then read later, from the inventory.
+ * @returns {Promise<(album: Object) => Object|null>}
+ */
+const genreReaderNow = async () => {
+    try {
+        const { genreReadFromAlbum } = await import('../../models/inventoryGenre.js')
+        const at = new Date().toISOString()
+        return (album) => genreReadFromAlbum(album, at)
+    } catch {
+        // a file that did not come down only leaves the genres to be read later, from the inventory
+        return () => null
+    }
+}
 
 const ANONYMOUS = 'anonymous-user'
 
@@ -113,7 +125,7 @@ export class InventoryService {
 
         try {
             if (findInInventory(album, await this.repository.findAll())) throw new Error('Album already in inventory')
-            const genreRead = genreReadFromAlbum(album, new Date().toISOString())
+            const genreRead = (await genreReaderNow())(album)
             const id = await this.repository.addAlbum(album, format, genreRead ? { ...options, genreRead } : options)
             await this.loadAlbums()
             track('inventory_albums_added', { from: 'one', count: 1 })
@@ -156,10 +168,11 @@ export class InventoryService {
         const total = albums.length
         let added = 0
         let error = null
+        const genreReadOf = await genreReaderNow()
 
         for (const part of partsOf(albums, SERIES_WRITE_SIZE)) {
             try {
-                await repository.addBatch(part, GENRES_OF_ALBUMS)
+                await repository.addBatch(part, { genreReadOf })
             } catch (failure) {
                 console.error(`[InventoryService] Adding the albums of the series stopped after ${added} of ${total}:`, failure)
                 error = failure?.message || String(failure)
