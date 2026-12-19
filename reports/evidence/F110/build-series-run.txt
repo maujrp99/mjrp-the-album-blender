@@ -1,0 +1,19 @@
+PASS chromium-1280 · «Montar série» turns picking on: the bar asks for albums and «Montar série» waits — Toque nos álbuns da sérieCancelarMontar série
+PASS chromium-1280 · a tap picks an album and shows its place; no window opens — ten:2 vitalogy:1
+PASS chromium-1280 · the bar counts the albums — 2 álbuns escolhidosCancelarMontar série
+PASS chromium-1280 · nothing spills sideways — 0
+PASS chromium-1280 · a second tap lets the album go — vitalogy:1 · 1 álbum escolhidoCancelarMontar série
+PASS chromium-1280 · «Montar série» takes the albums to Criar, in the order they were picked, with the suggested name — {"path":"/start","name":"Seleção de Pearl Jam","open":false,"field":"Seleção de Pearl Jam","titles":["Vitalogy","Ten"]}
+PASS chromium-1280 · «Criar série» writes ONE series with the two queries, in order (Vitalogy by name, Ten with its Apple Music id) — [{"artist":"Pearl Jam","title":"Vitalogy","appleMusicId":null,"year":null,"coverUrl":null},{"artist":"Pearl Jam","title":"Ten","appleMusicId":"1053135953","year":null,"coverUrl":null}]
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 · «Montar série» turns picking on: the bar asks for albums and «Montar série» waits — Toque nos álbuns da sérieCancelarMontar série
+PASS chromium-390 · a tap picks an album and shows its place; no window opens — ten:2 vitalogy:1
+PASS chromium-390 · the bar counts the albums — 2 álbuns escolhidosCancelarMontar série
+PASS chromium-390 · nothing spills sideways — 0
+PASS chromium-390 · the bar sits above the bottom menu, its buttons at least 44 px high — {"box":{"x":0,"y":685,"width":390,"height":83},"tab":{"x":0,"y":768,"width":390,"height":76}}
+PASS chromium-390 · a second tap lets the album go — vitalogy:1 · 1 álbum escolhidoCancelarMontar série
+PASS chromium-390 · «Montar série» takes the albums to Criar, in the order they were picked, with the suggested name — {"path":"/start","name":"Seleção de Pearl Jam","open":true,"field":null,"titles":["Vitalogy","Ten"]}
+PASS chromium-390 · «Criar série» writes ONE series with the two queries, in order (Vitalogy by name, Ten with its Apple Music id) — [{"artist":"Pearl Jam","title":"Vitalogy","appleMusicId":null,"year":null,"coverUrl":null},{"artist":"Pearl Jam","title":"Ten","appleMusicId":"1053135953","year":null,"coverUrl":null}]
+PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
+
+17 of 17 passed

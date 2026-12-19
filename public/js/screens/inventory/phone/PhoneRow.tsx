@@ -21,6 +21,7 @@ import { noValueText, statusLabel } from '../../../i18n/inventoryTexts.js'
 import { NOT_KNOWN, STATUS_MARK, formatOf, originOf } from '../../../models/inventoryCard.js'
 import { amountText } from '../money'
 import type { Averages, InventoryItem, ItemValue, Money } from '../types'
+import { PickMark, usePickPlace } from '../SeriesPick'
 
 /** Three dots: the «⋯» of a row and of the screen. */
 export const MoreIcon = () => (
@@ -82,9 +83,11 @@ export function PhoneRow({ item, value, money, actions }: { item: InventoryItem;
     const status = statusOf(item)
     const known = value || NOT_KNOWN
     const amount = amountText(known as ItemValue, money)
+    const pick = usePickPlace(id)
     return (
-        <li className="inv-row" data-album-id={id} data-status={status}>
-            <button type="button" className="inv-row__open" data-action="view-modal" data-id={id} aria-label={t('inventory.phone.open', { title, artist })} onClick={() => actions.onView(id)} />
+        <li className={`inv-row${pick.place ? ' is-picked' : ''}`} data-album-id={id} data-status={status} data-picked={pick.on ? String(pick.place > 0) : undefined}>
+            <button type="button" className="inv-row__open" data-action="view-modal" data-id={id} aria-pressed={pick.on ? pick.place > 0 : undefined} aria-label={pick.on ? t('inventory.pick.toggle', { title, artist }) : t('inventory.phone.open', { title, artist })} onClick={() => actions.onView(id)} />
+            <PickMark place={pick.place} className="inv-pick-mark" />
             {coverOf(item, 'inv-row__cover')}
             <div className="inv-row__text"><span className="inv-row__title">{title}</span><span className="inv-row__artist">{artist}</span></div>
             <div className="inv-row__value" data-role="value" data-origin={known.origin || 'none'}>
@@ -110,10 +113,12 @@ export function PhoneTile({ item, value, money, actions }: { item: InventoryItem
     const status = statusOf(item)
     const known = value || NOT_KNOWN
     const amount = amountText(known as ItemValue, money)
+    const pick = usePickPlace(id)
     const origin = `${formatOf(item)} · ${originText(known)}`
     return (
-        <li className="inv-tile" data-album-id={id} data-status={status}>
-            <button type="button" className="inv-tile__open" data-action="view-modal" data-id={id} aria-label={t('inventory.phone.open', { title, artist })} onClick={() => actions.onView(id)} />
+        <li className={`inv-tile${pick.place ? ' is-picked' : ''}`} data-album-id={id} data-status={status} data-picked={pick.on ? String(pick.place > 0) : undefined}>
+            <button type="button" className="inv-tile__open" data-action="view-modal" data-id={id} aria-pressed={pick.on ? pick.place > 0 : undefined} aria-label={pick.on ? t('inventory.pick.toggle', { title, artist }) : t('inventory.phone.open', { title, artist })} onClick={() => actions.onView(id)} />
+            <PickMark place={pick.place} className="inv-pick-mark" />
             {coverOf(item, 'inv-tile__cover')}
             <div className="inv-tile__text"><span className="inv-tile__title">{title}</span><span className="inv-tile__artist">{artist}</span></div>
             <div className="inv-tile__value" data-role="value" data-origin={known.origin || 'none'}>

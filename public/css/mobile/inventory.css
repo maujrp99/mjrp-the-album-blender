@@ -1247,4 +1247,32 @@
     opacity: 0;
     cursor: pointer;
   }
+
+  /* «Build a series» (F110): a picked album has the accent ring and its place in the series; the bar of picking sits above the tab bar */
+  .inventory-view--phone.is-picking {
+    padding-bottom: calc(var(--phone-action-bar-h) + 24px);
+  }
+
+  .inv-row.is-picked,
+  .inv-tile.is-picked {
+    box-shadow: inset 0 0 0 2px #f97316;
+    border-radius: 8px;
+  }
+
+  .inv-pick-mark {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 1;
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f97316;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    pointer-events: none;
+  }
 }

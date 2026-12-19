@@ -30,6 +30,7 @@ import { PhoneList } from './phone/PhoneList'
 import type { PhoneActions } from './phone/PhoneRow'
 import { usePhoneSheets } from './phone/Sheets'
 import type { InventoryController } from './types'
+import { PickBar, PickContext, useSeriesPick } from './SeriesPick'
 
 interface Props {
     controller: InventoryController
@@ -43,7 +44,9 @@ export function Inventory({ controller, bridge }: Props) {
     useFocusLikeAfterAnewDraw({ keep: (held) => held.id === 'inventorySearch', letGo: (held) => held.matches('#formatFilter, #inventorySort'), after: bridge.drawn })
     useLocale()
     const phone = usePhone()
-    const sheets = usePhoneSheets(controller, bridge)
+    // «Build a series» (F110): while picking is on, a tap on an album picks it instead of opening its window
+    const pick = useSeriesPick()
+    const sheets = usePhoneSheets(controller, bridge, pick)
     const state = controller.state
     const sourceOn = state.value?.source === SourceState.ON
     // the pieces of the feature «Discogs values» (F93): none while it is not on, and then its places draw nothing
@@ -53,7 +56,7 @@ export function Inventory({ controller, bridge }: Props) {
     useEffect(() => { showDiscogsNotice(sourceOn) }, [sourceOn])
 
     const items: ItemActions = {
-        onView: (id) => { void viewItem(controller, bridge, id) },
+        onView: (id) => { if (pick.on) pick.toggle(id); else void viewItem(controller, bridge, id) },
         onEdit: (id) => { void editItem(controller, id) },
         onDelete: (id) => { void removeItem(controller, id) },
         onStatus: (id, status) => { void controller.handleStatusChange(id, status) }
@@ -66,7 +69,8 @@ export function Inventory({ controller, bridge }: Props) {
     if (phone) {
         return (
             <>
-            <div className="inventory-view inventory-view--phone">
+            <PickContext.Provider value={pick}>
+            <div className={`inventory-view inventory-view--phone${pick.on ? ' is-picking' : ''}`}>
                 <header className="view-header inv-phone-header">
                     <Header state={state} controller={controller} />
                     <PhoneTotals key={bridge.valuesKey()} known={state.value} controller={controller} onAbout={sheets.openValues} />
@@ -77,22 +81,27 @@ export function Inventory({ controller, bridge }: Props) {
                 {/* keyed with the box of the list (its own prefix: siblings never share a key): the hand-made screen rebuilt the notice on every draw; a notice that stays mounted under a box that is remounted is the anchor of Chromium's scroll anchoring, and «Show 50 more» throws the page to the end of the new chunk */}
                 {sourceOn && discogs ? <discogs.ScreenNotice key={`notice.${bridge.gridKey()}`} /> : null}
             </div>
+            <PickBar pick={pick} items={state.albums} phone />
+            </PickContext.Provider>
             {layer}
             </>
         )
     }
     return (
         <>
-        <div className="inventory-view container pb-20">
+        <PickContext.Provider value={pick}>
+        <div className={`inventory-view container pb-20${pick.on ? ' is-picking' : ''}`}>
             <header className="view-header mb-8 fade-in">
                 <Breadcrumb crumbs={inventoryTrail()} onNavigate={navigate} />
                 <Header state={state} controller={controller} />
                 <Totals key={bridge.valuesKey()} known={state.value} controller={controller} />
                 <div id="inventoryNotices">{discogs ? <discogs.Notices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
-                <Filters state={state} controller={controller} />
+                <Filters state={state} controller={controller} pick={pick} />
             </header>
             <div id="inventory-grid-container" key={bridge.gridKey()}><Grid state={state} bridge={bridge} actions={items} /></div>
         </div>
+        <PickBar pick={pick} items={state.albums} phone={false} />
+        </PickContext.Provider>
         {layer}
         </>
     )
