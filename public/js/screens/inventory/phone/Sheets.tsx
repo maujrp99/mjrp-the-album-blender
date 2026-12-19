@@ -182,9 +182,9 @@ function ActionsBody({ controller, close, pick }: { controller: InventoryControl
     return (
         // the sheet goes first: what the action opens (a question) is not under it
         <div className="inv-sheet" onClickCapture={(event) => { if ((event.target as Element).closest('button:not([disabled])')) close() }}>
-            <ActionsList controller={controller} ids={ids} />
-            {/* «Build series» (F110) last: the sheet still opens with the focus on the first action of the collection */}
+            {/* «Build series» (F110) first: the MJRP asked for it on 2026-12-19, so it is not taken for «Trazer ao acervo…» */}
             {pick ? <Group><PickStart pick={pick} extraClass="inv-collection-action" inSheet /><Note>{t('inventory.pick.about')}</Note></Group> : null}
+            <ActionsList controller={controller} ids={ids} />
         </div>
     )
 }

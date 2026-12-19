@@ -18,7 +18,7 @@ export const inventory = {
     'inventory.sort.label': 'Ordenar por',
     'inventory.view.toggle': 'Alternar entre grade e lista',
 
-    'inventory.action.series.label': 'Adicionar os álbuns das minhas séries',
+    'inventory.action.series.label': 'Trazer ao acervo os álbuns das séries',
     'inventory.action.series.title': 'Coloca no inventário todos os álbuns das suas séries, como Não tenho',
     'inventory.action.series.about': 'Coloca no inventário todos os álbuns das suas séries, como Não tenho. Você vê quantos são e confirma antes.',
     'inventory.action.ratings.label': 'Atualizar notas',

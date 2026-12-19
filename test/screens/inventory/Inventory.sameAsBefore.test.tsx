@@ -68,7 +68,7 @@ export async function play(scenario: Scenario, raw = false): Promise<Record<stri
 }
 
 /**
- * The page without what F110 added: the button «Build series» in the computer's row of filters, and its group (the button and its words) at the end
+ * The page without what F110 added: the button «Build series» in the computer's row of filters, and its group (the button and its words) at the top
  * of the phone's sheet of actions. Nothing else of F110 is drawn while picking is off, which is how every scenario runs.
  */
 export function withoutF110(page: string | null): string | null {
@@ -117,7 +117,7 @@ describe('what F110 added is the only thing taken out (F110)', () => {
         expect(withoutF110(page)).toBe(captured[keyOf(scenario)]['the cards'])
     })
 
-    it('the phone draws «Build series» last in the sheet of actions, with its words', async () => {
+    it('the phone draws «Build series» first in the sheet of actions, with its words', async () => {
         const scenario = SCENARIOS.find(s => s.name.startsWith('the actions sheet'))!
         const page = (await play(scenario, true))['the sheet']!
         expect(page).toMatch(/id="buildSeriesBtn"[^>]*>.*Build series<\/span><\/button><p class="inv-sheet__note">Pick albums of your inventory/)
