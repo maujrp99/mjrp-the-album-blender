@@ -34,7 +34,7 @@ const captured = before as Record<string, Record<string, string | null>>
 type Scenario = (typeof SCENARIOS)[number]
 
 /** Plays a scenario on the new screen and gives what it wrote down. */
-export async function play(scenario: Scenario): Promise<Record<string, string | null>> {
+export async function play(scenario: Scenario, raw = false): Promise<Record<string, string | null>> {
     vi.spyOn(console, 'warn').mockImplementation(() => {})
     vi.spyOn(console, 'error').mockImplementation(() => {})
     vi.spyOn(console, 'info').mockImplementation(() => {})
@@ -64,7 +64,18 @@ export async function play(scenario: Scenario): Promise<Record<string, string | 
     await h.settle()
     await scenario.run(h)
     if (document.getElementById('app')) await session.leave()
-    return snaps
+    return raw ? snaps : Object.fromEntries(Object.entries(snaps).map(([label, page]) => [label, withoutF110(page)]))
+}
+
+/**
+ * The page without what F110 added: the button «Build series» in the computer's row of filters, and its group (the button and its words) at the end
+ * of the phone's sheet of actions. Nothing else of F110 is drawn while picking is off, which is how every scenario runs.
+ */
+export function withoutF110(page: string | null): string | null {
+    if (page === null) return page
+    return page
+        .replace(/<div class="inv-sheet__group"><button[^>]*id="buildSeriesBtn"[^>]*>.*?<\/button><p class="inv-sheet__note">[^<]*<\/p><\/div>/g, '')
+        .replace(/<button[^>]*id="buildSeriesBtn"[^>]*>.*?<\/button>/g, '')
 }
 
 describe('the inventory screen in React draws what the hand-made one drew', () => {
@@ -90,6 +101,28 @@ describe('the inventory screen in React draws what the hand-made one drew', () =
             }
         })
     }
+})
+
+describe('what F110 added is the only thing taken out (F110)', () => {
+    afterEach(() => {
+        document.body.innerHTML = ''
+        document.querySelectorAll('.sheet').forEach(node => node.remove())
+        vi.restoreAllMocks()
+    })
+
+    it('the computer draws «Build series» in the row of filters, and it is all that is taken out', async () => {
+        const scenario = SCENARIOS.find(s => s.name === 'grid, values off, three statuses')!
+        const page = (await play(scenario, true))['the cards']!
+        expect(page.match(/id="buildSeriesBtn"/g)).toHaveLength(1)
+        expect(withoutF110(page)).toBe(captured[keyOf(scenario)]['the cards'])
+    })
+
+    it('the phone draws «Build series» last in the sheet of actions, with its words', async () => {
+        const scenario = SCENARIOS.find(s => s.name.startsWith('the actions sheet'))!
+        const page = (await play(scenario, true))['the sheet']!
+        expect(page).toMatch(/id="buildSeriesBtn"[^>]*>.*Build series<\/span><\/button><p class="inv-sheet__note">Pick albums of your inventory/)
+        expect(withoutF110(page)).toBe(captured[keyOf(scenario)]['the sheet'])
+    })
 })
 
 describe('the proof catches a difference', () => {

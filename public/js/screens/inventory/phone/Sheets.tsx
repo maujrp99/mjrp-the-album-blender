@@ -37,6 +37,7 @@ import { editItem, removeItem, viewItem } from '../inventoryActions'
 import type { InventoryBridge } from '../InventoryBridge'
 import type { InventoryController, InventoryItem, ItemValue, Money, ValueView } from '../types'
 import { statusText } from './PhoneRow'
+import { PickStart, type SeriesPick } from '../SeriesPick'
 
 const STATUS_ORDER = [InventoryStatus.OWNED, InventoryStatus.NOT_OWNED, InventoryStatus.WISHLIST]
 const FORMATS = ['all', 'cd', 'vinyl', 'digital']
@@ -176,12 +177,14 @@ function FiltersFooter({ controller, close }: { controller: InventoryController;
 
 // ---------------------------------------------------------------------------------------------- the actions, the jump, the values
 
-function ActionsBody({ controller, close }: { controller: InventoryController; close: () => void }) {
+function ActionsBody({ controller, close, pick }: { controller: InventoryController; close: () => void; pick?: SeriesPick }) {
     const ids = ['addSeriesAlbumsBtn', 'updateRatingsBtn', ...(controller.state.value?.source === 'on' ? ['updateValuesBtn'] : [])]
     return (
         // the sheet goes first: what the action opens (a question) is not under it
         <div className="inv-sheet" onClickCapture={(event) => { if ((event.target as Element).closest('button:not([disabled])')) close() }}>
             <ActionsList controller={controller} ids={ids} />
+            {/* «Build series» (F110) last: the sheet still opens with the focus on the first action of the collection */}
+            {pick ? <Group><PickStart pick={pick} extraClass="inv-collection-action" inSheet /><Note>{t('inventory.pick.about')}</Note></Group> : null}
         </div>
     )
 }
@@ -245,7 +248,7 @@ function ValuesBody({ details }: { details: ReturnType<typeof detailsOf> }) {
 // ---------------------------------------------------------------------------------------------- the six sheets
 
 /** The sheets and the layer React draws them in (put it in the screen). */
-export function usePhoneSheets(controller: InventoryController, bridge: InventoryBridge) {
+export function usePhoneSheets(controller: InventoryController, bridge: InventoryBridge, pick?: SeriesPick) {
     const sheet = useSheetWindow()
     const closeLabel = t('inventory.sheet.close')
     const found = (albumId: string) => controller.state.albums.find(item => item.id === albumId) ?? null
@@ -277,7 +280,7 @@ export function usePhoneSheets(controller: InventoryController, bridge: Inventor
             })
         },
         /** «⋯» of the screen: the actions of the whole collection, the same buttons as the computer's row. */
-        openActions: () => sheet.show({ id: 'inventoryActionsSheet', title: t('inventory.phone.collectionActions'), closeLabel, render: (close) => <ActionsBody controller={controller} close={close} /> }),
+        openActions: () => sheet.show({ id: 'inventoryActionsSheet', title: t('inventory.phone.collectionActions'), closeLabel, render: (close) => <ActionsBody controller={controller} close={close} pick={pick} /> }),
         /** A letter or a stretch of the jump: the chunks up to it are drawn and its first row comes under the bar. */
         openJump: () => {
             const byLetter = jumpsByLetter(choiceOf(controller.state.sorting)) as boolean

@@ -15,6 +15,7 @@ import { statusSelectOptions } from '../../i18n/inventoryTexts.js'
 import { NOT_KNOWN } from '../../models/inventoryCard.js'
 import { CardValue } from './CardValue'
 import type { InventoryItem, ItemValue, Money } from './types'
+import { PickToggle, pickedRing, usePickPlace } from './SeriesPick'
 
 /** The colours of the status selector on a card, and of each of its options. */
 const STATUS_BORDER: Record<string, string> = {
@@ -76,8 +77,10 @@ export interface ItemActions {
 export function ItemCard({ item, value, money, actions }: { item: InventoryItem; value: ItemValue | undefined; money: Money; actions: ItemActions }) {
     const id = item.id
     const stop = (act: (id: string) => void) => (event: MouseEvent) => { event.stopPropagation(); act(id) }
+    const pick = usePickPlace(id)
     return (
-        <div className="inventory-card-wrapper relative group h-full flex flex-col rounded-xl overflow-hidden" data-album-id={id} style={SURFACE}>
+        <div className="inventory-card-wrapper relative group h-full flex flex-col rounded-xl overflow-hidden" data-album-id={id} data-picked={pick.on ? String(pick.place > 0) : undefined} style={{ ...SURFACE, ...pickedRing(pick.place) }}>
+            {pick.on ? <PickToggle item={item} place={pick.place} at="top-2 left-2" onToggle={stop(actions.onView)} /> : null}
             <StatusSelect id={id} status={statusOf(item)} onChoose={(status) => actions.onStatus(id, status)} />
             <div className="flex-1 min-h-0 w-full">
                 <div className="album-card-compact flex flex-col gap-3 relative fade-in" data-id={id} onClick={(event) => { if (!onALink(event)) actions.onView(id) }}>
