@@ -2,7 +2,8 @@
  * The inventory by genre (F111, S-85): the third view beside the grid and the list (REQ-06), the run of «Read genres» (REQ-03) and «Create a series»
  * of each genre (REQ-07). Each section is a genre present in what the filters let through, the biggest first, with its name, how many albums, the sum
  * of their values, and a button that takes its albums to the Start screen, named after the genre (the way of «Build a series», F110). An album of two
- * genres is in both sections; the albums with no genre yet are in the last one. A section folds and unfolds (its header is a button).
+ * genres is in both sections; the albums with no genre yet are in the last one. A section folds and unfolds (its header is a button); on the computer
+ * the folding is the screen's (ui/folding.tsx, F114), so «Collapse all» of the bar folds the genres as it folds the statuses.
  *
  * The rules are the models' (models/inventoryGroups.js, models/inventoryGenre.js); the albums of a section are drawn by the caller (the cards of the
  * computer, the rows of the phone), so this file draws no album of its own. Every genre is text from outside: written as text.
@@ -16,8 +17,25 @@ import { seriesAlbumsOfPick } from '../../models/inventorySeries.js'
 import { handSeriesAlbums } from '../../stores/seriesHandoff.js'
 import { navigate } from '../../react-bridge/navigation'
 import { START_ROUTE } from './SeriesPick'
+import type { FoldState } from '../../ui/folding'
 import type { InventoryController, InventoryItem, InventoryState } from './types'
 import '../../i18n/genreTexts.js'
+
+type Group = { genre: string; items: InventoryItem[]; count: number; usd: number; valued: number }
+
+/** The id a genre's section folds by: apart from the ids of the statuses, whatever the genre is called. */
+const sectionId = (genre: string): string => `genre:${genre}`
+
+function groupsOf(state: InventoryState): Group[] {
+    const usdOf = (item: InventoryItem): number | null => {
+        const value = state.value?.usdOf?.(item)
+        return typeof value === 'number' ? value : null
+    }
+    return groupByGenre(state.filteredAlbums, usdOf as (item: object) => number | null) as Group[]
+}
+
+/** The ids of the sections by genre on screen, in their order: what «Collapse all» folds. */
+export const genreSectionIds = (state: InventoryState): string[] => groupsOf(state).map(group => sectionId(group.genre))
 
 const genreName = (genre: string): string => (genre === NO_GENRE ? t('inventory.genre.none') : genre)
 
@@ -30,15 +48,17 @@ export function createSeriesOfGenre(genre: string, items: InventoryItem[], go: (
     go(START_ROUTE)
 }
 
-function Section({ genre, items, count, total, children, phone, go }: { genre: string; items: InventoryItem[]; count: number; total: string; children: ReactNode; phone: boolean; go?: (path: string) => void }) {
-    const [open, setOpen] = useState(true)
+function Section({ genre, items, count, total, children, phone, go, folding }: { genre: string; items: InventoryItem[]; count: number; total: string; children: ReactNode; phone: boolean; go?: (path: string) => void; folding?: FoldState }) {
+    const [openHere, setOpenHere] = useState(true)
+    const open = folding ? !folding.isFolded(sectionId(genre)) : openHere
+    const toggle = () => (folding ? folding.toggle(sectionId(genre)) : setOpenHere(current => !current))
     const name = genreName(genre)
     const id = useId()
     const { ownedOnly } = seriesItemsOfSection(items)
     return (
         <section className="genre-section" data-phone={phone ? 'true' : undefined} data-role="genre-section" data-genre={genre}>
             <div className="genre-section__header flex items-center gap-3 py-3 border-b border-white/10">
-                <button type="button" className="genre-section__toggle flex items-center gap-2 flex-1 text-left" aria-expanded={open} aria-controls={id} onClick={() => setOpen(current => !current)}>
+                <button type="button" className="genre-section__toggle flex items-center gap-2 flex-1 text-left" aria-expanded={open} aria-controls={id} onClick={toggle}>
                     <span className="genre-section__chevron" aria-hidden="true">{open ? '▾' : '▸'}</span>
                     <span className="genre-section__name text-lg font-semibold text-white" data-role="genre-name">{name}</span>
                     <span className="genre-section__count text-sm text-muted" data-role="genre-count">{tPlural('inventory.group.count', count, { count })}</span>
@@ -63,17 +83,13 @@ function Section({ genre, items, count, total, children, phone, go }: { genre: s
  * The sections by genre of what the filters let through.
  * @param renderItems - draws the albums of one section (the cards, the rows)
  */
-export function GenreGroups({ state, renderItems, phone = false, go }: { state: InventoryState; renderItems: (items: InventoryItem[]) => ReactNode; phone?: boolean; go?: (path: string) => void }) {
+export function GenreGroups({ state, renderItems, phone = false, go, folding }: { state: InventoryState; renderItems: (items: InventoryItem[]) => ReactNode; phone?: boolean; go?: (path: string) => void; folding?: FoldState }) {
     const known = state.value
-    const usdOf = (item: InventoryItem): number | null => {
-        const value = known?.usdOf?.(item)
-        return typeof value === 'number' ? value : null
-    }
-    const groups = groupByGenre(state.filteredAlbums, usdOf as (item: object) => number | null) as Array<{ genre: string; items: InventoryItem[]; count: number; usd: number; valued: number }>
+    const groups = groupsOf(state)
     return (
         <div className="genre-groups fade-in" data-role="genre-groups">
             {groups.map(group => (
-                <Section key={group.genre} genre={group.genre} items={group.items} count={group.count} total={known ? totalText({ sum: group.usd, valued: group.valued }, known.money) : '—'} phone={phone} go={go}>
+                <Section key={group.genre} genre={group.genre} items={group.items} count={group.count} total={known ? totalText({ sum: group.usd, valued: group.valued }, known.money) : '—'} phone={phone} go={go} folding={folding}>
                     {renderItems(group.items)}
                 </Section>
             ))}
@@ -113,19 +129,15 @@ export function genreChoiceLabel(genre: string, count: number): string {
     return t('inventory.genre.choice', { genre: genreName(genre), count })
 }
 
-/** The genre filter of the computer's row (REQ-05): «All genres» and each genre present, with how many albums have it. Nothing before any genre. */
-export function GenreFilter({ state, controller }: { state: InventoryState; controller: InventoryController }) {
+/**
+ * The genre filter as a group of the funnel of the computer's bar (REQ-05; F114's FilterToolbar): «All genres» and each genre present, with how many
+ * albums have it; a genre chosen that the inventory no longer has stays, so the choice can be seen and undone. No group before any genre.
+ */
+export function genreFilterOptions(state: InventoryState): Array<{ value: string; label: string }> | null {
     const choices = state.genres?.choices ?? []
-    if (choices.length === 0 && state.filters.genre === ALL_GENRES) return null
-    const known = choices.some(choice => choice.genre === state.filters.genre)
-    return (
-        <div className="filter-dropdown relative">
-            <select id="genreFilter" className="form-control appearance-none cursor-pointer pr-8" aria-label={t('inventory.genre.label')} value={state.filters.genre} onChange={(event) => controller.handleFilterChange('genre', event.target.value)}>
-                <option value={ALL_GENRES}>{t('inventory.genre.all')}</option>
-                {choices.map(({ genre, count }) => <option key={genre} value={genre}>{genreChoiceLabel(genre, count)}</option>)}
-                {/* a genre chosen that the inventory no longer has stays in the list, so the choice can be seen and undone */}
-                {!known && state.filters.genre !== ALL_GENRES ? <option value={state.filters.genre}>{genreName(state.filters.genre)}</option> : null}
-            </select>
-        </div>
-    )
+    const chosen = state.filters.genre
+    if (choices.length === 0 && chosen === ALL_GENRES) return null
+    const options = choices.map(({ genre, count }) => ({ value: genre, label: genreChoiceLabel(genre, count) }))
+    if (chosen !== ALL_GENRES && !choices.some(choice => choice.genre === chosen)) options.push({ value: chosen, label: genreName(chosen) })
+    return [{ value: ALL_GENRES, label: t('inventory.genre.all') }, ...options]
 }

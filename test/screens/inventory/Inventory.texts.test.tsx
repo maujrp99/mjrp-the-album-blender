@@ -93,7 +93,11 @@ describe('the screen speaks the language of the site', () => {
         const text = () => document.getElementById('app')!.textContent ?? ''
         expect(document.querySelector('h1')!.textContent).toContain('Minha coleção')
         expect((document.getElementById('inventorySearch') as HTMLInputElement).placeholder).toBe('Buscar na coleção...')
-        expect(text()).toContain('Todos os formatos')
+        // F114: the formats are a group of the panel the funnel opens
+        await act(async () => { document.getElementById('filtersButton')!.click() })
+        expect(document.querySelector('#filtersPanel [data-group="format"] .filter-panel__heading')!.textContent).toBe('Formato')
+        expect([...document.querySelectorAll('#filtersPanel [data-filter-group="format"]')].map(option => option.textContent)).toEqual(['CD', 'Vinil', 'Digital'])
+        await act(async () => { document.getElementById('filtersButton')!.click() })
         expect(document.querySelector('.view-album-btn')!.getAttribute('title')).toBe('Ver')
         expect(document.querySelector('[data-line="4"]')!.textContent).toBeTruthy()
         expect(text()).toContain('Dark Side <b>')
@@ -128,7 +132,8 @@ describe('the screen speaks the language of the site', () => {
     it('F83 wave 6c: the statuses, the orders and the line of a value that was never read come from the models as codes and speak Portuguese on the screen, English before', async () => {
         world.values = valuesWith({ source: 'on', rates: null as never })
         const screen = await openInventory(ITEMS(), { phone: false })
-        const options = () => [...document.querySelectorAll('#inventorySort option')].map(option => option.textContent)
+        const options = () => [...document.querySelectorAll('#filtersPanel [data-sort]')].map(option => option.textContent)
+        await act(async () => { document.getElementById('filtersButton')!.click() }) // F114: the order is in the panel of the funnel
         expect(options().slice(0, 2)).toEqual(['Artist (A-Z)', 'Artist (Z-A)'])
         expect(document.getElementById('app')!.textContent).toContain('Owned')
 

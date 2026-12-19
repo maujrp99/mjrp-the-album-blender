@@ -1,19 +1,24 @@
 /**
- * FilterToolbar - the search, filter and sort bar of the lists, with its sheet on the phone, in React (F83 wave 5a; the port of
- * components/ui/FilterToolbar.js and FilterSheet.js). It is on the saved playlists screen and on the albums screen.
+ * FilterToolbar - the search, filter and sort bar of the lists, the way the Mauctus products draw it (F114; before it, F83 wave 5a's port
+ * of the hand-made bar). It is on the saved playlists screen, on the albums screen and on the inventory of the computer.
  *
- * It draws what the hand-made bar drew, and keeps what it kept: the search field is one element for as long as the screen lives (a
- * person typing in it never loses the focus: UAT-179, and the field is written to only when it does not hold the focus); the controls
- * (the lists, the order, Refresh, the two views) are made again only when what they show changed (their `key` is that picture), so a
- * list that was just used is a new element and the focus goes back to the page, as the hand-made bar did when it wrote them anew; the
- * bar of the phone (the Filters button, the chips of what is on) and the sheet it opens are drawn from the same props. Its own texts
- * are the dictionary's (`ui.filter.*`); the texts the screen gives it (titles, labels, options, the words of the sheet) come from the
- * screen's own dictionary.
+ * The computer: the filters that are on as chips with ✕ (and «Clear all» with two or more), then the search, folded into an icon and opened in
+ * place (it stays open while it holds text), a funnel button with the number of filters on that opens a panel (the order and every group of
+ * filters), the screen's own buttons (`extra`), Refresh and the two views as icon buttons. A group of up to eight values is a row of buttons;
+ * a longer one is a field that finds and a list in alphabetical order with the chosen value on top (REQ-02). One value per group, as the
+ * controllers keep it: a second press on the chosen value turns the group off.
+ *
+ * The phone (`filtersInSheet`): the search field, the funnel button with the count and the chips; the panel opens in the sheet from below.
+ *
+ * What it kept from the bar before it: the search field is one element for as long as the screen lives (a person typing in it never loses
+ * the focus: UAT-179), it hears the event `input` by hand, and it is written to only when it does not hold the focus. Its own texts are the
+ * dictionary's (`ui.filter.*`); the texts the screen gives it (titles, labels, options, the words of the sheet) come from the screen.
  */
-import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { t } from '../i18n/t.js'
 import { usePhone } from '../react-bridge/usePhone'
 import { Icon } from './Icon'
+import { IconButton } from './IconButton'
 import { useSheetWindow } from './SheetWindow'
 
 export interface FilterOption {
@@ -43,11 +48,27 @@ export interface FilterToolbarProps {
     onRefresh?: () => void
     viewMode?: string | null
     onToggleView?: () => void
+    /** A view of the screen's own beside the grid and the list (the inventory's «By genre», F111): while one is pressed, neither of the two is. */
+    moreViews?: Array<{ id: string; icon: string; label: string; pressed: boolean; onClick: () => void }>
+    /** Goes to one view by name, for a screen with more than two (with `moreViews`); without it, a press toggles between the two. */
+    onView?: (mode: 'compact' | 'expanded') => void
+    /** The screen's own buttons, after the funnel (Collapse all, Build a series, More actions). */
+    extra?: ReactNode
+    /** The words of the search field; the dictionary's by default. */
+    searchLabel?: string
+    /** The id of the search field (`genericSearch` by default; the inventory keeps its own, `inventorySearch`). */
+    searchId?: string
 }
+
+/** A group of more values than this is a field that finds and a list, not a row of buttons (REQ-02). */
+export const LONG_LIST = 8
 
 const OFF = new Set(['', 'all', 'null', 'undefined'])
 const isOn = (group: FilterGroupProps): boolean => !OFF.has(String(group.value ?? ''))
 const filterName = (group: FilterGroupProps): string => group.title || group.id.charAt(0).toUpperCase() + group.id.slice(1)
+const choices = (group: FilterGroupProps): FilterOption[] => group.options.filter(option => !OFF.has(String(option.value)))
+const byLabel = (a: FilterOption, b: FilterOption): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
+const fold = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 interface Chosen {
     group: FilterGroupProps
@@ -64,136 +85,86 @@ function activeFilters(groups: FilterGroupProps[]): Chosen[] {
 
 const clearFilters = (groups: FilterGroupProps[]): void => groups.filter(isOn).forEach(group => group.onChange('all'))
 
-/** What the controls show: when it changes, they are made again. */
-const picture = (props: FilterToolbarProps): string => JSON.stringify({
-    currentSort: props.currentSort,
-    viewMode: props.viewMode ?? null,
-    refresh: Boolean(props.onRefresh),
-    sort: props.sortOptions.map(option => [option.value, option.label]),
-    groups: props.filterGroups.map(group => [group.id, group.label, String(group.value), group.options.map(option => [option.value, option.label])])
-})
+/** A press on a value: it turns the group to that value, or off when the value was already the chosen one. */
+const press = (group: FilterGroupProps, value: string): void => group.onChange(String(group.value) === value ? 'all' : value)
 
-function Dropdown({ group }: { group: FilterGroupProps }) {
-    return (
-        <div className="filter-dropdown relative min-w-[160px]">
-            <select id={`filter-${group.id}`} className="form-control appearance-none cursor-pointer pr-8 text-sm" defaultValue={group.options.some(option => String(option.value) === String(group.value)) ? String(group.value) : undefined} onChange={(event) => group.onChange(event.target.value)}>
-                <option value="all">{group.label}</option>
-                {group.options.map(option => <option key={option.value} value={option.value}>{` ${option.label} `}</option>)}
-            </select>
-            <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400"><Icon name={group.icon || 'ChevronDown'} className="w-4 h-4" /></span>
-        </div>
-    )
+function Heading({ icon, children }: { icon?: string; children: ReactNode }) {
+    return <p className="filter-panel__heading">{icon ? <Icon name={icon} className="filter-panel__heading-icon" /> : null}{children}</p>
 }
 
-function SortDropdown({ props }: { props: FilterToolbarProps }) {
+function ButtonRow({ group }: { group: FilterGroupProps }) {
     return (
-        <div className="sort-dropdown relative">
-            <select id="genericSort" className="form-control appearance-none cursor-pointer pr-8 bg-brand-dark/30 border-white/10 text-xs py-1" defaultValue={props.sortOptions.some(option => option.value === props.currentSort) ? props.currentSort : undefined} onChange={(event) => props.onSort(event.target.value)}>
-                {props.sortOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-            </select>
-            <span className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-gray-400"><Icon name="ChevronDown" className="w-3 h-3" /></span>
-        </div>
-    )
-}
-
-function ViewToggles({ props }: { props: FilterToolbarProps }) {
-    const compact = props.viewMode === 'compact'
-    const on = 'bg-brand-orange text-white shadow-lg shadow-brand-orange/20 scale-105 active:scale-95'
-    const off = 'bg-brand-dark/50 text-gray-400 hover:text-white hover:bg-white/10 hover:border-white/10'
-    return (
-        <div className="flex items-center gap-2">
-            <button id="viewModeGrid" className={`p-2 rounded-lg transition-all border border-transparent ${compact ? on : off}`} title={t('ui.filter.gridView')} onClick={() => { if (props.viewMode !== 'compact') props.onToggleView?.() }}>
-                <Icon name="Grid" className="w-5 h-5" />
-            </button>
-            <button id="viewModeList" className={`p-2 rounded-lg transition-all border border-transparent ${compact ? off : on}`} title={t('ui.filter.listView')} onClick={() => { if (props.viewMode === 'compact') props.onToggleView?.() }}>
-                <Icon name="List" className="w-5 h-5" />
-            </button>
-        </div>
-    )
-}
-
-function Controls({ props }: { props: FilterToolbarProps }) {
-    return (
-        <div className="filters-controls contents" key={picture(props)}>
-            {props.filterGroups.map(group => <Dropdown key={group.id} group={group} />)}
-            {props.sortOptions.length > 0 ? <SortDropdown props={props} /> : null}
-            {props.onRefresh ? (
-                <button id="genericRefresh" className="btn btn-warning whitespace-nowrap flex items-center gap-2" title={t('ui.filter.reloadTitle')} onClick={() => props.onRefresh?.()}>
-                    <Icon name="RefreshCw" className="w-4 h-4" />{` ${t('ui.filter.refresh')} `}
+        <div className="filter-panel__options" role="group" aria-label={filterName(group)}>
+            {choices(group).map(option => (
+                <button key={option.value} type="button" className="filter-panel__option" data-filter-group={group.id} data-value={option.value} aria-pressed={String(group.value) === String(option.value)} onClick={() => press(group, String(option.value))}>
+                    {option.label}
                 </button>
-            ) : null}
-            {props.viewMode ? <ViewToggles props={props} /> : null}
-        </div>
-    )
-}
-
-function Section({ title, children }: { title: string; children: ReactNode }) {
-    return <div className="filter-sheet__section"><p className="filter-sheet__heading">{title}</p>{children}</div>
-}
-
-function Segment({ props, mode, label, icon }: { props: FilterToolbarProps; mode: string; label: string; icon: string }) {
-    return (
-        <button type="button" className="filter-sheet__segment" data-view-mode={mode} aria-pressed={props.viewMode === mode} onClick={() => { if (props.viewMode !== mode) props.onToggleView?.() }}>
-            <Icon name={icon} className="filter-sheet__segment-icon" /><span>{label}</span>
-        </button>
-    )
-}
-
-function SheetContent({ props, close }: { props: FilterToolbarProps; close: () => void }) {
-    const { sortOptions, currentSort, filterGroups } = props
-    return (
-        <div className="filter-sheet">
-            {props.viewMode && props.onToggleView ? (
-                <Section title={t('ui.filter.view')}>
-                    <div className="filter-sheet__segments" role="group" aria-label={t('ui.filter.view')}>
-                        <Segment props={props} mode="compact" label={t('ui.filter.grid')} icon="Grid" />
-                        <Segment props={props} mode="expanded" label={t('ui.filter.list')} icon="List" />
-                    </div>
-                </Section>
-            ) : null}
-            {sortOptions.length > 0 ? (
-                <Section title={t('ui.filter.sortBy')}>
-                    <select id="sheetSort" className="form-control filter-sheet__select" value={currentSort} onChange={(event) => props.onSort(event.target.value)}>
-                        {sortOptions.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
-                    </select>
-                </Section>
-            ) : null}
-            {filterGroups.map(group => (
-                <Section key={group.id} title={filterName(group)}>
-                    <select id={`sheetFilter_${group.id}`} className="form-control filter-sheet__select" value={isOn(group) ? String(group.value) : 'all'} onChange={(event) => group.onChange(event.target.value)}>
-                        {[{ value: 'all', label: group.label }, ...group.options].map((option, index) => <option key={`${option.value}-${index}`} value={option.value}>{option.label}</option>)}
-                    </select>
-                </Section>
             ))}
-            {props.onRefresh ? (
-                <button type="button" className="filter-sheet__reload" onClick={() => { close(); props.onRefresh?.() }}>
-                    <Icon name="RefreshCw" className="filter-sheet__reload-icon" /><span>{props.sheetText?.reload || t('ui.filter.reloadDefault')}</span>
-                </button>
-            ) : null}
         </div>
     )
 }
 
-const sheetTitle = (count: number): string => (count > 0 ? t('ui.filter.sheetTitleOn', { count }) : t('ui.filter.filters'))
-
-function PhoneBar({ chosen, onOpen }: { chosen: Chosen[]; onOpen: () => void }) {
-    const count = chosen.length
+/** A long group: a field that finds and a list in alphabetical order, the chosen value on top, scrolling inside the panel (REQ-02). */
+function LongList({ group }: { group: FilterGroupProps }) {
+    const [query, setQuery] = useState('')
+    const chosen = String(group.value)
+    const wanted = fold(query.trim())
+    const shown = choices(group)
+        .filter(option => !wanted || fold(option.label).includes(wanted))
+        .sort((a, b) => Number(String(b.value) === chosen) - Number(String(a.value) === chosen) || byLabel(a, b))
+    const name = filterName(group)
     return (
-        <button type="button" className={`filters-phone filters-phone-button${count > 0 ? ' is-on' : ''}`} aria-haspopup="dialog" aria-label={count > 0 ? t('ui.filter.filtersOn', { count }) : t('ui.filter.filters')} onClick={onOpen}>
-            <Icon name="Layers" className="filters-phone-button__icon" />
-            <span>{t('ui.filter.filters')}</span>
-            {count > 0 ? <span className="filters-phone-button__count">{String(count)}</span> : null}
-        </button>
+        <div className="filter-panel__long">
+            <label className="filter-panel__find">
+                <Icon name="Search" className="filter-panel__find-icon" />
+                <input id={`filterFind_${group.id}`} type="search" value={query} placeholder={t('ui.filter.find', { name: name.toLowerCase() })} aria-label={t('ui.filter.find', { name: name.toLowerCase() })} onChange={(event) => setQuery(event.target.value)} />
+            </label>
+            <div className="filter-panel__list" role="group" aria-label={name}>
+                {shown.length ? shown.map(option => {
+                    const on = String(option.value) === chosen
+                    return (
+                        <button key={option.value} type="button" className="filter-panel__row" data-filter-group={group.id} data-value={option.value} aria-pressed={on} onClick={() => press(group, String(option.value))}>
+                            <span className="filter-panel__box" aria-hidden="true">{on ? <Icon name="Check" className="filter-panel__box-icon" /> : null}</span>
+                            <span className="filter-panel__row-text">{option.label}</span>
+                        </button>
+                    )
+                }) : <p className="filter-panel__nothing">{t('ui.filter.nothing', { text: query.trim() })}</p>}
+            </div>
+        </div>
+    )
+}
+
+/** What the funnel opens: the order and every group; the same on the computer (a panel) and on the phone (the sheet). */
+export function FilterPanelContent({ props }: { props: FilterToolbarProps }) {
+    return (
+        <>
+            {props.sortOptions.length > 0 ? (
+                <div className="filter-panel__section">
+                    <Heading icon="ArrowUpDown">{t('ui.filter.sort')}</Heading>
+                    <div className="filter-panel__options" role="group" aria-label={t('ui.filter.sort')}>
+                        {props.sortOptions.map(option => (
+                            <button key={option.value} type="button" className="filter-panel__option" data-sort={option.value} aria-pressed={props.currentSort === option.value} onClick={() => props.onSort(option.value)}>{option.label}</button>
+                        ))}
+                    </div>
+                </div>
+            ) : null}
+            {props.filterGroups.map(group => (
+                <div key={group.id} className="filter-panel__section" data-group={group.id}>
+                    <Heading icon={group.icon}>{filterName(group)}</Heading>
+                    {choices(group).length > LONG_LIST ? <LongList group={group} /> : <ButtonRow group={group} />}
+                </div>
+            ))}
+        </>
     )
 }
 
 function Chips({ chosen, groups }: { chosen: Chosen[]; groups: FilterGroupProps[] }) {
     if (chosen.length === 0) return null
     return (
-        <div className="filters-phone filters-chips">
+        <div className="filters-chips">
             {chosen.map(({ group, name, value }) => (
                 <button key={group.id} type="button" className="filters-chip" aria-label={t('ui.filter.removeChip', { name, value })} onClick={() => group.onChange('all')}>
-                    <span className="filters-chip__text">{`${name}: ${value}`}</span>
+                    <span className="filters-chip__text"><span className="filters-chip__name">{`${name}:`}</span>{` ${value}`}</span>
                     <Icon name="X" className="filters-chip__x" />
                 </button>
             ))}
@@ -202,33 +173,118 @@ function Chips({ chosen, groups }: { chosen: Chosen[]; groups: FilterGroupProps[
     )
 }
 
+function ViewToggles({ props }: { props: FilterToolbarProps }) {
+    const other = (props.moreViews ?? []).some(view => view.pressed)
+    const compact = props.viewMode === 'compact' && !other
+    const go = (mode: 'compact' | 'expanded') => {
+        if (props.onView) props.onView(mode)
+        else if ((props.viewMode === 'compact') !== (mode === 'compact')) props.onToggleView?.()
+    }
+    return (
+        <span className="filters-views" role="group" aria-label={t('ui.filter.view')}>
+            <IconButton id="viewModeGrid" icon="Grid" label={t('ui.filter.gridView')} pressed={compact} onClick={() => go('compact')} />
+            <IconButton id="viewModeList" icon="List" label={t('ui.filter.listView')} pressed={!compact && !other} onClick={() => go('expanded')} />
+            {(props.moreViews ?? []).map(view => <IconButton key={view.id} id={view.id} icon={view.icon} label={view.label} pressed={view.pressed} onClick={view.onClick} />)}
+        </span>
+    )
+}
+
+/** The panel of the computer: open from the funnel, closed by Esc (the focus back on the funnel) or by a press outside it. */
+function useDesktopPanel() {
+    const [open, setOpen] = useState(false)
+    const box = useRef<HTMLSpanElement>(null)
+    useEffect(() => {
+        if (!open) return undefined
+        const outside = (event: MouseEvent) => { if (box.current && !box.current.contains(event.target as Node)) setOpen(false) }
+        const escape = (event: KeyboardEvent) => {
+            if (event.key !== 'Escape') return
+            setOpen(false)
+            box.current?.querySelector<HTMLButtonElement>('#filtersButton')?.focus()
+        }
+        document.addEventListener('mousedown', outside)
+        document.addEventListener('keydown', escape)
+        return () => { document.removeEventListener('mousedown', outside); document.removeEventListener('keydown', escape) }
+    }, [open])
+    return { open, box, toggle: () => setOpen(current => !current) }
+}
+
+const sheetTitle = (count: number): string => (count > 0 ? t('ui.filter.sheetTitleOn', { count }) : t('ui.filter.filters'))
+const funnelLabel = (count: number): string => (count > 0 ? t('ui.filter.filtersOn', { count }) : t('ui.filter.filtersAndSort'))
+
+/** The search folded in an icon: the field is one element for the whole visit, hears `input` by hand and is written only when it has no focus. */
+function useSearchBox(props: FilterToolbarProps, latest: { current: FilterToolbarProps }, inSheet: boolean) {
+    const field = useRef<HTMLInputElement>(null)
+    const [opened, setOpened] = useState(false)
+    // the field tells the screen on every `input` event, as the hand-made bar heard it (not through React's own change)
+    useEffect(() => {
+        const input = field.current
+        if (!input) return undefined
+        const heard = (event: Event) => latest.current.onSearch((event.target as HTMLInputElement).value)
+        input.addEventListener('input', heard)
+        return () => input.removeEventListener('input', heard)
+    }, [latest])
+    // the field is written to only when it does not hold the focus and says something else (what the bar was told to show)
+    useLayoutEffect(() => {
+        const input = field.current
+        const wanted = props.searchQuery || ''
+        if (input && document.activeElement !== input && input.value !== wanted) input.value = wanted
+    })
+    return {
+        field,
+        // the search shows while it was opened, while it holds text, or always on the phone
+        shown: inSheet || opened || Boolean(props.searchQuery),
+        open: () => { setOpened(true); requestAnimationFrame(() => field.current?.focus()) },
+        close: () => {
+            setOpened(false)
+            if (field.current?.value) { field.current.value = ''; latest.current.onSearch('') }
+        }
+    }
+}
+
+function SearchBox({ props, box, inSheet }: { props: FilterToolbarProps; box: ReturnType<typeof useSearchBox>; inSheet: boolean }) {
+    const words = props.searchLabel || t('ui.filter.search')
+    return (
+        <div className={`search-bar fbar__search${box.shown ? ' is-open' : ''}`}>
+            {box.shown ? null : <IconButton icon="Search" label={props.searchLabel || t('ui.filter.openSearch')} className="fbar__search-open" onClick={box.open} />}
+            <label className="fbar__field" hidden={!box.shown}>
+                <Icon name="Search" className="fbar__field-icon" />
+                <input ref={box.field} type="search" id={props.searchId || 'genericSearch'} placeholder={words} aria-label={props.searchLabel || t('ui.filter.openSearch')} className="form-control" />
+                {inSheet ? null : <button type="button" className="fbar__field-close" aria-label={t('ui.filter.closeSearch')} onClick={box.close}><Icon name="X" className="fbar__field-close-icon" /></button>}
+            </label>
+        </div>
+    )
+}
+
+/** The funnel and what it opens: the panel on the computer, the sheet on the phone. */
+function Funnel({ props, count, inSheet, openSheet }: { props: FilterToolbarProps; count: number; inSheet: boolean; openSheet: () => void }) {
+    const panel = useDesktopPanel()
+    if (props.sortOptions.length === 0 && props.filterGroups.length === 0) return null
+    return (
+        <span className="fbar__panel-anchor" ref={panel.box}>
+            <IconButton
+                id="filtersButton"
+                icon="Funnel"
+                label={funnelLabel(count)}
+                count={count}
+                expanded={inSheet ? undefined : panel.open}
+                className={inSheet ? 'filters-phone-button' : ''}
+                attrs={inSheet ? { 'aria-haspopup': 'dialog' } : {}}
+                onClick={inSheet ? openSheet : panel.toggle}
+            />
+            {!inSheet && panel.open ? <div id="filtersPanel" className="filter-panel" role="dialog" aria-label={t('ui.filter.filtersAndSort')}><FilterPanelContent props={props} /></div> : null}
+        </span>
+    )
+}
+
 export function FilterToolbar(props: FilterToolbarProps) {
     const phone = usePhone()
     // what the sheet draws is read from here when the sheet's layer is made, below: it must hold THIS draw's props before the layer is made
-    // (in the strict mode a second draw hid it; in the published build the sheet showed the previous draw)
     const latest = useRef(props)
     latest.current = props
     const sheet = useSheetWindow()
-    const search = useRef<HTMLInputElement>(null)
     const chosen = activeFilters(props.filterGroups)
     const inSheet = Boolean(props.filtersInSheet) && phone
-
-    // the field tells the screen on every `input` event, as the hand-made bar heard it (not through React's own change, which a value written
-    // by script does not raise)
-    useEffect(() => {
-        const field = search.current
-        if (!field) return undefined
-        const heard = (event: Event) => latest.current.onSearch((event.target as HTMLInputElement).value)
-        field.addEventListener('input', heard)
-        return () => field.removeEventListener('input', heard)
-    }, [])
-
-    // the field is written to only when it does not hold the focus and says something else (what the bar was told to show)
-    useLayoutEffect(() => {
-        const field = search.current
-        const wanted = props.searchQuery || ''
-        if (field && document.activeElement !== field && field.value !== wanted) field.value = wanted
-    })
+    const search = useSearchBox(props, latest, inSheet)
 
     // the open sheet shows what changed: its title and its «Clear filters» follow the filters that are on
     useEffect(() => {
@@ -245,19 +301,51 @@ export function FilterToolbar(props: FilterToolbarProps) {
             footer: (close) => <SheetFooter latest={latest} close={close} />
         })
     }
+    const computer = !inSheet
 
     return (
-        <div className={`filters-section glass-panel p-4 mb-6 fade-in relative${inSheet ? ' filters-section--sheet' : ''}`}>
-            <div className="filters-row flex flex-wrap gap-3 items-center">
-                <div className="search-bar relative flex-1 min-w-[200px]">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"><Icon name="Search" className="w-5 h-5" /></span>
-                    <input ref={search} type="search" id="genericSearch" placeholder={t('ui.filter.search')} className="form-control pl-10 w-full" />
-                </div>
-                <Controls props={props} />
-                {inSheet ? <PhoneBar chosen={chosen} onOpen={openSheet} /> : null}
+        <div className={`filters-section fbar fade-in relative${inSheet ? ' filters-section--sheet' : ''}`}>
+            <div className="filters-row fbar__row">
+                {computer ? <Chips chosen={chosen} groups={props.filterGroups} /> : null}
+                <span className="fbar__space" />
+                <SearchBox props={props} box={search} inSheet={inSheet} />
+                <Funnel props={props} count={chosen.length} inSheet={inSheet} openSheet={openSheet} />
+                {props.extra}
+                {computer && props.onRefresh ? <IconButton id="genericRefresh" icon="RefreshCw" label={t('ui.filter.reloadTitle')} onClick={() => props.onRefresh?.()} /> : null}
+                {computer && props.viewMode ? <ViewToggles props={props} /> : null}
             </div>
             {inSheet ? <Chips chosen={chosen} groups={props.filterGroups} /> : null}
             {sheet.layer}
+        </div>
+    )
+}
+
+function Segment({ props, mode, label, icon }: { props: FilterToolbarProps; mode: string; label: string; icon: string }) {
+    return (
+        <button type="button" className="filter-sheet__segment" data-view-mode={mode} aria-pressed={props.viewMode === mode} onClick={() => { if (props.viewMode !== mode) props.onToggleView?.() }}>
+            <Icon name={icon} className="filter-sheet__segment-icon" /><span>{label}</span>
+        </button>
+    )
+}
+
+function SheetContent({ props, close }: { props: FilterToolbarProps; close: () => void }) {
+    return (
+        <div className="filter-sheet filter-panel--sheet">
+            {props.viewMode && props.onToggleView ? (
+                <div className="filter-panel__section">
+                    <Heading>{t('ui.filter.view')}</Heading>
+                    <div className="filter-sheet__segments" role="group" aria-label={t('ui.filter.view')}>
+                        <Segment props={props} mode="compact" label={t('ui.filter.grid')} icon="Grid" />
+                        <Segment props={props} mode="expanded" label={t('ui.filter.list')} icon="List" />
+                    </div>
+                </div>
+            ) : null}
+            <FilterPanelContent props={props} />
+            {props.onRefresh ? (
+                <button type="button" className="filter-sheet__reload" onClick={() => { close(); props.onRefresh?.() }}>
+                    <Icon name="RefreshCw" className="filter-sheet__reload-icon" /><span>{props.sheetText?.reload || t('ui.filter.reloadDefault')}</span>
+                </button>
+            ) : null}
         </div>
     )
 }

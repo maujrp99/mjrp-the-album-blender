@@ -11,6 +11,7 @@ import { t, tPlural } from '../../i18n/t.js'
 import { cutAlbums } from '../../models/seriesExpansion.js'
 import { groupAlbumsBySeries } from '../../models/seriesGroups.js'
 import { Icon } from '../../ui/Icon'
+import { IconButton } from '../../ui/IconButton'
 import type { ReactElement } from 'react'
 import { CompactCard, ExpandedCard, PhoneRow, PhoneTile, type Act } from './AlbumCard'
 import type { Album, Series, SeriesState } from './types'
@@ -21,6 +22,8 @@ export interface GroupActions {
     edit: (seriesId: string) => void
     remove: (seriesId: string) => void
     more: (seriesId: string, albumCount: number) => void
+    /** Folds or opens one series (its albums hide, its header stays). */
+    fold?: (seriesId: string) => void
 }
 
 export interface GridProps {
@@ -32,6 +35,8 @@ export interface GridProps {
     isLoading: boolean
     seriesStates: Record<string, SeriesState> | null
     expandedSeriesIds: string[]
+    /** True for a series folded by the person: only its header shows. */
+    isFolded?: (seriesId: string) => boolean
     phone: boolean
     act: Act
     actions: GroupActions
@@ -66,10 +71,21 @@ const inGroup = (props: GridProps, seriesId: string): GridProps => ({ ...props, 
 
 const SeriesGrid = ({ albums, props }: { albums: Album[]; props: GridProps }) => <div className={GRID}><Cards albums={albums} props={props} /></div>
 
-function GroupHeader({ series, count, actions }: { series: Series; count: number; actions: GroupActions }) {
+function FoldButton({ series, folded, actions }: { series: Series; folded: boolean; actions: GroupActions }) {
+    if (!actions.fold) return null
+    const label = t(folded ? 'albums.series.expand' : 'albums.series.collapse', { name: series.name })
     return (
-        <div className="series-group-header flex items-center justify-between mb-6 pb-2 border-b border-white/10">
+        <button type="button" className="series-fold btn-icon text-white/60 hover:text-white transition-colors" data-action="fold-series" data-series-id={series.id} aria-expanded={!folded} aria-label={label} title={label} onClick={(event) => { event.preventDefault(); event.stopPropagation(); actions.fold?.(series.id) }}>
+            <Icon name={folded ? 'ChevronRight' : 'ChevronDown'} className="w-5 h-5" />
+        </button>
+    )
+}
+
+function GroupHeader({ series, count, actions, folded = false }: { series: Series; count: number; actions: GroupActions; folded?: boolean }) {
+    return (
+        <div className={`series-group-header flex items-center justify-between ${folded ? 'mb-0' : 'mb-6'} pb-2 border-b border-white/10`}>
             <div className="series-group-header__title flex items-center gap-4">
+                <FoldButton series={series} folded={folded} actions={actions} />
                 <h2 className="series-group-header__name text-2xl font-bold text-accent-primary">{series.name}</h2>
                 <span className="series-group-header__count text-sm text-white/50 bg-white/5 px-2 py-1 rounded-full border border-white/5">{` ${t('albums.group.count', { count })} `}</span>
             </div>
@@ -77,12 +93,8 @@ function GroupHeader({ series, count, actions }: { series: Series; count: number
                 <svg className="series-more__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
             </button>
             <div className="series-actions flex gap-2">
-                <button className="btn btn-secondary btn-sm btn-icon" data-action="edit-series" data-series-id={series.id} title={t('albums.series.edit')} onClick={(event) => { event.preventDefault(); event.stopPropagation(); actions.edit(series.id) }}>
-                    <Icon name="Edit" className="w-4 h-4" />
-                </button>
-                <button className="btn btn-danger btn-sm btn-icon" data-action="delete-series" data-series-id={series.id} title={t('albums.series.delete')} onClick={(event) => { event.preventDefault(); event.stopPropagation(); actions.remove(series.id) }}>
-                    <Icon name="Trash" className="w-4 h-4" />
-                </button>
+                <IconButton icon="Pencil" label={t('albums.series.edit')} className="series-action" attrs={{ 'data-action': 'edit-series', 'data-series-id': series.id }} onClick={() => actions.edit(series.id)} />
+                <IconButton icon="Trash2" label={t('albums.series.delete')} className="series-action" attrs={{ 'data-action': 'delete-series', 'data-series-id': series.id }} onClick={() => actions.remove(series.id)} />
             </div>
         </div>
     )
@@ -161,8 +173,13 @@ function GridGroups({ props }: { props: GridProps }) {
             const display = emptyDisplay(series.id, props)
             if (display === 'loading') groups.push(<div key={series.id} className="series-group-skeleton" data-series-id={series.id} data-series-index={index}><SeriesSkeleton /></div>)
             else if (display === 'failed') {
-                groups.push(<div key={series.id} className={GROUP} data-series-id={series.id}><GroupHeader series={series} count={0} actions={props.actions} /><FailureNotice series={series} states={props.seriesStates} actions={props.actions} /></div>)
+                groups.push(<div key={series.id} className={GROUP} data-series-id={series.id}><GroupHeader series={series} count={0} actions={{ ...props.actions, fold: undefined }} /><FailureNotice series={series} states={props.seriesStates} actions={props.actions} /></div>)
             }
+            return
+        }
+        if (props.isFolded?.(series.id)) {
+            groups.push(<div key={series.id} className={`${GROUP} is-folded`} data-series-id={series.id}><GroupHeader series={series} count={albums.length} actions={props.actions} folded /></div>)
+            index++
             return
         }
         const { shown, hidden } = cutAlbums(albums, props.expandedSeriesIds.includes(series.id)) as { shown: Album[]; hidden: number }
@@ -197,7 +214,8 @@ function ListGroups({ props }: { props: GridProps }) {
     const groups: ReactElement[] = []
     seriesGroups.forEach(({ series, albums }) => {
         if (albums.length === 0) return
-        groups.push(<div key={series.id} className={GROUP} data-series-id={series.id}><GroupHeader series={series} count={albums.length} actions={props.actions} /><List albums={albums} props={inGroup(props, series.id)} /></div>)
+        const folded = Boolean(props.isFolded?.(series.id))
+        groups.push(<div key={series.id} className={folded ? `${GROUP} is-folded` : GROUP} data-series-id={series.id}><GroupHeader series={series} count={albums.length} actions={props.actions} folded={folded} />{folded ? null : <List albums={albums} props={inGroup(props, series.id)} />}</div>)
     })
     return (
         <div className="all-series-container space-y-12">

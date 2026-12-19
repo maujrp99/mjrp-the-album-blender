@@ -2,7 +2,9 @@
  * F51 (UAT-179) - the filter toolbar, in jsdom: the search field is one element from start to end, and what the person is typing is
  * never written over. F76 (REQ-05, REQ-12) - the same bar on the phone: the search and a «Filters» button with how many are on (the
  * rest in a sheet), the chips, the sheet. Carried over to React in F83 wave 5a: the old tests mounted components/ui/FilterToolbar.js
- * and its sheet; the assertions are the same, the bar is now ui/FilterToolbar.tsx with the same props.
+ * and its sheet; the assertions are the same, the bar is now ui/FilterToolbar.tsx with the same props. F114 (REQ-01 to REQ-04): the bar is
+ * the Mauctus bar: the search in an icon, the funnel and its panel (the order and a group of buttons per filter, a long group a list that
+ * finds), the chips with «Clear all», the views and Refresh as icon buttons.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act } from 'react'
@@ -46,8 +48,7 @@ describe('FilterToolbar', () => {
         await act(async () => { root.render(<FilterToolbar {...props} />) })
     }
     const type = async (value: string) => { await act(async () => { nativeSet(search(), value); search().dispatchEvent(new Event('input', { bubbles: true })) }) }
-    const choose = async (select: Element, value: string) => { await act(async () => { nativeSet(select, value); select.dispatchEvent(new Event('change', { bubbles: true })) }) }
-    const click = (element: Element | null) => act(async () => { (element as HTMLElement).click() })
+        const click = (element: Element | null) => act(async () => { (element as HTMLElement).click() })
 
     beforeEach(async () => {
         screenOf(false)
@@ -112,42 +113,61 @@ describe('FilterToolbar', () => {
         expect(search().value).toBe('floyd')
     })
 
-    it('leaves the other controls alone when what they show did not change, and redraws them when it did', async () => {
-        const select = container.querySelector<HTMLSelectElement>('#filter-artist')
+    // F114: the groups and the order are in the panel the funnel opens (Mauctus `fbar`), one button per value
+    const funnel = () => container.querySelector<HTMLButtonElement>('#filtersButton')!
+    const panel = () => container.querySelector('#filtersPanel')
+    const option = (group: string, value: string) => container.querySelector<HTMLButtonElement>(`#filtersPanel [data-filter-group="${group}"][data-value="${value}"]`)
 
-        await draw({ searchQuery: 'x', filterGroups: groups() })
-        expect(container.querySelector('#filter-artist')).toBe(select)
-
-        await draw({ filterGroups: groups(vi.fn(), 'Rush') })
-        expect(container.querySelector('#filter-artist')).not.toBe(select)
-        expect(container.querySelector<HTMLSelectElement>('#filter-artist')!.value).toBe('Rush')
+    it('the funnel is the same element after an update, and its count follows the filters on', async () => {
+        const button = funnel()
+        expect(button.querySelector('.icon-button__count')).toBeNull()
+        await draw({ searchQuery: 'x', filterGroups: groups(vi.fn(), 'Rush') })
+        expect(funnel()).toBe(button)
+        expect(text(button.querySelector('.icon-button__count'))).toBe('1')
+        await click(funnel())
+        expect(option('artist', 'Rush')!.getAttribute('aria-pressed')).toBe('true')
+        expect(option('artist', 'Simon & Garfunkel')!.getAttribute('aria-pressed')).toBe('false')
     })
 
-    it('a filter that was not redrawn still calls the handler of the latest props', async () => {
+    it('a filter calls the handler of the latest props', async () => {
         const first = vi.fn()
         const latest = vi.fn()
         await draw({ filterGroups: groups(first) })
-        await draw({ filterGroups: groups(latest) }) // same picture: the control is not redrawn
+        await click(funnel())
+        await draw({ filterGroups: groups(latest) })
 
-        await choose(container.querySelector('#filter-artist')!, 'Rush')
+        await click(option('artist', 'Rush'))
 
         expect(latest).toHaveBeenCalledWith('Rush')
         expect(first).not.toHaveBeenCalled()
     })
 
-    it('an option with "&" is drawn as text and reported plain', async () => {
+    it('a press on the value chosen turns the group off, and its chip takes it off too', async () => {
+        const onChange = vi.fn()
+        await draw({ filterGroups: groups(onChange, 'Rush') })
+        expect([...container.querySelectorAll('.filters-chip')].map(chip => chip.getAttribute('aria-label'))).toHaveLength(1)
+        await click(funnel())
+        await click(option('artist', 'Rush'))
+        expect(onChange).toHaveBeenLastCalledWith('all')
+        await click(container.querySelector('.filters-chip'))
+        expect(onChange).toHaveBeenCalledTimes(2)
+    })
+
+    it('an option with "&" is drawn as text and reported plain, and «all» is no button (no value chosen is all)', async () => {
         const onChange = vi.fn()
         await draw({ filterGroups: groups(onChange) })
-        const select = container.querySelector<HTMLSelectElement>('#filter-artist')!
-        expect([...select.options].map(option => option.textContent!.trim())).toEqual(['All Artists', 'Rush', 'Simon & Garfunkel'])
+        await click(funnel())
+        expect([...container.querySelectorAll('#filtersPanel [data-filter-group="artist"]')].map(button => text(button))).toEqual(['Rush', 'Simon & Garfunkel'])
 
-        await choose(select, 'Simon & Garfunkel')
+        await click(option('artist', 'Simon & Garfunkel'))
         expect(onChange).toHaveBeenCalledWith('Simon & Garfunkel')
     })
 
     it('reports the sort, the refresh and the change of view', async () => {
-        await choose(container.querySelector('#genericSort')!, 'recent')
+        await click(funnel())
+        await click(container.querySelector('#filtersPanel [data-sort="recent"]'))
         expect(props.onSort).toHaveBeenCalledWith('recent')
+        expect(container.querySelector('#filtersPanel [data-sort="alpha"]')!.getAttribute('aria-pressed')).toBe('true')
 
         await click(container.querySelector('#genericRefresh'))
         expect(props.onRefresh).toHaveBeenCalledTimes(1)
@@ -156,6 +176,51 @@ describe('FilterToolbar', () => {
         expect(props.onToggleView).not.toHaveBeenCalled()
         await click(container.querySelector('#viewModeList'))
         expect(props.onToggleView).toHaveBeenCalledTimes(1)
+        expect(container.querySelector('#viewModeGrid')!.getAttribute('aria-pressed')).toBe('true')
+    })
+
+    it('the panel closes with Esc, giving the focus back to the funnel, and with a click outside', async () => {
+        await click(funnel())
+        expect(funnel().getAttribute('aria-expanded')).toBe('true')
+        await act(async () => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) })
+        expect(panel()).toBeNull()
+        expect(document.activeElement).toBe(funnel())
+        await click(funnel())
+        await act(async () => { document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true })) })
+        expect(panel()).toBeNull()
+    })
+
+    it('the search is an icon until it is opened or holds a word; closing it clears the search', async () => {
+        const field = () => container.querySelector('.fbar__field')!
+        expect(field().hasAttribute('hidden')).toBe(true)
+        await click(container.querySelector('[aria-label="Search"]'))
+        expect(field().hasAttribute('hidden')).toBe(false)
+        await type('rush')
+        await click(container.querySelector('.fbar__field-close'))
+        expect(props.onSearch).toHaveBeenLastCalledWith('')
+        await draw({ searchQuery: 'floyd' })
+        expect(field().hasAttribute('hidden')).toBe(false)
+    })
+
+    it('a group of more than eight values is a field that finds and a list in alphabetical order, the chosen on top', async () => {
+        const names = ['Yes', 'Rush', 'Genesis', 'Camel', 'Álvaro', 'Banco', 'King Crimson', 'Pink Floyd', 'Eloy', 'Jethro Tull']
+        const onChange = vi.fn()
+        await draw({ filterGroups: [{ id: 'series', label: 'All Series', value: 'Pink Floyd', onChange, options: names.map(name => ({ value: name, label: name })) }] })
+        await click(funnel())
+        const rows = () => [...container.querySelectorAll('#filtersPanel .filter-panel__row')].map(row => text(row))
+        expect(rows()).toEqual(['Pink Floyd', 'Álvaro', 'Banco', 'Camel', 'Eloy', 'Genesis', 'Jethro Tull', 'King Crimson', 'Rush', 'Yes'])
+        const find = container.querySelector<HTMLInputElement>('#filterFind_series')!
+        await act(async () => { nativeSet(find, 'alv'); find.dispatchEvent(new Event('input', { bubbles: true })) })
+        expect(rows()).toEqual(['Álvaro'])
+        await act(async () => { nativeSet(find, 'zzz'); find.dispatchEvent(new Event('input', { bubbles: true })) })
+        expect(text(container.querySelector('.filter-panel__nothing'))).toContain('zzz')
+    })
+
+    it('two filters on show «Clear all» beside the chips', async () => {
+        const second = vi.fn()
+        await draw({ filterGroups: [...groups(vi.fn(), 'Rush'), { id: 'year', label: 'All Years', value: '1970s', onChange: second, options: [{ value: '1970s', label: '1970s' }] }] })
+        await click(container.querySelector('.filters-chips__clear'))
+        expect(second).toHaveBeenCalledWith('all')
     })
 })
 
@@ -226,12 +291,11 @@ describe('FilterToolbar on the phone', () => {
         await click(container.querySelector('.filters-phone-button'))
         const sheet = document.querySelector('.filter-sheet-window')!
         expect(text(sheet.querySelector('.sheet__title'))).toBe('Filters · 2 on')
-        const artist = sheet.querySelector<HTMLSelectElement>('#sheetFilter_artist')!
-        expect(artist.value).toBe('Rush')
-        await act(async () => { nativeSet(artist, 'all'); artist.dispatchEvent(new Event('change', { bubbles: true })) })
+        const rush = sheet.querySelector<HTMLButtonElement>('[data-filter-group="artist"][data-value="Rush"]')!
+        expect(rush.getAttribute('aria-pressed')).toBe('true')
+        await click(rush)
         expect(props.filterGroups[1].onChange).toHaveBeenCalledWith('all')
-        const sort = sheet.querySelector<HTMLSelectElement>('#sheetSort')!
-        await act(async () => { nativeSet(sort, 'alpha'); sort.dispatchEvent(new Event('change', { bubbles: true })) })
+        await click(sheet.querySelector('[data-sort="alpha"]'))
         expect(props.onSort).toHaveBeenCalledWith('alpha')
         await click(sheet.querySelector('[data-view-mode="expanded"]'))
         expect(props.onToggleView).toHaveBeenCalledTimes(1)
@@ -242,9 +306,9 @@ describe('FilterToolbar on the phone', () => {
     it('a turn to the computer takes the phone\'s bar off', async () => {
         const screen = screenOf(true)
         await draw(phoneProps())
-        expect(container.querySelector('.filters-phone')).not.toBeNull()
+        expect(container.querySelector('.filters-section--sheet')).not.toBeNull()
         await act(async () => { screen.turn(false) })
-        expect(container.querySelector('.filters-phone')).toBeNull()
+        expect(container.querySelector('.filters-section--sheet')).toBeNull()
     })
 
     it('counts as on only a filter with a value', async () => {

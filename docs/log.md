@@ -4,6 +4,21 @@
 
 
 
+## [2026-12-19 19:38] decision — F114: a barra de filtros e os ícones Mauctus nas telas Playlists, Album Series e Acervo; a F113 absorvida
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 18:30): «ver a questão de iconização e filtros que estamos aplicando para os projetos novos da MAUCTUS e aplicar aqui … na tela de playlists, albums series e acervo … apenas os elementos de filtros e a iconizacao»; o protótipo antes/depois (https://claude.ai/artifact/REyz4bVFW5uPzrdNZgif5t) foi aprovado às 19:02 («ok, aprovado, pode implementar pls»), com a v2 (lista longa com busca, recolher tudo nas 3 telas, pedidos dele às 18:56) e a v3 (o ícone fixo e as seções por situação no Acervo, 19:01).
+- MJRP (19:11): «se vamos mexer nos filtros pq vem antes e nao pode ser absorvida» — a F113 (PR 7) entra na F114 como REQ-08 e REQ-09; o PR 7 foi fechado sem merge e o código dela veio por merge neste ramo. O «Recolher todas» saiu de cima dos grupos para o ícone da barra.
+- [revisável] decidido pelo agente: um valor por grupo de filtro (o protótipo mostrava vários; os controladores guardam um); «ligado» em laranja, não no prata do Mauctus; o Acervo do celular e o gênero (F111) ficam fora; o recolhido não é gravado entre visitas.
+- As provas de paridade (sameAsBefore) põem as duas páginas na mesma forma: a barra sai das duas (`test/support/filterBar.ts`), os passos antigos nos seletores são tocados no funil, o foco num ícone da barra vale como «a página» de antes; no Acervo, as seções são desfeitas e os álbuns antigos postos na mesma ordem de situação.
+
+## [2026-12-19 18:52] decision — F113 na via rápida: recolher as séries e o filtro de séries em ordem alfabética
+Branch: claude/project-thread-dg8l6k
+
+- MJRP (2026-12-19 18:27): «um ajuste fácil na tela de album series, um ícone de recolher/expandir para todas as series. outro ajuste, organizar a lista do filtro de todas as séries em ordem alfabetica». O «ajuste fácil» foi lido como pedido de via rápida; Human track: o juiz é ele, olhando a tela (PR 7).
+- [revisável] decidido pelo agente: `complexity: 1` e `criticality: 1` na spec (a criticidade é do MJRP; ele corrige se quiser); S-86 nova em EP-01, REL-41; o recolhido não é gravado; seta em cada série além do botão de todas.
+- Fora do roteiro, registrado aqui: o código foi feito antes do brief, do item no board e desta entrada; o passo retroativo (spec, plan, tasks, S-86, behavior e info-arch) foi escrito depois, no mesmo ramo, antes do merge. O item no board (`board.json`/`priority.md`) é escrito na `main` pelo integrador.
+
 ## [2026-12-13 11:12] session — fecho do orquestrador: as 13 issues das 27 features consertadas, mescladas e publicadas
 Branch: main
 Session: [The ALBUM BLENDER] Orchestrator (fork)

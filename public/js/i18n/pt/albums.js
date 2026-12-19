@@ -10,6 +10,10 @@ export const albums = {
     'albums.series.more': 'Ações da série {name}',
     'albums.series.edit': 'Editar série',
     'albums.series.delete': 'Apagar série',
+    'albums.series.collapse': 'Recolher {name}',
+    'albums.series.expand': 'Expandir {name}',
+    'albums.series.collapseAll': 'Recolher todas',
+    'albums.series.expandAll': 'Expandir todas',
 
     'albums.empty.title': 'Nenhum álbum na biblioteca',
     'albums.empty.about': 'Crie uma série na página inicial para começar',

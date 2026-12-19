@@ -7,6 +7,7 @@
 
 import '../css/index.css'
 import '../css/tailwind.css' // Tailwind, built with the site; after the app's own styles (F59)
+import '../css/filter-bar.css' // the Mauctus filter bar and icon buttons, shared by the lists (F114)
 import '../splash/bar-menu.css' // the home's bar, shared with the entry page (F88)
 import '../css/top-menu.css' // the top menu of the computer (F88); before the phone's, which hides it
 import '../css/mobile.css' // the phone (F76): after everything, every rule inside the phone's media query

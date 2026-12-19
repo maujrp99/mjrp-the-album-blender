@@ -25,6 +25,7 @@ import { useLocale } from '../../react-bridge/useLocale'
 import { usePhone } from '../../react-bridge/usePhone'
 import { FilterToolbar, type FilterGroupProps, type FilterToolbarProps } from '../../ui/FilterToolbar'
 import { Icon } from '../../ui/Icon'
+import { FoldAllButton, useFolding } from '../../ui/folding'
 import { Header } from './Header'
 import { Pager } from './Pager'
 import { usePhoneSheets } from './PhoneSheets'
@@ -52,7 +53,10 @@ const KEPT = '#series-toolbar-mount, #series-pager-top-mount, #series-pager-moun
 
 const YEARS = ['1960s', '1970s', '1980s', '1990s']
 
-function toolbarOf(controller: AlbumsController, state: ScreenState, route: AlbumsRoute): FilterToolbarProps {
+/** The series in the filter list go in alphabetical order, whatever order the screen shows them in (accents and case do not count). */
+const byLabel = (a: FilterGroupProps['options'][number], b: FilterGroupProps['options'][number]): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
+
+function toolbarOf(controller: AlbumsController, state: ScreenState, route: AlbumsRoute, extra?: FilterToolbarProps['extra']): FilterToolbarProps {
     const activeSeries = albumSeriesStore.getActiveSeries()
     const allSeries = albumSeriesStore.getSeries()
     const filters = state.filters
@@ -69,7 +73,7 @@ function toolbarOf(controller: AlbumsController, state: ScreenState, route: Albu
         onSort: (key) => controller.handleSort(key),
         filterGroups: [
             group('series', t('albums.filter.series'), t('albums.filter.allSeries'), state.currentScope === 'ALL' ? 'all' : (activeSeries ? activeSeries.id : 'all'),
-                allSeries.map((series: { id: string; name: string }) => ({ value: series.id, label: labelOf(series.name) })),
+                (allSeries as { id: string; name: string }[]).map(series => ({ value: series.id, label: labelOf(series.name) })).sort(byLabel),
                 (value) => { void controller.loadScope(value === 'all' ? 'ALL' : 'SINGLE', value === 'all' ? null : value, false) }, 'Layers'),
             group('artist', t('albums.filter.artist'), t('albums.filter.allArtists'), filters.artist || 'all',
                 (listArtists(allSeries) as string[]).map(artist => ({ value: artist, label: artist })), (value) => controller.handleFilterChange('artist', value), 'Mic'),
@@ -90,6 +94,7 @@ function toolbarOf(controller: AlbumsController, state: ScreenState, route: Albu
         onToggleView: () => controller.handleViewModeChange(state.viewMode === 'compact' ? 'expanded' : 'compact'),
         // the hand-made screen reloaded the scope the address asked for when it opened, not the one chosen since (kept as it was)
         onRefresh: () => { void controller.loadScope(route.scope, route.seriesId, true) },
+        extra,
         filtersInSheet: true,
         sheetText: { reload: t('albums.filter.reload'), done: t('albums.filter.done') }
     }
@@ -110,6 +115,9 @@ function EmptyState() {
 
 /** The empty state: no series on the page and no albums, and no load going on. */
 const emptyStateShows = (totalSeries: number, albumCount: number, isLoading: boolean): boolean => (totalSeries > 0 ? 1 : albumCount) === 0 && !isLoading
+
+/** The series fold (F113) on the page of every series, once some are drawn: not on the page of one, not while the first read is out. */
+const foldsShown = (scope: string, count: number, waiting: boolean): boolean => scope === 'ALL' && count > 0 && !waiting
 
 export function Albums({ controller, bridge, route }: Props) {
     const purposeFocus = useRef<HTMLElement | null>(null)
@@ -166,6 +174,9 @@ export function Albums({ controller, bridge, route }: Props) {
     // F79: while the first read of the series is out and none is known the list area says it is loading, never «No albums in library»
     const waiting = controller.getListState() === ListState.LOADING
     const showEmpty = !waiting && emptyStateShows(paging.totalSeries, bridge.albums.length, bridge.isLoading)
+    const folding = useFolding(seriesList.map(series => series.id), foldsShown(state.currentScope, seriesList.length, waiting))
+    // the «Collapse all» of the series (F113) is an icon on the bar (F114), next to the funnel
+    const foldAll = <FoldAllButton state={folding} id="seriesFoldAll" labels={{ fold: t('albums.series.collapseAll'), unfold: t('albums.series.expandAll') }} />
 
     return (
         <div className="albums-view container">
@@ -182,7 +193,7 @@ export function Albums({ controller, bridge, route }: Props) {
                         onMore={(seriesId) => openSeriesSheet(seriesId, Number.NaN)}
                     />
                 </div>
-                <div id="series-toolbar-mount"><FilterToolbar {...toolbarOf(controller, state, route)} /></div>
+                <div id="series-toolbar-mount"><FilterToolbar {...toolbarOf(controller, state, route, foldAll)} /></div>
             </header>
             <div id="series-pager-top-mount"><Pager {...pagerProps} place="top" /></div>
             <div id="series-grid-mount" className={waiting ? 'relative' : undefined} style={waiting ? { visibility: 'hidden' } : undefined}>
@@ -197,6 +208,7 @@ export function Albums({ controller, bridge, route }: Props) {
                         isLoading={bridge.isLoading}
                         seriesStates={controller.getSeriesStates()}
                         expandedSeriesIds={bridge.expansion.list()}
+                        isFolded={folding.isFolded}
                         phone={phone}
                         act={act}
                         actions={{
@@ -208,7 +220,8 @@ export function Albums({ controller, bridge, route }: Props) {
                             },
                             edit: (seriesId) => windows.openEdit(seriesId),
                             remove: (seriesId) => { void windows.openDelete(seriesId) },
-                            more: openSeriesSheet
+                            more: openSeriesSheet,
+                            fold: folding.toggle
                         }}
                     />
                 </div>

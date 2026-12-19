@@ -61,42 +61,50 @@ describe('the inventory screen (F71)', () => {
         document.body.innerHTML = ''
     })
 
-    it('the header shows "N albums" and the three counts, each with its name', async () => {
+    // F114 (REQ-07): on the computer the counts are one segmented control, «All · Owned · Not Owned · Wishlist», each with its number
+    const segments = () => [...document.querySelectorAll('[data-status-count]')]
+    const said = () => segments().map(segment => [segment.dataset.statusCount, segment.firstChild.textContent, segment.querySelector('.seg-control__count').textContent])
+
+    it('the header shows "N albums" and the counts, each with its name', async () => {
         const stats = document.querySelector('.stats-row')
 
         expect(text(stats)).toContain('4 albums')
-        expect([...stats.querySelectorAll('[data-status-count]')].map(text)).toEqual(['✓ 1 Owned', '2 Not Owned', '♡ 1 Wishlist'])
+        expect(said()).toEqual([['all', 'All', '4'], ['owned', 'Owned', '1'], ['not-owned', 'Not Owned', '2'], ['wishlist', 'Wishlist', '1']])
     })
 
-    it('the counts are the status filter: real buttons, none pressed at first, and no status selector in the filters row (F75, REQ-02)', async () => {
-        const counts = [...document.querySelectorAll('[data-status-count]')]
-
-        expect(counts.map(count => count.tagName)).toEqual(['BUTTON', 'BUTTON', 'BUTTON'])
-        expect(counts.map(count => count.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'false'])
-        expect(counts.every(count => count.getAttribute('type') === 'button' && count.title === 'Show only these albums; press again to show all')).toBe(true)
+    it('the counts are the status filter: real buttons, «All» pressed at first, and no status selector in the filters row (F75, REQ-02)', async () => {
+        expect(segments().map(count => count.tagName)).toEqual(['BUTTON', 'BUTTON', 'BUTTON', 'BUTTON'])
+        expect(segments().map(count => count.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false', 'false'])
+        expect(segments().slice(1).every(count => count.getAttribute('type') === 'button' && count.title === 'Show only these albums; press again to show all')).toBe(true)
+        expect(document.querySelector('.inventory-status-seg').getAttribute('role')).toBe('group')
         expect(document.getElementById('ownershipFilter')).toBe(null)
     })
 
-    it('pressing "Not Owned" shows those items, says it is pressed, and keeps the three counts; pressing it again shows all', async () => {
-        const pressNotOwned = () => press(document.querySelector('[data-status-count="not-owned"]'))
+    it('pressing "Not Owned" shows those items, says it is pressed, and keeps the counts; pressing it again, or «All», shows all', async () => {
+        const pressOn = (status) => press(document.querySelector(`[data-status-count="${status}"]`))
         const shown = () => [...document.querySelectorAll('.inventory-card-wrapper')].map(card => card.dataset.albumId).sort()
-        await pressNotOwned()
+        await pressOn('not-owned')
 
         expect(shown()).toEqual(['inv-ten', 'inv-vs'])
-        expect([...document.querySelectorAll('[data-status-count]')].map(count => count.getAttribute('aria-pressed'))).toEqual(['false', 'true', 'false'])
+        expect(segments().map(count => count.getAttribute('aria-pressed'))).toEqual(['false', 'false', 'true', 'false'])
         expect(text(document.querySelector('.stats-row'))).toContain('2 albums')
-        expect([...document.querySelectorAll('[data-status-count]')].map(text)).toEqual(['✓ 1 Owned', '2 Not Owned', '♡ 1 Wishlist'])
+        expect(said().map(([, , count]) => count)).toEqual(['4', '1', '2', '1'])
 
-        await pressNotOwned()
+        await pressOn('not-owned')
         expect(shown()).toEqual(['inv-core', 'inv-purple', 'inv-ten', 'inv-vs'])
         expect(document.querySelector('[data-status-count="not-owned"]').getAttribute('aria-pressed')).toBe('false')
+
+        await pressOn('wishlist')
+        await pressOn('all')
+        expect(shown()).toEqual(['inv-core', 'inv-purple', 'inv-ten', 'inv-vs'])
+        expect(document.querySelector('[data-status-count="all"]').getAttribute('aria-pressed')).toBe('true')
     })
 
     it('the filter works with the search: "stone" and Wishlist is one album', async () => {
         await run(() => view.controller.handleFilterChange('search', 'stone'))
         await run(() => view.controller.handleFilterChange('ownership', 'wishlist'))
         expect([...document.querySelectorAll('.inventory-card-wrapper')].map(card => card.dataset.albumId)).toEqual(['inv-purple'])
-        expect([...document.querySelectorAll('[data-status-count]')].map(text)).toEqual(['✓ 1 Owned', '0 Not Owned', '♡ 1 Wishlist'])
+        expect(said().map(([, , count]) => count)).toEqual(['2', '1', '0', '1'])
     })
 
     describe('the screen that was left (F73, UAT-215)', () => {

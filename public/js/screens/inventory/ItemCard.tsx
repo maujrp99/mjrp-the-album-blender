@@ -105,7 +105,7 @@ export function ItemCard({ item, value, money, actions }: { item: InventoryItem;
                                 {/* the icon «Eye» does not exist in the site's icons: the hand-made button was drawn without one, and so is this */}
                                 <button type="button" className={`${ACTION_BUTTON} view-album-btn`} title={t('inventory.card.view')} data-action="view-modal" data-id={id}><Icon name="Eye" className="w-4 h-4" /></button>
                                 <button type="button" className={`${ACTION_BUTTON} edit-album-btn text-blue-400`} title={t('inventory.card.edit')} data-action="edit-modal" data-id={id} onClick={stop(actions.onEdit)}><Icon name="Edit" className="w-4 h-4" /></button>
-                                <button type="button" className={`${ACTION_BUTTON} delete-album-btn text-red-400`} title={t('inventory.card.delete')} data-action="delete-modal" data-id={id} onClick={stop(actions.onDelete)}><Icon name="Trash2" className="w-4 h-4" /></button>
+                                <button type="button" className={`${ACTION_BUTTON} delete-album-btn btn-trash`} title={t('inventory.card.delete')} data-action="delete-modal" data-id={id} onClick={stop(actions.onDelete)}><Icon name="Trash2" className="w-4 h-4" /></button>
                             </div>
                         </div>
                         <CardValue item={item} value={value || NOT_KNOWN} money={money} />

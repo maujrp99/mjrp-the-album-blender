@@ -39,19 +39,19 @@ describe('filter_used on the saved playlists', () => {
             store.setSeries([entry('sA', 'Plant', Status.READY, [{ id: 'p', name: 'P', batchName: 'My secret batch', savedAt: '2026-11-01T10:00:00Z', tracks: [] }])])
             store.flush()
         })
-        const choose = (selector: string, value: string) => rendered.act(() => {
-            const field = rendered.app.querySelector<HTMLSelectElement>(selector)!
-            field.value = value
-            field.dispatchEvent(new Event('change', { bubbles: true }))
-        })
+        // F114: a filter is a press on its value in the panel of the funnel
+        const choose = async (group: string, value: string) => {
+            if (!rendered.app.querySelector('#filtersPanel')) await rendered.act(() => { rendered.app.querySelector<HTMLElement>('#filtersButton')!.click() })
+            await rendered.act(() => { rendered.app.querySelector<HTMLElement>(`#filtersPanel [data-filter-group="${group}"][data-value="${value}"]`)!.click() })
+        }
         const type = (value: string) => rendered.act(() => {
             const field = rendered.app.querySelector<HTMLInputElement>('#genericSearch')!
             field.value = value
             field.dispatchEvent(new Event('input', { bubbles: true }))
         })
 
-        await choose('#filter-series', 'sA')
-        await choose('#filter-batch', 'My secret batch')
+        await choose('series', 'sA')
+        await choose('batch', 'My secret batch')
         await type('o')
         await type('ok')
 

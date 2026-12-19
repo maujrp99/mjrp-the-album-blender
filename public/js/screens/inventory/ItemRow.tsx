@@ -108,7 +108,7 @@ export function ItemRow({ item, value, money, actions }: { item: InventoryItem; 
                         </div>
                         <div className="flex flex-wrap gap-2 justify-center md:justify-start">
                             <button type="button" className={`${ACTION_BUTTON} edit-album-btn`} data-action="edit-modal" data-id={id} onClick={stop(actions.onEdit)}><span><Icon name="Edit" className="w-3 h-3" /></span>{` ${t('inventory.card.edit')}`}</button>
-                            <button type="button" className={`${ACTION_BUTTON} delete-album-btn text-red-400`} data-action="delete-modal" data-id={id} onClick={stop(actions.onDelete)}><span><Icon name="Trash2" className="w-3 h-3" /></span>{` ${t('inventory.card.delete')}`}</button>
+                            <button type="button" className={`${ACTION_BUTTON} delete-album-btn btn-trash`} data-action="delete-modal" data-id={id} onClick={stop(actions.onDelete)}><span><Icon name="Trash2" className="w-3 h-3" /></span>{` ${t('inventory.card.delete')}`}</button>
                         </div>
                     </div>
                     <div className="flex-1 w-full min-w-0">

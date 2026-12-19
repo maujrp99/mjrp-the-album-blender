@@ -31,8 +31,6 @@ const ONE_SERIES = () => [{ id: 's1', name: 'My Series', createdAt: DAY(1), albu
 describe('the albums screen gives its pieces what the state says', () => {
     let controller: InstanceType<typeof SeriesController>
     let view: ReturnType<typeof albumsView>
-    const options = (selector: string) => [...document.querySelectorAll<HTMLOptionElement>(`${selector} option`)].map(option => ({ value: option.value, label: option.textContent!.trim() }))
-    const select = (id: string) => document.querySelector<HTMLSelectElement>(`#${id}`)!
 
     const open = async (state: { address?: string; params?: Record<string, string>; storage?: Record<string, string>; series?: () => unknown[] } = {}) => {
         asPhone(false)
@@ -107,32 +105,48 @@ describe('the albums screen gives its pieces what the state says', () => {
         })
     })
 
+    // F114: the bar is the Mauctus bar: the search folded in an icon, the funnel opening the order and one group of buttons per filter
     describe('the filter bar', () => {
-        it('offers the artists the series ask for and the series of the library, with their labels', async () => {
-            await open()
+        const funnel = async () => { await act(async () => { document.querySelector<HTMLButtonElement>('#filtersButton')!.click(); for (let i = 0; i < 5; i++) await tick() }) }
+        const choices = (group: string) => [...document.querySelectorAll<HTMLButtonElement>(`#filtersPanel [data-filter-group="${group}"]`)]
+            .map(button => ({ value: button.dataset.value, label: button.textContent!.trim(), on: button.getAttribute('aria-pressed') === 'true' }))
+        const press = async (selector: string) => { await act(async () => { document.querySelector<HTMLButtonElement>(`#filtersPanel ${selector}`)!.click(); for (let i = 0; i < 5; i++) await tick() }) }
 
-            expect(options('#filter-artist').slice(1)).toEqual([{ value: 'Artist A', label: 'Artist A' }])
-            expect(options('#filter-artist')[0]).toEqual({ value: 'all', label: 'All Artists' })
-            expect(options('#filter-series')[0]).toEqual({ value: 'all', label: 'All Series' })
-            expect(options('#filter-series').slice(1)).toEqual([{ value: 's1', label: 'My Series' }])
-            expect(select('filter-series').value).toBe('all')
-            expect(select('filter-artist').value).toBe('all')
+        it('offers the artists the series ask for and the series of the library, with their labels, none chosen', async () => {
+            await open()
+            await funnel()
+
+            expect(choices('artist')).toEqual([{ value: 'Artist A', label: 'Artist A', on: false }])
+            expect(choices('series')).toEqual([{ value: 's1', label: 'My Series', on: false }])
+            expect(document.querySelector('#filtersButton .icon-button__count')).toBeNull()
+        })
+
+        it('lists the series in alphabetical order, whatever order the screen shows them in', async () => {
+            await open({ series: () => [
+                { id: 's1', name: 'rock nacional', createdAt: DAY(1), albumQueries: [{ artist: 'Artist A', title: 'Album One' }] },
+                { id: 's2', name: 'Zeppelin', createdAt: DAY(2), albumQueries: [{ artist: 'Artist B', title: 'Album Two' }] },
+                { id: 's3', name: 'Álbuns de 1970', createdAt: DAY(3), albumQueries: [{ artist: 'Artist C', title: 'Album Three' }] },
+                { id: 's4', name: 'Best of', createdAt: DAY(4), albumQueries: [{ artist: 'Artist D', title: 'Album Four' }] }
+            ] })
+            await funnel()
+
+            expect(choices('series').map(option => option.label)).toEqual(['Álbuns de 1970', 'Best of', 'rock nacional', 'Zeppelin'])
         })
 
         it('offers the decades, the sources and the orders, none chosen at first', async () => {
             await open()
+            await funnel()
 
-            expect(options('#filter-year').map(option => option.label)).toContain('1970s')
-            expect(options('#filter-year').map(option => option.label)).toContain('2000s+')
-            expect(select('filter-year').value).toBe('all')
-            expect(options('#filter-source').map(option => option.value)).toEqual(expect.arrayContaining(['all', 'user', 'pending', 'acclaim', 'popularity', 'ai']))
-            expect(select('filter-source').value).toBe('all')
-            expect(options('#genericSort').map(option => option.label)).toEqual(['# of Albums (↑)', '# of Albums (↓)', 'Name (A-Z)', 'Name (Z-A)', 'Newest', 'Oldest'])
+            expect(choices('year').map(option => option.label)).toEqual(expect.arrayContaining(['1970s', '2000s+']))
+            expect(choices('source').map(option => option.value)).toEqual(['user', 'pending', 'acclaim', 'popularity', 'ai'])
+            expect([...choices('year'), ...choices('source')].some(option => option.on)).toBe(false)
+            expect([...document.querySelectorAll('#filtersPanel [data-sort]')].map(button => button.textContent!.trim())).toEqual(['# of Albums (↑)', '# of Albums (↓)', 'Name (A-Z)', 'Name (Z-A)', 'Newest', 'Oldest'])
         })
 
-        it('on the page of one series, the list of series stands on that series', async () => {
+        it('on the page of one series, the group of series stands on that series', async () => {
             await open({ address: '/albums/s1', params: { seriesId: 's1' } })
-            expect(select('filter-series').value).toBe('s1')
+            await funnel()
+            expect(choices('series')).toEqual([{ value: 's1', label: 'My Series', on: true }])
         })
 
         it('tells the controller what the person types, filters and sorts', async () => {
@@ -142,21 +156,23 @@ describe('the albums screen gives its pieces what the state says', () => {
             const sort = vi.spyOn(controller, 'handleSort')
 
             await change(document.querySelector('#genericSearch')!, 'one')
-            await change(select('filter-artist'), 'Artist A')
-            await change(select('genericSort'), 'alpha')
+            await funnel()
+            await press('[data-filter-group="artist"][data-value="Artist A"]')
+            await press('[data-sort="alpha"]')
 
             expect(search).toHaveBeenCalledWith('one')
             expect(filter).toHaveBeenCalledWith('artist', 'Artist A')
             expect(sort).toHaveBeenCalledWith('alpha')
         })
 
-        it('choosing a series in the list moves the scope; choosing all goes back', async () => {
+        it('pressing a series moves the scope; pressing it again goes back to all', async () => {
             await open()
             const scope = vi.spyOn(controller, 'loadScope')
+            await funnel()
 
-            await change(select('filter-series'), 's1')
+            await press('[data-filter-group="series"][data-value="s1"]')
             expect(scope).toHaveBeenLastCalledWith('SINGLE', 's1', false)
-            await change(select('filter-series'), 'all')
+            await press('[data-filter-group="series"][data-value="s1"]')
             expect(scope).toHaveBeenLastCalledWith('ALL', null, false)
         })
     })
@@ -166,6 +182,37 @@ describe('the albums screen gives its pieces what the state says', () => {
             await open()
             expect(document.querySelector('#series-grid-mount .all-series-container .series-group[data-series-id="s1"] .albums-grid')).not.toBeNull()
             expect(document.querySelector('.expanded-album-card')).toBeNull()
+        })
+
+        it('folds and opens all the series at once, and one series by its own chevron', async () => {
+            await open()
+            const all = () => document.querySelector<HTMLButtonElement>('#seriesFoldAll')!
+            const grid = () => document.querySelector('.series-group[data-series-id="s1"] .albums-grid')
+            const click = async (element: HTMLElement) => { await act(async () => { element.click(); for (let i = 0; i < 5; i++) await tick() }) }
+
+            // F114: an icon on the filter bar; its name (and tip) says what it does
+            expect(all().getAttribute('aria-label')).toBe('Collapse all')
+            expect(all().closest('.fbar')).not.toBeNull()
+            expect(grid()).not.toBeNull()
+
+            await click(all())
+            expect(grid()).toBeNull()
+            expect(document.querySelector('.series-group[data-series-id="s1"] .series-group-header__name')!.textContent).toBe('My Series')
+            expect(all().getAttribute('aria-label')).toBe('Expand all')
+
+            await click(document.querySelector<HTMLElement>('[data-action="fold-series"][data-series-id="s1"]')!)
+            expect(grid()).not.toBeNull()
+            expect(all().getAttribute('aria-label')).toBe('Collapse all')
+
+            await click(document.querySelector<HTMLElement>('[data-action="fold-series"][data-series-id="s1"]')!)
+            expect(all().getAttribute('aria-label')).toBe('Expand all')
+            await click(all())
+            expect(grid()).not.toBeNull()
+        })
+
+        it('has no «Collapse all» on the page of one series', async () => {
+            await open({ address: '/albums/s1', params: { seriesId: 's1' } })
+            expect(document.querySelector('#seriesFoldAll')).toBeNull()
         })
 
         it('is the list for the expanded view', async () => {
