@@ -97,6 +97,26 @@ export function canonLoading(html: string | null): string | null {
     return box.innerHTML
 }
 
+/**
+ * THE DECIDED DIFFERENCE of the series that fold (MJRP, 2026-12-19). The screen now has a «Collapse all / Expand all» button over the groups
+ * and a chevron in the header of each series, and the list of series in the filter goes in alphabetical order. The hand-made screen had
+ * neither: both pages are put in one form before they are compared (the new controls taken out, the series of the filter sorted the same
+ * way), and everything else of the page is compared to the letter. test/screens/albums/SeriesGroups.fold.test.tsx and
+ * Albums.toolbar.test.tsx prove the new controls and the order themselves.
+ */
+export function canonFold(html: string | null): string | null {
+    if (!html || !html.startsWith('<')) return html
+    const box = document.createElement('div')
+    box.innerHTML = html
+    box.querySelectorAll('.series-fold-all, [data-action="fold-series"]').forEach(element => element.remove())
+    box.querySelectorAll<HTMLSelectElement>('#filter-series, #sheetFilter_series').forEach(list => {
+        const [first, ...rest] = [...list.querySelectorAll('option')]
+        rest.sort((a, b) => a.textContent!.trim().localeCompare(b.textContent!.trim(), undefined, { sensitivity: 'base', numeric: true }))
+        list.replaceChildren(...[first, ...rest].filter(Boolean))
+    })
+    return box.innerHTML
+}
+
 /** Plays a scenario on the new screen and gives what it wrote down. */
 export async function play(scenario: Scenario): Promise<Record<string, string | null>> {
     const phone = asPhone(Boolean((scenario as { phone?: boolean }).phone))
@@ -165,7 +185,7 @@ describe('the albums screen in React draws what the hand-made one drew', () => {
             const snaps = await play(scenario)
             if (process.env.F83_DUMP) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/${key.replace(/\W+/g, '_')}.json`, JSON.stringify(snaps))
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
-            const same = LOADING_SCENARIOS.has(key) ? (page: string | null) => canonLoading(sameNote(page)) : sameNote
+            const same = LOADING_SCENARIOS.has(key) ? (page: string | null) => canonFold(canonLoading(sameNote(page))) : (page: string | null) => canonFold(sameNote(page))
             for (const [label, page] of Object.entries(snaps)) {
                 expect(same(page), `${key} · ${label}`).toBe(same(captured[key][label]))
             }

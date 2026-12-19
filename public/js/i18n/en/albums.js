@@ -16,6 +16,10 @@ export const albums = {
     'albums.series.more': 'Actions for the series {name}',
     'albums.series.edit': 'Edit Series',
     'albums.series.delete': 'Delete Series',
+    'albums.series.collapse': 'Collapse {name}',
+    'albums.series.expand': 'Expand {name}',
+    'albums.series.collapseAll': 'Collapse all',
+    'albums.series.expandAll': 'Expand all',
 
     'albums.empty.title': 'No albums in library',
     'albums.empty.about': 'Create a series from the home page to get started',
