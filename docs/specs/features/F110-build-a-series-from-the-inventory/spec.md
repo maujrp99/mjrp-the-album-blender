@@ -6,6 +6,7 @@ complexity: 2
 criticality: 1
 imports: ["[[S-84-build-a-series-from-albums-of-my-inventory]]"]
 planned_for: "[[ROADMAP#^REL-41]]"
+accepted_in: "MJRP na prévia, 2026-12-19 18:31"
 ---
 # Feature F110: Montar uma série a partir do Inventário
 **Approved**: not a gate (via rápida; o MJRP julga)
@@ -27,12 +28,14 @@ O MJRP, em 2026-12-19: «Vamos fazer uma nova feature proveniente da tela de inv
   verified_by:: `test/models/inventorySeries.test.js`, `test/screens/start/Start.fromInventory.test.js`, `reports/evidence/F110/build-series-run.txt`
 
 ## Observable States
+`docs/specs/behavior.md` `^inventory-build-series`; `docs/specs/info-arch.md` `^live-inventory-build-series`.
+
 - Escolha desligada: o Inventário de sempre (a única diferença é o botão «Montar série»).
 - Escolha ligada, nada escolhido: barra «Toque nos álbuns da série», «Montar série» desligado.
 - Escolha ligada, N escolhidos: anel laranja e o número do lugar em cada escolhido; barra «N álbuns escolhidos».
 - Depois de «Montar série»: a tela Criar com os álbuns na doca (no celular, a doca já aberta).
 
-**Prototype**: none — via rápida; as capturas da prova no navegador estão em `reports/evidence/F110/`. O MJRP julga a tela.
+**Prototype**: none — via rápida; as capturas da prova no navegador estão em `reports/evidence/F110/`. O MJRP aprovou a tela na prévia em 2026-12-19.
 
 ## Success Criteria
 - Com 2 álbuns escolhidos (Vitalogy e depois Ten), a doca do Criar mostra Vitalogy, Ten e o nome «Seleção de Pearl Jam»; «Criar série» grava uma série com as duas consultas nessa ordem.

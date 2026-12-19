@@ -7,7 +7,7 @@
 ## Verification
 - [x] TASK-03 lint e tipos (0 erros), a suíte inteira (501 arquivos, 6917 testes, verde) e o peso (`node scripts/publication-budget.mjs`: main +176 B, depois da primeira tela +1.701 B sobre a `main` medida no mesmo contêiner; tetos com a nota `//f110` em `scripts/bundle-budget.json`) · implements:: REQ-01, REQ-02
 - [x] TASK-04 prova no navegador real, site construído, Chromium 1280 e 390 · implements:: REQ-01, REQ-02 · `reports/evidence/F110/build-series-run.txt` (17 de 17) e as capturas
-- [ ] TASK-05 conferir no Mac o peso (`node scripts/publication-budget.mjs`) e a prova com WebKit · implements:: REQ-01, REQ-02 · waiting:: human — o contêiner da nuvem mede a `main` mais alta que o Mac e não tem WebKit
+- [x] TASK-05 conferir no Mac o peso · implements:: REQ-01, REQ-02 · o `deploy-preview.sh --branch claude/project-thread-a89cl9` rodou no Mac do MJRP em 2026-12-19 (lint, testes, build e o teto de peso verdes) e publicou a prévia `staging` duas vezes (b7cc022 e 1860628) · a prova com WebKit fica para o fecho, no Mac (`ENGINES=chromium,webkit`)
 
 ## Documentation
-- [ ] TASK-06 o passo retroativo da via rápida · implements:: REQ-01, REQ-02 · a tela do Inventário com a escolha em `docs/specs/info-arch.md` e os estados em `docs/specs/behavior.md`, depois do OK do MJRP na tela · waiting:: human
+- [x] TASK-06 o passo retroativo da via rápida · implements:: REQ-01, REQ-02 · o MJRP aprovou a tela na prévia em 2026-12-19 18:31 («a feature de montar série está funcional e aprovada»), depois de pedir «Montar série» em primeiro no «⋯» e o nome novo da ação antiga · `docs/specs/info-arch.md` `^live-inventory-build-series` e `docs/specs/behavior.md` `^inventory-build-series`
