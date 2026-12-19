@@ -129,6 +129,10 @@ serves:: [[ROADMAP#^OUT-03]] ^EP-01
 
 ![[S-76-move-between-screens-smoothly]]
 
+![[S-86-fold-the-series-and-find-a-series-in-the-filter]]
+
+![[S-87-filter-and-fold-the-lists-the-mauctus-way]]
+
 
 
 

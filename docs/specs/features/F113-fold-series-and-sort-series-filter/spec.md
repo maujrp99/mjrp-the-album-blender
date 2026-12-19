@@ -8,7 +8,7 @@ imports: ["[[S-86-fold-the-series-and-find-a-series-in-the-filter]]"]
 planned_for: "[[ROADMAP#^REL-41]]"
 ---
 # Feature F113: Recolher as séries e o filtro de séries em ordem alfabética
-**Approved**: pendente. Via rápida: o MJRP julga olhando a tela (PR 7).
+**Approved**: absorvida pela F114 (MJRP, 2026-12-19 19:11, «se vamos mexer nos filtros pq vem antes e nao pode ser absorvida»): os requisitos abaixo são o REQ-08 e o REQ-09 da F114, que fecha esta junto; o PR 7 foi fechado sem merge. O «Recolher todas» saiu de cima dos grupos para um ícone da barra de filtros Mauctus.
 
 ## Summary
 **A feature:** Na tela de séries de álbuns (`/albums`, todas as séries), um botão «Recolher todas / Expandir todas» sobre os grupos e uma seta no cabeçalho de cada série, que recolhe ou abre só ela. A lista do filtro «Todas as séries» passa a vir em ordem alfabética.
