@@ -31,6 +31,7 @@ Hoje o item do inventário não guarda gênero (`shared/data/InventoryRepository
 - A série criada de um gênero é uma série de álbuns comum: os álbuns da seção vão para a doca da tela Criar pelo mesmo caminho de «Montar série» (F110, montar uma série a partir do Inventário, PR 5 em aberto), com o gênero como nome sugerido. Depende da F110 entrar na `main` antes. `/genres` deixa de ser «em breve» e leva ao inventário agrupado por gênero.
 - Um item de dois gêneros aparece nas duas seções; a seção soma o valor dele nas duas (o total geral do cabeçalho não muda).
 - Ordem das seções: a maior primeiro; empate, a ordem alfabética. «No genre yet» por último.
+- Encaixe na tela nova do Acervo (ramo claude/project-thread-6008rh, aprovado pelo MJRP em 2026-12-19, protótipo https://claude.ai/artifact/REyz4bVFW5uPzrdNZgif5t): o filtro «Genre» entra como mais uma seção do painel do botão de funil, e «Group by genre» entra como terceira vista, ao lado de grade e lista, com as seções que recolhem que aquele ramo traz. A F111 depende desse ramo entrar na `main` antes da parte da tela.
 - O estilo aparece na janela do item e como etiqueta no cartão; subagrupar por estilo fica para depois.
 
 ## Requirements
@@ -42,9 +43,9 @@ Hoje o item do inventário não guarda gênero (`shared/data/InventoryRepository
   verified_by:: `test/controllers/InventoryGenres.test.js`
 - [REQ-04] A janela do item mostra gêneros e estilos com a origem; a pessoa escreve os seus (gravados com origem `you`, nunca trocados por leitura) ou volta ao lido. · fixes S-85
   verified_by:: `test/ui/inventoryItem/GenreSection.test.tsx`
-- [REQ-05] O filtro «Genre» (computador e celular) soma-se a busca, formato e status; lista os gêneros presentes, com a contagem; «All genres» desfaz. · fixes S-85
+- [REQ-05] O filtro «Genre», uma seção do painel do funil (computador e celular), soma-se a busca, formato e status; lista os gêneros presentes, com a contagem; «All genres» desfaz. · fixes S-85
   verified_by:: `test/models/inventoryFilter.genre.test.js`, `test/screens/inventory/Filters.genre.test.tsx`
-- [REQ-06] «Group by genre» mostra o inventário em seções por gênero, cada uma com nome, contagem e valor estimado; vale na grade, na lista e no celular; a escolha fica guardada como a da vista. · fixes S-85
+- [REQ-06] «Group by genre» é a terceira vista, ao lado de grade e lista: o inventário em seções por gênero que recolhem, cada uma com nome, contagem e valor estimado; vale no computador e no celular; a escolha fica guardada como a da vista. · fixes S-85
   verified_by:: `test/models/inventoryGroups.test.js`, `test/screens/inventory/GroupedByGenre.test.tsx`
 - [REQ-07] Cada seção tem «Create a series»: leva os álbuns da seção que a pessoa tem (e os da lista de desejos, se ela marcar) para a doca da tela Criar, com o gênero como nome sugerido, pelo caminho da F110. `/genres` e a opção «Genres» de «Blend your Music by» levam ao inventário agrupado por gênero. · fixes S-85
   verified_by:: `test/screens/inventory/SeriesFromGenre.test.tsx`, `test/router.links.test.js`

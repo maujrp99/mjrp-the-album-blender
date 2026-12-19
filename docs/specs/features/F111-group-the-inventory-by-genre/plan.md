@@ -33,6 +33,8 @@ Via padrão: muda dado, servidor e tela. Reaproveita o caminho do valor do CD (F
 - A F110 (montar uma série a partir do Inventário, PR 5) na `main`, para o REQ-07.
 - O token do Discogs e o interruptor da F75; a chave do MusicKit no servidor (F82).
 
+- O ramo dos filtros e ícones Mauctus (claude/project-thread-6008rh) na `main`, para o funil e as seções que recolhem (REQ-05, REQ-06).
+
 ## Documents Consulted
 - `docs/specs/features/F75-cd-prices-and-where-to-buy/` (a fonte do Discogs e o padrão da corrida)
 - `server/lib/valueSources/discogsSource.js`, `server/lib/appleMusic/catalogClient.js`, `shared/data/InventoryRepository.js`
