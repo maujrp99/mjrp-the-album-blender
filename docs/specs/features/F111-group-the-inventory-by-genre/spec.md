@@ -1,13 +1,12 @@
 ---
-status: Draft
+status: In Progress
 lane: standard
 solution_type: feature
-needs_human: "aprovar spec, plano e tarefas; escolher se o protótipo da tela vem antes do código (recomendado) ou se a tela é julgada no navegador depois"
 imports: ["[[S-85-group-my-inventory-by-genre]]"]
 planned_for: "[[ROADMAP#^REL-40]]"
 ---
 # Feature F111: Agrupar o inventário por gênero
-**Approved**: pendente (o MJRP escolheu a fonte em 2026-12-19 21:24; spec, plano e tarefas esperam o OK dele)
+**Approved**: MJRP, 2026-12-19 22:12 («podemos implementar tudo agora?»: spec, plano e tarefas aprovados; a tela julgada no navegador, sem protótipo antes)
 
 ## Summary
 **A feature:** Cada item do inventário passa a ter gêneros e estilos, lidos do Discogs (o Apple Music quando o Discogs não acha) e corrigíveis à mão. A tela ganha um filtro «Genre» e a vista «Group by genre», com contagem e valor por gênero, e cada gênero cria uma série com os seus álbuns.
@@ -47,7 +46,7 @@ Hoje o item do inventário não guarda gênero (`shared/data/InventoryRepository
   verified_by:: `test/models/inventoryFilter.genre.test.js`, `test/screens/inventory/Filters.genre.test.tsx`
 - [REQ-06] «Group by genre» é a terceira vista, ao lado de grade e lista: o inventário em seções por gênero que recolhem, cada uma com nome, contagem e valor estimado; vale no computador e no celular; a escolha fica guardada como a da vista. · fixes S-85
   verified_by:: `test/models/inventoryGroups.test.js`, `test/screens/inventory/GroupedByGenre.test.tsx`
-- [REQ-07] Cada seção tem «Create a series»: leva os álbuns da seção que a pessoa tem (e os da lista de desejos, se ela marcar) para a doca da tela Criar, com o gênero como nome sugerido, pelo caminho da F110. `/genres` e a opção «Genres» de «Blend your Music by» levam ao inventário agrupado por gênero. · fixes S-85
+- [REQ-07] Cada seção tem «Create a series»: leva os álbuns da seção que a pessoa tem (sem nenhum que ela tenha, todos os da seção) para a doca da tela Criar, com o gênero como nome sugerido, pelo caminho da F110. `/genres` leva ao inventário agrupado por gênero. · fixes S-85
   verified_by:: `test/screens/inventory/SeriesFromGenre.test.tsx`, `test/router.links.test.js`
 
 ## Observable States
@@ -68,3 +67,11 @@ Hoje o item do inventário não guarda gênero (`shared/data/InventoryRepository
 ## Out of Scope
 - Série de gênero com discos que a pessoa ainda não tem, puxados do catálogo: a F112 (S-50, montar uma série a partir de um gênero), no backlog.
 - Taxonomia própria escrita por IA; subagrupar por estilo; gênero por faixa.
+
+## Decisões do agente na implementação (revisáveis)
+
+- REQ-07: «Create a series» leva os álbuns que a pessoa tem; sem nenhum, leva todos os da seção (no lugar da marca «e os da lista de desejos»: uma marca a mais no cabeçalho, para um caso raro). A dica do botão diz qual dos dois vale.
+- A opção «Genres» de «Blend your Music by» continua «em breve»: ela é da mistura (F112), não do Acervo; `/genres` e o menu do celular já levam ao Acervo por gênero.
+- O app não manda o id de lançamento do Discogs: a busca vai por artista, título e ano (e o id do Apple Music quando o item tem). O nome do Discogs fica no servidor e nos textos; o app chama as fontes de `first`, `second` e `you`.
+- Com a F114 (PR 8), o gênero é um grupo do funil e «By genre» é a terceira vista, ao lado de grade e lista (o `FilterToolbar` ganhou `moreViews` e `onView`); «Collapse all» recolhe os gêneros como recolhe as situações.
+- Os textos de gênero ficam num dicionário próprio, carregado com a tela (`i18n/genreTexts.js`), para não pesar no script principal.

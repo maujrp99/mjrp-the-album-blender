@@ -4,6 +4,15 @@
 
 
 
+## [2026-12-19 23:40] decision — F111: o Acervo agrupado por gênero, implementado
+Branch: claude/project-thread-2087vw
+
+- MJRP (21:24): a fonte é Discogs (gênero e estilo), Apple Music quando o Discogs não acha, e a correção dele por cima, nunca sobrescrita. (21:25) o gênero no Acervo é o embrião da Série por gênero; F112 vai para o backlog (S-50, com release v5.0). (22:12) «podemos implementar tudo agora?»: spec, plano e tarefas aprovados, a tela julgada no navegador.
+- Juntado com a F110 (PR 5) e a F114 (PR 8): o gênero é grupo do funil e «By genre» a terceira vista; o `FilterToolbar` ganhou `moreViews` e `onView`.
+- A prova no navegador achou um defeito que os testes de unidade não viam: o app lia a resposta do servidor como `{ ok, outcome }`, mas o leitor único dá `{ kind, data }`; os gêneros lidos não eram gravados. Corrigido, com um teste que passa pelo leitor real. 21 de 21 no Chromium (`reports/evidence/F111/genre-run.txt`).
+- Peso: script principal +368 B, depois da 1ª tela +6.279 B (medidos na nuvem contra a F110); tetos de `scripts/bundle-budget.json` pela regra. Medir no Mac antes do merge.
+- [revisável] decidido pelo agente: ver § Decisões do agente na spec da F111.
+
 ## [2026-12-19 19:38] decision — F114: a barra de filtros e os ícones Mauctus nas telas Playlists, Album Series e Acervo; a F113 absorvida
 Branch: claude/project-thread-6008rh
 
