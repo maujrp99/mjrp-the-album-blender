@@ -4,6 +4,13 @@
 
 
 
+## [2026-12-19 20:05] decision — F114: buscar um álbum pelo nome, com o seletor «Artista | Álbum»
+Branch: claude/project-thread-f7tjv5
+
+- MJRP (2026-12-19 19:27): «como podemos permitir que no create vc possa colocar o nome de um album tb?». Propostas três opções (campo único com busca dupla, seletor Artista | Álbum, o mínimo «Artista - Álbum»); às 19:31 ele escolheu o seletor. Trilha padrão: protótipo primeiro (`design/proposals/f114-search-by-album/prototype-v1.html`).
+- MJRP (2026-12-19 19:50), sobre o protótipo: «aprovado para implementar» — com os dois pontos propostos: sem fichas de tipo no lado Álbum e o seletor também na edição de série.
+- [revisável] decidido pelo agente: `complexity: 2`, `criticality: 1` (a criticidade é do MJRP); S-87 nova em EP-01, REL-41; o lado lembrado vale para as duas telas; o lado Álbum usa a busca do catálogo da Apple (até 25 álbuns), sem a lista da IA.
+
 ## [2026-12-13 11:12] session — fecho do orquestrador: as 13 issues das 27 features consertadas, mescladas e publicadas
 Branch: main
 Session: [The ALBUM BLENDER] Orchestrator (fork)
