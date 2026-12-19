@@ -1,0 +1,69 @@
+---
+status: Draft
+lane: standard
+solution_type: feature
+needs_human: "aprovar spec, plano e tarefas; escolher se o protótipo da tela vem antes do código (recomendado) ou se a tela é julgada no navegador depois"
+imports: ["[[S-85-group-my-inventory-by-genre]]"]
+planned_for: "[[ROADMAP#^REL-40]]"
+---
+# Feature F111: Agrupar o inventário por gênero
+**Approved**: pendente (o MJRP escolheu a fonte em 2026-12-19 21:24; spec, plano e tarefas esperam o OK dele)
+
+## Summary
+**A feature:** Cada item do inventário passa a ter gêneros e estilos, lidos do Discogs (o Apple Music quando o Discogs não acha) e corrigíveis à mão. A tela ganha um filtro «Genre» e a vista «Group by genre», com contagem e valor por gênero, e cada gênero cria uma série com os seus álbuns.
+
+**Por quê:** Pergunta do MJRP de 2026-12-19 21:20: «como a gente poderia ter o acervo categorizado e agrupado por gênero?». E, às 21:25: «isso, já poderia ser o embrião de criar Series por gênero que hoje está "em breve" ?».
+
+**Como saber que funcionou:** Ele toca «Read genres», o inventário inteiro ganha gênero sem travar a tela, liga «Group by genre», vê as seções com contagem e valor, e cria uma série a partir de um gênero.
+
+## Problem Statement
+Hoje o item do inventário não guarda gênero (`shared/data/InventoryRepository.js`, `_itemFor`). O Apple Music manda `genreNames` na busca, mas o modelo do álbum (`public/js/models/Album.js`) não guarda o `raw`, e o gênero se perde depois de decidir se o álbum é eletrônico (`public/js/models/albumType.js`).
+
+**Fontes, analisadas em 2026-12-19** (`/mnt/project-files/acervo-genero/opcoes-genero-acervo.md`, pasta do projeto no Claude):
+- Discogs: dois níveis, cerca de 15 gêneros (Rock, Jazz, Electronic, Latin…) e centenas de estilos (Prog Rock, Shoegaze, MPB, Bossa Nova). O servidor já fala com o Discogs para o valor do CD (F75): token, fila de um pedido por segundo e a regra de identidade do álbum.
+- Apple Music: um gênero principal por álbum, grosso («Rock», «Alternative»), sempre acompanhado de «Music».
+- Spotify: descartado (o gênero do álbum volta vazio; o do artista vem sendo removido desde janeiro de 2026).
+
+**Decisão do MJRP em 2026-12-19 21:24:** Discogs primeiro, Apple Music quando o Discogs não achar, correção manual por cima.
+
+**Decidido pelo agente — revisável:**
+- Gênero é dado de catálogo, não preço: fica guardado no item, sem os limites de seis horas do valor do Discogs. A confirmar nos termos da API do Discogs na TASK-01 (pela leitura do agente, só preço de mercado, imagens e dados de usuário são restritos; o resto do banco do Discogs é CC0).
+- A série criada de um gênero é uma série de álbuns comum: os álbuns da seção vão para a doca da tela Criar pelo mesmo caminho de «Montar série» (F110, montar uma série a partir do Inventário, PR 5 em aberto), com o gênero como nome sugerido. Depende da F110 entrar na `main` antes. `/genres` deixa de ser «em breve» e leva ao inventário agrupado por gênero.
+- Um item de dois gêneros aparece nas duas seções; a seção soma o valor dele nas duas (o total geral do cabeçalho não muda).
+- Ordem das seções: a maior primeiro; empate, a ordem alfabética. «No genre yet» por último.
+- O estilo aparece na janela do item e como etiqueta no cartão; subagrupar por estilo fica para depois.
+
+## Requirements
+- [REQ-01] O item do inventário guarda `genres`, `styles` e `genreSource` (`discogs`, `apple` ou `you`); ao adicionar pela busca, guarda os gêneros do Apple Music que vieram com o álbum, sem «Music». · fixes S-85
+  verified_by:: `test/repositories/InventoryRepository.genre.test.js`, `test/models/inventoryGenre.test.js`
+- [REQ-02] O servidor responde os gêneros de um álbum (`POST /api/album-genres`): Discogs primeiro, pela mesma regra de identidade do valor; Apple Music quando o Discogs não acha ou está desligado; com a origem. · fixes S-85
+  verified_by:: `server/test/genreService.test.js`, `server/test/discogsParse.genre.test.js`
+- [REQ-03] «Read genres» lê, um álbum por vez, os itens sem gênero ou só com gênero do Apple Music, com «Reading genres… n of N» e «Stop», troca cada cartão no lugar, não para pela falha de um álbum e diz no fim quantos foram lidos e por que os outros não. Item com gênero escrito pela pessoa não é tocado. · fixes S-85
+  verified_by:: `test/controllers/InventoryGenres.test.js`
+- [REQ-04] A janela do item mostra gêneros e estilos com a origem; a pessoa escreve os seus (gravados com origem `you`, nunca trocados por leitura) ou volta ao lido. · fixes S-85
+  verified_by:: `test/ui/inventoryItem/GenreSection.test.tsx`
+- [REQ-05] O filtro «Genre» (computador e celular) soma-se a busca, formato e status; lista os gêneros presentes, com a contagem; «All genres» desfaz. · fixes S-85
+  verified_by:: `test/models/inventoryFilter.genre.test.js`, `test/screens/inventory/Filters.genre.test.tsx`
+- [REQ-06] «Group by genre» mostra o inventário em seções por gênero, cada uma com nome, contagem e valor estimado; vale na grade, na lista e no celular; a escolha fica guardada como a da vista. · fixes S-85
+  verified_by:: `test/models/inventoryGroups.test.js`, `test/screens/inventory/GroupedByGenre.test.tsx`
+- [REQ-07] Cada seção tem «Create a series»: leva os álbuns da seção que a pessoa tem (e os da lista de desejos, se ela marcar) para a doca da tela Criar, com o gênero como nome sugerido, pelo caminho da F110. `/genres` e a opção «Genres» de «Blend your Music by» levam ao inventário agrupado por gênero. · fixes S-85
+  verified_by:: `test/screens/inventory/SeriesFromGenre.test.tsx`, `test/router.links.test.js`
+
+## Observable States
+- Sem gênero ainda: o cartão não mostra etiqueta; o aviso «N albums have no genre yet» com «Read them now».
+- Lendo: «Reading genres… n of N» com «Stop»; cada cartão ganha a etiqueta no lugar.
+- Com gênero: etiqueta do gênero no cartão (e o estilo, quando há); a janela diz a origem.
+- Agrupado: seções por gênero com nome, contagem, valor e «Create a series»; «No genre yet» por último.
+- Discogs desligado: «Read genres» usa só o Apple Music; nada do Discogs aparece.
+
+## Success Criteria
+- O inventário inteiro do MJRP ganha gênero numa corrida de «Read genres», sem travar a tela.
+- Ele acha um disco pelo filtro de gênero e cria uma série de um gênero em poucos toques.
+
+## Open Questions
+- Protótipo da tela antes do código ou julgamento no navegador depois (TASK-00).
+- Mostrar o gênero do Discogs como vem (inglês) ou traduzir os ~15 gêneros no português.
+
+## Out of Scope
+- Série de gênero com discos que a pessoa ainda não tem, puxados do catálogo: a F112 (S-50, montar uma série a partir de um gênero), no backlog.
+- Taxonomia própria escrita por IA; subagrupar por estilo; gênero por faixa.
