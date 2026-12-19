@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-19 20:30] decision — F114: vários valores por grupo de filtro
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 20:08): «deixar marcar e desmacar vários» — desfaz a decisão revisável da entrada de 19:38 (um valor por grupo). REQ-10: a barra passa um valor como texto e dois ou mais como lista; os modelos de filtro aceitam os dois; cada valor é uma etiqueta. Em Album Series, uma série segue sendo a página dela; duas ou mais vão à página de todas com `filters.series`.
+
 ## [2026-12-19 19:38] decision — F114: a barra de filtros e os ícones Mauctus nas telas Playlists, Album Series e Acervo; a F113 absorvida
 Branch: claude/project-thread-6008rh
 

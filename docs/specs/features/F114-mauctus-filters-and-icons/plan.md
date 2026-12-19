@@ -3,7 +3,7 @@
 **Approved**: MJRP, 2026-12-19 19:02, com o protótipo v3.
 
 ## Architecture Approach
-Só a camada de tela (React) e os ícones (dados). Os controladores, stores e modelos de filtro não mudam: a barra recebe os mesmos `filterGroups` de um valor e chama o mesmo `onChange`.
+Só a camada de tela (React) e os ícones (dados). A barra recebe os mesmos `filterGroups`; desde o REQ-10 o valor de um grupo pode ser uma lista: a barra passa um valor como texto (como antes) e dois ou mais como lista, e os modelos de filtro (`models/seriesFilter.js`, `models/inventoryFilter.js`, `services/SavedPlaylistsFilterService.js`) aceitam os dois. Em Album Series, duas ou mais séries vão à página de todas com `filters.series`.
 
 ## Technical Design
 - `ui/FilterToolbar.tsx` reescrita: etiquetas, contagem, busca recolhida, `FilterPanel` (popover no computador; o mesmo conteúdo na folha do celular), botões de ícone (`IconButton`), e um espaço `extra` para os botões de cada tela.

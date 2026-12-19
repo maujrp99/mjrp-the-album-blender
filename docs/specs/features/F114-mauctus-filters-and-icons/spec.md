@@ -9,6 +9,7 @@ planned_for: "[[ROADMAP#^REL-41]]"
 ---
 # Feature F114: Os filtros e os ícones dos produtos Mauctus nas telas Playlists, Album Series e Acervo
 **Approved**: MJRP, 2026-12-19 19:02 («ok, aprovado, pode implementar pls»), sobre o protótipo v3 (https://claude.ai/artifact/REyz4bVFW5uPzrdNZgif5t).
+**Vários valores por grupo**: MJRP, 2026-12-19 20:08, «deixar marcar e desmacar vários» (REQ-10).
 **Absorve a F113** (recolher as séries e o filtro de séries em ordem alfabética, PR 7 fechado sem merge): MJRP, 2026-12-19 19:11, «se vamos mexer nos filtros pq vem antes e nao pode ser absorvida». Os requisitos dela são o REQ-08 e o REQ-09 abaixo; o código e os testes dela vêm neste ramo.
 
 ## Summary
@@ -29,6 +30,7 @@ Hoje cada filtro é um seletor nativo na barra (quatro em Album Series, dois em 
 - [REQ-05] Playlists: cada série recolhe pela seta do cabeçalho; «Recolher tudo» recolhe todas; a lixeira da série e do lote é neutra (o vermelho fica na confirmação) · fixes S-87 · verified_by:: `test/screens/saved-playlists/SavedPlaylists.fold.test.tsx`
 - [REQ-06] Album Series: o «Recolher todas» da F113 passa a ser o ícone da barra; editar e excluir a série são botões de ícone neutros · fixes S-87 · verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`, `test/screens/albums/SeriesGroups.fold.test.tsx`
 - [REQ-07] Acervo (computador): Tenho · Não tenho · Desejos viram um segmentado «Todos · Tenho · Não tenho · Desejos» com a contagem; Formato e Ordenar vão para o funil; a grade e a lista vêm em seções por situação (Tenho, Desejos, Não tenho), com a contagem, que recolhem pela seta e por «Recolher tudo»; «Montar série» fica com ícone e palavra; «Trazer ao acervo os álbuns das séries», «Atualizar notas» e «Atualizar valores» vão para «Mais ações» · fixes S-87 · verified_by:: `test/screens/inventory/Inventory.mauctusBar.test.tsx`
+- [REQ-10] Um grupo guarda vários valores: tocar um valor marca, tocar de novo desmarca, os outros ficam; passa o item que bate com qualquer um. Cada valor marcado é uma etiqueta com ✕ que tira só ele, e o funil conta os valores. Em Album Series, uma série marcada é a página dela (como antes); duas ou mais são a página de todas as séries mostrando só as marcadas · fixes S-87 · verified_by:: `test/ui/FilterToolbar.many.test.tsx`, `test/models/filtersMany.test.js`, `test/screens/albums/Albums.toolbar.test.tsx`
 - [REQ-08] (da F113, REQ-01) No painel de todas as séries, «Recolher todas» esconde os álbuns de todas as séries da página (o cabeçalho fica, com o nome, a contagem e as ações) e vira «Expandir todas»; a seta de cada série recolhe ou abre só ela; a página de uma série só não tem o ícone · fixes S-86 · verified_by:: `test/screens/albums/SeriesGroups.fold.test.tsx`, `test/screens/albums/Albums.toolbar.test.tsx`
 - [REQ-09] (da F113, REQ-02) A lista de séries do filtro (o painel do funil no computador e a folha do celular) vem em ordem alfabética, sem diferenciar acento e caixa · fixes S-86 · verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`
 
@@ -42,7 +44,6 @@ Hoje cada filtro é um seletor nativo na barra (quatro em Album Series, dois em 
 - Ele recolhe e abre tudo nas três telas.
 
 ## Out of Scope
-- Vários valores ligados no mesmo grupo (o protótipo mostrava): o filtro de série de Album Series carrega uma série só, e os controladores guardam um valor por filtro. Decidido pelo agente, revisável: um valor por grupo, trocar é tocar outro.
 - O filtro de Gênero e «Agrupar por gênero» do Acervo: entram com a F111.
 - O Acervo do celular (barra e folhas próprias): fica como está nesta entrega.
 - «Ver mais» depois de 10 séries em Playlists: fica para quando a tela tiver paginação.
