@@ -209,16 +209,17 @@ describe('text from outside is shown as text', () => {
         expect(host.querySelector('img').getAttribute('src')).toBe(QUOTED)
     })
 
-    it('filter list: an artist name with quotes is the value of its option', async () => {
+    it('filter list: an artist name with quotes is the value of its button in the filter panel', async () => {
         const name = 'The "Quoted" <b> & Sons'
         await drawReact(createElement(FilterToolbar, {
             searchQuery: '', onSearch: noop, sortOptions: [], currentSort: '', onSort: noop,
             filterGroups: [{ id: 'artist', label: 'All artists', value: 'all', onChange: noop, options: [{ value: name, label: name }] }]
         }))
 
-        const option = host.querySelectorAll('option')[1]
-        expect(option.value).toBe(name)
+        await act(async () => { host.querySelector('#filtersButton').click() })
+        const option = document.querySelector('[data-filter-group="artist"]:not([data-value="all"])')
+        expect(option.dataset.value).toBe(name)
         expect(option.textContent.trim()).toBe(name)
-        expect(host.querySelector('b')).toBeNull()
+        expect(document.querySelector('b')).toBeNull()
     })
 })
