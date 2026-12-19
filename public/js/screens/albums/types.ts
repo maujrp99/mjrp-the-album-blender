@@ -60,7 +60,7 @@ export interface ScreenState {
     currentScope: 'ALL' | 'SINGLE'
     targetSeriesId: string | null
     viewMode: string
-    filters: { artist?: string; year?: string; source?: string }
+    filters: { artist?: string | string[]; year?: string | string[]; source?: string | string[]; series?: string | string[] }
     searchQuery: string
     seriesSortMode: string
 }
@@ -81,7 +81,7 @@ export interface AlbumsController {
     requestLoad: (fresh?: boolean) => void
     handleSearch: (query: string) => void
     handleSort: (key: string) => void
-    handleFilterChange: (type: string, value: string) => void
+    handleFilterChange: (type: string, value: string | string[]) => void
     handleViewModeChange: (mode: string) => void
     handlePage: (page: number) => void
     handlePageSize: (size: number) => void

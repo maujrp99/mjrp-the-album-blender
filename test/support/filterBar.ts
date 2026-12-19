@@ -6,7 +6,7 @@
  * a row of lists (`<select>`). The proofs written before F114 keep asking for those lists, so:
  *
  * - `chooseOnBar` plays the old step on the new bar: «choose X in the list of artists» is «open the funnel, press X in the group of
- *   artists, close it» (on the phone, in the sheet); «choose all» is a press on the value chosen, which turns the group off;
+ *   artists, close it» (on the phone, in the sheet); «choose all» lets go every value marked; choosing a value lets go the others first (the old list held one);
  * - `canonBar` puts both pages in one form before they are compared: the bar itself (`.filters-section`), the body of the sheet of the
  *   filters and the fold-all icon are taken out of both; everything else of the page is compared to the letter;
  * - `canonFocus` says «the filter bar» for a focus on any control of either bar.
@@ -39,18 +39,34 @@ export function groupOfList(selector: string): string | null {
 /** A value as it goes between the quotes of an attribute selector (jsdom has no `CSS.escape`). */
 const escapeValue = (value: string): string => value.replace(/["\\]/g, '\\$&')
 
+/**
+ * True while the bar lets go a value on the way to another one: the old list went from one value to the next in one step, the new bar
+ * takes two, and the loads of the step between are not part of the comparison (the recorders of the scenarios read this).
+ */
+export const lettingGo = { on: false }
+
 const sheetBody = (): HTMLElement | null => document.querySelector<HTMLElement>('.filter-sheet-window .filter-sheet')
 
-const press = (root: ParentNode, group: string, value: string): void => {
+/**
+ * An old list held one value, so choosing in it replaced what was chosen: on the new bar, where a group holds several (F114), that is
+ * «let go every other value of the group, then mark this one», one press at a time, each drawn before the next.
+ */
+const press = async (root: () => ParentNode, group: string, value: string): Promise<void> => {
     if (group === 'sort') {
-        root.querySelector<HTMLButtonElement>(`[data-sort="${escapeValue(value)}"]`)?.click()
+        root().querySelector<HTMLButtonElement>(`[data-sort="${escapeValue(value)}"]`)?.click()
         return
     }
-    if (value === 'all') {
-        root.querySelector<HTMLButtonElement>(`[data-filter-group="${group}"][aria-pressed="true"]`)?.click()
-        return
+    for (let guard = 0; guard < 50; guard++) {
+        const other = [...root().querySelectorAll<HTMLButtonElement>(`[data-filter-group="${group}"][aria-pressed="true"]`)].find(button => value === 'all' || button.dataset.value !== value)
+        if (!other) break
+        // a step the old list never took: what it asks of the outside is not compared (see `lettingGo`)
+        lettingGo.on = value !== 'all'
+        other.click()
+        await settle()
+        lettingGo.on = false
     }
-    const option = root.querySelector<HTMLButtonElement>(`[data-filter-group="${group}"][data-value="${escapeValue(value)}"]`)
+    if (value === 'all') return
+    const option = root().querySelector<HTMLButtonElement>(`[data-filter-group="${group}"][data-value="${escapeValue(value)}"]`)
     if (!option) throw new Error(`the bar has no «${value}» in the group «${group}»`)
     if (option.getAttribute('aria-pressed') !== 'true') option.click()
 }
@@ -61,15 +77,14 @@ export async function chooseOnBar(selector: string, value: string): Promise<void
     if (!group) throw new Error(`${selector} is not one of the old lists`)
     await act(async () => {
         const open = sheetBody()
-        if (open) { press(open, group, value); await settle(); return }
+        if (open) { await press(() => sheetBody() ?? open, group, value); await settle(); return }
         const funnel = document.querySelector<HTMLButtonElement>('#filtersButton')
         if (!funnel) throw new Error('the bar has no funnel')
         funnel.click()
         await settle()
         const sheet = sheetBody()
-        const root = sheet ?? document.querySelector('#filtersPanel')
-        if (!root) throw new Error('the funnel opened nothing')
-        press(root, group, value)
+        if (!(sheet ?? document.querySelector('#filtersPanel'))) throw new Error('the funnel opened nothing')
+        await press(() => (sheetBody() ?? document.querySelector('#filtersPanel')) as ParentNode, group, value)
         await settle()
         if (sheet) document.querySelector<HTMLButtonElement>('.filter-sheet-window .sheet__close')?.click()
         else if (document.querySelector('#filtersPanel')) document.querySelector<HTMLButtonElement>('#filtersButton')?.click()

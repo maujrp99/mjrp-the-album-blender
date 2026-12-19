@@ -32,8 +32,8 @@ import type { Batch, Handlers, ListView, SeriesGroupData } from './types'
 
 interface FilterState {
     search: string
-    seriesId: string
-    batchName: string
+    seriesId: string | string[]
+    batchName: string | string[]
     sort: string
 }
 
@@ -106,7 +106,7 @@ function visibleGroups(groups: SeriesGroupData[], filters: FilterState): SeriesG
 }
 
 /** What the toolbar shows now; the toolbar itself is kept. */
-function toolbarOf(groups: SeriesGroupData[], filters: FilterState, change: (key: keyof FilterState, value: string) => void, reload: () => void, extra?: FilterToolbarProps['extra']): FilterToolbarProps {
+function toolbarOf(groups: SeriesGroupData[], filters: FilterState, change: (key: keyof FilterState, value: string | string[]) => void, reload: () => void, extra?: FilterToolbarProps['extra']): FilterToolbarProps {
     const flat = groups.map(group => ({ ...group.series, batches: group.batches }))
     const { seriesOptions, batchOptions } = SavedPlaylistsFilterService.getDropdownOptions(flat)
     return {
@@ -191,7 +191,7 @@ export function SavedPlaylists({ controller }: { controller: SavedPlaylistsContr
     }, [controller])
 
     // F77: the filters of this screen live here: measured where they change
-    const change = (key: keyof FilterState, value: string) => {
+    const change = (key: keyof FilterState, value: string | string[]) => {
         const use = filterUseOf('saved_playlists', key, value, filters[key]) as object | null
         if (use) track('filter_used', use)
         setFilters(previous => ({ ...previous, [key]: value }))

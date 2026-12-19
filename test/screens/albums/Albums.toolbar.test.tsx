@@ -143,6 +143,26 @@ describe('the albums screen gives its pieces what the state says', () => {
             expect([...document.querySelectorAll('#filtersPanel [data-sort]')].map(button => button.textContent!.trim())).toEqual(['# of Albums (↑)', '# of Albums (↓)', 'Name (A-Z)', 'Name (Z-A)', 'Newest', 'Oldest'])
         })
 
+        // F114 (MJRP, 2026-12-19 20:08): several series at once: one is the page of that series, as before; two are every series with
+        // only those shown; letting one go is the page of the other again
+        it('two series marked show both on the page of every series; letting one go is the page of the other', async () => {
+            await open({ series: () => [
+                { id: 's1', name: 'One', createdAt: DAY(1), albumQueries: [{ artist: 'Artist A', title: 'Album One' }] },
+                { id: 's2', name: 'Two', createdAt: DAY(2), albumQueries: [{ artist: 'Artist B', title: 'Album Two' }] },
+                { id: 's3', name: 'Three', createdAt: DAY(3), albumQueries: [{ artist: 'Artist C', title: 'Album Three' }] }
+            ] })
+            await funnel()
+            await press('[data-filter-group="series"][data-value="s1"]')
+            expect(controller.getState().currentScope).toBe('SINGLE')
+            await press('[data-filter-group="series"][data-value="s3"]')
+            expect(controller.getState().currentScope).toBe('ALL')
+            expect(controller.getPageView().groups.map((group: { series: { id: string } }) => group.series.id).sort()).toEqual(['s1', 's3'])
+            expect(choices('series').filter(option => option.on).map(option => option.value).sort()).toEqual(['s1', 's3'])
+            await press('[data-filter-group="series"][data-value="s1"]')
+            expect(controller.getState().currentScope).toBe('SINGLE')
+            expect(controller.getState().targetSeriesId).toBe('s3')
+        })
+
         it('on the page of one series, the group of series stands on that series', async () => {
             await open({ address: '/albums/s1', params: { seriesId: 's1' } })
             await funnel()

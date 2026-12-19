@@ -16,6 +16,7 @@
  */
 import { vi } from 'vitest'
 import { normalize as pageOf } from './savedPlaylistsScenarios.js'
+import { lettingGo } from './filterBar'
 import { router } from '../../public/js/router.js'
 import { albumSeriesStore } from '../../public/js/stores/albumSeries.js'
 import { albumLoadStore } from '../../public/js/stores/albumLoad.js'
@@ -157,7 +158,7 @@ export function answer(ids) {
 }
 
 export const loadService = {
-    load: ({ scopeKey, series, fresh }) => { outside.push(['load', scopeKey, series.map(item => item.id).join(','), Boolean(fresh)]); answer(series.map(item => item.id)) },
+    load: ({ scopeKey, series, fresh }) => { if (!lettingGo.on) outside.push(['load', scopeKey, series.map(item => item.id).join(','), Boolean(fresh)]); answer(series.map(item => item.id)) },
     refreshSource: (id, source) => { outside.push(['refreshSource', id, source]) },
     retryFailed: (id) => { outside.push(['retryFailed', id]); world.state[id] = 'found'; answer() },
     reloadAlbum: (id) => { outside.push(['reloadAlbum', id]); return 1 },
