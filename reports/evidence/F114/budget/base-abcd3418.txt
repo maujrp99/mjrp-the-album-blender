@@ -1,0 +1,10 @@
+publication-shaped build (stand-ins by length: VITE_SPOTIFY_CLIENT_ID 32, VITE_POSTHOG_KEY 47, VITE_POSTHOG_HOST 24, VITE_SPLASH_COVERS 4, VITE_USAGE_MEASUREMENT 3) in /tmp/pubbase
+main script            209367 B   (ceiling 208971 B, margin 150 B)
+after the first screen 288717 B
+main + after           498084 B   (cap 497044 B)
+react-vendor           68759 B   (ceiling 72000 B)
+publication-budget: main-hVsmNpQS.js is 209367 B, over 208971 B
+publication-budget: the main script (209367 B) and what is downloaded after the first screen (288717 B) are over 497044 B: the main script of today + React + the allowance of 123607 B
+publication-budget: the main script is 209367 B on the publication-shaped build; its ceiling (208971 B) has -396 B over it, less than the margin of 150 B
+publication-budget: the main script and what comes after the first screen are 498084 B on the publication-shaped build; the cap (497044 B) has -1040 B over it, less than the margin of 150 B
+publication-budget: OVER (4)
