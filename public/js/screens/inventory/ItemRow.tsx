@@ -13,6 +13,7 @@ import { NOT_KNOWN, formatBadgeOf } from '../../models/inventoryCard.js'
 import { RowValue } from './CardValue'
 import { onALink, type ItemActions } from './ItemCard'
 import type { InventoryItem, ItemValue, Money } from './types'
+import { PickToggle, pickedRing, usePickPlace } from './SeriesPick'
 
 const FORMAT_COLOR: Record<string, string> = {
     vinyl: 'bg-green-900/50 text-green-400 border border-green-500/30',
@@ -93,8 +94,10 @@ const ACTION_BUTTON = 'tech-btn tech-btn-secondary text-xs px-4 py-2 flex items-
 export function ItemRow({ item, value, money, actions }: { item: InventoryItem; value: ItemValue | undefined; money: Money; actions: ItemActions }) {
     const id = item.id
     const stop = (act: (id: string) => void) => (event: MouseEvent) => { event.stopPropagation(); act(id) }
+    const pick = usePickPlace(id)
     return (
-        <div className="inventory-row-wrapper relative cursor-pointer hover:bg-white/5 transition-colors rounded-xl overflow-hidden" data-album-id={id} onClick={(event) => { if (!onALink(event)) actions.onView(id) }}>
+        <div className="inventory-row-wrapper relative cursor-pointer hover:bg-white/5 transition-colors rounded-xl overflow-hidden" data-album-id={id} data-picked={pick.on ? String(pick.place > 0) : undefined} style={pickedRing(pick.place)} onClick={(event) => { if (!onALink(event)) actions.onView(id) }}>
+            {pick.on ? <PickToggle item={item} place={pick.place} at="top-4 left-4" onToggle={stop(actions.onView)} /> : null}
             <div className="expanded-album-card glass-panel p-6 mb-6 rounded-2xl animate-in fade-in" data-id={id}>
                 <div className="flex flex-col md:flex-row gap-6 items-start">
                     <div className="flex flex-col gap-4 shrink-0">

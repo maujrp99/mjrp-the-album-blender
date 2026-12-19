@@ -13,6 +13,7 @@ import { choiceOf } from '../../models/inventorySort.js'
 import { sortOptions } from '../../i18n/inventoryTexts.js'
 import { CollectionActions } from './CollectionActions'
 import type { InventoryController, InventoryState } from './types'
+import { PickStart, type SeriesPick } from './SeriesPick'
 
 /** The field of the search, for the computer's row and the phone's bar: the same behaviour, the two drawings differ in what they put around it. */
 export function useSearchField(controller: InventoryController, search: string) {
@@ -36,7 +37,7 @@ const Chevron = () => (
 
 const FORMATS = ['cd', 'vinyl', 'digital']
 
-export function Filters({ state, controller }: { state: InventoryState; controller: InventoryController }) {
+export function Filters({ state, controller, pick }: { state: InventoryState; controller: InventoryController; pick?: SeriesPick }) {
     const { filters, viewMode } = state
     const search = useSearchField(controller, filters.search || '')
     return (
@@ -62,6 +63,7 @@ export function Filters({ state, controller }: { state: InventoryState; controll
                 <button type="button" id="toggleViewMode" className={`btn ${viewMode === 'grid' ? 'btn-primary' : 'btn-secondary'}`} title={t('inventory.view.toggle')} onClick={() => controller.handleViewModeChange(viewMode === 'grid' ? 'list' : 'grid')}>
                     <Icon name={viewMode === 'grid' ? 'Grid' : 'List'} className="w-5 h-5" />
                 </button>
+                {pick ? <PickStart pick={pick} /> : null}
                 <CollectionActions state={state} controller={controller} />
             </div>
         </div>
