@@ -154,6 +154,16 @@ async function inventory(engine, width, height) {
       f = await page.evaluate(readInventory)
       await shot('filtered')
       say(`${tag} · the vinyl filter leaves 2 albums and shows a chip`, f.visible === 2 && f.chips.length >= 1, `${f.visible} · ${f.chips.join(' | ')}`)
+      await press('#filtersButton'); await page.waitForTimeout(400)
+      await press('[data-filter-group="format"][data-value="cd"]'); await page.waitForTimeout(400)
+      const both = await page.evaluate(() => ['vinyl', 'cd'].map((v) => document.querySelector(`[data-filter-group="format"][data-value="${v}"]`)?.getAttribute('aria-pressed')))
+      await page.keyboard.press('Escape'); await page.waitForTimeout(500)
+      f = await page.evaluate(readInventory)
+      await shot('two-formats')
+      say(`${tag} · a second format adds to the first (vinyl + CD: 5 albums, two chips, both marked)`, f.visible === 5 && f.chips.length === 2 && both.every((x) => x === 'true'), `${f.visible} · ${f.chips.join(' | ')} · ${both}`)
+      await press('.filters-chip[data-chip-value="vinyl"]'); await page.waitForTimeout(500)
+      f = await page.evaluate(readInventory)
+      say(`${tag} · the ✕ of the vinyl chip lets go only vinyl (CD: 3 albums)`, f.visible === 3 && f.chips.length === 1 && /CD/.test(f.chips[0]), `${f.visible} · ${f.chips.join(' | ')}`)
     }
     }
     say(`${tag} · nothing spills sideways`, f.sideways <= 0, String(f.sideways))
@@ -181,11 +191,13 @@ async function albums(engine, width, height) {
     const hasFold = await page.locator(fold).count()
     if (!phone) {
       say(`${tag} · Album Series has the fold-all icon`, hasFold === 1, String(hasFold))
+      const openBefore = await page.evaluate(() => new Set([...document.querySelectorAll('#series-grid-mount [data-id]')].filter((c) => c.offsetParent !== null).map((c) => c.dataset.id)).size)
       if (hasFold) {
         await press(fold); await page.waitForTimeout(400)
-        const folded = await page.evaluate(() => new Set([...document.querySelectorAll('[data-album-id]')].filter((c) => c.offsetParent !== null).map((c) => c.dataset.albumId)).size)
+        const shownNow = await page.evaluate(() => new Set([...document.querySelectorAll('#series-grid-mount [data-id]')].filter((c) => c.offsetParent !== null).map((c) => c.dataset.id)).size)
+        const folded = shownNow
         await shot('folded-all')
-        say(`${tag} · pressed, it folds every series (no album card shows)`, folded === 0, String(folded))
+        say(`${tag} · pressed, it folds every series (no album card shows)`, folded === 0 && openBefore === 4, `${openBefore} → ${folded}`)
         await press(fold); await page.waitForTimeout(400)
       }
       const actions = await page.evaluate(() => [...document.querySelectorAll('.series-action')].map((b) => b.getAttribute('aria-label') || b.title))
@@ -195,6 +207,15 @@ async function albums(engine, width, height) {
     await shot('funnel')
     const groups = await page.evaluate(() => [...new Set([...document.querySelectorAll('[data-filter-group]')].map((b) => b.dataset.filterGroup))])
     say(`${tag} · the funnel opens the panel with its filter groups`, groups.length >= 1, groups.join(','))
+    const seriesShown = () => page.evaluate(() => [...new Set([...document.querySelectorAll('#series-grid-mount [data-id]')].filter((c) => c.offsetParent !== null).map((c) => c.dataset.id))])
+    await press('[data-filter-group="artist"][data-value="Pearl Jam"]'); await page.waitForTimeout(600)
+    await press('[data-filter-group="artist"][data-value="Thin Lizzy"]'); await page.waitForTimeout(600)
+    const artists = await page.evaluate(() => [...document.querySelectorAll('[data-filter-group="artist"][aria-pressed="true"]')].map((b) => b.dataset.value))
+    await shot('two-artists')
+    if (phone) { const close = page.locator('.filter-sheet-window .sheet__close'); if (await close.count()) await close.tap() } else await page.keyboard.press('Escape')
+    await page.waitForTimeout(600)
+    const shownBoth = await seriesShown()
+    say(`${tag} · two artists marked at once; the albums of both show`, artists.length === 2 && shownBoth.length === 4, `${artists} · ${shownBoth}`)
     say(`${tag} · no error of the page`, errors.length === 0, errors.join(' | '))
   } catch (error) {
     say(`${tag} · the albums run`, false, String(error).slice(0, 400))
