@@ -25,6 +25,7 @@ import { useLocale } from '../../react-bridge/useLocale'
 import { usePhone } from '../../react-bridge/usePhone'
 import { FilterToolbar, type FilterGroupProps, type FilterToolbarProps } from '../../ui/FilterToolbar'
 import { Icon } from '../../ui/Icon'
+import { FoldAllButton, useFolding } from '../../ui/folding'
 import { Header } from './Header'
 import { Pager } from './Pager'
 import { usePhoneSheets } from './PhoneSheets'
@@ -55,50 +56,7 @@ const YEARS = ['1960s', '1970s', '1980s', '1990s']
 /** The series in the filter list go in alphabetical order, whatever order the screen shows them in (accents and case do not count). */
 const byLabel = (a: FilterGroupProps['options'][number], b: FilterGroupProps['options'][number]): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
 
-/** Which series are folded: all of them from «Collapse all», with the ones opened one by one since as exceptions (and the other way round). */
-interface Folding {
-    all: boolean
-    except: ReadonlySet<string>
-}
-
-const isFolded = (folding: Folding, seriesId: string): boolean => folding.all !== folding.except.has(seriesId)
-
-function toggleOne(folding: Folding, seriesId: string): Folding {
-    const except = new Set(folding.except)
-    if (except.has(seriesId)) except.delete(seriesId)
-    else except.add(seriesId)
-    return { all: folding.all, except }
-}
-
-/** The folding of the series on screen: which are folded, one series turned, and the button over the groups for all at once. */
-function useFolding(scope: string, seriesList: { id: string }[]) {
-    const grouped = scope === 'ALL' && seriesList.length > 0
-    const [folding, setFolding] = useState<Folding>({ all: false, except: new Set() })
-    // the button says «Expand all» once every series on the page is folded, «Collapse all» while any is open
-    const allFolded = grouped && seriesList.every(series => isFolded(folding, series.id))
-    return {
-        grouped,
-        isFolded: (seriesId: string) => isFolded(folding, seriesId),
-        toggle: (seriesId: string) => setFolding(current => toggleOne(current, seriesId)),
-        allFolded,
-        toggleAll: () => setFolding({ all: !allFolded, except: new Set() })
-    }
-}
-
-/** The one button over the groups that folds or opens all the series at once. */
-function FoldAll({ shown, waiting, folded, onToggle }: { shown: boolean; waiting: boolean; folded: boolean; onToggle: () => void }) {
-    if (!shown || waiting) return null
-    const label = folded ? t('albums.series.expandAll') : t('albums.series.collapseAll')
-    return (
-        <div className="series-fold-all flex justify-end mb-4">
-            <button type="button" id="seriesFoldAll" className="btn btn-secondary btn-sm flex items-center gap-2" aria-pressed={folded} title={label} onClick={onToggle}>
-                <Icon name={folded ? 'ChevronDown' : 'UpChevron'} className="w-4 h-4" /><span>{label}</span>
-            </button>
-        </div>
-    )
-}
-
-function toolbarOf(controller: AlbumsController, state: ScreenState, route: AlbumsRoute): FilterToolbarProps {
+function toolbarOf(controller: AlbumsController, state: ScreenState, route: AlbumsRoute, extra?: FilterToolbarProps['extra']): FilterToolbarProps {
     const activeSeries = albumSeriesStore.getActiveSeries()
     const allSeries = albumSeriesStore.getSeries()
     const filters = state.filters
@@ -136,6 +94,7 @@ function toolbarOf(controller: AlbumsController, state: ScreenState, route: Albu
         onToggleView: () => controller.handleViewModeChange(state.viewMode === 'compact' ? 'expanded' : 'compact'),
         // the hand-made screen reloaded the scope the address asked for when it opened, not the one chosen since (kept as it was)
         onRefresh: () => { void controller.loadScope(route.scope, route.seriesId, true) },
+        extra,
         filtersInSheet: true,
         sheetText: { reload: t('albums.filter.reload'), done: t('albums.filter.done') }
     }
@@ -156,6 +115,9 @@ function EmptyState() {
 
 /** The empty state: no series on the page and no albums, and no load going on. */
 const emptyStateShows = (totalSeries: number, albumCount: number, isLoading: boolean): boolean => (totalSeries > 0 ? 1 : albumCount) === 0 && !isLoading
+
+/** The series fold (F113) on the page of every series, once some are drawn: not on the page of one, not while the first read is out. */
+const foldsShown = (scope: string, count: number, waiting: boolean): boolean => scope === 'ALL' && count > 0 && !waiting
 
 export function Albums({ controller, bridge, route }: Props) {
     const purposeFocus = useRef<HTMLElement | null>(null)
@@ -212,7 +174,9 @@ export function Albums({ controller, bridge, route }: Props) {
     // F79: while the first read of the series is out and none is known the list area says it is loading, never «No albums in library»
     const waiting = controller.getListState() === ListState.LOADING
     const showEmpty = !waiting && emptyStateShows(paging.totalSeries, bridge.albums.length, bridge.isLoading)
-    const folding = useFolding(state.currentScope, seriesList)
+    const folding = useFolding(seriesList.map(series => series.id), foldsShown(state.currentScope, seriesList.length, waiting))
+    // the «Collapse all» of the series (F113) is an icon on the bar (F114), next to the funnel
+    const foldAll = <FoldAllButton state={folding} id="seriesFoldAll" labels={{ fold: t('albums.series.collapseAll'), unfold: t('albums.series.expandAll') }} />
 
     return (
         <div className="albums-view container">
@@ -229,10 +193,9 @@ export function Albums({ controller, bridge, route }: Props) {
                         onMore={(seriesId) => openSeriesSheet(seriesId, Number.NaN)}
                     />
                 </div>
-                <div id="series-toolbar-mount"><FilterToolbar {...toolbarOf(controller, state, route)} /></div>
+                <div id="series-toolbar-mount"><FilterToolbar {...toolbarOf(controller, state, route, foldAll)} /></div>
             </header>
             <div id="series-pager-top-mount"><Pager {...pagerProps} place="top" /></div>
-            <FoldAll shown={folding.grouped} waiting={waiting} folded={folding.allFolded} onToggle={folding.toggleAll} />
             <div id="series-grid-mount" className={waiting ? 'relative' : undefined} style={waiting ? { visibility: 'hidden' } : undefined}>
                 {waiting ? <LoadingSlot phone={phone} /> : null}
                 <div id="series-grid-inner" className="pb-8" key={notices}>

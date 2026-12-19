@@ -11,6 +11,7 @@ import { t, tPlural } from '../../i18n/t.js'
 import { cutAlbums } from '../../models/seriesExpansion.js'
 import { groupAlbumsBySeries } from '../../models/seriesGroups.js'
 import { Icon } from '../../ui/Icon'
+import { IconButton } from '../../ui/IconButton'
 import type { ReactElement } from 'react'
 import { CompactCard, ExpandedCard, PhoneRow, PhoneTile, type Act } from './AlbumCard'
 import type { Album, Series, SeriesState } from './types'
@@ -92,12 +93,8 @@ function GroupHeader({ series, count, actions, folded = false }: { series: Serie
                 <svg className="series-more__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
             </button>
             <div className="series-actions flex gap-2">
-                <button className="btn btn-secondary btn-sm btn-icon" data-action="edit-series" data-series-id={series.id} title={t('albums.series.edit')} onClick={(event) => { event.preventDefault(); event.stopPropagation(); actions.edit(series.id) }}>
-                    <Icon name="Edit" className="w-4 h-4" />
-                </button>
-                <button className="btn btn-danger btn-sm btn-icon" data-action="delete-series" data-series-id={series.id} title={t('albums.series.delete')} onClick={(event) => { event.preventDefault(); event.stopPropagation(); actions.remove(series.id) }}>
-                    <Icon name="Trash" className="w-4 h-4" />
-                </button>
+                <IconButton icon="Pencil" label={t('albums.series.edit')} className="series-action" attrs={{ 'data-action': 'edit-series', 'data-series-id': series.id }} onClick={() => actions.edit(series.id)} />
+                <IconButton icon="Trash2" label={t('albums.series.delete')} className="series-action" attrs={{ 'data-action': 'delete-series', 'data-series-id': series.id }} onClick={() => actions.remove(series.id)} />
             </div>
         </div>
     )

@@ -28,6 +28,7 @@ import SeriesController from '../../../public/js/controllers/SeriesController.js
 import { albumsView } from '../../../public/js/screens/albums/index'
 import { SCENARIOS, keyOf, normalize, focusOf, asPhone, quiet, outside, prepare, answer, world, dialogs, behaviour, readOfSeries } from '../../support/albumsScenarios.js'
 import before from '../../fixtures/albumsBeforeF83.json'
+import { canonBar, canonFocus, chooseOnBar, groupOfList, sameFocus } from '../../support/filterBar'
 
 const captured = before as Record<string, Record<string, string | null>>
 const tick = () => new Promise(resolve => setImmediate(resolve))
@@ -108,7 +109,9 @@ export function canonFold(html: string | null): string | null {
     if (!html || !html.startsWith('<')) return html
     const box = document.createElement('div')
     box.innerHTML = html
-    box.querySelectorAll('.series-fold-all, [data-action="fold-series"]').forEach(element => element.remove())
+    box.querySelectorAll('.series-fold-all, .fold-all, [data-action="fold-series"]').forEach(element => element.remove())
+    // F114: the edit and the delete of a series are neutral icon buttons (Pencil, Trash2); the old ones were a grey and a red button
+    box.querySelectorAll('.series-actions').forEach(actions => { actions.innerHTML = '' })
     box.querySelectorAll<HTMLSelectElement>('#filter-series, #sheetFilter_series').forEach(list => {
         const [first, ...rest] = [...list.querySelectorAll('option')]
         rest.sort((a, b) => a.textContent!.trim().localeCompare(b.textContent!.trim(), undefined, { sensitivity: 'base', numeric: true }))
@@ -154,6 +157,7 @@ export async function play(scenario: Scenario): Promise<Record<string, string | 
             })
         },
         select: async (selector: string, value: string) => {
+            if (groupOfList(selector)) { await chooseOnBar(selector, value); return } // the old lists are the Mauctus bar now (F114)
             await act(async () => {
                 const list = at(selector) as HTMLSelectElement
                 list.focus()
@@ -185,8 +189,9 @@ describe('the albums screen in React draws what the hand-made one drew', () => {
             const snaps = await play(scenario)
             if (process.env.F83_DUMP) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/${key.replace(/\W+/g, '_')}.json`, JSON.stringify(snaps))
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
-            const same = LOADING_SCENARIOS.has(key) ? (page: string | null) => canonFold(canonLoading(sameNote(page))) : (page: string | null) => canonFold(sameNote(page))
+            const same = LOADING_SCENARIOS.has(key) ? (page: string | null) => canonFocus(canonBar(canonFold(canonLoading(sameNote(page))))) : (page: string | null) => canonFocus(canonBar(canonFold(sameNote(page))))
             for (const [label, page] of Object.entries(snaps)) {
+                if (label.startsWith('focus · ') && sameFocus(page, captured[key][label])) continue
                 expect(same(page), `${key} · ${label}`).toBe(same(captured[key][label]))
             }
         })
@@ -218,8 +223,11 @@ describe('the proof catches a difference', () => {
     it('a focus left on the wrong control is a failed scenario too', async () => {
         const scenario = SCENARIOS.find(s => s.name === 'switching between grid and list')!
         const snaps = await play(scenario)
-        expect(snaps['focus · after the list button']).toBe(captured[keyOf(scenario)]['focus · after the list button'])
-        expect('button#viewModeList').not.toBe(captured[keyOf(scenario)]['focus · after the list button'])
+        const before = captured[keyOf(scenario)]['focus · after the list button']
+        // F114: the icon of the list keeps the focus (the old bar was drawn anew and let it go to the page): the one decided difference
+        expect(snaps['focus · after the list button']).toBe('button#viewModeList')
+        expect(sameFocus(snaps['focus · after the list button'], before)).toBe(true)
+        expect(sameFocus('div.album-card', before)).toBe(false)
     })
 })
 
@@ -258,10 +266,11 @@ describe('a decided difference', () => {
     // could not give the focus back to it and the focus stayed in the sheet while it slid away (250 ms). Here the page is drawn after every
     // listener of the turn has run, so the sheet gives the focus back to the button, which then goes: the focus is on the page. After the
     // slide both are the same (the sheet is gone and the focus is on the page); only those 250 ms differ.
-    it('turning into a computer with the sheet open: the focus ends on the page', async () => {
+    it('turning into a computer with the sheet open: the focus ends on the funnel', async () => {
         const scenario = SCENARIOS.find(s => s.name === 'turning with the sheet open')!
         let where = ''
         await play({ ...scenario, run: async (h: never) => { await scenario.run(h); where = focusOf() } } as Scenario)
-        expect(where).toBe('the page')
+        // F114: the funnel is on the bar of the computer too, so the sheet gives the focus back to it and it stays
+        expect(where).toBe('button#filtersButton')
     })
 })
