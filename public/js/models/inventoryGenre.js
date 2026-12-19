@@ -54,23 +54,23 @@ export function genreReadFromAlbum(album, readAt) {
 }
 
 /**
- * What the item keeps of an answer of the server (POST /album-genres).
- * @param {{ ok: boolean, outcome?: string, data?: Object }} result
+ * What the item keeps of an answer of the server (POST /album-genres), as the one reader of the app's server gives it (api/serverResult.js).
+ * @param {{ kind: string, data?: Object }} result - kind 'found' | 'not_found' | 'failed' | 'legacy' …
  * @param {string} readAt - ISO time
- * @returns {Object|null} a genreRead; null when the answer is a failure (nothing is kept, the item is read again next time)
+ * @returns {Object|null} a genreRead; null when the answer is not a found or a not found (nothing is kept, the item is read again next time)
  */
 export function genreReadFromAnswer(result, readAt) {
-    if (!result?.ok) return null
+    if (result?.kind !== 'found' && result?.kind !== 'not_found') return null
     const data = result.data || {}
     const catalog = isText(data.catalog) ? data.catalog : 'not_asked'
-    if (result.outcome !== 'found') return { genres: [], styles: [], source: null, catalog, readAt }
+    if (result.kind === 'not_found') return { genres: [], styles: [], source: null, catalog, readAt }
     const source = data.source === GENRE_SOURCES.FIRST ? GENRE_SOURCES.FIRST : GENRE_SOURCES.SECOND
     return { genres: cleanNames(data.genres), styles: cleanNames(data.styles), source, catalog, readAt }
 }
 
 /**
  * The genres of an item as the screen shows them.
- * @returns {{ genres: string[], styles: string[], source: 'you' | 'discogs' | 'apple' | null }}
+ * @returns {{ genres: string[], styles: string[], source: 'first' | 'second' | 'you' | null }}
  */
 export function genresOfItem(item) {
     const written = cleanNames(item?.genresWritten)

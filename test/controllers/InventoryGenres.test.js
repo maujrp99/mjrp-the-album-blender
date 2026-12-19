@@ -8,7 +8,7 @@ vi.mock('../../public/js/services/usage/track.js', () => ({ track: vi.fn() }))
 
 import { InventoryGenres, genreAskOf } from '../../public/js/controllers/InventoryGenres.js'
 
-const FOUND = { ok: true, outcome: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found' } }
+const FOUND = { kind: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found' } }
 const item = (id, extra = {}) => ({ id, title: `Title ${id}`, artist: 'Artist', albumData: { id: `10${id.length}` }, ...extra })
 
 function build(items, answer = async () => FOUND) {
@@ -42,7 +42,7 @@ describe('«Read genres»', () => {
     })
 
     it('a failure is counted and the run goes on; nothing is kept for it', async () => {
-        const answers = [{ ok: false, code: 'upstream_busy' }, FOUND]
+        const answers = [{ kind: 'failed', code: 'upstream_busy' }, FOUND]
         const { genres, inventory } = build([item('a'), item('b')], async () => answers.shift())
         expect(await genres.readAll()).toMatchObject({ read: 1, failed: 1 })
         expect(inventory.setItemFields).toHaveBeenCalledTimes(1)
@@ -52,7 +52,7 @@ describe('«Read genres»', () => {
         let release
         const { genres, inventory } = build([item('a'), item('b'), item('c')], async (album, { signal }) => {
             if (album.title === 'Title a') return FOUND
-            return new Promise(resolve => { release = resolve; signal.addEventListener('abort', () => resolve({ ok: false, code: 'dropped' })) })
+            return new Promise(resolve => { release = resolve; signal.addEventListener('abort', () => resolve({ kind: 'failed', code: 'dropped' })) })
         })
         const running = genres.readAll()
         await vi.waitFor(() => expect(release).toBeTypeOf('function'))

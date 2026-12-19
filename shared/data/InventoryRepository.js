@@ -28,10 +28,6 @@ function requireAlbum(album) {
     if (!album.id) throw new Error('Album must have an ID')
 }
 
-/**
- * What a read of the album load adds to an item: the averages, and the cover when the item had
- * none. The cover is one field inside `albumData`: a dotted path, so the rest of it is untouched.
- */
 /** The genres the person wrote, as kept: up to 10 names of up to 60 characters; an empty list is null. */
 function writtenGenres(value) {
     if (value === null) return null
@@ -41,6 +37,10 @@ function writtenGenres(value) {
     return value.length > 0 ? value.map(name => name.trim()) : null
 }
 
+/**
+ * What a read of the album load adds to an item: the averages, and the cover when the item had
+ * none. The cover is one field inside `albumData`: a dotted path, so the rest of it is untouched.
+ */
 function readFacts(averages, coverUrl) {
     const data = {}
     // JSON round trip: a value that is undefined is left out, Firestore refuses it

@@ -3,6 +3,7 @@ import { describe, it, expect } from 'vitest'
 import { genreReadFromAlbum, genreReadFromAnswer, genresOfItem, needsGenreRead, genresFromText, matchesGenre, genreChoices, ALL_GENRES, NO_GENRE } from '../../public/js/models/inventoryGenre.js'
 import { groupByGenre } from '../../public/js/models/inventoryGroups.js'
 import { filterInventory, statusCountsFor } from '../../public/js/models/inventoryFilter.js'
+import { readServerResult } from '../../public/js/api/serverResult.js'
 
 const AT = '2026-12-19T12:00:00.000Z'
 const read = (genres, source = 'first', catalog = 'found', styles = []) => ({ genres, styles, source, catalog, readAt: AT })
@@ -16,10 +17,20 @@ describe('what an item keeps of the genres', () => {
     })
 
     it('an answer of the server: found, not found (kept, so it is not asked again), or a failure (nothing kept)', () => {
-        expect(genreReadFromAnswer({ ok: true, outcome: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found' } }, AT))
+        expect(genreReadFromAnswer({ kind: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found' } }, AT))
             .toEqual(read(['Rock'], 'first', 'found', ['Prog Rock']))
-        expect(genreReadFromAnswer({ ok: true, outcome: 'not_found', data: { catalog: 'not_found' } }, AT)).toEqual({ genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT })
-        expect(genreReadFromAnswer({ ok: false, code: 'upstream_busy' }, AT)).toBeNull()
+        expect(genreReadFromAnswer({ kind: 'not_found', data: { catalog: 'not_found' } }, AT)).toEqual({ genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT })
+        expect(genreReadFromAnswer({ kind: 'failed', code: 'upstream_busy' }, AT)).toBeNull()
+    })
+
+    it('the answer as the server writes it and the one reader of the app reads it (the shape the browser proof found missing)', async () => {
+        const answer = (status, body) => ({ ok: status < 400, status, headers: new Headers(), json: async () => body })
+        const found = await readServerResult(answer(200, { data: { genres: ['Rock'], styles: ['Grunge'], source: 'first', catalog: 'found' }, outcome: 'found' }))
+        expect(genreReadFromAnswer(found, AT)).toEqual(read(['Rock'], 'first', 'found', ['Grunge']))
+        const none = await readServerResult(answer(200, { data: { catalog: 'not_found' }, outcome: 'not_found' }))
+        expect(genreReadFromAnswer(none, AT)).toEqual({ genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT })
+        const busy = await readServerResult(answer(503, { error: { code: 'upstream_failed', retryable: true } }))
+        expect(genreReadFromAnswer(busy, AT)).toBeNull()
     })
 })
 

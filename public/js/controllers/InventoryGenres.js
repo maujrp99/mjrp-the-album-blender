@@ -140,7 +140,7 @@ export class InventoryGenres {
         this.host.drawItem(item.id)
         try {
             const result = await this.api.albumGenres(genreAskOf(item), { signal })
-            if (!result.ok && result.code === 'dropped') return 'dropped'
+            if (result.kind === 'failed' && result.code === 'dropped') return 'dropped'
             const read = genreReadFromAnswer(result, new Date(this.now()).toISOString())
             if (!read) return 'failed'
             await this.inventory.setItemFields([{ id: item.id, data: { genreRead: read } }])
