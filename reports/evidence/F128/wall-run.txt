@@ -1,12 +1,13 @@
 PASS chromium-1280 · the computer keeps its screen: no wall, no views, the status segments — {"wall":false,"views":false,"segments":4}
 PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
-PASS chromium-390 · never chose: the wall of 40 covers, four a row, at least 16 whole on the first screen — {"items":40,"seen":20,"perRow":4,"rows":2,"views":["Capas:true","Gêneros:false","Valor:false"],"hero":"Minha coleção40 álbuns"}
-PASS chromium-390 · the views «Capas · Gêneros · Valor», «Capas» pressed; one line on top — Capas:true|Gêneros:false|Valor:false · Minha coleção40 álbuns
+PASS chromium-390 · never chose: the wall of 40 covers, four a row, at least 16 whole on the first screen — {"items":40,"seen":24,"perRow":4,"rows":2,"views":["Capas:true","Gêneros:false","Valor:null"],"hero":"Acervo40","oneRow":true}
+PASS chromium-390 · as the prototype: «Acervo · N» with «⋯» beside it, one row of «Capas · Gêneros · Valor» and Filtros, no search row — Capas:true|Gêneros:false|Valor:null · Acervo40
 PASS chromium-390 · a tap on a cover opens its sheet, with the status row — Disco 1
 PASS chromium-390 · the status changes from the sheet (Tenho → Desejo) and the cover shows it — wishlist
-PASS chromium-390 · «Gêneros»: the wall in one section per genre — {"sections":4,"walls":4}
-PASS chromium-390 · «Valor»: the totals, the two downloads and a note with the ℹ icon, where the wall was — {"panel":true,"totals":true,"downloads":2,"info":true,"covers":0}
+PASS chromium-390 · «Gêneros»: a row of genre cards with mosaics that slides sideways, the wall under it — {"cards":["rock","brasil","pop"],"mosaic":12,"covers":40,"slides":true}
+PASS chromium-390 · a tap on «Pop» filters the covers under it to Pop — {"covers":4,"pressed":"true","card":4}
+PASS chromium-390 · «Valor» opens a sheet over the wall: the totals, the two downloads and a note with the ℹ icon — {"sheet":"Valor do acervo","totals":true,"downloads":2,"info":true,"covers":4}
 PASS chromium-390 · «Baixar CSV» from «Valor» gives the 40 albums — acervo-album-blender-2026-12-20.csv 40 albums
 PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
 
-10 of 10 passed
+11 of 11 passed

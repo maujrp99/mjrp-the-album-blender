@@ -7,7 +7,7 @@ criticality: 1
 imports: ["[[S-74-grow-and-manage-the-blend-algorithms-from-the-cms]]"]
 planned_for: "[[ROADMAP#^REL-41]]"
 ---
-# Feature F129: Aumentar as áreas do «Editar série» arrastando
+# Feature F131: Aumentar as áreas do «Editar série» arrastando
 **Approved**: not a gate (via rápida; o MJRP julga)
 
 ## Summary
@@ -22,7 +22,7 @@ A lista tinha altura fixa de 200 px e a grade do seletor 320 px: com 13 álbuns,
 
 ## Requirements
 - [REQ-01] No computador, embaixo de «Álbuns da série» e embaixo da área dos álbuns do seletor, uma barra que, arrastada, muda a altura da área (lista: mínimo 120 px; seletor: mínimo 160 px; máximo 1400 px); ↑ ↓ no teclado mudam 40 px, Home e o duplo clique voltam ao tamanho de antes; o tamanho fica guardado no navegador, por área; até a pessoa mexer, a janela é a de antes. No celular a lista já corre pela folha inteira (sem barra) e a área do seletor tem a barra, que o dedo arrasta · fixes S-74
-  verified_by:: `test/ui/ResizeHandle.test.tsx`, `test/screens/albums/AlbumWindows.sameAsBefore.test.tsx`, `reports/evidence/F129/resize-boxes-run.txt`
+  verified_by:: `test/ui/ResizeHandle.test.tsx`, `test/screens/albums/AlbumWindows.sameAsBefore.test.tsx`, `reports/evidence/F131/resize-boxes-run.txt`
 
 ## Observable States
 `docs/specs/info-arch.md` `^live-albums-edit-series` (as duas barras).

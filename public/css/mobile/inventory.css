@@ -1284,7 +1284,7 @@
 
   .inv-hero {
     display: flex;
-    align-items: baseline;
+    align-items: flex-end;
     flex-wrap: wrap;
     gap: 4px 10px;
     min-height: 36px;
@@ -1298,8 +1298,8 @@
     clip-path: none;
     margin: 0;
     font-family: var(--phone-font-title);
-    font-size: 24px;
-    line-height: 30px;
+    font-size: 26px;
+    line-height: 32px;
     font-weight: 800;
     color: #fff;
   }
@@ -1316,26 +1316,116 @@
     font-weight: 600;
   }
 
-  .inv-hero__attention {
+  /* «⋯» beside the title (the wall and the genres), with a dot while values wait */
+  .inv-hero__more {
+    position: relative;
     margin-left: auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 32px;
-    padding: 0 10px;
-    border-radius: 16px;
-    background: rgba(251, 191, 36, 0.12);
-    border: 1px solid rgba(251, 191, 36, 0.3);
-    color: #fde68a;
-    font-size: 12.5px;
-    font-weight: 700;
-    white-space: nowrap;
+    align-self: center;
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid var(--inv-line);
+    background: var(--inv-raised);
+    color: #fff;
   }
 
-  .inv-hero__attention-icon {
-    width: 14px;
-    height: 14px;
-    color: #fbbf24;
+  .inv-hero__dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fbbf24;
+  }
+
+  /* the wall and the genres: one row, the views and «Filters» */
+  .inv-bar--compact .inv-bar__row--views {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .inv-bar__row--views .inv-views {
+    flex: 1;
+    margin-top: 0;
+  }
+
+  .inv-sheet__search {
+    width: 100%;
+  }
+
+  /* «Genres»: the cards slide sideways; a tap filters the wall under them */
+  .inv-genre-cards {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 calc(-1 * var(--phone-gutter-right)) 10px calc(-1 * var(--phone-gutter-left));
+    padding: 2px var(--phone-gutter-right) 2px var(--phone-gutter-left);
+    scroll-snap-type: x proximity;
+  }
+
+  .inv-genre-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .inv-genre-card {
+    flex: none;
+    width: 128px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--inv-line);
+    background: var(--inv-raised);
+    text-align: center;
+    padding-bottom: 8px;
+  }
+
+  .inv-genre-card[aria-pressed="true"] {
+    border-color: var(--phone-accent);
+    box-shadow: 0 0 0 1px var(--phone-accent);
+  }
+
+  .inv-genre-card__mosaic {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    aspect-ratio: 1;
+    margin-bottom: 6px;
+  }
+
+  .inv-genre-card__cell {
+    position: relative;
+    overflow: hidden;
+    background: var(--inv-raised-2);
+  }
+
+  .inv-genre-card__cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .inv-genre-card__name {
+    font-family: var(--phone-font-title);
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+    padding: 0 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .inv-genre-card__count {
+    font-size: 12px;
+    color: var(--inv-grey);
   }
 
   .inv-views {

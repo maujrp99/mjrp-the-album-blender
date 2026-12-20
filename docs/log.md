@@ -9,11 +9,34 @@
 
 
 
-## [2026-12-20 11:28] decision — F129: aumentar as áreas do «Editar série» arrastando uma barra
+## [2026-12-20 11:28] decision — F131: aumentar as áreas do «Editar série» arrastando uma barra
 Branch: claude/project-thread-5nh4j1
 - Pedido do MJRP (11:20, com o print): aumentar o espaço para ordenar e para ver os álbuns do artista, «arrastando o canto». Via rápida.
 - Decidido pelo agente, revisável: uma barra embaixo de cada área (mouse, dedo e teclado) no lugar do canto nativo, que o iPhone não tem; o tamanho fica guardado no navegador; no celular a lista já ocupa a folha inteira, então só a área do seletor tem barra.
-- Prova no Chromium 13 de 13 (`reports/evidence/F129/resize-boxes-run.txt`).
+- Prova no Chromium 13 de 13 (`reports/evidence/F131/resize-boxes-run.txt`).
+- Numeração: F129 e F130 já estão na main (nome da playlist, mapa de Rock) e F130 também em dois ramos abertos; fica F131.
+
+## [2026-12-20 11:15] decision — F129: o nome da playlist diz o bloco, «By Rank (group by N)»
+Branch: claude/project-thread-c29pld
+
+- MJRP (11:05), com print de «Álbum Completo By Rank»: «acho importante diferencia entre pararentesi Álbum Completo By Rank (group by N). ou (top N) o que acha?». Via rápida.
+- O agente recomendou «(group by N)»: «(top N)» se confunde com o Top da receita («Top 10 By Rank (top 3)»). Ele escolheu «(group by N)» no cartão (11:09).
+- `TopNAlgorithm` guarda o bloco efetivo (depois do teto) e `getGroupingSuffix` diz « (group by N)» quando N > 1; vale para toda receita, porque todos os nomes passam por ali.
+- Numeração: F123 e S-94 não aparecem em ramo nenhum, mas podem estar reservados; usei F129 e S-98, depois do maior em uso.
+- De passagem: o ajuste do teste do seletor de língua (espera o idioma, não um flush de 25 ms) que ficou fora do trem da F118.
+
+## [2026-12-20 11:06] decision — F129: artistas que o MJRP acrescentou ao mapa de Rock
+
+**Contexto.** O MJRP mandou três prints (10:57, 11:02, 11:03): Dire Straits não estava na planilha; New Order e Depeche Mode só tinham lugar em Synth-Pop / Electropop; The Black Keys, The Black Crowes, Grateful Dead e Uriah Heep também entram; o segundo print tira o Dire Straits de Heartland e Arena e deixa Roots Rock e Pop Rock.
+**Decisão.** Dire Straits em Folk Rock / Roots Rock e Pop Rock; New Order também em Post-Punk e New Wave; Depeche Mode também em New Wave; The Black Keys em Blues Rock, Garage Rock / Proto-Punk e, com marca de fase, Indie Rock; The Black Crowes em Blues Rock, Southern Rock e, com marca, Roots Rock; Grateful Dead em Roots Rock, Country Rock e Psychedelic Rock; Uriah Heep em Hard Rock e, com marca, Progressive Rock. O primeiro nome do disco escolhe entre os lugares do artista. Via rápida.
+**Alternativas.** Esperar uma planilha nova; corrigir disco a disco no CMS.
+**Consequência.** Os discos mudam de lugar sem reler nada, quando o site novo for publicado.
+
+## [2026-12-20 11:05] decision — F128 (REQ-07): o Transformar do iPhone fica como no protótipo
+Branch: claude/project-thread-ublpwm
+- Palavras do MJRP (10:52): «mas o transformar para o iphone nao está como no prototipo!», «precisa corrigir», «o genero fica no topo no prototipo num slide horizontal, teoricamente vc deveria clicar no genero e filtrar as capas abaixo».
+- Topo «Acervo · N · valor» com ⋯ (ponto âmbar quando há valores esperando); uma linha com «Capas · Gêneros · Valor» e «Filtros»; busca dentro de «Filtros»; «Gêneros» = cartões com mosaico que deslizam e filtram a parede; «Valor» = folha, a parede fica; «Ler gêneros» sai de cima da parede.
+- Suíte inteira 7.182 passando; Chromium 11 de 11 (`reports/evidence/F128/wall-run.txt`). Depois: «Elevar» no computador (escolha do MJRP, 10:51).
 
 ## [2026-12-20 09:25] decision — F128: o Acervo no celular vira a parede de capas («Transformar»)
 Branch: claude/project-thread-ublpwm
@@ -9341,3 +9364,11 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 10:33] decision — dispensa 07cadbe67f57 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do download do acervo em Excel e CSV e do Transformar no celular (F127 e F128, PR 18) na main. MJRP: «Bora pra prod»».
+
+## [2026-12-20 11:23] decision — dispensa 44ba9fba7bc7 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Lote dos PRs 12, 19 e 20 (nome da playlist com o bloco, artistas no mapa do Rock renumerado para F130, Transformar do iPhone como o protótipo). MJRP: «todas as PRs prontas», «bora colocar em prod»».
+
+## [2026-12-20 11:25] decision — dispensa 53659e6cd6c9 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Levar o lote dos PRs 12, 19 e 20 do ramo de integração para a main (o avanço direto é barrado). MJRP: «todas as PRs prontas»».

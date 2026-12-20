@@ -307,7 +307,7 @@
   }
 }
 
-/* F129: the bar under a box with its own scroll («Edit Series»: the albums of the series and the album cards of the picker) that the
+/* F131: the bar under a box with its own scroll («Edit Series»: the albums of the series and the album cards of the picker) that the
    person drags to make the box taller or shorter, by mouse, finger or keyboard (ui/ResizeHandle.tsx). */
 .resize-handle {
   display: flex;

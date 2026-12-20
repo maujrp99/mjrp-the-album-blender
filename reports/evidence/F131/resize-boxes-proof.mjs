@@ -1,8 +1,8 @@
-// F129 · «Editar série»: the bar under «Álbuns da série» (computer) and the bar under the album cards (computer and phone) make each box
+// F131 · «Editar série»: the bar under «Álbuns da série» (computer) and the bar under the album cards (computer and phone) make each box
 // taller or shorter, by a drag of the mouse or the finger, by the keyboard, and the size is kept when the window opens again; a double click
 // goes back. In a real browser, on the BUILT site of the branch, with the network layer of reports/evidence/F109/reorder-albums-proof.mjs
 // (Apple and Spotify ABORTED, production Firebase never reached, headless only). Nothing is written.
-//   DIST=<built site> OUT=<folder for the captures> [ENGINES=chromium,webkit] node reports/evidence/F129/resize-boxes-proof.mjs
+//   DIST=<built site> OUT=<folder for the captures> [ENGINES=chromium,webkit] node reports/evidence/F131/resize-boxes-proof.mjs
 import { chromium, webkit } from '@playwright/test'
 import http from 'node:http'
 import fs from 'node:fs'

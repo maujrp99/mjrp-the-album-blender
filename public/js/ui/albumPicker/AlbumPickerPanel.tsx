@@ -25,7 +25,7 @@ interface Props {
     onPick: (album: PickerAlbum) => void
     /** Where the picker warns (the site's notices): a piece of ui/ holds no store. */
     warn: (message: string) => void
-    /** F129: where the height of the cards' box is kept; with it, a bar under the box makes it taller or shorter. */
+    /** F131: where the height of the cards' box is kept; with it, a bar under the box makes it taller or shorter. */
     resizeKey?: string
 }
 

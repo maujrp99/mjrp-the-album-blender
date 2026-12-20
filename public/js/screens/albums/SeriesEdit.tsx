@@ -94,7 +94,7 @@ function MoveButtons({ session, index, title, last }: { session: SeriesEditSessi
 function Albums({ session }: { session: SeriesEditSession }) {
     const drag = useDrag(session)
     const box = useRef<HTMLDivElement>(null)
-    // F129: the person makes the list taller by the bar under it (on the phone the list flows in the sheet, with no box and no bar)
+    // F131: the person makes the list taller by the bar under it (on the phone the list flows in the sheet, with no box and no bar)
     const size = useResizableHeight('seriesEdit.albums', 120)
     // after an arrow the rows are made again: the keyboard goes to the album that moved, on its button of the same direction, or the other at an end
     useEffect(() => {

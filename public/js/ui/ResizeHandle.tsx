@@ -1,5 +1,5 @@
 /**
- * ResizeHandle - a bar under a box with its own scroll that the person drags to make the box taller or shorter (F129), like the corner
+ * ResizeHandle - a bar under a box with its own scroll that the person drags to make the box taller or shorter (F131), like the corner
  * of a text field, but one that works by the mouse, by the finger (the phone has no corner to drag) and by the keyboard (↑ ↓, Home goes
  * back to the size of before). A double click also goes back. The size is kept in this browser per box, so the window opens as it was left;
  * a browser that keeps nothing opens each box at its own size.

@@ -1,5 +1,5 @@
 /**
- * F129 (REQ-01): the bar under a box makes it taller or shorter by the keyboard and the pointer, keeps the size in this browser, and goes
+ * F131 (REQ-01): the bar under a box makes it taller or shorter by the keyboard and the pointer, keeps the size in this browser, and goes
  * back to the box's own size by Home or a double click.
  */
 import { describe, it, expect, afterEach, beforeEach } from 'vitest'
@@ -32,7 +32,7 @@ async function draw() {
 }
 const key = async (bar: HTMLElement, name: string) => { await act(async () => { bar.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true })) }) }
 
-describe('the bar that makes a box taller or shorter (F129)', () => {
+describe('the bar that makes a box taller or shorter (F131)', () => {
     beforeEach(() => { localStorage.clear() })
     afterEach(() => { act(() => root?.unmount()); root = null; document.body.innerHTML = '' })
 
