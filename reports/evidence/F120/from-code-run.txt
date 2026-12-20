@@ -1,0 +1,14 @@
+PASS chromium-1280 the published map is read (rev 2) and six of the seven F130 artists are not in its Rock (The Black Crowes was already in Southern Rock) — {"live":"published","absent":["The Black Keys","Dire Straits","Grateful Dead","Uriah Heep","New Order","Depeche Mode"]}
+PASS chromium-1280 the Painel says the code has 15 artists more — O mapa do código tem coisas que o mapa deste editor não tem: 15 artistas. Elas só chegam ao Acervo quando estão no mapa publicado.
+Trazer para o mapa
+PASS chromium-1280 after «Trazer para o mapa» the notice is gone and the map has changes to publish
+PASS chromium-1280 The Black Keys and The Black Crowes are in Blues Rock on screen
+PASS chromium-1280 «Publicar» writes rev 3 with every F130 artist in Rock — {"rev":3}
+PASS chromium-1280 no error in the console
+PASS chromium-390 the published map is read (rev 2) and six of the seven F130 artists are not in its Rock (The Black Crowes was already in Southern Rock) — {"live":"published","absent":["The Black Keys","Dire Straits","Grateful Dead","Uriah Heep","New Order","Depeche Mode"]}
+PASS chromium-390 the Painel says the code has 15 artists more — O mapa do código tem coisas que o mapa deste editor não tem: 15 artistas. Elas só chegam ao Acervo quando estão no mapa publicado.
+Trazer para o mapa
+PASS chromium-390 after «Trazer para o mapa» the notice is gone and the map has changes to publish
+PASS chromium-390 The Black Keys and The Black Crowes are in Blues Rock on screen
+PASS chromium-390 «Publicar» writes rev 3 with every F130 artist in Rock — {"rev":3}
+PASS chromium-390 no error in the console

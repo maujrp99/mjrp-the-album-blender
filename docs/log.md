@@ -9,6 +9,14 @@
 
 
 
+## [2026-12-20 11:42] decision — F120: o Painel traz para o mapa os artistas que o código ganhou depois da publicação
+Branch: claude/project-thread-1qfxsg
+
+- MJRP (11:37): os artistas do PR 19 (F130) não aparecem no Painel › Gêneros; (11:39) todos os artistas da planilha deveriam aparecer.
+- Causa: o mapa publicado em `published/genres` (rev 2, 11:35) é uma cópia do mapa do código de antes da F130; o publicado passa por cima do código, no Painel e no Acervo. A planilha atualizada foi lida: o mapa do código já tem todos os artistas dela.
+- Correção: o Painel compara o mapa aberto com o do código e diz o que o código tem a mais («15 artistas»), com «Trazer para o mapa»; só acrescenta, nunca tira. Depois é «Publicar». Prova: 12 de 12 no Chromium sobre a cópia do documento de produção (`reports/evidence/F120/from-code-run.txt`).
+- [revisável] decidido pelo agente: o Acervo continua usando só o mapa publicado (somar o código sozinho desfaria uma remoção feita no Painel).
+
 ## [2026-12-20 11:15] decision — F129: o nome da playlist diz o bloco, «By Rank (group by N)»
 Branch: claude/project-thread-c29pld
 

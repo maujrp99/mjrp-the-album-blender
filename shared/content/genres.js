@@ -168,3 +168,68 @@ export function buildGenresSave(live, map, fallback) {
     const rev = (Number.isInteger(live?.rev) ? live.rev : 0) + 1
     return { data: { _schemaVersion: GENRES_SCHEMA_VERSION, rev, map }, changed: changedParts(before, map) }
 }
+
+const artistKey = (artist) => nameKey(String(artist).replace(/\s*\*$/, ''))
+/** Appends to `into` the items of `from` it does not have (compared by `keyOf`); returns how many. */
+function addMissing(into, from, keyOf) {
+    const have = new Set(into.map(keyOf))
+    const missing = (from ?? []).filter(item => !have.has(keyOf(item)))
+    into.push(...missing)
+    return missing.length
+}
+/** Counts of what a merge brought, by kind. */
+const NOTHING_ADDED = () => ({ genres: 0, families: 0, subgenres: 0, names: 0, artists: 0 })
+
+function mergeSubgenre(into, from, added) {
+    added.names += addMissing(into.names, from.names, nameKey)
+    // an artist already there, with or without « *», is the same artist in that subgenre
+    added.artists += addMissing(into.artists, from.artists, artistKey)
+}
+
+function mergeFamily(into, from, added) {
+    added.names += addMissing(into.names, from.names, nameKey)
+    if (Array.isArray(from.artists)) {
+        into.artists = into.artists ?? []
+        added.artists += addMissing(into.artists, from.artists, artistKey)
+    }
+    for (const sub of from.subgenres) {
+        const there = into.subgenres.find(one => nameKey(one.name) === nameKey(sub.name))
+        if (there) mergeSubgenre(there, sub, added)
+        else { into.subgenres.push(JSON.parse(JSON.stringify(sub))); added.subgenres += 1 }
+    }
+}
+
+function mergeSplit(into, from, added) {
+    added.names += addMissing(into.names, from.names, nameKey)
+    for (const family of from.families) {
+        const there = into.families.find(one => one.id === family.id)
+        if (there) mergeFamily(there, family, added)
+        else { into.families.push(JSON.parse(JSON.stringify(family))); added.families += 1 }
+    }
+}
+
+/**
+ * What the map of the code has and a published map does not (F120, after F130: artists the code got after the owner published): the
+ * published map with those things ADDED — never removed nor changed. Genres and families are matched by id, subgenres by name,
+ * names and artists as the classifier compares them.
+ * @param {Object} published a checked map
+ * @param {Object} code the map of the code
+ * @returns {{ map: Object, added: { genres: number, families: number, subgenres: number, names: number, artists: number }, count: number }}
+ */
+export function withCodeAdditions(published, code) {
+    const map = JSON.parse(JSON.stringify(published))
+    const added = NOTHING_ADDED()
+    for (const genre of code.mapped) {
+        const there = map.mapped.find(one => one.id === genre.id)
+        if (there) mergeSplit(there, genre, added)
+        else { map.mapped.push(JSON.parse(JSON.stringify(genre))); added.genres += 1 }
+    }
+    mergeSplit(map.brazil, code.brazil, added)
+    for (const other of code.others) {
+        const there = map.others.find(one => one.id === other.id)
+        if (there) added.names += addMissing(there.names, other.names, nameKey)
+        else { map.others.push(JSON.parse(JSON.stringify(other))); added.genres += 1 }
+    }
+    const count = Object.values(added).reduce((sum, n) => sum + n, 0)
+    return { map, added, count }
+}

@@ -94,4 +94,20 @@ describe('«Genres» in the Painel (F120)', () => {
         expect(said?.getAttribute('data-genres-save')).toBe('failed')
         expect(said?.getAttribute('data-reason')).toBe('rules')
     })
+
+    it('a published map older than the code (artists added by the code later): the Painel says so, and «Bring them in» puts them in the map to publish', async () => {
+        const older = codeGenreMap()
+        const blues = older.mapped[0].families[0].subgenres[0]
+        blues.artists = blues.artists.filter((artist) => artist !== 'The Black Keys')
+        const { app, click, props } = await show({ genres: { start: { map: older, rev: 2, source: 'published' } } })
+        const notice = app.querySelector('[data-genres-from-code]')
+        expect(notice?.getAttribute('data-genres-from-code')).toBe('1')
+        expect(notice?.textContent).toContain('1 artist')
+        await click('[data-act="genres-from-code"]')
+        expect(app.querySelector('[data-genres-from-code]')).toBeNull()
+        expect(app.querySelector('.cms-bar')?.getAttribute('data-unsaved')).toBe('1')
+        await click('[data-act="save"]')
+        expect(props.genres!.store.saves[0].map.mapped[0].families[0].subgenres[0].artists).toContain('The Black Keys')
+    })
 })
+
