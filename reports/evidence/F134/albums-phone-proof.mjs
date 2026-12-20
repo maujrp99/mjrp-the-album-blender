@@ -109,6 +109,18 @@ async function run(engine, width, height) {
     })
     say(`${tag} · a series row shows its covers stacked, the albums and the years, and the blender`, shelf.stack === 3 && shelf.years === ' · 1970–1976' && shelf.blend, JSON.stringify(shelf))
     say(`${tag} · an open series is a shelf: one row of covers that slides sideways`, shelf.cards === 3 && shelf.oneRow && (shelf.slides || !phone), JSON.stringify(shelf))
+    // the bar answers the finger: nothing lies over its controls, and the funnel opens its sheet
+    const hits = await page.evaluate(() => ['genericSearch', 'filtersButton', 'seriesFoldAll'].map((id) => {
+      const el = document.getElementById(id); if (!el || !el.offsetParent) return [id, 'hidden']
+      const r = el.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)
+      return [id, el === hit || el.contains(hit) ? 'ok' : (hit ? hit.tagName + '.' + hit.className : 'none')]
+    }))
+    say(`${tag} · nothing lies over the controls of the bar`, hits.every(([, v]) => v === 'ok' || v === 'hidden'), JSON.stringify(hits))
+    const press = async (sel) => { const b = await page.locator(sel).boundingBox(); if (phone) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await page.waitForTimeout(600) }
+    await press('#filtersButton')
+    const sheet = await page.evaluate(() => Boolean([...document.querySelectorAll('.sheet__panel, .fbar__panel, [role=dialog]')].find((e) => e.offsetParent && e.getBoundingClientRect().height > 40)))
+    say(`${tag} · a tap on the funnel opens the filters`, sheet, String(sheet))
+    await page.keyboard.press('Escape'); await page.waitForTimeout(600)
     if (phone) {
       const at = async () => { const b = await page.locator('.series-group[data-series-id="s-punk"] .series-group-header h2').boundingBox(); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); await page.waitForTimeout(400) }
       await at()
@@ -116,8 +128,30 @@ async function run(engine, width, height) {
       say(`${tag} · a tap on the name of a series folds it`, turned === true, String(turned))
       await at()
     }
-    const fold = await page.$('#seriesFoldAll')
-    if (fold) { await fold.click(); await page.waitForTimeout(600); await page.evaluate(() => window.scrollTo(0, 0)); await shot('2-folded') }
+    // the fold, as a person uses it: «Collapse all», one series opened by its row, «Collapse all» again, one series turned twice
+    const state = () => page.evaluate(() => Object.fromEntries([...document.querySelectorAll('.series-group[data-series-id]')].map((g) => [g.dataset.seriesId, g.classList.contains('is-folded')])))
+    const allBtn = () => page.evaluate(() => { const b = document.getElementById('seriesFoldAll'); return { label: b?.getAttribute('aria-label'), pressed: b?.getAttribute('aria-pressed') } })
+    const tapRow = async (id) => {
+      const b = await page.locator(`.series-group[data-series-id="${id}"] .series-group-header h2`).boundingBox()
+      if (phone) await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); else await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2)
+      await page.waitForTimeout(400)
+    }
+    await press('#seriesFoldAll')
+    const s1 = await state(); const b1 = await allBtn()
+    say(`${tag} · «Collapse all» folds every series and turns into «Expand all»`, Object.values(s1).every(Boolean) && b1.pressed === 'true', JSON.stringify({ s1, b1 }))
+    await page.evaluate(() => window.scrollTo(0, 0)); await shot('2-folded')
+    await tapRow('s-punk')
+    const s2 = await state(); const b2 = await allBtn()
+    say(`${tag} · a row opens its own series only`, s2['s-punk'] === false && s2['s-disc'] === true && s2['s-vol5'] === true, JSON.stringify({ s2, b2 }))
+    await press('#seriesFoldAll')
+    const s3 = await state(); const b3 = await allBtn()
+    say(`${tag} · with one open, the bar's button folds them all again`, Object.values(s3).every(Boolean), JSON.stringify({ s3, b3 }))
+    await press('#seriesFoldAll')
+    const s4 = await state()
+    say(`${tag} · «Expand all» opens every series`, Object.values(s4).every((v) => v === false), JSON.stringify(s4))
+    await tapRow('s-disc'); const s5 = await state(); await tapRow('s-disc'); const s6 = await state()
+    say(`${tag} · one row folds and opens its series again`, s5['s-disc'] === true && s6['s-disc'] === false && s5['s-punk'] === false, JSON.stringify({ s5, s6 }))
+    await press('#seriesFoldAll')
     const heads = await page.evaluate(() => [...document.querySelectorAll('.series-group-header')].slice(0, 3).map((h) => {
       const r = (el) => el ? el.getBoundingClientRect() : null
       const a = r(h.querySelector('.series-fold, [data-action="fold-series"], .series-group-header__title button')); const n = r(h.querySelector('h2'))
