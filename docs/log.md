@@ -9187,3 +9187,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-19 21:30] decision — dispensa a85d9b40db99 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit. Palavras dele: «Merge dos filtros e ícones Mauctus (F114, PR 8) na main; a F114 nasceu no ramo e não está na Priorizada. MJRP: «move logo pra prod pls»».
+
+## [2026-12-19 21:31] decision — dispensa a5b05caa078d do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do gênero no Acervo (F111, PR 6) na main, você como juiz da tela. MJRP: «eu sou o juiz aqui» e «move logo pra prod pls»».
