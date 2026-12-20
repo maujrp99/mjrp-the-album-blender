@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-19 21:40] decision — F114: a página de uma série mostra o cabeçalho com editar e excluir
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 21:18): «qdo vc filtrar uma series, vc nao consegue editar, excluir nada, o titulo da serie nao aparece, o filtro nao deveria esconder isso». Já era assim em produção: a página de uma série desenhava só os álbuns. REQ-11: o cabeçalho da série (nome, contagem, editar, excluir; no celular o «⋯») sobre todos os álbuns, sem a seta. Na prova, uma série sem nome quebrava a ordem das etiquetas do filtro; a ordem passou a tratar o nome vazio.
+
 ## [2026-12-19 21:10] decision — F114 na via rápida; tasks no molde do SDD
 Branch: claude/project-thread-6008rh
 

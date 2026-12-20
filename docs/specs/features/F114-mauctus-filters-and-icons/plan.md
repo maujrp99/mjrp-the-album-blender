@@ -35,4 +35,5 @@ Protótipo v3; `mauctus-personal-finance/apps/web/src/elevar/engine.ts` (`fbar`)
 | REQ-08 | «Recolher todas» e a seta de cada série (da F113) | `test/screens/albums/SeriesGroups.fold.test.tsx`; `test/screens/albums/Albums.toolbar.test.tsx` |
 | REQ-09 | A lista de séries do filtro em ordem alfabética (da F113) | `test/screens/albums/Albums.toolbar.test.tsx` |
 | REQ-10 | Vários valores por grupo: marcar, desmarcar, uma etiqueta por valor; os modelos aceitam lista; duas séries em Album Series | `test/ui/FilterToolbar.many.test.tsx`; `test/models/filtersMany.test.js`; `test/screens/albums/Albums.toolbar.test.tsx`; `reports/evidence/F114/mauctus-bar-run.txt` |
+| REQ-11 | A página de uma série, pelo endereço e pelo filtro, com o nome, editar e excluir no cabeçalho | `test/screens/albums/Albums.toolbar.test.tsx`; `reports/evidence/F114/mauctus-bar-run.txt` |
 | Paridade | Tudo o que não mudou desenha como antes | `test/screens/*/…sameAsBefore.test.tsx` |
