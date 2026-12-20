@@ -9174,3 +9174,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-13 08:15] decision — dispensa 4ff17b0489e9 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-merge-commit. Palavras dele: «conserte as 13 agora e foque em deixar o doctor verde».
+
+## [2026-12-19 21:30] decision — dispensa a85d9b40db99 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit. Palavras dele: «Merge dos filtros e ícones Mauctus (F114, PR 8) na main; a F114 nasceu no ramo e não está na Priorizada. MJRP: «move logo pra prod pls»».
