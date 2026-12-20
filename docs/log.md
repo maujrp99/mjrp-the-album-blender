@@ -9,6 +9,14 @@
 
 
 
+## [2026-12-20 13:20] decision — F134: a barra e a seta das séries do Álbuns no iPhone
+Branch: claude/project-thread-fs06x8
+
+- MJRP (13:11), com print: a busca do Álbuns no iPhone com duas caixas e o funil minúsculo; perguntou se os ícones são os Lucide da Mauctus Glass. (13:13) a lista recolhida deselegante, com a seta solta acima do nome.
+- Causa: regras do celular da barra antiga (`#genericSearch`, `.filters-phone-button`) valiam sobre a barra da F114; a cabeça da série em coluna punha a seta numa linha só dela.
+- Correção: só CSS do celular (albums.css, playlists.css). Prova 8 de 8 no Chromium, 390 e 1280 (`reports/evidence/F134/`).
+- [revisável] decidido pelo agente: o funil segue `funnel` (F114), o mapa Mauctus pede `sliders-horizontal`; fica para o MJRP.
+
 ## [2026-12-20 11:42] decision — F120: o Painel traz para o mapa os artistas que o código ganhou depois da publicação
 Branch: claude/project-thread-1qfxsg
 

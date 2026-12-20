@@ -155,34 +155,31 @@
     display: none;
   }
 
-  .albums-view #genericSearch {
+  /* The bar of F114 on the phone (F134): the search field is the one box (its input has none of its own, filter-bar.css), and the
+     funnel and «Collapse all» are icon buttons of the same height, 44 px, so the three line up */
+  .albums-view .filters-section--sheet .fbar__search.is-open {
+    flex: 1 1 auto;
+  }
+
+  .albums-view .filters-section--sheet .fbar__field {
     height: var(--phone-target);
-    padding-left: 42px;
     border-radius: 12px;
-    background: var(--albums-raised);
     border-color: var(--albums-line);
-  }
-
-  .filters-phone-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    flex: none;
-    min-height: var(--phone-target);
-    padding: 0 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
     background: var(--albums-raised);
-    color: var(--albums-text);
+  }
+
+  .albums-view .filters-section--sheet .fbar__field input.form-control {
+    height: 100%;
     font-size: 16px;
-    font-weight: 600;
   }
 
-  .filters-phone-button:active {
-    background: var(--albums-raised-2);
+  .albums-view .filters-section--sheet .icon-button {
+    width: var(--phone-target);
+    height: var(--phone-target);
+    border-radius: 12px;
   }
 
-  .filters-phone-button__icon {
+  .albums-view .filters-section--sheet .icon-button__icon {
     width: 18px;
     height: 18px;
   }
@@ -472,10 +469,16 @@
   }
 
   /* ── 6. The series ──────────────────────────────────────────────────────────────────────────── */
+  /* 28 px after a series that shows its albums; folded series follow each other as rows of a list (F134) */
   .albums-view .all-series-container {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 0;
+  }
+
+  .albums-view .all-series-container > .series-group:not(.is-folded) + .series-group,
+  .albums-view .all-series-container > .series-group + .series-group:not(.is-folded) {
+    margin-top: 28px;
   }
 
   .albums-view .all-series-container > *,
@@ -507,11 +510,42 @@
     border-bottom: 1px solid var(--albums-line);
   }
 
+  /* The arrow on the line of the name, the count under the name (F134): before, the column put the arrow on a line of its own */
   .albums-view .series-group-header__title {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 2px;
+    row-gap: 2px;
     min-width: 0;
+  }
+
+  .albums-view .series-group-header .series-fold {
+    grid-row: 1 / span 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    min-width: 0;
+    height: var(--phone-target);
+    padding: 0;
+    margin-left: -6px;
+    color: var(--albums-text-2);
+  }
+
+  .albums-view .series-group-header .series-fold svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .albums-view .series-group-header__title > h2,
+  .albums-view .series-group-header__title > .series-group-header__count {
+    grid-column: -2 / -1;
+  }
+
+  /* a folded series is one row: no room kept under it for albums that are not drawn */
+  .albums-view .series-group.is-folded .series-group-header {
+    margin-bottom: 0;
   }
 
   .albums-view .series-group-header h2 {
