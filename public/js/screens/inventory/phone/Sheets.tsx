@@ -190,7 +190,7 @@ function FiltersFooter({ controller, close }: { controller: InventoryController;
 // ---------------------------------------------------------------------------------------------- the actions, the jump, the values
 
 function ActionsBody({ controller, close, pick }: { controller: InventoryController; close: () => void; pick?: SeriesPick }) {
-    const ids = ['addSeriesAlbumsBtn', 'updateRatingsBtn', ...(controller.state.value?.source === 'on' ? ['updateValuesBtn'] : [])]
+    const ids = ['addSeriesAlbumsBtn', 'updateRatingsBtn', ...(controller.state.value?.source === 'on' ? ['updateValuesBtn'] : []), 'downloadXlsxBtn', 'downloadCsvBtn']
     return (
         // the sheet goes first: what the action opens (a question) is not under it
         <div className="inv-sheet" onClickCapture={(event) => { if ((event.target as Element).closest('button:not([disabled])')) close() }}>

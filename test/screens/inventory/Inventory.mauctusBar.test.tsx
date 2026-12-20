@@ -80,7 +80,7 @@ describe('the inventory of the computer, the Mauctus way (F114)', () => {
         expect(menu().hidden).toBe(true)
         await click('#inventoryMoreActions')
         expect(menu().hidden).toBe(false)
-        expect([...menu().querySelectorAll('button')].map(button => button.id)).toEqual(['addSeriesAlbumsBtn', 'updateRatingsBtn'])
+        expect([...menu().querySelectorAll('button')].map(button => button.id)).toEqual(['addSeriesAlbumsBtn', 'updateRatingsBtn', 'downloadXlsxBtn', 'downloadCsvBtn']) // the downloads last (F127)
         await press(() => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })) })
         expect(menu().hidden).toBe(true)
         expect(document.activeElement).toBe(document.querySelector('#inventoryMoreActions'))

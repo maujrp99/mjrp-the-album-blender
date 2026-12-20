@@ -8,6 +8,12 @@
 
 
 
+## [2026-12-20 09:05] decision — F127: baixar o acervo em Excel ou CSV, e o protótipo do Acervo no celular
+Branch: claude/project-thread-ublpwm
+- Pedido do MJRP (08:29, 08:32): exportar o acervo para xlsx/CSV e um protótipo no comparador (consolidar, elevar, transformar) para a tela do Acervo no iPhone, onde o topo ocupava a tela inteira. Regra dele para o site todo: texto informativo leva ícone de informação (ℹ) ou de atenção (⚠).
+- Comparador: https://claude.ai/artifact/4JW4fBUFGjQSDPVQFhLxcd. 08:50: o MJRP escolheu «Transformar» (vem como F128).
+- F127 pela via rápida: dois botões no menu de ações, todos os álbuns, 22 colunas, .xlsx escrito sem biblioteca e CSV no jeito português. Prova no Chromium 10 de 10 (`reports/evidence/F127/download-run.txt`).
+
 ## [2026-12-19 23:40] decision — F111: o Acervo agrupado por gênero, implementado
 Branch: claude/project-thread-2087vw
 

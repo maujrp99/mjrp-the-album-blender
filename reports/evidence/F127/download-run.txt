@@ -1,0 +1,12 @@
+PASS chromium-1280 · the menu of actions offers the two downloads — Baixar planilha do Excel | Baixar CSV
+PASS chromium-1280 · «xlsx» downloads acervo-album-blender-2026-12-20.xlsx — acervo-album-blender-2026-12-20.xlsx 7524 B
+PASS chromium-1280 · «csv» downloads acervo-album-blender-2026-12-20.csv — acervo-album-blender-2026-12-20.csv 481 B
+PASS chromium-1280 · the CSV holds the 3 albums (the filter aside), in Portuguese, «;» between fields — ﻿Artista;Álbum;Ano;Situação;Formato;Gênero;Família;Subgênero;Estilos;Fonte do gênero;Valor;Moeda;Origem do valor;Valor lido em;Preço pago;Data da compra;Estado;Nota (BestEverAlbums);Notas;Entrou no acervo;Link do Discogs;Link do Spotify ⏎ Pearl Jam;Ten;1993;Tenho;CD;Rock, Grunge;;;;Você;;;;;;;;;"Edição ""remaster""; com encarte";2026-01-01;; ⏎ Pearl Jam;Vs.;1993;Não tenho;CD;;;;;;;;;;;;;;;2026-01-
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 · the menu of actions offers the two downloads — Baixar planilha do Excel | Baixar CSV
+PASS chromium-390 · «xlsx» downloads acervo-album-blender-2026-12-20.xlsx — acervo-album-blender-2026-12-20.xlsx 7524 B
+PASS chromium-390 · «csv» downloads acervo-album-blender-2026-12-20.csv — acervo-album-blender-2026-12-20.csv 481 B
+PASS chromium-390 · the CSV holds the 3 albums (the filter aside), in Portuguese, «;» between fields — ﻿Artista;Álbum;Ano;Situação;Formato;Gênero;Família;Subgênero;Estilos;Fonte do gênero;Valor;Moeda;Origem do valor;Valor lido em;Preço pago;Data da compra;Estado;Nota (BestEverAlbums);Notas;Entrou no acervo;Link do Discogs;Link do Spotify ⏎ Pearl Jam;Ten;1993;Tenho;CD;Rock, Grunge;;;;Você;;;;;;;;;"Edição ""remaster""; com encarte";2026-01-01;; ⏎ Pearl Jam;Vs.;1993;Não tenho;CD;;;;;;;;;;;;;;;2026-01-
+PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
+
+10 of 10 passed
