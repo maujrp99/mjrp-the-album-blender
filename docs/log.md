@@ -9282,3 +9282,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 01:00] decision — dispensa 80aa9a58e769 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Fechar o merge da divisão por disco (PR 16), já aprovado por você; a memória do projeto conflitou e o merge resolvido à mão pede a dispensa. MJRP: «Tudo aprovado»».
+
+## [2026-12-20 01:41] decision — dispensa 5b66b4dc21ed do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge da correção do gênero pela Wikipedia (F124, PR 13) na main, você como juiz. MJRP: «tudo hj vai comigo de juiz»».
