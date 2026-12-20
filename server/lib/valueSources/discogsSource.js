@@ -47,7 +47,7 @@ const { createPoliteQueue, PaceError } = require('../politeQueue')
 const { loadAlbumIdentity } = require('../albumIdentity')
 const { found, none, SOURCE_OUTCOMES } = require('../rankingSources/sourceOutcome')
 const { discogsSwitch, ON } = require('./valueSwitch')
-const { suggestionsOf, lowestForSaleOf, candidatesOf, readingsOfLabel, mostCollectedCd, releaseUrl } = require('./discogsParse')
+const { genresOf, suggestionsOf, lowestForSaleOf, candidatesOf, readingsOfLabel, mostCollectedCd, releaseUrl } = require('./discogsParse')
 const { version: SERVER_VERSION } = require('../../package.json')
 
 const NAME = 'Discogs'
@@ -251,7 +251,48 @@ function createDiscogsSource ({ http = axios, pace = discogsPace, env = process.
     }
   }
 
-  return { name: NAME, ask }
+  /** Genres read: found when Discogs names at least one genre, else not_found. */
+  const genresAnswer = (read, releaseOf) => (read.genres.length > 0
+    ? found({ genres: read.genres, styles: read.styles, ...(releaseOf && { release: releaseOf }) })
+    : none(SOURCE_OUTCOMES.NOT_FOUND))
+
+  /**
+   * The genres of the album asked for (F111): the master the identity rule accepts (its own page
+   * when the search result names no genre); with no master, the CD release; a known edition asks
+   * only its page. One request when the search already says the genres, two at most.
+   */
+  async function readGenres ({ artist, title, year, releaseId }, deadlineAt) {
+    if (releaseId) return genresAnswer(genresOf(await get(`/releases/${releaseId}`, {}, deadlineAt)), release(releaseId))
+    const asked = { artist, title, year }
+    const identity = await loadIdentity()
+    const searched = identity.titlesToSearch(asked)[0] || title
+    const master = accepted(identity, asked, candidatesOf(await search('master', asked, searched, deadlineAt), 'master'))
+    if (master) {
+      return master.genres.length > 0 ? genresAnswer(master) : genresAnswer(genresOf(await get(`/masters/${master.id}`, {}, deadlineAt)))
+    }
+    const single = accepted(identity, asked, candidatesOf(await search('release', asked, searched, deadlineAt), 'release'))
+    if (!single) return none(SOURCE_OUTCOMES.NOT_FOUND)
+    const edition = release(single.id, single.edition)
+    return single.genres.length > 0 ? genresAnswer(single, edition) : genresAnswer(genresOf(await get(`/releases/${single.id}`, {}, deadlineAt)), edition)
+  }
+
+  /**
+   * @param {{ artist: string, title: string, year?: number|string, releaseId?: number }} album
+   * @param {{ deadlineAt?: number }} [options]
+   * @returns {Promise<Object>} found with { genres, styles, release? } | not_found | not_configured
+   * @throws {UpstreamError} as `ask`
+   */
+  async function askGenres (album, { deadlineAt = Infinity } = {}) {
+    if (discogsSwitch(env) !== ON) return none(SOURCE_OUTCOMES.NOT_CONFIGURED)
+    try {
+      return await readGenres(album, deadlineAt)
+    } catch (err) {
+      if (err instanceof NoSuchPage) return none(SOURCE_OUTCOMES.NOT_FOUND)
+      throw err
+    }
+  }
+
+  return { name: NAME, ask, askGenres }
 }
 
 /** The queue of the running server: one for every request to Discogs of this instance. */

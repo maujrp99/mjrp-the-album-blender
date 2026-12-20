@@ -66,7 +66,7 @@ function isCandidate (one, type) {
  * says which one IS the album; this only lists them).
  * @param {*} body - the answer of GET /database/search
  * @param {'master'|'release'} type - a release counts only when it is a CD
- * @returns {Array<{ id: number, label: string, year: string, have: number, edition: string }>}
+ * @returns {Array<{ id: number, label: string, year: string, have: number, edition: string, genres: string[], styles: string[] }>}
  */
 function candidatesOf (body, type) {
   return listOf(body && body.results)
@@ -76,7 +76,8 @@ function candidatesOf (body, type) {
       label: one.title,
       year: yearOf(one.year),
       have: haveOf(one),
-      edition: editionTitle({ label: firstOf(one.label), year: yearOf(one.year), country: one.country })
+      edition: editionTitle({ label: firstOf(one.label), year: yearOf(one.year), country: one.country }),
+      ...genresOf(one)
     }))
     .sort((a, b) => b.have - a.have)
 }
@@ -123,7 +124,22 @@ function lowestForSaleOf (body) {
   return { lowest: { value: price.value, currency: price.currency.trim().toUpperCase() }, forSale: count(body.num_for_sale) }
 }
 
+/** A list of names as Discogs gives them: trimmed, no empty ones, no repeats, in the order given. */
+const namesOf = (value) => [...new Set(listOf(value).filter(name => typeof name === 'string').map(name => name.trim()).filter(Boolean))]
+
+/**
+ * The genres and styles of an album (F111): a master or a release answers `genres` and `styles`, a
+ * result of the search answers `genre` and `style`. Genres are the broad ones (Rock, Jazz, Latin),
+ * styles the narrow ones (Prog Rock, Shoegaze, MPB). Catalogue data, not a price: it may be kept.
+ * @param {*} body - a master, a release or a result of the search
+ * @returns {{ genres: string[], styles: string[] }} empty lists when there are none
+ */
+function genresOf (body) {
+  if (!isObject(body)) return { genres: [], styles: [] }
+  return { genres: namesOf(body.genres || body.genre), styles: namesOf(body.styles || body.style) }
+}
+
 /** The page of a release at Discogs: where "Data provided by Discogs." links to. */
 const releaseUrl = (id) => `https://www.discogs.com/release/${id}`
 
-module.exports = { lowestForSaleOf, suggestionsOf, candidatesOf, readingsOfLabel, mostCollectedCd, releaseUrl, editionTitle }
+module.exports = { genresOf, lowestForSaleOf, suggestionsOf, candidatesOf, readingsOfLabel, mostCollectedCd, releaseUrl, editionTitle }

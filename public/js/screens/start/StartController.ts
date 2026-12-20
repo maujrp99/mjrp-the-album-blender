@@ -26,7 +26,7 @@ import { router } from '../../router.js'
 import { openLoginWindow } from '../../stores/loginWindow.js'
 import { isSignedIn } from '../../utils/isSignedIn.js'
 import { toAlbumQuery } from '../../models/albumQuery.js'
-import { takeSeriesAlbums } from '../../stores/seriesHandoff.js'
+import { takeSeriesAlbums, takeSeriesName } from '../../stores/seriesHandoff.js'
 import { decodeEntities } from '../../models/text.js'
 import { isPhone } from '../../utils/isPhone.js'
 import { ScanStatus, SearchKind } from '../../models/scanState.js'
@@ -210,8 +210,14 @@ export class StartController {
         this.picker.start()
         // albums picked on the inventory (F110): they come into the dock in the order they were picked, once
         const handed = takeSeriesAlbums() as SeriesAlbum[]
+        const handedName = takeSeriesName()
         if (handed.length) {
             this.stagingController.addMany(handed)
+            // a series of a genre (F111) comes with its name: it stays as if typed, whatever albums follow
+            if (handedName) {
+                this.state.name = handedName
+                this.state.nameState = NameState.EDITED
+            }
             if (isPhone()) this.state.open = true // the phone shows the series it was brought to, not the empty search
         }
         this.stops.push(userStore.subscribe((user: Parameters<typeof isGuest>[0]) => {

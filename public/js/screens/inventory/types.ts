@@ -27,7 +27,28 @@ export interface InventoryItem {
     spotifyUrl?: string
     hasUserRanking?: boolean
     userRanking?: unknown[]
+    /** What was read of the genres (F111): models/inventoryGenre.js */
+    genreRead?: { genres: string[]; styles: string[]; source: string | null; catalog: string; readAt: string } | null
+    /** The genres the person wrote (F111), or null */
+    genresWritten?: string[] | null
     [name: string]: unknown
+}
+
+/** What the screen draws of the genres (F111). */
+export interface GenresView {
+    run: ActionState
+    waiting: number
+    choices: Array<{ genre: string; count: number }>
+}
+
+/** What the window of an item shows of its genres (F111). */
+export interface ItemGenres {
+    genres: string[]
+    styles: string[]
+    source: string | null
+    written: string[] | null
+    reading: boolean
+    busy: boolean
 }
 
 /** What models/inventoryValue.js `valueOfItem` says of one item. */
@@ -78,6 +99,8 @@ export interface ValueView {
     lowestShown: boolean
     sellerSettingsMissing: boolean
     run: ActionState
+    /** The value of an item in USD, or null (F75; the sum of a section by genre, F111) */
+    usdOf?: (item: InventoryItem) => number | null
 }
 
 export interface Stats {
@@ -92,7 +115,8 @@ export interface InventoryState {
     albums: InventoryItem[]
     filteredAlbums: InventoryItem[]
     stats: Stats
-    filters: { search: string; format: string | string[]; ownership: string }
+    filters: { search: string; format: string | string[]; ownership: string; genre: string | string[] }
+    genres: GenresView
     seriesAdd: ActionState
     ratings: ActionState
     sorting: { field: string; direction: string }
@@ -132,5 +156,11 @@ export interface InventoryController {
     handleForgetValue(albumId: string): Promise<boolean>
     handleReadValue(albumId: string): Promise<void>
     valueViewOf(albumId: string): { value: ItemValue; money: Money; source: string | null; busy: boolean }
+    handleReadGenres(): Promise<unknown>
+    handleStopGenres(): void
+    genresViewOf(albumId: string): ItemGenres
+    handleReadGenresOne(albumId: string): Promise<void>
+    handleWriteGenres(albumId: string, text: string): Promise<boolean>
+    handleForgetGenres(albumId: string): Promise<boolean>
     albumOfItem(item: InventoryItem, signal?: AbortSignal): Promise<unknown>
 }

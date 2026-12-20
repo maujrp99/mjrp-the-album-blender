@@ -2,6 +2,7 @@
  * valueApi - the three calls of the value of the inventory to the app's own server (F75):
  *
  *   POST /album-value     the Discogs value of one album
+ *   POST /album-genres    the genres of one album: Discogs first, Apple Music when Discogs has none (F111)
  *   GET  /value-sources   the switch of the Discogs values, for who is on the app: { discogs: 'on' | 'off' | 'unknown' }
  *   GET  /exchange-rates  the rates of the day from USD
  *
@@ -50,6 +51,13 @@ export function createValueApi({ fetchServer, base = '/api' }) {
     return {
         /** @param {{ artist, title, year?, releaseId? }} album */
         albumValue: (album, { signal = null } = {}) => call('/album-value', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(album)
+        }, { signal, timeoutMs: VALUE_TIMEOUT_MS }),
+
+        /** @param {{ artist, title, year?, releaseId?, appleMusicId? }} album */
+        albumGenres: (album, { signal = null } = {}) => call('/album-genres', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(album)

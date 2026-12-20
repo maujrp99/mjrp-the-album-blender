@@ -128,6 +128,8 @@ app.use('/api/enrich-album', guards.costly)
 // The value of the inventory (F75): the price of Discogs only to a person with an account, with
 // its own limit; the switch and the exchange rates to any signed-in person
 app.use('/api/album-value', guards.value)
+// The genres of an album (F111): the same door as the value, and its limit
+app.use('/api/album-genres', guards.value)
 app.use('/api/value-sources', guards.costly)
 app.use('/api/exchange-rates', guards.costly)
 // The Painel's routes (F82): the administrator only (cmsAdmins/{uid}, role "super"), with a limit of its own

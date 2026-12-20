@@ -51,6 +51,10 @@ export interface FilterToolbarProps {
     onRefresh?: () => void
     viewMode?: string | null
     onToggleView?: () => void
+    /** A view of the screen's own beside the grid and the list (the inventory's «By genre», F111): while one is pressed, neither of the two is. */
+    moreViews?: Array<{ id: string; icon: string; label: string; pressed: boolean; onClick: () => void }>
+    /** Goes to one view by name, for a screen with more than two (with `moreViews`); without it, a press toggles between the two. */
+    onView?: (mode: 'compact' | 'expanded') => void
     /** The screen's own buttons, after the funnel (Collapse all, Build a series, More actions). */
     extra?: ReactNode
     /** The words of the search field; the dictionary's by default. */
@@ -185,11 +189,17 @@ function Chips({ chosen, groups }: { chosen: Chosen[]; groups: FilterGroupProps[
 }
 
 function ViewToggles({ props }: { props: FilterToolbarProps }) {
-    const compact = props.viewMode === 'compact'
+    const other = (props.moreViews ?? []).some(view => view.pressed)
+    const compact = props.viewMode === 'compact' && !other
+    const go = (mode: 'compact' | 'expanded') => {
+        if (props.onView) props.onView(mode)
+        else if ((props.viewMode === 'compact') !== (mode === 'compact')) props.onToggleView?.()
+    }
     return (
         <span className="filters-views" role="group" aria-label={t('ui.filter.view')}>
-            <IconButton id="viewModeGrid" icon="Grid" label={t('ui.filter.gridView')} pressed={compact} onClick={() => { if (props.viewMode !== 'compact') props.onToggleView?.() }} />
-            <IconButton id="viewModeList" icon="List" label={t('ui.filter.listView')} pressed={!compact} onClick={() => { if (props.viewMode === 'compact') props.onToggleView?.() }} />
+            <IconButton id="viewModeGrid" icon="Grid" label={t('ui.filter.gridView')} pressed={compact} onClick={() => go('compact')} />
+            <IconButton id="viewModeList" icon="List" label={t('ui.filter.listView')} pressed={!compact && !other} onClick={() => go('expanded')} />
+            {(props.moreViews ?? []).map(view => <IconButton key={view.id} id={view.id} icon={view.icon} label={view.label} pressed={view.pressed} onClick={view.onClick} />)}
         </span>
     )
 }

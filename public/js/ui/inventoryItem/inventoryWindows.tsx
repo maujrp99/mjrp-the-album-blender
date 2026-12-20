@@ -8,6 +8,7 @@ import { isPhone } from '../../utils/isPhone.js'
 import type { Notify } from '../notify'
 import type { ItemLike } from './types'
 import { createTicker, ValueAndBuy, type ValueHost } from './ValueSection'
+import { GenreSection, type GenreHost } from './GenreSection'
 
 type Item = ItemLike
 
@@ -21,11 +22,17 @@ export interface InventoryViewHandle {
  * The window of the album of an item: what it keeps, the album of now from the album load, and the value section the controller answers for.
  * @param options.loadAlbum - (signal) => Promise<album|null>: the album as the album load has it now
  * @param options.value - the host of the «Estimated value» section: { view, onWrite, onForget, onRead }
+ * @param options.genres - the host of the «Genres» section (F111): { view, onRead, onWrite, onForget }; no section without it
  */
-export async function openInventoryView(item: Item, options: { loadAlbum: (signal: AbortSignal) => Promise<unknown>; value: ValueHost }): Promise<InventoryViewHandle> {
+export async function openInventoryView(item: Item, options: { loadAlbum: (signal: AbortSignal) => Promise<unknown>; value: ValueHost; genres?: GenreHost }): Promise<InventoryViewHandle> {
     const { openAlbumWindow } = await import('../albumWindow/openAlbumWindow')
     const ticker = createTicker()
-    const above = <ValueAndBuy item={item} host={options.value} phone={isPhone()} ticker={ticker} />
+    const above = (
+        <>
+            <ValueAndBuy item={item} host={options.value} phone={isPhone()} ticker={ticker} />
+            {options.genres ? <GenreSection host={options.genres} /> : null}
+        </>
+    )
     const handle = await openAlbumWindow(item, { loadAlbum: options.loadAlbum, above })
     return { redrawValue: ticker.bump, close: handle.close }
 }

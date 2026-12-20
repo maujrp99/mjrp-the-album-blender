@@ -1,7 +1,8 @@
 /**
  * The row of filters of the computer (F83 wave 6a; the port of InventoryView.renderFilters): the search, the format, the order, the switch between
  * grid and list, and the three actions of the collection. The status is chosen with the counts of the header (F75, REQ-02), not here. Since F114 it
- * is the Mauctus bar shared with Album Series and Playlists (ui/FilterToolbar.tsx); the actions of the collection are behind «More actions».
+ * is the Mauctus bar shared with Album Series and Playlists (ui/FilterToolbar.tsx); the actions of the collection are behind «More actions». Since F111
+ * the genre is a group of the funnel and «By genre» a third view beside the grid and the list.
  *
  * The search field is one element for the whole visit: the hand-made screen drew everything anew and gave the field back with its text and its caret,
  * and here the field is simply not made anew. It hears the event `input` by hand (an `onChange` of React does not hear a value written by script), and
@@ -9,7 +10,7 @@
  */
 import { useEffect, useRef, useState } from 'react'
 import { t } from '../../i18n/t.js'
-import { FilterToolbar, type FilterToolbarProps } from '../../ui/FilterToolbar'
+import { FilterToolbar, type FilterGroupProps, type FilterToolbarProps } from '../../ui/FilterToolbar'
 import { IconButton } from '../../ui/IconButton'
 import { FoldAllButton, type FoldState } from '../../ui/folding'
 import { choiceOf } from '../../models/inventorySort.js'
@@ -17,6 +18,7 @@ import { sortOptions } from '../../i18n/inventoryTexts.js'
 import { CollectionActions } from './CollectionActions'
 import type { InventoryController, InventoryState } from './types'
 import { PickStart, type SeriesPick } from './SeriesPick'
+import { genreFilterOptions } from './GenreGroups'
 
 /** The field of the search, for the computer's row and the phone's bar: the same behaviour, the two drawings differ in what they put around it. */
 export function useSearchField(controller: InventoryController, search: string) {
@@ -70,6 +72,16 @@ function MoreActions({ state, controller }: { state: InventoryState; controller:
  * The computer's bar (F114, REQ-07): the Mauctus bar of the other lists, with the search folded in an icon (the field keeps its id,
  * `inventorySearch`), the funnel with the order and the formats, then «Collapse all», «Build series» (an icon and its word) and «More actions».
  */
+/** The genre as a group of the funnel (F111, REQ-05): none before any album has a genre. */
+function genreGroup(state: InventoryState, controller: InventoryController): FilterGroupProps[] {
+    const options = genreFilterOptions(state)
+    if (!options) return []
+    return [{
+        id: 'genre', title: t('inventory.genre.label'), label: t('inventory.genre.all'), value: state.filters.genre, icon: 'Layers',
+        options, onChange: (value) => controller.handleFilterChange('genre', value)
+    }]
+}
+
 export function Filters({ state, controller, pick, folding }: { state: InventoryState; controller: InventoryController; pick?: SeriesPick; folding?: FoldState }) {
     const { filters, viewMode } = state
     const props: FilterToolbarProps = {
@@ -84,9 +96,14 @@ export function Filters({ state, controller, pick, folding }: { state: Inventory
             id: 'format', title: t('inventory.filter.format'), label: t('inventory.format.all'), value: filters.format || 'all', icon: 'Disc',
             options: FORMATS.map(code => ({ value: code, label: t(`inventory.format.${code}`) })),
             onChange: (value) => controller.handleFilterChange('format', value)
-        }],
+        }, ...genreGroup(state, controller)],
         viewMode: viewMode === 'list' ? 'expanded' : 'compact',
         onToggleView: () => controller.handleViewModeChange(viewMode === 'grid' ? 'list' : 'grid'),
+        onView: (mode) => controller.handleViewModeChange(mode === 'compact' ? 'grid' : 'list'),
+        moreViews: [{
+            id: 'toggleGenreView', icon: 'Layers', label: t('inventory.view.genre'), pressed: viewMode === 'genre',
+            onClick: () => controller.handleViewModeChange(viewMode === 'genre' ? 'grid' : 'genre')
+        }],
         extra: (
             <>
                 {folding ? <FoldAllButton state={folding} id="inventoryFoldAll" /> : null}

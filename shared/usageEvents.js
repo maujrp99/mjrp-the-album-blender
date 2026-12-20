@@ -38,7 +38,7 @@ export const RECIPES = freeze(['mjrp-balanced-cascade', 'top-n-popular', 'top-n-
 export const INVENTORY_STATUSES = freeze(['owned', 'not_owned', 'wishlist'])
 
 /** Which filter, sort or search of a screen was used. Never what was searched for. */
-export const FILTERS = freeze(['search', 'artist', 'year', 'source', 'mode', 'format', 'status', 'sort', 'series', 'batch'])
+export const FILTERS = freeze(['search', 'artist', 'year', 'source', 'mode', 'format', 'status', 'sort', 'series', 'batch', 'genre'])
 
 /** How an action that can end half done ended. */
 export const OUTCOMES = freeze(['complete', 'partial', 'stopped', 'failed'])
@@ -62,6 +62,9 @@ export const USAGE_EVENTS = Object.freeze({
     inventory_value_written: Object.freeze({}),
     inventory_value_removed: Object.freeze({}),
     inventory_values_read: Object.freeze({ scope: oneOf(['all', 'one']), count, outcome: oneOf(OUTCOMES) }),
+    // The genres of the inventory (F111): a run of «Read genres» or one album, and the genres the person wrote or took away
+    inventory_genres_read: Object.freeze({ scope: oneOf(['all', 'one']), count, outcome: oneOf(OUTCOMES) }),
+    inventory_genres_written: Object.freeze({}),
     inventory_albums_added: Object.freeze({ from: oneOf(['one', 'series']), count }),
     buy_link_opened: Object.freeze({ store: oneOf(['discogs', 'amazon', 'imusic']), place: oneOf(['card', 'album_window', 'phone_sheet']) }),
     filter_used: Object.freeze({ screen: oneOf(['albums', 'inventory', 'saved_playlists']), which: oneOf(FILTERS) }),

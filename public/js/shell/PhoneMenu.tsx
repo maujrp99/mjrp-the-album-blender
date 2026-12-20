@@ -33,7 +33,7 @@ interface Place {
 const PLACES: readonly Place[] = [
     { labelKey: 'shell.menu.newPlaylists', hintKey: 'shell.menu.newPlaylistsHint', route: 'playlists', icon: 'ListMusic' },
     { labelKey: 'shell.menu.seriesByArtist', route: 'artists', icon: 'User', soon: true },
-    { labelKey: 'shell.menu.seriesByGenre', route: 'genres', icon: 'Music', soon: true },
+    { labelKey: 'shell.menu.seriesByGenre', route: 'genres', icon: 'Music' },
     { labelKey: 'shell.menu.seriesByTrack', route: 'tracks', icon: 'List', soon: true }
 ]
 

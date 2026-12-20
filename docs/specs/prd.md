@@ -215,6 +215,7 @@ serves:: [[ROADMAP#^OUT-03]] ^EP-07
 ![[S-56-rank-my-inventory-by-acclaim-and-popularity]]
 ![[S-57-see-what-a-cd-costs-and-where-to-buy-it]]
 ![[S-84-build-a-series-from-albums-of-my-inventory]]
+![[S-85-group-my-inventory-by-genre]]
 
 
 

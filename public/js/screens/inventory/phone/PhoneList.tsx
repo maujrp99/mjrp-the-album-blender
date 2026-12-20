@@ -12,6 +12,7 @@ import { addSeriesAlbums } from '../inventoryActions'
 import type { InventoryBridge } from '../InventoryBridge'
 import type { InventoryController, InventoryState } from '../types'
 import { PhoneRow, PhoneTile, type PhoneActions } from './PhoneRow'
+import { GenreGroups } from '../GenreGroups'
 
 /** While the inventory loads: rows (or covers) of the same size, empty. */
 function Ghosts({ gallery }: { gallery: boolean }) {
@@ -72,11 +73,20 @@ function More({ total, shown, bridge }: { total: number; shown: number; bridge: 
 }
 
 export function PhoneList({ state, bridge, controller, actions }: { state: InventoryState; bridge: InventoryBridge; controller: InventoryController; actions: PhoneActions }) {
-    const gallery = viewForPhone(state) === ViewMode.GRID
+    const view = viewForPhone(state)
+    const gallery = view === ViewMode.GRID
     if (state.isLoading) return <Ghosts gallery={gallery} />
     if (state.filteredAlbums.length === 0) return <Empty hasItems={state.albums.length > 0} controller={controller} />
-    const shown = bridge.keepPhoneShown(state)
     const known = valuesOf(state)
+    // by genre (F111): the rows in sections, one per genre, every album of each (a section folds)
+    if (view === ViewMode.GENRE) {
+        return <GenreGroups state={state} phone renderItems={(items) => (
+            <ul className="inv-rows" aria-label={t('inventory.phone.albums')}>
+                {items.map(item => <PhoneRow key={bridge.cardKey(item.id)} item={item} value={known.values.get(item.id)} money={known.money} actions={actions} />)}
+            </ul>
+        )} />
+    }
+    const shown = bridge.keepPhoneShown(state)
     const items = state.filteredAlbums
     const rows = items.slice(0, shown).map(item => (gallery
         ? <PhoneTile key={bridge.cardKey(item.id)} item={item} value={known.values.get(item.id)} money={known.money} actions={actions} />

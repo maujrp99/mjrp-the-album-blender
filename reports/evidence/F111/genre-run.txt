@@ -1,0 +1,23 @@
+PASS chromium-1280 · three albums have no genre: the line says so and offers «Ler agora» — 3 álbuns ainda não têm gênero.Ler agora
+PASS chromium-1280 · «Por gênero» sits beside the grid and the list, not pressed — viewModeGrid:true viewModeList:false toggleGenreView:false
+PASS chromium-1280 · the genres read are written to the database (three items) — 3
+PASS chromium-1280 · «Ler agora» asks the server for the three albums only (never Ten, never Vs., whose genres he wrote) — No Code, Vitalogy, Yield
+PASS chromium-1280 · after the run nothing waits (No Code, found nowhere, is kept as such and not asked again on its own): the line offers «Ler gêneros» — Ler gêneros
+PASS chromium-1280 · the funnel has the genre group, each genre with its count — Rock (3) | Alternative (1) | Grunge (1) | Sem gênero ainda (1)
+PASS chromium-1280 · the genre Grunge leaves Vs. alone (his own word beats the read one of Ten) and shows a chip — 1 · Gênero: Grunge (1)
+PASS chromium-1280 · «Por gênero» draws one section per genre, the biggest first, no section by status — [{"genre":"Rock","name":"Rock","count":"3 álbuns","open":true,"cards":3},{"genre":"Alternative","name":"Alternative","count":"1 álbum","open":true,"cards":1},{"genre":"Grunge","name":"Grunge","count":"1 álbum","open":true,"cards":1},{"genre":"none","name":"Sem gênero ainda","count":"1 álbum","open":true,"cards":1}]
+PASS chromium-1280 · each section says how many albums it holds — 3 álbuns | 1 álbum | 1 álbum | 1 álbum
+PASS chromium-1280 · «Por gênero» is pressed, the grid and the list are not — viewModeGrid:false viewModeList:false toggleGenreView:true
+PASS chromium-1280 · «Recolher tudo» folds every genre — [false,false,false,false]
+PASS chromium-1280 · «Criar uma série» of Rock goes to Criar with «Rock» as the name — ["artistScanInput=","=","seriesNameInput=Rock"]
+PASS chromium-1280 · nothing spills sideways — 0
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-1280 · /genres opens the inventory by genre — /inventory · 3 sections
+PASS chromium-1280 · /genres: no error of the page
+PASS chromium-390 · the phone shows the line of the genres too — 3 álbuns ainda não têm gênero.Ler agora
+PASS chromium-390 · the filters sheet offers three views: Galeria, Lista, Por gênero — Galeria | Lista | Por gênero
+PASS chromium-390 · «Por gênero» draws the rows in sections by genre — [{"genre":"Grunge","name":"Grunge","count":"1 álbum","open":true,"cards":1},{"genre":"Rock","name":"Rock","count":"1 álbum","open":true,"cards":1},{"genre":"none","name":"Sem gênero ainda","count":"3 álbuns","open":true,"cards":3}]
+PASS chromium-390 · nothing spills sideways — 0
+PASS chromium-390 · no error of the page
+
+21 of 21 passed

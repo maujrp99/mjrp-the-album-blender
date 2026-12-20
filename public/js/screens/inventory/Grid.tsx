@@ -14,6 +14,7 @@ import { ItemCard, type ItemActions } from './ItemCard'
 import { ItemRow } from './ItemRow'
 import type { InventoryBridge } from './InventoryBridge'
 import type { InventoryItem, InventoryState } from './types'
+import { GenreGroups, genreSectionIds } from './GenreGroups'
 
 /** The order of the sections of the computer (F114, REQ-07): what the person has, what they want, what they do not have. */
 export const SECTION_ORDER = [InventoryStatus.OWNED, InventoryStatus.WISHLIST, InventoryStatus.NOT_OWNED] as const
@@ -28,7 +29,11 @@ const SECTION_TEXT: Record<string, string> = {
 export const sectionsOf = (items: InventoryItem[]): string[] => SECTION_ORDER.filter(status => items.some(item => statusOf(item) === status))
 
 /** The sections the computer shows now: none on the phone, none while the inventory is loading. */
-export const sectionsOnScreen = (state: InventoryState, phone: boolean): string[] => (phone || state.isLoading ? [] : sectionsOf(state.filteredAlbums))
+export const sectionsOnScreen = (state: InventoryState, phone: boolean): string[] => {
+    if (phone || state.isLoading) return []
+    // by genre (F111): the sections are the genres, and «Collapse all» folds them
+    return state.viewMode === 'genre' ? genreSectionIds(state) : sectionsOf(state.filteredAlbums)
+}
 
 function Items({ items, state, bridge, actions }: { items: InventoryItem[]; state: InventoryState; bridge: InventoryBridge; actions: ItemActions }) {
     const known = valuesOf(state)
@@ -43,10 +48,23 @@ function Items({ items, state, bridge, actions }: { items: InventoryItem[]; stat
     )
 }
 
+/** By genre (F111): the cards in one section per genre, folded by the same «Collapse all» as the sections by status. */
+function ByGenre({ state, bridge, actions, folding }: { state: InventoryState; bridge: InventoryBridge; actions: ItemActions; folding?: FoldState }) {
+    const known = valuesOf(state)
+    return (
+        <GenreGroups state={state} folding={folding} renderItems={(items) => (
+            <div className="albums-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {items.map(item => <ItemCard key={bridge.cardKey(item.id)} item={item} value={known.values.get(item.id)} money={known.money} actions={actions} />)}
+            </div>
+        )} />
+    )
+}
+
 export function Grid({ state, bridge, actions, folding }: { state: InventoryState; bridge: InventoryBridge; actions: ItemActions; folding?: FoldState }) {
     const { filteredAlbums, isLoading } = state
     if (isLoading) return <div className="p-8 text-center text-muted">{t('inventory.loading')}</div>
     if (filteredAlbums.length === 0) return <div className="p-12 text-center text-muted border border-dashed border-white/10 rounded-xl">{t('inventory.empty.filtered')}</div>
+    if (state.viewMode === 'genre') return <ByGenre state={state} bridge={bridge} actions={actions} folding={folding} />
     if (!folding) return <Items items={filteredAlbums} state={state} bridge={bridge} actions={actions} />
     // F114: one section per status, in the order of the sort inside each; a section folds its albums away and keeps its header
     return (

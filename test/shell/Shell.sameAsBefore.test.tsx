@@ -47,9 +47,16 @@ const keepOpen = (page: string): string => page
  *    its feature.
  */
 const marked = (page: string): string => (page.includes('data-feature="discogsValues"') ? page : page.replace(' id="discogsApiNotice"', ' data-feature="discogsValues" id="discogsApiNotice"'))
+/**
+ *  - «Series by genre» is no longer «Soon» in the menu of the phone (F111): it opens the inventory by genre, where each genre makes a series. The
+ *    old page of the two menus loses that one badge; the rest, the other two «Soon» included, is compared to the letter.
+ */
+const genreNotSoon = (page: string): string => page.replace('<span class="phone-menu__label">Series by genre</span></span><span class="phone-menu__soon">Soon</span>', '<span class="phone-menu__label">Series by genre</span></span>')
 const KNOWN_DIFFERENCES: Record<string, (page: string) => string> = {
     'the computer: Apple Music is asked when the panel opens: not connected · connected': keepOpen,
-    'the computer: the notice of the Discogs API · shown': marked
+    'the computer: the notice of the Discogs API · shown': marked,
+    'the phone: the menu, nobody signed in · the menu': genreNotSoon,
+    'the phone: the menu, signed in · the menu': genreNotSoon
 }
 /** The hand-made footer kept the sentence about the Discogs API in every page, hidden: with the values off it is not there at all now (F93). */
 const HIDDEN_NOTICE = /<p class="[^"]*" hidden="" id="discogsApiNotice">[^<]*<\/p>/g

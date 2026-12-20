@@ -1,5 +1,5 @@
 /**
- * inventoryViewMode - which view of the inventory is drawn (F75 on the computer, F89 on the phone).
+ * inventoryViewMode - which view of the inventory is drawn (F75 on the computer, F89 on the phone, F111 by genre).
  *
  * The computer draws a grid of cards or a list and keeps the person's choice in
  * `mjrp_inventory_view_mode`; with no choice it draws the grid. The phone keeps the SAME choice
@@ -7,20 +7,23 @@
  * list, which is what the phone had before the gallery existed. Pure: values in, a value out.
  */
 
+import { GENRE_VIEW, VIEW_STORAGE_KEY } from './inventoryViewKey.js'
+
 /** Where the choice is kept: the key the computer has always used. */
-export const VIEW_STORAGE_KEY = 'mjrp_inventory_view_mode'
+export { VIEW_STORAGE_KEY }
 
-/** The two views, as they are kept: «grid» is the gallery of covers. */
-export const ViewMode = Object.freeze({ GRID: 'grid', LIST: 'list' })
+/** The three views, as they are kept: «grid» is the gallery of covers; «genre» the sections by genre (F111). */
+export const ViewMode = Object.freeze({ GRID: 'grid', LIST: 'list', GENRE: GENRE_VIEW })
 
-/** Is this one of the two views (a stored value may be anything)? */
-export const isViewMode = (value) => value === ViewMode.GRID || value === ViewMode.LIST
+/** Is this one of the three views (a stored value may be anything)? */
+export const isViewMode = (value) => value === ViewMode.GRID || value === ViewMode.LIST || value === ViewMode.GENRE
 
 /**
  * The view the phone draws.
  * @param {{ viewMode?: string, viewChosen?: boolean }} [state] - `viewChosen`: the person chose one
- * @returns {string} ViewMode.GRID only for someone who chose it; otherwise ViewMode.LIST
+ * @returns {string} ViewMode.GRID or ViewMode.GENRE only for someone who chose it; otherwise ViewMode.LIST
  */
 export function viewForPhone(state) {
-    return state?.viewChosen === true && state.viewMode === ViewMode.GRID ? ViewMode.GRID : ViewMode.LIST
+    const chosen = state?.viewChosen === true ? state.viewMode : null
+    return chosen === ViewMode.GRID || chosen === ViewMode.GENRE ? chosen : ViewMode.LIST
 }
