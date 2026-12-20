@@ -146,7 +146,7 @@ serves:: [[ROADMAP#^OUT-03]] ^EP-01
 ![[S-52-see-every-series-finish-loading-on-albums-screen]]
 ![[S-53-every-screen-shows-the-album-i-asked-for]]
 ![[S-55-see-how-many-albums-the-albums-screen-holds]]
-![[S-87-search-an-album-by-its-name-when-building-a-series]]
+![[S-88-search-an-album-by-its-name-when-building-a-series]]
 
 ### EP-02 · Misturar uma série escolhendo a receita
 folder:: ep-02-blend-recipes

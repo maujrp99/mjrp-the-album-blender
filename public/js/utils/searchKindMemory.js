@@ -1,5 +1,5 @@
 /**
- * searchKindMemory - which side of the album picker the person used last, Artist or Album (F114): the picker opens on it the next time,
+ * searchKindMemory - which side of the album picker the person used last, Artist or Album (F115): the picker opens on it the next time,
  * on the Start screen and in the window to edit a series. Kept in this browser only; a browser that keeps nothing opens on Artist.
  */
 import { SearchKind } from '../models/scanState.js'

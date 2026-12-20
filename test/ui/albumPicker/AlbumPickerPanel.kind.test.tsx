@@ -1,5 +1,5 @@
 /**
- * F114 (REQ-03) - «Artist | Album» above the field of the album picker in the window to edit a series: the Album side asks for the albums
+ * F115 (REQ-03) - «Artist | Album» above the field of the album picker in the window to edit a series: the Album side asks for the albums
  * with the name, draws no type filters, and each card says whose album it is; a card picked goes to the window as on the Artist side.
  */
 import { describe, it, expect, afterEach, beforeEach, vi } from 'vitest'
@@ -11,7 +11,7 @@ import { AlbumPickerPanel } from '../../../public/js/ui/albumPicker/AlbumPickerP
 
 const album = (title: string, artist: string) => ({ id: `${artist}-${title}`, title, artist, year: '1971', type: 'Album', releaseDate: '1971-01-01' })
 
-describe('«Artist | Album» in the window to edit a series (F114)', () => {
+describe('«Artist | Album» in the window to edit a series (F115)', () => {
     let root: Root
     let host: HTMLDivElement
     const service = {

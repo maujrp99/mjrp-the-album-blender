@@ -187,7 +187,7 @@ class MusicKitCatalog {
     }
 
     /**
-     * The albums whose name matches a text, from any artist (F114): the catalog's own search, the closest first.
+     * The albums whose name matches a text, from any artist (F115): the catalog's own search, the closest first.
      * @param {string} title - the name of the album, as the person typed it
      * @param {number} [limit] - the catalog gives at most 25 albums per search
      * @returns {Promise<Array>} catalog albums in the shape of getArtistAlbums (may be empty)

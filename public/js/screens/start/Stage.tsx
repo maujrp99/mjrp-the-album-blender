@@ -76,7 +76,7 @@ function WhatIsASeries({ phone, open, setOpen }: { phone: boolean; open: boolean
 /** The line under the field: there when it has its one link. */
 const hintShows = (paste: boolean, scan: string): boolean => hintLink({ paste, notFound: scan === ScanStatus.EMPTY && !paste }) !== null
 
-/** «Artist | Album» (F114): inside the field on the computer, above it on the phone. Turning it searches the text of the field again. */
+/** «Artist | Album» (F115): inside the field on the computer, above it on the phone. Turning it searches the text of the field again. */
 function SearchSide({ controller, field }: { controller: StartController; field: RefObject<HTMLInputElement | null> }) {
     return (
         <KindSwitch

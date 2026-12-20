@@ -28,7 +28,7 @@ interface CardProps {
     album: SeriesAlbum
     place: number
     phone: boolean
-    /** The Album side (F114): the albums are of many artists, so the card says whose. */
+    /** The Album side (F115): the albums are of many artists, so the card says whose. */
     showArtist: boolean
     onPick: (id: string) => void
 }
@@ -88,7 +88,7 @@ function readResults(controller: StartController) {
     const albums = controller.albums()
     const created = controller.isCreated()
     const results = scan.status === ScanStatus.RESULTS
-    // the Album side (F114) shows every album the catalog gave, of many artists: no type filters, no «Add all»
+    // the Album side (F115) shows every album the catalog gave, of many artists: no type filters, no «Add all»
     const byTitle = scan.kind === SearchKind.ALBUM
     const visible = results ? (controller.picker.visible as SeriesAlbum[]) : []
     return {
@@ -102,7 +102,7 @@ function readResults(controller: StartController) {
 
 type ResultsRead = ReturnType<typeof readResults>
 
-/** The line under «Albums named …» (F114): how many albums, of how many artists, the closest first. */
+/** The line under «Albums named …» (F115): how many albums, of how many artists, the closest first. */
 function titleLine(albums: SeriesAlbum[]): string {
     const artists = new Set(albums.map(album => String(album.artist ?? '').toLowerCase())).size
     return t('start.title.line', {

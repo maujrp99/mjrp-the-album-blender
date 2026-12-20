@@ -114,7 +114,7 @@ export class AlbumSearchService {
     }
 
     /**
-     * The albums with a name, from any artist (F114): the search of the Album side of the picker. The catalog's
+     * The albums with a name, from any artist (F115): the search of the Album side of the picker. The catalog's
      * closest first, each classified with no AI list (the albums are of many artists: no list is asked, nothing paid)
      * and their variants grouped. The catalog has the same deadline as the scan of an artist.
      * @param {string} title

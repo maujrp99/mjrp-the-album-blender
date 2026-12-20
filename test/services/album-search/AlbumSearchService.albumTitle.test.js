@@ -1,5 +1,5 @@
 /**
- * F114 (REQ-01) - the search of the Album side: the albums with a name, of any artist, in the order the catalog ranks them, classified with
+ * F115 (REQ-01) - the search of the Album side: the albums with a name, of any artist, in the order the catalog ranks them, classified with
  * no AI list (nothing paid is asked) and their variants grouped; the catalog has the deadline of the scan of an artist.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
@@ -19,7 +19,7 @@ const raw = (title, artist, genre = 'Rock') => ({
     raw: { attributes: { name: title, trackCount: 10, genreNames: [genre, 'Music'] } }
 })
 
-describe('AlbumSearchService.scanAlbumTitle (F114)', () => {
+describe('AlbumSearchService.scanAlbumTitle (F115)', () => {
     let service
 
     beforeEach(() => {

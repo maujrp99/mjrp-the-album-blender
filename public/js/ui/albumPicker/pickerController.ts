@@ -1,5 +1,5 @@
 /**
- * The one album picker (F57): search an artist, see the albums by type, pick some; or search an album by its name, of any artist (F114). Ported to TypeScript in F83 wave 5b (it was
+ * The one album picker (F57): search an artist, see the albums by type, pick some; or search an album by its name, of any artist (F115). Ported to TypeScript in F83 wave 5b (it was
  * components/album-picker/AlbumPickerController.js): the same state machine and the same view port, so the Start screen and the panel inside
  * the window to edit a series are frames for one thing.
  *
@@ -12,7 +12,7 @@
  *   drawFilters(filters, counts) - the filter buttons: which are on, how many albums each has
  *   drawAlbums(albums)           - the album cards, when the scan has results
  *
- * The side of the search (F114): Artist scans the discography of an artist, newest first, through the type filters; Album asks the catalog
+ * The side of the search (F115): Artist scans the discography of an artist, newest first, through the type filters; Album asks the catalog
  * for the albums with that name, of many artists, the closest first, and shows them all (the type filters are of one artist's discography).
  * Each scan keeps the side it was asked on (`scan.kind`), so what is drawn is what was searched; the side chosen for the next search is
  * `kind`, remembered in this browser.
@@ -65,7 +65,7 @@ export interface PickerView {
 }
 
 export interface PickerOptions {
-    /** The one scan of an artist's albums, and the search of the albums with a name (the Album side, F114). */
+    /** The one scan of an artist's albums, and the search of the albums with a name (the Album side, F115). */
     service: { scanArtist: (text: string) => Promise<ScanAnswer>; scanAlbumTitle?: (text: string) => Promise<ScanAnswer> }
     view: PickerView
     /** What the screen does with a picked album. */

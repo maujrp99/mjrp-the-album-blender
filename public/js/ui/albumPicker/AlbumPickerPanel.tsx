@@ -6,7 +6,7 @@
  * cards, all drawn from the picker's state with the pieces of PickerParts.tsx. It decides nothing: a press asks the controller. The service
  * that scans an artist is given by the screen (a piece of `ui/` reaches no service).
  *
- * «Artist | Album» above the field (F114): on the Album side the cards are of many artists, so each says whose, and the type filters are
+ * «Artist | Album» above the field (F115): on the Album side the cards are of many artists, so each says whose, and the type filters are
  * not drawn (they are of one artist's discography).
  */
 import { useEffect, useRef, useState } from 'react'

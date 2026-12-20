@@ -1,4 +1,4 @@
-# Plan — Feature F114 · Spec: [[spec]]
+# Plan — Feature F115 · Spec: [[spec]]
 
 **Approved**: pendente — o MJRP julga a tela no PR.
 
@@ -15,7 +15,7 @@ Nenhuma nova. Ícones que já existem (`User`, `Disc`).
 `docs/specs/behavior.md` § Home (busca); `docs/specs/info-arch.md` § /start; `docs/specs/constitution.md` (complexidade por função).
 
 ## Risks & Considerations
-- As provas de paridade com as telas antigas (`Start.sameAsBefore`, `AlbumWindows.sameAsBefore`) mudariam em toda página com o campo: a diferença decidida sai numa forma canônica (`withoutF114`) e o resto é comparado à letra; um teste novo prova que a página tem o seletor.
+- As provas de paridade com as telas antigas (`Start.sameAsBefore`, `AlbumWindows.sameAsBefore`) mudariam em toda página com o campo: a diferença decidida sai numa forma canônica (`withoutF115`) e o resto é comparado à letra; um teste novo prova que a página tem o seletor.
 - O catálogo devolve no máximo 25 álbuns por busca; um nome muito comum pode deixar de fora o álbum procurado (dá para digitar o artista junto: «blue joni»).
 - Peso: alguns centos de bytes no script do Criar e da edição; o teto de peso roda no merge.
 
@@ -48,5 +48,5 @@ Nenhuma nova. Ícones que já existem (`User`, `Disc`).
 | REQ | Caso de teste | Critério / estado | Camada | Automatizado? |
 |---|---|---|---|---|
 | REQ-01 | AlbumSearchService.albumTitle (4), pickerController.kind (7) | `behavior#^home-search-by-album` | unidade | sim |
-| REQ-02 | Start.searchKind (9), Start.sameAsBefore (F114) | `behavior#^home-search-kind`, `^home-search-by-album-empty` | tela (jsdom) | sim |
-| REQ-03 | AlbumPickerPanel.kind (2), AlbumWindows.sameAsBefore (F114) | `behavior#^series-edit-search-kind` | componente (jsdom) | sim |
+| REQ-02 | Start.searchKind (9), Start.sameAsBefore (F115) | `behavior#^home-search-kind`, `^home-search-by-album-empty` | tela (jsdom) | sim |
+| REQ-03 | AlbumPickerPanel.kind (2), AlbumWindows.sameAsBefore (F115) | `behavior#^series-edit-search-kind` | componente (jsdom) | sim |

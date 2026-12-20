@@ -1,6 +1,6 @@
 ---
-id: S-87
-aliases: [S-87]
+id: S-88
+aliases: [S-88]
 type: requirement
 format: story
 status: In progress
@@ -8,7 +8,7 @@ epic: "[[prd#^EP-01]]"
 planned_for: "[[ROADMAP#^REL-41]]"
 points_to: ["[[behavior#^home-search-kind]]", "[[behavior#^home-search-by-album]]", "[[behavior#^home-search-by-album-empty]]", "[[behavior#^series-edit-search-kind]]"]
 ---
-# S-87 · Como quem monta uma série, quero buscar um álbum pelo nome, para que eu ache o álbum que lembro sem precisar lembrar o artista.
+# S-88 · Como quem monta uma série, quero buscar um álbum pelo nome, para que eu ache o álbum que lembro sem precisar lembrar o artista.
 
 ## pt-BR
 

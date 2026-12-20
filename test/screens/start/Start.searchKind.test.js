@@ -1,5 +1,5 @@
 /**
- * F114 (REQ-01, REQ-02) - «Artist | Album» on the Start screen: inside the field on the computer, in a row above it on the phone. On the
+ * F115 (REQ-01, REQ-02) - «Artist | Album» on the Start screen: inside the field on the computer, in a row above it on the phone. On the
  * Album side the field asks for an album name, the results are «Albums named …» with the artist on each cover, no type chips and no «Add
  * all»; a cover goes into the series as on the Artist side. Nothing found offers the other side.
  */
@@ -25,7 +25,7 @@ function screenIs(phone) {
     window.matchMedia = (query) => ({ matches: query.includes('max-width') ? phone : false, addEventListener: () => {}, removeEventListener: () => {} })
 }
 
-describe('«Artist | Album» on the Start screen (F114)', () => {
+describe('«Artist | Album» on the Start screen (F115)', () => {
     let app, view
     const $ = (selector) => app.querySelector(selector)
     const side = (kind) => app.querySelector(`#homeSearchKind [data-search-kind="${kind}"]`)

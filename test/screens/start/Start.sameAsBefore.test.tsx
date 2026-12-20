@@ -11,8 +11,8 @@
  * What the screen asked of the world outside (the catalog, the writing of the series, the move to another screen, the window to sign
  * in) is compared too.
  *
- * F114 (REQ-01, REQ-03) adds «Artist | Album» on purpose: the group of two buttons inside the field on the computer (where the search icon
- * was) and in a row above it on the phone, and «Search as an album» in the message of nothing found. `withoutF114` takes exactly that out
+ * F115 (REQ-01, REQ-03) adds «Artist | Album» on purpose: the group of two buttons inside the field on the computer (where the search icon
+ * was) and in a row above it on the phone, and «Search as an album» in the message of nothing found. `withoutF115` takes exactly that out
  * (and gives the computer its icon back), and the rest is compared to the letter; a test below holds that the page did change.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
@@ -42,8 +42,8 @@ const SEARCH_ICON = /<svg class="home-field__ico" shape="[^"]*"\/>/.exec(JSON.st
 const KIND_GROUP = /<div aria-label="[^"]*" class="home-kind" id="homeSearchKind" role="radiogroup">.*?<\/div>/
 const KIND_ROW = /<div class="home-kind-row">.*?<\/div><\/div>/
 const AS_ALBUM = /<button class="home-btn" data-search-kind="album" type="button">[^<]*<\/button>/
-/** A page with what F114 added taken out: the row of «Artist | Album» on the phone, the group in the field on the computer (the icon back), «Search as an album». */
-export function withoutF114(page: string | null): string | null {
+/** A page with what F115 added taken out: the row of «Artist | Album» on the phone, the group in the field on the computer (the icon back), «Search as an album». */
+export function withoutF115(page: string | null): string | null {
     if (!page?.startsWith('<')) return page
     return page.replace(KIND_ROW, '').replace(KIND_GROUP, SEARCH_ICON).replace(AS_ALBUM, '')
 }
@@ -119,13 +119,13 @@ describe('the Start screen in React draws what the hand-made one drew', () => {
             if (process.env.F83_DUMP) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/${key.replace(/\W+/g, '_')}.json`, JSON.stringify(snaps))
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
-                expect(withoutF114(page), `${key} · ${label}`).toBe(captured[key][label])
+                expect(withoutF115(page), `${key} · ${label}`).toBe(captured[key][label])
             }
         })
     }
 })
 
-describe('what F114 changed on purpose is «Artist | Album», and the page holds it', () => {
+describe('what F115 changed on purpose is «Artist | Album», and the page holds it', () => {
     afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers(); vi.restoreAllMocks() })
 
     it('the first visit has the group of the two sides in the field, Artist chosen, and only that differs', async () => {
@@ -134,7 +134,7 @@ describe('what F114 changed on purpose is «Artist | Album», and the page holds
         expect(page).toMatch(KIND_GROUP)
         expect(page).toContain('aria-checked="true" class="home-kind__btn is-on" data-search-kind="artist"')
         expect(page).not.toBe(captured[keyOf(scenario)]['the stage, the field, no bar'])
-        expect(withoutF114(page)).toBe(captured[keyOf(scenario)]['the stage, the field, no bar'])
+        expect(withoutF115(page)).toBe(captured[keyOf(scenario)]['the stage, the field, no bar'])
     })
 })
 

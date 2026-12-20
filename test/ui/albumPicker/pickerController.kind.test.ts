@@ -1,5 +1,5 @@
 /**
- * F114 (REQ-01, REQ-02) - the two sides of the one album picker. Album asks the catalog for the albums with the name and shows them all, in
+ * F115 (REQ-01, REQ-02) - the two sides of the one album picker. Album asks the catalog for the albums with the name and shows them all, in
  * the catalog's order (no type filter); Artist stays the scan of a discography through the filters. Turning the side searches the text
  * again, «Try again» keeps the side of the scan that failed, and the side is remembered in this browser.
  */
@@ -25,7 +25,7 @@ function make() {
     return { picker, service, drawn, warn }
 }
 
-describe('the sides of the album picker (F114)', () => {
+describe('the sides of the album picker (F115)', () => {
     beforeEach(() => { localStorage.clear() })
 
     it('on the Album side shows every album with the name, of many artists, in the order of the catalog', async () => {

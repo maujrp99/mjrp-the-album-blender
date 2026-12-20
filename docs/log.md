@@ -4,6 +4,14 @@
 
 
 
+
+## [2026-12-19 21:05] decision — a busca por álbum vira F115 (e a story S-88) e passa à via rápida
+Branch: claude/f115-search-an-album-by-its-name
+
+- O número F114 e a story S-87 também foram tomados pelos filtros e ícones Mauctus (PR 8), que entra antes: o integrador renumera esta feature para F115 e a story para S-88 (pastas, referências, prova em `reports/evidence/F115/`). As entradas antigas do log seguem com o número antigo.
+- Palavras do MJRP (2026-12-19 20:40): «vamos tudo com fast lane pls», confirmado às 20:51 («segue»): `lane: fast`; o Touch ID dele no merge é o veredito.
+- Prova no Mac antes do merge: `ENGINES=chromium,webkit`, 44 PASS e 0 FAIL.
+
 ## [2026-12-19 20:05] decision — F114: buscar um álbum pelo nome, com o seletor «Artista | Álbum»
 Branch: claude/project-thread-f7tjv5
 

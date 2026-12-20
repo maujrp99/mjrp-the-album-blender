@@ -1,9 +1,9 @@
-// F114 · «Artista | Álbum» on Criar, in a real browser, on the BUILT site of the branch: the switch stands inside the field on the computer and
+// F115 · «Artista | Álbum» on Criar, in a real browser, on the BUILT site of the branch: the switch stands inside the field on the computer and
 // above it on the phone; on Álbum the field asks for an album, the catalog's albums with the name come with their artists, without the type
 // chips and without «Adicionar todos»; a cover goes into the series; turning back to Artista searches the text again as a discography; the
 // side chosen is remembered after a reload. On the computer (1280) and on the phone (390).
 // The catalog is a stand-in of MusicKit (window.MusicKit) answering the two searches the app asks; nothing reaches Apple.
-//   DIST=<built site> OUT=<folder for the captures> [ENGINES=chromium,webkit] node reports/evidence/F114/search-by-album-proof.mjs
+//   DIST=<built site> OUT=<folder for the captures> [ENGINES=chromium,webkit] node reports/evidence/F115/search-by-album-proof.mjs
 // SAFETY (the network layer of reports/evidence/F109/reorder-albums-proof.mjs): Apple and Spotify hosts and every non-http scheme are ABORTED;
 // production Firebase is never reached (in-memory stand-ins, a stand-in guest); headless browsers only; the server closes at the end.
 import { chromium, webkit } from '@playwright/test'

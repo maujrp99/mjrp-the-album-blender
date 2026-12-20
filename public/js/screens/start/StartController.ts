@@ -89,7 +89,7 @@ export interface Scan {
     status: string
     generation: number
     query: string
-    /** What the text named: an artist or an album (models/scanState.js SearchKind, F114). */
+    /** What the text named: an artist or an album (models/scanState.js SearchKind, F115). */
     kind: string
     artist: string | null
     albums: SeriesAlbum[]
@@ -229,12 +229,12 @@ export class StartController {
         return this.picker.search(text)
     }
 
-    /** The side of the search the field is on: an artist or an album (F114). */
+    /** The side of the search the field is on: an artist or an album (F115). */
     get searchKind(): string {
         return this.picker.kind
     }
 
-    /** «Artist | Album» was turned: the text in the field is searched again on the new side (F114). */
+    /** «Artist | Album» was turned: the text in the field is searched again on the new side (F115). */
     setSearchKind(kind: string, text = ''): Promise<void> | undefined {
         if (this.state.mode !== 'artist') this.setMode('artist')
         const searched = this.picker.setKind(kind, text)

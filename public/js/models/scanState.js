@@ -21,7 +21,7 @@ export const ScanStatus = Object.freeze({
     FAILED: 'failed'        // the catalog did not answer, or answered with a failure - see `failure`
 })
 
-/** What the text of a scan names: an artist (their discography) or an album (the albums with that name, of any artist; F114). */
+/** What the text of a scan names: an artist (their discography) or an album (the albums with that name, of any artist; F115). */
 export const SearchKind = Object.freeze({
     ARTIST: 'artist',
     ALBUM: 'album'

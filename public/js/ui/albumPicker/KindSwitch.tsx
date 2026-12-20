@@ -1,5 +1,5 @@
 /**
- * KindSwitch - the two sides of the album picker, «Artist | Album» (F114): what the text of the field names. One piece for the Start
+ * KindSwitch - the two sides of the album picker, «Artist | Album» (F115): what the text of the field names. One piece for the Start
  * screen and for the window to edit a series; each gives its own classes (the Start screen draws with css/views/home.css, the window with
  * the site's utility classes) and the words it speaks.
  *
