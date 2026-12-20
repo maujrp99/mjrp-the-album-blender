@@ -72,3 +72,32 @@ describe('the series being built (F79)', () => {
         expect(list.hasAlbum('124')).toBe(false)
     })
 })
+
+describe('moveAlbumTo: a drag of the panel (F121)', () => {
+    const four = () => {
+        const onChange = vi.fn()
+        const list = new StagingAreaController({ onChange })
+        list.addMany(['a', 'b', 'c', 'd'].map(id => ({ id })))
+        onChange.mockClear()
+        return { list, onChange, ids: () => list.getSelectedAlbums().map(album => album.id) }
+    }
+
+    it('puts the album at the place, the others keep their order, and says so once', () => {
+        const { list, onChange, ids } = four()
+        list.moveAlbumTo('a', 2)
+        expect(ids()).toEqual(['b', 'c', 'a', 'd'])
+        list.moveAlbumTo('d', 0)
+        expect(ids()).toEqual(['d', 'b', 'c', 'a'])
+        expect(onChange).toHaveBeenCalledTimes(2)
+    })
+
+    it('its own place, a place past either end, or an album not in the series change nothing', () => {
+        const { list, onChange, ids } = four()
+        list.moveAlbumTo('b', 1)
+        list.moveAlbumTo('b', 4)
+        list.moveAlbumTo('b', -1)
+        list.moveAlbumTo('z', 0)
+        expect(ids()).toEqual(['a', 'b', 'c', 'd'])
+        expect(onChange).not.toHaveBeenCalled()
+    })
+})

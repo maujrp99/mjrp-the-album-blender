@@ -13,7 +13,7 @@
  * dock was drawn anew at each picture and gave the focus back to the control that had it, by a selector: here the body of the dock is keyed
  * on the number of pictures, and a layout effect gives the focus back the same way, so the page and the focus come out as they did.
  */
-import { Fragment, useEffect, useLayoutEffect, type ReactNode } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useState, type DragEvent, type ReactNode } from 'react'
 import { Icon } from '../../ui/Icon'
 import { CoverImage } from '../../ui/CoverImage'
 import { useSheetWindow } from '../../ui/SheetWindow'
@@ -164,17 +164,59 @@ function RowButton({ action, icon, label, id, disabled, onClick }: { action: str
     )
 }
 
-/** The rows of the series with ↑ ↓ ✕, in the panel of the computer and in the sheet of the phone. */
-function Rows({ controller, model }: { controller: StartController; model: DockModel }) {
+/** The drag to reorder, in the panel of the computer (F121, the pattern of F109): which row is held and which one it is over. The arrows do the same. */
+interface Drag {
+    over: number | null
+    start: (event: DragEvent, index: number) => void
+    overOn: (event: DragEvent, index: number) => void
+    drop: (event: DragEvent, index: number, id: string) => void
+    end: () => void
+}
+
+function useDrag(controller: StartController): Drag {
+    const [held, setHeld] = useState<number | null>(null)
+    const [over, setOver] = useState<number | null>(null)
+    const end = () => { setHeld(null); setOver(null) }
+    return {
+        over,
+        start: (event, index) => { setHeld(index); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(index)) },
+        overOn: (event, index) => { if (held === null) return; event.preventDefault(); setOver(index === held ? null : index) },
+        drop: (event, index) => {
+            if (held === null) return
+            event.preventDefault()
+            const id = controller.albums()[held]?.id
+            end()
+            if (id !== undefined) controller.moveTo(String(id), index)
+        },
+        end,
+    }
+}
+
+/** What a row of the panel takes to be dragged; the phone's sheet gives none (the browser's drag does not serve a finger). */
+function dragOf(drag: Drag | undefined, index: number, id: string) {
+    if (!drag) return {}
+    return {
+        draggable: true,
+        'data-over': drag.over === index ? 'true' : undefined,
+        onDragStart: (event: DragEvent) => drag.start(event, index),
+        onDragOver: (event: DragEvent) => drag.overOn(event, index),
+        onDrop: (event: DragEvent) => drag.drop(event, index, id),
+        onDragEnd: drag.end,
+    }
+}
+
+/** The rows of the series with ↑ ↓ ✕, in the panel of the computer (with a grip and a drag, F121) and in the sheet of the phone. */
+function Rows({ controller, model, drag }: { controller: StartController; model: DockModel; drag?: Drag }) {
     const last = model.albums.length - 1
     return (
-        <ol className="home-rows">
+        <ol className={`home-rows${drag ? ' home-rows--drag' : ''}`}>
             {model.albums.map((album, i) => {
                 const moved = model.moved?.id === album.id
                 const small = [album.artist, album.year].filter(Boolean).join(' · ') + (moved && model.moved ? ` · ${t(`start.panel.moved.${model.moved.dir}`)}` : '')
                 const title = album.title ?? ''
                 return (
-                    <li key={album.id} className={moved ? 'is-moved' : ''}>
+                    <li key={album.id} className={moved ? 'is-moved' : ''} {...dragOf(drag, i, String(album.id))}>
+                        {drag ? <i className="home-grip" title={t('start.panel.grip')} aria-hidden="true"><Icon name="GripVertical" className="home-ico" /></i> : null}
                         <span className="home-num">{String(i + 1)}</span>
                         <span className="home-rcv"><CoverImage src={coverOf(album, '100')} className="home-rcv__img" alt="" /></span>
                         <span className="home-rt"><strong>{title}</strong><small>{small}</small></span>
@@ -192,14 +234,15 @@ function Rows({ controller, model }: { controller: StartController; model: DockM
 
 /** The series panel (computer): the rows with ↑ ↓ ✕, above the dock. */
 function Panel({ controller, model }: { controller: StartController; model: DockModel }) {
+    const drag = useDrag(controller)
     return (
         <div className="home-panel" role="region" aria-label={t('start.panel.region')} id="homeSeriesPanel">
             <div className="home-panel__head">
                 <h3>{`${t('start.panel.title')} `}<span>{plural(model.albums.length)}</span></h3>
                 <DockButton text={t('start.dock.done')} className="home-btn is-ghost" action="close" onClick={() => controller.closePanel()} />
             </div>
-            <p className="home-order">{t('start.panel.order')}</p>
-            <Rows controller={controller} model={model} />
+            <p className="home-order">{t('start.panel.orderDrag')}</p>
+            <Rows controller={controller} model={model} drag={drag} />
         </div>
     )
 }
