@@ -2,7 +2,7 @@
  * The inventory by genre (F111, S-85): the third view beside the grid and the list (REQ-06), the run of «Read genres» (REQ-03) and «Create a series»
  * of each genre (REQ-07). Each section is a genre present in what the filters let through, the biggest first, with its name, how many albums, the sum
  * of their values, and a button that takes its albums to the Start screen, named after the genre (the way of «Build a series», F110). An album of two
- * genres is in both sections; the albums with no genre yet are in the last one. A section folds and unfolds (its header is a button); on the computer
+ * genres is in both sections (F119: each album is in the section of its one genre; Rock splits in the MJRP's families, each in its subgenres); the albums with no genre yet are in the last one. A section folds and unfolds (its header is a button); on the computer
  * the folding is the screen's (ui/folding.tsx, F114), so «Collapse all» of the bar folds the genres as it folds the statuses.
  *
  * The rules are the models' (models/inventoryGroups.js, models/inventoryGenre.js); the albums of a section are drawn by the caller (the cards of the
@@ -21,7 +21,9 @@ import type { FoldState } from '../../ui/folding'
 import type { InventoryController, InventoryItem, InventoryState } from './types'
 import '../../i18n/genreTexts.js'
 
-type Group = { genre: string; items: InventoryItem[]; count: number; usd: number; valued: number }
+type Subgroup = { subgenre: string | null; items: InventoryItem[] }
+type Family = { family: string; items: InventoryItem[]; count: number; usd: number; valued: number; subgenres: Subgroup[] }
+type Group = { genre: string; items: InventoryItem[]; count: number; usd: number; valued: number; families?: Family[] }
 
 /** The id a genre's section folds by: apart from the ids of the statuses, whatever the genre is called. */
 const sectionId = (genre: string): string => `genre:${genre}`
@@ -34,8 +36,14 @@ function groupsOf(state: InventoryState): Group[] {
     return groupByGenre(state.filteredAlbums, usdOf as (item: object) => number | null) as Group[]
 }
 
-/** The ids of the sections by genre on screen, in their order: what «Collapse all» folds. */
-export const genreSectionIds = (state: InventoryState): string[] => groupsOf(state).map(group => sectionId(group.genre))
+/** The id a family of rock folds by (F119). */
+const familyId = (family: string): string => `genre:Rock/${family}`
+
+/** The ids of the sections by genre on screen, in their order, with the families of rock: what «Collapse all» folds. */
+export const genreSectionIds = (state: InventoryState): string[] =>
+    groupsOf(state).flatMap(group => [sectionId(group.genre), ...(group.families ?? []).map(one => familyId(one.family))])
+
+const familyName = (family: string): string => t(`inventory.genre.family.${family}`)
 
 const genreName = (genre: string): string => (genre === NO_GENRE ? t('inventory.genre.none') : genre)
 
@@ -48,19 +56,18 @@ export function createSeriesOfGenre(genre: string, items: InventoryItem[], go: (
     go(START_ROUTE)
 }
 
-function Section({ genre, items, count, total, children, phone, go, folding }: { genre: string; items: InventoryItem[]; count: number; total: string; children: ReactNode; phone: boolean; go?: (path: string) => void; folding?: FoldState }) {
+function Section({ foldId, name, seriesName, genre, items, count, total, children, phone, go, folding, family }: { foldId: string; name: string; seriesName: string; genre: string; items: InventoryItem[]; count: number; total: string; children: ReactNode; phone: boolean; go?: (path: string) => void; folding?: FoldState; family?: string }) {
     const [openHere, setOpenHere] = useState(true)
-    const open = folding ? !folding.isFolded(sectionId(genre)) : openHere
-    const toggle = () => (folding ? folding.toggle(sectionId(genre)) : setOpenHere(current => !current))
-    const name = genreName(genre)
+    const open = folding ? !folding.isFolded(foldId) : openHere
+    const toggle = () => (folding ? folding.toggle(foldId) : setOpenHere(current => !current))
     const id = useId()
     const { ownedOnly } = seriesItemsOfSection(items)
     return (
-        <section className="genre-section" data-phone={phone ? 'true' : undefined} data-role="genre-section" data-genre={genre}>
+        <section className={family ? 'genre-section genre-section--family pl-4' : 'genre-section'} data-phone={phone ? 'true' : undefined} data-role={family ? 'genre-family' : 'genre-section'} data-genre={genre} data-family={family}>
             <div className="genre-section__header flex items-center gap-3 py-3 border-b border-white/10">
                 <button type="button" className="genre-section__toggle flex items-center gap-2 flex-1 text-left" aria-expanded={open} aria-controls={id} onClick={toggle}>
                     <span className="genre-section__chevron" aria-hidden="true">{open ? '▾' : '▸'}</span>
-                    <span className="genre-section__name text-lg font-semibold text-white" data-role="genre-name">{name}</span>
+                    <span className={family ? 'genre-section__name text-base font-semibold text-white' : 'genre-section__name text-lg font-semibold text-white'} data-role={family ? 'family-name' : 'genre-name'}>{name}</span>
                     <span className="genre-section__count text-sm text-muted" data-role="genre-count">{tPlural('inventory.group.count', count, { count })}</span>
                     <span className="genre-section__value text-sm text-gray-300" data-role="genre-value">{total}</span>
                 </button>
@@ -69,7 +76,7 @@ function Section({ genre, items, count, total, children, phone, go, folding }: {
                     className="btn btn-secondary btn-sm whitespace-nowrap"
                     data-action="genre-series"
                     title={ownedOnly ? t('inventory.group.createSeriesHint', { genre: name }) : t('inventory.group.noOwned', { genre: name })}
-                    onClick={() => createSeriesOfGenre(genre, items, go)}
+                    onClick={() => createSeriesOfGenre(seriesName, items, go)}
                 >
                     {t('inventory.group.createSeries')}
                 </button>
@@ -79,18 +86,39 @@ function Section({ genre, items, count, total, children, phone, go, folding }: {
     )
 }
 
+/** The albums of a family of rock, under the name of each subgenre (F119). */
+function Subgenres({ subgenres, renderItems }: { subgenres: Subgroup[]; renderItems: (items: InventoryItem[]) => ReactNode }) {
+    return (
+        <>
+            {subgenres.map(group => (
+                <div key={group.subgenre ?? ''} className="genre-subgenre pb-4" data-role="genre-subgenre" data-subgenre={group.subgenre ?? ''}>
+                    <h4 className="genre-subgenre__name text-sm font-semibold text-gray-300 pb-2">{group.subgenre ?? t('inventory.genre.noSubgenre')} <span className="text-muted font-normal">({group.items.length})</span></h4>
+                    {renderItems(group.items)}
+                </div>
+            ))}
+        </>
+    )
+}
+
 /**
  * The sections by genre of what the filters let through.
  * @param renderItems - draws the albums of one section (the cards, the rows)
  */
 export function GenreGroups({ state, renderItems, phone = false, go, folding }: { state: InventoryState; renderItems: (items: InventoryItem[]) => ReactNode; phone?: boolean; go?: (path: string) => void; folding?: FoldState }) {
     const known = state.value
+    const totalOf = (group: { usd: number; valued: number }): string => (known ? totalText({ sum: group.usd, valued: group.valued }, known.money) : '—')
     const groups = groupsOf(state)
     return (
         <div className="genre-groups fade-in" data-role="genre-groups">
             {groups.map(group => (
-                <Section key={group.genre} genre={group.genre} items={group.items} count={group.count} total={known ? totalText({ sum: group.usd, valued: group.valued }, known.money) : '—'} phone={phone} go={go} folding={folding}>
-                    {renderItems(group.items)}
+                <Section key={group.genre} foldId={sectionId(group.genre)} name={genreName(group.genre)} seriesName={group.genre} genre={group.genre} items={group.items} count={group.count} total={totalOf(group)} phone={phone} go={go} folding={folding}>
+                    {group.families
+                        ? group.families.map(one => (
+                            <Section key={one.family} family={one.family} foldId={familyId(one.family)} name={familyName(one.family)} seriesName={familyName(one.family)} genre={group.genre} items={one.items} count={one.count} total={totalOf(one)} phone={phone} go={go} folding={folding}>
+                                <Subgenres subgenres={one.subgenres} renderItems={renderItems} />
+                            </Section>
+                        ))
+                        : renderItems(group.items)}
                 </Section>
             ))}
         </div>

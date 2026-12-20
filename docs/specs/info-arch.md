@@ -88,7 +88,7 @@ A barra do topo leva a cada nó do Sitemap. A janela do álbum abre sobre o inve
 
 Cabeçalho com o título, as contagens por status e a caixa do total; avisos; barra de filtros e ações; grade de cartões.
 
-Por gênero (F111): abaixo da barra, a linha dos gêneros («N albums have no genre yet.» e «Read them now», ou a corrida com «Stop»); no funil, o grupo «Genre» depois de «Format»; «By genre» é o terceiro ícone de vista, depois de grade e lista. A vista por gênero troca as seções por situação por uma seção por gênero: seta, nome, contagem, soma dos valores e, à direita, «Create a series». No celular, «By genre» é a terceira opção de vista da folha «Filters», que também traz o grupo «Genre»; as seções vêm com as linhas.
+Por gênero (F111): abaixo da barra, a linha dos gêneros («N albums have no genre yet.» e «Read them now», ou a corrida com «Stop»); no funil, o grupo «Genre» depois de «Format»; «By genre» é o terceiro ícone de vista, depois de grade e lista. A vista por gênero troca as seções por situação por uma seção por gênero: seta, nome, contagem, soma dos valores e, à direita, «Create a series». Na seção Rock (F119), as famílias do rock são seções dentro dela, recuadas, com a mesma linha (seta, nome da família, contagem, valor, «Create a series»); dentro de cada família, o nome do subgênero com a contagem entre parênteses, e os álbuns dele; os sem subgênero em «No subgenre». No celular, «By genre» é a terceira opção de vista da folha «Filters», que também traz o grupo «Genre»; as seções vêm com as linhas.
 
 ### Janela do álbum do inventário
 

@@ -8,6 +8,16 @@
 
 
 
+
+## [2026-12-20 01:40] decision — F119: gênero e subgênero no Acervo, com o rock nas famílias do MJRP
+Branch: claude/project-thread-2087vw
+
+- MJRP (00:50): os gêneros ficaram granulares demais, principalmente no rock. (00:51) o Jorge Ben saiu como Latin Jazz: «Jorge Ben é MPB». (01:02) «Tudo bem Gênero e Subgênero pra mim», com o mapa dele de 27 subgêneros em 6 famílias do rock. Via rápida, a pedido dele (19/12 23:40).
+- Causa: o Apple Music manda um nome fino por álbum, e cada nome virava uma seção; o Discogs põe a música brasileira sob Latin e diz MPB só nos estilos.
+- Uma regra pura no app (`models/genreFamilies.js`): nada muda no servidor nem no banco, e nada precisa ser lido de novo. 20 de 20 no Chromium (`reports/evidence/F119/genre-families-run.txt`).
+- Peso: script principal +10 B, depois da 1ª tela +3.266 B (medidos na nuvem contra a main 2baf85eb); medir no Mac.
+- [revisável] decidido pelo agente: ver § Decisões do agente na spec da F119.
+
 ## [2026-12-19 23:40] decision — F111: o Acervo agrupado por gênero, implementado
 Branch: claude/project-thread-2087vw
 

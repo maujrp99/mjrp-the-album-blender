@@ -1,0 +1,21 @@
+PASS chromium-1280 sections: Rock first, MPB and Jazz, no Latin — ["Rock:7 álbuns","Jazz:1 álbum","MPB:1 álbum"]
+PASS chromium-1280 Jorge Ben is in MPB — ["jb"]
+PASS chromium-1280 rock families in his order — ["Raízes, Blues e Grooves Americanos","Peso, Riffs e Estádios","Experimentação, Conceito e Técnica","Urgência, Ruptura e Sintetizadores","Cena Alternativa, Indie e Atmosferas","Outros do rock"]
+PASS chromium-1280 subgenres inside the families — ["Blues Rock=hendrix","Hard Rock=zep","Progressive Rock=genesis+yes","Punk Rock=ramones","Grunge=nirvana","=odd"]
+PASS chromium-1280 jazz keeps its subgenre apart, no family — ["Blues Rock=hendrix","Hard Rock=zep","Progressive Rock=genesis+yes","Punk Rock=ramones","Grunge=nirvana","=odd"]
+PASS chromium-1280 nothing sideways — 0
+PASS chromium-1280 a family folds
+PASS chromium-1280 «Criar uma série» of a family takes its name to Criar — Experimentação, Conceito e Técnica
+PASS chromium-1280 no page errors
+PASS chromium-1280 no outside host reached
+PASS chromium-390 sections: Rock first, MPB and Jazz, no Latin — ["Rock:7 álbuns","Jazz:1 álbum","MPB:1 álbum"]
+PASS chromium-390 Jorge Ben is in MPB — ["jb"]
+PASS chromium-390 rock families in his order — ["Raízes, Blues e Grooves Americanos","Peso, Riffs e Estádios","Experimentação, Conceito e Técnica","Urgência, Ruptura e Sintetizadores","Cena Alternativa, Indie e Atmosferas","Outros do rock"]
+PASS chromium-390 subgenres inside the families — ["Blues Rock=hendrix","Hard Rock=zep","Progressive Rock=genesis+yes","Punk Rock=ramones","Grunge=nirvana","=odd"]
+PASS chromium-390 jazz keeps its subgenre apart, no family — ["Blues Rock=hendrix","Hard Rock=zep","Progressive Rock=genesis+yes","Punk Rock=ramones","Grunge=nirvana","=odd"]
+PASS chromium-390 nothing sideways — 0
+PASS chromium-390 a family folds
+PASS chromium-390 «Criar uma série» of a family takes its name to Criar — Experimentação, Conceito e Técnica
+PASS chromium-390 no page errors
+PASS chromium-390 no outside host reached
+20 of 20
