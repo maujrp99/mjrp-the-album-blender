@@ -33,6 +33,7 @@ import { jumpTargets, jumpsByLetter } from '../../../models/inventoryJump.js'
 import { totalText } from '../../../models/inventoryCard.js'
 import { CollectionActions, actionAbout } from '../CollectionActions'
 import { amountText } from '../money'
+import { useSearchField } from '../Filters'
 import { editItem, removeItem, viewItem } from '../inventoryActions'
 import type { InventoryBridge } from '../InventoryBridge'
 import type { InventoryController, InventoryItem, ItemValue, Money, ValueView } from '../types'
@@ -136,6 +137,19 @@ function ItemSheet({ item, known, close, controller, bridge, onStatus }: { item:
 // ---------------------------------------------------------------------------------------------- the view, the format and the order
 
 /** The three groups; each choice applies at once and the group is made anew, as the hand-made sheet made it. */
+/** F128: on the wall and the genres the search is the first thing of «Filters» (the top keeps only the views); the list has it in its bar. */
+function SheetSearch({ controller }: { controller: InventoryController }) {
+    const search = useSearchField(controller, controller.state.filters.search || '')
+    return (
+        <Group>
+            <div className="inv-bar__field inv-sheet__search">
+                <span className="inv-bar__search-icon"><Icon name="Search" className="inv-icon" /></span>
+                <input ref={search} type="search" id="inventorySearch" placeholder={t('inventory.search.phonePlaceholder')} aria-label={t('inventory.search.label')} enterKeyHint="search" className="inv-bar__search" defaultValue={controller.state.filters.search || ''} />
+            </div>
+        </Group>
+    )
+}
+
 function FiltersBody({ controller }: { controller: InventoryController }) {
     const [round, setRound] = useState(0)
     const state = controller.state
@@ -144,6 +158,7 @@ function FiltersBody({ controller }: { controller: InventoryController }) {
     const choose = (apply: () => void) => () => { apply(); setRound(round + 1) }
     return (
         <div className="inv-sheet" key={round}>
+            {view !== ViewMode.LIST ? <SheetSearch controller={controller} /> : null}
             <Group>
                 <Heading>{t('inventory.sheet.filters.view')}</Heading>
                 <div className="inv-segments inv-segments--views" role="group" aria-label={t('inventory.sheet.filters.view')}>
@@ -323,6 +338,8 @@ export function usePhoneSheets(controller: InventoryController, bridge: Inventor
             }
             sheet.show({ id: 'inventoryJumpSheet', title: byLetter ? t('inventory.phone.jumpArtist') : t('inventory.phone.jumpPosition'), closeLabel, focusFirst: false, render: (close) => <JumpBody controller={controller} close={close} onJump={onJump} /> })
         },
+        /** F128: «Value» of the views, a sheet over the wall with what the screen gives it to draw (the totals, the notices, the downloads). */
+        openPanel: (render: () => ReactNode) => sheet.show({ id: 'inventoryValuePanelSheet', title: t('inventory.wall.valueTitle'), closeLabel, render }),
         /** «Lowest asking prices · Why?» / «About the values»: what the computer shows around its totals, in a sheet. */
         openValues: () => {
             const details = detailsOf(controller.state.value)

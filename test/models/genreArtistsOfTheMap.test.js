@@ -105,3 +105,31 @@ describe('F124 REQ-02: for another artist, the first name leads', () => {
         expect(classifyGenre(['Manguebeat'], 'Someone').subgenre).toBe('Mangue-Rock')
     })
 })
+
+describe('F129: artists the MJRP added to the map of Rock (2026-12-20)', () => {
+    const sub = (names, artist) => { const got = classifyGenre(names, artist); return `${got.genre} / ${got.subgenre}` }
+    it('Dire Straits: Roots Rock first, Pop Rock when the album says pop rock; no longer Heartland or Arena', () => {
+        expect(sub(['Rock'], 'Dire Straits')).toBe('rock / Folk Rock / Roots Rock (incl. Swamp Rock)')
+        expect(sub(['Pop rock', 'Rock'], 'Dire Straits')).toBe('rock / Pop Rock')
+        expect(sub(['Heartland rock'], 'Dire Straits')).toBe('rock / Folk Rock / Roots Rock (incl. Swamp Rock)')
+    })
+    it('New Order and Depeche Mode: Synth-Pop when the album says synth-pop first; Post-Punk or New Wave when it says so', () => {
+        expect(sub(['Synth-pop', 'new wave'], 'New Order')).toBe('electronic / Synth-Pop / Electropop')
+        expect(sub(['Post-punk'], 'New Order')).toBe('rock / Post-Punk')
+        expect(sub(['New wave', 'synth-pop'], 'New Order')).toBe('rock / New Wave')
+        expect(sub(['Synth-pop', 'alternative rock'], 'Depeche Mode')).toBe('electronic / Synth-Pop / Electropop')
+        expect(sub(['New wave'], 'Depeche Mode')).toBe('rock / New Wave')
+    })
+    it('The Black Keys, The Black Crowes, Grateful Dead and Uriah Heep in the places of the print', () => {
+        expect(sub(['Garage rock', 'blues rock'], 'The Black Keys')).toBe('rock / Garage Rock / Proto-Punk')
+        expect(sub(['Indie rock'], 'The Black Keys')).toBe('rock / Indie Rock (incl. Noise Rock e Madchester)')
+        expect(sub(['Rock'], 'The Black Keys')).toBe('rock / Blues Rock')
+        expect(sub(['Southern rock'], 'The Black Crowes')).toBe('rock / Southern Rock')
+        expect(sub(['Rock'], 'The Black Crowes')).toBe('rock / Blues Rock')
+        expect(sub(['Psychedelic rock'], 'Grateful Dead')).toBe('rock / Psychedelic Rock')
+        expect(sub(['Country rock', 'folk rock'], 'Grateful Dead')).toBe('rock / Country Rock')
+        expect(sub(['Hard rock', 'progressive rock'], 'Uriah Heep')).toBe('rock / Hard Rock')
+        expect(sub(['Progressive rock'], 'Uriah Heep')).toBe('rock / Progressive Rock (Prog)')
+        expect(sub(['Rock'], 'Uriah Heep')).toBe('rock / Hard Rock')
+    })
+})

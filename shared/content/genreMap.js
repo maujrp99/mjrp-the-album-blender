@@ -18,41 +18,41 @@ export const GENRE_MAP = {
     "mapped": [
         { "id": "rock", "name": {"en": "Rock", "pt": "Rock"}, "names": ["rock", "rock & roll", "rock 'n' roll", "rock and roll", "classic rock"], "families": [
             { "id": "rock-raizes", "name": {"en": "Roots, Blues and American Grooves", "pt": "Raízes, Blues e Grooves Americanos"}, "names": [], "subgenres": [
-                {"name": "Blues Rock", "names": ["blues rock", "blues-rock"], "artists": ["Cream", "Jimi Hendrix", "Free", "Humble Pie", "Grand Funk Railroad"]},
-                {"name": "Folk Rock / Roots Rock (incl. Swamp Rock)", "names": ["folk rock", "folk-rock", "roots rock", "swamp rock", "americana"], "artists": ["Bob Dylan", "The Band", "Neil Young", "Creedence Clearwater Revival"]},
-                {"name": "Country Rock", "names": ["country rock"], "artists": ["The Byrds", "The Flying Burrito Brothers", "Eagles"]},
-                {"name": "Southern Rock", "names": ["southern rock"], "artists": ["The Allman Brothers Band", "Lynyrd Skynyrd", "ZZ Top", "The Marshall Tucker Band"]},
+                {"name": "Blues Rock", "names": ["blues rock", "blues-rock"], "artists": ["Cream", "Jimi Hendrix", "Free", "Humble Pie", "Grand Funk Railroad", "The Black Keys", "The Black Crowes"]},
+                {"name": "Folk Rock / Roots Rock (incl. Swamp Rock)", "names": ["folk rock", "folk-rock", "roots rock", "swamp rock", "americana"], "artists": ["Bob Dylan", "The Band", "Neil Young", "Creedence Clearwater Revival", "Dire Straits", "The Black Crowes *", "Grateful Dead"]},
+                {"name": "Country Rock", "names": ["country rock"], "artists": ["The Byrds", "The Flying Burrito Brothers", "Eagles", "Grateful Dead"]},
+                {"name": "Southern Rock", "names": ["southern rock"], "artists": ["The Allman Brothers Band", "Lynyrd Skynyrd", "ZZ Top", "The Marshall Tucker Band", "The Black Crowes"]},
                 {"name": "Heartland Rock", "names": ["heartland rock", "american trad rock"], "artists": ["Bruce Springsteen", "Tom Petty", "Bob Seger"]},
                 {"name": "Funk Rock", "names": ["funk rock"], "artists": ["Funkadelic", "Sly & the Family Stone", "War", "Red Hot Chili Peppers"]}
             ] },
             { "id": "rock-peso", "name": {"en": "Weight, Riffs and Stadiums", "pt": "Peso, Riffs e Estádios"}, "names": [], "subgenres": [
-                {"name": "Hard Rock", "names": ["hard rock"], "artists": ["Led Zeppelin", "Deep Purple", "AC/DC", "Thin Lizzy", "UFO", "Queen *"]},
+                {"name": "Hard Rock", "names": ["hard rock"], "artists": ["Led Zeppelin", "Deep Purple", "AC/DC", "Thin Lizzy", "UFO", "Queen *", "Uriah Heep"]},
                 {"name": "Heavy Metal", "names": ["heavy metal", "metal", "thrash", "speed metal", "doom metal", "nwobhm", "power metal", "black metal", "death metal"], "artists": ["Black Sabbath", "Iron Maiden", "Judas Priest", "Metallica"]},
                 {"name": "Stoner Rock", "names": ["stoner rock", "stoner metal", "desert rock"], "artists": ["Kyuss", "Queens of the Stone Age", "Sleep"]},
                 {"name": "Arena Rock / Album-Oriented Rock (AOR)", "names": ["arena rock", "aor", "album rock"], "artists": ["Boston", "Journey", "Foreigner", "U2 *"]},
                 {"name": "Alternative Metal / Rap Metal", "names": ["alternative metal", "nu metal", "rap metal", "funk metal", "rap rock"], "artists": ["Rage Against the Machine", "Faith No More", "Tool"]}
             ] },
             { "id": "rock-experimentacao", "name": {"en": "Experimentation, Concept and Technique", "pt": "Experimentação, Conceito e Técnica"}, "names": [], "subgenres": [
-                {"name": "Psychedelic Rock", "names": ["psychedelic rock", "psychedelic", "acid rock"], "artists": ["The Doors", "Jefferson Airplane", "The Beatles *", "Pink Floyd *"]},
-                {"name": "Progressive Rock (Prog)", "names": ["prog rock", "progressive rock", "prog-rock/art rock", "prog-rock", "symphonic rock", "canterbury scene"], "artists": ["Pink Floyd", "Yes", "King Crimson", "Genesis", "Camel"]},
+                {"name": "Psychedelic Rock", "names": ["psychedelic rock", "psychedelic", "acid rock"], "artists": ["The Doors", "Jefferson Airplane", "The Beatles *", "Pink Floyd *", "Grateful Dead"]},
+                {"name": "Progressive Rock (Prog)", "names": ["prog rock", "progressive rock", "prog-rock/art rock", "prog-rock", "symphonic rock", "canterbury scene"], "artists": ["Pink Floyd", "Yes", "King Crimson", "Genesis", "Camel", "Uriah Heep *"]},
                 {"name": "Art Rock", "names": ["art rock"], "artists": ["The Velvet Underground", "David Bowie", "Roxy Music", "Talking Heads", "Peter Gabriel", "Queen *"]},
                 {"name": "Glam Rock", "names": ["glam", "glam rock"], "artists": ["David Bowie", "T. Rex", "Roxy Music", "Slade"]},
                 {"name": "Jazz-Rock / Fusion", "names": ["jazz-rock", "jazz rock", "fusion"], "artists": ["Steely Dan", "Chicago", "Traffic", "Santana *"]}
             ] },
             { "id": "rock-melodia", "name": {"en": "Melody, Radio and Studio Polish", "pt": "Melodia, Rádio e Polimento de Estúdio"}, "names": [], "subgenres": [
-                {"name": "Pop Rock", "names": ["pop rock", "pop/rock", "power pop", "beat", "merseybeat"], "artists": ["The Beatles", "Elton John", "Fleetwood Mac", "The Police"]},
+                {"name": "Pop Rock", "names": ["pop rock", "pop/rock", "power pop", "beat", "merseybeat"], "artists": ["The Beatles", "Elton John", "Fleetwood Mac", "The Police", "Dire Straits"]},
                 {"name": "Soft Rock (incl. Yacht Rock)", "names": ["soft rock", "yacht rock"], "artists": ["Fleetwood Mac", "Eagles", "Carole King", "Steely Dan", "Toto"]}
             ] },
             { "id": "rock-urgencia", "name": {"en": "Urgency, Rupture and Synths", "pt": "Urgência, Ruptura e Sintetizadores"}, "names": [], "subgenres": [
-                {"name": "Garage Rock / Proto-Punk", "names": ["garage rock", "garage", "proto-punk", "proto punk"], "artists": ["The Sonics", "The Stooges", "MC5", "The Velvet Underground"]},
+                {"name": "Garage Rock / Proto-Punk", "names": ["garage rock", "garage", "proto-punk", "proto punk"], "artists": ["The Sonics", "The Stooges", "MC5", "The Velvet Underground", "The Black Keys"]},
                 {"name": "Punk Rock", "names": ["punk", "punk rock", "pop punk"], "artists": ["Ramones", "The Clash", "Sex Pistols"]},
-                {"name": "Post-Punk", "names": ["post-punk", "post punk", "goth rock", "gothic rock"], "artists": ["Joy Division", "The Cure", "Talking Heads", "U2 *"]},
-                {"name": "New Wave", "names": ["new wave"], "artists": ["The Police", "Blondie", "The Cars", "Devo"]}
+                {"name": "Post-Punk", "names": ["post-punk", "post punk", "goth rock", "gothic rock"], "artists": ["Joy Division", "The Cure", "Talking Heads", "U2 *", "New Order"]},
+                {"name": "New Wave", "names": ["new wave"], "artists": ["The Police", "Blondie", "The Cars", "Devo", "New Order", "Depeche Mode"]}
             ] },
             { "id": "rock-cena", "name": {"en": "Alternative Scene, Indie and Atmospheres", "pt": "Cena Alternativa, Indie e Atmosferas"}, "names": [], "subgenres": [
                 {"name": "Alternative Rock", "names": ["alternative rock", "alternative", "college rock", "adult alternative"], "artists": ["R.E.M.", "Radiohead", "Jane's Addiction", "Pixies", "U2 *"]},
                 {"name": "Grunge", "names": ["grunge"], "artists": ["Nirvana", "Pearl Jam", "Soundgarden", "Alice in Chains"]},
-                {"name": "Indie Rock (incl. Noise Rock e Madchester)", "names": ["indie rock", "noise rock", "noise", "madchester", "lo-fi"], "artists": ["The Smiths", "Sonic Youth", "The Stone Roses", "The Strokes", "Arctic Monkeys"]},
+                {"name": "Indie Rock (incl. Noise Rock e Madchester)", "names": ["indie rock", "noise rock", "noise", "madchester", "lo-fi"], "artists": ["The Smiths", "Sonic Youth", "The Stone Roses", "The Strokes", "Arctic Monkeys", "The Black Keys *"]},
                 {"name": "Britpop", "names": ["britpop", "brit pop"], "artists": ["Oasis", "Blur", "Pulp"]},
                 {"name": "Shoegaze / Dream Pop", "names": ["shoegaze", "dream pop"], "artists": ["My Bloody Valentine", "Slowdive", "Cocteau Twins"]}
             ] }

@@ -9,10 +9,10 @@ import { Icon } from '../../../ui/Icon'
 import { ViewMode, viewForPhone } from '../../../models/inventoryViewMode.js'
 import { moreOf, valuesOf } from '../../../models/inventoryCard.js'
 import { addSeriesAlbums } from '../inventoryActions'
+import { ALL_GENRES, wantedGenres } from '../../../models/inventoryGenre.js'
 import type { InventoryBridge } from '../InventoryBridge'
 import type { InventoryController, InventoryState } from '../types'
 import { PhoneCover, PhoneRow, type PhoneActions } from './PhoneRow'
-import { GenreGroups } from '../GenreGroups'
 
 /** While the inventory loads: rows (or covers) of the same size, empty. */
 function Ghosts({ gallery }: { gallery: boolean }) {
@@ -49,6 +49,7 @@ function Empty({ hasItems, controller }: { hasItems: boolean; controller: Invent
                     controller.handleFilterChange('search', '')
                     controller.handleFilterChange('format', 'all')
                     controller.handleFilterChange('ownership', 'all')
+                    if (wantedGenres(controller.state.filters.genre).length > 0) controller.handleFilterChange('genre', ALL_GENRES)
                 }}>{t('inventory.phone.noMatch.clear')}</button>
             </div>
         )
@@ -82,19 +83,11 @@ function More({ total, shown, bridge }: { total: number; shown: number; bridge: 
 
 export function PhoneList({ state, bridge, controller, actions }: { state: InventoryState; bridge: InventoryBridge; controller: InventoryController; actions: PhoneActions }) {
     const view = viewForPhone(state)
-    const gallery = view === ViewMode.GRID
+    // F128: the wall for «Covers» and for «Genres» (the genre cards above it filter it); the rows only for someone who chose the list
+    const gallery = view === ViewMode.GRID || view === ViewMode.GENRE
     if (state.isLoading) return <Ghosts gallery={gallery} />
     if (state.filteredAlbums.length === 0) return <Empty hasItems={state.albums.length > 0} controller={controller} />
     const known = valuesOf(state)
-    // by genre (F111): the rows in sections, one per genre, every album of each (a section folds)
-    // F128: each section is a wall of covers
-    if (view === ViewMode.GENRE) {
-        return <GenreGroups state={state} phone renderItems={(items) => (
-            <ul className="inv-wall" aria-label={t('inventory.phone.albums')}>
-                {items.map(item => <PhoneCover key={bridge.cardKey(item.id)} item={item} actions={actions} />)}
-            </ul>
-        )} />
-    }
     const shown = bridge.keepPhoneShown(state)
     const items = state.filteredAlbums
     // F128: the gallery of covers is the wall, four covers a row, edge to edge

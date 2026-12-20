@@ -10,10 +10,14 @@
 - [x] TASK-03 a ficha com a situação e o filtro de situação: `phone/Sheets.tsx` · implements:: REQ-04, REQ-05
 - [x] TASK-04 os ícones ℹ e ⚠: `phone/Sheets.tsx` `Note`, `features/discogs/pieces.tsx`, `GenreGroups.tsx`, CSS · implements:: REQ-06
 
+- [x] TASK-09 correção «como no protótipo»: `phone/PhoneTop.tsx` (`PhoneHero` com ⋯, `GenreCards`), `phone/PhoneBar.tsx` (`CompactBar`), `phone/Sheets.tsx` (busca em «Filtros», folha do valor), `phone/PhoneList.tsx`, `Inventory.tsx` (`PhoneInventory`) · implements:: REQ-07
+
 ## Verification
 - [x] TASK-05 a suíte inteira (7.064 passando), `tsc` e `eslint` sem erro · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06
 - [x] TASK-06 Chromium no site construído, 1280 e 390 (`reports/evidence/F128/wall-run.txt`, 10 de 10) · implements:: REQ-01, REQ-03, REQ-04
 - [ ] TASK-07 o juiz da via rápida: o MJRP abre o Acervo no iPhone · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06 · waiting:: human — Human track · action:: o MJRP olha no iPhone e dá o OK; o merge pede o Touch ID dele
+
+- [x] TASK-10 a correção: suíte inteira 7.182 passando, `tsc` e `eslint` sem erro; Chromium 11 de 11 (`reports/evidence/F128/wall-run.txt`) · implements:: REQ-07
 
 ## Documentation
 - [x] TASK-08 spec, plan e tasks; S-97; `docs/specs/behavior.md` (`^phone-inventory-wall`, `^inventory-view-mode-remembered`) · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06
