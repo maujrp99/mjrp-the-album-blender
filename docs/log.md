@@ -44,6 +44,13 @@ Branch: claude/f115-search-an-album-by-its-name
 - Palavras do MJRP (2026-12-19 20:40): «vamos tudo com fast lane pls», confirmado às 20:51 («segue»): `lane: fast`; o Touch ID dele no merge é o veredito.
 - Prova no Mac antes do merge: `ENGINES=chromium,webkit`, 44 PASS e 0 FAIL.
 
+## [2026-12-19 20:55] decision — F116 na via rápida: «New folder» primeiro e as pastas recentes no export para o Apple Music
+Branch: claude/project-thread-uncc1s
+
+- MJRP (2026-12-19 20:39): «na hora de exportar para apple, a opcao de New Folder pode ser a primeira a aparecer? (ver prints) hj ela é a última, se for viável nova pastar ser a primeira opcao e depois as mais recentes utilizadas, fica perfeito»; às 20:40 pediu via rápida para tudo. Human track: o juiz é ele, olhando a tela.
+- [revisável] decidido pelo agente: `complexity: 1` e `criticality: 1`; S-89 nova em EP-04, REL-41; a pasta da série fica em segundo (continua escolhida); recentes guardadas no navegador, no máximo 8, começando vazias.
+- Fora do roteiro, registrado aqui: o código veio antes desta entrada; o passo retroativo (spec, plan, tasks, S-89, behavior) foi escrito no mesmo ramo, antes do merge. F115/S-88 já estão no ramo dos temperos.
+
 ## [2026-12-19 20:30] decision — F114: vários valores por grupo de filtro
 Branch: claude/project-thread-6008rh
 

@@ -5,9 +5,15 @@
  * The memory is the browser's `localStorage`, key `mjrp_apple_music_folder:<series name>`, value
  * `{"name":"<folder name>"}` or `{"none":true}`: nothing but the folder's name. Every access is in a
  * try/catch (a private window or blocked storage just forgets).
+ *
+ * The folders used most recently, in any series, are kept under `mjrp_apple_music_folder_recent`:
+ * a list of names, the latest first, at most RECENT_LIMIT. The step lists them right after
+ * «New folder», so the folders the person keeps exporting to are at the top.
  */
 
 export const FOLDER_KEY_PREFIX = 'mjrp_apple_music_folder:'
+export const RECENT_KEY = 'mjrp_apple_music_folder_recent'
+export const RECENT_LIMIT = 8
 
 const keyOf = (seriesName) => `${FOLDER_KEY_PREFIX}${seriesName}`
 const sameName = (a, b) => String(a).trim().toLowerCase() === String(b).trim().toLowerCase()
@@ -57,4 +63,41 @@ export function folderForExport({ mode, name }) {
     const trimmed = String(name || '').trim()
     if (!trimmed) return { ok: false, reason: 'name', message: 'Type a name for the new folder.' }
     return { ok: true, folderName: trimmed }
+}
+
+/** @returns {string[]} the names of the folders used most recently, the latest first */
+export function readRecent(storage = globalThis.localStorage) {
+    try {
+        const saved = JSON.parse(storage.getItem(RECENT_KEY))
+        return Array.isArray(saved) ? saved.filter(name => typeof name === 'string' && name.trim()) : []
+    } catch {
+        return []
+    }
+}
+
+/** Put the folder at the head of the recent ones (once, ignoring case), keeping at most RECENT_LIMIT. */
+export function rememberRecent(name, storage = globalThis.localStorage) {
+    const trimmed = String(name || '').trim()
+    if (!trimmed) return
+    const next = [trimmed, ...readRecent(storage).filter(other => !sameName(other, trimmed))].slice(0, RECENT_LIMIT)
+    try {
+        storage.setItem(RECENT_KEY, JSON.stringify(next))
+    } catch {
+        // storage blocked: the list keeps the library's order
+    }
+}
+
+/**
+ * The library's folders, minus the series' own, split for the step: the recent ones the library
+ * still has, in the order they were used, then the others in the library's order.
+ * @returns {{ recent: Array<{id: string, name: string}>, rest: Array<{id: string, name: string}> }}
+ */
+export function orderFolders({ folders, seriesName, recent }) {
+    const others = folders.filter(folder => !sameName(folder.name, seriesName))
+    const recentFolders = []
+    for (const name of recent) {
+        const folder = findFolder(others, name)
+        if (folder && !recentFolders.includes(folder)) recentFolders.push(folder)
+    }
+    return { recent: recentFolders, rest: others.filter(folder => !recentFolders.includes(folder)) }
 }

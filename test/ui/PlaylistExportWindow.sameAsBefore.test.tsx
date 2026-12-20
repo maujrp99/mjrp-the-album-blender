@@ -12,6 +12,9 @@
  * the folder step). 4 of the 44 pages of the fixture were written again by the React window, compared one by one to what was kept
  * (reports/evidence/F98/raw/golden-export-window.txt): the three «exporting» pages (the stand-in of the service says its progress as the
  * service does now, a step and a name: «Exporting Greatest Hits...») and the one «done» page, which is the report. The rest is untouched.
+ *
+ * Folder step order (asked by the owner on 2026-12-19): «New folder» is the first row of the list. The 18 pages that show the folder list
+ * were changed only by moving the «New folder» row to the head of the radiogroup; nothing else in them moved.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { act } from 'react'

@@ -5,12 +5,13 @@
  * The series' name is selected (the folder the export always used), so accepting it is one tap on «Export». The person can pick a folder
  * the library already has, type a new name, or choose no folder. The list of folders is read when the step opens; while it is read, when
  * there is none and when it could not be read, the step says so and the other choices stay. What was picked is remembered for the series
- * (models/appleFolderChoice.js). The progress of the export is written on the «Export» button, which the step draws (the export tells it).
+ * (models/appleFolderChoice.js). «New folder» is the first row; then the series' own folder, the folders used most recently (in any series)
+ * and the rest of the library, with «No folder» last. The progress of the export is written on the «Export» button, which the step draws (the export tells it).
  */
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './Icon'
 import { t } from '../i18n/t.js'
-import { readChoice, saveChoice, findFolder, initialPick, folderForExport } from '../models/appleFolderChoice.js'
+import { readChoice, saveChoice, findFolder, initialPick, folderForExport, readRecent, rememberRecent, orderFolders } from '../models/appleFolderChoice.js'
 
 export interface Folder {
     id: string
@@ -89,6 +90,7 @@ export function AppleFolderStep({ seriesName, loadFolders, onExport, onBack, sto
     storage?: Storage
 }) {
     const remembered = useRef(readChoice(seriesName, storage))
+    const recent = useRef(readRecent(storage))
     const [folders, setFolders] = useState<Folder[]>([])
     const [status, setStatus] = useState<Status>('loading')
     const [pick, setPick] = useState<Pick>(() => initialPick({ seriesName, folders: [], remembered: remembered.current }))
@@ -156,20 +158,18 @@ export function AppleFolderStep({ seriesName, loadFolders, onExport, onBack, sto
         const known = pick.mode === 'new' ? null : findFolder(folders, folder.folderName)
         const choice: FolderChoice = { ...(folder.noFolder ? { noFolder: true } : { folderName: folder.folderName }), ...(known ? { folderId: known.id } : {}) }
         saveChoice(seriesName, folder.noFolder ? { none: true } : { name: folder.folderName ?? '' }, storage)
+        if (!folder.noFolder) rememberRecent(folder.folderName, storage)
         onExport(choice, setProgress)
     }
 
     const statusKey = STATUS_KEY[status]
-    const others = folders.filter(folder => folder.name.trim().toLowerCase() !== seriesName.trim().toLowerCase())
+    const { recent: recentFolders, rest } = orderFolders({ folders, seriesName, recent: recent.current })
+    const others = [...recentFolders, ...rest]
     return (
         <div className="flex flex-col gap-3" data-apple-folder-step="true">
             <h3 className="text-lg font-bold text-white">{t('exportWindow.step.heading')}</h3>
             <p className="text-sm text-white/60" role="status">{statusKey ? t(statusKey) : ''}</p>
             <div ref={list} className="flex flex-col gap-2 overflow-y-auto" style={{ maxHeight: '40vh' }} role="radiogroup" aria-label={t('exportWindow.step.listLabel')}>
-                <RadioRow mode="series" value={seriesName} label={seriesName} note={t('exportWindow.step.default')} checked={pick.mode === 'series'} onPick={() => pickRow('series', seriesName)} />
-                {others.map(folder => (
-                    <RadioRow key={folder.name} mode="existing" value={folder.name} label={folder.name} checked={pick.mode === 'existing' && pick.name === folder.name} onPick={() => pickRow('existing', folder.name)} />
-                ))}
                 <RadioRow
                     mode="new"
                     value=""
@@ -190,6 +190,10 @@ export function AppleFolderStep({ seriesName, loadFolders, onExport, onBack, sto
                         />
                     )}
                 />
+                <RadioRow mode="series" value={seriesName} label={seriesName} note={t('exportWindow.step.default')} checked={pick.mode === 'series'} onPick={() => pickRow('series', seriesName)} />
+                {others.map(folder => (
+                    <RadioRow key={folder.name} mode="existing" value={folder.name} label={folder.name} checked={pick.mode === 'existing' && pick.name === folder.name} onPick={() => pickRow('existing', folder.name)} />
+                ))}
                 <RadioRow mode="none" value="" label={t('exportWindow.step.none')} note={t('exportWindow.step.noneNote')} checked={pick.mode === 'none'} onPick={() => pickRow('none', '')} />
             </div>
             <p className="text-sm text-red-400" role="alert">{alert}</p>
