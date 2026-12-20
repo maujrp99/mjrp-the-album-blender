@@ -9,6 +9,13 @@
 
 
 
+## [2026-12-20 11:06] decision — F129: artistas que o MJRP acrescentou ao mapa de Rock
+
+**Contexto.** O MJRP mandou três prints (10:57, 11:02, 11:03): Dire Straits não estava na planilha; New Order e Depeche Mode só tinham lugar em Synth-Pop / Electropop; The Black Keys, The Black Crowes, Grateful Dead e Uriah Heep também entram; o segundo print tira o Dire Straits de Heartland e Arena e deixa Roots Rock e Pop Rock.
+**Decisão.** Dire Straits em Folk Rock / Roots Rock e Pop Rock; New Order também em Post-Punk e New Wave; Depeche Mode também em New Wave; The Black Keys em Blues Rock, Garage Rock / Proto-Punk e, com marca de fase, Indie Rock; The Black Crowes em Blues Rock, Southern Rock e, com marca, Roots Rock; Grateful Dead em Roots Rock, Country Rock e Psychedelic Rock; Uriah Heep em Hard Rock e, com marca, Progressive Rock. O primeiro nome do disco escolhe entre os lugares do artista. Via rápida.
+**Alternativas.** Esperar uma planilha nova; corrigir disco a disco no CMS.
+**Consequência.** Os discos mudam de lugar sem reler nada, quando o site novo for publicado.
+
 ## [2026-12-20 09:25] decision — F128: o Acervo no celular vira a parede de capas («Transformar»)
 Branch: claude/project-thread-ublpwm
 - Escolha do MJRP (08:50): «Vamos de transformar!». Parede de capas quatro por linha, topo de uma linha, vistas «Capas · Gêneros · Valor»; totais, moeda, avisos e downloads na vista «Valor»; a ficha do álbum muda a situação; a situação vira grupo de «Filtros»; ícones ℹ/⚠ nas notas e avisos. O computador não muda.
