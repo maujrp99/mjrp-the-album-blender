@@ -9,6 +9,7 @@ import { safeUrl } from '../../utils/safeUrl.js'
 import { Icon } from '../../ui/Icon'
 import { useSheetWindow } from '../../ui/SheetWindow'
 import type { AlbumAction } from './AlbumCard'
+import { canSplitByDisc, discCountOf } from '../../models/albumDiscs.js'
 import type { Album } from './types'
 
 function ActionRow({ icon, label, danger = false, onPick }: { icon: string; label: string; danger?: boolean; onPick: () => void }) {
@@ -41,6 +42,7 @@ function AlbumSheet({ album, close, onAction }: { album: Album; close: () => voi
                 <ActionRow icon="Star" label={ranked ? t('albums.sheet.rankEdit') : t('albums.sheet.rank')} onPick={pick('rank-album')} />
                 <ActionRow icon="Archive" label={t('albums.sheet.inventory')} onPick={pick('add-to-inventory')} />
                 <ActionRow icon="RefreshCw" label={t('albums.sheet.refetch')} onPick={pick('refetch-metadata')} />
+                {canSplitByDisc(album) ? <ActionRow icon="Scissors" label={t('albums.sheet.split', { count: discCountOf(album) })} onPick={pick('split-by-disc')} /> : null}
                 {album.spotifyId ? <LinkRow icon="Spotify" label={t('albums.sheet.spotify')} to={safeUrl(album.spotifyUrl) || `https://open.spotify.com/album/${encodeURIComponent(album.spotifyId)}`} /> : null}
                 {album.bestEverAlbumId ? <LinkRow icon="Award" label={t('albums.sheet.bestEver')} to={`https://www.besteveralbums.com/thechart.php?a=${encodeURIComponent(String(album.bestEverAlbumId))}`} /> : null}
             </List>

@@ -10,13 +10,14 @@ import { albumLoader } from '../../services/AlbumLoader.js'
 import { safeUrl } from '../../utils/safeUrl.js'
 import { identityReasonOf } from '../../models/askedAlbum.js'
 import { trackRowsOf } from '../../models/albumTrackRows.js'
+import { canSplitByDisc, discCountOf } from '../../models/albumDiscs.js'
 import { TracksTable, type TrackRowData } from '../../ui/tracks/TracksTable'
 import { CoverImage } from '../../ui/CoverImage'
 import { Icon } from '../../ui/Icon'
 import type { Album } from './types'
 
 /** What a card asks of the screen: an action on an album (the same words the hand-made buttons carried in `data-action`). */
-export type AlbumAction = 'view-modal' | 'album-more' | 'rank-album' | 'add-to-inventory' | 'remove-album' | 'refetch-metadata'
+export type AlbumAction = 'view-modal' | 'album-more' | 'rank-album' | 'add-to-inventory' | 'remove-album' | 'refetch-metadata' | 'split-by-disc'
 export type Act = (action: AlbumAction, album: Album, seriesId?: string | null) => void
 
 const press = (work: () => void) => (event: MouseEvent) => {
@@ -94,13 +95,14 @@ function Badges({ album }: { album: Album }) {
     )
 }
 
-/** The cover with the four buttons under it, as the compact and the expanded card both have it. */
+/** The cover with the four buttons under it (five for an album of two or more discs: «Split by disc», F122), as the compact and the expanded card both have it. */
 function VisualHeader({ album, act }: { album: Album; act: Act }) {
     const ranked = Boolean(album.hasUserRanking)
     const buttons: Array<{ icon: string; label: string; action: AlbumAction; className: string }> = [
         { icon: 'Star', label: ranked ? t('albums.card.ranked') : t('albums.card.rank'), action: 'rank-album', className: ranked ? 'text-sky-400 bg-sky-400/10' : 'text-gray-400 hover:text-white hover:bg-white/5' },
         { icon: 'Plus', label: t('albums.card.add'), action: 'add-to-inventory', className: 'text-gray-400 hover:text-white hover:bg-white/5' },
         { icon: 'Trash', label: t('albums.card.remove'), action: 'remove-album', className: 'text-gray-400 hover:text-red-400 hover:bg-red-400/10' },
+        ...(canSplitByDisc(album) ? [{ icon: 'Scissors', label: t('albums.card.split', { count: discCountOf(album) }), action: 'split-by-disc' as const, className: 'text-gray-400 hover:text-white hover:bg-white/5' }] : []),
         { icon: 'RefreshCw', label: t('albums.card.refetch'), action: 'refetch-metadata', className: 'text-gray-500 hover:text-accent-primary hover:bg-accent-primary/10 ml-auto' }
     ]
     return (

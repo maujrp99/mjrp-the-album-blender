@@ -13,7 +13,7 @@ export interface Album {
     artworkTemplate?: string | null
     coverUrl?: string | null
     seriesIds?: string[]
-    metadata?: { identityReason?: string } | null
+    metadata?: { identityReason?: string; sourceId?: string; discCount?: number; disc?: { number: number; of: number; title: string } } | null
     getTracks: (kind: string) => Array<Record<string, unknown>>
 }
 

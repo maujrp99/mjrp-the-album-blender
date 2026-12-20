@@ -25,6 +25,7 @@
  * @property {string|null} previewUrl - Audio preview URL
  * 
  * @property {number|null} position - Original disc track number (1..N)
+ * @property {number|null} [discNumber] - The disc the track is on, as Apple Music gives it (F122); the position restarts on each disc
  * @property {string|null} originAlbumId - Parent album ID
  */
 import { newId } from '@shared/platform/newId.js'

@@ -18,9 +18,19 @@ import { cacheManager } from '../cache/CacheManager.js'
 import { StorageService } from './infra/StorageService.js'
 import { UserSyncService } from './auth/UserSyncService.js'
 import { alreadyAskedFor, indexOfQueryFor } from '../models/askedAlbum.js'
+import { canSplitByDisc, discQueriesOf } from '../models/albumDiscs.js'
 import { track } from './usage/track.js'
 
 const STORAGE_KEY = 'series' // prefix will be added
+
+/**
+ * Which query of the series asked for the album: the query that keeps the id of the album is that
+ * album (legacy data); otherwise the one identity rule says (F55): no text is compared here.
+ */
+function indexOfAlbumIn(albumQueries, album) {
+    const byId = albumQueries.findIndex(query => !!query?.id && query.id === album.id)
+    return byId !== -1 ? byId : indexOfQueryFor(albumQueries, album)
+}
 
 export class SeriesService {
     constructor(db, userId, storageService, userSyncService) {
@@ -182,11 +192,7 @@ export class SeriesService {
         if (!series) throw new Error('Series not found')
 
         const albumQueries = series.albumQueries || []
-
-        // The query that keeps the id of the album is that album (legacy data). Otherwise the one
-        // identity rule says which query asked for it (F55): no text is compared here.
-        const byId = albumQueries.findIndex(query => !!query?.id && query.id === album.id)
-        const matchIndex = byId !== -1 ? byId : indexOfQueryFor(albumQueries, album)
+        const matchIndex = indexOfAlbumIn(albumQueries, album)
 
         if (matchIndex === -1) {
             throw new Error(`Could not find album "${album.title}" in series`)
@@ -201,6 +207,26 @@ export class SeriesService {
     }
 
 
+
+    /**
+     * Split an album of two or more discs into one album per disc, in its place in the series (F122):
+     * the query of the whole album gives way to one query per disc, in disc order.
+     * @returns {Promise<number>} how many albums took its place
+     */
+    async splitAlbumByDisc(seriesId, album) {
+        const series = albumSeriesStore.getById(seriesId)
+        if (!series) throw new Error('Series not found')
+        if (!canSplitByDisc(album)) throw new Error(`Album "${album.title}" has a single disc`)
+
+        const albumQueries = [...(series.albumQueries || [])]
+        const matchIndex = indexOfAlbumIn(albumQueries, album)
+        if (matchIndex === -1) throw new Error(`Could not find album "${album.title}" in series`)
+
+        const discs = discQueriesOf(albumQueries[matchIndex], album)
+        albumQueries.splice(matchIndex, 1, ...discs)
+        await this.updateSeries(seriesId, { albumQueries })
+        return discs.length
+    }
 
     async enrichAllAlbums(seriesId, onProgress) {
         // Stub - actual enrichment via dedicated enrichment services

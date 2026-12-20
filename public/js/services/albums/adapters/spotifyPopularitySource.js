@@ -11,6 +11,7 @@
  *
  * The three never merge (UAT-206): before F69 they all ended as "Spotify has no data".
  *
+ * - The album of one disc (F122) is asked for, and stored, under the title of the whole album.
  * - What was stored of an earlier answer (SpotifyEnrichmentStore) answers first, connected or not.
  * - "Not connected" is decided here, before any call: no session, or a session that ended while
  *   it was being used (SpotifyReconnectError: the access could not be renewed).
@@ -25,6 +26,7 @@
 
 import { HoldReason } from '../../../models/albumLoadState.js'
 import { IDENTITY_RULE_VERSION } from '../../../models/askedAlbum.js'
+import { catalogTitleOf } from '../../../models/albumDiscs.js'
 import { SpotifyRateLimitError, SpotifyReconnectError } from '../../spotify/spotifyErrors.js'
 
 /**
@@ -55,7 +57,7 @@ export class SpotifyPopularitySource {
     }
 
     async read(album) {
-        const stored = await this.store.get(album.artist, album.title)
+        const stored = await this.store.get(album.artist, catalogTitleOf(album))
         if (stored) return { kind: FOUND, data: stored }
         if (!this.isConnected()) return NOT_CONNECTED
 
@@ -79,7 +81,7 @@ export class SpotifyPopularitySource {
         if (left > 0) throw this._asWait(new SpotifyRateLimitError(Math.ceil(left / 1000)), left)
 
         try {
-            return await this.spotify.albumPopularity(album.artist, album.title)
+            return await this.spotify.albumPopularity(album.artist, catalogTitleOf(album))
         } catch (error) {
             if (!(error instanceof SpotifyRateLimitError)) throw error
             const waitMs = (error.retryAfterSeconds || 0) * 1000
@@ -97,9 +99,9 @@ export class SpotifyPopularitySource {
     /** Store the answer for the next time. Not being able to store it does not undo the answer. */
     async _keep(album, data) {
         try {
-            await this.store.save(album.artist, album.title, data)
+            await this.store.save(album.artist, catalogTitleOf(album), data)
         } catch (error) {
-            console.warn(`[SpotifyPopularitySource] could not store the answer for "${album.artist} - ${album.title}":`, error?.message || error)
+            console.warn(`[SpotifyPopularitySource] could not store the answer for "${album.artist} - ${catalogTitleOf(album)}":`, error?.message || error)
         }
     }
 }

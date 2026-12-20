@@ -12,6 +12,7 @@
  */
 
 import { parseAlbumQuery } from './albumQuery.js'
+import { catalogTitleOf, discOf, discOfQuery } from './albumDiscs.js'
 
 import { Reason, compareKeptAlbum } from '@shared/albumIdentity.js'
 
@@ -52,13 +53,14 @@ export const localCandidate = (item) => ({
 })
 
 /**
- * An album the app keeps (an Album, or the plain data of a cache record), as the rule reads it.
+ * An album the app keeps (an Album, or the plain data of a cache record), as the rule reads it. The
+ * album of one disc (F122) is read with the title of the whole album: that is what its query asks for.
  * @param {Object|null} album - { artist, title, year, metadata?: { identityReason? } }
  * @returns {{ artist: string, title: string, year: *, identityReason: string|null } | null}
  */
 export const keptAlbum = (album) => (album ? {
     artist: album.artist,
-    title: album.title,
+    title: catalogTitleOf(album),
     year: album.year,
     identityReason: album.metadata?.identityReason ?? null
 } : null)
@@ -66,14 +68,16 @@ export const keptAlbum = (album) => (album ? {
 /**
  * Which of the queries of a series asked for this album (the album on screen)? Each query is what
  * was ASKED and the album is the candidate. A query with the album's own title comes before a
- * query the album is only an edition of.
+ * query the album is only an edition of. A query of one disc asked only for the album of that disc.
  * @param {Array<string|Object>} albumQueries
  * @param {Object} album - a loaded album
  * @returns {number} the position of the query, or -1 when no query asked for this album
  */
 export function indexOfQueryFor(albumQueries, album) {
     const kept = keptAlbum(album)
-    const verdicts = (albumQueries || []).map(query => compareKeptAlbum(askedAlbum(query), kept))
+    // the discs of a split album share the album's title: only the query of the album's own disc asked for it (F122)
+    const disc = discOf(album)?.number ?? null
+    const verdicts = (albumQueries || []).map(query => (discOfQuery(query) === disc ? compareKeptAlbum(askedAlbum(query), kept) : { same: false, reason: null }))
     const exact = verdicts.findIndex(verdict => verdict.reason === Reason.EXACT_TITLE)
     return exact !== -1 ? exact : verdicts.findIndex(verdict => verdict.same)
 }

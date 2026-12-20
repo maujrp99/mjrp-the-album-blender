@@ -22,6 +22,7 @@
  */
 
 import { cloneAlbum } from '../../../models/cloneAlbum.js'
+import { catalogTitleOf } from '../../../models/albumDiscs.js'
 
 const DONE = 'done'
 const EMPTY = 'empty'
@@ -59,7 +60,8 @@ export class AcclaimEnricher {
     async enrich(album) {
         if (album.bestEverUrl) return { status: DONE, album, apply: unchanged }
 
-        const answer = await this.requestRatings({ title: album.title, artist: album.artist, tracks: album.tracks || [] })
+        // The album of one disc is asked for under the whole album's title, with its own tracks (F122)
+        const answer = await this.requestRatings({ title: catalogTitleOf(album), artist: album.artist, tracks: album.tracks || [] })
         if (!answer) throw new Error('The ratings request failed')
 
         // The source answered and has no ratings for this album: nothing is written into it. A page

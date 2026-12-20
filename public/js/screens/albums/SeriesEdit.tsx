@@ -13,6 +13,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type DragEvent } from 'react'
 import { t } from '../../i18n/t.js'
 import { parseAlbumQuery } from '../../models/albumQuery.js'
+import { titleOfQuery } from '../../models/albumDiscs.js'
 import { SaveStatus } from '../../models/seriesDraft.js'
 import { albumSearchService } from '../../services/album-search/AlbumSearchService.js'
 import { AlbumPickerPanel } from '../../ui/albumPicker/AlbumPickerPanel'
@@ -51,7 +52,9 @@ function useDrag(session: SeriesEditSession): Drag {
 }
 
 function Row({ session, query, index, drag }: { session: SeriesEditSession; query: AlbumQuery; index: number; drag: Drag }) {
-    const { artist, title } = parseAlbumQuery(query) as { artist: string; title: string }
+    const read = parseAlbumQuery(query) as { artist: string; title: string }
+    const artist = read.artist
+    const title = titleOfQuery(read.title, query) as string
     const last = session.albumQueries.length - 1
     const moved = session.moved?.index === index ? 'true' : undefined
     const name = <span className="text-sm truncate flex-1">{artist ? `${artist} - ${title}` : title}</span>
