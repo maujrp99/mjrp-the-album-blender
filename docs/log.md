@@ -8,6 +8,14 @@
 
 
 
+## [2026-12-19 22:10] decision — F118: «Faixas por bloco» vai de 1 a 10
+Branch: claude/project-thread-c29pld
+
+- MJRP (22:07), com print dos botões de 1 a 99: «nao faz muito sentido ir até 99 aqui, até 10 está bom». Via rápida.
+- Um teto só, `MOST_PER_BLOCK = 10` em `models/rankRounds.js`: os botões vão de 1 ao menor entre o Top e 10; um bloco pedido acima de 10 vale 10 no motor e na frase das rodadas.
+- Numeração: a F117 (temperos, PR 11) foi renumerada no trem; F118 e S-91 conferidos na main e nos ramos `claude/*` abertos.
+- [revisável] decidido pelo agente: um valor gravado acima de 10 vira 10, e não 1.
+
 ## [2026-12-19 23:40] decision — F111: o Acervo agrupado por gênero, implementado
 Branch: claude/project-thread-2087vw
 
