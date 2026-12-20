@@ -9,6 +9,14 @@
 
 
 
+## [2026-12-20 13:20] decision — F134: a barra e a seta das séries do Álbuns no iPhone
+Branch: claude/project-thread-fs06x8
+
+- MJRP (13:11), com print: a busca do Álbuns no iPhone com duas caixas e o funil minúsculo; perguntou se os ícones são os Lucide da Mauctus Glass. (13:13) a lista recolhida deselegante, com a seta solta acima do nome.
+- Causa: regras do celular da barra antiga (`#genericSearch`, `.filters-phone-button`) valiam sobre a barra da F114; a cabeça da série em coluna punha a seta numa linha só dela.
+- Correção: só CSS do celular (albums.css, playlists.css). Prova 8 de 8 no Chromium, 390 e 1280 (`reports/evidence/F134/`).
+- [revisável] decidido pelo agente: o funil segue `funnel` (F114), o mapa Mauctus pede `sliders-horizontal`; fica para o MJRP.
+
 ## [2026-12-20 12:38] decision — F133 (REQ-04..06): notas do Acervo viram ícones com balão, subgêneros no computador, faixa na janela do álbum
 - Pedido do MJRP (15:23 e 15:25 UTC, com prints): «ainda tem muita info, vc precisa iconizar melhor»; «o mesmo vale pra tela de detalhe, quero ver as faixas»; «clicou num gênero, aparece como transformar no iphone, no topo, acima das capas o carrossel do subgênero».
 - Via rápida, sem número novo: são da tela do Acervo no computador (F133, S-99). Um componente só de ícone + balão (`ui/Tip.tsx`) para ℹ e ⚠; o elemento antigo fica dentro do balão, e as provas F83 desembrulham o balão e a faixa para comparar o que está dentro.

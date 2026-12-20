@@ -1,0 +1,9 @@
+PASS chromium-390 · the search: the input lies inside its field, no box of its own — {"field":[24,68,246,44],"input":[59,68,206,44],"inputBg":"rgba(0, 0, 0, 0)","inputRadius":"12px","funnel":[278,68,44,44],"funnelIcon":[291,81,18,18]}
+PASS chromium-390 · the funnel draws its icon at 16 px or more — {"field":[24,68,246,44],"input":[59,68,206,44],"inputBg":"rgba(0, 0, 0, 0)","inputRadius":"12px","funnel":[278,68,44,44],"funnelIcon":[291,81,18,18]}
+PASS chromium-390 · the arrow of each series sits on the line of its name — [{"arrowTop":194,"arrowBottom":238,"nameTop":184,"sameLine":true},{"arrowTop":265,"arrowBottom":309,"nameTop":266,"sameLine":true},{"arrowTop":336,"arrowBottom":380,"nameTop":326,"sameLine":true}]
+PASS chromium-390 · no page error
+PASS chromium-1280 · the search: the input lies inside its field, no box of its own — {"field":[0,0,0,0],"input":[0,0,0,0],"inputBg":"rgba(0, 0, 0, 0)","inputRadius":"12px","funnel":[995,258,36,36],"funnelIcon":[1005,268,16,16]}
+PASS chromium-1280 · the funnel draws its icon at 16 px or more — {"field":[0,0,0,0],"input":[0,0,0,0],"inputBg":"rgba(0, 0, 0, 0)","inputRadius":"12px","funnel":[995,258,36,36],"funnelIcon":[1005,268,16,16]}
+PASS chromium-1280 · the arrow of each series sits on the line of its name — [{"arrowTop":480,"arrowBottom":524,"nameTop":486,"sameLine":true},{"arrowTop":631,"arrowBottom":675,"nameTop":637,"sameLine":true},{"arrowTop":782,"arrowBottom":826,"nameTop":788,"sameLine":true}]
+PASS chromium-1280 · no page error
+8 of 8 passed
