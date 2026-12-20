@@ -129,6 +129,8 @@ describe('F115: the seasonings of «By Ranking»', () => {
     it('the blocks on offer go from 1 to the top; none for a top of 1', () => {
         expect(blockSizesOf(10)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
         expect(blockSizesOf(1)).toEqual([])
+        expect(blockSizesOf(99)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+        expect(blockSizesOf(5)).toEqual([1, 2, 3, 4, 5])
     })
 
     it('a start of the CMS saved with a grouping that left the menu starts as it is now', () => {

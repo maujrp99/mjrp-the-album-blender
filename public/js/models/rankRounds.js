@@ -5,10 +5,13 @@
  * @module models/rankRounds
  */
 
-/** Tracks per block: a whole number from 1 to the top; anything else is 1 (the «By Ranking» of before). */
+/** The most tracks per block on offer (F118, S-91): past 10 a block is no «top N inside the top». */
+export const MOST_PER_BLOCK = 10
+
+/** Tracks per block: a whole number from 1 to the top, never past 10; anything else is 1 (the «By Ranking» of before). */
 export function blockSizeFor(asked, take) {
     const top = Number.isSafeInteger(take) && take >= 1 ? take : 1
-    return Number.isSafeInteger(asked) && asked >= 1 ? Math.min(asked, top) : 1
+    return Number.isSafeInteger(asked) && asked >= 1 ? Math.min(asked, top, MOST_PER_BLOCK) : 1
 }
 
 /**
