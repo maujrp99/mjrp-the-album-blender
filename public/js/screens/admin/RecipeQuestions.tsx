@@ -83,7 +83,7 @@ function startOf(ingredient: Ingredient, recipe: RecipeDraft, base: Base): Start
     const starts = startsOf({ shown: { [ingredient]: true }, start: recipe.start, definition: recipe.definition, skipRange: { min: recipe.definition?.skip ?? 0 }, fromCode: recipe.fromCode } as Parameters<typeof startsOf>[0]) as Record<string, StartValue | undefined>
     // the source of a recipe of the code with no blocks is its own too, when the screen offers it (as the Blend screen starts it)
     const ownSource = ingredient === 'rankingType' && RANKING_TYPES.some(({ value }) => value === base.source) ? base.source : undefined
-    return starts[ingredient] ?? ownSource ?? (DEFAULT_CHOICES as Record<string, StartValue>)[ingredient]
+    return starts[ingredient] ?? ownSource ?? ((DEFAULT_CHOICES as Record<string, unknown>)[ingredient] as StartValue)
 }
 
 /** F102 REQ-03: the two ingredients that, turned on in a recipe made of blocks, count over a block of it. */

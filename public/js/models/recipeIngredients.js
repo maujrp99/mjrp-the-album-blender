@@ -18,7 +18,7 @@
  * controls of the PERSON keep their own range: the Top # is 1 to 10 (`TRACK_COUNTS`) and the slider of the skip goes up to 10, whatever
  * the Top # (`skipTopOf`); a recipe whose own skip is near or past 10 gets 5 more than its skip, so its slider always moves.
  */
-import { RECIPE_MINIMUMS } from '@shared/content/recipeDefinition.js'
+import { RECIPE_MINIMUMS, groupingOfNow } from '@shared/content/recipeDefinition.js'
 
 /** What each recipe shows: `true` is shown, a missing key is not. A recipe the table does not know shows all but the Top #. */
 const SHOWN = Object.freeze({
@@ -34,14 +34,15 @@ const EVERYTHING_BUT_THE_TOP_NUMBER = Object.freeze({ groupingStrategy: true, ou
 
 /**
  * What the person chose besides the recipe: the duration in minutes, the structure, the grouping, the ranking source and the Top #.
- * @typedef {{ duration: number, outputMode: string, groupingStrategy: string, rankingType: string, trackCount: number, skip: number }} Choices
+ * F115: «By Ranking» takes two seasonings, `spreadArtists` (espalhar artistas) and `blockSize` (faixas por bloco; 1 is every #1, then every #2).
+ * @typedef {{ duration: number, outputMode: string, groupingStrategy: string, rankingType: string, trackCount: number, skip: number, spreadArtists: boolean, blockSize: number }} Choices
  */
 
 /**
  * The choices of a panel that nobody touched.
  * @type {Readonly<Choices>}
  */
-export const DEFAULT_CHOICES = Object.freeze({ duration: 60, outputMode: 'auto', groupingStrategy: 'by_album', rankingType: 'combined', trackCount: 3, skip: 3 })
+export const DEFAULT_CHOICES = Object.freeze({ duration: 60, outputMode: 'auto', groupingStrategy: 'by_album', rankingType: 'combined', trackCount: 3, skip: 3, spreadArtists: false, blockSize: 1 })
 
 /** The take of «Deep cuts» and its skip to start (its definition: algorithms/DeepCutsAlgorithm.js; a test holds the two equal). */
 const DEEP_CUTS_TAKE = 3
@@ -83,8 +84,6 @@ export const RANKING_TYPES = Object.freeze([
 export const GROUPING_STRATEGIES = Object.freeze([
     { value: 'by_album', icon: 'Disc' },
     { value: 'flat_ranked', icon: 'TrendingUp' },
-    { value: 'artist_rank', icon: 'Users' },
-    { value: 'ranked_interleave', icon: 'GitMerge' },
     { value: 'shuffle', icon: 'Shuffle' }
 ])
 
@@ -176,7 +175,10 @@ export function startsOf(recipe) {
         .filter(([ingredient]) => shown[ingredient])
         .map(([ingredient, valueOf]) => [ingredient, valueOf(recipe)])
         .filter(([, value]) => value !== undefined)
-    return { ...Object.fromEntries(own), ...(recipe.start ?? {}) }
+    const start = recipe.start ?? {}
+    // F115: a start saved with a grouping that left the menu starts as it is now
+    const grouping = start.groupingStrategy ? groupingOfNow(start.groupingStrategy) : {}
+    return { ...Object.fromEntries(own), ...start, ...grouping }
 }
 
 /**
@@ -195,6 +197,14 @@ export const groupingsOf = (recipe) => (shownFor(recipe).noShuffle ? GROUPING_ST
  */
 export const showsDuration = (ingredients, outputMode) => Boolean(ingredients.duration) || (Boolean(ingredients.outputMode) && outputMode !== 'single')
 
+/**
+ * F115: the «faixas por bloco» on offer for a top of `take` tracks of each album: 1 to the top (1 is every #1, then every #2; the top is
+ * «By Album»). None for a top of 1 (nothing to choose).
+ * @param {number} take
+ * @returns {number[]}
+ */
+export const blockSizesOf = (take) => (Number.isSafeInteger(take) && take > 1 ? Array.from({ length: take }, (_, i) => i + 1) : [])
+
 /** The ranking source as the generation names it. */
 const RANKING_ID_OF = Object.freeze({ combined: 'balanced', spotify: 'spotify', bea: 'bea' })
 
@@ -212,7 +222,10 @@ export const configOf = (choices, recipe) => ({
     outputMode: choices.outputMode,
     groupingStrategy: choices.groupingStrategy,
     trackCount: choices.trackCount,
-    ...(shownFor(recipe).skip ? { skip: choices.skip } : {})
+    ...(shownFor(recipe).skip ? { skip: choices.skip } : {}),
+    // F115: the seasonings of «By Ranking» go only with «By Ranking», and only when they change something
+    ...(choices.groupingStrategy === 'flat_ranked' && choices.spreadArtists ? { spreadArtists: true } : {}),
+    ...(choices.groupingStrategy === 'flat_ranked' && choices.blockSize > 1 ? { blockSize: choices.blockSize } : {})
 })
 
 /** The ranking source a recipe was generated with, as the panel names it; any other ranking (the user's own) is shown as «combined». */
@@ -220,17 +233,21 @@ const RANKING_TYPE_OF = Object.freeze({ spotify: 'spotify', bea: 'bea' })
 
 /**
  * The choices a generated recipe stands for (the reverse of `configOf`, with the defaults for what the recipe does not carry).
- * @param {{ rankingId?: string, targetDuration?: number, outputMode?: string, groupingStrategy?: string, trackCount?: number, skip?: number }} config
+ * F115: a grouping that left the menu comes back as it is now («Balanced Interleave» is «By Ranking» spreading the artists).
+ * @param {{ rankingId?: string, targetDuration?: number, outputMode?: string, groupingStrategy?: string, trackCount?: number, skip?: number, spreadArtists?: boolean, blockSize?: number }} config
  * @returns {Choices}
  */
 export function choicesOf(config) {
+    const now = groupingOfNow(config.groupingStrategy)
     const chosen = {
         duration: config.targetDuration ? config.targetDuration / 60 : undefined, // seconds → minutes
         outputMode: config.outputMode,
-        groupingStrategy: config.groupingStrategy,
+        groupingStrategy: now.groupingStrategy,
         rankingType: RANKING_TYPE_OF[config.rankingId] || 'combined',
         trackCount: config.trackCount,
-        skip: config.skip
+        skip: config.skip,
+        spreadArtists: config.spreadArtists ?? now.spreadArtists,
+        blockSize: config.blockSize
     }
     // an option the recipe does not carry keeps the default
     return { ...DEFAULT_CHOICES, ...Object.fromEntries(Object.entries(chosen).filter(([, value]) => value !== undefined && value !== null)) }

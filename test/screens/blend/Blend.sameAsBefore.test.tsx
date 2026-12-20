@@ -18,6 +18,11 @@
  * in a browser against the prototype; they are compared with THAT file. Every other label - the focus after each step, what the screen asked
  * of the world (the generation with its whole configuration, the toasts, the move), the sheet of the phone, the pages F106 did not touch - is
  * still compared with the hand-made screen's file, and a test below holds that the F106 file has nothing but pages in it.
+ *
+ * F115 changes step 4 on purpose (MJRP, 2026-12-19): «By Artist then By Rank» and «Balanced Interleave» left the menu, «By Album» says what it does,
+ * «By Ranking» has «Espalhar artistas» and «Faixas por bloco». Each scenario it touched is in test/fixtures/blendAfterF115.json WHOLE (written by
+ * reports/evidence/F115/capture-blend.test.tsx) and is compared with THAT; a test below holds that, outside the pages, the only thing that changed
+ * is the grouping «artist_rank» handed to the generation, now «flat_ranked», and the labels of the presses that took the place of the two groupings.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest'
 
@@ -35,6 +40,7 @@ import { blendView } from '../../../public/js/screens/blend/index'
 import { registerTexts } from '../../../public/js/i18n/t.js'
 import before from '../../fixtures/blendBeforeF83.json'
 import afterF106 from '../../fixtures/blendAfterF106.json'
+import afterF115 from '../../fixtures/blendAfterF115.json'
 import { WORDS_OF_BEFORE, asBefore } from '../../support/registryOfBefore.js'
 
 // the badge of the balanced recipe as the pictures have it, and the colour of the badge «USER» (F92 changed them on purpose: test/support/registryOfBefore.js)
@@ -44,7 +50,10 @@ const handMade = before as Record<string, Record<string, string | null>>
 /** The pages F106 changed on purpose, as the screen draws them now. */
 const changedByF106 = afterF106 as Record<string, Record<string, string | null>>
 /** What each step is compared with: the page of F106 where F106 changed it, the hand-made screen's everywhere else. */
-const captured: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(handMade).map(([key, labels]) => [key, { ...labels, ...(changedByF106[key] ?? {}) }]))
+const beforeF115: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(handMade).map(([key, labels]) => [key, { ...labels, ...(changedByF106[key] ?? {}) }]))
+/** The scenarios F115 changed on purpose, whole. */
+const changedByF115 = afterF115 as Record<string, Record<string, string | null>>
+const captured: Record<string, Record<string, string | null>> = Object.fromEntries(Object.entries(beforeF115).map(([key, labels]) => [key, changedByF115[key] ?? labels]))
 
 /** Where two pages first differ, in words (a failed comparison says what changed, not only that something did). */
 const where = (now: string | null, was: string | null): string => {
@@ -154,5 +163,32 @@ describe('the proof catches a difference (it is not a rubber stamp)', () => {
         const chosen = captured[keyOf(scenario)].chosen as string
         expect(chosen.replace('blend-stepper', 'blend-stepper-changed')).not.toBe(chosen)
         expect(chosen).toContain('aria-current="step"')
+    })
+})
+
+describe('what F115 changed on purpose is step 4, and nothing the screen asks of the world but the grouping that left', () => {
+    /** The labels of the presses that took the place of «By Artist then By Rank» and «Balanced Interleave». */
+    const PRESSES_OF_F115 = ['flat_ranked spreading the artists', 'flat_ranked in blocks of 5']
+    const GONE = ['artist_rank', 'ranked_interleave']
+
+    it('outside the pages, a label differs only where the grouping «artist_rank» went to the generation: it is «flat_ranked» now', () => {
+        for (const [key, labels] of Object.entries(changedByF115)) {
+            for (const [label, value] of Object.entries(labels)) {
+                const old = beforeF115[key][label]
+                if (String(value).startsWith('<') || value === old) continue
+                if (PRESSES_OF_F115.includes(label)) continue
+                expect(String(old).replace(/"groupingStrategy":"artist_rank"/g, '"groupingStrategy":"flat_ranked"'), `${key} · ${label}`).toBe(value)
+            }
+            for (const label of Object.keys(beforeF115[key])) if (!(label in labels)) expect(GONE, `${key} · ${label} left`).toContain(label)
+        }
+    })
+
+    it('step 4 offers «By Album», «By Ranking» and «Shuffle»; «By Ranking» shows its two seasonings', () => {
+        const pages = changedByF115['computer · each ingredient of a Top N recipe']
+        expect(String(pages['flat_ranked'])).not.toContain('data-grouping="artist_rank"')
+        expect(String(pages['flat_ranked'])).not.toContain('data-grouping="ranked_interleave"')
+        expect(String(pages['flat_ranked spreading the artists'])).toContain('aria-checked="true"')
+        expect(String(pages['flat_ranked in blocks of 5'])).toContain('1–5, then 6–10 of each album')
+        expect(String(pages['by_album'])).not.toContain('blend-rank-seasonings')
     })
 })

@@ -5,7 +5,7 @@
  */
 import { describe, it, expect } from 'vitest'
 import { getAllAlgorithms } from '../../public/js/algorithms/index.js'
-import { DEFAULT_CHOICES, ingredientsOf, showsDuration, configOf, choicesOf, TRACK_COUNTS, OUTPUT_MODES, RANKING_TYPES, GROUPING_STRATEGIES, SKIP_RANGE, groupingsOf } from '../../public/js/models/recipeIngredients.js'
+import { DEFAULT_CHOICES, ingredientsOf, showsDuration, configOf, choicesOf, TRACK_COUNTS, OUTPUT_MODES, RANKING_TYPES, GROUPING_STRATEGIES, SKIP_RANGE, groupingsOf, blockSizesOf, startsOf } from '../../public/js/models/recipeIngredients.js'
 
 describe('recipeIngredients: what a recipe shows', () => {
     it('is what the hand-made panel showed, for every recipe of the menu and for one it does not know', () => {
@@ -63,14 +63,14 @@ describe('recipeIngredients: the configuration the generation takes', () => {
     })
 
     it('the defaults are the ones of the hand-made panel', () => {
-        expect(DEFAULT_CHOICES).toEqual({ duration: 60, outputMode: 'auto', groupingStrategy: 'by_album', rankingType: 'combined', trackCount: 3, skip: 3 })
+        expect(DEFAULT_CHOICES).toEqual({ duration: 60, outputMode: 'auto', groupingStrategy: 'by_album', rankingType: 'combined', trackCount: 3, skip: 3, spreadArtists: false, blockSize: 1 })
     })
 })
 
 describe('recipeIngredients: the choices that a generated recipe stands for', () => {
     it('are read back from the configuration (seconds to minutes, the ranking id to the ranking type); what the recipe does not carry keeps the default', () => {
         expect(choicesOf({ algorithmId: 'top-n-user', rankingId: 'user', trackCount: 5, outputMode: 'multiple', groupingStrategy: 'artist_rank', targetDuration: 45 * 60 }))
-            .toEqual({ duration: 45, outputMode: 'multiple', groupingStrategy: 'artist_rank', rankingType: 'combined', trackCount: 5, skip: 3 })
+            .toEqual({ duration: 45, outputMode: 'multiple', groupingStrategy: 'flat_ranked', rankingType: 'combined', trackCount: 5, skip: 3, spreadArtists: false, blockSize: 1 })
         expect(choicesOf({ algorithmId: 'mjrp-balanced-cascade', rankingId: 'spotify' })).toEqual({ ...DEFAULT_CHOICES, rankingType: 'spotify' })
         expect(choicesOf({ rankingId: 'bea', trackCount: null }).rankingType).toBe('bea')
         expect(choicesOf({}).trackCount).toBe(3)
@@ -82,7 +82,7 @@ describe('recipeIngredients: the options on offer', () => {
         const shape = (list) => list.map(({ value, icon }) => [value, icon])
         expect(shape(OUTPUT_MODES)).toEqual([['single', 'ListMusic'], ['multiple', 'LayoutGrid'], ['auto', 'Sparkles']])
         expect(shape(RANKING_TYPES)).toEqual([['spotify', 'TrendingUp'], ['bea', 'Award'], ['combined', 'Scale']])
-        expect(shape(GROUPING_STRATEGIES)).toEqual([['by_album', 'Disc'], ['flat_ranked', 'TrendingUp'], ['artist_rank', 'Users'], ['ranked_interleave', 'GitMerge'], ['shuffle', 'Shuffle']])
+        expect(shape(GROUPING_STRATEGIES)).toEqual([['by_album', 'Disc'], ['flat_ranked', 'TrendingUp'], ['shuffle', 'Shuffle']])
         expect(TRACK_COUNTS).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
     })
 })
@@ -110,5 +110,29 @@ describe('the skip of «Deep cuts» on the Blend screen (F92, REQ-10)', () => {
         expect(groupingsOf('deep-cuts').map(g => g.value)).not.toContain('shuffle')
         expect(groupingsOf('least-played').map(g => g.value)).not.toContain('shuffle')
         expect(groupingsOf('top-n-popular')).toEqual(GROUPING_STRATEGIES)
+    })
+})
+
+describe('F115: the seasonings of «By Ranking»', () => {
+    it('go to the generation only with «By Ranking», and only when they change something', () => {
+        expect(configOf({ ...DEFAULT_CHOICES, groupingStrategy: 'flat_ranked', spreadArtists: true, blockSize: 3 })).toMatchObject({ spreadArtists: true, blockSize: 3 })
+        expect(configOf({ ...DEFAULT_CHOICES, groupingStrategy: 'flat_ranked' })).not.toHaveProperty('spreadArtists')
+        expect(configOf({ ...DEFAULT_CHOICES, groupingStrategy: 'flat_ranked' })).not.toHaveProperty('blockSize')
+        expect(configOf({ ...DEFAULT_CHOICES, groupingStrategy: 'by_album', spreadArtists: true, blockSize: 3 })).not.toHaveProperty('blockSize')
+    })
+
+    it('come back from a batch of playlists; «Balanced Interleave» saved before comes back as «By Ranking» spreading the artists', () => {
+        expect(choicesOf({ groupingStrategy: 'flat_ranked', spreadArtists: true, blockSize: 5 })).toMatchObject({ groupingStrategy: 'flat_ranked', spreadArtists: true, blockSize: 5 })
+        expect(choicesOf({ groupingStrategy: 'ranked_interleave' })).toMatchObject({ groupingStrategy: 'flat_ranked', spreadArtists: true, blockSize: 1 })
+    })
+
+    it('the blocks on offer go from 1 to the top; none for a top of 1', () => {
+        expect(blockSizesOf(10)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+        expect(blockSizesOf(1)).toEqual([])
+    })
+
+    it('a start of the CMS saved with a grouping that left the menu starts as it is now', () => {
+        expect(startsOf({ shown: {}, start: { groupingStrategy: 'ranked_interleave' } })).toMatchObject({ groupingStrategy: 'flat_ranked', spreadArtists: true })
+        expect(startsOf({ shown: {}, start: { groupingStrategy: 'by_album' } })).toEqual({ groupingStrategy: 'by_album' })
     })
 })

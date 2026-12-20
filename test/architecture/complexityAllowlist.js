@@ -21,7 +21,7 @@ export const KNOWN_ABOVE_THE_LIMIT = Object.freeze({
     'algorithms/BaseAlgorithm.js:buildRankingSummary': 12, // F62 holds this code (blend, playlists, export, Spotify)
     'algorithms/MJRPBalancedCascadeAlgorithm.js:generate': 38, // F62 holds this code (blend, playlists, export, Spotify)
     'algorithms/MJRPBalancedCascadeAlgorithm.js:mergeSmallPlaylists': 14, // F62 holds this code (blend, playlists, export, Spotify)
-    'algorithms/TopNAlgorithm.js:generate': 22, // F62 holds this code (blend, playlists, export, Spotify)
+    'algorithms/TopNAlgorithm.js:generate': 21, // F62 holds this code (blend, playlists, export, Spotify)
     'algorithms/mixins/DurationTrimmingMixin.js:trimOverDurationPlaylists': 11, // F62 holds this code (blend, playlists, export, Spotify)
     'algorithms/mixins/PlaylistBalancingMixin.js:runSwapBalancing': 20, // F62 holds this code (blend, playlists, export, Spotify)
     'algorithms/mixins/PlaylistBalancingMixin.js:isSwapValid': 14, // F62 holds this code (blend, playlists, export, Spotify)

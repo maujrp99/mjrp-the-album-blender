@@ -99,7 +99,9 @@ describe('the panel to generate again by the rule «base e ajuste» (F106, REQ-0
         expect(text('[data-ready="seasonings"] b')).toBe('Temperos já prontos:')
         expect(chips('seasonings')).toEqual(['Faixas de qualquer duração'])
         expect(controls('seasonings')).toEqual(['groupingStrategy', 'outputMode', 'duration'])
-        expect(asks('seasonings')).toEqual(['Qual o agrupamento utilizar', 'Qual a configuração de playlists? Uma ou mais.', 'Duração total de cada playlist (minutos)'])
+        // F115: «Por posição» shows its «Faixas por bloco»
+        expect(asks('seasonings')).toEqual(['Qual o agrupamento utilizar', 'Faixas por bloco de cada álbum', 'Qual a configuração de playlists? Uma ou mais.', 'Duração total de cada playlist (minutos)'])
+        expect(text('[data-block-says]')).toBe('1, depois 2, depois 3, depois 4 de cada álbum')
         for (const words of OF_BEFORE) expect(text('#regeneratePanelMount'), words).not.toContain(words)
     })
 
@@ -133,8 +135,9 @@ describe('the panel to generate again by the rule «base e ajuste» (F106, REQ-0
     })
 
     it('the same behaviour: a choice in each group goes to the controller as before, and one group keeps its choice when the other is pressed', async () => {
+        // F115: playlists made with «By Artist then By Rank» (it left the menu) open on «By Ranking»
         await open({ algorithmId: 'top-n-user', rankingId: 'user', trackCount: 5, outputMode: 'multiple', groupingStrategy: 'artist_rank', targetDuration: 45 * 60 })
-        expect(await getConfig()).toEqual({ algorithmId: 'top-n-user', rankingId: 'balanced', trackCount: 5, outputMode: 'multiple', groupingStrategy: 'artist_rank', targetDuration: 45 * 60 })
+        expect(await getConfig()).toEqual({ algorithmId: 'top-n-user', rankingId: 'balanced', trackCount: 5, outputMode: 'multiple', groupingStrategy: 'flat_ranked', targetDuration: 45 * 60 })
         await click('[data-group="ingredients"] .blend-track-count-btn[data-count="8"]')
         await click('[data-group="seasonings"] .blend-output-btn[data-output="single"]')
         await click('[data-group="seasonings"] .blend-grouping-btn[data-grouping="by_album"]')

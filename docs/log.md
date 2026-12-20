@@ -77,6 +77,14 @@ Branch: claude/project-thread-dg8l6k
 - MJRP (2026-12-19 18:27): «um ajuste fácil na tela de album series, um ícone de recolher/expandir para todas as series. outro ajuste, organizar a lista do filtro de todas as séries em ordem alfabetica». O «ajuste fácil» foi lido como pedido de via rápida; Human track: o juiz é ele, olhando a tela (PR 7).
 - [revisável] decidido pelo agente: `complexity: 1` e `criticality: 1` na spec (a criticidade é do MJRP; ele corrige se quiser); S-86 nova em EP-01, REL-41; o recolhido não é gravado; seta em cada série além do botão de todas.
 - Fora do roteiro, registrado aqui: o código foi feito antes do brief, do item no board e desta entrada; o passo retroativo (spec, plan, tasks, S-86, behavior e info-arch) foi escrito depois, no mesmo ramo, antes do merge. O item no board (`board.json`/`priority.md`) é escrito na `main` pelo integrador.
+## [2026-12-19 21:15] decision — F115 na via rápida: os agrupamentos do Season It, «By Ranking» em blocos e espalhando os artistas
+Branch: claude/project-thread-c29pld
+
+- MJRP (2026-12-19 20:09) pediu a análise dos quatro agrupamentos; a análise (rodando `_applyGrouping` com séries de exemplo) mostrou que, numa série de um artista, «By Ranking», «By Artist» e «Interleave» davam a mesma playlist, e que «Keep Album Sequence» enganava.
+- Decisões dele: o Interleave vira «tempero do tempero» do «By Ranking» (20:19); «remove o by artist» e acrescenta «faixas por bloco» (20:28); os dois exemplos conferidos, «sim, bate, é isso mesmo. pode implementar» (20:39); «vamos tudo com fast lane» (20:40). Human track: o juiz é ele, olhando a tela.
+- [revisável] decidido pelo agente: `complexity: 2` e `criticality: 1` (a criticidade é do MJRP); S-88 nova em EP-02, REL-41; o legado «artist_rank» vira «By Ranking» sem espalhar; os temperos fora do construtor do Painel.
+- Numeração: F114 e S-87 estão duplicados entre dois ramos abertos (busca por álbum e filtros Mauctus); esta feature pegou F115 e S-88.
+- Fora do roteiro, registrado aqui: spec, plan e tasks foram escritos depois do código, no mesmo ramo, antes do merge. O item no board é escrito na `main` pelo integrador.
 
 ## [2026-12-13 11:12] session — fecho do orquestrador: as 13 issues das 27 features consertadas, mescladas e publicadas
 Branch: main

@@ -169,10 +169,15 @@ export const SCENARIOS = [
                 await press(h, `.blend-track-count-btn[data-count="${n}"]`, `focus after Top ${n}`)
                 h.snap(`Top ${n}`)
             }
-            for (const value of ['by_album', 'flat_ranked', 'artist_rank', 'ranked_interleave', 'shuffle']) {
+            // F115: «By Artist then By Rank» and «Balanced Interleave» left the menu; «By Ranking» has «Espalhar artistas» and «Faixas por bloco»
+            // (as many presses as before, in the place of the two groupings that left: each press draws the step anew)
+            for (const value of ['by_album', 'flat_ranked']) {
                 await press(h, `.blend-grouping-btn[data-grouping="${value}"]`, `focus after ${value}`)
                 h.snap(value)
             }
+            await press(h, '.blend-spread-btn', 'focus after spreading the artists'); h.snap('flat_ranked spreading the artists')
+            await press(h, '.blend-block-size-btn[data-block="5"]', 'focus after blocks of 5'); h.snap('flat_ranked in blocks of 5')
+            await press(h, '.blend-grouping-btn[data-grouping="shuffle"]', 'focus after shuffle'); h.snap('shuffle')
             for (const value of ['single', 'multiple', 'auto']) {
                 await press(h, `.blend-output-btn[data-output="${value}"]`, `focus after ${value}`)
                 h.snap(`structure ${value}`)
@@ -234,7 +239,7 @@ export const SCENARIOS = [
         name: 'an option chosen on one recipe and hidden on the next still goes to the generation', playlists: madeWith(POPULAR), run: async (h) => {
             await h.click(TOGGLE)
             await h.click('.blend-track-count-btn[data-count="7"]')
-            await h.click('.blend-grouping-btn[data-grouping="artist_rank"]')
+            await h.click('.blend-grouping-btn[data-grouping="flat_ranked"]')
             await h.click('.blend-output-btn[data-output="single"]')
             await h.click('[data-recipe-id="mjrp-balanced-cascade"]')
             h.snap('the balanced recipe: no Top #, no grouping, no structure')

@@ -94,10 +94,9 @@ describe('the grouping of a Top N recipe', () => {
     const more = album('more', 'Zed', [['M-one', 3, 70, 10], ['M-two', 3, 60, 20]])
     const config = { algorithmId: 'top-n-popular', trackCount: 2, outputMode: 'single' }
 
-    it('«By Artist then By Rank» puts the tracks of one artist together, by rank', () => {
+    it('F115: «By Artist then By Rank», saved before it left the menu, runs as «By Ranking»', () => {
         const [playlist] = generate([ROCK, JAZZ, more], { ...config, groupingStrategy: 'artist_rank' })
-        expect(playlist.tracks.map(t => t.artist)).toEqual(['Abba', 'Abba', 'Zed', 'Zed', 'Zed', 'Zed'])
-        expect(titles(playlist)).toEqual(['J-two', 'J-three', 'R-two', 'M-one', 'R-three', 'M-two'])
+        expect(titles(playlist)).toEqual(['R-two', 'J-two', 'M-one', 'R-three', 'J-three', 'M-two'])
     })
 
     it('«By Ranking» puts every first place before every second place', () => {

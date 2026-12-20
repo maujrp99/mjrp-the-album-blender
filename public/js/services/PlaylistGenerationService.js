@@ -23,6 +23,8 @@ import { track } from './usage/track.js'
  * @property {number} [targetDuration] - Target duration in seconds
  * @property {string} [outputMode] - 'single' | 'multiple' | 'auto'
  * @property {string} [groupingStrategy] - 'by_album'|'flat_ranked'|'shuffle'
+ * @property {boolean} [spreadArtists] - F115: «By Ranking» spreads the artists inside each round
+ * @property {number} [blockSize] - F115: «By Ranking» in blocks of this many tracks of each album
  */
 
 /**
@@ -32,7 +34,7 @@ import { track } from './usage/track.js'
  */
 
 /** The options of a recipe that are remembered with the playlists it generated. */
-const REMEMBERED_OPTIONS = ['trackCount', 'outputMode', 'groupingStrategy', 'targetDuration', 'skip']
+const REMEMBERED_OPTIONS = ['trackCount', 'outputMode', 'groupingStrategy', 'targetDuration', 'skip', 'spreadArtists', 'blockSize']
 
 /**
  * What the generated playlists remember of their recipe. Only what was chosen: an option left
@@ -102,6 +104,9 @@ export class PlaylistGenerationService {
             targetDuration: config.targetDuration,
             outputMode: config.outputMode,
             groupingStrategy: config.groupingStrategy,
+            // F115: the two seasonings of «By Ranking» (only a config of «By Ranking» carries them)
+            spreadArtists: config.spreadArtists,
+            blockSize: config.blockSize,
             // Sprint 17: Pass variable track count (N)
             trackCount: config.trackCount || config.n,
             // F92 (REQ-10), F102 (REQ-02): how many of the best placed to skip (only a recipe that shows the skip is handed one)
