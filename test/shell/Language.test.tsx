@@ -25,6 +25,13 @@ const $ = (selector: string) => document.querySelector<HTMLElement>(selector)!
 const $$ = (selector: string) => [...document.querySelectorAll<HTMLElement>(selector)]
 type Shell = Awaited<ReturnType<typeof startOn>>
 const tap = (shell: Shell, element: HTMLElement) => shell.act(async () => { element.click(); await flush() })
+/** Picking a language loads its words with a dynamic import (`setLocale`), which can take longer than one flush on a busy runner: wait
+ *  for the locale itself, so the asserts never race the import and no switch is still in flight when the test ends. */
+const pick = (shell: Shell, element: HTMLElement) => shell.act(async () => {
+    element.click()
+    await vi.waitFor(() => expect(getLocale()).toBe(element.dataset.lang), { timeout: 5000 })
+    await flush()
+})
 
 const ANA = { isAnonymous: false, displayName: 'Ana', email: 'ana@example.test', photoURL: '/a.png' }
 const abroad = async () => ({ ok: true, headers: { get: () => 'application/json' }, json: async () => ({ country: '' }) })
@@ -72,7 +79,7 @@ describe('the language selector in the account panel of the computer (F81)', () 
         await tap(s, $('#userMenuBtn'))
         expect($('#logoutBtn').textContent!.trim()).toBe('Sign Out')
 
-        await tap(s, rows('#userMenu')[0])
+        await pick(s, rows('#userMenu')[0])
 
         expect(getLocale()).toBe('pt')
         expect(document.documentElement.lang).toBe('pt-BR')
@@ -84,7 +91,7 @@ describe('the language selector in the account panel of the computer (F81)', () 
         expect($('#userMenu').classList.contains('invisible')).toBe(false)
         expect(document.activeElement).toBe(rows('#userMenu')[0])
 
-        await tap(s, rows('#userMenu')[1])
+        await pick(s, rows('#userMenu')[1])
         expect(getLocale()).toBe('en')
         expect(document.documentElement.lang).toBe('en')
         expect(window.localStorage.getItem(LANG_KEY)).toBe('en')
@@ -111,7 +118,7 @@ describe('the language selector in the menu of the phone (F81)', () => {
         const s = await on('/albums', { phone: true })
         await tap(s, $('#phoneMenuBtn'))
 
-        await tap(s, rows('#phone-menu')[0])
+        await pick(s, rows('#phone-menu')[0])
 
         expect(getLocale()).toBe('pt')
         expect(document.documentElement.lang).toBe('pt-BR')

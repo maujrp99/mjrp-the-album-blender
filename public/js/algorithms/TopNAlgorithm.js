@@ -18,6 +18,7 @@ import { selectByBlocks } from './selectByBlocks.js'
 import { skipFor } from '../models/recipeIngredients.js'
 import { groupingOfNow } from '@shared/content/recipeDefinition.js'
 import { orderByRank } from './rankGrouping.js'
+import { blockSizeFor } from '../models/rankRounds.js'
 
 const DEFAULT_TARGET_SECONDS = 45 * 60 // 45 minutes
 
@@ -30,6 +31,9 @@ function groupingAsked(opts) {
     const now = groupingOfNow(opts.groupingStrategy || 'by_album')
     return { groupingStrategy: now.groupingStrategy, seasonings: { spreadArtists: Boolean(opts.spreadArtists ?? now.spreadArtists), blockSize: opts.blockSize } }
 }
+
+/** F129 (S-98): the block the name says - only «By Rank» has blocks, held as the engine holds them (to the top, to 10). */
+const blockSaidOf = (groupingStrategy, seasonings, take) => (groupingStrategy === 'flat_ranked' ? blockSizeFor(seasonings.blockSize, take) : 1)
 
 export class TopNAlgorithm extends BaseAlgorithm {
     static metadata = {
@@ -79,6 +83,7 @@ export class TopNAlgorithm extends BaseAlgorithm {
         this._currentTrackCount = trackCount // Sprint 20: Store for getPlaylistTitle()
         this._currentBlocks = blocks
         this._currentGroupingStrategy = groupingStrategy // Sprint 20: Store for title suffix
+        this._currentBlockSize = blockSaidOf(groupingStrategy, seasonings, blocks.take) // F129: the name says the block
 
         // Collect top N tracks from each album
         const allSelectedTracks = []
@@ -253,7 +258,9 @@ export class TopNAlgorithm extends BaseAlgorithm {
             'flat_ranked': 'By Rank',
             'shuffle': 'Shuffle'
         }
-        return strategyMap[this._currentGroupingStrategy] || ''
+        const grouping = strategyMap[this._currentGroupingStrategy] || ''
+        // F129 (S-98): «By Rank» in blocks says the block, so it is told apart from «By Rank» one by one
+        return grouping && this._currentBlockSize > 1 ? `${grouping} (group by ${this._currentBlockSize})` : grouping
     }
 
     /**
