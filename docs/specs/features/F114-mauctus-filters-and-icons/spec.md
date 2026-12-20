@@ -1,6 +1,6 @@
 ---
 status: In Progress
-lane: standard
+lane: fast
 complexity: 3
 criticality: 2
 solution_type: feature
@@ -23,16 +23,26 @@ planned_for: "[[ROADMAP#^REL-41]]"
 Hoje cada filtro é um seletor nativo na barra (quatro em Album Series, dois em Playlists, formato e ordem no Acervo), os ícones vêm de famílias misturadas, a lixeira é vermelha na linha e, com muitas séries, a lista do seletor não tem busca.
 
 ## Requirements
-- [REQ-01] A barra de filtros (computador): a busca é um ícone que abre o campo no lugar (o campo é o mesmo elemento enquanto a tela vive, UAT-179) e fica aberta enquanto tem texto; o funil leva no canto o número de filtros ligados e abre um painel com «Ordenar» e cada grupo; Esc e o clique fora fecham · fixes S-87 · verified_by:: `test/ui/FilterToolbar.test.tsx`
-- [REQ-02] No painel, um grupo de até 8 valores é uma fila de botões (`aria-pressed`); acima de 8, um campo «Buscar …» e uma lista de marcar em ordem alfabética, sem diferenciar acento e caixa, com o valor marcado no topo e a rolagem dentro do painel · fixes S-87 · verified_by:: `test/ui/FilterToolbar.test.tsx`
-- [REQ-03] Cada filtro ligado aparece na barra como etiqueta «Grupo: valor» com ✕ (`aria-label` «Tirar o filtro …»); com dois ou mais, «Limpar tudo»; no celular, o funil abre a folha de baixo com o mesmo conteúdo · fixes S-87 · verified_by:: `test/ui/FilterToolbar.test.tsx`
-- [REQ-04] «Atualizar», a troca de vista (grade, lista) e «Recolher tudo / Abrir tudo» são botões de ícone de 36 px com alvo de 44 px, `aria-label` com verbo e objeto e dica com o mesmo texto · fixes S-87 · verified_by:: `test/ui/FilterToolbar.test.tsx`
-- [REQ-05] Playlists: cada série recolhe pela seta do cabeçalho; «Recolher tudo» recolhe todas; a lixeira da série e do lote é neutra (o vermelho fica na confirmação) · fixes S-87 · verified_by:: `test/screens/saved-playlists/SavedPlaylists.fold.test.tsx`
-- [REQ-06] Album Series: o «Recolher todas» da F113 passa a ser o ícone da barra; editar e excluir a série são botões de ícone neutros · fixes S-87 · verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`, `test/screens/albums/SeriesGroups.fold.test.tsx`
-- [REQ-07] Acervo (computador): Tenho · Não tenho · Desejos viram um segmentado «Todos · Tenho · Não tenho · Desejos» com a contagem; Formato e Ordenar vão para o funil; a grade e a lista vêm em seções por situação (Tenho, Desejos, Não tenho), com a contagem, que recolhem pela seta e por «Recolher tudo»; «Montar série» fica com ícone e palavra; «Trazer ao acervo os álbuns das séries», «Atualizar notas» e «Atualizar valores» vão para «Mais ações» · fixes S-87 · verified_by:: `test/screens/inventory/Inventory.mauctusBar.test.tsx`
-- [REQ-10] Um grupo guarda vários valores: tocar um valor marca, tocar de novo desmarca, os outros ficam; passa o item que bate com qualquer um. Cada valor marcado é uma etiqueta com ✕ que tira só ele, e o funil conta os valores. Em Album Series, uma série marcada é a página dela (como antes); duas ou mais são a página de todas as séries mostrando só as marcadas · fixes S-87 · verified_by:: `test/ui/FilterToolbar.many.test.tsx`, `test/models/filtersMany.test.js`, `test/screens/albums/Albums.toolbar.test.tsx`
-- [REQ-08] (da F113, REQ-01) No painel de todas as séries, «Recolher todas» esconde os álbuns de todas as séries da página (o cabeçalho fica, com o nome, a contagem e as ações) e vira «Expandir todas»; a seta de cada série recolhe ou abre só ela; a página de uma série só não tem o ícone · fixes S-86 · verified_by:: `test/screens/albums/SeriesGroups.fold.test.tsx`, `test/screens/albums/Albums.toolbar.test.tsx`
-- [REQ-09] (da F113, REQ-02) A lista de séries do filtro (o painel do funil no computador e a folha do celular) vem em ordem alfabética, sem diferenciar acento e caixa · fixes S-86 · verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`
+- [REQ-01] A barra de filtros (computador): a busca é um ícone que abre o campo no lugar (o campo é o mesmo elemento enquanto a tela vive, UAT-179) e fica aberta enquanto tem texto; o funil leva no canto o número de filtros ligados e abre um painel com «Ordenar» e cada grupo; Esc e o clique fora fecham · fixes S-87
+  verified_by:: `test/ui/FilterToolbar.test.tsx`
+- [REQ-02] No painel, um grupo de até 8 valores é uma fila de botões (`aria-pressed`); acima de 8, um campo «Buscar …» e uma lista de marcar em ordem alfabética, sem diferenciar acento e caixa, com o valor marcado no topo e a rolagem dentro do painel · fixes S-87
+  verified_by:: `test/ui/FilterToolbar.test.tsx`
+- [REQ-03] Cada filtro ligado aparece na barra como etiqueta «Grupo: valor» com ✕ (`aria-label` «Tirar o filtro …»); com dois ou mais, «Limpar tudo»; no celular, o funil abre a folha de baixo com o mesmo conteúdo · fixes S-87
+  verified_by:: `test/ui/FilterToolbar.test.tsx`
+- [REQ-04] «Atualizar», a troca de vista (grade, lista) e «Recolher tudo / Abrir tudo» são botões de ícone de 36 px com alvo de 44 px, `aria-label` com verbo e objeto e dica com o mesmo texto · fixes S-87
+  verified_by:: `test/ui/FilterToolbar.test.tsx`
+- [REQ-05] Playlists: cada série recolhe pela seta do cabeçalho; «Recolher tudo» recolhe todas; a lixeira da série e do lote é neutra (o vermelho fica na confirmação) · fixes S-87
+  verified_by:: `test/screens/saved-playlists/SavedPlaylists.fold.test.tsx`
+- [REQ-06] Album Series: o «Recolher todas» da F113 passa a ser o ícone da barra; editar e excluir a série são botões de ícone neutros · fixes S-87
+  verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`, `test/screens/albums/SeriesGroups.fold.test.tsx`
+- [REQ-07] Acervo (computador): Tenho · Não tenho · Desejos viram um segmentado «Todos · Tenho · Não tenho · Desejos» com a contagem; Formato e Ordenar vão para o funil; a grade e a lista vêm em seções por situação (Tenho, Desejos, Não tenho), com a contagem, que recolhem pela seta e por «Recolher tudo»; «Montar série» fica com ícone e palavra; «Trazer ao acervo os álbuns das séries», «Atualizar notas» e «Atualizar valores» vão para «Mais ações» · fixes S-87
+  verified_by:: `test/screens/inventory/Inventory.mauctusBar.test.tsx`
+- [REQ-10] Um grupo guarda vários valores: tocar um valor marca, tocar de novo desmarca, os outros ficam; passa o item que bate com qualquer um. Cada valor marcado é uma etiqueta com ✕ que tira só ele, e o funil conta os valores. Em Album Series, uma série marcada é a página dela (como antes); duas ou mais são a página de todas as séries mostrando só as marcadas · fixes S-87
+  verified_by:: `test/ui/FilterToolbar.many.test.tsx`, `test/models/filtersMany.test.js`, `test/screens/albums/Albums.toolbar.test.tsx`
+- [REQ-08] (da F113, REQ-01) No painel de todas as séries, «Recolher todas» esconde os álbuns de todas as séries da página (o cabeçalho fica, com o nome, a contagem e as ações) e vira «Expandir todas»; a seta de cada série recolhe ou abre só ela; a página de uma série só não tem o ícone · fixes S-86
+  verified_by:: `test/screens/albums/SeriesGroups.fold.test.tsx`, `test/screens/albums/Albums.toolbar.test.tsx`
+- [REQ-09] (da F113, REQ-02) A lista de séries do filtro (o painel do funil no computador e a folha do celular) vem em ordem alfabética, sem diferenciar acento e caixa · fixes S-86
+  verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`
 
 ## Observable States
 - Funil sem filtro: só o ícone. Com filtros: o número no canto e as etiquetas na barra.

@@ -4,6 +4,11 @@
 
 
 
+## [2026-12-19 21:10] decision — F114 na via rápida; tasks no molde do SDD
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 20:40): «vamos tudo com fast lane pls» — a F114 passa a `lane: fast`. O tasks.md ganhou `## Pre-Implementation` e `## Documentation`, a TASK-09 do REQ-09 e a TASK-07 fechada (WebKit 28 de 28 no Mac dele); cada `verified_by::` numa linha própria; `## Test plan` no plan.md. A busca por álbum no Criar foi renumerada para F115/S-88; a S-87 é desta feature.
+
 ## [2026-12-19 20:30] decision — F114: vários valores por grupo de filtro
 Branch: claude/project-thread-6008rh
 

@@ -21,3 +21,18 @@ Protótipo v3; `mauctus-personal-finance/apps/web/src/elevar/engine.ts` (`fbar`)
 ## Risks & Considerations
 - As provas de paridade com as telas antigas (`*.sameAsBefore`) dirigem os seletores velhos: os cenários passam a dirigir a barra nova por um ajudante, e a barra sai das duas páginas antes de comparar (a diferença decidida), como a F113 fez.
 - Peso do script: a barra nova substitui a velha; o teto roda no merge.
+
+## Test plan
+| Requisito | O que prova | Onde |
+|---|---|---|
+| REQ-01 | A busca num ícone que abre o campo no lugar e o mesmo elemento enquanto a tela vive; o funil com a contagem abre o painel; Esc e o clique fora fecham | `test/ui/FilterToolbar.test.tsx`; `reports/evidence/F114/mauctus-bar-run.txt` |
+| REQ-02 | Até 8 valores, botões com `aria-pressed`; acima, «Buscar …» e a lista A–Z com o marcado no topo | `test/ui/FilterToolbar.test.tsx` |
+| REQ-03 | As etiquetas com ✕ e «Limpar tudo»; a folha do celular | `test/ui/FilterToolbar.test.tsx` |
+| REQ-04 | Os botões de ícone de 36 px com nome e dica | `test/ui/FilterToolbar.test.tsx`; `reports/evidence/F114/mauctus-bar-run.txt` |
+| REQ-05 | Playlists: a seta da série, «Recolher tudo», a lixeira neutra | `test/screens/saved-playlists/SavedPlaylists.fold.test.tsx` |
+| REQ-06 | Album Series: o recolher no ícone, editar e excluir como ícones neutros | `test/screens/albums/Albums.toolbar.test.tsx`; `test/screens/albums/SeriesGroups.fold.test.tsx` |
+| REQ-07 | Acervo: o segmentado com a contagem, as seções por situação, «Recolher tudo», «Mais ações» | `test/screens/inventory/Inventory.mauctusBar.test.tsx`; `reports/evidence/F114/mauctus-bar-run.txt` |
+| REQ-08 | «Recolher todas» e a seta de cada série (da F113) | `test/screens/albums/SeriesGroups.fold.test.tsx`; `test/screens/albums/Albums.toolbar.test.tsx` |
+| REQ-09 | A lista de séries do filtro em ordem alfabética (da F113) | `test/screens/albums/Albums.toolbar.test.tsx` |
+| REQ-10 | Vários valores por grupo: marcar, desmarcar, uma etiqueta por valor; os modelos aceitam lista; duas séries em Album Series | `test/ui/FilterToolbar.many.test.tsx`; `test/models/filtersMany.test.js`; `test/screens/albums/Albums.toolbar.test.tsx`; `reports/evidence/F114/mauctus-bar-run.txt` |
+| Paridade | Tudo o que não mudou desenha como antes | `test/screens/*/…sameAsBefore.test.tsx` |
