@@ -56,15 +56,15 @@ describe('Router: links (F63)', () => {
         expect(address()).toBe('/albums')
     })
 
-    it('the "Soon" items of the line under the bar do not navigate; "By Album" does', async () => {
+    it('the "Soon" items of the line under the bar do not navigate; "By Album" does (and "By Genre", live since F119)', async () => {
         // the line under the top bar, in React (F83 wave 3, F88), on the page next to the router: its links are the router's to follow
         const shell = await startOn('/albums')
         window.history.replaceState({}, '', '/home') // the page is drawn; the address is the test's again
         const row = document.querySelector('#top-menu-sub nav')
         const soon = [...row.querySelectorAll('[aria-disabled="true"]')]
 
-        expect(soon.map(item => item.textContent.replace(/\s+/g, ' ').trim())).toEqual(['By Artist Soon', 'By Genre Soon', 'By Track Soon'])
-        expect(row.querySelector('a[href="/artists"], a[href="/genres"], a[href="/tracks"]')).toBeNull()
+        expect(soon.map(item => item.textContent.replace(/\s+/g, ' ').trim())).toEqual(['By Artist Soon', 'By Track Soon'])
+        expect(row.querySelector('a[href="/artists"], a[href="/tracks"]')).toBeNull()
         for (const item of soon) {
             item.click()
             await settle()

@@ -66,7 +66,8 @@ describe('the filter and the sections by genre', () => {
     const items = [rock, both, jazz, bare]
 
     it('the choices: the biggest first, a tie alphabetical, «no genre» last', () => {
-        expect(genreChoices(items)).toEqual([{ genre: 'Jazz', count: 2 }, { genre: 'Rock', count: 2 }, { genre: NO_GENRE, count: 1 }])
+        // F119: one genre per item (the first known name: «both» is Rock)
+        expect(genreChoices(items)).toEqual([{ genre: 'rock', count: 2 }, { genre: 'jazz', count: 1 }, { genre: NO_GENRE, count: 1 }])
     })
 
     it('a genre lets through the items that have it (case aside); none, the ones without; all, every one', () => {
@@ -83,15 +84,15 @@ describe('the filter and the sections by genre', () => {
 
     it('the genre adds to the other filters and to the counts of the statuses', () => {
         expect(filterInventory(items, { genre: 'Jazz', ownership: 'owned' }).map(one => one.id)).toEqual(['jazz'])
-        expect(statusCountsFor(items, { genre: 'Jazz' })).toMatchObject({ owned: 1, 'not-owned': 1 })
+        expect(statusCountsFor(items, { genre: 'Rock' })).toMatchObject({ owned: 1, 'not-owned': 1 })
     })
 
-    it('sections: an item of two genres in both, the order kept inside, the values summed, «no genre» last', () => {
+    it('sections: each item in the section of its one genre (F119), the order kept inside, the values summed, «no genre» last', () => {
         const usd = { rock: 10, both: 5, jazz: null, bare: 3 }
         const groups = groupByGenre(items, (one) => usd[one.id])
         expect(groups.map(group => [group.genre, group.items.map(one => one.id), group.usd, group.valued])).toEqual([
-            ['Jazz', ['both', 'jazz'], 5, 1],
-            ['Rock', ['rock', 'both'], 15, 2],
+            ['rock', ['rock', 'both'], 15, 2],
+            ['jazz', ['jazz'], 0, 0],
             [NO_GENRE, ['bare'], 3, 1]
         ])
     })

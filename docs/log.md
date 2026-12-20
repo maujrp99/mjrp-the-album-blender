@@ -8,13 +8,25 @@
 
 
 
-## [2026-12-19 22:10] decision — F118: «Faixas por bloco» vai de 1 a 10
-Branch: claude/project-thread-c29pld
 
-- MJRP (22:07), com print dos botões de 1 a 99: «nao faz muito sentido ir até 99 aqui, até 10 está bom». Via rápida.
-- Um teto só, `MOST_PER_BLOCK = 10` em `models/rankRounds.js`: os botões vão de 1 ao menor entre o Top e 10; um bloco pedido acima de 10 vale 10 no motor e na frase das rodadas.
-- Numeração: a F117 (temperos, PR 11) foi renumerada no trem; F118 e S-91 conferidos na main e nos ramos `claude/*` abertos.
-- [revisável] decidido pelo agente: um valor gravado acima de 10 vira 10, e não 1.
+
+## [2026-12-20 01:55] decision — F119: o mapa de gêneros da planilha, o Brasil e «Por gênero» no menu
+Branch: claude/project-thread-2087vw
+
+- MJRP (01:25): a planilha «TAB Genres Subgenres Maps» para Rock, Eletrônica e Hip Hop; o Brasil em MPB, Samba, Pop, Bossa Nova, Baião, Soul e Rock (Pop Rock, Samba Rock, Metal, Mangue-Rock, Alternativo/Indie); uma tela de gestão de gêneros no Painel; conferir se o Painel foi afetado. (01:35) a versão atualizada da planilha e «já monte também o menu Genre, para montar séries por gêneros».
+- O mapa virou dado (`shared/content/genreMap.js`), gerado da planilha; o app troca pelo mapa publicado (`useGenreMap`). A seção do Painel ficou com outra thread (F120, S-93).
+- Painel: os textos de gênero da F111 não apareciam em «Textos» (dicionário separado); corrigido em `panelCode.ts`.
+- 22 de 22 no Chromium (`reports/evidence/F119/genre-families-run.txt`).
+- [revisável] decidido pelo agente: ver § Decisões do agente na spec da F119.
+
+## [2026-12-20 01:40] decision — F119: gênero e subgênero no Acervo, com o rock nas famílias do MJRP
+Branch: claude/project-thread-2087vw
+
+- MJRP (00:50): os gêneros ficaram granulares demais, principalmente no rock. (00:51) o Jorge Ben saiu como Latin Jazz: «Jorge Ben é MPB». (01:02) «Tudo bem Gênero e Subgênero pra mim», com o mapa dele de 27 subgêneros em 6 famílias do rock. Via rápida, a pedido dele (19/12 23:40).
+- Causa: o Apple Music manda um nome fino por álbum, e cada nome virava uma seção; o Discogs põe a música brasileira sob Latin e diz MPB só nos estilos.
+- Uma regra pura no app (`models/genreFamilies.js`): nada muda no servidor nem no banco, e nada precisa ser lido de novo. 20 de 20 no Chromium (`reports/evidence/F119/genre-families-run.txt`).
+- Peso: script principal +10 B, depois da 1ª tela +3.266 B (medidos na nuvem contra a main 2baf85eb); medir no Mac.
+- [revisável] decidido pelo agente: ver § Decisões do agente na spec da F119.
 
 ## [2026-12-19 23:40] decision — F111: o Acervo agrupado por gênero, implementado
 Branch: claude/project-thread-2087vw
@@ -24,6 +36,14 @@ Branch: claude/project-thread-2087vw
 - A prova no navegador achou um defeito que os testes de unidade não viam: o app lia a resposta do servidor como `{ ok, outcome }`, mas o leitor único dá `{ kind, data }`; os gêneros lidos não eram gravados. Corrigido, com um teste que passa pelo leitor real. 21 de 21 no Chromium (`reports/evidence/F111/genre-run.txt`).
 - Peso: script principal +368 B, depois da 1ª tela +6.279 B (medidos na nuvem contra a F110); tetos de `scripts/bundle-budget.json` pela regra. Medir no Mac antes do merge.
 - [revisável] decidido pelo agente: ver § Decisões do agente na spec da F111.
+
+## [2026-12-19 22:10] decision — F118: «Faixas por bloco» vai de 1 a 10
+Branch: claude/project-thread-c29pld
+
+- MJRP (22:07), com print dos botões de 1 a 99: «nao faz muito sentido ir até 99 aqui, até 10 está bom». Via rápida.
+- Um teto só, `MOST_PER_BLOCK = 10` em `models/rankRounds.js`: os botões vão de 1 ao menor entre o Top e 10; um bloco pedido acima de 10 vale 10 no motor e na frase das rodadas.
+- Numeração: a F117 (temperos, PR 11) foi renumerada no trem; F118 e S-91 conferidos na main e nos ramos `claude/*` abertos.
+- [revisável] decidido pelo agente: um valor gravado acima de 10 vira 10, e não 1.
 
 ## [2026-12-19 21:40] decision — F114: a página de uma série mostra o cabeçalho com editar e excluir
 Branch: claude/project-thread-6008rh
