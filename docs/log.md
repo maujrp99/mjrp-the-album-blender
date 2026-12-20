@@ -9331,3 +9331,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 02:31] decision — dispensa 956abd23e31f do MJRP (F385)
 
 - Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge da série por subgênero sem limite, subgêneros que recolhem e sincronização que continua (F126, PR 13) na main, você como juiz».
+
+## [2026-12-20 10:33] decision — dispensa 07cadbe67f57 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do download do acervo em Excel e CSV e do Transformar no celular (F127 e F128, PR 18) na main. MJRP: «Bora pra prod»».
