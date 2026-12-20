@@ -186,6 +186,23 @@ function SourceUnavailable() {
     return <p ref={note} role="alert" data-own-source-unavailable className="mt-4 flex items-center gap-2 text-red-400 font-semibold"><Icon name="AlertCircle" className="w-5 h-5 shrink-0" />{t('blend.sourceUnavailable')}</p>
 }
 
+/**
+ * F130: a series chosen by the address («Misturar esta série», in the Album Series) takes the page straight to step 2: the section of the recipe
+ * comes to the top, clear of the bar of the site. Once, and only while the person has chosen nothing else. Read from the page, so the markup stays
+ * the one of before (Blend.sameAsBefore); the focus stays where the screen puts it (the cards of the recipes are not focusable, kept as they were).
+ */
+const CLEAR_OF_THE_BAR = 88
+function useToRecipe(visit: BlendVisit, chosen: Series | null) {
+    useEffect(() => {
+        if (!visit.toRecipe || !chosen || chosen !== visit.fromAddress) return
+        const section = document.getElementById('blend-recipe-cards')?.closest('section')
+        if (!section) return
+        visit.toRecipe = false
+        const top = section.getBoundingClientRect().top + window.scrollY - CLEAR_OF_THE_BAR
+        window.scrollTo?.({ top: Math.max(0, top), behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches ? 'auto' : 'smooth' })
+    })
+}
+
 function RecipeSection({ chosen, recipes, recipeId, onSelect }: { chosen: Series | null; recipes: CatalogRecipe[]; recipeId: string | null; onSelect: (recipe: RecipeOfCard) => void }) {
     if (!chosen) {
         return (
@@ -442,6 +459,7 @@ export function Blend({ visit, catalog = siteCatalog }: Props) {
         drawnAnew()
     }
     const start = () => { void run() }
+    useToRecipe(visit, chosen)
 
     const Step1 = phone ? PhoneStep : SeriesStep
     return (

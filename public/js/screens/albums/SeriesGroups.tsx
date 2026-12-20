@@ -22,6 +22,8 @@ export interface GroupActions {
     edit: (seriesId: string) => void
     remove: (seriesId: string) => void
     more: (seriesId: string, albumCount: number) => void
+    /** F130: blends this series: the Blend screen with it chosen, at the recipe. */
+    blend?: (seriesId: string) => void
     /** Folds or opens one series (its albums hide, its header stays). */
     fold?: (seriesId: string) => void
 }
@@ -93,6 +95,7 @@ function GroupHeader({ series, count, actions, folded = false }: { series: Serie
                 <svg className="series-more__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
             </button>
             <div className="series-actions flex gap-2">
+                {actions.blend ? <IconButton icon="Blender" label={t('albums.series.blend')} className="series-action series-action--blend" attrs={{ 'data-action': 'blend-series', 'data-series-id': series.id }} onClick={() => actions.blend?.(series.id)} /> : null}
                 <IconButton icon="Pencil" label={t('albums.series.edit')} className="series-action" attrs={{ 'data-action': 'edit-series', 'data-series-id': series.id }} onClick={() => actions.edit(series.id)} />
                 <IconButton icon="Trash2" label={t('albums.series.delete')} className="series-action" attrs={{ 'data-action': 'delete-series', 'data-series-id': series.id }} onClick={() => actions.remove(series.id)} />
             </div>

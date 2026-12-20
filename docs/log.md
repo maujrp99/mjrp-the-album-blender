@@ -9,6 +9,13 @@
 
 
 
+## [2026-12-20 11:32] decision — F130: misturar uma série direto da cabeça dela, indo à receita
+Branch: claude/project-thread-yrp00e
+- Pedido do MJRP (11:24), com a captura da página de todas as séries: um botão com o liquidificador do Lucide em cada série, que já mistura e vai direto à escolha da receita. Via rápida.
+- O Lucide já tem o «blender»: entrou como ícone `Blender`. Primeiro ícone da cabeça de cada série; no celular, primeira linha do «⋯». A Mistura aberta com `?seriesId=` desce até a receita, uma vez.
+- Decidido pelo agente, revisável: o botão «Misture seus álbuns» do topo também cai na receita quando leva uma série (mesmo endereço); o foco não vai para um cartão de receita (não recebem foco hoje).
+- Prova no Chromium 10 de 10 (`reports/evidence/F130/blend-series-run.txt`).
+
 ## [2026-12-20 09:25] decision — F128: o Acervo no celular vira a parede de capas («Transformar»)
 Branch: claude/project-thread-ublpwm
 - Escolha do MJRP (08:50): «Vamos de transformar!». Parede de capas quatro por linha, topo de uma linha, vistas «Capas · Gêneros · Valor»; totais, moeda, avisos e downloads na vista «Valor»; a ficha do álbum muda a situação; a situação vira grupo de «Filtros»; ícones ℹ/⚠ nas notas e avisos. O computador não muda.

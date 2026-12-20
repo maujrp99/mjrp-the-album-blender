@@ -152,6 +152,7 @@ serves:: [[ROADMAP#^OUT-03]] ^EP-01
 ![[S-55-see-how-many-albums-the-albums-screen-holds]]
 ![[S-88-search-an-album-by-its-name-when-building-a-series]]
 ![[S-95-split-an-album-of-several-discs-by-disc]]
+![[S-99-blend-a-series-straight-from-its-head]]
 
 ### EP-02 · Misturar uma série escolhendo a receita
 folder:: ep-02-blend-recipes

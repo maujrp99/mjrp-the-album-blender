@@ -26,7 +26,9 @@ const NAMES = Object.keys(BEFORE)
 const ADDED_BY_F92 = ['TrendingDown', 'Headphones', 'Flame', 'UpChevron', 'Wand', 'Scissors']
 /** F114: the icons of the Mauctus filter bar and the item actions (Lucide). */
 const ADDED_BY_F114 = ['Funnel', 'ChevronsDownUp', 'ChevronsUpDown', 'Ellipsis', 'ArrowUpDown', 'Pencil']
-const ADDED = [...ADDED_BY_F92, ...ADDED_BY_F114]
+/** F130: the blender of «Misturar esta série» (Lucide). */
+const ADDED_BY_F130 = ['Blender']
+const ADDED = [...ADDED_BY_F92, ...ADDED_BY_F114, ...ADDED_BY_F130]
 
 /** The one icon whose text is not byte for byte the one of before, and why. */
 const EXCEPTION = { name: 'MJRPLogo', why: 'no screen uses it; its comments and the white space between its elements are not drawn' }

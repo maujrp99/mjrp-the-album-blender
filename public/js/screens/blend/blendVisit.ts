@@ -22,6 +22,8 @@ export class BlendVisit {
     fromAddress: Series | null = null
     /** The list scrolls: a series chosen by the address may be below what shows. Once. */
     reveal = false
+    /** F130: a series chosen by the address takes the page to step 2, the recipe, with the focus on its title. Once. */
+    toRecipe = false
     private entity = 'albums'
     private readonly covers = new Map<string, Array<string | null>>()
     private readonly listeners = new Set<() => void>()
@@ -50,6 +52,7 @@ export class BlendVisit {
             if (wanted) {
                 this.fromAddress = wanted
                 this.reveal = true
+                this.toRecipe = true
                 this.tell()
             }
         })

@@ -1,0 +1,11 @@
+PASS chromium-1280 · each series head has «Misturar esta série» first, with the blender — [{"name":"Heavy Blues","first":"Misturar esta série","id":"s-heavy","path":"M8 14a2 2 0 "},{"name":"Punk","first":"Misturar esta série","id":"s-punk","path":"M8 14a2 2 0 "}]
+PASS chromium-1280 · it goes to the Blend screen with that series — /blend?seriesId=s-punk
+PASS chromium-1280 · the series comes chosen — {"top":88,"scrollY":587,"chosen":"s-punk","text":true}
+PASS chromium-1280 · the page is already at step 2, the recipe (its section near the top) — {"top":88,"scrollY":587,"chosen":"s-punk","text":true}
+PASS chromium-1280 · no page error
+PASS chromium-390 · the «⋯» of a series has «Misturar esta série» first — ["Misturar esta série","Editar série","Apagar série"]
+PASS chromium-390 · it goes to the Blend screen with that series — /blend?seriesId=s-punk
+PASS chromium-390 · the series comes chosen — {"top":88,"scrollY":408,"chosen":null,"text":true}
+PASS chromium-390 · the page is already at step 2, the recipe (its section near the top) — {"top":88,"scrollY":408,"chosen":null,"text":true}
+PASS chromium-390 · no page error
+10 of 10 passed
