@@ -90,7 +90,8 @@ describe('the folder step of the Apple Music export (F90)', () => {
 
         expect(stepText()).toContain('Folder in Apple Music')
         expect(checked().dataset.mode).toBe('series')
-        expect(labels()[0]).toBe('Road trip (default)')
+        expect(labels()[0]).toBe('New folder')
+        expect(labels()[1]).toBe('Road trip (default)')
         await pressExport()
 
         expect(musicKit.createOrGetFolder).toHaveBeenCalledWith('Road trip')
@@ -102,12 +103,32 @@ describe('the folder step of the Apple Music export (F90)', () => {
         open()
         await toTheStep()
 
-        expect(labels()).toEqual(['Road trip (default)', 'Favorites', 'Workout', 'New folder', 'No folder (top of the library)'])
+        expect(labels()).toEqual(['New folder', 'Road trip (default)', 'Favorites', 'Workout', 'No folder (top of the library)'])
         pick('existing', 'Favorites')
         await pressExport()
 
         expect(musicKit.createPlaylistInFolder.mock.calls[0][2]).toBe('f-9')
         expect(musicKit.createOrGetFolder).not.toHaveBeenCalled() // the id travels: no second lookup by name
+    })
+
+    it('«New folder» comes first, then the folders used most recently (in any series), then the rest of the library', async () => {
+        musicKit.folders = [{ id: 'f-1', name: 'Archive' }, { id: 'f-2', name: 'Favorites' }, { id: 'f-3', name: 'Workout' }, { id: 'f-7', name: 'Road trip' }]
+        localStorage.setItem('mjrp_apple_music_folder_recent', JSON.stringify(['workout', 'Gone folder', 'Road trip', 'Favorites']))
+        open()
+        await toTheStep()
+
+        expect(labels()).toEqual(['New folder', 'Road trip (default)', 'Workout', 'Favorites', 'Archive', 'No folder (top of the library)'])
+    })
+
+    it('an export puts its folder at the head of the recent ones; «No folder» does not', async () => {
+        musicKit.folders = [{ id: 'f-2', name: 'Favorites' }, { id: 'f-3', name: 'Workout' }]
+        localStorage.setItem('mjrp_apple_music_folder_recent', JSON.stringify(['Workout']))
+        open()
+        await toTheStep()
+        pick('existing', 'Favorites')
+        await pressExport()
+
+        expect(JSON.parse(localStorage.getItem('mjrp_apple_music_folder_recent'))).toEqual(['Favorites', 'Workout'])
     })
 
     it('the series folder that the library already has is used by its id, with no lookup by name', async () => {

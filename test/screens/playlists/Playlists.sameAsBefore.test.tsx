@@ -20,6 +20,9 @@
  * F107 (REQ-01) changes the row of a track on purpose (under its title, the album it came from), so every page that holds tracks changed: those
  * pages are in test/fixtures/playlistsAfterF107.json (reports/evidence/F107/playlists-after.mjs) and are compared with THAT file. A test below holds
  * that it has nothing but pages in it, and that with the line of the album taken out each of them is the page of before (of `main`, or of F106).
+ *
+ * Folder step order (asked by the owner on 2026-12-19): «New folder» is the first row of the Apple Music folder list; the 2 pages of
+ * playlistsFromMain.json that show that list were changed only by moving that row to the head of the radiogroup.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
