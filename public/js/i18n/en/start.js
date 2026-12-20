@@ -92,6 +92,8 @@ export const start = {
     'start.dock.undo.added.one': 'Added {count} album.',
     'start.dock.undo.added.other': 'Added {count} albums.',
     'start.dock.undo.button': 'Undo',
+    'start.dock.discs.offer': '«{title}» has {count} discs.',
+    'start.dock.discs.split': 'Split by disc',
     'start.dock.name.label': 'Series name',
     'start.dock.name.suggested': 'suggested · edit it',
     'start.dock.name.missing': 'Give the series a name first.',

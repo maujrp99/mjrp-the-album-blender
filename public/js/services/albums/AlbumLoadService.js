@@ -17,11 +17,13 @@
  *
  * Ports:
  *   catalog.find(query, { signal })            -> Promise<Album>          (throws AlbumNotFoundError)
+ *   catalog.discsOf?(album)                    -> Promise<Album>          the discs of an album kept from before F122
  *   enrichers[source].enrich(album, { signal }) -> Promise<{ status: 'done'|'empty'|'not-connected', album, reason? }>
  *                                                 must return a NEW album, never mutate the one given;
  *                                                 `reason` says why it is 'empty', when the source said
  *   cache.get(query)                           -> Promise<{ album, enrichment } | null>
  *   cache.saveBase(query, album)               -> Promise<void>
+ *   cache.saveAlbum?(query, album)             -> Promise<void>           the album changes, the sources' answers stay
  *   cache.saveEnrichment(query, album, source, status, { reason, rule? }) -> Promise<void>
  *
  * Hold (F52): a port may throw an error with `hold: { reason, retryAfterMs? }` when the app's own
@@ -33,6 +35,7 @@
 import { TaskQueue, TaskTimeoutError, TaskCancelledError } from '../../utils/TaskQueue.js'
 import { LatestOnly } from '../../utils/LatestOnly.js'
 import { LoadHold } from './LoadHold.js'
+import { discsUnknown } from '../../models/albumDiscs.js'
 import { awaitsSource, hasAnswered, overNewestAlbum, sourceOutcome } from '../../models/albumSourceAsk.js'
 import {
     AlbumStatus, EnrichmentStatus, FailureReason, HoldReason, ENRICHMENT_SOURCES, createEntry, queryKey, reconcileEntry
@@ -403,7 +406,7 @@ export class AlbumLoadService {
         let album
         const known = {}
         if (record?.album) {
-            album = record.album
+            album = await this._withDiscs(query, record.album)
             ENRICHMENT_SOURCES.forEach(source => {
                 if (hasAnswered(record.enrichment?.[source])) known[source] = record.enrichment[source]
             })
@@ -418,6 +421,22 @@ export class AlbumLoadService {
             error: null,
             enrichment: known
         })
+    }
+
+    /**
+     * An album kept from before F122 does not know its discs: they are asked for once (one call to the catalog, no source asked
+     * again) and kept with the album. A failure leaves the album as it was kept.
+     */
+    async _withDiscs(query, album) {
+        if (!this.catalog.discsOf || !discsUnknown(album)) return album
+        try {
+            const learned = await this.catalog.discsOf(album)
+            await this.cache.saveAlbum?.(query, learned)
+            return learned
+        } catch (error) {
+            console.warn('[AlbumLoadService] the discs of a kept album could not be learned:', error?.message || error)
+            return album
+        }
     }
 
     /** What is kept for the album of an entry, unless this load or this entry must not read it. */

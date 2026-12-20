@@ -26,6 +26,7 @@ import { router } from '../../router.js'
 import { openLoginWindow } from '../../stores/loginWindow.js'
 import { isSignedIn } from '../../utils/isSignedIn.js'
 import { toAlbumQuery } from '../../models/albumQuery.js'
+import { isCatalogAlbumId, stagedDiscsOf } from '../../models/albumDiscs.js'
 import { takeSeriesAlbums, takeSeriesName } from '../../stores/seriesHandoff.js'
 import { decodeEntities } from '../../models/text.js'
 import { isPhone } from '../../utils/isPhone.js'
@@ -84,6 +85,21 @@ export interface DockModel {
     guest: boolean
     flame: 'search' | 'create' | 'blend' | 'none'
     coversOnScreen: boolean
+    /** A chosen album of two or more discs, not yet split: the dock offers «Split by disc» (F122). */
+    discOffer: DiscOffer | null
+}
+
+export interface DiscOffer {
+    album: SeriesAlbum
+    count: number
+}
+
+/** How many discs an album of the Apple Music catalog has: its details are asked for only when it is chosen (the screen's first download does not carry MusicKit). */
+let albumLoading: Promise<typeof import('../../services/albums/albumLoading.js')> | null = null
+async function discCountOfCatalogAlbum(id: string): Promise<number> {
+    albumLoading ??= import('../../services/albums/albumLoading.js')
+    const { discCountOfCatalogAlbum: ask } = await albumLoading
+    return ask(id)
 }
 
 export interface Scan {
@@ -157,6 +173,9 @@ export class StartController {
     focusRequest: { id: number; request: FocusRequest } | null = null
     disposed = false
     readonly stagingController: StagingAreaController
+    /** How many discs each chosen album has (F122), by its id; 0 while it is being asked. The seam a test replaces. */
+    readDiscCount: (id: string) => Promise<number> = discCountOfCatalogAlbum
+    private readonly discCounts = new Map<string, number>()
     readonly picker: InstanceType<typeof AlbumPickerController>
     /** What the browser proof of the Home reaches for: the text of the pasted list. */
     readonly view = { pasteList: { value: () => this.pasteValue() } }
@@ -491,7 +510,38 @@ export class StartController {
         this.state.nameState = named.state
         if (!albums.length) this.state.open = false
         if (this.state.create === CreateState.FAILED || (this.state.create === CreateState.NO_NAME && named.name.trim())) this.state.create = CreateState.IDLE
+        this.lookForDiscs(albums)
         this.redraw()
+    }
+
+    // --- the discs of a chosen album (F122) ---
+
+    /** Each chosen album of the catalog is asked, once, how many discs it has; one of two or more makes the dock offer the split. */
+    private lookForDiscs(albums: SeriesAlbum[]): void {
+        albums.filter(album => !album.disc && isCatalogAlbumId(album.id) && !this.discCounts.has(String(album.id))).forEach(album => {
+            const id = String(album.id)
+            this.discCounts.set(id, 0)
+            this.readDiscCount(id)
+                .then(count => {
+                    this.discCounts.set(id, count)
+                    if (count > 1 && this.stagingController.hasAlbum(id)) this.redraw()
+                })
+                .catch(() => { this.discCounts.delete(id) }) // asked again the next time the series changes
+        })
+    }
+
+    /** The last chosen album of two or more discs that was not split. */
+    private discOffer(albums: SeriesAlbum[]): DiscOffer | null {
+        const album = [...albums].reverse().find(item => !item.disc && (this.discCounts.get(String(item.id)) ?? 0) > 1)
+        return album ? { album, count: this.discCounts.get(String(album.id)) ?? 0 } : null
+    }
+
+    /** «Split by disc»: the album gives way, in its place, to one album per disc, «<album> Disc N». */
+    splitByDisc(albumId: unknown): void {
+        const album = this.albums().find(item => String(item.id) === String(albumId))
+        const count = this.discCounts.get(String(albumId)) ?? 0
+        if (!album || count < 2) return
+        this.stagingController.replaceAlbum(albumId, stagedDiscsOf(album, count) as SeriesAlbum[])
     }
 
     /** The name was typed: nothing else is drawn again (the field is the person's), unless it was missing and now is not. */
@@ -597,7 +647,8 @@ export class StartController {
             undo: this.state.undo,
             guest: this.state.guest && !isPhone(),
             flame: this.flame(),
-            coversOnScreen: this.scan?.status === ScanStatus.RESULTS && this.state.mode === 'artist'
+            coversOnScreen: this.scan?.status === ScanStatus.RESULTS && this.state.mode === 'artist',
+            discOffer: this.state.create === CreateState.CREATED ? null : this.discOffer(albums)
         }
         if (!this.nameOfTheSheetIsBeingTyped()) {
             this.sheetName = this.model

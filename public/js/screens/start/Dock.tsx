@@ -21,7 +21,7 @@ import { t, tPlural } from '../../i18n/t.js'
 import { Equalizer } from './Equalizer'
 import { NameState, barShows, dockEmptyNote, seriesCountLine } from './homeSeries'
 import { coverOf } from './text'
-import type { DockModel, StartController, Undo } from './StartController'
+import type { DiscOffer, DockModel, StartController, Undo } from './StartController'
 
 const COVERS_ON_COMPUTER = 7
 
@@ -57,6 +57,17 @@ function UndoStrip({ controller, undo }: { controller: StartController; undo: Un
         <div className="home-undo" role="status">
             <span>{text}</span>
             <DockButton text={t('start.dock.undo.button')} className="home-undo__btn" action="undo" onClick={() => controller.undo()} />
+        </div>
+    )
+}
+
+/** A chosen album of two or more discs (F122): it says so, and one tap puts one album per disc in its place. */
+function DiscStrip({ controller, offer }: { controller: StartController; offer: DiscOffer | null }) {
+    if (!offer) return null
+    return (
+        <div className="home-undo home-discs" role="status">
+            <span>{t('start.dock.discs.offer', { title: offer.album.title ?? '', count: offer.count })}</span>
+            <DockButton text={t('start.dock.discs.split')} className="home-undo__btn" action="split-discs" onClick={() => controller.splitByDisc(offer.album.id)} />
         </div>
     )
 }
@@ -235,6 +246,7 @@ function ComputerDock({ controller, model }: { controller: StartController; mode
     return (
         <div className="home-dockwrap">
             {model.open ? <Panel controller={controller} model={model} /> : null}
+            <DiscStrip controller={controller} offer={model.discOffer} />
             <UndoStrip controller={controller} undo={model.undo} />
             <div className={`home-dock${n ? ' is-full' : ''}${model.create === 'created' ? ' is-done' : ''}`} role="region" aria-label={t('start.dock.region')}>
                 {model.guest ? <GuestLine controller={controller} /> : null}
@@ -276,6 +288,7 @@ function PhoneDock({ controller, model, sheetOpen, onOpen }: { controller: Start
     const shown = barShows({ chosen: n, created: model.create === 'created' })
     return (
         <div className={`home-dockwrap is-phone${shown ? '' : ' is-barless'}`}>
+            {sheetOpen ? null : <DiscStrip controller={controller} offer={model.discOffer} />}
             {sheetOpen ? null : <UndoStrip controller={controller} undo={model.undo} />}
             {shown ? (
                 <div className={`home-dock phone-action-bar md:hidden${n ? ' is-full' : ''}${model.create === 'created' ? ' is-done' : ''}`} role="region" aria-label={t('start.dock.region')}>
@@ -329,6 +342,7 @@ function SheetFoot({ controller }: { controller: StartController }) {
     return (
         <div className="home-sheet__foot">
             <Fragment key={controller.dockDraws}>
+                <DiscStrip controller={controller} offer={model.discOffer} />
                 <UndoStrip controller={controller} undo={model.undo} />
                 <CreateButton controller={controller} model={model} id="btnCreateSeriesSheet" phone />
             </Fragment>

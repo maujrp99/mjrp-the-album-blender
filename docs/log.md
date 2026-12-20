@@ -8,6 +8,13 @@
 
 
 
+## [2026-12-20 01:48] decision — F122: a tesoura que não apareceu e dividir por CD já no Criar
+Branch: claude/f122-discs-followup
+
+- MJRP (01:30, Brasília): «Não aconteceu isso com misfits box set, o que fiz de errado?»; «a opção de fazer isso deveria ser oferecida antes de criar a série não?»; depois de «Buscar os detalhes de novo»: «Agora apareceu, mas não deveria precisar dar tantos cliques pra conseguir isso, é falha de UX». Via rápida.
+- Causa: o álbum estava guardado no navegador (7 dias) de antes da F122, com faixas sem `discNumber`; produção tinha o código da F122. Correção: `AlbumLoadService._withDiscs` pergunta à Apple os discos de um álbum guardado assim, uma vez, e regrava o registro sem pedir as notas de novo.
+- Criar: a base oferece «"<álbum>" tem N CDs.» + «Dividir por CD»; um toque troca o álbum por Disc 1…N antes de criar a série. Sem janela de confirmação (desfaz-se tirando os discos), decidido pelo agente [revisável].
+
 ## [2026-12-19 22:50] decision — F122: dividir um álbum de vários discos em um álbum por disco
 Branch: claude/project-thread-iga818
 

@@ -242,6 +242,11 @@
     font: 14px var(--phone-font-text);
   }
 
+  /* F122: the offer to split a chosen album by disc stands above the «Undo» strip when both show */
+  .home-dockwrap.is-phone .home-discs:has(+ .home-undo) {
+    bottom: calc(var(--phone-tabbar-h) + var(--phone-safe-bottom) + var(--phone-action-bar-h) + 68px);
+  }
+
   .home-dock.phone-action-bar {
     flex-direction: row;
     gap: 10px;

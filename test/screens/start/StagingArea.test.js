@@ -72,3 +72,16 @@ describe('the series being built (F79)', () => {
         expect(list.hasAlbum('124')).toBe(false)
     })
 })
+
+describe('StagingAreaController.replaceAlbum (F122)', () => {
+    it('puts the discs in the place of the album, and an album not in the series changes nothing', () => {
+        const onChange = vi.fn()
+        const staging = new StagingAreaController({ onChange })
+        staging.addMany([{ id: 'a' }, { id: 'box' }, { id: 'c' }])
+        staging.replaceAlbum('box', [{ id: 'box#disc1' }, { id: 'box#disc2' }])
+        expect(staging.getSelectedAlbums().map(album => album.id)).toEqual(['a', 'box#disc1', 'box#disc2', 'c'])
+        onChange.mockClear()
+        staging.replaceAlbum('nope', [{ id: 'x' }])
+        expect(onChange).not.toHaveBeenCalled()
+    })
+})

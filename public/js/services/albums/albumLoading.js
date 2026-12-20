@@ -98,6 +98,9 @@ const showHoldNotice = (hold) => {
         .catch(error => console.warn(`[albumLoading] ${message}`, error?.message || error))
 }
 
+/** How many discs an album of the catalog has (F122): what the Start screen asks of a chosen album, through the catalog port. */
+export const discCountOfCatalogAlbum = (appleId) => catalog.discCountOf(appleId)
+
 export const albumLoadService = new AlbumLoadService({
     store: albumLoadStore,
     catalog,

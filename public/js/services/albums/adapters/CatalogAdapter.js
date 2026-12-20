@@ -9,7 +9,7 @@ import { Album } from '../../../models/Album.js'
 import { askedAlbum, appleCandidate, compareAlbumIdentity, pickAlbum } from '../../../models/askedAlbum.js'
 import { parseAlbumQuery, plainAlbumQuery } from '../../../models/albumQuery.js'
 import { TrackTransformer } from '../../../transformers/TrackTransformer.js'
-import { discCountOfTracks, discOfQuery, discOrder, discTitle, tracksOfDisc } from '../../../models/albumDiscs.js'
+import { discCountOfTracks, discOfQuery, discOrder, discTitle, tracksOfDisc, withDiscNumbers } from '../../../models/albumDiscs.js'
 import { AlbumNotFoundError } from '../AlbumLoadService.js'
 
 /** How long one Apple Music attempt may take. */
@@ -122,6 +122,22 @@ export class CatalogAdapter {
         if (!picked.found) return null
         const details = await this.musicKit.getAlbumDetails(picked.candidate.id)
         return details ? { details, reason: picked.verdict.reason } : null
+    }
+
+    /**
+     * The discs of an album kept from before F122 (models/albumDiscs.js, `discsUnknown`): one call for its details, by the id it
+     * was loaded by. Nothing else of the album changes. A failure is thrown: the album stays as it was kept.
+     * @returns {Promise<Album>}
+     */
+    async discsOf(album) {
+        const details = await withDeadline(this.musicKit.getAlbumDetails(album.metadata.sourceId), APPLE_DEADLINE_MS, 'Apple Music details')
+        return details ? withDiscNumbers(album, details) : album
+    }
+
+    /** How many discs an album of the catalog has, by its Apple Music id (the Start screen offers the split before the series exists). */
+    async discCountOf(appleId) {
+        const details = await withDeadline(this.musicKit.getAlbumDetails(appleId), APPLE_DEADLINE_MS, 'Apple Music details')
+        return discCountOfTracks(details?.tracks)
     }
 
     _label(query) {
