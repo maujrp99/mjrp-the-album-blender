@@ -38,6 +38,9 @@ planned_for: "[[ROADMAP#^REL-40]]"
 - Os artistas da planilha caem onde ele os pôs; o Trance só tem artistas de Trance.
 - *When the Pawn...* sai de Soft Rock.
 
+## Open Questions
+- Backlog, a pedido do MJRP (2026-12-20 01:43): «Sempre também não está correto, um artista pode fazer um disco com mais de um gênero ou de outro gênero. Mas por agora está ok.» O artista da planilha não deve vencer sempre: um disco de outro gênero, ou de mais de um, precisa poder sair do lugar do artista.
+
 ## Out of Scope
 - A Wikipedia em português (as páginas brasileiras raramente têm o campo gênero); a Wikidata; guardar no servidor o que a Wikipedia respondeu.
 
