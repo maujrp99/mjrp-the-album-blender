@@ -100,7 +100,7 @@ describe('the dock of the series, on the computer (F79)', () => {
 
         const panel = $('#homeSeriesPanel')
         expect(panel.textContent).toContain('Your series 4 albums')
-        expect(panel.textContent).toContain('The order counts: the Blend reads the albums in this order when it spreads their tracks over the playlists. Use ↑ ↓ to change it.')
+        expect(panel.textContent).toContain('The order counts: the Blend reads the albums in this order when it spreads their tracks over the playlists. Drag by the grip or use ↑ ↓ to change it.') // F121
         const rows = [...panel.querySelectorAll('.home-rows li')]
         expect(rows).toHaveLength(4)
         expect(rows[0].querySelector('.home-rbtn__up').disabled).toBe(true)

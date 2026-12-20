@@ -123,6 +123,8 @@ export const start = {
     // o painel da série e a folha
     'start.panel.region': 'Sua série, em ordem',
     'start.panel.title': 'Sua série',
+    'start.panel.orderDrag': 'A ordem conta: a Mistura lê os álbuns nesta ordem ao distribuir as faixas pelas playlists. Arraste pela alça ou use ↑ ↓ para mudá-la.',
+    'start.panel.grip': 'Arraste para mudar a ordem',
     'start.panel.order': 'A ordem conta: a Mistura lê os álbuns nesta ordem ao distribuir as faixas pelas playlists. Use ↑ ↓ para mudá-la.',
     'start.panel.moved.up': 'subiu',
     'start.panel.moved.down': 'desceu',

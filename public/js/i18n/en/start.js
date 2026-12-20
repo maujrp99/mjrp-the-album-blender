@@ -127,6 +127,8 @@ export const start = {
     // the series panel and the sheet
     'start.panel.region': 'Your series, in order',
     'start.panel.title': 'Your series',
+    'start.panel.orderDrag': 'The order counts: the Blend reads the albums in this order when it spreads their tracks over the playlists. Drag by the grip or use ↑ ↓ to change it.',
+    'start.panel.grip': 'Drag to change the order',
     'start.panel.order': 'The order counts: the Blend reads the albums in this order when it spreads their tracks over the playlists. Use ↑ ↓ to change it.',
     'start.panel.moved.up': 'moved up',
     'start.panel.moved.down': 'moved down',
