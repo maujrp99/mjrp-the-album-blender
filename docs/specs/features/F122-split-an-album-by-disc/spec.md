@@ -23,6 +23,7 @@ O número da faixa da Apple recomeça em cada disco, e o app ordenava só por el
 ## Observable States
 - `behavior#^album-split-by-disc` — a tesoura, a janela, a série com um álbum por disco, a edição da série.
 - `behavior#^album-disc-order` — a ordem original disco a disco.
+- `behavior#^start-split-by-disc` — a oferta na base do Criar, antes de a série existir.
 
 ## Success Criteria
 - The Misfits Box Set dividido: 4 álbuns no lugar dele, Disc 1 a Disc 4, cada um com as faixas do disco na ordem.
@@ -39,6 +40,8 @@ O número da faixa da Apple recomeça em cada disco, e o app ordenava só por el
 - [REQ-02] Um pedido de um disco (`disc: N`) carrega o álbum daquele disco só, com o título «<álbum> Disc N», id próprio e `metadata.disc` = { number, of, title } · fixes S-95 · verified_by:: `test/services/albums/catalogDiscs.test.js`
 - [REQ-03] «Dividir por CD» («Split by disc») aparece só no álbum inteiro de 2 ou mais discos vindo da Apple Music (cartões do computador e folha do celular), pergunta antes e troca, no mesmo lugar da série, o pedido do álbum por um pedido por disco · fixes S-95 · verified_by:: `test/screens/albums/splitByDisc.test.tsx`, `test/services/SeriesService.splitByDisc.test.js`, `test/models/albumDiscs.test.js`
 - [REQ-04] O álbum de um disco é, para a regra de identidade e para as fontes de notas (BestEverAlbums, Spotify), o álbum inteiro; tirar um disco tira só o pedido daquele disco · fixes S-95 · verified_by:: `test/models/albumDiscs.test.js`, `test/services/albums/catalogDiscs.test.js`
+- [REQ-05] Um álbum guardado no navegador antes da F122 (faixas sem disco) aprende os discos sozinho ao carregar, com um pedido só à Apple e sem pedir de novo as notas; o registro guardado é atualizado · fixes S-95 · verified_by:: `test/services/albums/keptAlbumDiscs.test.js`
+- [REQ-06] No Criar, antes de criar a série, a base oferece «"<álbum>" tem N CDs.» com «Dividir por CD» para o álbum escolhido de 2 ou mais discos; um toque troca o álbum por Disc 1…N no mesmo lugar e «Criar série» grava um pedido por disco · fixes S-95 · verified_by:: `test/screens/start/Start.splitByDisc.test.js`, `test/screens/start/StagingArea.test.js`, `reports/evidence/F122/start-split-proof.mjs`
 
 ## Open Questions
-- Nenhuma. Decidido pelo agente, revisável: o título é «<álbum> Disc N» (as palavras do MJRP); a tesoura fica entre Del e Refetch; um álbum já guardado no navegador antes desta mudança só mostra a tesoura depois de «Refetch» (não apaguei o cache de todos para não pedir de novo as notas de todos os álbuns).
+- Nenhuma. Decidido pelo agente, revisável: o título é «<álbum> Disc N» (as palavras do MJRP); a tesoura fica entre Del e Refetch; um álbum já guardado no navegador antes desta mudança aprende os discos sozinho (REQ-05, depois do relato do MJRP de 2026-12-20 de que a tesoura não apareceu).

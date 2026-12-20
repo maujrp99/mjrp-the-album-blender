@@ -88,6 +88,8 @@ export const start = {
     'start.dock.undo.added.one': '{count} álbum adicionado.',
     'start.dock.undo.added.other': '{count} álbuns adicionados.',
     'start.dock.undo.button': 'Desfazer',
+    'start.dock.discs.offer': '«{title}» tem {count} CDs.',
+    'start.dock.discs.split': 'Dividir por CD',
     'start.dock.name.label': 'Nome da série',
     'start.dock.name.suggested': 'sugerido · edite',
     'start.dock.name.missing': 'Dê um nome à série primeiro.',

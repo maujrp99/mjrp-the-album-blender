@@ -17,6 +17,13 @@ Branch: claude/project-thread-1qfxsg (partiu do claude/project-thread-2087vw, F1
 - Prova: 22 de 22 no Chromium (`reports/evidence/F120/genres-run.txt`); 82 testes das regras no emulador.
 - [revisável] decidido pelo agente: ver § Decisões do agente na spec da F120.
 
+## [2026-12-20 01:48] decision — F122: a tesoura que não apareceu e dividir por CD já no Criar
+Branch: claude/f122-discs-followup
+
+- MJRP (01:30, Brasília): «Não aconteceu isso com misfits box set, o que fiz de errado?»; «a opção de fazer isso deveria ser oferecida antes de criar a série não?»; depois de «Buscar os detalhes de novo»: «Agora apareceu, mas não deveria precisar dar tantos cliques pra conseguir isso, é falha de UX». Via rápida.
+- Causa: o álbum estava guardado no navegador (7 dias) de antes da F122, com faixas sem `discNumber`; produção tinha o código da F122. Correção: `AlbumLoadService._withDiscs` pergunta à Apple os discos de um álbum guardado assim, uma vez, e regrava o registro sem pedir as notas de novo.
+- Criar: a base oferece «"<álbum>" tem N CDs.» + «Dividir por CD»; um toque troca o álbum por Disc 1…N antes de criar a série. Sem janela de confirmação (desfaz-se tirando os discos), decidido pelo agente [revisável].
+
 ## [2026-12-20 01:25] decision — F124: o gênero pela Wikipedia, e os artistas da planilha onde o MJRP os pôs
 
 **Contexto.** Com a F119 em produção, o MJRP viu os álbuns dos artistas da planilha dele em gêneros estranhos, muitos erros no Trance e o *When the Pawn...* da Fiona Apple em Soft Rock (04:09), e pediu a Wikipedia como fonte (04:07). Testei com discos reais: a regra da F119 deixava o subgênero mais fino de qualquer nome vencer a ordem dos nomes (Ferry Corsten em Electro) e só usava o artista da planilha quando a fonte não dava subgênero; a Wikipedia em inglês trouxe o gênero dos 9 discos conhecidos testados.

@@ -169,6 +169,14 @@ export class AlbumCacheAdapter {
         await this.cache.set(this._key(query), { album: toPlain(album), enrichment: {} }, RECORD_TTL_MS)
     }
 
+    /** The album of the record changes and what each source answered stays (the discs learned by an album kept from before F122). */
+    async saveAlbum(query, album) {
+        const key = this._key(query)
+        const record = await this.cache.get(key)
+        if (!record) return
+        await this.cache.set(key, { ...record, album: toPlain(album) }, RECORD_TTL_MS)
+    }
+
     /**
      * @param {string|Object} query
      * @param {Album} album

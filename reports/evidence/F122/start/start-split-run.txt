@@ -1,0 +1,13 @@
+PASS chromium-1280 · a one-disc album gets no strip — null
+PASS chromium-1280 · the dock offers «"The Misfits Box Set" tem 4 CDs.» with «Dividir por CD», before the series exists — «The Misfits Box Set» tem 4 CDs. Dividir por CD
+PASS chromium-1280 · ONE tap puts Disc 1 to Disc 4 in the box set's place — ["Ramones","The Misfits Box Set Disc 1","The Misfits Box Set Disc 2","The Misfits Box Set Disc 3","The Misfits Box Set Disc 4"]
+PASS chromium-1280 · the strip goes away after the split — null
+PASS chromium-1280 · «Criar série» writes Ramones and one query per disc (disc 1..4), all with the box set's id — [{"artist":"Ramones","title":"Ramones","appleMusicId":"456","year":1976,"coverUrl":null},{"artist":"The Misfits","title":"The Misfits Box Set","appleMusicId":"1497229980","year":1996,"coverUrl":null,"disc":1},{"artist":"The Misfits","title":"The Misfits Box Set","appleMusicId":"1497229980","year":1996,"coverUrl":null,"disc":2},{"artist":"The Misfits","title":"The Misfits Box Set","appleMusicId":"1497229980","year":1996,"coverUrl":null,"disc":3},{"artist":"The Misfits","title":"The Misfits Box Set","appleMusicId":"1497229980","year":1996,"coverUrl":null,"disc":4}]
+PASS chromium-1280 · no page error; Apple and Spotify never reached
+PASS chromium-390 · a one-disc album gets no strip — null
+PASS chromium-390 · the dock offers «"The Misfits Box Set" tem 4 CDs.» with «Dividir por CD», before the series exists — «The Misfits Box Set» tem 4 CDs. Dividir por CD
+PASS chromium-390 · ONE tap puts Disc 1 to Disc 4 in the box set's place — ["Ramones","The Misfits Box Set Disc 1","The Misfits Box Set Disc 2","The Misfits Box Set Disc 3","The Misfits Box Set Disc 4"]
+PASS chromium-390 · the strip goes away after the split — null
+PASS chromium-390 · «Criar série» writes Ramones and one query per disc (disc 1..4), all with the box set's id — [{"artist":"Ramones","title":"Ramones","appleMusicId":"456","year":1976,"coverUrl":null},{"artist":"The Misfits","title":"The Misfits Box Set","appleMusicId":"1497229980","year":1996,"coverUrl":null,"disc":1},{"artist":"The Misfits","title":"The Misfits Box Set","appleMusicId":"1497229980","year":1996,"coverUrl":null,"disc":2},{"artist":"The Misfits","title":"The Misfits Box Set","appleMusicId":"1497229980","year":1996,"coverUrl":null,"disc":3},{"artist":"The Misfits","title":"The Misfits Box Set","appleMusicId":"1497229980","year":1996,"coverUrl":null,"disc":4}]
+PASS chromium-390 · no page error; Apple and Spotify never reached
+12 of 12 passed

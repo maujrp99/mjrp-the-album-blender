@@ -14,6 +14,7 @@
  */
 
 import { toAlbumQuery } from './albumQuery.js'
+import { cloneAlbum } from './cloneAlbum.js'
 
 const isDiscNumber = (value) => Number.isInteger(value) && value > 0
 
@@ -70,4 +71,56 @@ export function discQueriesOf(query, album) {
 export const titleOfQuery = (title, query) => {
     const disc = discOfQuery(query)
     return disc ? discTitle(title, disc) : title
+}
+
+/** Is this the id of an album of the Apple Music catalog (what the Start screen can ask for the discs of)? */
+export const isCatalogAlbumId = (id) => /^\d+$/.test(String(id ?? ''))
+
+/**
+ * The albums of the discs that take the place of an album chosen on the Start screen, before the series exists (F122): one per
+ * disc, titled «<album> Disc N», each carrying the query the series will keep (the album's query with `disc: N`).
+ * @param {Object} album - the chosen album: { id, title, artist, year, coverUrl | artworkTemplate, query? }
+ * @param {number} count - how many discs it has
+ * @returns {Array<Object>} one album per disc, in disc order
+ */
+export function stagedDiscsOf(album, count) {
+    const query = album.query ?? toAlbumQuery(album)
+    return Array.from({ length: count }, (_, index) => ({
+        ...album,
+        id: `${album.id}#disc${index + 1}`,
+        title: discTitle(album.title, index + 1),
+        disc: index + 1,
+        query: { ...query, disc: index + 1 }
+    }))
+}
+
+/**
+ * An album of Apple Music kept from before F122 (the browser keeps an album for seven days): its tracks do not say their disc, so
+ * nobody knows whether it has several. A track of an album loaded since F122 always carries `discNumber` (a number, or null).
+ */
+const fromAppleMusic = (album) => album?.metadata?.source === 'Apple Music' && Boolean(album.metadata.sourceId)
+const tracksNotSayingTheirDisc = (tracks) => tracks.length > 0 && tracks.every(track => track.discNumber === undefined)
+
+export function discsUnknown(album) {
+    if (!fromAppleMusic(album) || discOf(album)) return false
+    return tracksNotSayingTheirDisc(album.tracksOriginalOrder?.length ? album.tracksOriginalOrder : (album.tracks || []))
+}
+
+/**
+ * The kept album with the disc of each track, from the details Apple Music gives for it now: the ratings, the popularity and
+ * everything else it holds stay as they are; its own order goes disc by disc, and it says how many discs it has.
+ * @param {Album} album - an album that `discsUnknown`
+ * @param {Object} details - MusicKitCatalog.getAlbumDetails: { tracks: [{ id, discNumber }] }
+ * @returns {Album} a copy
+ */
+export function withDiscNumbers(album, details) {
+    const discs = new Map((details?.tracks || []).map(track => [String(track.id), track.discNumber ?? null]))
+    const copy = cloneAlbum(album)
+    const learn = (track) => { track.discNumber = discs.get(String(track.appleMusicId ?? track.id)) ?? null }
+    copy.tracks.forEach(learn)
+    copy.tracksOriginalOrder.forEach(learn)
+    copy.tracksOriginalOrder.sort(discOrder)
+    const count = discCountOfTracks(details?.tracks)
+    if (count > 1) copy.metadata = { ...copy.metadata, discCount: count }
+    return copy
 }

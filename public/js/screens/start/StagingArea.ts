@@ -62,6 +62,15 @@ export class StagingAreaController {
         this.changed()
     }
 
+    /** Put albums in the place of one (the discs of an album split by disc, F122). An album not in the series changes nothing. */
+    replaceAlbum(albumId: unknown, albums: SeriesAlbum[]): void {
+        const index = this.selectedAlbums.findIndex(album => sameId(album.id, albumId))
+        if (index < 0) return
+        const fresh = albums.filter(album => !this.hasAlbum(album.id))
+        this.selectedAlbums = [...this.selectedAlbums.slice(0, index), ...fresh, ...this.selectedAlbums.slice(index + 1)]
+        this.changed()
+    }
+
     /** Move a chosen album one place up (-1) or down (+1). A move past either end does nothing. */
     moveAlbum(albumId: unknown, delta: number): void {
         const from = this.selectedAlbums.findIndex(album => sameId(album.id, albumId))
