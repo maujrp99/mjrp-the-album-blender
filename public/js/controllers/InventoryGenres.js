@@ -9,7 +9,7 @@
  * The host is the InventoryController. Nothing here touches the page.
  */
 
-import { genreReadFromAnswer, genresFromText, needsGenreRead } from '../models/inventoryGenre.js'
+import { genreReadFromAnswer, genresFromText, hasGenresWritten, needsGenreRead } from '../models/inventoryGenre.js'
 import { t } from '../i18n/t.js'
 import { track } from '../services/usage/track.js'
 
@@ -77,12 +77,15 @@ export class InventoryGenres {
     }
 
     /**
-     * «Read genres»: every item that needs a reading, one at a time. The answer of each is kept in it as it comes.
+     * «Sync genres» (F125; «Read genres» before it): every item that needs a reading, one at a time; when none needs one, every item whose
+     * genres the person did not write, so the genres come again from the sources (an update). The answer of each is kept in it as it comes.
      * @returns {Promise<{ read: number, notFound: number, failed: number, total: number, stopped: boolean }|null>} null when a run is under way
      */
     async readAll() {
         if (this.run.busy) return null
-        const items = this.host.items().filter(needsGenreRead)
+        const all = this.host.items()
+        const waiting = all.filter(needsGenreRead)
+        const items = waiting.length > 0 ? waiting : all.filter(item => !hasGenresWritten(item))
         const total = items.length
         if (total === 0) {
             this.toast.info(t('inventory.genres.toast.nothing'))

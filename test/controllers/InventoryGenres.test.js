@@ -61,6 +61,14 @@ describe('«Read genres»', () => {
         expect(inventory.setItemFields).toHaveBeenCalledTimes(1)
     })
 
+    it('F125, «Sync genres»: with nothing waiting, reads again every album whose genres the person did not write', async () => {
+        const items = [item('a', { genreRead: { genres: ['Rock'], styles: [], source: 'reference', catalog: 'not_asked', reference: 'found' } }), item('b', { genresWritten: ['Jazz'] })]
+        const { genres, api } = build(items)
+        expect(await genres.readAll()).toMatchObject({ total: 1 })
+        expect(api.albumGenres).toHaveBeenCalledTimes(1)
+        expect(api.albumGenres.mock.calls[0][0]).toMatchObject({ title: 'Title a' })
+    })
+
     it('nothing to read: says so and asks nothing; a second press during a run does nothing', async () => {
         const { genres, api, toast } = build([item('a', { genresWritten: ['Rock'] })])
         expect(await genres.readAll()).toMatchObject({ total: 0 })

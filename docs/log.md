@@ -17,6 +17,13 @@ Branch: claude/project-thread-1qfxsg (partiu do claude/project-thread-2087vw, F1
 - Prova: 22 de 22 no Chromium (`reports/evidence/F120/genres-run.txt`); 82 testes das regras no emulador.
 - [revisável] decidido pelo agente: ver § Decisões do agente na spec da F120.
 
+## [2026-12-20 01:55] decision — F125: um botão «Sincronizar gêneros» no lugar de «Ler gêneros» e «Ler agora»
+
+**Contexto.** Depois da F124, o MJRP pediu (01:52): «O botão de gênero deveria ser de Sync para atualizar», «O do ler agora».
+**Decisão.** Um botão só, com o ícone de sincronizar: lê os discos que esperam leitura; sem nenhum, relê todos cujo gênero a pessoa não escreveu. Via rápida.
+**Alternativas.** Reler tudo a cada toque (300+ discos levariam minutos); manter dois botões.
+**Consequência.** Os textos «Read genres» e «Read them now» saem dos dicionários.
+
 ## [2026-12-20 01:48] decision — F122: a tesoura que não apareceu e dividir por CD já no Criar
 Branch: claude/f122-discs-followup
 
