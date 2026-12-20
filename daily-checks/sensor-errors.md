@@ -7,15 +7,14 @@
 
 **Abertos**
 
-| Desde | Item |
-|---|---|
-| 2026-12-13 | [F1] MEMORY.md: o ## Now para em 2026-12-13 00:01, a última entrada do docs/log.md é de 2026-12-13 08:15 — atualize o ## Now com o estado de agora (S-61) |
-| 2026-12-13 | [A1] sensor 'admin_kit' reprovou (exit 1): Node.js v26.11.1 |
+_nenhum aberto no momento._
 
 **Resolvidos (ultimos 20)**
 
 | Aberto em | Resolvido em | Item |
 |---|---|---|
+| 2026-12-13 | 2026-12-19 | [A1] sensor 'admin_kit' reprovou (exit 1): Node.js v26.11.1 |
+| 2026-12-13 | 2026-12-19 | [F1] MEMORY.md: o ## Now para em 2026-12-13 00:01, a última entrada do docs/log.md é de 2026-12-13 08:15 — atualize o ## Now com o estado de agora (S-61) |
 | 2026-12-12 | 2026-12-13 | [A1] sensor 'admin_kit' reprovou (exit 1): admin-kit check: 2 finding(s) |
 | 2026-12-12 | 2026-12-13 | [A1] sensor 'board_states' reprovou (exit 1):   - .: F109 está em «Pronto para UAT» no registro e `In Progress` na `main` (o registro diz `Done`): a passagem não foi  |
 | 2026-11-30 | 2026-12-13 | [A1] sensor 'test' reprovou (exit 1): ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯ |
@@ -34,6 +33,4 @@
 | 2026-11-30 | 2026-11-30 | [I5] 1 arquivo(s) vendorizado(s) DIVERGENTE(S) da fonte: mjrp-scripts/_doctor_docs.py — rode `new_project.py --refresh-kernel <pasta>` |
 | 2026-11-30 | 2026-11-30 | [A1] sensor 'sdd_shape' reprovou (exit 1): sdd_shape_check: 1 feature(s) FECHADA(S) fora do molde do SDD - escreva a seção (molde: mjrp-skills/mjrp-sw-factory/buil |
 | 2026-11-30 | 2026-11-30 | [I5] 1 arquivo(s) vendorizado(s) DIVERGENTE(S) da fonte: mjrp-scripts/structure_rules.json — rode `new_project.py --refresh-kernel <pasta>` |
-| 2026-11-24 | 2026-11-30 | [A1] sensor 'build' reprovou (exit 1):     at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33) |
-| 2026-11-24 | 2026-11-30 | [A1] sensor 'test' reprovou (exit 1): } |
 <!-- sensor:doctor:end -->

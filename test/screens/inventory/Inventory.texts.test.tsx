@@ -96,7 +96,7 @@ describe('the screen speaks the language of the site', () => {
         expect(document.querySelector('[data-line="4"]')!.textContent).toBeTruthy()
         expect(text()).toContain('Dark Side <b>')
         expect(document.querySelector('.inventory-card-wrapper h3 b')).toBeNull()
-        expect(document.getElementById('addSeriesAlbumsBtn')!.textContent).toBe('Adicionar os álbuns das minhas séries')
+        expect(document.getElementById('addSeriesAlbumsBtn')!.textContent).toBe('Trazer ao acervo os álbuns das séries')
 
         // the notice the controller says, the question it asks
         world.plan = { toAdd: [{ artist: 'A', title: 'B' }], skipped: [], alreadyThere: 0, repeated: 0, incomplete: 0, seriesCount: 1 } as never

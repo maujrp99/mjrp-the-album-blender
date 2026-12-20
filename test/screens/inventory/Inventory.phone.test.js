@@ -164,7 +164,7 @@ describe('the inventory on the phone (F76, TASK-07)', () => {
     it('the actions of the collection are in «⋯» of the screen, each with what it does in words', async () => {
         view = await open(many(2))
         await press(document.querySelector('[data-phone-action="actions"]'))
-        expect([...sheet().querySelectorAll('button.inv-collection-action')].map(button => button.id)).toEqual(['addSeriesAlbumsBtn', 'updateRatingsBtn'])
+        expect([...sheet().querySelectorAll('button.inv-collection-action')].map(button => button.id)).toEqual(['buildSeriesBtn', 'addSeriesAlbumsBtn', 'updateRatingsBtn']) // «Build series» first (F110)
         expect(text(sheet())).toContain('Reads the BestEverAlbums rating and the Spotify popularity of every album')
     })
 
