@@ -30,12 +30,12 @@ describe('what the server is asked of an item', () => {
 
 describe('«Read genres»', () => {
     it('reads only the items that need it, keeps each answer as it comes and says how it went', async () => {
-        const items = [item('a'), item('b', { genresWritten: ['Jazz'] }), item('c', { genreRead: { genres: ['Rock'], styles: [], source: 'first', catalog: 'found' } }), item('d')]
+        const items = [item('a'), item('b', { genresWritten: ['Jazz'] }), item('c', { genreRead: { genres: ['Rock'], styles: [], source: 'first', catalog: 'found', reference: 'not_found' } }), item('d')]
         const { genres, api, inventory, toast } = build(items)
         const counts = await genres.readAll()
         expect(api.albumGenres).toHaveBeenCalledTimes(2)
         expect(inventory.setItemFields).toHaveBeenCalledTimes(2)
-        expect(inventory.setItemFields.mock.calls[0][0]).toEqual([{ id: 'a', data: { genreRead: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found', readAt: '2026-12-19T12:00:00.000Z' } } }])
+        expect(inventory.setItemFields.mock.calls[0][0]).toEqual([{ id: 'a', data: { genreRead: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found', reference: 'failed', readAt: '2026-12-19T12:00:00.000Z' } } }])
         expect(counts).toEqual({ read: 2, notFound: 0, failed: 0, total: 2, stopped: false })
         expect(toast.success).toHaveBeenCalled()
         expect(genres.run.busy).toBe(false)

@@ -31,6 +31,7 @@ export interface GenreHost {
 }
 
 const FROM: Record<string, string> = {
+    [GENRE_SOURCES.REFERENCE]: 'inventory.genres.window.from.reference',
     [GENRE_SOURCES.FIRST]: 'inventory.genres.window.from.first',
     [GENRE_SOURCES.SECOND]: 'inventory.genres.window.from.second',
     [GENRE_SOURCES.YOU]: 'inventory.genres.window.from.you'

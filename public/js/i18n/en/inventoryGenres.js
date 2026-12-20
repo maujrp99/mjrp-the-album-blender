@@ -28,6 +28,7 @@ export const inventoryGenres = {
     'inventory.genres.window.title': 'Genres',
     'inventory.genres.window.styles': 'Styles',
     'inventory.genres.window.none': 'No genre yet.',
+    'inventory.genres.window.from.reference': 'From Wikipedia',
     'inventory.genres.window.from.first': 'From Discogs',
     'inventory.genres.window.from.second': 'From Apple Music',
     'inventory.genres.window.from.you': 'Written by you. Reading genres never changes them.',
