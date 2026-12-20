@@ -67,7 +67,7 @@ describe('the filter and the sections by genre', () => {
 
     it('the choices: the biggest first, a tie alphabetical, «no genre» last', () => {
         // F119: one genre per item (the first known name: «both» is Rock)
-        expect(genreChoices(items)).toEqual([{ genre: 'Rock', count: 2 }, { genre: 'Jazz', count: 1 }, { genre: NO_GENRE, count: 1 }])
+        expect(genreChoices(items)).toEqual([{ genre: 'rock', count: 2 }, { genre: 'jazz', count: 1 }, { genre: NO_GENRE, count: 1 }])
     })
 
     it('a genre lets through the items that have it (case aside); none, the ones without; all, every one', () => {
@@ -91,8 +91,8 @@ describe('the filter and the sections by genre', () => {
         const usd = { rock: 10, both: 5, jazz: null, bare: 3 }
         const groups = groupByGenre(items, (one) => usd[one.id])
         expect(groups.map(group => [group.genre, group.items.map(one => one.id), group.usd, group.valued])).toEqual([
-            ['Rock', ['rock', 'both'], 15, 2],
-            ['Jazz', ['jazz'], 0, 0],
+            ['rock', ['rock', 'both'], 15, 2],
+            ['jazz', ['jazz'], 0, 0],
             [NO_GENRE, ['bare'], 3, 1]
         ])
     })
