@@ -28,7 +28,9 @@ const ADDED_BY_F92 = ['TrendingDown', 'Headphones', 'Flame', 'UpChevron', 'Wand'
 const ADDED_BY_F114 = ['Funnel', 'ChevronsDownUp', 'ChevronsUpDown', 'Ellipsis', 'ArrowUpDown', 'Pencil']
 /** F130: the blender of «Misturar esta série» (Lucide). */
 const ADDED_BY_F130 = ['Blender']
-const ADDED = [...ADDED_BY_F92, ...ADDED_BY_F114, ...ADDED_BY_F130]
+// F134: the arrow back of the shelf of a series (Lucide chevron-left), beside the ChevronRight the fixture already had
+const ADDED_BY_F134 = ['ChevronLeft']
+const ADDED = [...ADDED_BY_F92, ...ADDED_BY_F114, ...ADDED_BY_F130, ...ADDED_BY_F134]
 
 /** The one icon whose text is not byte for byte the one of before, and why. */
 const EXCEPTION = { name: 'MJRPLogo', why: 'no screen uses it; its comments and the white space between its elements are not drawn' }

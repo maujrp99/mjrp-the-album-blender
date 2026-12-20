@@ -93,6 +93,7 @@ export const ICON_SHAPES = {
     Blend: {"a":LINE,"n":[{"t":"line","a":{"x1":"21","x2":"14","y1":"4","y2":"4"}},{"t":"line","a":{"x1":"10","x2":"3","y1":"4","y2":"4"}},{"t":"line","a":{"x1":"21","x2":"12","y1":"12","y2":"12"}},{"t":"line","a":{"x1":"8","x2":"3","y1":"12","y2":"12"}},{"t":"line","a":{"x1":"21","x2":"16","y1":"20","y2":"20"}},{"t":"line","a":{"x1":"12","x2":"3","y1":"20","y2":"20"}},{"t":"line","a":{"x1":"14","x2":"14","y1":"2","y2":"6"}},{"t":"line","a":{"x1":"8","x2":"8","y1":"10","y2":"14"}},{"t":"line","a":{"x1":"16","x2":"16","y1":"18","y2":"22"}}]},
     ArrowUp: {"a":LINE,"n":[{"t":"path","a":{"d":"m5 12 7-7 7 7"}},{"t":"path","a":{"d":"M12 19V5"}}]},
     ChevronRight: {"a":LINE,"n":[{"t":"path","a":{"d":"m9 18 6-6-6-6"}}]},
+    ChevronLeft: {"a":LINE,"n":[{"t":"path","a":{"d":"m15 18-6-6 6-6"}}]},
     SignOut: {"a":LINE,"n":[{"t":"path","a":{"d":"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"}},{"t":"polyline","a":{"points":"16 17 21 12 16 7"}},{"t":"line","a":{"x1":"21","x2":"9","y1":"12","y2":"12"}}]},
     // F92: the icons of the closed list of the recipes that the site did not have (trending-down, headphones, flame), and the Painel's arrow up (not «ChevronUp»: the tracks table names that one and draws nothing for it today) and wand
     TrendingDown: {"a":LINE,"n":[{"t":"polyline","a":{"points":"23 18 13.5 8.5 8.5 13.5 1 6"}},{"t":"polyline","a":{"points":"17 18 23 18 23 12"}}]},

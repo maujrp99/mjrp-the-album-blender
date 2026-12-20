@@ -12,7 +12,9 @@ import { cutAlbums } from '../../models/seriesExpansion.js'
 import { groupAlbumsBySeries } from '../../models/seriesGroups.js'
 import { Icon } from '../../ui/Icon'
 import { IconButton } from '../../ui/IconButton'
-import type { ReactElement } from 'react'
+import { useRef, type ReactElement } from 'react'
+import { albumLoader } from '../../services/AlbumLoader.js'
+import { CoverImage } from '../../ui/CoverImage'
 import { CompactCard, ExpandedCard, PhoneRow, PhoneTile, type Act } from './AlbumCard'
 import type { Album, Series, SeriesState } from './types'
 
@@ -73,6 +75,48 @@ const inGroup = (props: GridProps, seriesId: string): GridProps => ({ ...props, 
 
 const SeriesGrid = ({ albums, props }: { albums: Album[]; props: GridProps }) => <div className={GRID}><Cards albums={albums} props={props} /></div>
 
+/**
+ * F134 (MJRP, 2026-12-20, option D of the comparator): an open series of the page of all the series is a shelf, one row of its covers that
+ * slides sideways, so opening a series never pushes the others down. The computer has the arrows; the phone slides with the finger.
+ */
+function SeriesShelf({ albums, props }: { albums: Album[]; props: GridProps }) {
+    const track = useRef<HTMLDivElement>(null)
+    const go = (step: number) => {
+        const box = track.current
+        if (box) box.scrollBy({ left: step * box.clientWidth * 0.8, behavior: 'smooth' })
+    }
+    return (
+        <div className="series-shelf">
+            <div className={`${GRID} series-shelf__track`} ref={track}><Cards albums={albums} props={props} /></div>
+            {props.phone ? null : (
+                <>
+                    <IconButton icon="ChevronLeft" label={t('albums.shelf.back')} className="series-shelf__nav series-shelf__nav--back" onClick={() => go(-1)} />
+                    <IconButton icon="ChevronRight" label={t('albums.shelf.forward')} className="series-shelf__nav series-shelf__nav--forward" onClick={() => go(1)} />
+                </>
+            )}
+        </div>
+    )
+}
+
+/** The first three covers of a series, stacked, as the Playlists screen draws a series (F134, option D). */
+function SeriesStack({ albums }: { albums: Album[] }) {
+    if (albums.length === 0) return null
+    return (
+        <span className="series-stack" aria-hidden="true">
+            {albums.slice(0, 3).map(album => <CoverImage key={album.id} src={albumLoader.getArtworkUrl(album, 120)} alt="" className="series-stack__cover" loading="lazy" />)}
+        </span>
+    )
+}
+
+/** The years a series covers: «1970–1979», one year alone, or nothing when no album has a year. */
+export function yearSpan(albums: Album[]): string {
+    const years = albums.map(album => Number(album.year)).filter(year => Number.isFinite(year) && year > 0)
+    if (years.length === 0) return ''
+    const first = Math.min(...years)
+    const last = Math.max(...years)
+    return first === last ? String(first) : `${first}–${last}`
+}
+
 function FoldButton({ series, folded, actions }: { series: Series; folded: boolean; actions: GroupActions }) {
     if (!actions.fold) return null
     const label = t(folded ? 'albums.series.expand' : 'albums.series.collapse', { name: series.name })
@@ -83,14 +127,19 @@ function FoldButton({ series, folded, actions }: { series: Series; folded: boole
     )
 }
 
-function GroupHeader({ series, count, actions, folded = false }: { series: Series; count: number; actions: GroupActions; folded?: boolean }) {
+function GroupHeader({ series, count, actions, folded = false, albums = [] }: { series: Series; count: number; actions: GroupActions; folded?: boolean; albums?: Album[] }) {
+    const years = yearSpan(albums)
+    // the whole row folds and opens the series (F134): the chevron stays the control of the keyboard and of the screen reader
+    const turn = actions.fold ? () => actions.fold?.(series.id) : undefined
     return (
         <div className={`series-group-header flex items-center justify-between ${folded ? 'mb-0' : 'mb-6'} pb-2 border-b border-white/10`}>
-            <div className="series-group-header__title flex items-center gap-4">
+            <div className={`series-group-header__title flex items-center gap-4${turn ? ' is-turnable' : ''}`} onClick={turn}>
                 <FoldButton series={series} folded={folded} actions={actions} />
+                <SeriesStack albums={albums} />
                 <h2 className="series-group-header__name text-2xl font-bold text-accent-primary">{series.name}</h2>
-                <span className="series-group-header__count text-sm text-white/50 bg-white/5 px-2 py-1 rounded-full border border-white/5">{` ${t('albums.group.count', { count })} `}</span>
+                <span className="series-group-header__count text-sm text-white/50 bg-white/5 px-2 py-1 rounded-full border border-white/5">{` ${t('albums.group.count', { count })} `}{years ? <span className="series-group-header__years">{` · ${years}`}</span> : null}</span>
             </div>
+            {actions.blend ? <IconButton icon="Blender" label={t('albums.series.blend')} className="series-blend-phone md:hidden" attrs={{ 'data-series-id': series.id }} onClick={() => actions.blend?.(series.id)} /> : null}
             <button type="button" className="series-more md:hidden" data-action="series-more" data-series-id={series.id} aria-label={t('albums.series.more', { name: series.name })} onClick={(event) => { event.preventDefault(); event.stopPropagation(); actions.more(series.id, count) }}>
                 <svg className="series-more__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="19" cy="12" r="1.8" /></svg>
             </button>
@@ -181,16 +230,16 @@ function GridGroups({ props }: { props: GridProps }) {
             return
         }
         if (props.isFolded?.(series.id)) {
-            groups.push(<div key={series.id} className={`${GROUP} is-folded`} data-series-id={series.id}><GroupHeader series={series} count={albums.length} actions={props.actions} folded /></div>)
+            groups.push(<div key={series.id} className={`${GROUP} is-folded`} data-series-id={series.id}><GroupHeader series={series} count={albums.length} actions={props.actions} folded albums={albums} /></div>)
             index++
             return
         }
         const { shown, hidden } = cutAlbums(albums, props.expandedSeriesIds.includes(series.id)) as { shown: Album[]; hidden: number }
         groups.push(
             <div key={series.id} className={GROUP} data-series-id={series.id}>
-                <GroupHeader series={series} count={albums.length} actions={props.actions} />
+                <GroupHeader series={series} count={albums.length} actions={props.actions} albums={albums} />
                 <FailureNotice series={series} states={props.seriesStates} actions={props.actions} />
-                <SeriesGrid albums={shown} props={inGroup(props, series.id)} />
+                <SeriesShelf albums={shown} props={inGroup(props, series.id)} />
                 <LoadMore seriesId={series.id} hidden={hidden} actions={props.actions} />
             </div>
         )
@@ -218,7 +267,7 @@ function ListGroups({ props }: { props: GridProps }) {
     seriesGroups.forEach(({ series, albums }) => {
         if (albums.length === 0) return
         const folded = Boolean(props.isFolded?.(series.id))
-        groups.push(<div key={series.id} className={folded ? `${GROUP} is-folded` : GROUP} data-series-id={series.id}><GroupHeader series={series} count={albums.length} actions={props.actions} folded={folded} />{folded ? null : <List albums={albums} props={inGroup(props, series.id)} />}</div>)
+        groups.push(<div key={series.id} className={folded ? `${GROUP} is-folded` : GROUP} data-series-id={series.id}><GroupHeader series={series} count={albums.length} actions={props.actions} folded={folded} albums={albums} />{folded ? null : <List albums={albums} props={inGroup(props, series.id)} />}</div>)
     })
     return (
         <div className="all-series-container space-y-12">
