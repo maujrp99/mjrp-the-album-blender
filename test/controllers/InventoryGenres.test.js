@@ -11,12 +11,12 @@ import { InventoryGenres, genreAskOf } from '../../public/js/controllers/Invento
 const FOUND = { kind: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found' } }
 const item = (id, extra = {}) => ({ id, title: `Title ${id}`, artist: 'Artist', albumData: { id: `10${id.length}` }, ...extra })
 
-function build(items, answer = async () => FOUND) {
+function build(items, answer = async () => FOUND, options = {}) {
     const toast = { success: vi.fn(), error: vi.fn(), info: vi.fn() }
     const inventory = { setItemFields: vi.fn(async (writes) => writes.map(write => write.id)), updateAlbum: vi.fn(async () => 'x') }
     const api = { albumGenres: vi.fn(answer) }
     const host = { items: () => items, drawRun: vi.fn(), drawItem: vi.fn() }
-    const genres = new InventoryGenres({ api, inventory, toast, host, leaving: new AbortController().signal, now: () => Date.parse('2026-12-19T12:00:00Z') })
+    const genres = new InventoryGenres({ api, inventory, toast, host, leaving: new AbortController().signal, now: () => Date.parse('2026-12-19T12:00:00Z'), ...(options.memory ? { memory: options.memory } : {}) })
     return { genres, api, inventory, toast, host }
 }
 
@@ -67,6 +67,22 @@ describe('«Read genres»', () => {
         expect(await genres.readAll()).toMatchObject({ total: 1 })
         expect(api.albumGenres).toHaveBeenCalledTimes(1)
         expect(api.albumGenres.mock.calls[0][0]).toMatchObject({ title: 'Title a' })
+    })
+
+    it('F126: a sync stopped halfway goes on from where it stopped, and a new sync begins only when every album was read', async () => {
+        const at = (day) => ({ genreRead: { genres: ['Rock'], styles: [], source: 'reference', catalog: 'not_asked', reference: 'found', readAt: `2026-12-${day}T00:00:00.000Z` } })
+        const items = [item('a', at('10')), item('b', at('11')), item('c', at('12'))]
+        let kept = null
+        const memory = { get: () => kept, set: (value) => { kept = value } }
+        const { genres, api } = build(items, undefined, { memory })
+        // the sync begins: the oldest reading first; stopped after one album (it is read again now: later than the start of the sync)
+        api.albumGenres.mockImplementationOnce(async () => { genres.stop(); return FOUND })
+        await genres.readAll()
+        expect(api.albumGenres.mock.calls.map(call => call[0].title)).toEqual(['Title a'])
+        items[0].genreRead = { ...items[0].genreRead, readAt: new Date(Date.parse(kept) + 1000).toISOString() }
+        // the next press goes on with b and c, not from a again
+        await genres.readAll()
+        expect(api.albumGenres.mock.calls.slice(1).map(call => call[0].title)).toEqual(['Title b', 'Title c'])
     })
 
     it('nothing to read: says so and asks nothing; a second press during a run does nothing', async () => {

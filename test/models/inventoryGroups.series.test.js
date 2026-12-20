@@ -6,15 +6,11 @@ import { handSeriesAlbums, takeSeriesAlbums, takeSeriesName } from '../../public
 const item = (id, owned) => ({ id, title: id, artist: 'A', owned })
 
 describe('the albums of a section that go to its series', () => {
-    it('the ones the person owns, in the order shown', () => {
-        expect(seriesItemsOfSection([item('a', true), item('b', false), item('c', true), item('d', null)]))
-            .toEqual({ items: [item('a', true), item('c', true)], ownedOnly: true })
-    })
-
-    it('with none owned, every album of the section', () => {
-        const items = [item('b', false), item('d', null)]
-        expect(seriesItemsOfSection(items)).toEqual({ items, ownedOnly: false })
-        expect(seriesItemsOfSection([])).toEqual({ items: [], ownedOnly: false })
+    it('F126: every album the section shows, owned or not, in the order shown, with no limit', () => {
+        expect(seriesItemsOfSection([item('a', true), item('b', false), item('c', true), item('d', null)]).map(one => one.id)).toEqual(['a', 'b', 'c', 'd'])
+        const many = Array.from({ length: 120 }, (_, i) => item(`x${i}`, i % 3 === 0))
+        expect(seriesItemsOfSection(many)).toHaveLength(120)
+        expect(seriesItemsOfSection([])).toEqual([])
     })
 })
 

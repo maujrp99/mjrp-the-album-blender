@@ -25,6 +25,20 @@ const isAppleId = (value) => /^\d{1,20}$/.test(String(value ?? ''))
 
 const isYear = (value) => value !== null && value !== undefined && value !== ''
 
+/** Where the device keeps when the sync of every album began (F126): a sync stopped halfway goes on from there, even after a reload. */
+const SYNC_SINCE_KEY = 'inventoryGenreSyncSince'
+
+/** The device's storage, or a stand-in that keeps nothing when there is none (tests, private windows that refuse it). */
+function deviceMemory() {
+    try {
+        const store = globalThis.localStorage
+        if (store) return { get: () => store.getItem(SYNC_SINCE_KEY), set: (value) => store.setItem(SYNC_SINCE_KEY, value) }
+    } catch { /* no storage: nothing is kept */ }
+    return { get: () => null, set: () => {} }
+}
+
+const readAtOf = (item) => Date.parse(item?.genreRead?.readAt ?? '') || 0
+
 /** The Apple Music id an item knows: the one its album keeps, or the album's own id when it is one. */
 function appleIdOfItem(album) {
     const id = album.appleMusicId ?? album.id
@@ -53,14 +67,16 @@ export class InventoryGenres {
      * @param {Object} deps.host - { items(): Array, drawRun(), drawItem(id) }
      * @param {AbortSignal} deps.leaving - aborted when the screen is left
      * @param {Function} [deps.now] - () => ms
+     * @param {{ get(): string|null, set(value: string): void }} [deps.memory] - where the start of a sync of every album is kept (F126)
      */
-    constructor({ api, inventory, toast, host, leaving, now = () => Date.now() }) {
+    constructor({ api, inventory, toast, host, leaving, now = () => Date.now(), memory = deviceMemory() }) {
         this.api = api
         this.inventory = inventory
         this.toast = toast
         this.host = host
         this.leaving = leaving
         this.now = now
+        this.memory = memory
         this.run = GENRES_IDLE
         this.reading = new Set() // the ids of the items being read now
         this._stop = null
@@ -77,15 +93,31 @@ export class InventoryGenres {
     }
 
     /**
+     * The albums a sync of every album still has to read (F126): those not written by the person and not read since the sync began; when
+     * none is left, a new sync begins now with all of them. The oldest reading first.
+     */
+    _toSync(all) {
+        const free = all.filter(item => !hasGenresWritten(item))
+        const since = Date.parse(this.memory.get() ?? '') || 0
+        let left = since ? free.filter(item => readAtOf(item) < since) : []
+        if (left.length === 0) {
+            this.memory.set(new Date(this.now()).toISOString())
+            left = free
+        }
+        return [...left].sort((a, b) => readAtOf(a) - readAtOf(b))
+    }
+
+    /**
      * «Sync genres» (F125; «Read genres» before it): every item that needs a reading, one at a time; when none needs one, every item whose
-     * genres the person did not write, so the genres come again from the sources (an update). The answer of each is kept in it as it comes.
+     * genres the person did not write, so the genres come again from the sources (an update), going on from where a stopped sync was
+     * (F126). The answer of each is kept in it as it comes.
      * @returns {Promise<{ read: number, notFound: number, failed: number, total: number, stopped: boolean }|null>} null when a run is under way
      */
     async readAll() {
         if (this.run.busy) return null
         const all = this.host.items()
         const waiting = all.filter(needsGenreRead)
-        const items = waiting.length > 0 ? waiting : all.filter(item => !hasGenresWritten(item))
+        const items = waiting.length > 0 ? waiting : this._toSync(all)
         const total = items.length
         if (total === 0) {
             this.toast.info(t('inventory.genres.toast.nothing'))

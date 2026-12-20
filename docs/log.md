@@ -9,6 +9,13 @@
 
 
 
+## [2026-12-20 02:22] decision — F126: a série de um gênero leva todos os álbuns, o subgênero recolhe e a sincronização continua
+
+**Contexto.** O MJRP (02:07): criar uma série por subgênero não adiciona todos os álbuns, «parece que tá havendo algum limitador»; e os subgêneros deveriam recolher. A causa: a regra da F111 levava só os álbuns que a pessoa tem. Às 02:15 ele pediu que «Sincronizar gêneros» continue de onde parou, em vez de recomeçar do zero a cada clique.
+**Decisão.** A série leva todos os álbuns que a seção mostra, sem limite; cada subgênero recolhe e entra no «Recolher tudo»; a sincronização guarda no aparelho quando a rodada começou, lê primeiro os lidos há mais tempo e, no clique seguinte, segue só com os que ainda não foram lidos nesta rodada. Via rápida.
+**Alternativas.** Manter «só os que tenho» com um aviso; um botão a mais para «todos».
+**Consequência.** Quem quiser só os que tem filtra por «Tenho» antes.
+
 ## [2026-12-20 01:58] decision — F120: o mapa de gêneros gerido no Painel
 Branch: claude/project-thread-1qfxsg (partiu do claude/project-thread-2087vw, F119)
 
