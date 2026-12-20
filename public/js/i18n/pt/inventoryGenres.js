@@ -40,6 +40,5 @@ export const inventoryGenres = {
     'inventory.group.count.one': '{count} álbum',
     'inventory.group.count.other': '{count} álbuns',
     'inventory.group.createSeries': 'Criar uma série',
-    'inventory.group.createSeriesHint': 'Levar os álbuns de {genre} que você tem para uma série nova',
-    'inventory.group.noOwned': 'Você ainda não tem nenhum álbum de {genre}: a série leva os da lista de desejos e os que você não tem.'
+    'inventory.group.createSeriesHint': 'Levar os {count} álbuns de {genre} mostrados aqui para uma série nova',
 }
