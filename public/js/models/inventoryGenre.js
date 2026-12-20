@@ -87,6 +87,9 @@ export function genresOfItem(item) {
     return { genres, styles: cleanNames(read?.styles), source: genres.length > 0 ? read.source : null }
 }
 
+/** Whether the person wrote the genres of this item (a reading never changes them). */
+export const hasGenresWritten = (item) => cleanNames(item?.genresWritten).length > 0
+
 /**
  * Whether «Read genres» reads this item: never one whose genres the person wrote; every one not read
  * yet; one read before the reference (F124) or when it did not answer; and one read from Apple Music

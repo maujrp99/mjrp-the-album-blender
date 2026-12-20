@@ -10,6 +10,13 @@
 
 
 
+## [2026-12-20 01:55] decision — F125: um botão «Sincronizar gêneros» no lugar de «Ler gêneros» e «Ler agora»
+
+**Contexto.** Depois da F124, o MJRP pediu (01:52): «O botão de gênero deveria ser de Sync para atualizar», «O do ler agora».
+**Decisão.** Um botão só, com o ícone de sincronizar: lê os discos que esperam leitura; sem nenhum, relê todos cujo gênero a pessoa não escreveu. Via rápida.
+**Alternativas.** Reler tudo a cada toque (300+ discos levariam minutos); manter dois botões.
+**Consequência.** Os textos «Read genres» e «Read them now» saem dos dicionários.
+
 ## [2026-12-20 01:25] decision — F124: o gênero pela Wikipedia, e os artistas da planilha onde o MJRP os pôs
 
 **Contexto.** Com a F119 em produção, o MJRP viu os álbuns dos artistas da planilha dele em gêneros estranhos, muitos erros no Trance e o *When the Pawn...* da Fiona Apple em Soft Rock (04:09), e pediu a Wikipedia como fonte (04:07). Testei com discos reais: a regra da F119 deixava o subgênero mais fino de qualquer nome vencer a ordem dos nomes (Ferry Corsten em Electro) e só usava o artista da planilha quando a fonte não dava subgênero; a Wikipedia em inglês trouxe o gênero dos 9 discos conhecidos testados.

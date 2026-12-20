@@ -19,6 +19,7 @@ import { handSeriesAlbums } from '../../stores/seriesHandoff.js'
 import { navigate } from '../../react-bridge/navigation'
 import { START_ROUTE } from './SeriesPick'
 import type { FoldState } from '../../ui/folding'
+import { Icon } from '../../ui/Icon'
 import type { InventoryController, InventoryItem, InventoryState } from './types'
 import '../../i18n/genreTexts.js'
 
@@ -142,8 +143,8 @@ export function GenreGroups({ state, renderItems, phone = false, go, folding }: 
 }
 
 /**
- * «Read genres», the notice of the albums still with no genre, and the run with «Stop» (REQ-03). Drawn above the albums on the computer and on the
- * phone; nothing while the inventory is empty.
+ * «Sync genres» (F125: one button, with the sync icon, in place of «Read genres» and «Read them now»), the notice of the albums still with no
+ * genre, and the run with «Stop» (REQ-03). Drawn above the albums on the computer and on the phone; nothing while the inventory is empty.
  */
 export function GenreRun({ state, controller }: { state: InventoryState; controller: InventoryController }) {
     const genres = state.genres
@@ -160,8 +161,9 @@ export function GenreRun({ state, controller }: { state: InventoryState; control
     return (
         <div className="genre-run flex items-center gap-3 text-sm text-gray-300 py-2" data-role="genre-run">
             {waiting > 0 ? <span data-role="genre-waiting">{tPlural('inventory.genres.waiting', waiting, { count: waiting })}</span> : null}
-            <button type="button" className="btn btn-secondary btn-sm" data-action="read-genres" onClick={() => { void controller.handleReadGenres() }}>
-                {waiting > 0 ? t('inventory.genres.readNow') : t('inventory.genres.read')}
+            <button type="button" className="btn btn-secondary btn-sm inline-flex items-center gap-2" data-action="read-genres" onClick={() => { void controller.handleReadGenres() }}>
+                <Icon name="RefreshCw" className="w-4 h-4" />
+                <span>{t('inventory.genres.sync')}</span>
             </button>
         </div>
     )
