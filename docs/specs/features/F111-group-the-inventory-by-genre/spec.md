@@ -1,6 +1,8 @@
 ---
 status: In Progress
-lane: standard
+lane: fast
+complexity: 3
+criticality: 1
 solution_type: feature
 imports: ["[[S-85-group-my-inventory-by-genre]]"]
 planned_for: "[[ROADMAP#^REL-40]]"
@@ -34,20 +36,20 @@ Hoje o item do inventário não guarda gênero (`shared/data/InventoryRepository
 - O estilo aparece na janela do item e como etiqueta no cartão; subagrupar por estilo fica para depois.
 
 ## Requirements
-- [REQ-01] O item do inventário guarda `genres`, `styles` e `genreSource` (`discogs`, `apple` ou `you`); ao adicionar pela busca, guarda os gêneros do Apple Music que vieram com o álbum, sem «Music». · fixes S-85
+- [REQ-01] O item do inventário guarda o que foi lido (`genreRead`: gêneros, estilos e a origem, Discogs ou Apple Music) e o que a pessoa escreveu (`genresWritten`), que vale por cima; ao adicionar pela busca, guarda os gêneros do Apple Music que vieram com o álbum, sem «Music». · fixes S-85
   verified_by:: `test/repositories/InventoryRepository.genre.test.js`, `test/models/inventoryGenre.test.js`
 - [REQ-02] O servidor responde os gêneros de um álbum (`POST /api/album-genres`): Discogs primeiro, pela mesma regra de identidade do valor; Apple Music quando o Discogs não acha ou está desligado; com a origem. · fixes S-85
-  verified_by:: `server/test/genreService.test.js`, `server/test/discogsParse.genre.test.js`
+  verified_by:: `test/server/genreService.test.js`, `test/server/discogsGenres.test.js`
 - [REQ-03] «Read genres» lê, um álbum por vez, os itens sem gênero ou só com gênero do Apple Music, com «Reading genres… n of N» e «Stop», troca cada cartão no lugar, não para pela falha de um álbum e diz no fim quantos foram lidos e por que os outros não. Item com gênero escrito pela pessoa não é tocado. · fixes S-85
-  verified_by:: `test/controllers/InventoryGenres.test.js`
+  verified_by:: `test/controllers/InventoryGenres.test.js`, `reports/evidence/F111/genre-run.txt`
 - [REQ-04] A janela do item mostra gêneros e estilos com a origem; a pessoa escreve os seus (gravados com origem `you`, nunca trocados por leitura) ou volta ao lido. · fixes S-85
   verified_by:: `test/ui/inventoryItem/GenreSection.test.tsx`
 - [REQ-05] O filtro «Genre», uma seção do painel do funil (computador e celular), soma-se a busca, formato e status; lista os gêneros presentes, com a contagem; «All genres» desfaz. · fixes S-85
-  verified_by:: `test/models/inventoryFilter.genre.test.js`, `test/screens/inventory/Filters.genre.test.tsx`
+  verified_by:: `test/models/inventoryGenre.test.js`, `test/screens/inventory/Inventory.sameAsBefore.test.tsx`, `reports/evidence/F111/genre-run.txt`
 - [REQ-06] «Group by genre» é a terceira vista, ao lado de grade e lista: o inventário em seções por gênero que recolhem, cada uma com nome, contagem e valor estimado; vale no computador e no celular; a escolha fica guardada como a da vista. · fixes S-85
-  verified_by:: `test/models/inventoryGroups.test.js`, `test/screens/inventory/GroupedByGenre.test.tsx`
+  verified_by:: `test/models/inventoryGenre.test.js`, `test/screens/inventory/Inventory.gallery.phone.test.js`, `reports/evidence/F111/genre-run.txt`
 - [REQ-07] Cada seção tem «Create a series»: leva os álbuns da seção que a pessoa tem (sem nenhum que ela tenha, todos os da seção) para a doca da tela Criar, com o gênero como nome sugerido, pelo caminho da F110. `/genres` leva ao inventário agrupado por gênero. · fixes S-85
-  verified_by:: `test/screens/inventory/SeriesFromGenre.test.tsx`, `test/router.links.test.js`
+  verified_by:: `test/models/inventoryGroups.series.test.js`, `test/architecture/historyOwnedByRouter.test.js`, `reports/evidence/F111/genre-run.txt`
 
 ## Observable States
 - Sem gênero ainda: o cartão não mostra etiqueta; o aviso «N albums have no genre yet» com «Read them now».

@@ -18,4 +18,16 @@ imports: ["[[S-50-build-a-series-from-a-genre-or-a-vibe]]"]
 Depende da F111: o gênero guardado no inventário e a leitura do Discogs e do Apple Music por gênero. A descobrir antes do desenho: como ordenar a sugestão (aclamação do BestEverAlbums e do Album of the Year, quantos têm no Discogs, popularidade), quantos álbuns sugerir, e se a sugestão por estilo do Discogs (`/database/search?style=`) responde bem dentro da fila de um pedido por segundo.
 
 ## Requirements
-A escrever quando o MJRP puser a feature na ordem.
+- [REQ-01] A série de um gênero pode levar discos que a pessoa ainda não tem, sugeridos do catálogo (Discogs ou Apple Music); o detalhe é escrito quando o MJRP puser a feature na ordem. · fixes S-50
+
+## Observable States
+A definir quando a feature entrar na fila (está no backlog, pedido do MJRP de 2026-12-19 21:25).
+
+## Success Criteria
+A definir quando a feature entrar na fila.
+
+## Out of Scope
+O que a F111 já entrega: a série de um gênero com os álbuns que a pessoa já tem no Acervo.
+
+## Open Questions
+- De onde vêm os discos que a pessoa não tem: Discogs, Apple Music, ou os dois? Como escolher os «discos de referência» de um gênero?

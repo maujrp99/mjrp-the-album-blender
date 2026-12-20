@@ -3,9 +3,11 @@ id: S-85
 aliases: [S-85]
 type: requirement
 format: story
-status: Ready
+status: In progress
 epic: "[[prd#^EP-07]]"
 planned_for: "[[ROADMAP#^REL-40]]"
+points_to: ["[[behavior#^inventory-by-genre]]"]
+delivered_by: ["f068a279", "cca296fa", "8411f95e", "49d98284", "d6fe0693", "ecdb4df3"]
 ---
 # S-85 · Como quem coleciona álbuns, quero ver o inventário por gênero, filtrado e agrupado, para que eu enxergue de que é feita a minha coleção e ache um disco pelo gênero.
 
