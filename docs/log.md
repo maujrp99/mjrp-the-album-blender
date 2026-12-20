@@ -9198,3 +9198,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-19 21:31] decision — dispensa a5b05caa078d do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do gênero no Acervo (F111, PR 6) na main, você como juiz da tela. MJRP: «eu sou o juiz aqui» e «move logo pra prod pls»».
+
+## [2026-12-19 21:33] decision — dispensa 91fa2f8fed96 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do New folder no export para a Apple (F116, PR 10) na main. MJRP: «eu sou o juiz aqui» e «move logo pra prod pls»».
