@@ -74,6 +74,17 @@ export class StagingAreaController {
         this.changed()
     }
 
+    /** Put a chosen album at place `to` (F121: a drag on the computer). The others keep their order; a place past either end does nothing. */
+    moveAlbumTo(albumId: unknown, to: number): void {
+        const from = this.selectedAlbums.findIndex(album => sameId(album.id, albumId))
+        if (from < 0 || from === to || to < 0 || to >= this.selectedAlbums.length) return
+        const next = [...this.selectedAlbums]
+        const [moved] = next.splice(from, 1)
+        next.splice(to, 0, moved)
+        this.selectedAlbums = next
+        this.changed()
+    }
+
     /** @returns {Array<Object>} the list as it is now, to give back with restore() */
     snapshot(): SeriesAlbum[] {
         return [...this.selectedAlbums]

@@ -9258,3 +9258,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-19 21:45] decision — dispensa 58557fd33f52 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge da correção que você pediu: a página de uma série filtrada volta a ter título, editar e excluir (F114). MJRP: «move logo pra prod pls»».
+
+## [2026-12-20 00:56] decision — dispensa e07fb307517b do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Fechar o merge de gênero e subgênero no Acervo (PR 13), já aprovado por você; o teto de peso conflitou e o merge resolvido à mão pede a dispensa. MJRP: «Tudo aprovado»».

@@ -470,6 +470,14 @@ export class StartController {
         this.stagingController.moveAlbum(album.id, delta)
     }
 
+    /** A row was dragged to place `to` (F121, the computer's panel): the same as the arrows, in one go. */
+    moveTo(id: string, to: number): void {
+        const from = this.albums().findIndex(a => String(a.id) === String(id))
+        if (from < 0 || from === to) return
+        this.state.moved = { id: this.albums()[from].id, dir: to < from ? 'up' : 'down' }
+        this.stagingController.moveAlbumTo(id, to)
+    }
+
     toggleOpen(): void {
         this.state.open = !this.state.open
         this.state.moved = null
