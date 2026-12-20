@@ -1,0 +1,370 @@
+/*
+ * The filter bar and the icon buttons of the Mauctus products, in the Album Blender's colours (F114).
+ * From mauctus `controls.md` (Botão de ícone, Chip de filtro, § Ícones) and the bar of the Personal Finance (`fbar`): the forms and the
+ * behaviour; the colours stay the Album Blender's (black, the orange of the flame). «On» is orange with dark text (the Mauctus one is silver).
+ * The phone's own rules (the sheet, the search field) stay in css/mobile/*.css; this file is loaded before them.
+ */
+:root {
+    --fb-panel: #101014;
+    --fb-pop: #141418;
+    --fb-line: rgba(255, 255, 255, 0.1);
+    --fb-line2: rgba(255, 255, 255, 0.18);
+    --fb-ink: #f2f2f4;
+    --fb-soft: #a1a1aa;
+    --fb-acc: #f97316;
+    --fb-acc-ink: #0b0b0b;
+}
+
+/* ---------- the icon button ---------- */
+.icon-button-wrap {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+}
+
+.icon-button {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid var(--fb-line2);
+    background: transparent;
+    color: #e4e4e7;
+    cursor: pointer;
+    flex: none;
+}
+
+.icon-button::after { /* the touch target of 44 px */
+    content: '';
+    position: absolute;
+    inset: -4px;
+}
+
+.icon-button:hover { border-color: #fff; color: #fff; }
+.icon-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.icon-button[aria-expanded='true'] { background: rgba(255, 255, 255, 0.14); }
+.icon-button[aria-pressed='true'] { background: var(--fb-acc); border-color: var(--fb-acc); color: var(--fb-acc-ink); }
+.icon-button:disabled { opacity: 0.3; cursor: default; }
+.icon-button--quiet { border-color: transparent; }
+
+.icon-button__icon {
+    width: 16px;
+    height: 16px;
+    stroke-width: 1.75;
+}
+
+.icon-button__count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    z-index: 1;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--fb-acc);
+    color: var(--fb-acc-ink);
+    font: 800 11px/18px Inter, system-ui, sans-serif;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.icon-button__tip {
+    position: absolute;
+    z-index: 60;
+    top: calc(100% + 8px);
+    right: 0;
+    width: max-content;
+    max-width: 240px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1px solid var(--fb-line2);
+    background: var(--fb-pop);
+    color: #fff;
+    font: 600 12px/1.35 Inter, system-ui, sans-serif;
+    white-space: normal;
+    text-align: left;
+    pointer-events: none;
+    opacity: 0;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+}
+
+@media (hover: hover) {
+    .icon-button-wrap:hover > .icon-button__tip { opacity: 1; transition: opacity 0.1s 0.4s; }
+}
+.icon-button-wrap:has(.icon-button:focus-visible) > .icon-button__tip { opacity: 1; }
+
+/* ---------- the bar ---------- */
+.fbar {
+    padding: 10px 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--fb-line);
+    border-radius: 14px;
+    background: var(--fb-panel);
+}
+
+.fbar__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.fbar__space { flex: 1; }
+
+.fbar__search { display: inline-flex; }
+.fbar__search.is-open { flex: 0 1 280px; }
+
+.fbar__field {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 36px;
+    padding: 0 4px 0 10px;
+    border: 1px solid var(--fb-line2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.fbar__field[hidden] { display: none; }
+
+.fbar__field-icon { width: 16px; height: 16px; stroke-width: 1.75; color: var(--fb-soft); flex: none; }
+
+.fbar .fbar__field input.form-control {
+    flex: 1;
+    min-width: 60px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: #fff;
+    font-size: 15px;
+}
+
+.fbar__field-close {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--fb-soft);
+}
+.fbar__field-close:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.fbar__field-close-icon { width: 14px; height: 14px; }
+
+.fbar__panel-anchor { position: relative; display: inline-flex; }
+
+.filters-views { display: inline-flex; gap: 4px; }
+
+/* the chips of the filters that are on */
+.fbar .filters-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+
+.fbar .filters-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 3px 6px 3px 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(249, 115, 22, 0.4);
+    background: rgba(249, 115, 22, 0.14);
+    color: #fdba74;
+    font: 600 13px Inter, system-ui, sans-serif;
+    cursor: pointer;
+}
+.fbar .filters-chip:hover { border-color: var(--fb-acc); }
+.filters-chip__name { color: #fed7aa; opacity: 0.8; font-weight: 500; }
+.fbar .filters-chip__x { width: 14px; height: 14px; stroke-width: 1.75; }
+
+.fbar .filters-chips__clear {
+    min-height: 32px;
+    padding: 0 4px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: underline;
+}
+
+/* ---------- the panel the funnel opens ---------- */
+.filter-panel {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 340px;
+    max-height: min(480px, 70vh);
+    overflow: auto;
+    padding: 14px;
+    border: 1px solid var(--fb-line2);
+    border-radius: 14px;
+    background: var(--fb-pop);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    text-align: left;
+}
+
+.filter-panel__section + .filter-panel__section { margin-top: 12px; }
+
+.filter-panel__heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    color: var(--fb-soft);
+    font: 700 12px/1.3 Inter, system-ui, sans-serif;
+}
+.filter-panel__heading-icon { width: 14px; height: 14px; stroke-width: 1.75; }
+
+.filter-panel__options { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.filter-panel__option {
+    min-height: 32px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--fb-line2);
+    color: var(--fb-ink);
+    font: 600 13px Inter, system-ui, sans-serif;
+    cursor: pointer;
+}
+.filter-panel__option:hover { border-color: #fff; }
+.filter-panel__option[aria-pressed='true'] { background: var(--fb-acc); border-color: var(--fb-acc); color: var(--fb-acc-ink); }
+
+.filter-panel__find {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    margin-bottom: 6px;
+    padding: 0 10px;
+    border: 1px solid var(--fb-line2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+}
+.filter-panel__find-icon { width: 16px; height: 16px; stroke-width: 1.75; color: var(--fb-soft); flex: none; }
+.filter-panel__find input { flex: 1; min-width: 0; border: 0; background: none; color: #fff; font-size: 15px; outline: none; }
+
+.filter-panel__list {
+    max-height: 216px;
+    overflow: auto;
+    padding: 4px;
+    border: 1px solid var(--fb-line);
+    border-radius: 10px;
+}
+
+.filter-panel__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 36px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: var(--fb-ink);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+.filter-panel__row:hover { background: rgba(255, 255, 255, 0.06); }
+.filter-panel__row-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-panel__row[aria-pressed='true'] .filter-panel__row-text { color: #fff; font-weight: 600; }
+
+.filter-panel__box {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    border: 1.5px solid var(--fb-line2);
+}
+.filter-panel__row[aria-pressed='true'] .filter-panel__box { background: var(--fb-acc); border-color: var(--fb-acc); color: var(--fb-acc-ink); }
+.filter-panel__box-icon { width: 12px; height: 12px; stroke-width: 2.5; }
+
+.filter-panel__nothing { margin: 8px; color: var(--fb-soft); font-size: 13px; }
+
+/* the same content in the phone's sheet */
+.filter-panel--sheet .filter-panel__option,
+.filter-panel--sheet .filter-panel__row { min-height: 44px; }
+.filter-panel--sheet .filter-panel__find input { font-size: 16px; }
+
+/* ---------- a group that folds (series, batch, section) ---------- */
+.fold-toggle .icon-button__icon { width: 16px; height: 16px; }
+.is-folded > .fold-body { display: none; }
+
+/* the segmented control of the Mauctus products (the inventory's situation) */
+.seg-control {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--fb-line2);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+}
+.seg-control button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 4px 12px;
+    border-radius: 6px;
+    color: var(--fb-soft);
+    font: 600 13px Inter, system-ui, sans-serif;
+    cursor: pointer;
+}
+.seg-control button:hover { color: #fff; }
+.seg-control button[aria-pressed='true'] { background: var(--fb-acc); color: var(--fb-acc-ink); }
+.seg-control__count { font: 600 11px 'JetBrains Mono', ui-monospace, monospace; opacity: 0.75; }
+.seg-control__icon { width: 14px; height: 14px; stroke-width: 1.75; }
+
+/* the menu of «More actions» */
+.more-menu {
+    position: absolute;
+    z-index: 50;
+    top: calc(100% + 8px);
+    right: 0;
+    width: 320px;
+    padding: 6px;
+    border: 1px solid var(--fb-line2);
+    border-radius: 12px;
+    background: var(--fb-pop);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+.more-menu button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    color: var(--fb-ink);
+    text-align: left;
+    font-weight: 500;
+    cursor: pointer;
+}
+.more-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+.more-menu button:disabled { opacity: 0.45; cursor: default; }
+.more-menu svg { width: 16px; height: 16px; stroke-width: 1.75; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+    .icon-button-wrap:hover > .icon-button__tip { transition: none; }
+}
+
+/* The bin of a row (Mauctus: a neutral bin, the danger is in the confirmation, not in the colour of every row) */
+.btn-trash { color: rgb(255 255 255 / 0.6); }
+.btn-trash:hover, .btn-trash:focus-visible { color: #fff; background: rgb(255 255 255 / 0.1); }
+
+/* «More actions» of the inventory: what a run says while it goes, beside the icon */
+.more-actions { align-items: center; gap: 8px; }
+.fbar__busy { font-size: 12px; color: var(--fb-muted, rgba(255, 255, 255, 0.7)); white-space: nowrap; }
+.more-menu .more-menu__item { width: 100%; justify-content: flex-start; background: transparent; border: 0; box-shadow: none; }
+
+/* a section of the inventory (one status): its header folds the albums away */
+.inv-section + .inv-section { margin-top: 28px; }
+.inv-section__head { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.inv-section__name { font-size: 18px; font-weight: 700; color: #fff; margin: 0; }
+.inv-section__count { font: 600 12px 'JetBrains Mono', ui-monospace, monospace; color: rgba(255, 255, 255, 0.55); }
+.inv-section.is-folded .inv-section__head { margin-bottom: 0; }

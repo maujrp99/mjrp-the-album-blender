@@ -131,12 +131,13 @@ function BatchButtons({ batch, seriesId, seriesName, handlers }: { batch: Batch;
             </button>
             <button
                 type="button"
-                className="btn btn-ghost btn-sm text-red-400 hover:bg-red-500/10 hover:text-red-300 transition-colors"
+                className="btn btn-ghost btn-sm btn-trash"
+                data-trash="batch"
                 title={t('savedPlaylists.batch.deleteTitle')}
                 aria-label={t('savedPlaylists.batch.deleteLabel', { name: batch.name })}
                 onClick={(event) => { event.stopPropagation(); handlers.onDeleteBatch(seriesId, batch.name, count) }}
             >
-                <Icon name="Trash" className="w-4 h-4" />
+                <Icon name="Trash2" className="w-4 h-4" />
                 {/* the phone names the action beside the icon (no hover there to explain it) */}
                 <span className="md:hidden">{t('savedPlaylists.batch.delete')}</span>
             </button>

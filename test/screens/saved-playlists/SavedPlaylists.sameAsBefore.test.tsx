@@ -24,6 +24,21 @@ import { SavedPlaylistsStore } from '../../../public/js/stores/savedPlaylists.js
 import { renderScreen } from '../../support/renderScreen'
 import { SCENARIOS, normalize, asPhone, quietTheRouter } from '../../support/savedPlaylistsScenarios.js'
 import before from '../../fixtures/savedPlaylistsFromMain.json'
+import { canonBar, chooseOnBar, groupOfList } from '../../support/filterBar'
+
+/**
+ * THE DECIDED DIFFERENCE of F114 (MJRP, 2026-12-19 19:02), besides the bar (test/support/filterBar.ts): on the computer each series has a
+ * chevron that folds its batches away, and the bins of «Delete all» and of a batch are neutral (no red; a Trash2 icon). Both pages are put
+ * in one form before they are compared: the chevrons taken out, the bins taken out. SavedPlaylists.fold.test.tsx proves them.
+ */
+function canonPlaylists(html: string | null): string | null {
+    const barless = canonBar(html)
+    if (!barless || !barless.startsWith('<')) return barless
+    const box = document.createElement('div')
+    box.innerHTML = barless
+    box.querySelectorAll('[data-action="fold-series"], [data-trash], .series-group button.text-red-400').forEach(element => element.remove())
+    return box.innerHTML
+}
 
 const captured = before as Record<string, Record<string, string | null>>
 
@@ -51,7 +66,7 @@ async function play(scenario: (typeof SCENARIOS)[number]): Promise<Record<string
             field(selector).value = value
             field(selector).dispatchEvent(new Event('input', { bubbles: true }))
         }),
-        change: (selector: string, value: string) => rendered.act(() => {
+        change: async (selector: string, value: string) => groupOfList(selector) ? chooseOnBar(selector, value) : rendered.act(() => {
             field(selector).value = value
             field(selector).dispatchEvent(new Event('change', { bubbles: true }))
         })
@@ -74,7 +89,7 @@ describe('the saved playlists screen in React draws what the hand-made one drew'
             const snaps = await play(scenario)
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
-                expect(page, `${key} · ${label}`).toBe(captured[key][label])
+                expect(canonPlaylists(page), `${key} · ${label}`).toBe(canonPlaylists(captured[key][label]))
             }
         })
     }

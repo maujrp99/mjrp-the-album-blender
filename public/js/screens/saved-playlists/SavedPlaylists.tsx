@@ -11,6 +11,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Icon } from '../../ui/Icon'
 import { FilterToolbar, type FilterToolbarProps } from '../../ui/FilterToolbar'
+import { FoldAllButton, useFolding } from '../../ui/folding'
 import { useLocale } from '../../react-bridge/useLocale'
 import { usePhone } from '../../react-bridge/usePhone'
 import { useStore } from '../../react-bridge/useStore'
@@ -31,8 +32,8 @@ import type { Batch, Handlers, ListView, SeriesGroupData } from './types'
 
 interface FilterState {
     search: string
-    seriesId: string
-    batchName: string
+    seriesId: string | string[]
+    batchName: string | string[]
     sort: string
 }
 
@@ -105,7 +106,7 @@ function visibleGroups(groups: SeriesGroupData[], filters: FilterState): SeriesG
 }
 
 /** What the toolbar shows now; the toolbar itself is kept. */
-function toolbarOf(groups: SeriesGroupData[], filters: FilterState, change: (key: keyof FilterState, value: string) => void, reload: () => void): FilterToolbarProps {
+function toolbarOf(groups: SeriesGroupData[], filters: FilterState, change: (key: keyof FilterState, value: string | string[]) => void, reload: () => void, extra?: FilterToolbarProps['extra']): FilterToolbarProps {
     const flat = groups.map(group => ({ ...group.series, batches: group.batches }))
     const { seriesOptions, batchOptions } = SavedPlaylistsFilterService.getDropdownOptions(flat)
     return {
@@ -131,7 +132,8 @@ function toolbarOf(groups: SeriesGroupData[], filters: FilterState, change: (key
                 value: filters.batchName, options: batchOptions, onChange: (value) => change('batchName', value), icon: 'Grid'
             }
         ],
-        onRefresh: reload
+        onRefresh: reload,
+        extra
     }
 }
 
@@ -189,7 +191,7 @@ export function SavedPlaylists({ controller }: { controller: SavedPlaylistsContr
     }, [controller])
 
     // F77: the filters of this screen live here: measured where they change
-    const change = (key: keyof FilterState, value: string) => {
+    const change = (key: keyof FilterState, value: string | string[]) => {
         const use = filterUseOf('saved_playlists', key, value, filters[key]) as object | null
         if (use) track('filter_used', use)
         setFilters(previous => ({ ...previous, [key]: value }))
@@ -203,6 +205,8 @@ export function SavedPlaylists({ controller }: { controller: SavedPlaylistsContr
     const handlers = handlersOf(controller, (seriesId, playlistId) => details.open(controller.findPlaylist(seriesId, playlistId)), exportPlaylists)
     const toggleSeries = (seriesId: string, open: boolean) => { if (open) openSeries.current.add(seriesId); else openSeries.current.delete(seriesId) }
     const visible = visibleGroups(list.groups, filters)
+    // F114 (REQ-05): on the computer each series folds by its chevron, and the bar folds all of them; the phone opens one by one (F76)
+    const folding = useFolding(visible.map(group => group.seriesId), !phone && visible.length > 0)
 
     return (
         <div className="saved-playlists-view container">
@@ -213,7 +217,7 @@ export function SavedPlaylists({ controller }: { controller: SavedPlaylistsContr
                     </h1>
                 </div>
             </header>
-            <div><FilterToolbar {...toolbarOf(list.groups, filters, change, () => { void controller.reload() })} /></div>
+            <div><FilterToolbar {...toolbarOf(list.groups, filters, change, () => { void controller.reload() }, <FoldAllButton state={folding} id="playlistsFoldAll" />)} /></div>
             <div id="mainContent" className="fade-in" style={{ animationDelay: '0.1s' }}>
                 <div className="saved-playlists-status"><Status list={list} firstLoad={firstLoad} onRetry={() => { void controller.reload() }} /></div>
                 <div className="series-groups space-y-8">
@@ -225,6 +229,8 @@ export function SavedPlaylists({ controller }: { controller: SavedPlaylistsContr
                             startsOpen={openSeries.current.has(group.seriesId)}
                             onToggle={toggleSeries}
                             handlers={handlers}
+                            folded={folding.isFolded(group.seriesId)}
+                            onFold={folding.grouped ? () => folding.toggle(group.seriesId) : undefined}
                         />
                     ))}
                 </div>

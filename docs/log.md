@@ -23,6 +23,11 @@ Branch: claude/f115-search-an-album-by-its-name
 
 - `scripts/bundle-budget.json` volta a ser o da main (com a F110), para o merge não conflitar; o integrador mede no Mac o ramo de integração com as duas e põe os tetos pela regra (medido + 150), como o MJRP decidiu às 20:51 («segue»).
 
+## [2026-12-19 21:10] decision — F114 na via rápida; tasks no molde do SDD
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 20:40): «vamos tudo com fast lane pls» — a F114 passa a `lane: fast`. O tasks.md ganhou `## Pre-Implementation` e `## Documentation`, a TASK-09 do REQ-09 e a TASK-07 fechada (WebKit 28 de 28 no Mac dele); cada `verified_by::` numa linha própria; `## Test plan` no plan.md. A busca por álbum no Criar foi renumerada para F115/S-88; a S-87 é desta feature.
+
 ## [2026-12-19 21:05] decision — a busca por álbum vira F115 (e a story S-88) e passa à via rápida
 Branch: claude/f115-search-an-album-by-its-name
 
@@ -30,12 +35,32 @@ Branch: claude/f115-search-an-album-by-its-name
 - Palavras do MJRP (2026-12-19 20:40): «vamos tudo com fast lane pls», confirmado às 20:51 («segue»): `lane: fast`; o Touch ID dele no merge é o veredito.
 - Prova no Mac antes do merge: `ENGINES=chromium,webkit`, 44 PASS e 0 FAIL.
 
+## [2026-12-19 20:30] decision — F114: vários valores por grupo de filtro
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 20:08): «deixar marcar e desmacar vários» — desfaz a decisão revisável da entrada de 19:38 (um valor por grupo). REQ-10: a barra passa um valor como texto e dois ou mais como lista; os modelos de filtro aceitam os dois; cada valor é uma etiqueta. Em Album Series, uma série segue sendo a página dela; duas ou mais vão à página de todas com `filters.series`.
+
 ## [2026-12-19 20:05] decision — F114: buscar um álbum pelo nome, com o seletor «Artista | Álbum»
 Branch: claude/project-thread-f7tjv5
 
 - MJRP (2026-12-19 19:27): «como podemos permitir que no create vc possa colocar o nome de um album tb?». Propostas três opções (campo único com busca dupla, seletor Artista | Álbum, o mínimo «Artista - Álbum»); às 19:31 ele escolheu o seletor. Trilha padrão: protótipo primeiro (`design/proposals/f114-search-by-album/prototype-v1.html`).
 - MJRP (2026-12-19 19:50), sobre o protótipo: «aprovado para implementar» — com os dois pontos propostos: sem fichas de tipo no lado Álbum e o seletor também na edição de série.
 - [revisável] decidido pelo agente: `complexity: 2`, `criticality: 1` (a criticidade é do MJRP); S-87 nova em EP-01, REL-41; o lado lembrado vale para as duas telas; o lado Álbum usa a busca do catálogo da Apple (até 25 álbuns), sem a lista da IA.
+
+## [2026-12-19 19:38] decision — F114: a barra de filtros e os ícones Mauctus nas telas Playlists, Album Series e Acervo; a F113 absorvida
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 18:30): «ver a questão de iconização e filtros que estamos aplicando para os projetos novos da MAUCTUS e aplicar aqui … na tela de playlists, albums series e acervo … apenas os elementos de filtros e a iconizacao»; o protótipo antes/depois (https://claude.ai/artifact/REyz4bVFW5uPzrdNZgif5t) foi aprovado às 19:02 («ok, aprovado, pode implementar pls»), com a v2 (lista longa com busca, recolher tudo nas 3 telas, pedidos dele às 18:56) e a v3 (o ícone fixo e as seções por situação no Acervo, 19:01).
+- MJRP (19:11): «se vamos mexer nos filtros pq vem antes e nao pode ser absorvida» — a F113 (PR 7) entra na F114 como REQ-08 e REQ-09; o PR 7 foi fechado sem merge e o código dela veio por merge neste ramo. O «Recolher todas» saiu de cima dos grupos para o ícone da barra.
+- [revisável] decidido pelo agente: um valor por grupo de filtro (o protótipo mostrava vários; os controladores guardam um); «ligado» em laranja, não no prata do Mauctus; o Acervo do celular e o gênero (F111) ficam fora; o recolhido não é gravado entre visitas.
+- As provas de paridade (sameAsBefore) põem as duas páginas na mesma forma: a barra sai das duas (`test/support/filterBar.ts`), os passos antigos nos seletores são tocados no funil, o foco num ícone da barra vale como «a página» de antes; no Acervo, as seções são desfeitas e os álbuns antigos postos na mesma ordem de situação.
+
+## [2026-12-19 18:52] decision — F113 na via rápida: recolher as séries e o filtro de séries em ordem alfabética
+Branch: claude/project-thread-dg8l6k
+
+- MJRP (2026-12-19 18:27): «um ajuste fácil na tela de album series, um ícone de recolher/expandir para todas as series. outro ajuste, organizar a lista do filtro de todas as séries em ordem alfabetica». O «ajuste fácil» foi lido como pedido de via rápida; Human track: o juiz é ele, olhando a tela (PR 7).
+- [revisável] decidido pelo agente: `complexity: 1` e `criticality: 1` na spec (a criticidade é do MJRP; ele corrige se quiser); S-86 nova em EP-01, REL-41; o recolhido não é gravado; seta em cada série além do botão de todas.
+- Fora do roteiro, registrado aqui: o código foi feito antes do brief, do item no board e desta entrada; o passo retroativo (spec, plan, tasks, S-86, behavior e info-arch) foi escrito depois, no mesmo ramo, antes do merge. O item no board (`board.json`/`priority.md`) é escrito na `main` pelo integrador.
 
 ## [2026-12-13 11:12] session — fecho do orquestrador: as 13 issues das 27 features consertadas, mescladas e publicadas
 Branch: main

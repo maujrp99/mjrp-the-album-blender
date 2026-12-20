@@ -1,0 +1,29 @@
+PASS chromium-1280 · the status segments count each status (Todos 5, Tenho 2, Não tenho 1, Desejos 2), «Todos» on — all:5:true owned:2:false not-owned:1:false wishlist:2:false
+PASS chromium-1280 · the grid is in sections by status, in the order Tenho, Desejos, Não tenho — [{"status":"owned","folded":false,"cards":2},{"status":"wishlist","folded":false,"cards":2},{"status":"not-owned","folded":false,"cards":1}]
+PASS chromium-1280 · the icon buttons of the bar are at least 36 px — [{"id":"Buscar na coleção...","w":36,"h":36},{"id":"filtersButton","w":36,"h":36},{"id":"inventoryFoldAll","w":36,"h":36},{"id":"buildSeriesBtn","w":170,"h":47},{"id":"inventoryMoreActions","w":36,"h":36},{"id":"viewModeGrid","w":36,"h":36},{"id":"viewModeList","w":36,"h":36}]
+PASS chromium-1280 · a section folds alone — [{"status":"owned","folded":false,"cards":2},{"status":"wishlist","folded":true,"cards":0},{"status":"not-owned","folded":false,"cards":1}]
+PASS chromium-1280 · «Recolher tudo» folds every section and turns into «Expandir tudo» — {"label":"Abrir tudo","pressed":"true"}
+PASS chromium-1280 · pressed again, every section opens — 5
+PASS chromium-1280 · the «Desejos» segment shows only the wishlist — all:5:false owned:2:false not-owned:1:false wishlist:2:true
+PASS chromium-1280 · «Mais ações» opens its menu — ["Trazer ao acervo os álbuns das séries","Atualizar notas"]
+PASS chromium-1280 · Esc closes it
+PASS chromium-1280 · the funnel opens the panel with the format group — 1
+PASS chromium-1280 · the vinyl filter leaves 2 albums and shows a chip — 2 · Formato: Vinil
+PASS chromium-1280 · a second format adds to the first (vinyl + CD: 5 albums, two chips, both marked) — 5 · Formato: Vinil | Formato: CD · true,true
+PASS chromium-1280 · the ✕ of the vinyl chip lets go only vinyl (CD: 3 albums) — 3 · Formato: CD
+PASS chromium-1280 · nothing spills sideways — 0
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-1280 · Album Series has the fold-all icon — 1
+PASS chromium-1280 · pressed, it folds every series (no album card shows) — 4 → 0
+PASS chromium-1280 · edit and delete of a series are icon buttons with a name — ["Editar série","Apagar série","Editar série","Apagar série"]
+PASS chromium-1280 · the funnel opens the panel with its filter groups — series,artist,year,source
+PASS chromium-1280 · two artists marked at once; the albums of both show — Pearl Jam,Thin Lizzy · s-pj-0,s-pj-1,s-tl-0,s-tl-1
+PASS chromium-1280 · no error of the page
+PASS chromium-390 · the phone keeps its own bar and sheet (out of F114): it opens — 5
+PASS chromium-390 · nothing spills sideways — 0
+PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 · the funnel opens the panel with its filter groups — series,artist,year,source
+PASS chromium-390 · two artists marked at once; the albums of both show — Pearl Jam,Thin Lizzy · s-pj-0,s-pj-1,s-tl-0,s-tl-1
+PASS chromium-390 · no error of the page
+
+27 of 27 passed

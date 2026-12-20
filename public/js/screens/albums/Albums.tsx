@@ -25,6 +25,7 @@ import { useLocale } from '../../react-bridge/useLocale'
 import { usePhone } from '../../react-bridge/usePhone'
 import { FilterToolbar, type FilterGroupProps, type FilterToolbarProps } from '../../ui/FilterToolbar'
 import { Icon } from '../../ui/Icon'
+import { FoldAllButton, useFolding } from '../../ui/folding'
 import { Header } from './Header'
 import { Pager } from './Pager'
 import { usePhoneSheets } from './PhoneSheets'
@@ -52,12 +53,31 @@ const KEPT = '#series-toolbar-mount, #series-pager-top-mount, #series-pager-moun
 
 const YEARS = ['1960s', '1970s', '1980s', '1990s']
 
-function toolbarOf(controller: AlbumsController, state: ScreenState, route: AlbumsRoute): FilterToolbarProps {
+/** The series in the filter list go in alphabetical order, whatever order the screen shows them in (accents and case do not count). */
+const byLabel = (a: FilterGroupProps['options'][number], b: FilterGroupProps['options'][number]): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
+
+/**
+ * The series group: one series is the screen of that series, as before (its address); two or more are the screen of all the series
+ * with only those shown (F114, several values per group).
+ */
+function chooseSeries(controller: AlbumsController, value: FilterGroupProps['value']): void {
+    const state = controller.getState()
+    if (Array.isArray(value)) {
+        // a change of scope clears the filters (the controller's rule), so the series are marked once the page of every series is on
+        if (state.currentScope === 'ALL') controller.handleFilterChange('series', value)
+        else void controller.loadScope('ALL', null, false).then(() => controller.handleFilterChange('series', value))
+        return
+    }
+    if (state.filters.series && state.filters.series !== 'all') state.filters.series = 'all'
+    void controller.loadScope(value === 'all' ? 'ALL' : 'SINGLE', value === 'all' ? null : value, false)
+}
+
+function toolbarOf(controller: AlbumsController, state: ScreenState, route: AlbumsRoute, extra?: FilterToolbarProps['extra']): FilterToolbarProps {
     const activeSeries = albumSeriesStore.getActiveSeries()
     const allSeries = albumSeriesStore.getSeries()
     const filters = state.filters
     const labelOf = (name: string) => decodeEntities(name)
-    const group = (id: string, title: string, label: string, value: string, options: FilterGroupProps['options'], onChange: (value: string) => void, icon: string): FilterGroupProps => ({ id, title, label, value, options, onChange, icon })
+    const group = (id: string, title: string, label: string, value: FilterGroupProps['value'], options: FilterGroupProps['options'], onChange: FilterGroupProps['onChange'], icon: string): FilterGroupProps => ({ id, title, label, value, options, onChange, icon })
     return {
         searchQuery: state.searchQuery,
         onSearch: (query) => controller.handleSearch(query),
@@ -68,9 +88,9 @@ function toolbarOf(controller: AlbumsController, state: ScreenState, route: Albu
         currentSort: state.seriesSortMode,
         onSort: (key) => controller.handleSort(key),
         filterGroups: [
-            group('series', t('albums.filter.series'), t('albums.filter.allSeries'), state.currentScope === 'ALL' ? 'all' : (activeSeries ? activeSeries.id : 'all'),
-                allSeries.map((series: { id: string; name: string }) => ({ value: series.id, label: labelOf(series.name) })),
-                (value) => { void controller.loadScope(value === 'all' ? 'ALL' : 'SINGLE', value === 'all' ? null : value, false) }, 'Layers'),
+            group('series', t('albums.filter.series'), t('albums.filter.allSeries'), state.currentScope === 'ALL' ? (filters.series || 'all') : (activeSeries ? activeSeries.id : 'all'),
+                (allSeries as { id: string; name: string }[]).map(series => ({ value: series.id, label: labelOf(series.name) })).sort(byLabel),
+                (value) => chooseSeries(controller, value), 'Layers'),
             group('artist', t('albums.filter.artist'), t('albums.filter.allArtists'), filters.artist || 'all',
                 (listArtists(allSeries) as string[]).map(artist => ({ value: artist, label: artist })), (value) => controller.handleFilterChange('artist', value), 'Mic'),
             group('year', t('albums.filter.year'), t('albums.filter.allYears'), filters.year || 'all',
@@ -90,6 +110,7 @@ function toolbarOf(controller: AlbumsController, state: ScreenState, route: Albu
         onToggleView: () => controller.handleViewModeChange(state.viewMode === 'compact' ? 'expanded' : 'compact'),
         // the hand-made screen reloaded the scope the address asked for when it opened, not the one chosen since (kept as it was)
         onRefresh: () => { void controller.loadScope(route.scope, route.seriesId, true) },
+        extra,
         filtersInSheet: true,
         sheetText: { reload: t('albums.filter.reload'), done: t('albums.filter.done') }
     }
@@ -110,6 +131,9 @@ function EmptyState() {
 
 /** The empty state: no series on the page and no albums, and no load going on. */
 const emptyStateShows = (totalSeries: number, albumCount: number, isLoading: boolean): boolean => (totalSeries > 0 ? 1 : albumCount) === 0 && !isLoading
+
+/** The series fold (F113) on the page of every series, once some are drawn: not on the page of one, not while the first read is out. */
+const foldsShown = (scope: string, count: number, waiting: boolean): boolean => scope === 'ALL' && count > 0 && !waiting
 
 export function Albums({ controller, bridge, route }: Props) {
     const purposeFocus = useRef<HTMLElement | null>(null)
@@ -166,6 +190,9 @@ export function Albums({ controller, bridge, route }: Props) {
     // F79: while the first read of the series is out and none is known the list area says it is loading, never «No albums in library»
     const waiting = controller.getListState() === ListState.LOADING
     const showEmpty = !waiting && emptyStateShows(paging.totalSeries, bridge.albums.length, bridge.isLoading)
+    const folding = useFolding(seriesList.map(series => series.id), foldsShown(state.currentScope, seriesList.length, waiting))
+    // the «Collapse all» of the series (F113) is an icon on the bar (F114), next to the funnel
+    const foldAll = <FoldAllButton state={folding} id="seriesFoldAll" labels={{ fold: t('albums.series.collapseAll'), unfold: t('albums.series.expandAll') }} />
 
     return (
         <div className="albums-view container">
@@ -182,7 +209,7 @@ export function Albums({ controller, bridge, route }: Props) {
                         onMore={(seriesId) => openSeriesSheet(seriesId, Number.NaN)}
                     />
                 </div>
-                <div id="series-toolbar-mount"><FilterToolbar {...toolbarOf(controller, state, route)} /></div>
+                <div id="series-toolbar-mount"><FilterToolbar {...toolbarOf(controller, state, route, foldAll)} /></div>
             </header>
             <div id="series-pager-top-mount"><Pager {...pagerProps} place="top" /></div>
             <div id="series-grid-mount" className={waiting ? 'relative' : undefined} style={waiting ? { visibility: 'hidden' } : undefined}>
@@ -197,6 +224,7 @@ export function Albums({ controller, bridge, route }: Props) {
                         isLoading={bridge.isLoading}
                         seriesStates={controller.getSeriesStates()}
                         expandedSeriesIds={bridge.expansion.list()}
+                        isFolded={folding.isFolded}
                         phone={phone}
                         act={act}
                         actions={{
@@ -208,7 +236,8 @@ export function Albums({ controller, bridge, route }: Props) {
                             },
                             edit: (seriesId) => windows.openEdit(seriesId),
                             remove: (seriesId) => { void windows.openDelete(seriesId) },
-                            more: openSeriesSheet
+                            more: openSeriesSheet,
+                            fold: folding.toggle
                         }}
                     />
                 </div>
