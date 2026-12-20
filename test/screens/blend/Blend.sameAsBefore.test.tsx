@@ -21,7 +21,7 @@
  *
  * F115 changes step 4 on purpose (MJRP, 2026-12-19): «By Artist then By Rank» and «Balanced Interleave» left the menu, «By Album» says what it does,
  * «By Ranking» has «Espalhar artistas» and «Faixas por bloco». Each scenario it touched is in test/fixtures/blendAfterF115.json WHOLE (written by
- * reports/evidence/F115/capture-blend.test.tsx) and is compared with THAT; a test below holds that, outside the pages, the only thing that changed
+ * reports/evidence/F117/capture-blend.test.tsx) and is compared with THAT; a test below holds that, outside the pages, the only thing that changed
  * is the grouping «artist_rank» handed to the generation, now «flat_ranked», and the labels of the presses that took the place of the two groupings.
  */
 import { describe, it, expect, afterEach, vi } from 'vitest'
