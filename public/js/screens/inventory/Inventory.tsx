@@ -36,6 +36,7 @@ import type { InventoryController, InventoryState } from './types'
 import { PickBar, PickContext, useSeriesPick } from './SeriesPick'
 import { GenreRun } from './GenreGroups'
 import { SidePanel } from './SidePanel'
+import { NO_GENRE, wantedGenres } from '../../models/inventoryGenre.js'
 
 interface Props {
     controller: InventoryController
@@ -102,6 +103,8 @@ export function Inventory({ controller, bridge }: Props) {
                 )} />
                 <div className="inv-main">
                     <Filters state={state} controller={controller} pick={pick} folding={folding} />
+                    {/* F133 REQ-05 (MJRP, 2026-12-20): a genre chosen in the panel shows its subgenres above the covers, as on the phone, to filter further */}
+                    {oneGenre(state) ? <SubgenreCards state={state} controller={controller} genre={oneGenre(state)!} /> : null}
                     <div id="inventory-grid-container" key={bridge.gridKey()}><Grid state={state} bridge={bridge} actions={items} folding={folding} /></div>
                 </div>
             </div>
@@ -111,6 +114,12 @@ export function Inventory({ controller, bridge }: Props) {
         {layer}
         </>
     )
+}
+
+/** The one genre chosen, if one is: its subgenres come above the computer's covers. */
+const oneGenre = (state: InventoryState): string | null => {
+    const wanted = wantedGenres(state.filters.genre) as string[]
+    return wanted.length === 1 && wanted[0] !== NO_GENRE ? wanted[0] : null
 }
 
 /** The line of «Read genres» on the phone: under the list as always; on the genres only while albums wait for one or a run goes on; never on the wall. */

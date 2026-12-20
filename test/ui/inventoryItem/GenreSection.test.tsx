@@ -72,4 +72,20 @@ describe('the «Genres» section', () => {
         const box = await draw(<GenreSection host={hostWith({ ...READ, busy: true })} />)
         expect(button(box, 'read-genres').disabled).toBe(true)
     })
+
+    it('folded on the computer (F133 REQ-06): one line with the genres; a press opens the whole section; what is written there shows on the line', async () => {
+        const host = hostWith(READ)
+        const box = await draw(<GenreSection host={host} folded />)
+        const fold = box.querySelector<HTMLElement>('[data-role="genre-fold"]')!
+        expect(fold.querySelector('[data-role="genre-names"]')!.textContent).toBe('Rock')
+        const panel = fold.querySelector<HTMLElement>('.value-fold__panel')!
+        expect(panel.hidden).toBe(true)
+        await press(fold.querySelector<HTMLElement>('.value-fold__toggle')!)
+        expect(panel.hidden).toBe(false)
+        expect(fold.classList.contains('is-open')).toBe(true)
+        await type(box, 'Rock, Jazz')
+        await act(async () => { box.querySelector('form')!.requestSubmit() })
+        await act(async () => {})
+        expect(fold.querySelector('[data-role="genre-names"]')!.textContent).toBe('Rock · Jazz')
+    })
 })

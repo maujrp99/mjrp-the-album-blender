@@ -10,6 +10,7 @@
 import type { ReactNode } from 'react'
 import { t } from '../../i18n/t.js'
 import { Icon } from '../../ui/Icon'
+import { Tip } from '../../ui/Tip'
 import { DISCOGS_CREDIT, SourceState, readOnText } from './readValue.js'
 import { discogsHint, lowestPricesNote, readingNotice, waitingNotice } from './runTexts.js'
 import { kindWordOf } from '../../models/inventoryCard.js'
@@ -69,12 +70,14 @@ function SellerSettings() {
  */
 function Notices({ known, controller }: { known: ValueView; controller: InventoryController }) {
     if (known.source !== SourceState.ON) return null
+    const reading = known.run.busy ? readingNotice(known.run.count as { done: number; total: number }) : null
+    const waiting = !reading && known.waiting > 0 ? waitingNotice(known.waiting) : null
+    // F133 REQ-04 (MJRP, 2026-12-20: «o print 2 pode ser simplesmente um icone de warning»): each notice behind its icon, the text in a balloon
     return (
         <>
-            {known.run.busy
-                ? <Notice id="valuesReadingNotice" text={readingNotice(known.run.count as { done: number; total: number })} action="stop-values" onPress={() => controller.handleStopValues()} />
-                : known.waiting > 0 ? <Notice id="valuesWaitingNotice" text={waitingNotice(known.waiting)} action="read-values" onPress={() => { void controller.handleUpdateValues({ onlyNeverRead: true }) }} /> : null}
-            {known.sellerSettingsMissing ? <SellerSettings /> : null}
+            {reading ? <Tip label={reading.strong} chip={reading.strong}><Notice id="valuesReadingNotice" text={reading} action="stop-values" onPress={() => controller.handleStopValues()} /></Tip> : null}
+            {waiting ? <Tip kind="warn" label={waiting.strong} chip={t('inventory.values.waitingChip', { count: known.waiting })}><Notice id="valuesWaitingNotice" text={waiting} action="read-values" onPress={() => { void controller.handleUpdateValues({ onlyNeverRead: true }) }} /></Tip> : null}
+            {known.sellerSettingsMissing ? <Tip kind="warn" label={t('inventory.seller.strong')}><SellerSettings /></Tip> : null}
         </>
     )
 }

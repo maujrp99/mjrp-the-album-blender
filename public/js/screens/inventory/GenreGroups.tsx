@@ -20,6 +20,7 @@ import { navigate } from '../../react-bridge/navigation'
 import { START_ROUTE } from './SeriesPick'
 import type { FoldState } from '../../ui/folding'
 import { Icon } from '../../ui/Icon'
+import { Tip } from '../../ui/Tip'
 import type { InventoryController, InventoryItem, InventoryState } from './types'
 import '../../i18n/genreTexts.js'
 
@@ -174,7 +175,11 @@ export function GenreRun({ state, controller }: { state: InventoryState; control
     return (
         <div className="genre-run flex items-center gap-3 text-sm text-gray-300 py-2" data-role="genre-run">
             {/* the albums with no genre ask for attention: the warning icon (MJRP's rule, F128) */}
-            {waiting > 0 ? <span data-role="genre-waiting" className="inv-note inv-note--warn"><Icon name="AlertTriangle" className="inv-note__icon" />{tPlural('inventory.genres.waiting', waiting, { count: waiting })}</span> : null}
+            {waiting > 0 ? (
+                <Tip kind="warn" label={tPlural('inventory.genres.waiting', waiting, { count: waiting })} chip={t('inventory.genres.waitingChip', { count: waiting })}>
+                    <span data-role="genre-waiting" className="inv-note inv-note--warn">{tPlural('inventory.genres.waiting', waiting, { count: waiting })}</span>
+                </Tip>
+            ) : null}
             <button type="button" className="btn btn-secondary btn-sm inline-flex items-center gap-2" data-action="read-genres" onClick={() => { void controller.handleReadGenres() }}>
                 <Icon name="RefreshCw" className="w-4 h-4" />
                 <span>{t('inventory.genres.sync')}</span>

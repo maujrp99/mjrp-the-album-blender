@@ -93,6 +93,35 @@ describe('the inventory on the computer, the side panel (F131)', () => {
         expect(cards().map(card => card.querySelector('.inv-tile__dot').dataset.status).sort()).toEqual(['not-owned', 'owned', 'wishlist'])
     })
 
+    it('a genre chosen in the panel shows its subgenres above the covers; a subgenre filters further, and goes with the genre (MJRP, 2026-12-20)', async () => {
+        const items = many(6).map((item, i) => ({ ...item, genresWritten: [['Blues Rock'], ['Hard Rock'], ['Blues Rock'], ['Jazz'], ['Blues Rock'], ['Hard Rock']][i] }))
+        view = await openInventory(items, { phone: false })
+        const subs = () => [...document.querySelectorAll('.inv-main [data-subgenre-card]')]
+        expect(subs()).toHaveLength(0)
+        await press(box('genre').querySelector('[data-side-genre="rock"]'))
+        expect(cards()).toHaveLength(5)
+        expect(subs().map(card => text(card.querySelector('.inv-genre-card__name')))).toEqual(['Blues Rock', 'Hard Rock'])
+        await press(subs()[1])
+        expect(cards()).toHaveLength(2)
+        await press(subs()[1])
+        expect(cards()).toHaveLength(5)
+        await press(subs()[0])
+        expect(cards()).toHaveLength(3)
+        await press(box('genre').querySelector('[data-side-genre="rock"]'))
+        expect(cards()).toHaveLength(6)
+        expect(subs()).toHaveLength(0)
+    })
+
+    it('a note of the values is behind its icon, the same element in a balloon', async () => {
+        view = await openInventory(many(3), { phone: false })
+        const tip = box('value').querySelector('[data-total="owned"] .inv-tip')
+        expect(tip.querySelector('.inv-tip__icon').getAttribute('aria-label')).toBe(text(tip.querySelector('[data-role="count"]')))
+        expect(tip.querySelector('.inv-tip__bubble [data-role="count"]')).not.toBeNull()
+        await press(tip.querySelector('.inv-tip__icon'))
+        expect(tip.classList.contains('is-open')).toBe(true)
+        expect(tip.querySelector('.inv-tip__icon').getAttribute('aria-expanded')).toBe('true')
+    })
+
     it('the phone has no side panel', async () => {
         view = await openInventory(many(3))
         expect(document.querySelector('.inv-side')).toBeNull()

@@ -322,6 +322,8 @@ export const inventory = {
     'inventory.side.genre': 'Gênero',
     'inventory.side.download': 'Baixar',
     'inventory.side.xlsx': 'Planilha do Excel',
+    'inventory.side.source': 'Fonte dos dados',
+    'inventory.values.waitingChip': '{count} sem valor',
     'inventory.side.csv': 'CSV',
     // F128: the wall of covers on the phone («Transformar»)
     'inventory.wall.subgenres': 'Subgêneros',

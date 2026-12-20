@@ -27,12 +27,15 @@ export interface InventoryViewHandle {
 export async function openInventoryView(item: Item, options: { loadAlbum: (signal: AbortSignal) => Promise<unknown>; value: ValueHost; genres?: GenreHost }): Promise<InventoryViewHandle> {
     const { openAlbumWindow } = await import('../albumWindow/openAlbumWindow')
     const ticker = createTicker()
-    const above = (
+    const phone = isPhone()
+    const parts = (
         <>
-            <ValueAndBuy item={item} host={options.value} phone={isPhone()} ticker={ticker} />
-            {options.genres ? <GenreSection host={options.genres} /> : null}
+            <ValueAndBuy item={item} host={options.value} phone={phone} ticker={ticker} />
+            {options.genres ? <GenreSection host={options.genres} folded={!phone} /> : null}
         </>
     )
+    // F133 REQ-06: on the computer the value, the stores and the genres stand in one strip of one line each, so the tracks come near the top
+    const above = phone ? parts : <div className="album-strip" data-role="album-strip">{parts}</div>
     const handle = await openAlbumWindow(item, { loadAlbum: options.loadAlbum, above })
     return { redrawValue: ticker.bump, close: handle.close }
 }
