@@ -9437,3 +9437,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 14:01] decision — dispensa 0bb5b485a412 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 26 (busca, funil e seta do Álbuns no iPhone) na main. MJRP: «Prod», «Ok»».
+
+## [2026-12-20 15:17] decision — dispensa f1c72c17cc1a do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge da opção D da lista de séries (capas empilhadas e estante, PR 26) na main. MJRP: «Ok»».
