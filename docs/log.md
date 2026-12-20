@@ -6,6 +6,12 @@
 
 
 
+
+## [2026-12-19 21:19] step — o teto de peso pela regra com a F110 e a F115 juntas
+Branch: integrate/f115-onto-main
+
+- Medido no Mac no ramo de integração (`node scripts/publication-budget.mjs`): main script 209,099 B, depois da primeira tela 289,875 B; tetos pela regra, medido + 150 (main 209,249 B, background 125,687 B), como o MJRP decidiu às 20:51 («segue»).
+
 ## [2026-12-19 21:16] step — o teto de peso da F115 vai para o merge
 Branch: claude/f115-search-an-album-by-its-name
 
