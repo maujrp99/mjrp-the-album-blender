@@ -156,6 +156,26 @@ export function withoutF128(page: string | null): string | null {
 }
 
 /**
+ * THE DECIDED DIFFERENCE of F131 on the computer («Elevar», chosen by the MJRP on 2026-12-20 10:51): the value, the status, the genre and the
+ * downloads live in a side panel at the left, and the bar and the albums in the column beside it; the tile has a dot of the status. The new page
+ * is put back in the old form before it is compared: the strip of the totals and the notices (the same elements) back in the header after the
+ * title, the bar after them, the albums after the header, the panel and the dots taken out. Inventory.sidePanel.test.js proves the panel itself.
+ */
+export function undoF131(box: HTMLElement): void {
+    const view = box.querySelector<HTMLElement>('.inventory-view.inv-desk')
+    if (!view) return
+    view.classList.remove('inv-desk')
+    const header = view.querySelector<HTMLElement>(':scope > header')
+    const split = view.querySelector<HTMLElement>(':scope > .inv-split')
+    if (!header || !split) return
+    const moved = [split.querySelector('#inventoryTotals'), split.querySelector('#inventoryNotices'), split.querySelector('.inv-main > :not(#inventory-grid-container)')]
+    moved.forEach(node => { if (node) header.append(node) })
+    const grid = split.querySelector('#inventory-grid-container')
+    if (grid) split.replaceWith(grid); else split.remove()
+    view.querySelectorAll('.inv-tile__dot').forEach(dot => dot.remove())
+}
+
+/**
  * THE DECIDED DIFFERENCE of F114 on the computer (MJRP, 2026-12-19 19:02), besides the bar (test/support/filterBar.ts): the counts of the
  * header are one segmented control «All · Owned · Not Owned · Wishlist»; the albums come in one section per status (Owned, Wishlist,
  * Not Owned: the order of the sort inside each), each with a header that folds it; the bin of a card or a row is neutral. Both pages are put
@@ -175,6 +195,8 @@ export function canonPair(now: string | null, then: string | null): [string | nu
     b.innerHTML = canonBar(b.innerHTML)!
     // F128: the top of the phone is the decided difference (withoutF128): emptied on both pages
     for (const box of [a, b]) box.querySelectorAll('.inventory-view--phone > header.inv-phone-header').forEach(header => { header.innerHTML = '' })
+    // F131: the side panel of the computer is the decided difference (undoF131): the new page is put back in the old form
+    undoF131(a)
     const statusOf = new Map<string, string>()
     a.querySelectorAll<HTMLElement>('[data-status-section]').forEach(section => {
         section.querySelectorAll<HTMLElement>('[data-album-id]').forEach(item => statusOf.set(item.dataset.albumId!, section.dataset.statusSection!))

@@ -27,7 +27,7 @@ import { editItem, removeItem, viewItem } from './inventoryActions'
 import type { InventoryBridge } from './InventoryBridge'
 import type { ItemActions } from './ItemCard'
 import { PhoneBar } from './phone/PhoneBar'
-import { GenreCards, PhoneHero, PhoneValuePanel, PhoneViews } from './phone/PhoneTop'
+import { GenreCards, SubgenreCards, PhoneHero, PhoneValuePanel, PhoneViews } from './phone/PhoneTop'
 import { ViewMode, viewForPhone } from '../../models/inventoryViewMode.js'
 import { PhoneList } from './phone/PhoneList'
 import type { PhoneActions } from './phone/PhoneRow'
@@ -35,6 +35,7 @@ import { usePhoneSheets } from './phone/Sheets'
 import type { InventoryController, InventoryState } from './types'
 import { PickBar, PickContext, useSeriesPick } from './SeriesPick'
 import { GenreRun } from './GenreGroups'
+import { SidePanel } from './SidePanel'
 
 interface Props {
     controller: InventoryController
@@ -86,16 +87,24 @@ export function Inventory({ controller, bridge }: Props) {
     return (
         <>
         <PickContext.Provider value={pick}>
-        <div className={`inventory-view container pb-20${pick.on ? ' is-picking' : ''}`}>
+        <div className={`inventory-view inv-desk container pb-20${pick.on ? ' is-picking' : ''}`}>
+            {/* F131 («Elevar»): the title in one line; the value, the status, the genre and the downloads in the side panel; the covers keep the rest */}
             <header className="view-header mb-8 fade-in">
                 <Breadcrumb crumbs={inventoryTrail()} onNavigate={navigate} />
-                <Header state={state} controller={controller} segmented />
-                <Totals key={bridge.valuesKey()} known={state.value} controller={controller} />
-                <div id="inventoryNotices">{discogs ? <discogs.Notices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
-                <Filters state={state} controller={controller} pick={pick} folding={folding} />
-                <GenreRun state={state} controller={controller} />
+                <Header state={state} controller={controller} segmented statuses={false} />
             </header>
-            <div id="inventory-grid-container" key={bridge.gridKey()}><Grid state={state} bridge={bridge} actions={items} folding={folding} /></div>
+            <div className="inv-split">
+                <SidePanel state={state} controller={controller} value={(
+                    <>
+                    <Totals key={bridge.valuesKey()} known={state.value} controller={controller} />
+                    <div id="inventoryNotices">{discogs ? <discogs.Notices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
+                    </>
+                )} />
+                <div className="inv-main">
+                    <Filters state={state} controller={controller} pick={pick} folding={folding} />
+                    <div id="inventory-grid-container" key={bridge.gridKey()}><Grid state={state} bridge={bridge} actions={items} folding={folding} /></div>
+                </div>
+            </div>
         </div>
         <PickBar pick={pick} items={state.albums} phone={false} />
         </PickContext.Provider>
@@ -106,7 +115,7 @@ export function Inventory({ controller, bridge }: Props) {
 
 /** The line of «Read genres» on the phone: under the list as always; on the genres only while albums wait for one or a run goes on; never on the wall. */
 const genreRunShown = (state: InventoryState, view: string): boolean =>
-    view === ViewMode.LIST || (view === ViewMode.GENRE && Boolean(state.genres?.waiting || state.genres?.run.busy))
+    view === ViewMode.LIST || ((view === ViewMode.GENRE || view === ViewMode.SUBGENRE) && Boolean(state.genres?.waiting || state.genres?.run.busy))
 
 /** The phone's screen (F128, «Transformar», corrected to the prototype on 2026-12-20). */
 function PhoneInventory({ state, controller, bridge, sheets, discogs, rows, pick, sourceOn }: {
@@ -129,6 +138,7 @@ function PhoneInventory({ state, controller, bridge, sheets, discogs, rows, pick
             <PhoneBar state={state} controller={controller} compact={compact} actions={{ onJump: sheets.openJump, onFilters: sheets.openFilters, onActions: sheets.openActions }}
                 views={<PhoneViews state={state} controller={controller} onValue={openValue} />} />
             {phoneView === ViewMode.GENRE ? <GenreCards state={state} controller={controller} /> : null}
+            {phoneView === ViewMode.SUBGENRE ? <SubgenreCards state={state} controller={controller} /> : null}
             {genreRunShown(state, phoneView) ? <GenreRun state={state} controller={controller} /> : null}
             <div id="inventory-grid-container" key={bridge.gridKey()}><PhoneList state={state} bridge={bridge} controller={controller} actions={rows} /></div>
             {/* keyed with the box of the list (its own prefix: siblings never share a key): the hand-made screen rebuilt the notice on every draw; a notice that stays mounted under a box that is remounted is the anchor of Chromium's scroll anchoring, and «Show 50 more» throws the page to the end of the new chunk */}

@@ -9,6 +9,19 @@
 
 
 
+## [2026-12-20 11:42] decision — F128 (REQ-08): «Álbuns» no lugar de «Capas» e a vista «Subgêneros» no iPhone
+Branch: claude/project-thread-ublpwm
+- Palavras do MJRP (11:33): «Transformar ficou como o prototipo no iphone agora»; «adicionar a opcao SubGenero que funcionaria como Genero só que com os subgeneros e mude tb capas, para Álbuns»; «Quando estivermos em generos e subgeneros em Filtro e Ordem, nao parece sentido aparecer Gêneros para filtrar.»
+- Vista guardada `subgenre`; filtro novo `subgenre` no controlador (chave gênero/subgênero); a folha «Filtros» esconde o grupo «Gênero» em «Gêneros» e «Subgêneros». O computador não mostra a vista nova.
+- Chromium 13 de 13 (`reports/evidence/F128/wall-run.txt`).
+
+## [2026-12-20 11:24] decision — F131: o Acervo no computador com o painel lateral («Elevar»)
+Branch: claude/project-thread-ublpwm
+- Escolha do MJRP (10:51): «elevar» / «esoclhi elevar para o computador». Painel lateral fixo com Valor (totais, moeda, ℹ/⚠), Situação, Baixar e Gênero (com «Sincronizar gêneros»); cabeçalho de uma linha; capas 6 por linha com título, artista, ponto da situação e preço; situação/editar/excluir ao passar o mouse.
+- Número: F129 e F130 já estavam na main (bloco da playlist, artistas do mapa de Rock) e S-98 também: F131/S-99.
+- Decidido pelo agente, revisável: «Baixar» antes de «Gênero» (a lista de gêneros cresce); os avisos do Discogs entram no painel como cartões; o funil continua com o gênero. Paridade F83: `undoF131` devolve a página nova à forma antiga.
+- Chromium 9 de 9 (`reports/evidence/F131/side-run.txt`): 12 capas inteiras na primeira tela a 1280 × 800.
+
 ## [2026-12-20 11:15] decision — F129: o nome da playlist diz o bloco, «By Rank (group by N)»
 Branch: claude/project-thread-c29pld
 

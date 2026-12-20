@@ -1,0 +1,39 @@
+---
+status: In Progress
+lane: fast
+complexity: 2
+criticality: 1
+solution_type: feature
+imports: ["[[S-99-see-my-collection-first-on-the-computer]]"]
+planned_for: "[[ROADMAP#^REL-41]]"
+---
+# Feature F131: o Acervo no computador com o painel lateral («Elevar»)
+**Approved**: pendente. Via rápida: o MJRP julga olhando a tela no computador.
+
+## Summary
+**A feature:** No computador, o Acervo ganha um painel lateral fixo à esquerda com o valor (totais, moeda, avisos ⚠ e ℹ do Discogs), a situação, o gênero (com «Sincronizar gêneros») e os dois downloads. As capas ficam com o resto da largura, 6 por linha, com título, artista, a cor da situação e o preço; o resto do cartão (situação, editar, excluir, vender, trocar, onde comprar) aparece ao passar o mouse ou com o foco, e está na janela do álbum. O cabeçalho é uma linha: título e contagem.
+
+**Por quê:** Palavras do MJRP (2026-12-20 10:3x): «o que vc poderia propor pra melhorar na view da desktop aqui faltam certamente os icones de exclamacao e (i) info»; escolha às 10:51: «elevar» / «esoclhi elevar para o computador». Comparador: https://claude.ai/artifact/5s98BdUvWdJ4LLp8PiLEom
+
+**Como saber que funcionou:** Num notebook (1280 × 800), ele abre o Acervo e vê umas 12 capas na primeira tela, com o valor sempre à vista ao lado.
+
+## Problem Statement
+No computador, três cartões de aviso, a faixa dos totais, a barra e «Sincronizar gêneros» vinham antes dos discos: a primeira tela de um notebook não mostrava nenhum.
+
+## Observable States
+- `behavior#^desktop-inventory-side-panel` — o painel lateral, a grade de 6 por linha, o cabeçalho de uma linha.
+
+## Success Criteria
+- A 1280 × 800, ao abrir: 6 capas inteiras ou mais na primeira tela.
+- O celular não muda.
+
+## Out of Scope
+- O celular; a lista do computador (continua igual); os selos ⚠ com balão do protótipo no lugar dos cartões de aviso do Discogs (os cartões vão para o painel como estão).
+
+## Requirements
+- [REQ-01] O painel lateral fixo à esquerda: «Valor» (os totais um abaixo do outro, a moeda, as notas ℹ e os avisos ⚠), «Situação» (Todos, Tenho, Não tenho, Desejos, com contagem; pressionar filtra, pressionar de novo mostra tudo), «Gênero» (os gêneros com contagem; pressionar filtra, de novo mostra tudo; «Sincronizar gêneros» embaixo) e «Baixar» (Planilha do Excel, CSV) · fixes S-99 · verified_by:: `test/screens/inventory/Inventory.sidePanel.test.js`, `reports/evidence/F131/side-proof.mjs`
+- [REQ-02] O cabeçalho é uma linha: título e contagem; a situação sai de lá para o painel · fixes S-99 · verified_by:: `test/screens/inventory/Inventory.sidePanel.test.js`
+- [REQ-03] Na grade, 6 capas por linha a 1280 px: capa, título, artista com a cor da situação e o preço; a situação, «Editar», «Excluir» e as linhas de vender/trocar/onde comprar aparecem ao passar o mouse ou com o foco · fixes S-99 · verified_by:: `reports/evidence/F131/side-proof.mjs`
+
+## Open Questions
+- Nenhuma. Decidido pelo agente, revisável: os avisos do Discogs entram no painel como cartões (não como selos com balão); o funil da barra continua com o gênero também.

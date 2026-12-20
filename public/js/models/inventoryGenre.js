@@ -160,3 +160,36 @@ export function genreChoices(items) {
     const choices = [...counts.values()].sort((a, b) => b.count - a.count || a.genre.localeCompare(b.genre))
     return without > 0 ? [...choices, { genre: NO_GENRE, count: without }] : choices
 }
+
+/**
+ * The subgenre of an item as a key of the filter (the phone's view «Subgenres», MJRP 2026-12-20): the genre and the subgenre together, so the
+ * same name in two genres stays apart; null while the item has no subgenre.
+ * @returns {string|null}
+ */
+export function subgenreKeyOf(item) {
+    const one = genreOfItem(item)
+    return one?.subgenre ? `${one.genre}/${one.subgenre}`.toLowerCase() : null
+}
+
+/** Does the item pass the subgenre filter? `all` (or nothing) lets every item through. */
+export function matchesSubgenre(item, subgenre = ALL_GENRES) {
+    if (!subgenre || subgenre === ALL_GENRES) return true
+    return subgenreKeyOf(item) === subgenre
+}
+
+/**
+ * The subgenres present in the items, each with its key, its name, its genre and how many items have it, the biggest first (a tie in
+ * alphabetical order). The items with no subgenre are not counted.
+ * @returns {Array<{ key: string, subgenre: string, genre: string, count: number }>}
+ */
+export function subgenreChoices(items) {
+    const counts = new Map()
+    for (const item of items || []) {
+        const one = genreOfItem(item)
+        if (!one?.subgenre) continue
+        const key = `${one.genre}/${one.subgenre}`.toLowerCase()
+        const known = counts.get(key)
+        counts.set(key, known ? { ...known, count: known.count + 1 } : { key, subgenre: one.subgenre, genre: one.genre, count: 1 })
+    }
+    return [...counts.values()].sort((a, b) => b.count - a.count || a.subgenre.localeCompare(b.subgenre))
+}

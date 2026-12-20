@@ -8,3 +8,6 @@ export const VIEW_STORAGE_KEY = 'mjrp_inventory_view_mode'
 
 /** The view of the sections by genre, as it is kept. */
 export const GENRE_VIEW = 'genre'
+
+/** The phone's view of the subgenres (2026-12-20), as it is kept. */
+export const SUBGENRE_VIEW = 'subgenre'

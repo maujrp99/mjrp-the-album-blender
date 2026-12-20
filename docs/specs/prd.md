@@ -228,6 +228,7 @@ serves:: [[ROADMAP#^OUT-03]] ^EP-07
 ![[S-93-manage-the-genre-map-from-the-admin]]
 ![[S-96-download-my-inventory-as-a-spreadsheet]]
 ![[S-97-see-my-collection-first-on-the-phone]]
+![[S-99-see-my-collection-first-on-the-computer]]
 
 
 

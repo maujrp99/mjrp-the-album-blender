@@ -39,6 +39,8 @@ export interface GenresView {
     run: ActionState
     waiting: number
     choices: Array<{ genre: string; count: number }>
+    /** the subgenres, for the phone's view «Subgenres» (2026-12-20) */
+    subgenres?: Array<{ key: string; subgenre: string; genre: string; count: number }>
 }
 
 /** What the window of an item shows of its genres (F111). */
@@ -115,7 +117,7 @@ export interface InventoryState {
     albums: InventoryItem[]
     filteredAlbums: InventoryItem[]
     stats: Stats
-    filters: { search: string; format: string | string[]; ownership: string; genre: string | string[] }
+    filters: { search: string; format: string | string[]; ownership: string; genre: string | string[]; subgenre?: string }
     genres: GenresView
     seriesAdd: ActionState
     ratings: ActionState

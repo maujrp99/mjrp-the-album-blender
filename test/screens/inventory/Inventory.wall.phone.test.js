@@ -58,8 +58,8 @@ describe('the inventory on the phone, the wall of covers (F128)', () => {
         expect(covers()).toHaveLength(PHONE_CHUNK)
         expect(rows()).toHaveLength(0)
         expect(text(document.querySelector('.inv-more'))).toBe('Showing 50 of 120Show 50 more')
-        expect(views().map(text)).toEqual(['Covers', 'Genres', 'Value'])
-        expect(pressed()).toEqual(['grid:true', 'genre:false', 'value:null'])
+        expect(views().map(text)).toEqual(['Albums', 'Genres', 'Subgenres', 'Value'])
+        expect(pressed()).toEqual(['grid:true', 'genre:false', 'subgenre:false', 'value:null'])
     })
 
     it('as the prototype: «Inventory · 3» with «⋯» beside it, and one row with the views and «Filters»: no search row, no counts, no totals', async () => {
@@ -123,7 +123,7 @@ describe('the inventory on the phone, the wall of covers (F128)', () => {
     it('«Genres»: a row of cards, one per genre with a mosaic of its covers; a tap filters the wall under it, a second tap shows all', async () => {
         view = await open(4)
         await press(document.querySelector('[data-wall-view="genre"]'))
-        expect(pressed()).toEqual(['grid:false', 'genre:true', 'value:null'])
+        expect(pressed()).toEqual(['grid:false', 'genre:true', 'subgenre:false', 'value:null'])
         expect(localStorage.getItem('mjrp_inventory_view_mode')).toBe('genre')
         expect(genreCards().map(card => text(card.querySelector('.inv-genre-card__name')))).toEqual(['Rock', 'Jazz'])
         expect(genreCards().map(card => card.querySelectorAll('.inv-genre-card__cover').length)).toEqual([3, 1])
@@ -136,6 +136,40 @@ describe('the inventory on the phone, the wall of covers (F128)', () => {
         expect(covers()).toHaveLength(count)
         await press(genreCards().find(card => text(card).startsWith('Rock')))
         expect(covers()).toHaveLength(4)
+    })
+
+    it('«Subgenres» (MJRP, 2026-12-20): a row of cards, one per subgenre; a tap filters the wall, a second tap shows all; leaving lets go', async () => {
+        const items = many(6).map((item, i) => ({ ...item, artist: `Artist ${i}`, genresWritten: [['Blues Rock'], ['Hard Rock'], ['Blues Rock'], ['Jazz'], ['Blues Rock'], ['Hard Rock']][i] }))
+        view = await openInventory(items)
+        await press(document.querySelector('[data-wall-view="subgenre"]'))
+        expect(pressed()).toEqual(['grid:false', 'genre:false', 'subgenre:true', 'value:null'])
+        const cards = () => [...document.querySelectorAll('[data-subgenre-card]')]
+        expect(cards().map(card => text(card.querySelector('.inv-genre-card__name')))).toEqual(['Blues Rock', 'Hard Rock'])
+        expect(cards().map(card => card.querySelectorAll('.inv-genre-card__cover').length)).toEqual([3, 2])
+        expect(covers()).toHaveLength(6)
+        await press(cards()[1])
+        expect(covers()).toHaveLength(2)
+        expect(cards()[1].getAttribute('aria-pressed')).toBe('true')
+        await press(cards()[1])
+        expect(covers()).toHaveLength(6)
+        await press(cards()[0])
+        expect(covers()).toHaveLength(3)
+        await press(document.querySelector('[data-wall-view="grid"]'))
+        expect(covers()).toHaveLength(6)
+        expect(cards()).toHaveLength(0)
+    })
+
+    it('on «Genres» and «Subgenres» the sheet «Filters» has no genre group: the cards are the genre filter (MJRP, 2026-12-20)', async () => {
+        view = await open(4)
+        const genreGroup = () => [...(sheet()?.querySelectorAll('.inv-sheet__heading') ?? [])].map(text).includes('Genre')
+        const groups = []
+        for (const mode of ['grid', 'genre', 'subgenre']) {
+            await press(document.querySelector(`[data-wall-view="${mode}"]`))
+            await press(document.querySelector('[data-phone-action="filters"]'))
+            groups.push(`${mode}:${genreGroup()}`)
+            await press(sheet().querySelector('.sheet__close, [data-sheet-close], button[aria-label="Close"]'))
+        }
+        expect(groups).toEqual(['grid:true', 'genre:false', 'subgenre:false'])
     })
 
     it('leaving «Genres» for «Covers» lets go of the genre chosen on a card', async () => {
@@ -159,7 +193,7 @@ describe('the inventory on the phone, the wall of covers (F128)', () => {
         expect(['downloadXlsxBtn', 'downloadCsvBtn'].map(id => panel.querySelector(`#${id}`) !== null)).toEqual([true, true])
         expect(panel.querySelector('.inv-note--info svg')).not.toBeNull()
         expect(covers()).toHaveLength(3)
-        expect(pressed()).toEqual(['grid:true', 'genre:false', 'value:null'])
+        expect(pressed()).toEqual(['grid:true', 'genre:false', 'subgenre:false', 'value:null'])
     })
 
     it('«About the values» in the sheet of «Value» opens the sheet of the values', async () => {
@@ -197,7 +231,7 @@ describe('the inventory on the phone, the wall of covers (F128)', () => {
         await press(sheet().querySelector('[data-view="list"]'))
         expect(rows()).toHaveLength(3)
         expect(covers()).toHaveLength(0)
-        expect(pressed()).toEqual(['grid:false', 'genre:false', 'value:null'])
+        expect(pressed()).toEqual(['grid:false', 'genre:false', 'subgenre:false', 'value:null'])
         // the list keeps its bar: the search, the jump and «⋯» there, none beside the title
         expect(document.querySelector('#inventoryPhoneBar #inventorySearch')).not.toBeNull()
         expect(document.querySelector('[data-role="inventory-hero"] [data-phone-action="actions"]')).toBeNull()

@@ -18,7 +18,7 @@ import type { InventoryController, InventoryState } from '../types'
 import { ValuesDetails } from './Sheets'
 import { coverOf, MoreIcon } from './PhoneRow'
 import { genreName } from '../GenreGroups'
-import { ALL_GENRES, NO_GENRE, genreOfItem, wantedGenres } from '../../../models/inventoryGenre.js'
+import { ALL_GENRES, NO_GENRE, genreOfItem, subgenreKeyOf, wantedGenres } from '../../../models/inventoryGenre.js'
 import type { InventoryItem } from '../types'
 
 /** How many albums wait for a value: the dot of attention on «⋯». */
@@ -52,16 +52,24 @@ export function PhoneHero({ state, onActions }: { state: InventoryState; onActio
  * «Covers · Genres · Value»: the views of the phone. «Value» opens the sheet of the value and the wall stays; leaving «Genres» lets go of the
  * genre chosen on its cards. A person who chose the list in «Filters» sees none of the first two pressed.
  */
+/** Leaving «Genres» or «Subgenres» shows every album again: the card chosen there filtered the wall. */
+export function clearCardFilters(state: InventoryState, controller: InventoryController): void {
+    if (wantedGenres(state.filters.genre).length > 0) controller.handleFilterChange('genre', ALL_GENRES)
+    if (state.filters.subgenre && state.filters.subgenre !== ALL_GENRES) controller.handleFilterChange('subgenre', ALL_GENRES)
+}
+
 export function PhoneViews({ state, controller, onValue }: { state: InventoryState; controller: InventoryController; onValue: () => void }) {
     const view = viewForPhone(state)
     const choose = (mode: string) => () => {
         if (view === mode) return
-        if (view === ViewMode.GENRE && wantedGenres(state.filters.genre).length > 0) controller.handleFilterChange('genre', ALL_GENRES)
+        clearCardFilters(state, controller)
         controller.handleViewModeChange(mode)
     }
+    // MJRP, 2026-12-20: «Capas» is «Álbuns», and «Subgêneros» comes after «Gêneros»
     const views: Array<[string, string, boolean, () => void]> = [
         [ViewMode.GRID, 'inventory.wall.covers', view === ViewMode.GRID, choose(ViewMode.GRID)],
         [ViewMode.GENRE, 'inventory.wall.genres', view === ViewMode.GENRE, choose(ViewMode.GENRE)],
+        [ViewMode.SUBGENRE, 'inventory.wall.subgenres', view === ViewMode.SUBGENRE, choose(ViewMode.SUBGENRE)],
         [VALUE_VIEW, 'inventory.wall.value', false, onValue]
     ]
     return (
@@ -80,6 +88,19 @@ export const VALUE_VIEW = 'value'
 const mosaicOf = (items: InventoryItem[], genre: string): InventoryItem[] =>
     items.filter(item => (genre === NO_GENRE ? genreOfItem(item) === null : genreOfItem(item)?.genre.toLowerCase() === genre.toLowerCase())).slice(0, 4)
 
+/** One card of the row: a mosaic of four covers, the name and how many albums; pressed while its filter is on. */
+function MosaicCard({ id, attr, name, count, covers, on, onPress }: { id: string; attr: string; name: string; count: number; covers: InventoryItem[]; on: boolean; onPress: () => void }) {
+    return (
+        <button type="button" className="inv-genre-card" {...{ [attr]: id }} aria-pressed={on} onClick={onPress}>
+            <span className="inv-genre-card__mosaic" aria-hidden="true">
+                {[0, 1, 2, 3].map(index => (covers[index] ? <span key={index} className="inv-genre-card__cell">{coverOf(covers[index], 'inv-genre-card__cover')}</span> : <span key={index} className="inv-genre-card__cell" />))}
+            </span>
+            <span className="inv-genre-card__name">{name}</span>
+            <span className="inv-genre-card__count">{tPlural('inventory.count', count, { count })}</span>
+        </button>
+    )
+}
+
 /**
  * The view «Genres»: a row of cards that slides sideways, one per genre, each with a mosaic of four of its covers, the name and how many albums;
  * a tap on a card filters the wall under it to that genre, and a second tap shows them all again.
@@ -92,16 +113,22 @@ export function GenreCards({ state, controller }: { state: InventoryState; contr
         <div className="inv-genre-cards" role="group" aria-label={t('inventory.genre.label')}>
             {choices.map(({ genre, count }) => {
                 const on = wanted.includes(genre)
-                const covers = mosaicOf(state.albums, genre)
-                return (
-                    <button key={genre} type="button" className="inv-genre-card" data-genre-card={genre} aria-pressed={on} onClick={() => controller.handleFilterChange('genre', on ? ALL_GENRES : genre)}>
-                        <span className="inv-genre-card__mosaic" aria-hidden="true">
-                            {[0, 1, 2, 3].map(index => (covers[index] ? <span key={index} className="inv-genre-card__cell">{coverOf(covers[index], 'inv-genre-card__cover')}</span> : <span key={index} className="inv-genre-card__cell" />))}
-                        </span>
-                        <span className="inv-genre-card__name">{genreName(genre)}</span>
-                        <span className="inv-genre-card__count">{tPlural('inventory.count', count, { count })}</span>
-                    </button>
-                )
+                return <MosaicCard key={genre} id={genre} attr="data-genre-card" name={genreName(genre)} count={count} covers={mosaicOf(state.albums, genre)} on={on} onPress={() => controller.handleFilterChange('genre', on ? ALL_GENRES : genre)} />
+            })}
+        </div>
+    )
+}
+
+/** The view «Subgenres» (MJRP, 2026-12-20): the same row of cards, one per subgenre; a tap filters the wall to it, a second tap shows all. */
+export function SubgenreCards({ state, controller }: { state: InventoryState; controller: InventoryController }) {
+    const choices = state.genres?.subgenres ?? []
+    if (choices.length === 0) return null
+    const chosen = state.filters.subgenre ?? ALL_GENRES
+    return (
+        <div className="inv-genre-cards" role="group" aria-label={t('inventory.wall.subgenres')}>
+            {choices.map(({ key, subgenre, count }) => {
+                const on = chosen === key
+                return <MosaicCard key={key} id={key} attr="data-subgenre-card" name={subgenre} count={count} covers={state.albums.filter(item => subgenreKeyOf(item) === key).slice(0, 4)} on={on} onPress={() => controller.handleFilterChange('subgenre', on ? ALL_GENRES : key)} />
             })}
         </div>
     )

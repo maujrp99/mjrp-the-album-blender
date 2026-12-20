@@ -4,7 +4,7 @@
  */
 
 import { ALL_STATUSES, countByStatus, passesStatusFilter } from './inventoryStatus.js'
-import { ALL_GENRES, matchesGenre } from './inventoryGenre.js'
+import { ALL_GENRES, matchesGenre, matchesSubgenre } from './inventoryGenre.js'
 
 const ALL_FORMATS = 'all'
 
@@ -36,14 +36,14 @@ function matchesFormat(item, format) {
 }
 
 /**
- * The items that pass the four filters, in the order given.
+ * The items that pass the filters, in the order given.
  * @param {Array<Object>} items
- * @param {{ search?: string, format?: string, ownership?: string, genre?: string }} [filters]
+ * @param {{ search?: string, format?: string, ownership?: string, genre?: string, subgenre?: string }} [filters] - `subgenre`: the key of models/inventoryGenre.js `subgenreKeyOf`
  * @returns {Array<Object>} a new list
  */
-export function filterInventory(items, { search = '', format = ALL_FORMATS, ownership = ALL_STATUSES, genre = ALL_GENRES } = {}) {
+export function filterInventory(items, { search = '', format = ALL_FORMATS, ownership = ALL_STATUSES, genre = ALL_GENRES, subgenre = ALL_GENRES } = {}) {
     return items.filter(item =>
-        matchesSearch(item, search) && matchesFormat(item, format) && passesStatusFilter(item, ownership) && matchesGenre(item, genre))
+        matchesSearch(item, search) && matchesFormat(item, format) && passesStatusFilter(item, ownership) && matchesGenre(item, genre) && matchesSubgenre(item, subgenre))
 }
 
 /**
