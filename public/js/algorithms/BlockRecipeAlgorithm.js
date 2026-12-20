@@ -17,7 +17,7 @@ import { TopNAlgorithm } from './TopNAlgorithm.js'
 import { createRankingStrategy } from '../ranking/index.js'
 import { isOwnSource, ownStrategyOf } from '../models/ownSources.js'
 import { skipFor, takeFor } from '../models/recipeIngredients.js'
-import { RECIPE_GROUPINGS, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
+import { RECIPE_GROUPINGS, groupingOfNow, validateRecipeDefinition } from '@shared/content/recipeDefinition.js'
 
 /** The definition, checked; a refused one stops here (nothing of it is used). */
 function checked(definition) {
@@ -95,11 +95,15 @@ export class BlockRecipeAlgorithm extends TopNAlgorithm {
      * is not a grouping of a recipe made of blocks.
      */
     generate(albums, opts = {}) {
-        const groupingStrategy = RECIPE_GROUPINGS.includes(opts.groupingStrategy) ? opts.groupingStrategy : this.definition.grouping
+        // F115: a grouping that left the menu (asked, or saved in the definition) runs as it is now
+        const asked = groupingOfNow(opts.groupingStrategy)
+        const now = RECIPE_GROUPINGS.includes(asked.groupingStrategy) ? asked : groupingOfNow(this.definition.grouping)
+        const groupingStrategy = now.groupingStrategy
+        const spreadArtists = opts.spreadArtists ?? now.spreadArtists
         // a source chosen on the screen is ranked by its own strategy (the generation hands it; a direct call may not)
         const chosen = this.sourceOf(opts.rankingId) !== this.definition.source
         const rankingStrategy = opts.rankingStrategy || (chosen ? createRankingStrategy(opts.rankingId) : undefined)
-        return super.generate(albums, { ...opts, rankingStrategy, trackCount: this.takeOf(opts.trackCount), groupingStrategy })
+        return super.generate(albums, { ...opts, rankingStrategy, trackCount: this.takeOf(opts.trackCount), groupingStrategy, spreadArtists })
     }
 
     rankLabel(i, blocks) {

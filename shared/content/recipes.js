@@ -22,7 +22,7 @@
  * The earlier value of a save is NOT in the public document: the repository keeps it in the Painel's work area, which only the
  * administrator reads.
  */
-import { RECIPE_GROUPINGS, validateRecipeDefinition } from './recipeDefinition.js'
+import { LEGACY_GROUPINGS, RECIPE_GROUPINGS, validateRecipeDefinition } from './recipeDefinition.js'
 
 export const RECIPES_SCHEMA_VERSION = 1
 
@@ -41,7 +41,7 @@ const isInt = (value, min, max) => Number.isInteger(value) && value >= min && va
 export const STARTS = Object.freeze({
     trackCount: (value) => isInt(value, 1, 10),
     skip: (value) => isInt(value, 0, 10),
-    groupingStrategy: (value) => [...RECIPE_GROUPINGS, 'shuffle'].includes(value),
+    groupingStrategy: (value) => [...RECIPE_GROUPINGS, ...Object.keys(LEGACY_GROUPINGS), 'shuffle'].includes(value),
     outputMode: (value) => ['single', 'multiple', 'auto'].includes(value),
     duration: (value) => isInt(value, 30, 180) && value % 5 === 0,
     rankingType: (value) => ['spotify', 'bea', 'combined'].includes(value)

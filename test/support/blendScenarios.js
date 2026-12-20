@@ -92,7 +92,12 @@ export const SCENARIOS = [
     { name: 'each ingredient of a Top N recipe', world: { series: THREE }, run: async (h) => {
         await ready(h, 'top-n-user')
         for (const n of [1, 5, 10]) { h.focusOn(`.blend-track-count-btn[data-count="${n}"]`); await h.click(`.blend-track-count-btn[data-count="${n}"]`); h.snap(`Top ${n}`); h.note(`focus after Top ${n}`, h.focus()) }
-        for (const value of ['by_album', 'flat_ranked', 'artist_rank', 'ranked_interleave', 'shuffle']) { await h.click(`.blend-grouping-btn[data-grouping="${value}"]`); h.snap(value) }
+        // F115: «By Artist then By Rank» and «Balanced Interleave» left the menu; «By Ranking» has «Espalhar artistas» and «Faixas por bloco»
+        // (as many presses as before, in the place of the two groupings that left: each press draws the step anew)
+        for (const value of ['by_album', 'flat_ranked']) { await h.click(`.blend-grouping-btn[data-grouping="${value}"]`); h.snap(value) }
+        await h.click('.blend-spread-btn'); h.snap('flat_ranked spreading the artists')
+        await h.click('.blend-block-size-btn[data-block="5"]'); h.snap('flat_ranked in blocks of 5')
+        await h.click('.blend-grouping-btn[data-grouping="shuffle"]'); h.snap('shuffle')
         for (const value of ['single', 'multiple', 'auto']) { await h.click(`.blend-output-btn[data-output="${value}"]`); h.snap(`structure ${value}`) }
     } },
     { name: 'the ranking source of the balanced recipe', world: { series: THREE }, run: async (h) => {
@@ -127,7 +132,7 @@ export const SCENARIOS = [
         await ready(h, 'mjrp-balanced-cascade'); await h.click(GENERATE); await h.settle(); h.calls('asked')
     } },
     { name: 'an option hidden by the next recipe still goes to the generation', world: { series: THREE }, run: async (h) => {
-        await ready(h, 'top-n-popular'); await h.click('.blend-track-count-btn[data-count="7"]'); await h.click('.blend-grouping-btn[data-grouping="artist_rank"]'); await h.click('.blend-output-btn[data-output="single"]')
+        await ready(h, 'top-n-popular'); await h.click('.blend-track-count-btn[data-count="7"]'); await h.click('.blend-grouping-btn[data-grouping="flat_ranked"]'); await h.click('.blend-output-btn[data-output="single"]')
         await h.click(recipe('mjrp-balanced-cascade')); h.snap('balanced'); await season(h); await h.click(GENERATE); await h.settle(); h.calls('asked')
     } },
     { name: 'no album is ready', world: { series: THREE, generate: 'none' }, run: async (h) => {

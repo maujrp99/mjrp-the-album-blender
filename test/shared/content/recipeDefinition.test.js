@@ -7,14 +7,20 @@
 import { describe, it, expect } from 'vitest'
 import {
     RECIPE_DEFAULTS, RECIPE_GROUPINGS, RECIPE_SOURCES, RECIPE_DIRECTIONS, RECIPE_MINIMUMS,
-    validateRecipeDefinition
+    validateRecipeDefinition, groupingOfNow
 } from '../../../shared/content/recipeDefinition.js'
 
 describe('the blocks of a recipe and their defaults', () => {
     it('has the four sources, the two directions and the groupings of today but the shuffle', () => {
         expect(RECIPE_SOURCES).toEqual(['spotify', 'bea', 'combined', 'user'])
         expect(RECIPE_DIRECTIONS).toEqual(['top', 'bottom'])
-        expect(RECIPE_GROUPINGS).toEqual(['by_album', 'flat_ranked', 'artist_rank', 'ranked_interleave'])
+        // F115: «By Artist then By Rank» and «Balanced Interleave» left the menu; a definition saved with them is still read
+        expect(RECIPE_GROUPINGS).toEqual(['by_album', 'flat_ranked'])
+        expect(validateRecipeDefinition({ grouping: 'ranked_interleave' }).ok).toBe(true)
+        expect(validateRecipeDefinition({ grouping: 'artist_rank' }).ok).toBe(true)
+        expect(groupingOfNow('ranked_interleave')).toEqual({ groupingStrategy: 'flat_ranked', spreadArtists: true })
+        expect(groupingOfNow('artist_rank')).toEqual({ groupingStrategy: 'flat_ranked' })
+        expect(groupingOfNow('by_album')).toEqual({ groupingStrategy: 'by_album' })
         expect(RECIPE_GROUPINGS).not.toContain('shuffle')
     })
 

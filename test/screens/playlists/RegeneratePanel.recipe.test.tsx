@@ -18,7 +18,7 @@ import { generatedWithOf } from '../../../public/js/screens/playlists/text'
 describe('the «reconfigure» panel shows the recipe the playlists were generated with (UAT-200)', () => {
     const GENERATED = {
         algorithmId: 'top-n-user', rankingId: 'user', trackCount: 5, outputMode: 'multiple',
-        groupingStrategy: 'artist_rank', targetDuration: 45 * 60
+        groupingStrategy: 'flat_ranked', spreadArtists: true, blockSize: 3, targetDuration: 45 * 60
     }
     let root: Root
     let regenerate: ReturnType<typeof vi.fn>
@@ -53,9 +53,12 @@ describe('the «reconfigure» panel shows the recipe the playlists were generate
 
         expect(await getConfig()).toEqual({
             algorithmId: 'top-n-user', rankingId: 'balanced', trackCount: 5, outputMode: 'multiple',
-            groupingStrategy: 'artist_rank', targetDuration: 45 * 60
+            groupingStrategy: 'flat_ranked', spreadArtists: true, blockSize: 3, targetDuration: 45 * 60
         })
         expect(document.querySelector('.blend-track-count-btn[data-count="5"]')!.className).toContain('border-orange-400')
+        // F115: the seasonings of «By Ranking» come back with the playlists
+        expect(document.querySelector('.blend-spread-btn')!.getAttribute('aria-checked')).toBe('true')
+        expect(document.querySelector('.blend-block-size-btn[data-block="3"]')!.getAttribute('aria-pressed')).toBe('true')
     })
 
     it('opens the playlists passed through the generation service on the same recipe', async () => {
@@ -72,7 +75,7 @@ describe('the «reconfigure» panel shows the recipe the playlists were generate
 
         await redraw(GENERATED) // any change of the screen (a track removed, an album arriving) draws the panel again
 
-        expect(await getConfig()).toMatchObject({ algorithmId: 'top-n-user', trackCount: 8, outputMode: 'single', groupingStrategy: 'artist_rank' })
+        expect(await getConfig()).toMatchObject({ algorithmId: 'top-n-user', trackCount: 8, outputMode: 'single', groupingStrategy: 'flat_ranked', spreadArtists: true, blockSize: 3 })
     })
 
     it('keeps the ranking source and the duration chosen for the balanced recipe through a redraw', async () => {

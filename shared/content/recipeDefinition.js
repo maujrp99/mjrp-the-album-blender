@@ -31,14 +31,34 @@ export const ownSourceIdOf = (source) => (typeof source === 'string' && source.s
     ? source.slice(OWN_SOURCE_PREFIX.length)
     : null)
 export const RECIPE_DIRECTIONS = Object.freeze(['top', 'bottom'])
-export const RECIPE_GROUPINGS = Object.freeze(['by_album', 'flat_ranked', 'artist_rank', 'ranked_interleave'])
+/** The groupings a recipe is offered (F115: «By Artist then By Rank» and «Balanced Interleave» left the menu). */
+export const RECIPE_GROUPINGS = Object.freeze(['by_album', 'flat_ranked'])
+
+/**
+ * F115: the groupings that left the menu, still read where they were saved (a recipe of the CMS, a batch of playlists, a remembered choice),
+ * and what each one is now: «Balanced Interleave» is «By Ranking» with «spread the artists» on; «By Artist then By Rank» is «By Ranking»
+ * (in a series of one artist the two gave the same playlist).
+ */
+export const LEGACY_GROUPINGS = Object.freeze({
+    ranked_interleave: Object.freeze({ groupingStrategy: 'flat_ranked', spreadArtists: true }),
+    artist_rank: Object.freeze({ groupingStrategy: 'flat_ranked' })
+})
+
+/**
+ * A grouping as it is now: a grouping that left the menu becomes «By Ranking» (and «spread the artists» for the old interleave); any other
+ * value passes as it came.
+ * @param {string} [groupingStrategy]
+ * @returns {{ groupingStrategy?: string, spreadArtists?: boolean }}
+ */
+export const groupingOfNow = (groupingStrategy) => LEGACY_GROUPINGS[groupingStrategy] ?? { groupingStrategy }
 
 /** The least each number may be. There is no most (F102 REQ-04). */
 export const RECIPE_MINIMUMS = Object.freeze({ skip: 0, take: 1, minSeconds: 0, maxSeconds: 0 })
 
 export const RECIPE_DEFAULTS = Object.freeze({ source: 'spotify', direction: 'top', skip: 0, take: 3, minSeconds: 0, maxSeconds: 0, grouping: 'by_album' })
 
-const WORDS = Object.freeze({ source: RECIPE_SOURCES, direction: RECIPE_DIRECTIONS, grouping: RECIPE_GROUPINGS })
+// a definition saved with a grouping that left the menu is still read (F115): the engine runs it as `groupingOfNow` says
+const WORDS = Object.freeze({ source: RECIPE_SOURCES, direction: RECIPE_DIRECTIONS, grouping: [...RECIPE_GROUPINGS, ...Object.keys(LEGACY_GROUPINGS)] })
 
 export const REASON_NOT_A_MAP = 'not_a_map'
 export const REASON_UNKNOWN_BLOCK = 'unknown_block'

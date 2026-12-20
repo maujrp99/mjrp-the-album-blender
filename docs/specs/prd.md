@@ -153,6 +153,7 @@ serves:: [[ROADMAP#^OUT-02]] ^EP-02
 
 ![[S-74-grow-and-manage-the-blend-algorithms-from-the-cms]]
 ![[S-81-create-a-ranking-source-by-chatting-with-ai]]
+![[S-88-group-by-ranking-in-blocks-and-spread-the-artists]]
 
 
 

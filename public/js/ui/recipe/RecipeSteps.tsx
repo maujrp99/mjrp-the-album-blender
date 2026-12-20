@@ -6,7 +6,8 @@
  *                    select. What the recipe already decides is the row «Ingredientes já prontos:», one chip per answer; what the owner
  *                    turned on in the Painel is a control, in the order of the rule (source, skip, select).
  *   Seasonings       step 4, the optional adjustments: the row «Temperos já prontos:» (the length of the tracks, which only the blocks
- *                    change), the grouping, the playlist setup and the total duration.
+ *                    change), the grouping (F115: «By Ranking» with its two seasonings, «Espalhar artistas» and «Faixas por bloco»), the
+ *                    playlist setup and the total duration.
  *
  * The questions are the owner's own words (MJRP, 2026-11-30), from the dictionary (`ui.recipe.ask.*`). The words of THIS recipe live in the
  * controls, not in a line under the question (his «clutter, excesso de info»): the buttons are 1 to 10 on a recipe that reads from the
@@ -19,7 +20,8 @@
 import { useId, useState, type ReactNode } from 'react'
 import { Icon } from '../Icon'
 import { t } from '../../i18n/t.js'
-import { OUTPUT_MODES, RANKING_TYPES, TRACK_COUNTS, groupingsOf, showsDuration, skipRangeFor } from '../../models/recipeIngredients.js'
+import { OUTPUT_MODES, RANKING_TYPES, TRACK_COUNTS, blockSizesOf, groupingsOf, showsDuration, skipRangeFor } from '../../models/recipeIngredients.js'
+import { blockSizeFor, roundsOf } from '../../models/rankRounds.js'
 import { clockOfSeconds, lengthKindOf, priorityOf, saysKeyOf, wordsKeyOf } from '../../models/recipeWords.js'
 import { CHOSEN, Duration, PLAIN, Skip, WideOption, camel, type Choices, type Shown, type SkipRange } from './Ingredients'
 
@@ -194,14 +196,65 @@ export function BaseIngredients({ recipe, choices, onChange, recipeChosen = 0 }:
 
 /* ---------- step 4: the seasonings ---------- */
 
-function GroupingQuestion({ shown, chosen, onChoose }: { shown: Shown; chosen: string; onChoose: (value: string) => void }) {
+/** The grid of the groupings: one column on the phone, one per option from the tablet up (the classes are written whole for Tailwind). */
+const GROUPING_COLUMNS: Record<number, string> = { 1: 'md:grid-cols-1', 2: 'md:grid-cols-2', 3: 'md:grid-cols-3' }
+
+/** How many tracks of each album the recipe takes: the Top # chosen when it shows it, else its own take. */
+const takeOf = (recipe: RecipeOfSteps, choices: Choices): number => (recipe.shown.trackCount ? choices.trackCount : (recipe.definition?.take ?? choices.trackCount))
+
+/** The positions of each round in words: «1-3, depois 4-6, depois 7-10 de cada álbum» (four rounds at most, then «…»). */
+const MOST_ROUNDS = 4
+export function roundsSayOf(take: number, blockSize: number): string {
+    const rounds = roundsOf(take, blockSize).map(([first, last]) => (first === last ? `${first}` : `${first}–${last}`))
+    const shown = rounds.slice(0, MOST_ROUNDS).join(t('ui.recipe.grouping.block.then'))
+    return t('ui.recipe.grouping.block.says', { rounds: rounds.length > MOST_ROUNDS ? `${shown}${t('ui.recipe.grouping.block.then')}${t('ui.recipe.grouping.block.more')}` : shown })
+}
+
+/** F115: the two seasonings of «By Ranking», under it: «Espalhar artistas» (a switch) and «Faixas por bloco» (1 to the top). */
+function RankSeasonings({ take, choices, choose }: { take: number; choices: Choices; choose: (change: Partial<Choices>) => void }) {
+    const spread = Boolean(choices.spreadArtists)
+    const sizes = blockSizesOf(take)
+    const size = blockSizeFor(choices.blockSize, take)
+    const question = t('ui.recipe.grouping.block.question')
+    return (
+        <div className="blend-rank-seasonings mt-3 p-3 rounded-lg border border-white/10 bg-white/[0.03] space-y-4" data-rank-seasonings>
+            <button type="button" role="switch" aria-checked={spread} className={`blend-spread-btn w-full flex items-center gap-3 p-3 min-h-[44px] rounded-lg border text-left transition-all duration-200 ${spread ? CHOSEN : PLAIN}`} onClick={() => choose({ spreadArtists: !spread })}>
+                <Icon name="GitMerge" className={`w-4 h-4 flex-none ${spread ? 'text-orange-400' : 'text-muted'}`} />
+                <span className="flex-1 min-w-0">
+                    <span className={`block font-medium text-sm ${spread ? 'text-orange-400' : ''}`}>{t('ui.recipe.grouping.spread.label')}</span>
+                    <span className="block text-[10px] text-muted leading-tight">{t('ui.recipe.grouping.spread.description')}</span>
+                </span>
+                <span aria-hidden="true" className={`flex-none w-9 h-5 rounded-full p-0.5 transition-colors ${spread ? 'bg-orange-400' : 'bg-white/20'}`}>
+                    <span className={`block w-4 h-4 rounded-full bg-white transition-transform ${spread ? 'translate-x-4' : ''}`} />
+                </span>
+            </button>
+            {sizes.length ? (
+                <div data-block-size>
+                    <Ask icon="Layers" question={question} unit={t('ui.recipe.grouping.block.unit')} />
+                    <div className="grid grid-cols-5 gap-2" role="group" aria-label={`${question} ${t('ui.recipe.grouping.block.unit')}`}>
+                        {sizes.map(n => (
+                            <button key={n} type="button" className={`blend-block-size-btn ${OPTION} ${size === n ? 'border-orange-400 bg-orange-400/20 text-orange-400 ring-1 ring-orange-400' : PLAIN}`} data-block={n} aria-pressed={size === n} onClick={() => choose({ blockSize: n })}>
+                                <span className="font-semibold text-sm">{n}</span>
+                            </button>
+                        ))}
+                    </div>
+                    <p className="text-xs text-muted mt-2" data-block-says>{roundsSayOf(take, size)}</p>
+                </div>
+            ) : null}
+        </div>
+    )
+}
+
+function GroupingQuestion({ shown, take, choices, choose }: { shown: Shown; take: number; choices: Choices; choose: (change: Partial<Choices>) => void }) {
     const question = t('ui.recipe.ask.grouping')
+    const chosen = choices.groupingStrategy
+    const options = groupingsOf(shown)
     return (
         <div data-ingredient="groupingStrategy">
             <Ask icon="Layers" question={question} />
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3" role="group" aria-label={question}>
-                {groupingsOf(shown).map(({ value, icon }) => (
-                    <button key={value} type="button" className={`blend-grouping-btn p-3 rounded-lg border text-left transition-all duration-200 ${chosen === value ? CHOSEN : PLAIN}`} data-grouping={value} aria-pressed={chosen === value} onClick={() => onChoose(value)}>
+            <div className={`grid grid-cols-1 ${GROUPING_COLUMNS[options.length] ?? 'md:grid-cols-3'} gap-3`} role="group" aria-label={question}>
+                {options.map(({ value, icon }) => (
+                    <button key={value} type="button" className={`blend-grouping-btn p-3 rounded-lg border text-left transition-all duration-200 ${chosen === value ? CHOSEN : PLAIN}`} data-grouping={value} aria-pressed={chosen === value} onClick={() => choose({ groupingStrategy: value })}>
                         <div className="flex items-center gap-2 mb-1">
                             <div className={chosen === value ? 'text-orange-400' : 'text-muted'}><Icon name={icon} className="w-4 h-4" /></div>
                             <span className={`font-medium text-sm ${chosen === value ? 'text-orange-400' : ''}`}>{t(`ui.recipe.grouping.${camel(value)}.label`)}</span>
@@ -210,6 +263,7 @@ function GroupingQuestion({ shown, chosen, onChoose }: { shown: Shown; chosen: s
                     </button>
                 ))}
             </div>
+            {chosen === 'flat_ranked' ? <RankSeasonings take={take} choices={choices} choose={choose} /> : null}
             {shown.noShuffle ? <p className="text-xs text-muted mt-2" data-no-shuffle>{t('ui.recipe.grouping.noShuffle')}</p> : null}
         </div>
     )
@@ -239,7 +293,7 @@ export function Seasonings({ recipe, choices, onChange, recipeChosen = 0 }: Step
         <div key={`${recipeChosen}.${pressed}`} className="space-y-5">
             <Ready kind="seasonings" title={t('ui.recipe.ready.seasonings')} chips={[lengthChip(recipe)]} />
             {none ? <p className="text-[13px] text-[#a0a0a8]" data-no-seasonings>{t('ui.recipe.seasonings.none')}</p> : null}
-            {shown.groupingStrategy ? <GroupingQuestion shown={shown} chosen={choices.groupingStrategy} onChoose={(groupingStrategy) => choose({ groupingStrategy })} /> : null}
+            {shown.groupingStrategy ? <GroupingQuestion shown={shown} take={takeOf(recipe, choices)} choices={choices} choose={choose} /> : null}
             {shown.outputMode ? <SetupQuestion chosen={choices.outputMode} onChoose={(outputMode) => choose({ outputMode })} /> : null}
             {duration ? (
                 <div data-ingredient="duration">
