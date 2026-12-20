@@ -9414,3 +9414,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 12:18] decision — dispensa 6480ab8a1305 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 24 (Elevar no computador renumerado para F133 e Subgêneros no iPhone) na main. MJRP: «Bora mover»».
+
+## [2026-12-20 13:07] decision — dispensa 335c90e69c0b do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 25 (ícones no Valor, subgêneros no computador, ficha compacta) na main. MJRP: «Bora»».
