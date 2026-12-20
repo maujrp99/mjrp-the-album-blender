@@ -65,4 +65,23 @@ describe('SeriesGroups - folding a series', () => {
             expect(cardCount('two')).toBe(2)
         })
     }
+
+    it('F130: each header has «Blend this series» (the blender), which tells the screen the series', async () => {
+        const actions = { retry: vi.fn(), loadMore: vi.fn(), edit: vi.fn(), remove: vi.fn(), more: vi.fn(), fold: vi.fn(), blend: vi.fn() }
+        await draw({ actions })
+        const blend = group('two').querySelector<HTMLButtonElement>('[data-action="blend-series"]')!
+
+        expect(blend.getAttribute('aria-label')).toBe('Blend this series')
+        expect(blend.querySelector('svg path')!.getAttribute('d')).toContain('M8 14a2 2 0 0 0-1.963')
+        expect(group('two').querySelector('.series-actions button')).toBe(blend)
+        await act(async () => { blend.click() })
+
+        expect(actions.blend).toHaveBeenCalledWith('two')
+    })
+
+    it('F130: with no blend action there is no blender', async () => {
+        await draw()
+
+        expect(container.querySelector('[data-action="blend-series"]')).toBeNull()
+    })
 })

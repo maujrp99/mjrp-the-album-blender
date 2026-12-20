@@ -306,3 +306,47 @@
     cursor: default;
   }
 }
+
+/* F131: the bar under a box with its own scroll («Edit Series»: the albums of the series and the album cards of the picker) that the
+   person drags to make the box taller or shorter, by mouse, finger or keyboard (ui/ResizeHandle.tsx). */
+.resize-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 16px;
+  margin: 2px 0 6px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  border-radius: 6px;
+}
+
+[data-series-albums] + .resize-handle {
+  margin-top: -12px;
+  margin-bottom: 10px;
+}
+
+.resize-handle__bar {
+  width: 48px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: background 120ms, width 120ms;
+}
+
+.resize-handle:hover .resize-handle__bar,
+.resize-handle:active .resize-handle__bar {
+  width: 72px;
+  background: #f97316;
+}
+
+.resize-handle:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 1px;
+}
+
+@media (max-width: 899px) {
+  .resize-handle {
+    height: 28px;
+  }
+}

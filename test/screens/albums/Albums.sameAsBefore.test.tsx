@@ -112,6 +112,8 @@ export function canonFold(html: string | null): string | null {
     box.querySelectorAll('.series-fold-all, .fold-all, [data-action="fold-series"]').forEach(element => element.remove())
     // F114: the edit and the delete of a series are neutral icon buttons (Pencil, Trash2); the old ones were a grey and a red button
     box.querySelectorAll('.series-actions').forEach(actions => { actions.innerHTML = '' })
+    // F130 (MJRP, 2026-12-20): the sheet of a series on the phone begins with «Blend this series»; the hand-made sheet had no such row
+    box.querySelectorAll('.albums-sheet__list').forEach(list => { if (list.textContent?.trim() === 'Blend this series') list.remove() })
     // F114 (MJRP, 2026-12-19 21:18): the page of one series keeps the head of its series (name, count, edit, delete); the hand-made page
     // had only the albums: the head is taken out and the albums put back where they were
     box.querySelectorAll('[data-single-series]').forEach(group => {

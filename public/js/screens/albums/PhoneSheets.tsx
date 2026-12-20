@@ -52,6 +52,8 @@ function AlbumSheet({ album, close, onAction }: { album: Album; close: () => voi
 }
 
 export interface SeriesActions {
+    /** F130: blends the series (the Blend screen with it chosen, at the recipe). */
+    onBlend?: () => void
     onEdit: () => void
     onDelete: () => void
 }
@@ -60,6 +62,7 @@ function SeriesSheet({ albumCount, close, actions }: { albumCount: number; close
     return (
         <>
             {Number.isFinite(albumCount) ? <p className="albums-sheet__about">{tPlural('albums.sheet.albums', albumCount, { count: albumCount })}</p> : null}
+            {actions.onBlend ? <List><ActionRow icon="Blender" label={t('albums.sheet.blendSeries')} onPick={() => { close(); actions.onBlend?.() }} /></List> : null}
             <List><ActionRow icon="Edit" label={t('albums.sheet.editSeries')} onPick={() => { close(); actions.onEdit() }} /></List>
             <List><ActionRow icon="Trash" label={t('albums.sheet.deleteSeries')} danger onPick={() => { close(); actions.onDelete() }} /></List>
         </>

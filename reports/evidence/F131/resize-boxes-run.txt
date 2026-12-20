@@ -1,0 +1,15 @@
+PASS chromium-1280 · the window opens at the sizes of before (list 200 px, cards up to 320 px) with the two bars — {"albums":200,"grid":152,"albumsBar":true,"gridBar":true,"sideways":0}
+PASS chromium-1280 · dragging the bar of the list 220 px down makes the list 220 px taller — {"albums":420,"grid":152,"albumsBar":true,"gridBar":true,"sideways":0}
+PASS chromium-1280 · ↑ on the bar makes the list 40 px shorter — {"albums":380,"grid":152,"albumsBar":true,"gridBar":true,"sideways":0}
+PASS chromium-1280 · dragging the bar of the cards down makes their area taller (it is at least 160 px and holds what was dragged) — {"albums":380,"grid":412,"albumsBar":true,"gridBar":true,"sideways":0}
+PASS chromium-1280 · nothing spills sideways — 0
+PASS chromium-1280 · the window opens again at the sizes the person left — {"albums":380,"grid":412,"albumsBar":true,"gridBar":true,"sideways":0}
+PASS chromium-1280 · a double click on the bar takes the list back to its own size — {"albums":200,"grid":412,"albumsBar":true,"gridBar":true,"sideways":0}
+PASS chromium-1280 · nothing was written; no error of the page; Apple and Spotify never reached — 0 writes  aborted: 
+PASS chromium-390 · the phone: the album list flows in the sheet (no bar), the cards have their bar — {"albums":814,"grid":152,"albumsBar":false,"gridBar":true,"sideways":0}
+PASS chromium-390 · dragging the bar of the cards down makes their area taller (it is at least 160 px and holds what was dragged) — {"albums":814,"grid":412,"albumsBar":false,"gridBar":true,"sideways":0}
+PASS chromium-390 · nothing spills sideways — 0
+PASS chromium-390 · the window opens again at the sizes the person left — {"albums":814,"grid":412,"albumsBar":false,"gridBar":true,"sideways":0}
+PASS chromium-390 · nothing was written; no error of the page; Apple and Spotify never reached — 0 writes  aborted: 
+
+13 of 13 passed

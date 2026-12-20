@@ -85,4 +85,25 @@ describe('Blending Menu opened from a series (F63)', () => {
 
         expect(chosenCard()!.dataset.seriesId).toBe('s1')
     })
+
+    it('F130: opened from a series, the page goes to step 2, the recipe, once', async () => {
+        const scrollTo = vi.fn()
+        window.scrollTo = scrollTo as never
+        await open({ seriesId: 's2' })
+
+        expect(scrollTo).toHaveBeenCalledTimes(1)
+        expect(scrollTo.mock.calls[0][0]).toMatchObject({ behavior: 'smooth' })
+
+        await act(async () => { app.querySelector<HTMLElement>('.blend-series-card[data-series-id="s1"]')!.click(); await flush() })
+        expect(scrollTo).toHaveBeenCalledTimes(1)
+    })
+
+    it('F130: with no series in the address the page stays at the top', async () => {
+        const scrollTo = vi.fn()
+        window.scrollTo = scrollTo as never
+        await open({})
+
+        expect(scrollTo).not.toHaveBeenCalled()
+    })
 })
+

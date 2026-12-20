@@ -49,6 +49,7 @@ export const ui = {
     'ui.dialog.ok': 'OK',
     'ui.picker.artistPlaceholder': 'Enter artist name (e.g., Pink Floyd, T-Rex)',
     'ui.picker.artistLabel': 'Artist name',
+    'ui.picker.resize': 'Drag to make the albums area taller or shorter',
     'ui.picker.typeFirst': 'Type an artist name first.',
     'ui.picker.typeFirstAlbum': 'Type an album name first.',
     'ui.picker.albumPlaceholder': 'Enter album name (e.g., Blue, Abbey Road)',

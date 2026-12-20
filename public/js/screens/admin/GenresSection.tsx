@@ -186,6 +186,20 @@ function Outcome({ genres }: { genres: Genres }) {
     return shown
 }
 
+/** The map of the code got things after this map was published (F130's artists): said, with the way to bring them in. */
+function FromCode({ genres }: { genres: Genres }) {
+    const { count, added } = genres.fromCode
+    if (count === 0) return null
+    const parts = (['artists', 'names', 'subgenres', 'families', 'genres'] as const).filter((kind) => added[kind] > 0)
+        .map((kind) => tPlural(`admin.genres.fromCode.${kind}`, added[kind], { count: added[kind] }))
+    return (
+        <div className="ak-notice" role="status" data-genres-from-code={count}>
+            {t('admin.genres.fromCode.text', { what: parts.join(', ') })}
+            {' '}<button type="button" className="ak-btn sm pri" data-act="genres-from-code" onClick={genres.takeFromCode}>{t('admin.genres.fromCode.take')}</button>
+        </div>
+    )
+}
+
 function Bar({ genres }: { genres: Genres }) {
     const busy = genres.save.step === 'saving'
     const unsaved = genres.changed.length > 0
@@ -215,6 +229,7 @@ export function GenresSection({ genres, locale }: { genres: Genres; locale: 'pt'
                 {' '}<button type="button" className="cms-lnk" data-act="genres-to-code" onClick={genres.toCode}>{t('admin.genres.toCode')}</button>
             </p>
             <Outcome genres={genres} />
+            <FromCode genres={genres} />
             <Places genres={genres} place={place} onPlace={setPlace} locale={locale} />
             {place.kind === 'others' ? <OthersEditor genres={genres} />
                 : known && <SplitEditor key={place.id} genres={genres} id={place.id} onGone={() => setPlace(placesOf(genres.value)[0])} />}

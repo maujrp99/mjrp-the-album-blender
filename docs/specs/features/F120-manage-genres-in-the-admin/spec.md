@@ -28,10 +28,15 @@ planned_for: "[[ROADMAP#^REL-40]]"
 - [REQ-04] O Acervo lê o mapa publicado uma vez por visita, com prazo; sem ele, vale o do código · fixes S-93
   verified_by:: `test/services/content/publishedGenres.test.js`
 
+- [REQ-05] O Painel diz o que o mapa do código tem e o mapa aberto não tem, e traz para o mapa com um botão (só acrescenta) · fixes S-93 (MJRP, 2026-12-20 11:37 e 11:39: os artistas da F130 e da planilha devem aparecer no Painel)
+  verified_by:: `test/shared/content/genres.test.js`
+  verified_by:: `test/screens/admin/GenresSection.test.tsx`
+
 ## Decisões do agente [revisável]
 - Nomes e artistas um por linha (há nomes com vírgula: «folk, world, & country», «Tyler, the Creator»).
 - As famílias br-mpb, br-rock, br-soul e br-pop do Brasil não se removem: a regra do Brasil as usa pelo id.
 - Os ids de gêneros e famílias são do Painel, nunca digitados.
+- O Acervo usa só o mapa publicado: o que o código ganha depois entra pelo «Trazer para o mapa» do Painel (somar sozinho desfaria uma remoção feita no Painel).
 - O Acervo lê o mapa ao abrir (uma leitura por visita); quem nunca abre o Acervo não lê nada.
 
 ## Para o MJRP

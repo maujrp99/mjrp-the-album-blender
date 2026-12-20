@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest'
 import { GENRE_MAP } from '../../../shared/content/genreMap.js'
 import {
-    GENRES_ID, GENRES_SCHEMA_VERSION, buildGenresSave, changedParts, readGenresDocument, sameGenreMap, validateGenreMap
+    GENRES_ID, GENRES_SCHEMA_VERSION, buildGenresSave, changedParts, readGenresDocument, sameGenreMap, validateGenreMap, withCodeAdditions
 } from '../../../shared/content/genres.js'
 
 const copy = () => JSON.parse(JSON.stringify(GENRE_MAP))
@@ -58,5 +58,23 @@ describe('the map of genres (F120)', () => {
         const next = buildGenresSave(first.data, validateGenreMap(GENRE_MAP).value, GENRE_MAP)
         expect(next.data.rev).toBe(2)
         expect(changedParts(first.data.map, next.data.map)).toEqual(['others'])
+    })
+
+    it('a map published before the code got more artists gets them added, and nothing it has is removed or changed', () => {
+        const published = copy()
+        const blues = published.mapped[0].families[0].subgenres[0]
+        blues.artists = blues.artists.filter((artist) => artist !== 'The Black Keys')
+        blues.artists.push('Rory Gallagher')
+        published.others.pop()
+        const { map, added, count } = withCodeAdditions(published, GENRE_MAP)
+        expect(added).toEqual({ genres: 1, families: 0, subgenres: 0, names: 0, artists: 1 })
+        expect(count).toBe(2)
+        expect(map.mapped[0].families[0].subgenres[0].artists).toContain('The Black Keys')
+        expect(map.mapped[0].families[0].subgenres[0].artists).toContain('Rory Gallagher')
+        expect(validateGenreMap(map).ok).toBe(true)
+        // an artist the owner marked « *» (or not) is the same artist: nothing is added for it
+        const starred = copy(); starred.mapped[0].families[0].subgenres[0].artists[0] += ' *'
+        expect(withCodeAdditions(starred, GENRE_MAP).count).toBe(0)
+        expect(withCodeAdditions(GENRE_MAP, GENRE_MAP).count).toBe(0)
     })
 })

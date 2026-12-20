@@ -173,9 +173,11 @@ export function Albums({ controller, bridge, route }: Props) {
         void runAlbumAction({ controller, openAlbumSheet: sheets.openAlbum, openRank: windows.openRank }, action, album.id, groupSeriesId)
     }, [controller, sheets.openAlbum, windows.openRank])
 
+    // F130: «Misturar esta série» goes to the Blend screen with the series chosen; the screen opens at the recipe
+    const blendSeries = (seriesId: string) => navigate(`/blend?seriesId=${encodeURIComponent(seriesId)}`)
     const openSeriesSheet = (seriesId: string, albumCount: number) => {
         const series = albumSeriesStore.getById(seriesId)
-        sheets.openSeries(decodeEntities(series?.name) || undefined, albumCount, { onEdit: () => windows.openEdit(seriesId), onDelete: () => { void windows.openDelete(seriesId) } })
+        sheets.openSeries(decodeEntities(series?.name) || undefined, albumCount, { onBlend: () => blendSeries(seriesId), onEdit: () => windows.openEdit(seriesId), onDelete: () => { void windows.openDelete(seriesId) } })
     }
 
     const onMore = useCallback(() => controller.handleShowMore(), [controller])
@@ -237,6 +239,7 @@ export function Albums({ controller, bridge, route }: Props) {
                             edit: (seriesId) => windows.openEdit(seriesId),
                             remove: (seriesId) => { void windows.openDelete(seriesId) },
                             more: openSeriesSheet,
+                            blend: blendSeries,
                             fold: folding.toggle
                         }}
                     />

@@ -9,6 +9,28 @@
 
 
 
+## [2026-12-20 11:42] decision — F120: o Painel traz para o mapa os artistas que o código ganhou depois da publicação
+Branch: claude/project-thread-1qfxsg
+
+- MJRP (11:37): os artistas do PR 19 (F130) não aparecem no Painel › Gêneros; (11:39) todos os artistas da planilha deveriam aparecer.
+- Causa: o mapa publicado em `published/genres` (rev 2, 11:35) é uma cópia do mapa do código de antes da F130; o publicado passa por cima do código, no Painel e no Acervo. A planilha atualizada foi lida: o mapa do código já tem todos os artistas dela.
+- Correção: o Painel compara o mapa aberto com o do código e diz o que o código tem a mais («15 artistas»), com «Trazer para o mapa»; só acrescenta, nunca tira. Depois é «Publicar». Prova: 12 de 12 no Chromium sobre a cópia do documento de produção (`reports/evidence/F120/from-code-run.txt`).
+- [revisável] decidido pelo agente: o Acervo continua usando só o mapa publicado (somar o código sozinho desfaria uma remoção feita no Painel).
+
+## [2026-12-20 11:32] decision — F130: misturar uma série direto da cabeça dela, indo à receita
+Branch: claude/project-thread-yrp00e
+- Pedido do MJRP (11:24), com a captura da página de todas as séries: um botão com o liquidificador do Lucide em cada série, que já mistura e vai direto à escolha da receita. Via rápida.
+- O Lucide já tem o «blender»: entrou como ícone `Blender`. Primeiro ícone da cabeça de cada série; no celular, primeira linha do «⋯». A Mistura aberta com `?seriesId=` desce até a receita, uma vez.
+- Decidido pelo agente, revisável: o botão «Misture seus álbuns» do topo também cai na receita quando leva uma série (mesmo endereço); o foco não vai para um cartão de receita (não recebem foco hoje).
+- Prova no Chromium 10 de 10 (`reports/evidence/F130/blend-series-run.txt`).
+
+## [2026-12-20 11:28] decision — F131: aumentar as áreas do «Editar série» arrastando uma barra
+Branch: claude/project-thread-5nh4j1
+- Pedido do MJRP (11:20, com o print): aumentar o espaço para ordenar e para ver os álbuns do artista, «arrastando o canto». Via rápida.
+- Decidido pelo agente, revisável: uma barra embaixo de cada área (mouse, dedo e teclado) no lugar do canto nativo, que o iPhone não tem; o tamanho fica guardado no navegador; no celular a lista já ocupa a folha inteira, então só a área do seletor tem barra.
+- Prova no Chromium 13 de 13 (`reports/evidence/F131/resize-boxes-run.txt`).
+- Numeração: F129 e F130 já estão na main (nome da playlist, mapa de Rock) e F130 também em dois ramos abertos; fica F131.
+
 ## [2026-12-20 11:15] decision — F129: o nome da playlist diz o bloco, «By Rank (group by N)»
 Branch: claude/project-thread-c29pld
 

@@ -595,7 +595,8 @@ export const SCENARIOS = [
         name: 'the sheet of a series', phone: true, run: async (h) => {
             await h.click(`${group('s1')} .series-more`)
             h.snap('Edit and Delete', '.sheet')
-            await h.click('.sheet .albums-sheet__row')
+            // F130: «Blend this series» came first; Edit is the list before the last one, on the old sheet and on the new
+            await h.click('.sheet .albums-sheet__list:nth-last-child(2) .albums-sheet__row')
             h.note('Edit')
             await h.click(`${group('s3')} .series-more`)
             await h.click('.sheet .albums-sheet__row--danger')

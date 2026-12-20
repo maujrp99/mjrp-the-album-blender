@@ -5,8 +5,8 @@
  * «Publicar» checks the whole map first (shared/content/genres.js): a map that does not pass is not sent, and the Painel says where.
  * A save that finds another one made in between does not overwrite it: the Painel takes what is live now and says so.
  */
-import { useCallback, useEffect, useState } from 'react'
-import { changedParts, validateGenreMap } from '@shared/content/genres.js'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { changedParts, validateGenreMap, withCodeAdditions } from '@shared/content/genres.js'
 import { codeGenreMap, type GenresRead, type GenresStore } from './genresStore'
 import type { GenreMap } from './genresModel'
 import { failedState } from './usePanel'
@@ -33,6 +33,10 @@ export interface Genres {
     discard: () => void
     /** Puts the map of the code in the editor (published only with «Publicar»). */
     toCode: () => void
+    /** What the map of the code has and the one in the editor does not (F130 put artists in the code after a map was published). */
+    fromCode: { count: number; added: Record<'genres' | 'families' | 'subgenres' | 'names' | 'artists', number> }
+    /** Adds to the editor what only the code has (nothing removed nor changed; published only with «Publicar»). */
+    takeFromCode: () => void
     /** Checks and saves what changed; true when it is live. */
     publish: () => Promise<boolean>
     reread: () => void
@@ -88,12 +92,15 @@ export function useGenres(deps: GenresDeps): Genres {
     }
 
     const edit = (next: GenreMap) => { setValue(next); if (save.step !== 'saving') setSave({ step: 'idle' }) }
+    const merged = useMemo(() => withCodeAdditions(value, codeGenreMap()), [value])
     return {
         phase, source, value, saved, save,
         changed: changedParts(saved, value) as string[],
         edit,
         discard: () => { setValue(saved); setSave({ step: 'idle' }) },
         toCode: () => edit(codeGenreMap()),
+        fromCode: { count: merged.count, added: merged.added },
+        takeFromCode: () => edit(merged.map as GenreMap),
         publish,
         reread: read,
     }
