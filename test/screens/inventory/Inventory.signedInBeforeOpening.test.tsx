@@ -51,8 +51,9 @@ describe('a person who signed in before the inventory screen was opened', () => 
         const { view } = inventoryParts()
         await act(async () => { await view.render({}); view.mount({}) })
         await act(async () => { for (let i = 0; i < 4; i++) await tick() })
-        expect(document.querySelectorAll('.inv-row')).toHaveLength(1)
-        expect(document.querySelector('.inv-row__title')!.textContent).toBe('Fragile')
+        // the wall of covers since F128: the album is there, named on its cover
+        expect(document.querySelectorAll('.inv-wall__item')).toHaveLength(1)
+        expect(document.querySelector('.inv-wall__name')!.textContent).toBe('Fragile')
         await act(async () => { view.destroy() })
     })
 

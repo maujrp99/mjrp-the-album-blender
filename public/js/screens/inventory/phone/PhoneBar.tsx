@@ -4,6 +4,7 @@
  * top bar. The search is the same field as the computer's (screens/inventory/Filters.tsx `useSearchField`).
  */
 import { t } from '../../../i18n/t.js'
+import type { ReactNode } from 'react'
 import { Icon } from '../../../ui/Icon'
 import { choiceOf } from '../../../models/inventorySort.js'
 import { jumpsByLetter } from '../../../models/inventoryJump.js'
@@ -35,7 +36,8 @@ function Progress({ state, controller }: { state: InventoryState; controller: In
 
 /** «Filters» with how many are on: the format and the order, when they are not what the screen opens in. */
 function FiltersButton({ state, onPress }: { state: InventoryState; onPress: () => void }) {
-    const on = (state.filters.format !== 'all' ? 1 : 0) + (choiceOf(state.sorting) !== DEFAULT_SORT ? 1 : 0)
+    // F128: the status is chosen in this sheet too, so it counts
+    const on = (state.filters.format !== 'all' ? 1 : 0) + (choiceOf(state.sorting) !== DEFAULT_SORT ? 1 : 0) + (state.filters.ownership && state.filters.ownership !== 'all' ? 1 : 0)
     return (
         <button type="button" className="inv-bar__button" data-phone-action="filters" data-on={String(on)} aria-label={on ? t('inventory.phone.filtersOn', { on }) : t('inventory.phone.filters')} onClick={onPress}>
             <svg className="inv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
@@ -44,7 +46,7 @@ function FiltersButton({ state, onPress }: { state: InventoryState; onPress: () 
     )
 }
 
-export function PhoneBar({ state, controller, actions }: { state: InventoryState; controller: InventoryController; actions: BarActions }) {
+export function PhoneBar({ state, controller, actions, views }: { state: InventoryState; controller: InventoryController; actions: BarActions; views?: ReactNode }) {
     const search = useSearchField(controller, state.filters.search || '')
     const byLetter = jumpsByLetter(choiceOf(state.sorting)) as boolean
     return (
@@ -58,6 +60,8 @@ export function PhoneBar({ state, controller, actions }: { state: InventoryState
                 <FiltersButton state={state} onPress={actions.onFilters} />
                 <button type="button" className="inv-bar__button" data-phone-action="actions" aria-label={t('inventory.phone.collectionActions')} onClick={actions.onActions}><MoreIcon /></button>
             </div>
+            {/* F128: «Covers · Genres · Value» stay under the search while the wall scrolls */}
+            {views}
             <Progress state={state} controller={controller} />
         </div>
     )

@@ -124,7 +124,8 @@ describe('the screen speaks the language of the site', () => {
         const sheet = document.querySelector('.sheet')!
         expect(sheet.querySelector('.sheet__title')!.textContent).toBe('Filtros e ordem')
         expect(sheet.querySelector('.sheet__close')!.getAttribute('aria-label')).toBe('Fechar')
-        expect(sheet.textContent).toContain('Galeria')
+        expect(sheet.textContent).toContain('Capas') // the gallery is the wall of covers since F128
+        expect(sheet.textContent).toContain('Situação')
         expect(sheet.querySelector('[data-role="filters-done"]')!.textContent).toBe('Mostrar 5 álbuns')
         await screen.destroy()
     })

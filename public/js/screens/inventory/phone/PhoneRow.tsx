@@ -1,6 +1,6 @@
 /**
  * The inventory on the phone (F83 wave 6a; the port of views/renderers/InventoryPhoneRow.js and InventoryPhoneTile.js, F76 TASK-07 and F89): one
- * compact row per album, or one card of the gallery of covers, with the same pieces and the same actions. Styles: public/css/mobile/inventory.css.
+ * compact row per album, or (since F128) one cover of the wall: PhoneCover at the end. Styles: public/css/mobile/inventory.css.
  *
  *   [cover 64]  Title, up to two lines               ≈ $12.40
  *               Artist                               Discogs
@@ -18,7 +18,7 @@ import { Icon } from '../../../ui/Icon'
 import { popularityValue, ratingValue } from '../../../models/albumAverages.js'
 import { statusOf } from '../../../models/inventoryStatus.js'
 import { noValueText, statusLabel } from '../../../i18n/inventoryTexts.js'
-import { NOT_KNOWN, STATUS_MARK, formatOf, originOf } from '../../../models/inventoryCard.js'
+import { NOT_KNOWN, STATUS_MARK, originOf } from '../../../models/inventoryCard.js'
 import { amountText } from '../money'
 import type { Averages, InventoryItem, ItemValue, Money } from '../types'
 import { PickMark, usePickPlace } from '../SeriesPick'
@@ -68,12 +68,12 @@ export interface PhoneActions {
     onMore: (id: string) => void
 }
 
-const coverOf = (item: InventoryItem, className: string) => (
+export const coverOf = (item: InventoryItem, className: string) => (
     <CoverImage src={item.albumData?.coverUrl || item.coverUrl || null} alt="" loading="lazy" decoding="async" className={className} />
 )
 
-const titleOf = (item: InventoryItem) => item.title || t('inventory.phone.unknownTitle')
-const artistOf = (item: InventoryItem) => item.artist || t('inventory.phone.unknownArtist')
+export const titleOf = (item: InventoryItem) => item.title || t('inventory.phone.unknownTitle')
+export const artistOf = (item: InventoryItem) => item.artist || t('inventory.phone.unknownArtist')
 
 /** One row of the phone. */
 export function PhoneRow({ item, value, money, actions }: { item: InventoryItem; value: ItemValue | undefined; money: Money; actions: PhoneActions }) {
@@ -105,33 +105,26 @@ export function PhoneRow({ item, value, money, actions }: { item: InventoryItem;
     )
 }
 
-/** One card of the gallery: the cover, the title and the artist, the value with the format and where it comes from, the averages when it has them, the status and «⋯». */
-export function PhoneTile({ item, value, money, actions }: { item: InventoryItem; value: ItemValue | undefined; money: Money; actions: PhoneActions }) {
+/**
+ * One cover of the wall (F128, «Transformar»): the cover edge to edge, the mark of its status in a corner (✓ owned, ♥ wishlist, an empty ring
+ * not owned) and, while «Build series» picks, its place. A tap opens the sheet of the album (its status, edit, value, where to buy, remove); while
+ * picking, a tap picks it. The title and the artist are read by a screen reader and shown on the cover only when it has no picture.
+ */
+export function PhoneCover({ item, actions }: { item: InventoryItem; actions: PhoneActions }) {
     const id = item.id
     const title = titleOf(item)
     const artist = artistOf(item)
     const status = statusOf(item)
-    const known = value || NOT_KNOWN
-    const amount = amountText(known as ItemValue, money)
     const pick = usePickPlace(id)
-    const origin = `${formatOf(item)} · ${originText(known)}`
+    const press = () => { if (pick.on) actions.onView(id); else actions.onMore(id) }
     return (
-        <li className={`inv-tile${pick.place ? ' is-picked' : ''}`} data-album-id={id} data-status={status} data-picked={pick.on ? String(pick.place > 0) : undefined}>
-            <button type="button" className="inv-tile__open" data-action="view-modal" data-id={id} aria-pressed={pick.on ? pick.place > 0 : undefined} aria-label={pick.on ? t('inventory.pick.toggle', { title, artist }) : t('inventory.phone.open', { title, artist })} onClick={() => actions.onView(id)} />
+        <li className={`inv-wall__item${pick.place ? ' is-picked' : ''}`} data-album-id={id} data-status={status} data-picked={pick.on ? String(pick.place > 0) : undefined}>
+            <button type="button" className="inv-wall__open" data-action="wall-open" data-id={id} aria-haspopup={pick.on ? undefined : 'dialog'} aria-pressed={pick.on ? pick.place > 0 : undefined}
+                aria-label={pick.on ? t('inventory.pick.toggle', { title, artist }) : t('inventory.wall.open', { title, artist, status: statusLabel(status) })} onClick={press} />
+            <span className="inv-wall__name" aria-hidden="true">{title}</span>
+            {coverOf(item, 'inv-wall__cover')}
+            <span className={`inv-wall__mark inv-wall__mark--${status}`} aria-hidden="true">{(STATUS_MARK as Record<string, string>)[status]?.trim() || ''}</span>
             <PickMark place={pick.place} className="inv-pick-mark" />
-            {coverOf(item, 'inv-tile__cover')}
-            <div className="inv-tile__text"><span className="inv-tile__title">{title}</span><span className="inv-tile__artist">{artist}</span></div>
-            <div className="inv-tile__value" data-role="value" data-origin={known.origin || 'none'}>
-                <strong className="inv-tile__amount" data-role="amount">{amount}</strong>
-                <span className="inv-tile__origin" title={origin}>{origin}</span>
-            </div>
-            {hasScores(item.averages) ? <div className="inv-tile__scores" data-role="averages"><Scores averages={item.averages} /></div> : null}
-            <div className="inv-tile__bar">
-                <button type="button" className="inv-tile__status" data-phone-action="status" data-album-id={id} data-status={status} aria-haspopup="dialog" aria-label={t('inventory.phone.statusLabel', { status: statusLabel(status) })} onClick={() => actions.onStatus(id)}>
-                    <span className="inv-tile__pill"><span className="inv-tile__pill-text">{statusText(status)}</span><Chevron className="inv-tile__chevron" /></span>
-                </button>
-                <button type="button" className="inv-tile__more" data-phone-action="more" data-album-id={id} aria-haspopup="dialog" aria-label={t('inventory.phone.actionsFor', { title })} onClick={() => actions.onMore(id)}><MoreIcon /></button>
-            </div>
         </li>
     )
 }

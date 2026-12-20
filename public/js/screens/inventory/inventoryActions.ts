@@ -3,7 +3,7 @@
  * of the actions of the collection, and the two windows (the album window with its value section, and the window to edit an item: ./inventoryWindows).
  * Each window is asked for by `import()` when pressed, as the hand-made screen did: none is in the first download of the screen.
  */
-import { t } from '../../i18n/t.js'
+import { t, tPlural } from '../../i18n/t.js'
 import { dialogService, type ConfirmOptions } from '../../ui/dialogs/dialogs'
 import toast from '../../stores/toasts.js'
 import type { InventoryBridge } from './InventoryBridge'
@@ -60,4 +60,46 @@ export async function viewItem(controller: InventoryController, bridge: Inventor
             onForget: () => controller.handleForgetGenres(albumId)
         }
     })
+}
+
+/** The words a code of the table is said with (F127): the statuses, the formats, where a genre or a value came from. */
+function exportWords(kind: string, code: string): string {
+    const keys: Record<string, Record<string, string>> = {
+        status: { owned: 'inventory.status.owned', 'not-owned': 'inventory.status.notOwned', wishlist: 'inventory.status.wishlist' },
+        format: { cd: 'inventory.format.cd', vinyl: 'inventory.format.vinyl', digital: 'inventory.format.digital' },
+        genreSource: { first: 'inventory.export.source.first', second: 'inventory.export.source.second', you: 'inventory.export.source.you', wikipedia: 'inventory.export.source.wikipedia' },
+        valueOrigin: { yours: 'inventory.export.origin.yours', suggestion: 'inventory.export.origin.suggestion', lowest_for_sale: 'inventory.export.origin.lowestForSale' }
+    }
+    const key = keys[kind]?.[code]
+    return key ? t(key) : code
+}
+
+/**
+ * «Download spreadsheet» and «Download CSV» (F127, S-95): every album of the inventory, the filters aside, in a file made on the page. The table
+ * and the spreadsheet writer are asked for by `import()` when pressed: none is in the first download of the screen.
+ */
+export async function downloadInventory(controller: InventoryController, format: 'xlsx' | 'csv'): Promise<void> {
+    const items = controller.state.albums
+    if (items.length === 0) { toast.info(t('inventory.export.empty')); return }
+    try {
+        const [{ exportTable, toCsv, exportFileName, EXPORT_COLUMNS }, { downloadFile }] = await Promise.all([import('../../models/inventoryExport.js'), import('../../utils/downloadFile.js')])
+        const known = controller.state.value
+        const table = exportTable(items, {
+            valueOf: (item: object) => known?.values?.get((item as InventoryItem).id) ?? null,
+            money: known?.money ?? null,
+            words: exportWords
+        })
+        const titles = (EXPORT_COLUMNS as readonly string[]).map(code => t(`inventory.export.column.${code}`))
+        const name = exportFileName(t('inventory.export.file'), format)
+        if (format === 'csv') {
+            downloadFile(name, toCsv(titles, table.rows), 'text/csv;charset=utf-8')
+        } else {
+            const { xlsxFile, XLSX_TYPE } = await import('../../utils/xlsxFile.js')
+            downloadFile(name, xlsxFile(t('inventory.export.sheet'), titles, table.rows), XLSX_TYPE)
+        }
+        toast.success(tPlural('inventory.export.done', items.length, { count: items.length }))
+    } catch (error) {
+        console.error('[inventory] the download failed', error)
+        toast.error(t('inventory.export.failed'))
+    }
 }

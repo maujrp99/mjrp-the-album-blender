@@ -37,7 +37,8 @@ const text = (node) => node.textContent.replace(/\s+/g, ' ').trim()
 const rows = () => [...document.querySelectorAll('.inv-row')]
 const sheet = () => document.querySelector('.sheet:not(.sheet--closing)')
 
-const open = (items, phone = true) => openInventory(items, { phone })
+// the rows of the phone: since F128 the wall of covers is what a person who never chose sees, so these tests choose the list
+const open = (items, phone = true) => openInventory(items, { phone, choice: phone ? 'list' : null })
 
 describe('the inventory on the phone (F76, TASK-07)', () => {
     let view
@@ -164,7 +165,7 @@ describe('the inventory on the phone (F76, TASK-07)', () => {
     it('the actions of the collection are in «⋯» of the screen, each with what it does in words', async () => {
         view = await open(many(2))
         await press(document.querySelector('[data-phone-action="actions"]'))
-        expect([...sheet().querySelectorAll('button.inv-collection-action')].map(button => button.id)).toEqual(['buildSeriesBtn', 'addSeriesAlbumsBtn', 'updateRatingsBtn']) // «Build series» first (F110)
+        expect([...sheet().querySelectorAll('button.inv-collection-action')].map(button => button.id)).toEqual(['buildSeriesBtn', 'addSeriesAlbumsBtn', 'updateRatingsBtn', 'downloadXlsxBtn', 'downloadCsvBtn']) // «Build series» first (F110), the downloads last (F127)
         expect(text(sheet())).toContain('Reads the BestEverAlbums rating and the Spotify popularity of every album')
     })
 

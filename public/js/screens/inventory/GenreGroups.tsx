@@ -173,7 +173,8 @@ export function GenreRun({ state, controller }: { state: InventoryState; control
     }
     return (
         <div className="genre-run flex items-center gap-3 text-sm text-gray-300 py-2" data-role="genre-run">
-            {waiting > 0 ? <span data-role="genre-waiting">{tPlural('inventory.genres.waiting', waiting, { count: waiting })}</span> : null}
+            {/* the albums with no genre ask for attention: the warning icon (MJRP's rule, F128) */}
+            {waiting > 0 ? <span data-role="genre-waiting" className="inv-note inv-note--warn"><Icon name="AlertTriangle" className="inv-note__icon" />{tPlural('inventory.genres.waiting', waiting, { count: waiting })}</span> : null}
             <button type="button" className="btn btn-secondary btn-sm inline-flex items-center gap-2" data-action="read-genres" onClick={() => { void controller.handleReadGenres() }}>
                 <Icon name="RefreshCw" className="w-4 h-4" />
                 <span>{t('inventory.genres.sync')}</span>

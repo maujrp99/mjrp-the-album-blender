@@ -9,6 +9,18 @@
 
 
 
+## [2026-12-20 09:25] decision — F128: o Acervo no celular vira a parede de capas («Transformar»)
+Branch: claude/project-thread-ublpwm
+- Escolha do MJRP (08:50): «Vamos de transformar!». Parede de capas quatro por linha, topo de uma linha, vistas «Capas · Gêneros · Valor»; totais, moeda, avisos e downloads na vista «Valor»; a ficha do álbum muda a situação; a situação vira grupo de «Filtros»; ícones ℹ/⚠ nas notas e avisos. O computador não muda.
+- Decidido pelo agente, revisável: a capa sem valor nem nome visível; a lista continua para quem a escolhe; os cenários de paridade F83 da galeria e de «Sobre os valores» acima da lista saem da comparação (`REPLACED_BY_F128`).
+- Prova no Chromium 10 de 10 (`reports/evidence/F128/wall-run.txt`): 20 capas inteiras na primeira tela a 390 × 844. Suíte inteira: 7.064 passando.
+
+## [2026-12-20 09:05] decision — F127: baixar o acervo em Excel ou CSV, e o protótipo do Acervo no celular
+Branch: claude/project-thread-ublpwm
+- Pedido do MJRP (08:29, 08:32): exportar o acervo para xlsx/CSV e um protótipo no comparador (consolidar, elevar, transformar) para a tela do Acervo no iPhone, onde o topo ocupava a tela inteira. Regra dele para o site todo: texto informativo leva ícone de informação (ℹ) ou de atenção (⚠).
+- Comparador: https://claude.ai/artifact/4JW4fBUFGjQSDPVQFhLxcd. 08:50: o MJRP escolheu «Transformar» (vem como F128).
+- F127 pela via rápida: dois botões no menu de ações, todos os álbuns, 22 colunas, .xlsx escrito sem biblioteca e CSV no jeito português. Prova no Chromium 10 de 10 (`reports/evidence/F127/download-run.txt`).
+
 ## [2026-12-20 02:22] decision — F126: a série de um gênero leva todos os álbuns, o subgênero recolhe e a sincronização continua
 
 **Contexto.** O MJRP (02:07): criar uma série por subgênero não adiciona todos os álbuns, «parece que tá havendo algum limitador»; e os subgêneros deveriam recolher. A causa: a regra da F111 levava só os álbuns que a pessoa tem. Às 02:15 ele pediu que «Sincronizar gêneros» continue de onde parou, em vez de recomeçar do zero a cada clique.
