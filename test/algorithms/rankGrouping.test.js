@@ -53,6 +53,21 @@ describe('«By Ranking» in blocks (faixas por bloco)', () => {
     })
 })
 
+describe('the name of the playlist says the block (F129, S-98)', () => {
+    const titleOf = (config, algorithmId = 'top-n-popular') => playlistGenerationService.generate([A, B], { algorithmId, outputMode: 'single', groupingStrategy: 'flat_ranked', ...config }).playlists[0].title
+
+    it('«By Rank» in blocks of 3 says «(group by 3)»', () => {
+        expect(titleOf({ trackCount: 10, blockSize: 3 })).toBe('SPFY Top 10 By Rank (group by 3)')
+    })
+
+    it('a block of 1, «By Album» and a block past the top say nothing more; a block is said as it is held (to the top, to 10)', () => {
+        expect(titleOf({ trackCount: 10, blockSize: 1 })).toBe('SPFY Top 10 By Rank')
+        expect(titleOf({ trackCount: 10 })).toBe('SPFY Top 10 By Rank')
+        expect(titleOf({ trackCount: 10, blockSize: 3, groupingStrategy: 'by_album' })).toBe('SPFY Top 10 By Album')
+        expect(titleOf({ trackCount: 4, blockSize: 9 })).toBe('SPFY Top 4 By Rank (group by 4)')
+    })
+})
+
 describe('«Espalhar artistas»', () => {
     const A2 = album('C', 'Artist one')
 

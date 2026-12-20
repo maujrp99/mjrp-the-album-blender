@@ -9,6 +9,15 @@
 
 
 
+## [2026-12-20 11:15] decision — F129: o nome da playlist diz o bloco, «By Rank (group by N)»
+Branch: claude/project-thread-c29pld
+
+- MJRP (11:05), com print de «Álbum Completo By Rank»: «acho importante diferencia entre pararentesi Álbum Completo By Rank (group by N). ou (top N) o que acha?». Via rápida.
+- O agente recomendou «(group by N)»: «(top N)» se confunde com o Top da receita («Top 10 By Rank (top 3)»). Ele escolheu «(group by N)» no cartão (11:09).
+- `TopNAlgorithm` guarda o bloco efetivo (depois do teto) e `getGroupingSuffix` diz « (group by N)» quando N > 1; vale para toda receita, porque todos os nomes passam por ali.
+- Numeração: F123 e S-94 não aparecem em ramo nenhum, mas podem estar reservados; usei F129 e S-98, depois do maior em uso.
+- De passagem: o ajuste do teste do seletor de língua (espera o idioma, não um flush de 25 ms) que ficou fora do trem da F118.
+
 ## [2026-12-20 09:25] decision — F128: o Acervo no celular vira a parede de capas («Transformar»)
 Branch: claude/project-thread-ublpwm
 - Escolha do MJRP (08:50): «Vamos de transformar!». Parede de capas quatro por linha, topo de uma linha, vistas «Capas · Gêneros · Valor»; totais, moeda, avisos e downloads na vista «Valor»; a ficha do álbum muda a situação; a situação vira grupo de «Filtros»; ícones ℹ/⚠ nas notas e avisos. O computador não muda.
