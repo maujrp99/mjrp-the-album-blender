@@ -29,9 +29,13 @@ async function show(options: PropsOptions = {}) {
     const act = open.act
     const click = (selector: string) => act(() => { (app.querySelector(selector) as HTMLElement).click() })
     const text = (selector: string) => app.querySelector(selector)?.textContent ?? ''
-    /** Waits for the answer on its way (the first rule also loads the interpreter, late). */
+    /**
+     * Waits for the answer on its way (the first rule also loads the interpreter, late). The wait ends when the screen is no longer busy, or after
+     * 5 s: a budget of 50 turns of 5 ms (250 ms) ran out on a loaded CI runner before the first import of the interpreter came back.
+     */
     const settled = async () => {
-        for (let turn = 0; turn < 50 && app.querySelector('[data-source-screen]')?.getAttribute('data-busy') === 'true'; turn += 1) await act(async () => { await new Promise((done) => setTimeout(done, 5)) })
+        const until = Date.now() + 5000
+        while (Date.now() < until && app.querySelector('[data-source-screen]')?.getAttribute('data-busy') === 'true') await act(async () => { await new Promise((done) => setTimeout(done, 5)) })
     }
     const say = async (message: string) => {
         await act(() => { type(app.querySelector('#src-say') as HTMLTextAreaElement, message) })
