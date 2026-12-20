@@ -5,6 +5,12 @@
 
 
 
+
+## [2026-12-19 21:16] step — o teto de peso da F115 vai para o merge
+Branch: claude/f115-search-an-album-by-its-name
+
+- `scripts/bundle-budget.json` volta a ser o da main (com a F110), para o merge não conflitar; o integrador mede no Mac o ramo de integração com as duas e põe os tetos pela regra (medido + 150), como o MJRP decidiu às 20:51 («segue»).
+
 ## [2026-12-19 21:05] decision — a busca por álbum vira F115 (e a story S-88) e passa à via rápida
 Branch: claude/f115-search-an-album-by-its-name
 
