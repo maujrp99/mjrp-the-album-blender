@@ -8,7 +8,7 @@
  * full notice (the box has a new `key`: the focus on a card goes back to the page, the covers are asked again), a card whose value moved is swapped
  * alone, and the search field is the one thing that is kept.
  */
-import { useEffect, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 import { showDiscogsNotice } from '../../stores/discogsNotice.js'
 import { SourceState } from '../../models/inventoryValue.js'
 import { navigate } from '../../react-bridge/navigation'
@@ -22,11 +22,12 @@ import { useFolding } from '../../ui/folding'
 import { Header } from './Header'
 import { useFeaturePieces } from '../../react-bridge/useFeaturePieces'
 import type { DiscogsPieces } from '../../features/discogs/pieces'
-import { PhoneTotals, Totals } from './Totals'
+import { Totals } from './Totals'
 import { editItem, removeItem, viewItem } from './inventoryActions'
 import type { InventoryBridge } from './InventoryBridge'
 import type { ItemActions } from './ItemCard'
 import { PhoneBar } from './phone/PhoneBar'
+import { PhoneHero, PhoneValuePanel, PhoneViews } from './phone/PhoneTop'
 import { PhoneList } from './phone/PhoneList'
 import type { PhoneActions } from './phone/PhoneRow'
 import { usePhoneSheets } from './phone/Sheets'
@@ -55,6 +56,8 @@ export function Inventory({ controller, bridge }: Props) {
     const discogs = useFeaturePieces<DiscogsPieces>('discogsValues')
     // F114: the computer's sections (one per status) fold one by one or all at once from the bar; kept here, above the box drawn anew
     const folding = useFolding(sectionsOnScreen(state, phone))
+    // F128: the phone's third view, «Value», is this visit's only (the wall and the genres are the kept views)
+    const [valueView, setValueView] = useState(false)
 
     // the app says it uses the Discogs API while the Discogs values are on (the footer of the shell reads this small store); never while drawing
     useEffect(() => { showDiscogsNotice(sourceOn) }, [sourceOn])
@@ -74,15 +77,22 @@ export function Inventory({ controller, bridge }: Props) {
         return (
             <>
             <PickContext.Provider value={pick}>
-            <div className={`inventory-view inventory-view--phone${pick.on ? ' is-picking' : ''}`}>
+            <div className={`inventory-view inventory-view--phone inventory-view--wall${pick.on ? ' is-picking' : ''}`}>
+                {/* F128 («Transformar»): one line above the wall; the totals, the currency and the notices live in the view «Value» */}
                 <header className="view-header inv-phone-header">
-                    <Header state={state} controller={controller} />
-                    <PhoneTotals key={bridge.valuesKey()} known={state.value} controller={controller} onAbout={sheets.openValues} />
-                    <div id="inventoryNotices">{discogs ? <discogs.PhoneNotices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null}</div>
+                    <PhoneHero state={state} onValue={() => { setValueView(true) }} />
                 </header>
-                <PhoneBar state={state} controller={controller} actions={{ onJump: sheets.openJump, onFilters: sheets.openFilters, onActions: sheets.openActions }} />
-                <GenreRun state={state} controller={controller} />
-                <div id="inventory-grid-container" key={bridge.gridKey()}><PhoneList state={state} bridge={bridge} controller={controller} actions={rows} /></div>
+                <PhoneBar state={state} controller={controller} actions={{ onJump: sheets.openJump, onFilters: sheets.openFilters, onActions: sheets.openActions }}
+                    views={<PhoneViews state={state} controller={controller} value={valueView} onValue={setValueView} />} />
+                {valueView
+                    ? <PhoneValuePanel state={state} controller={controller} onAbout={sheets.openValues} valuesKey={bridge.valuesKey()}
+                        notices={discogs ? <discogs.PhoneNotices key={bridge.valuesKey()} known={state.value} controller={controller} /> : null} />
+                    : (
+                        <>
+                            <GenreRun state={state} controller={controller} />
+                            <div id="inventory-grid-container" key={bridge.gridKey()}><PhoneList state={state} bridge={bridge} controller={controller} actions={rows} /></div>
+                        </>
+                    )}
                 {/* keyed with the box of the list (its own prefix: siblings never share a key): the hand-made screen rebuilt the notice on every draw; a notice that stays mounted under a box that is remounted is the anchor of Chromium's scroll anchoring, and «Show 50 more» throws the page to the end of the new chunk */}
                 {sourceOn && discogs ? <discogs.ScreenNotice key={`notice.${bridge.gridKey()}`} /> : null}
             </div>

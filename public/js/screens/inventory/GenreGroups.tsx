@@ -10,6 +10,7 @@
  */
 import { useId, useState, type ReactNode } from 'react'
 import { t, tPlural } from '../../i18n/t.js'
+import { Icon } from '../../ui/Icon'
 import { ALL_GENRES, NO_GENRE, wantedGenres } from '../../models/inventoryGenre.js'
 import { groupByGenre, seriesItemsOfSection } from '../../models/inventoryGroups.js'
 import { totalText } from '../../models/inventoryCard.js'
@@ -115,7 +116,8 @@ export function GenreRun({ state, controller }: { state: InventoryState; control
     }
     return (
         <div className="genre-run flex items-center gap-3 text-sm text-gray-300 py-2" data-role="genre-run">
-            {waiting > 0 ? <span data-role="genre-waiting">{tPlural('inventory.genres.waiting', waiting, { count: waiting })}</span> : null}
+            {/* the albums with no genre ask for attention: the warning icon (MJRP's rule, F128) */}
+            {waiting > 0 ? <span data-role="genre-waiting" className="inv-note inv-note--warn"><Icon name="AlertTriangle" className="inv-note__icon" />{tPlural('inventory.genres.waiting', waiting, { count: waiting })}</span> : null}
             <button type="button" className="btn btn-secondary btn-sm" data-action="read-genres" onClick={() => { void controller.handleReadGenres() }}>
                 {waiting > 0 ? t('inventory.genres.readNow') : t('inventory.genres.read')}
             </button>

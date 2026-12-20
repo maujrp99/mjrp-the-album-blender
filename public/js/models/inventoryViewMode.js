@@ -3,8 +3,8 @@
  *
  * The computer draws a grid of cards or a list and keeps the person's choice in
  * `mjrp_inventory_view_mode`; with no choice it draws the grid. The phone keeps the SAME choice
- * (the albums screen does the same with `albumsViewMode`), but a person who never chose sees the
- * list, which is what the phone had before the gallery existed. Pure: values in, a value out.
+ * (the albums screen does the same with `albumsViewMode`); since F128 («Transformar») a person who
+ * never chose sees the wall of covers, as the computer sees its grid (before, the list). Pure.
  */
 
 import { GENRE_VIEW, VIEW_STORAGE_KEY } from './inventoryViewKey.js'
@@ -21,9 +21,9 @@ export const isViewMode = (value) => value === ViewMode.GRID || value === ViewMo
 /**
  * The view the phone draws.
  * @param {{ viewMode?: string, viewChosen?: boolean }} [state] - `viewChosen`: the person chose one
- * @returns {string} ViewMode.GRID or ViewMode.GENRE only for someone who chose it; otherwise ViewMode.LIST
+ * @returns {string} ViewMode.LIST or ViewMode.GENRE only for someone who chose it; otherwise ViewMode.GRID (the wall, F128)
  */
 export function viewForPhone(state) {
     const chosen = state?.viewChosen === true ? state.viewMode : null
-    return chosen === ViewMode.GRID || chosen === ViewMode.GENRE ? chosen : ViewMode.LIST
+    return chosen === ViewMode.LIST || chosen === ViewMode.GENRE ? chosen : ViewMode.GRID
 }

@@ -219,6 +219,7 @@ serves:: [[ROADMAP#^OUT-03]] ^EP-07
 ![[S-84-build-a-series-from-albums-of-my-inventory]]
 ![[S-85-group-my-inventory-by-genre]]
 ![[S-96-download-my-inventory-as-a-spreadsheet]]
+![[S-97-see-my-collection-first-on-the-phone]]
 
 
 

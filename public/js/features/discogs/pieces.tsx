@@ -9,6 +9,7 @@
  */
 import type { ReactNode } from 'react'
 import { t } from '../../i18n/t.js'
+import { Icon } from '../../ui/Icon'
 import { DISCOGS_CREDIT, SourceState, readOnText } from './readValue.js'
 import { discogsHint, lowestPricesNote, readingNotice, waitingNotice } from './runTexts.js'
 import { kindWordOf } from '../../models/inventoryCard.js'
@@ -81,11 +82,12 @@ function Notices({ known, controller }: { known: ValueView; controller: Inventor
 /** One notice of the phone: one line and its button (the seller settings are in the sheet). */
 function PhoneNotices({ known, controller }: { known: ValueView; controller: InventoryController }) {
     if (known.source !== SourceState.ON) return null
-    const row = (id: string, text: NoticeText, action: string, onPress: () => void) => (
-        <div id={id} className="inv-notice" role="status"><span className="inv-notice__text">{text.strong}</span><button type="button" className="inv-notice__action" data-notice-action={action} onClick={onPress}>{text.action}</button></div>
+    // the reading informs (info icon); the values that wait ask for attention (warning icon): the MJRP's rule, F128
+    const row = (id: string, text: NoticeText, action: string, onPress: () => void, warn = false) => (
+        <div id={id} className={`inv-notice inv-notice--${warn ? 'warn' : 'info'}`} role="status"><Icon name={warn ? 'AlertTriangle' : 'Info'} className="inv-notice__icon" /><span className="inv-notice__text">{text.strong}</span><button type="button" className="inv-notice__action" data-notice-action={action} onClick={onPress}>{text.action}</button></div>
     )
     if (known.run.busy) return row('valuesReadingNotice', readingNotice(known.run.count as { done: number; total: number }), 'stop-values', () => controller.handleStopValues())
-    return known.waiting > 0 ? row('valuesWaitingNotice', waitingNotice(known.waiting), 'read-values', () => { void controller.handleUpdateValues({ onlyNeverRead: true }) }) : null
+    return known.waiting > 0 ? row('valuesWaitingNotice', waitingNotice(known.waiting), 'read-values', () => { void controller.handleUpdateValues({ onlyNeverRead: true }) }, true) : null
 }
 
 /** Under the totals of the computer: where the data comes from, and that each value links to its edition. */
@@ -100,7 +102,7 @@ function TotalsCredit({ known, className }: { known: ValueView; className: strin
 
 /** The credit at the foot of the totals of the phone. */
 function PhoneTotalsCredit() {
-    return <a className="inv-values__credit" data-role="discogs-credit" href={SITE} target="_blank" rel="noopener">{DISCOGS_CREDIT}</a>
+    return <a className="inv-values__credit" data-role="discogs-credit" href={SITE} target="_blank" rel="noopener"><Icon name="Info" className="inv-note__icon" />{DISCOGS_CREDIT}</a>
 }
 
 /** "Discogs", linked to the page of the edition the value is of. */

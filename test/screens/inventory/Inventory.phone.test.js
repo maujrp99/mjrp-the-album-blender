@@ -37,7 +37,8 @@ const text = (node) => node.textContent.replace(/\s+/g, ' ').trim()
 const rows = () => [...document.querySelectorAll('.inv-row')]
 const sheet = () => document.querySelector('.sheet:not(.sheet--closing)')
 
-const open = (items, phone = true) => openInventory(items, { phone })
+// the rows of the phone: since F128 the wall of covers is what a person who never chose sees, so these tests choose the list
+const open = (items, phone = true) => openInventory(items, { phone, choice: phone ? 'list' : null })
 
 describe('the inventory on the phone (F76, TASK-07)', () => {
     let view

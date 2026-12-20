@@ -20,6 +20,16 @@ vi.mock('../../../public/js/services/OptimizedAlbumLoader.js', async () => (awai
 vi.mock('../../../public/js/stores/toasts.js', async () => (await import('../../support/inventoryStandIns.js')).toastModule)
 vi.mock('../../../public/js/ui/dialogs/dialogs', async () => (await import('../../support/inventoryStandIns.js')).dialogModule)
 vi.mock('../../../public/js/ui/inventoryItem/inventoryWindows', async () => (await import('../../support/inventoryStandIns.js')).windowsModule)
+// F128: the phone opens on the wall of covers for someone who never chose; these scenarios were written when it opened on the list, so here it
+// still does (Inventory.wall.phone.test.js and test/models/inventoryViewMode.test.js prove the new default)
+vi.mock('../../../public/js/models/inventoryViewMode.js', async (original) => {
+    const real = await original<typeof import('../../../public/js/models/inventoryViewMode.js')>()
+    const viewForPhone = (state?: { viewMode?: string, viewChosen?: boolean }) => {
+        const chosen = state?.viewChosen === true ? state.viewMode : null
+        return chosen === 'grid' || chosen === 'genre' ? chosen : 'list'
+    }
+    return { ...real, viewForPhone }
+})
 
 import { act } from 'react'
 import { inventoryParts } from '../../../public/js/screens/inventory/index'
@@ -87,7 +97,7 @@ export async function play(scenario: Scenario, raw = false): Promise<Record<stri
     await h.settle()
     await scenario.run(h)
     if (document.getElementById('app')) await session.leave()
-    return raw ? snaps : Object.fromEntries(Object.entries(snaps).map(([label, page]) => [label, withoutF127(withoutF111(withoutF110(page)))]))
+    return raw ? snaps : Object.fromEntries(Object.entries(snaps).map(([label, page]) => [label, withoutF127(withoutF111(withoutF110(withoutF128(page))))]))
 }
 
 /**
@@ -124,6 +134,28 @@ export function withoutF127(page: string | null): string | null {
 }
 
 /**
+ * THE DECIDED DIFFERENCE of F128 on the phone («Transformar», chosen by the MJRP on 2026-12-20 08:50): the top of the phone is one line (the title,
+ * the count, what the owned albums are worth) and the views «Covers · Genres · Value»; the totals, the currency and the notices of the values
+ * moved to the view «Value» (test/screens/inventory/Inventory.wall.phone.test.js proves them); a text that informs carries the info icon and one
+ * that asks for attention the warning icon; the sheet of an album changes the status; the filters sheet has the status; the gallery is the wall.
+ * Both pages are put without the top of the phone, the icons, the new status row and group; every other part of the page is compared as before.
+ */
+export function withoutF128(page: string | null): string | null {
+    if (page === null) return page
+    const svg = '<svg[^>]*class="inv-(?:note|notice)__icon"[^>]*(?:/>|>.*?</svg>)'
+    return page
+        .replace(/(<header[^>]*class="(?:view-header inv-phone-header|inv-phone-header view-header)"[^>]*>).*?(<\/header>)/g, '$1$2')
+        .replace(/<div[^>]*class="inv-views"[^>]*>.*?<\/div>/g, '')
+        .replace(new RegExp(svg, 'g'), '')
+        .replace(/class="(?:inv-sheet__note inv-note inv-note--info|inv-note inv-note--info inv-sheet__note)"/g, 'class="inv-sheet__note"')
+        .replace(/class="inv-notice inv-notice--(?:warn|info)"/g, 'class="inv-notice"')
+        .replace(/<button[^>]*class="inv-action"[^>]*>(?:<svg[^>]*(?:\/>|>.*?<\/svg>))?<span>Status: [^<]*<\/span><\/button>/g, '')
+        .replace(/<div class="inv-sheet__group"><p class="inv-sheet__heading">Status<\/p><div[^>]*aria-label="Status"[^>]*>.*?<\/div><\/div>/g, '')
+        .replace(/<span>Covers<\/span>/g, '<span>Gallery</span>')
+        .replace(/ inventory-view--wall/g, '')
+}
+
+/**
  * THE DECIDED DIFFERENCE of F114 on the computer (MJRP, 2026-12-19 19:02), besides the bar (test/support/filterBar.ts): the counts of the
  * header are one segmented control «All · Owned · Not Owned · Wishlist»; the albums come in one section per status (Owned, Wishlist,
  * Not Owned: the order of the sort inside each), each with a header that folds it; the bin of a card or a row is neutral. Both pages are put
@@ -141,6 +173,8 @@ export function canonPair(now: string | null, then: string | null): [string | nu
     a.innerHTML = canonBar(a.innerHTML)!
     const b = open(then)
     b.innerHTML = canonBar(b.innerHTML)!
+    // F128: the top of the phone is the decided difference (withoutF128): emptied on both pages
+    for (const box of [a, b]) box.querySelectorAll('.inventory-view--phone > header.inv-phone-header').forEach(header => { header.innerHTML = '' })
     const statusOf = new Map<string, string>()
     a.querySelectorAll<HTMLElement>('[data-status-section]').forEach(section => {
         section.querySelectorAll<HTMLElement>('[data-album-id]').forEach(item => statusOf.set(item.dataset.albumId!, section.dataset.statusSection!))
@@ -164,6 +198,20 @@ export function canonPair(now: string | null, then: string | null): [string | nu
     return [a.innerHTML, b.innerHTML]
 }
 
+/**
+ * F128 took away what some phone scenarios were written for: the gallery of cards is the wall of covers (a cover has no value, no status
+ * pill and no ⋯: a tap opens the sheet of the album), and «About the values» lives in the view «Value», no longer above the list. Those
+ * scenarios, or the steps of them taken after the gallery is chosen, cannot be compared to the old screen; test/screens/inventory/
+ * Inventory.wall.phone.test.js proves what replaced them (the wall, its ghosts, the sheet from a cover, «Open album», «About the values»).
+ */
+const REPLACED_BY_F128: Record<string, 'all' | string[]> = {
+    'the gallery, chosen': 'all',
+    'the album window opened from a row and from a tile': 'all',
+    'the values sheet: About the values, and Why?': 'all',
+    'loading: the ghosts of the list and of the gallery': ['the ghost tiles'],
+    'the filters sheet: view, format and order, applied at once; scrolling to the top when closed': ['gallery chosen', 'format and order chosen, the count in the footer', 'closed']
+}
+
 describe('the inventory screen in React draws what the hand-made one drew', () => {
     afterEach(() => {
         document.body.innerHTML = ''
@@ -178,11 +226,17 @@ describe('the inventory screen in React draws what the hand-made one drew', () =
 
     for (const scenario of SCENARIOS.filter(s => !process.env.F83_ONLY || s.name === process.env.F83_ONLY)) {
         const key = keyOf(scenario)
+        const replaced = REPLACED_BY_F128[scenario.name]
+        if (replaced === 'all') {
+            it.skip(`${key} (the gallery of cards and the totals above the list were replaced by F128: Inventory.wall.phone.test.js)`, () => {})
+            continue
+        }
         it(key, async () => {
             const snaps = await play(scenario)
             if (process.env.F83_DUMP) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/${key.replace(/\W+/g, '_')}.json`, JSON.stringify(snaps))
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
+                if (replaced?.includes(label)) continue
                 if (label.startsWith('focus · ') && sameFocus(page, captured[key][label])) continue
                 const [now, then] = canonPair(page, captured[key][label])
                 if (process.env.F83_DUMP && now !== then) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/canon.json`, JSON.stringify({ label, now, then }))
@@ -203,15 +257,16 @@ describe('what F110 added is the only thing taken out (F110)', () => {
         const scenario = SCENARIOS.find(s => s.name === 'grid, values off, three statuses')!
         const page = (await play(scenario, true))['the cards']!
         expect(page.match(/id="buildSeriesBtn"/g)).toHaveLength(1)
-        const [now, then] = canonPair(withoutF127(withoutF111(withoutF110(page))), captured[keyOf(scenario)]['the cards'])
+        const [now, then] = canonPair(withoutF127(withoutF111(withoutF110(withoutF128(page)))), captured[keyOf(scenario)]['the cards'])
         expect(now).toBe(then)
     })
 
     it('the phone draws «Build series» first in the sheet of actions, with its words', async () => {
         const scenario = SCENARIOS.find(s => s.name.startsWith('the actions sheet'))!
         const page = (await play(scenario, true))['the sheet']!
-        expect(page).toMatch(/id="buildSeriesBtn"[^>]*>.*Build series<\/span><\/button><p class="inv-sheet__note">Pick albums of your inventory/)
-        expect(withoutF127(withoutF111(withoutF110(page)))).toBe(captured[keyOf(scenario)]['the sheet'])
+        expect(page).toMatch(/id="buildSeriesBtn"[^>]*>.*Build series<\/span><\/button><p class="[^"]*inv-sheet__note[^"]*"><svg[^>]*\/>Pick albums of your inventory/)
+        const [now, then] = canonPair(withoutF127(withoutF111(withoutF110(withoutF128(page)))), captured[keyOf(scenario)]['the sheet'])
+        expect(now).toBe(then)
     })
 })
 
@@ -226,8 +281,8 @@ describe('what F111 added is the only thing taken out (F111)', () => {
         const scenario = SCENARIOS.find(s => s.name === 'grid, values off, three statuses')!
         const page = (await play(scenario, true))['the cards']!
         expect(page.match(/id="toggleGenreView"/g)).toHaveLength(1)
-        expect(page).toMatch(/data-role="genre-run"[^>]*><span[^>]*>5 albums have no genre yet\.<\/span>/)
-        const [now, then] = canonPair(withoutF127(withoutF111(withoutF110(page))), captured[keyOf(scenario)]['the cards'])
+        expect(page).toMatch(/data-role="genre-run"[^>]*><span[^>]*><svg[^>]*\/>5 albums have no genre yet\.<\/span>/) // with the warning icon (F128)
+        const [now, then] = canonPair(withoutF127(withoutF111(withoutF110(withoutF128(page)))), captured[keyOf(scenario)]['the cards'])
         expect(now).toBe(then)
     })
 
@@ -236,7 +291,8 @@ describe('what F111 added is the only thing taken out (F111)', () => {
         const page = (await play(scenario, true))['the sheet']!
         expect(page).toMatch(/data-view="genre"[^>]*>.*?<span>By genre<\/span>/)
         expect(page).toContain('<p class="inv-sheet__heading">Genre</p>')
-        expect(withoutF127(withoutF111(withoutF110(page)))).toBe(captured[keyOf(scenario)]['the sheet'])
+        const [now, then] = canonPair(withoutF127(withoutF111(withoutF110(withoutF128(page)))), captured[keyOf(scenario)]['the sheet'])
+        expect(now).toBe(then)
     })
 })
 

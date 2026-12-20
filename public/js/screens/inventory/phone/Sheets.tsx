@@ -47,7 +47,8 @@ const FORMATS = ['all', 'cd', 'vinyl', 'digital']
 const VIEWS: Array<[string, string, string]> = [[ViewMode.GRID, 'gallery', 'Grid'], [ViewMode.LIST, 'list', 'List'], [ViewMode.GENRE, 'genre', 'Layers']]
 
 const Heading = ({ children }: { children: ReactNode }) => <p className="inv-sheet__heading">{children}</p>
-const Note = ({ children }: { children: ReactNode }) => <p className="inv-sheet__note">{children}</p>
+/** A text that informs: with the info icon (MJRP's rule for the whole site, F128). */
+const Note = ({ children }: { children: ReactNode }) => <p className="inv-sheet__note inv-note inv-note--info"><Icon name="Info" className="inv-note__icon" />{children}</p>
 const Group = ({ children }: { children: ReactNode }) => <div className="inv-sheet__group">{children}</div>
 
 /** A choice of a list: a row of 48 px, the chosen one with a check and `aria-pressed`. */
@@ -98,7 +99,7 @@ function ValueGroup({ item, value, money }: { item: InventoryItem; value: ItemVa
     )
 }
 
-function ItemSheet({ item, known, close, controller, bridge }: { item: InventoryItem; known: { value: ItemValue; money: Money }; close: () => void; controller: InventoryController; bridge: InventoryBridge }) {
+function ItemSheet({ item, known, close, controller, bridge, onStatus }: { item: InventoryItem; known: { value: ItemValue; money: Money }; close: () => void; controller: InventoryController; bridge: InventoryBridge; onStatus: () => void }) {
     const links = buyLinksOf(item, featureBuyStores()) as Array<{ id: string; name: string; url: string }>
     const pick = (act: () => void) => () => { close(); act() }
     return (
@@ -107,6 +108,8 @@ function ItemSheet({ item, known, close, controller, bridge }: { item: Inventory
             <Group>
                 <ActionRow icon="Disc" label={t('inventory.sheet.item.open')} onPick={pick(() => { void viewItem(controller, bridge, item.id) })} />
                 <ActionRow icon="Edit" label={t('inventory.card.edit')} onPick={pick(() => { void editItem(controller, item.id) })} />
+                {/* F128: the wall has no status pill, so the sheet of the album changes it */}
+                <ActionRow icon="Check" label={t('inventory.sheet.item.status', { status: statusText(statusOf(item)) })} onPick={pick(onStatus)} />
             </Group>
             <ValueGroup item={item} value={known.value} money={known.money} />
             <Group>
@@ -148,6 +151,15 @@ function FiltersBody({ controller }: { controller: InventoryController }) {
                         <button key={mode} type="button" className="inv-segment inv-segment--view" aria-pressed={view === mode} data-view={mode} onClick={choose(() => controller.handleViewModeChange(mode))}>
                             <Icon name={icon} className="inv-segment__icon" /><span>{t(`inventory.sheet.filters.${label}`)}</span>
                         </button>
+                    ))}
+                </div>
+            </Group>
+            {/* F128: the status left the top of the phone for this sheet */}
+            <Group>
+                <Heading>{t('inventory.sheet.filters.status')}</Heading>
+                <div className="inv-segments" role="group" aria-label={t('inventory.sheet.filters.status')}>
+                    {['all', ...STATUS_ORDER].map(code => (
+                        <button key={code} type="button" className="inv-segment" aria-pressed={(state.filters.ownership || 'all') === code} data-ownership={code} onClick={choose(() => controller.handleFilterChange('ownership', code))}>{code === 'all' ? t('inventory.status.all') : statusLabel(code)}</button>
                     ))}
                 </div>
             </Group>
@@ -257,6 +269,11 @@ function ValuesBody({ details }: { details: ReturnType<typeof detailsOf> }) {
     )
 }
 
+/** What the values are, as the sheet says it: the view «Value» of the wall draws it in place (F128). */
+export function ValuesDetails({ known }: { known: ValueView }) {
+    return <ValuesBody details={detailsOf(known)} />
+}
+
 // ---------------------------------------------------------------------------------------------- the six sheets
 
 /** The sheets and the layer React draws them in (put it in the screen). */
@@ -264,19 +281,20 @@ export function usePhoneSheets(controller: InventoryController, bridge: Inventor
     const sheet = useSheetWindow()
     const closeLabel = t('inventory.sheet.close')
     const found = (albumId: string) => controller.state.albums.find(item => item.id === albumId) ?? null
+    const openStatus = (albumId: string) => {
+        const item = found(albumId)
+        if (item) sheet.show({ id: 'inventoryStatusSheet', title: t('inventory.sheet.status.title'), closeLabel, focusFirst: false, render: (close) => <StatusSheet item={item} close={close} onChoose={(status) => { void controller.handleStatusChange(albumId, status) }} /> })
+    }
     return {
         layer: sheet.layer,
         /** The status of one album, from its row: a sheet with the three (two taps in all). */
-        openStatus: (albumId: string) => {
-            const item = found(albumId)
-            if (item) sheet.show({ id: 'inventoryStatusSheet', title: t('inventory.sheet.status.title'), closeLabel, focusFirst: false, render: (close) => <StatusSheet item={item} close={close} onChoose={(status) => { void controller.handleStatusChange(albumId, status) }} /> })
-        },
+        openStatus,
         /** «⋯» of a row: the named actions of the album. */
         openItem: (albumId: string) => {
             const item = found(albumId)
             if (!item) return
             const known = controller.valueViewOf(albumId)
-            sheet.show({ id: 'inventoryItemSheet', title: unknownTitle(item), closeLabel, focusFirst: false, render: (close) => <ItemSheet item={item} known={known} close={close} controller={controller} bridge={bridge} /> })
+            sheet.show({ id: 'inventoryItemSheet', title: unknownTitle(item), closeLabel, focusFirst: false, render: (close) => <ItemSheet item={item} known={known} close={close} controller={controller} bridge={bridge} onStatus={() => openStatus(albumId)} /> })
         },
         /** The view, the format and the order; when they changed, the list is shown from its top after the sheet. */
         openFilters: () => {
@@ -298,10 +316,10 @@ export function usePhoneSheets(controller: InventoryController, bridge: Inventor
             const byLetter = jumpsByLetter(choiceOf(controller.state.sorting)) as boolean
             const onJump = (index: number) => {
                 flushSync(() => { bridge.showUpTo(index) })
-                const row = document.querySelectorAll<HTMLElement>('#inventory-grid-container .inv-row, #inventory-grid-container .inv-tile')[index]
+                const row = document.querySelectorAll<HTMLElement>('#inventory-grid-container .inv-row, #inventory-grid-container .inv-wall__item')[index]
                 if (!row) return
                 row.scrollIntoView({ block: 'start' })
-                row.querySelector<HTMLElement>('.inv-row__open, .inv-tile__open')?.focus({ preventScroll: true })
+                row.querySelector<HTMLElement>('.inv-row__open, .inv-wall__open')?.focus({ preventScroll: true })
             }
             sheet.show({ id: 'inventoryJumpSheet', title: byLetter ? t('inventory.phone.jumpArtist') : t('inventory.phone.jumpPosition'), closeLabel, focusFirst: false, render: (close) => <JumpBody controller={controller} close={close} onJump={onJump} /> })
         },

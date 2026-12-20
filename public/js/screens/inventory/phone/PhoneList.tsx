@@ -11,16 +11,24 @@ import { moreOf, valuesOf } from '../../../models/inventoryCard.js'
 import { addSeriesAlbums } from '../inventoryActions'
 import type { InventoryBridge } from '../InventoryBridge'
 import type { InventoryController, InventoryState } from '../types'
-import { PhoneRow, PhoneTile, type PhoneActions } from './PhoneRow'
+import { PhoneCover, PhoneRow, type PhoneActions } from './PhoneRow'
 import { GenreGroups } from '../GenreGroups'
 
 /** While the inventory loads: rows (or covers) of the same size, empty. */
 function Ghosts({ gallery }: { gallery: boolean }) {
-    const kind = gallery ? 'inv-tile' : 'inv-row'
+    if (gallery) {
+        return (
+            <div role="status" className="inv-loading">
+                <span className="sr-only">{t('inventory.loading')}</span>
+                <ul className="inv-wall">{Array.from({ length: 12 }, (_, index) => <li key={index} className="inv-wall__item inv-wall__item--ghost" aria-hidden="true" />)}</ul>
+            </div>
+        )
+    }
+    const kind = 'inv-row'
     return (
         <div role="status" className="inv-loading">
             <span className="sr-only">{t('inventory.loading')}</span>
-            <ul className={gallery ? 'inv-tiles' : 'inv-rows'}>
+            <ul className="inv-rows">
                 {Array.from({ length: 6 }, (_, index) => (
                     <li key={index} className={`${kind} ${kind}--ghost`} aria-hidden="true"><span className={`${kind}__cover`} /><span className="inv-ghost inv-ghost--title" /><span className="inv-ghost inv-ghost--artist" /></li>
                 ))}
@@ -66,7 +74,7 @@ function More({ total, shown, bridge }: { total: number; shown: number; bridge: 
                 // the next chunk is drawn first; the focus goes to its first row, and the page does not move
                 const first = bridge.phoneShown
                 flushSync(() => { bridge.showMoreRows() })
-                document.querySelectorAll<HTMLElement>('#inventory-grid-container .inv-row, #inventory-grid-container .inv-tile')[first]?.querySelector<HTMLElement>('.inv-row__open, .inv-tile__open')?.focus({ preventScroll: true })
+                document.querySelectorAll<HTMLElement>('#inventory-grid-container .inv-row, #inventory-grid-container .inv-wall__item')[first]?.querySelector<HTMLElement>('.inv-row__open, .inv-wall__open')?.focus({ preventScroll: true })
             }}>{t('inventory.more.next', { next: more.next ?? 0 })}</button>
         </div>
     )
@@ -79,21 +87,23 @@ export function PhoneList({ state, bridge, controller, actions }: { state: Inven
     if (state.filteredAlbums.length === 0) return <Empty hasItems={state.albums.length > 0} controller={controller} />
     const known = valuesOf(state)
     // by genre (F111): the rows in sections, one per genre, every album of each (a section folds)
+    // F128: each section is a wall of covers
     if (view === ViewMode.GENRE) {
         return <GenreGroups state={state} phone renderItems={(items) => (
-            <ul className="inv-rows" aria-label={t('inventory.phone.albums')}>
-                {items.map(item => <PhoneRow key={bridge.cardKey(item.id)} item={item} value={known.values.get(item.id)} money={known.money} actions={actions} />)}
+            <ul className="inv-wall" aria-label={t('inventory.phone.albums')}>
+                {items.map(item => <PhoneCover key={bridge.cardKey(item.id)} item={item} actions={actions} />)}
             </ul>
         )} />
     }
     const shown = bridge.keepPhoneShown(state)
     const items = state.filteredAlbums
+    // F128: the gallery of covers is the wall, four covers a row, edge to edge
     const rows = items.slice(0, shown).map(item => (gallery
-        ? <PhoneTile key={bridge.cardKey(item.id)} item={item} value={known.values.get(item.id)} money={known.money} actions={actions} />
+        ? <PhoneCover key={bridge.cardKey(item.id)} item={item} actions={actions} />
         : <PhoneRow key={bridge.cardKey(item.id)} item={item} value={known.values.get(item.id)} money={known.money} actions={actions} />))
     return (
         <>
-            <ul className={gallery ? 'inv-tiles' : 'inv-rows'} aria-label={t('inventory.phone.albums')}>{rows}</ul>
+            <ul className={gallery ? 'inv-wall' : 'inv-rows'} aria-label={t('inventory.phone.albums')}>{rows}</ul>
             <More total={items.length} shown={Math.min(shown, items.length)} bridge={bridge} />
         </>
     )

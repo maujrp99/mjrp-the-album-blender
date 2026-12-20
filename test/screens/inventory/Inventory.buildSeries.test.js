@@ -43,7 +43,7 @@ describe.each([['computer', false], ['phone', true]])('Build series from the inv
     }
     const tap = async (id) => {
         const target = phone
-            ? document.querySelector(`li[data-album-id="${id}"]`).querySelector('.inv-row__open, .inv-tile__open')
+            ? document.querySelector(`li[data-album-id="${id}"]`).querySelector('.inv-row__open, .inv-tile__open, .inv-wall__open')
             : document.querySelector(`[data-pick-toggle="${id}"]`)
         await press(target)
     }

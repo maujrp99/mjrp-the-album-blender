@@ -111,7 +111,7 @@ export const inventory = {
     'inventory.sheet.item.readOn': 'Read on {when}.',
     'inventory.sheet.filters.title': 'Filters and order',
     'inventory.sheet.filters.view': 'View',
-    'inventory.sheet.filters.gallery': 'Gallery',
+    'inventory.sheet.filters.gallery': 'Covers',
     'inventory.sheet.filters.list': 'List',
     'inventory.sheet.filters.format': 'Format',
     'inventory.sheet.filters.sort': 'Sort by',
@@ -320,5 +320,16 @@ export const inventory = {
     'inventory.export.source.wikipedia': 'Wikipedia',
     'inventory.export.origin.yours': 'Your value',
     'inventory.export.origin.suggestion': 'Discogs (suggested price)',
-    'inventory.export.origin.lowestForSale': 'Discogs (lowest price)'
+    'inventory.export.origin.lowestForSale': 'Discogs (lowest price)',
+    // F128: the wall of covers on the phone («Transformar»)
+    'inventory.wall.views': 'How to see the collection',
+    'inventory.wall.covers': 'Covers',
+    'inventory.wall.genres': 'Genres',
+    'inventory.wall.value': 'Value',
+    'inventory.wall.waiting.one': '{count} without a value',
+    'inventory.wall.waiting.other': '{count} without a value',
+    'inventory.wall.download': 'Download',
+    'inventory.wall.open': '{title}, {artist}. {status}. Open',
+    'inventory.sheet.filters.status': 'Status',
+    'inventory.sheet.item.status': 'Status: {status}. Change'
 }

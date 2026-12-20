@@ -105,7 +105,7 @@ export const inventory = {
     'inventory.sheet.item.readOn': 'Lido em {when}.',
     'inventory.sheet.filters.title': 'Filtros e ordem',
     'inventory.sheet.filters.view': 'Vista',
-    'inventory.sheet.filters.gallery': 'Galeria',
+    'inventory.sheet.filters.gallery': 'Capas',
     'inventory.sheet.filters.list': 'Lista',
     'inventory.sheet.filters.format': 'Formato',
     'inventory.sheet.filters.sort': 'Ordenar por',
@@ -314,5 +314,16 @@ export const inventory = {
     'inventory.export.source.wikipedia': 'Wikipedia',
     'inventory.export.origin.yours': 'Seu valor',
     'inventory.export.origin.suggestion': 'Discogs (preço sugerido)',
-    'inventory.export.origin.lowestForSale': 'Discogs (menor preço)'
+    'inventory.export.origin.lowestForSale': 'Discogs (menor preço)',
+    // F128: the wall of covers on the phone («Transformar»)
+    'inventory.wall.views': 'Como ver o acervo',
+    'inventory.wall.covers': 'Capas',
+    'inventory.wall.genres': 'Gêneros',
+    'inventory.wall.value': 'Valor',
+    'inventory.wall.waiting.one': '{count} sem valor',
+    'inventory.wall.waiting.other': '{count} sem valor',
+    'inventory.wall.download': 'Baixar',
+    'inventory.wall.open': '{title}, {artist}. {status}. Abrir',
+    'inventory.sheet.filters.status': 'Situação',
+    'inventory.sheet.item.status': 'Situação: {status}. Mudar'
 }
