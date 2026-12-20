@@ -84,3 +84,31 @@ describe('the genres of one album', () => {
         expect(JSON.stringify(info.mock.calls)).not.toContain('Pink Floyd')
     })
 })
+
+describe('F124: Wikipedia first', () => {
+    const referenceThat = (answer) => ({ askGenres: vi.fn(async () => { if (answer instanceof Error) throw answer; return answer }) })
+    const withReference = (reference, discogs = discogsThat({ outcome: 'found', genres: ['Rock'], styles: ['Soft Rock'] }), apple = appleThat()) =>
+        ({ service: createGenreService({ reference, discogs, apple, switches: switchesThat('on'), logger: quiet }), discogs, apple })
+
+    it('Wikipedia found: its genres, Discogs and Apple Music are not asked', async () => {
+        const { service, discogs, apple } = withReference(referenceThat({ outcome: 'found', genres: ['Alternative pop'], page: 'When the Pawn...' }))
+        expect(await service.albumGenres(BODY, USER)).toMatchObject({ ok: true, outcome: 'found', data: { genres: ['Alternative pop'], styles: [], source: 'reference', catalog: 'not_asked', reference: 'found' } })
+        expect(discogs.askGenres).not.toHaveBeenCalled()
+        expect(apple.searchAlbums).not.toHaveBeenCalled()
+    })
+
+    it('Wikipedia has no such album: Discogs, and the answer says Wikipedia had none', async () => {
+        const { service } = withReference(referenceThat({ outcome: 'not_found' }))
+        expect(await service.albumGenres(BODY, USER)).toMatchObject({ data: { styles: ['Soft Rock'], source: 'first', catalog: 'found', reference: 'not_found' } })
+    })
+
+    it('Wikipedia fails: Discogs, never a failure of the answer', async () => {
+        const { service } = withReference(referenceThat(new UpstreamError('upstream_busy', 'Wikipedia: HTTP 429')))
+        expect(await service.albumGenres(BODY, USER)).toMatchObject({ ok: true, data: { source: 'first', reference: 'failed' } })
+    })
+
+    it('none has it: not found, with what each said', async () => {
+        const { service } = withReference(referenceThat({ outcome: 'not_found' }), discogsThat({ outcome: 'not_found' }), appleThat({ search: { ok: true, albums: [] } }))
+        expect(await service.albumGenres(BODY, USER)).toMatchObject({ ok: true, outcome: 'not_found', data: { catalog: 'not_found', reference: 'not_found' } })
+    })
+})

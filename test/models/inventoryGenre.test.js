@@ -18,17 +18,20 @@ describe('what an item keeps of the genres', () => {
 
     it('an answer of the server: found, not found (kept, so it is not asked again), or a failure (nothing kept)', () => {
         expect(genreReadFromAnswer({ kind: 'found', data: { genres: ['Rock'], styles: ['Prog Rock'], source: 'first', catalog: 'found' } }, AT))
-            .toEqual(read(['Rock'], 'first', 'found', ['Prog Rock']))
-        expect(genreReadFromAnswer({ kind: 'not_found', data: { catalog: 'not_found' } }, AT)).toEqual({ genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT })
+            .toEqual({ ...read(['Rock'], 'first', 'found', ['Prog Rock']), reference: 'failed' })
+        expect(genreReadFromAnswer({ kind: 'not_found', data: { catalog: 'not_found' } }, AT)).toEqual({ genres: [], styles: [], source: null, catalog: 'not_found', reference: 'failed', readAt: AT })
+        // F124: Wikipedia first; a server before it says nothing of the reference, read as «failed» so the item is read again
+        expect(genreReadFromAnswer({ kind: 'found', data: { genres: ['Alternative pop'], styles: [], source: 'reference', catalog: 'not_asked', reference: 'found' } }, AT))
+            .toEqual({ genres: ['Alternative pop'], styles: [], source: 'reference', catalog: 'not_asked', reference: 'found', readAt: AT })
         expect(genreReadFromAnswer({ kind: 'failed', code: 'upstream_busy' }, AT)).toBeNull()
     })
 
     it('the answer as the server writes it and the one reader of the app reads it (the shape the browser proof found missing)', async () => {
         const answer = (status, body) => ({ ok: status < 400, status, headers: new Headers(), json: async () => body })
         const found = await readServerResult(answer(200, { data: { genres: ['Rock'], styles: ['Grunge'], source: 'first', catalog: 'found' }, outcome: 'found' }))
-        expect(genreReadFromAnswer(found, AT)).toEqual(read(['Rock'], 'first', 'found', ['Grunge']))
-        const none = await readServerResult(answer(200, { data: { catalog: 'not_found' }, outcome: 'not_found' }))
-        expect(genreReadFromAnswer(none, AT)).toEqual({ genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT })
+        expect(genreReadFromAnswer(found, AT)).toEqual({ ...read(['Rock'], 'first', 'found', ['Grunge']), reference: 'failed' })
+        const none = await readServerResult(answer(200, { data: { catalog: 'not_found', reference: 'not_found' }, outcome: 'not_found' }))
+        expect(genreReadFromAnswer(none, AT)).toEqual({ genres: [], styles: [], source: null, catalog: 'not_found', reference: 'not_found', readAt: AT })
         const busy = await readServerResult(answer(503, { error: { code: 'upstream_failed', retryable: true } }))
         expect(genreReadFromAnswer(busy, AT)).toBeNull()
     })
@@ -43,13 +46,21 @@ describe('the genres shown and who reads them again', () => {
     })
 
     it('read again: never written ones nor Discogs ones; Apple Music ones while Discogs did not say «no such album»', () => {
+        const after = (genreRead) => ({ ...genreRead, reference: 'not_found' }) // read after F124: Wikipedia had no page
         expect(needsGenreRead(item('a'))).toBe(true)
         expect(needsGenreRead(item('a', { genresWritten: ['Rock'] }))).toBe(false)
-        expect(needsGenreRead(item('a', { genreRead: read(['Rock']) }))).toBe(false)
-        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'second', 'not_asked') }))).toBe(true)
-        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'second', 'failed') }))).toBe(true)
-        expect(needsGenreRead(item('a', { genreRead: read(['Rock'], 'second', 'not_found') }))).toBe(false)
-        expect(needsGenreRead(item('a', { genreRead: { genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT } }))).toBe(false)
+        expect(needsGenreRead(item('a', { genreRead: after(read(['Rock'])) }))).toBe(false)
+        expect(needsGenreRead(item('a', { genreRead: after(read(['Rock'], 'second', 'not_asked')) }))).toBe(true)
+        expect(needsGenreRead(item('a', { genreRead: after(read(['Rock'], 'second', 'failed')) }))).toBe(true)
+        expect(needsGenreRead(item('a', { genreRead: after(read(['Rock'], 'second', 'not_found')) }))).toBe(false)
+        expect(needsGenreRead(item('a', { genreRead: after({ genres: [], styles: [], source: null, catalog: 'not_found', readAt: AT }) }))).toBe(false)
+    })
+
+    it('F124: a reading made before Wikipedia, or when Wikipedia did not answer, is read again; one from Wikipedia is not', () => {
+        expect(needsGenreRead(item('a', { genreRead: read(['Rock']) }))).toBe(true)
+        expect(needsGenreRead(item('a', { genreRead: { ...read(['Rock']), reference: 'failed' } }))).toBe(true)
+        expect(needsGenreRead(item('a', { genreRead: { ...read(['Alternative pop'], 'reference', 'not_asked'), reference: 'found' } }))).toBe(false)
+        expect(needsGenreRead(item('a', { genreRead: read(['Rock']), genresWritten: ['Rock'] }))).toBe(false)
     })
 
     it('what the person writes: separated by commas, trimmed, no repeats', () => {

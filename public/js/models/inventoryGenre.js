@@ -1,20 +1,25 @@
 /**
- * inventoryGenre - the genres of an inventory item, as pure rules (F111, S-85).
+ * inventoryGenre - the genres of an inventory item, as pure rules (F111, S-85; the reference of F124).
  *
  * An item keeps two things, apart, so that a reading never touches what the person wrote:
- *   genreRead      what was read: { genres, styles, source: 'first' | 'second' | null, catalog, readAt }
- *                  `source`: 'first' is the first catalogue asked, Discogs (genres and styles); 'second' is Apple Music (one broad genre)
+ *   genreRead      what was read: { genres, styles, source: 'reference' | 'first' | 'second' | null, catalog, reference, readAt }
+ *                  `source`: 'reference' is the reference asked before the catalogues, Wikipedia (F124: the genres of the album's page);
+ *                  'first' is the first catalogue, Discogs (genres and styles); 'second' is Apple Music (one broad genre)
+ *                  `reference` says what the reference answered: 'found' | 'not_found' | 'failed'; absent in a reading made before F124
  *                  `catalog` says what the first catalogue (Discogs) answered: 'found' | 'not_found' | 'off' | 'failed' | 'not_asked'
  *   genresWritten  the genres the person wrote (a list), or null
- * The genres shown are the written ones when there are any, else the read ones. Discogs comes first:
- * an item read only from Apple Music is read again while Discogs did not say «no such album».
+ * The genres shown are the written ones when there are any, else the read ones. The reference comes first: a reading made before
+ * it, or when it did not answer, is read again; then Discogs: an item read only from Apple Music is read again while Discogs did not
+ * say «no such album».
  */
 
 import { catalogGenresOf } from './albumType.js'
 import { classifyGenre } from './genreFamilies.js'
 
 /** Where the genres shown came from: the first catalogue asked (genres and styles), the second (one broad genre), or the person. */
-export const GENRE_SOURCES = Object.freeze({ FIRST: 'first', SECOND: 'second', YOU: 'you' })
+export const GENRE_SOURCES = Object.freeze({ REFERENCE: 'reference', FIRST: 'first', SECOND: 'second', YOU: 'you' })
+/** What the reference (Wikipedia) may answer. */
+const REFERENCE_OUTCOMES = new Set(['found', 'not_found', 'failed'])
 /** The filter that lets every item through. */
 export const ALL_GENRES = 'all'
 /** The filter, and the section, of the items with no genre yet. */
@@ -64,9 +69,10 @@ export function genreReadFromAnswer(result, readAt) {
     if (result?.kind !== 'found' && result?.kind !== 'not_found') return null
     const data = result.data || {}
     const catalog = isText(data.catalog) ? data.catalog : 'not_asked'
-    if (result.kind === 'not_found') return { genres: [], styles: [], source: null, catalog, readAt }
-    const source = data.source === GENRE_SOURCES.FIRST ? GENRE_SOURCES.FIRST : GENRE_SOURCES.SECOND
-    return { genres: cleanNames(data.genres), styles: cleanNames(data.styles), source, catalog, readAt }
+    const reference = REFERENCE_OUTCOMES.has(data.reference) ? data.reference : 'failed'
+    if (result.kind === 'not_found') return { genres: [], styles: [], source: null, catalog, reference, readAt }
+    const source = [GENRE_SOURCES.REFERENCE, GENRE_SOURCES.FIRST].includes(data.source) ? data.source : GENRE_SOURCES.SECOND
+    return { genres: cleanNames(data.genres), styles: cleanNames(data.styles), source, catalog, reference, readAt }
 }
 
 /**
@@ -83,13 +89,15 @@ export function genresOfItem(item) {
 
 /**
  * Whether «Read genres» reads this item: never one whose genres the person wrote; every one not read
- * yet; and one read from Apple Music only, while Discogs did not answer «no such album».
+ * yet; one read before the reference (F124) or when it did not answer; and one read from Apple Music
+ * only, while Discogs did not answer «no such album».
  */
 export function needsGenreRead(item) {
     if (cleanNames(item?.genresWritten).length > 0) return false
     const read = item?.genreRead
     if (!read) return true
-    if (read.source === GENRE_SOURCES.FIRST) return false
+    if (read.reference === undefined || read.reference === 'failed') return true
+    if (read.source === GENRE_SOURCES.REFERENCE || read.source === GENRE_SOURCES.FIRST) return false
     return read.catalog !== 'not_found'
 }
 

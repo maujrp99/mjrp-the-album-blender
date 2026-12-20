@@ -12,6 +12,7 @@ const { createDiscogsSource } = require('../lib/valueSources/discogsSource')
 const { createCmsSwitches } = require('../lib/valueSources/cmsSwitches')
 const { createGenreService } = require('../lib/services/genreService')
 const { createAppleCatalog } = require('../lib/appleMusic/catalogClient')
+const { createWikipediaGenres } = require('../lib/wikipedia/wikipediaGenres')
 
 const router = express.Router()
 
@@ -26,7 +27,7 @@ function initValueRoutes ({ logger = console } = {}) {
   const valueService = createValueService({ source: discogs, switches: createCmsSwitches({ logger }), logger })
   handlers = createValueHandlers({
     valueService,
-    genreService: createGenreService({ discogs, apple: createAppleCatalog({ logger }), switches: valueService, logger }),
+    genreService: createGenreService({ reference: createWikipediaGenres(), discogs, apple: createAppleCatalog({ logger }), switches: valueService, logger }),
     exchangeRates: createExchangeRates({ logger }),
     logger
   })

@@ -10,7 +10,14 @@
 
 
 
-## [2026-12-20 01:55] decision — F119: o mapa de gêneros da planilha, o Brasil e «Por gênero» no menu
+## [2026-12-20 01:25] decision — F124: o gênero pela Wikipedia, e os artistas da planilha onde o MJRP os pôs
+
+**Contexto.** Com a F119 em produção, o MJRP viu os álbuns dos artistas da planilha dele em gêneros estranhos, muitos erros no Trance e o *When the Pawn...* da Fiona Apple em Soft Rock (04:09), e pediu a Wikipedia como fonte (04:07). Testei com discos reais: a regra da F119 deixava o subgênero mais fino de qualquer nome vencer a ordem dos nomes (Ferry Corsten em Electro) e só usava o artista da planilha quando a fonte não dava subgênero; a Wikipedia em inglês trouxe o gênero dos 9 discos conhecidos testados.
+**Decisão.** No cartão de 04:09 ele escolheu «Wikipedia + corrigir regras»: o artista que a planilha dá como exemplo cai num dos lugares que ela lhe dá; para os outros, o primeiro nome manda; a Wikipedia (campo «Genre» da infobox) é a primeira fonte, o Discogs e o Apple Music a reserva; os discos lidos antes são relidos por «Ler gêneros». Via rápida.
+**Alternativas.** Só corrigir as regras (o Discogs seguiria vago em discos brasileiros e na Fiona Apple); a Wikidata (estruturada, mas a cobertura do gênero não foi conferida).
+**Consequência.** O servidor precisa ser publicado com a rota nova da Wikipedia. No container da nuvem a Wikipedia recusou pedidos seguidos (IP compartilhado); no servidor de produção não foi medido, e a recusa manda o disco para o Discogs.
+
+## [2026-12-19 22:55] decision — F119: o mapa de gêneros da planilha, o Brasil e «Por gênero» no menu
 Branch: claude/project-thread-2087vw
 
 - MJRP (01:25): a planilha «TAB Genres Subgenres Maps» para Rock, Eletrônica e Hip Hop; o Brasil em MPB, Samba, Pop, Bossa Nova, Baião, Soul e Rock (Pop Rock, Samba Rock, Metal, Mangue-Rock, Alternativo/Indie); uma tela de gestão de gêneros no Painel; conferir se o Painel foi afetado. (01:35) a versão atualizada da planilha e «já monte também o menu Genre, para montar séries por gêneros».
@@ -19,7 +26,7 @@ Branch: claude/project-thread-2087vw
 - 22 de 22 no Chromium (`reports/evidence/F119/genre-families-run.txt`).
 - [revisável] decidido pelo agente: ver § Decisões do agente na spec da F119.
 
-## [2026-12-20 01:40] decision — F119: gênero e subgênero no Acervo, com o rock nas famílias do MJRP
+## [2026-12-19 22:40] decision — F119: gênero e subgênero no Acervo, com o rock nas famílias do MJRP
 Branch: claude/project-thread-2087vw
 
 - MJRP (00:50): os gêneros ficaram granulares demais, principalmente no rock. (00:51) o Jorge Ben saiu como Latin Jazz: «Jorge Ben é MPB». (01:02) «Tudo bem Gênero e Subgênero pra mim», com o mapa dele de 27 subgêneros em 6 famílias do rock. Via rápida, a pedido dele (19/12 23:40).
