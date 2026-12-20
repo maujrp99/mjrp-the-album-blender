@@ -67,6 +67,12 @@ describe('the grouping of step 4 (F115)', () => {
         expect($('.blend-block-size-btn[aria-pressed="true"]')!.textContent).toBe('3')
     })
 
+    it('never more than 10 blocks on offer (F118, S-91): a top of 99 offers 1 to 10, and a block asked above 10 shows as 10', async () => {
+        await draw({ groupingStrategy: 'flat_ranked', trackCount: 99, blockSize: 25 })
+        expect(all('.blend-block-size-btn').map(button => button.textContent)).toEqual(['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'])
+        expect($('.blend-block-size-btn[aria-pressed="true"]')!.textContent).toBe('10')
+    })
+
     it('a recipe made of blocks offers blocks up to its own take', async () => {
         const deepCuts: RecipeOfSteps = { ...TOP_N, id: 'deep-cuts', shown: ingredientsOf('deep-cuts'), definition: { skip: 3, take: 3 } }
         await draw({ groupingStrategy: 'flat_ranked', trackCount: 10 }, deepCuts)

@@ -17,7 +17,7 @@
  *
  * F115 changes the seasonings on purpose (MJRP, 2026-12-19): «By Artist then By Rank» and «Balanced Interleave» left the menu, «By Album» says what
  * it does, «By Ranking» has «Espalhar artistas» and «Faixas por bloco»; playlists made with «By Artist then By Rank» open on «By Ranking». Each scenario
- * it touched is in test/fixtures/regenerateAfterF115.json WHOLE (written by reports/evidence/F115/capture-regenerate.test.tsx) and is compared with
+ * it touched is in test/fixtures/regenerateAfterF115.json WHOLE (written by reports/evidence/F117/capture-regenerate.test.tsx) and is compared with
  * THAT; a test below holds that, outside the pages, the only thing that changed is the grouping «artist_rank» handed over, now «flat_ranked», and the
  * labels of the presses that took the place of the two groupings.
  */

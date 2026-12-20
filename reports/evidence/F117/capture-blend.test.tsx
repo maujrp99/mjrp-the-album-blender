@@ -5,7 +5,7 @@
  * Rank» and «Balanced Interleave» left the menu, «By Album» says what it does, «By Ranking» has «Espalhar artistas» and «Faixas por bloco».
  * Blend.sameAsBefore.test.tsx holds what may differ in the labels that are not pages.
  *
- * A RECORD, NOT A TEST THAT RUNS: it lives in reports/evidence/F115/ (the runner only reads test/); it ran from
+ * A RECORD, NOT A TEST THAT RUNS: it lives in reports/evidence/F117/ (F117 is F115 renumbered by the train) (the runner only reads test/); it ran from
  * test/screens/blend/Blend.captureF115.test.tsx. To take the pictures again after a change made on purpose: copy it there, run it alone,
  * and remove the copy.
  */
