@@ -21,6 +21,12 @@ export const ScanStatus = Object.freeze({
     FAILED: 'failed'        // the catalog did not answer, or answered with a failure - see `failure`
 })
 
+/** What the text of a scan names: an artist (their discography) or an album (the albums with that name, of any artist; F115). */
+export const SearchKind = Object.freeze({
+    ARTIST: 'artist',
+    ALBUM: 'album'
+})
+
 /** Why a scan failed. "Failed" is never the same as "no results". */
 export const ScanFailure = Object.freeze({
     TIMEOUT: 'timeout',
@@ -29,7 +35,7 @@ export const ScanFailure = Object.freeze({
 
 /** @returns {Object} the state before any scan */
 export function idleScan() {
-    return { status: ScanStatus.IDLE, generation: 0, query: '', artist: null, albums: [], classifying: false, failure: null }
+    return { status: ScanStatus.IDLE, generation: 0, query: '', kind: SearchKind.ARTIST, artist: null, albums: [], classifying: false, failure: null }
 }
 
 /** True when a scan of this text may start: there is text and no scan is running. */
@@ -37,10 +43,14 @@ export function canStartScan(state, query) {
     return state.status !== ScanStatus.SCANNING && String(query || '').trim().length > 0
 }
 
-/** A new scan: a new generation. While one is running, or with no text, nothing changes. */
-export function startScan(state, query) {
+/**
+ * A new scan: a new generation. While one is running, or with no text, nothing changes.
+ * @param {string} [kind] - one of SearchKind: what the text names (an artist when not said)
+ */
+export function startScan(state, query, kind = SearchKind.ARTIST) {
     if (!canStartScan(state, query)) return state
-    return { ...idleScan(), status: ScanStatus.SCANNING, generation: state.generation + 1, query: String(query).trim() }
+    const named = kind === SearchKind.ALBUM ? SearchKind.ALBUM : SearchKind.ARTIST
+    return { ...idleScan(), status: ScanStatus.SCANNING, generation: state.generation + 1, query: String(query).trim(), kind: named }
 }
 
 /** True when the answer belongs to the scan that is still waiting for it. */

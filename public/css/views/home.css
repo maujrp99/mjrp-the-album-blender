@@ -141,6 +141,18 @@
 .home-card__title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 10px; font-weight: 700; font-size: 14px; line-height: 1.25; }
 /* inline in the line of the card, as the prototype: the card keeps its height and the second row its place under the dock (recheck P2-6) */
 .home-card__year { display: inline; font-size: 12px; color: #a0a0a8; }
+/* the Album side (F115): the artist of each album, between its title and its year */
+.home-card__artist { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: #d4d4d8; }
+
+/* «Artist | Album» (F115): inside the field on the computer, in a row above it on the phone */
+.home-kind { display: inline-flex; flex: none; gap: 2px; padding: 3px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.03); }
+.home-kind__btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 9px; background: none; color: #a0a0a8; font: 700 14px 'Syne', sans-serif; cursor: pointer; }
+.home-kind__btn:hover { color: #fff; }
+.home-kind__btn.is-on { background: #2a2a31; color: #fff; box-shadow: inset 0 0 0 1px rgba(249, 115, 22, 0.6); }
+.home-kind__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.home-kind__ico { width: 16px; height: 16px; }
+.home-kind-row { display: flex; justify-content: center; margin-bottom: 10px; }
+.home-field:has(.home-kind) { padding-left: 10px; }
 .home-skel { aspect-ratio: 1; border-radius: 10px; background: linear-gradient(90deg, #121216, #1f1f25, #121216); background-size: 200% 100%; animation: home-shim 1.2s linear infinite; }
 @keyframes home-shim { to { background-position: -200% 0; } }
 

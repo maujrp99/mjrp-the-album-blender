@@ -1,0 +1,24 @@
+PASS chromium-1280 · opens on Artista, inside the field — {"side":"artist","inField":true,"inRow":false,"placeholder":"Digite um artista","heading":"","line":"","artists":[],"chips":true,"addAllHidden":true,"titles":[],"series":[],"sideways":0}
+PASS chromium-1280 · on Álbum the field asks for an album name — Digite o nome de um álbum
+PASS chromium-1280 · the albums named «Blue», of several artists, each with its artist — Álbuns com «Blue» · 4 álbuns de 4 artistas · os mais parecidos primeiro · Joni Mitchell, Miles Davis, Weezer, John Coltrane
+PASS chromium-1280 · the line says how many albums of how many artists — 4 álbuns de 4 artistas · os mais parecidos primeiro
+PASS chromium-1280 · no type chips and no «Adicionar todos» on Álbum — {"chips":false,"addAllHidden":true}
+PASS chromium-1280 · nothing spills sideways — 0
+PASS chromium-1280 · a cover of the Álbum side goes into the series — Kind of Blue · Miles Davis
+PASS chromium-1280 · turning back to Artista searches the text of the field as a discography, with the type chips — Joni Mitchell · Hejira, Blue
+PASS chromium-1280 · the Álbum side asked the catalog's album search with the text — [["/v1/catalog/br/search","albums","Blue"],["/v1/catalog/br/search","artists","Joni Mitchell"],["/v1/catalog/br/artists/joni/albums",null,null]]
+PASS chromium-1280 · the side chosen last is remembered after a reload — album
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 · opens on Artista, in a row above the field — {"side":"artist","inField":false,"inRow":true,"placeholder":"Digite um artista","heading":"","line":"","artists":[],"chips":true,"addAllHidden":true,"titles":[],"series":[],"sideways":0}
+PASS chromium-390 · on Álbum the field asks for an album name — Digite o nome de um álbum
+PASS chromium-390 · the albums named «Blue», of several artists, each with its artist — Álbuns com «Blue» · 4 álbuns de 4 artistas · os mais parecidos primeiro · Joni Mitchell, Miles Davis, Weezer, John Coltrane
+PASS chromium-390 · the line says how many albums of how many artists — 4 álbuns de 4 artistas · os mais parecidos primeiro
+PASS chromium-390 · no type chips and no «Adicionar todos» on Álbum — {"chips":false,"addAllHidden":true}
+PASS chromium-390 · nothing spills sideways — 0
+PASS chromium-390 · a cover of the Álbum side goes into the series — Kind of Blue · Miles Davis
+PASS chromium-390 · turning back to Artista searches the text of the field as a discography, with the type chips — Joni Mitchell · Hejira, Blue
+PASS chromium-390 · the Álbum side asked the catalog's album search with the text — [["/v1/catalog/br/search","albums","Blue"],["/v1/catalog/br/search","artists","Joni Mitchell"],["/v1/catalog/br/artists/joni/albums",null,null]]
+PASS chromium-390 · the side chosen last is remembered after a reload — album
+PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
+
+22 of 22 passed

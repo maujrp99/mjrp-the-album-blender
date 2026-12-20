@@ -179,24 +179,41 @@ class MusicKitCatalog {
             }
 
             // Note: albumType removed - ARCH-18 AlbumSearchService._processDiscography handles classification
-            return allAlbums.map(album => ({
-                appleMusicId: album.id,
-                title: album.attributes.name,
-                artist: album.attributes.artistName,
-                year: album.attributes.releaseDate ? album.attributes.releaseDate.split('-')[0] : null,
-                artworkTemplate: this.extractArtworkTemplate(album.attributes.artwork),
-                trackCount: album.attributes.trackCount,
-                // Preserve raw flags for downstream classification
-                isSingle: album.attributes.isSingle || false,
-                isCompilation: album.attributes.isCompilation || false,
-                resultUrl: album.attributes.url,
-                releaseDate: album.attributes.releaseDate,
-                raw: album
-            }));
+            return allAlbums.map(album => this._toCatalogAlbum(album));
         } catch (error) {
             console.error('[MusicKit] Get artist albums failed:', error);
             throw error;
         }
+    }
+
+    /**
+     * The albums whose name matches a text, from any artist (F115): the catalog's own search, the closest first.
+     * @param {string} title - the name of the album, as the person typed it
+     * @param {number} [limit] - the catalog gives at most 25 albums per search
+     * @returns {Promise<Array>} catalog albums in the shape of getArtistAlbums (may be empty)
+     */
+    async searchAlbumsByTitle(title, limit = 25) {
+        const albums = await this.searchAlbums(title, '', limit);
+        return albums.map(album => this._toCatalogAlbum(album));
+    }
+
+    /** One album of the catalog in the shape the album search classifies: the raw flags kept for the classifier. */
+    _toCatalogAlbum(album) {
+        const attributes = album.attributes || {};
+        return {
+            appleMusicId: album.id,
+            title: attributes.name,
+            artist: attributes.artistName,
+            year: attributes.releaseDate ? attributes.releaseDate.split('-')[0] : null,
+            artworkTemplate: this.extractArtworkTemplate(attributes.artwork),
+            trackCount: attributes.trackCount,
+            // Preserve raw flags for downstream classification
+            isSingle: attributes.isSingle || false,
+            isCompilation: attributes.isCompilation || false,
+            resultUrl: attributes.url,
+            releaseDate: attributes.releaseDate,
+            raw: album
+        };
     }
 
     /**

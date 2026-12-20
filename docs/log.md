@@ -4,6 +4,27 @@
 
 
 
+
+
+## [2026-12-19 21:16] step — o teto de peso da F115 vai para o merge
+Branch: claude/f115-search-an-album-by-its-name
+
+- `scripts/bundle-budget.json` volta a ser o da main (com a F110), para o merge não conflitar; o integrador mede no Mac o ramo de integração com as duas e põe os tetos pela regra (medido + 150), como o MJRP decidiu às 20:51 («segue»).
+
+## [2026-12-19 21:05] decision — a busca por álbum vira F115 (e a story S-88) e passa à via rápida
+Branch: claude/f115-search-an-album-by-its-name
+
+- O número F114 e a story S-87 também foram tomados pelos filtros e ícones Mauctus (PR 8), que entra antes: o integrador renumera esta feature para F115 e a story para S-88 (pastas, referências, prova em `reports/evidence/F115/`). As entradas antigas do log seguem com o número antigo.
+- Palavras do MJRP (2026-12-19 20:40): «vamos tudo com fast lane pls», confirmado às 20:51 («segue»): `lane: fast`; o Touch ID dele no merge é o veredito.
+- Prova no Mac antes do merge: `ENGINES=chromium,webkit`, 44 PASS e 0 FAIL.
+
+## [2026-12-19 20:05] decision — F114: buscar um álbum pelo nome, com o seletor «Artista | Álbum»
+Branch: claude/project-thread-f7tjv5
+
+- MJRP (2026-12-19 19:27): «como podemos permitir que no create vc possa colocar o nome de um album tb?». Propostas três opções (campo único com busca dupla, seletor Artista | Álbum, o mínimo «Artista - Álbum»); às 19:31 ele escolheu o seletor. Trilha padrão: protótipo primeiro (`design/proposals/f114-search-by-album/prototype-v1.html`).
+- MJRP (2026-12-19 19:50), sobre o protótipo: «aprovado para implementar» — com os dois pontos propostos: sem fichas de tipo no lado Álbum e o seletor também na edição de série.
+- [revisável] decidido pelo agente: `complexity: 2`, `criticality: 1` (a criticidade é do MJRP); S-87 nova em EP-01, REL-41; o lado lembrado vale para as duas telas; o lado Álbum usa a busca do catálogo da Apple (até 25 álbuns), sem a lista da IA.
+
 ## [2026-12-13 11:12] session — fecho do orquestrador: as 13 issues das 27 features consertadas, mescladas e publicadas
 Branch: main
 Session: [The ALBUM BLENDER] Orchestrator (fork)

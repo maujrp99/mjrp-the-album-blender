@@ -114,6 +114,18 @@ export class AlbumSearchService {
     }
 
     /**
+     * The albums with a name, from any artist (F115): the search of the Album side of the picker. The catalog's
+     * closest first, each classified with no AI list (the albums are of many artists: no list is asked, nothing paid)
+     * and their variants grouped. The catalog has the same deadline as the scan of an artist.
+     * @param {string} title
+     * @returns {Promise<{ albums: Array, reclassified: null }>}
+     */
+    async scanAlbumTitle(title) {
+        const rawAlbums = await withDeadline(musicKitService.searchAlbumsByTitle(String(title).trim()), CATALOG_DEADLINE_MS, 'the catalog');
+        return { albums: rawAlbums.length ? this._classifyAll(rawAlbums, null) : [], reclassified: null };
+    }
+
+    /**
      * Second pass of the scan: asks the AI list (one paid ask, with a deadline) and classifies again.
      * @returns {Promise<Array|null>} null when the list did not come or has nothing: nothing to change
      */
