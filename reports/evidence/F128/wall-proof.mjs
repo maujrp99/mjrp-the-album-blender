@@ -1,5 +1,5 @@
 // F128 · the inventory on the phone, «Transformar», in a real browser, on the BUILT site of the branch: someone who never chose a view sees the
-// wall of covers (four a row, many on the first screen), one line on top and the views «Capas · Gêneros · Valor»; a tap on a cover opens the
+// wall of covers (four a row, many on the first screen), one line on top and the views «Álbuns · Gêneros · Subgêneros · Valor» (Capas until 2026-12-20); a tap on a cover opens the
 // sheet of the album, which changes the status; «Gêneros» shows sections; «Valor» shows the totals and the downloads; the computer is unchanged.
 // The inventory is 40 documents of the in-memory stand-in of Firestore, read by the app itself.
 //   DIST=<built site> OUT=<folder for the captures> [ENGINES=chromium,webkit] node reports/evidence/F128/wall-proof.mjs
@@ -98,7 +98,7 @@ async function run(engine, width, height) {
         return { items: items.length, seen: seen.length, perRow: items.filter((item) => Math.round(item.getBoundingClientRect().top) === Math.round(items[0].getBoundingClientRect().top)).length, rows: row.size, views: [...document.querySelectorAll('[data-wall-view]')].map((b) => `${b.textContent.trim()}:${b.getAttribute('aria-pressed')}`), hero: document.querySelector('[data-role="inventory-hero"]')?.textContent.trim(), oneRow: !document.querySelector('#inventorySearch') && Boolean(document.querySelector('[data-role="inventory-hero"] [data-phone-action="actions"]')) && Boolean(document.querySelector('.inv-bar__row--views [data-phone-action="filters"]')) }
       })
       say(`${tag} · never chose: the wall of 40 covers, four a row, at least 16 whole on the first screen`, first.items === 40 && first.perRow === 4 && first.seen >= 16, JSON.stringify(first))
-      say(`${tag} · as the prototype: «Acervo · N» with «⋯» beside it, one row of «Capas · Gêneros · Valor» and Filtros, no search row`, first.views.join('|') === 'Capas:true|Gêneros:false|Valor:null' && /^Acervo/.test(first.hero ?? '') && first.oneRow, `${first.views.join('|')} · ${first.hero}`)
+      say(`${tag} · as the prototype: «Acervo · N» with «⋯» beside it, one row of «Álbuns · Gêneros · Subgêneros · Valor» and Filtros, no search row`, first.views.join('|') === 'Álbuns:true|Gêneros:false|Subgêneros:false|Valor:null' && /^Acervo/.test(first.hero ?? '') && first.oneRow, `${first.views.join('|')} · ${first.hero}`)
       await shot('wall')
       await press('[data-album-id="a01"] .inv-wall__open')
       await page.waitForTimeout(600)
@@ -123,6 +123,28 @@ async function run(engine, width, height) {
       say(`${tag} · a tap on «Pop» filters the covers under it to Pop`, mpb.covers === mpb.card && mpb.covers > 0 && mpb.covers < 40 && mpb.pressed === 'true', JSON.stringify(mpb))
       await shot('genres')
       await shot('genre-pop')
+      const sheetHasGenre = async () => {
+        await press('[data-phone-action="filters"]')
+        await page.waitForTimeout(600)
+        const has = await page.evaluate(() => [...document.querySelectorAll('.sheet:not(.sheet--closing) .inv-sheet__heading')].some((h) => h.textContent.trim() === 'Gênero'))
+        await page.keyboard.press('Escape')
+        await page.waitForTimeout(600)
+        return has
+      }
+      const onGenres = await sheetHasGenre()
+      await press('[data-wall-view="subgenre"]')
+      await page.waitForTimeout(700)
+      const sub = await page.evaluate(() => ({ cards: [...document.querySelectorAll('[data-subgenre-card]')].map((c) => c.querySelector('.inv-genre-card__name')?.textContent), covers: document.querySelectorAll('.inv-wall__item').length, first: document.querySelector('[data-subgenre-card]')?.dataset.subgenreCard, count: parseInt(document.querySelector('[data-subgenre-card] .inv-genre-card__count')?.textContent ?? '0', 10) }))
+      await press(`[data-subgenre-card="${sub.first}"]`)
+      await page.waitForTimeout(600)
+      const subCovers = await page.evaluate(() => document.querySelectorAll('.inv-wall__item').length)
+      await shot('subgenre')
+      say(`${tag} · «Subgêneros»: cards per subgenre; a tap filters the covers to its count`, sub.cards.length >= 2 && sub.covers === 40 && subCovers === sub.count && subCovers > 0, `${JSON.stringify(sub)} → ${subCovers}`)
+      const onSub = await sheetHasGenre()
+      await press('[data-wall-view="grid"]')
+      await page.waitForTimeout(600)
+      const onWall = await sheetHasGenre()
+      say(`${tag} · «Filtros» has no Gênero group on Gêneros and Subgêneros, and has it on Álbuns`, !onGenres && !onSub && onWall, `genres ${onGenres}, subgenres ${onSub}, albums ${onWall}`)
       await press('[data-wall-view="value"]')
       await page.waitForTimeout(700)
       const value = await page.evaluate(() => { const panel = document.querySelector('.sheet:not(.sheet--closing) [data-role="value-panel"]'); return { sheet: document.querySelector('.sheet:not(.sheet--closing) .sheet__title')?.textContent, totals: Boolean(panel?.querySelector('#inventoryTotals')), downloads: ['downloadXlsxBtn', 'downloadCsvBtn'].filter((id) => panel?.querySelector('#' + id)).length, info: Boolean(panel?.querySelector('.inv-note--info svg')), covers: document.querySelectorAll('.inv-wall__item').length } })

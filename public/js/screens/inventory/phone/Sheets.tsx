@@ -40,6 +40,7 @@ import type { InventoryController, InventoryItem, ItemValue, Money, ValueView } 
 import { statusText } from './PhoneRow'
 import { PickStart, type SeriesPick } from '../SeriesPick'
 import { ALL_GENRES, wantedGenres } from '../../../models/inventoryGenre.js'
+import { clearCardFilters } from './PhoneTop'
 import { genreChoiceLabel } from '../GenreGroups'
 
 const STATUS_ORDER = [InventoryStatus.OWNED, InventoryStatus.NOT_OWNED, InventoryStatus.WISHLIST]
@@ -163,7 +164,7 @@ function FiltersBody({ controller }: { controller: InventoryController }) {
                 <Heading>{t('inventory.sheet.filters.view')}</Heading>
                 <div className="inv-segments inv-segments--views" role="group" aria-label={t('inventory.sheet.filters.view')}>
                     {VIEWS.map(([mode, label, icon]) => (
-                        <button key={mode} type="button" className="inv-segment inv-segment--view" aria-pressed={view === mode} data-view={mode} onClick={choose(() => controller.handleViewModeChange(mode))}>
+                        <button key={mode} type="button" className="inv-segment inv-segment--view" aria-pressed={view === mode} data-view={mode} onClick={choose(() => { if (view !== mode) clearCardFilters(state, controller); controller.handleViewModeChange(mode) })}>
                             <Icon name={icon} className="inv-segment__icon" /><span>{t(`inventory.sheet.filters.${label}`)}</span>
                         </button>
                     ))}
@@ -186,7 +187,8 @@ function FiltersBody({ controller }: { controller: InventoryController }) {
                     ))}
                 </div>
             </Group>
-            {state.genres?.choices.length ? (
+            {/* MJRP, 2026-12-20: on «Genres» and «Subgenres» the cards above the wall are the genre filter; the sheet does not repeat it */}
+            {state.genres?.choices.length && view !== ViewMode.GENRE && view !== ViewMode.SUBGENRE ? (
                 <Group>
                     <Heading>{t('inventory.genre.label')}</Heading>
                     <div className="inv-choices" role="group" aria-label={t('inventory.genre.label')}>

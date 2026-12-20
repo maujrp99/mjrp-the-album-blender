@@ -1,0 +1,11 @@
+PASS chromium-1280 · the side panel: Valor, Situação, Baixar, Gênero, the totals in it, the downloads on the first screen — {"items":40,"seen":12,"perRow":6,"titles":["Valor","Situação","Baixar","Gênero"],"sideVisible":true,"totals":true,"downloadsSeen":true,"headerStatus":false}
+PASS chromium-1280 · the covers six a row, at least 6 whole on the first screen; the title row without the statuses — {"items":40,"seen":12,"perRow":6,"titles":["Valor","Situação","Baixar","Gênero"],"sideVisible":true,"totals":true,"downloadsSeen":true,"headerStatus":false}
+PASS chromium-1280 · «Tenho» in the panel shows only the owned covers, pressed again all of them — owned 13, back 40
+PASS chromium-1280 · a genre in the panel filters the covers to its count, pressed again all of them — rock: 24 of 24, back 40
+PASS chromium-1280 · hovering a cover shows its status and its buttons — opacity 1
+PASS chromium-1280 · «CSV» in the panel downloads the whole inventory — acervo-album-blender-2026-12-20.csv: 41 lines
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+PASS chromium-390 · the phone keeps its wall, no side panel — {"wall":true,"side":false}
+PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
+
+9 of 9 passed

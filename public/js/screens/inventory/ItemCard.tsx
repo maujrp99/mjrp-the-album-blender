@@ -100,6 +100,8 @@ export function ItemCard({ item, value, money, actions }: { item: InventoryItem;
                             <div className="min-w-0 flex-1">
                                 <h3 className="font-bold text-white text-base truncate leading-tight" title={item.title}>{item.title}</h3>
                                 <p className="text-gray-400 text-sm truncate hover:text-white transition-colors">{item.artist}</p>
+                                {/* F131: the colour of the status on the tile of the computer (the select shows on hover or focus) */}
+                                <span className="inv-tile__dot" data-status={statusOf(item)} aria-hidden="true" />
                             </div>
                             <div className="flex items-center gap-1 shrink-0">
                                 {/* the icon «Eye» does not exist in the site's icons: the hand-made button was drawn without one, and so is this */}

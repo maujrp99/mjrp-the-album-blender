@@ -48,7 +48,22 @@ function StatusSegments({ chosen, counts, controller }: { chosen: string | undef
     )
 }
 
-export function Header({ state, controller, segmented = false }: { state: InventoryState; controller: InventoryController; segmented?: boolean }) {
+/** The computer's title row (F114): the title, the count and the segmented statuses; without the statuses since F131 (they live in the side panel). */
+function SegmentedHeader({ state, controller, counts, chosen, statuses }: { state: InventoryState; controller: InventoryController; counts: Record<string, number | undefined>; chosen: string | undefined; statuses: boolean }) {
+    const stats = state.stats || {}
+    return (
+        <div className="header-title-row mb-6 flex flex-col md:flex-row items-start md:items-center gap-4 justify-between">
+            <h1 className="text-2xl md:text-4xl font-bold mb-0 flex items-center gap-3"><Icon name="Archive" className="w-8 h-8 text-accent-primary" />{` ${t('inventory.title')}`}</h1>
+            <div className="stats-row flex flex-wrap items-center gap-4 text-sm md:text-lg w-full md:w-auto">
+                <span className="text-accent-primary font-semibold">{tPlural('inventory.count', stats.totalCount || 0, { count: stats.totalCount || 0 })}</span>
+                {/* F131: on the computer the statuses live in the side panel */}
+                {statuses ? <StatusSegments chosen={chosen} counts={counts} controller={controller} /> : null}
+            </div>
+        </div>
+    )
+}
+
+export function Header({ state, controller, segmented = false, statuses = true }: { state: InventoryState; controller: InventoryController; segmented?: boolean; statuses?: boolean }) {
     const stats = state.stats || {}
     const chosen = state.filters?.ownership
     const counts: Record<string, number | undefined> = {
@@ -56,17 +71,7 @@ export function Header({ state, controller, segmented = false }: { state: Invent
         [InventoryStatus.NOT_OWNED]: stats.notOwnedCount,
         [InventoryStatus.WISHLIST]: stats.wishlistCount
     }
-    if (segmented) {
-        return (
-            <div className="header-title-row mb-6 flex flex-col md:flex-row items-start md:items-center gap-4 justify-between">
-                <h1 className="text-2xl md:text-4xl font-bold mb-0 flex items-center gap-3"><Icon name="Archive" className="w-8 h-8 text-accent-primary" />{` ${t('inventory.title')}`}</h1>
-                <div className="stats-row flex flex-wrap items-center gap-4 text-sm md:text-lg w-full md:w-auto">
-                    <span className="text-accent-primary font-semibold">{tPlural('inventory.count', stats.totalCount || 0, { count: stats.totalCount || 0 })}</span>
-                    <StatusSegments chosen={chosen} counts={counts} controller={controller} />
-                </div>
-            </div>
-        )
-    }
+    if (segmented) return <SegmentedHeader state={state} controller={controller} counts={counts} chosen={chosen} statuses={statuses} />
     return (
         <div className="header-title-row mb-6 flex flex-col md:flex-row items-start md:items-center gap-4 justify-between">
             <h1 className="text-2xl md:text-4xl font-bold mb-0 flex items-center gap-3"><Icon name="Archive" className="w-8 h-8 text-accent-primary" />{` ${t('inventory.title')}`}</h1>

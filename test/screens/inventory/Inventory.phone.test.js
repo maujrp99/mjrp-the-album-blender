@@ -197,7 +197,7 @@ describe('the inventory on the phone (F76, TASK-07)', () => {
         expect(document.querySelectorAll('.inventory-card-wrapper')).toHaveLength(3)
         expect(document.querySelector('.filters-row #inventorySearch')).not.toBe(null)
         expect(document.querySelector('.inv-row, #inventoryPhoneBar, .inventory-view--phone')).toBe(null)
-        expect(document.querySelector('.inventory-view').className).toBe('inventory-view container pb-20')
+        expect(document.querySelector('.inventory-view').className).toBe('inventory-view inv-desk container pb-20')
     })
 })
 

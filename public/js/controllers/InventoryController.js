@@ -21,7 +21,7 @@ import { inventoryValues } from '../services/inventory/inventoryValueWiring.js'
 import { InventoryValues } from './InventoryValues.js'
 import { InventoryGenres } from './InventoryGenres.js'
 import { publishedGenres } from '../services/content/publishedGenres.js'
-import { ALL_GENRES, genreChoices, genresOfItem } from '../models/inventoryGenre.js'
+import { ALL_GENRES, genreChoices, genresOfItem, subgenreChoices } from '../models/inventoryGenre.js'
 import { optimizedAlbumLoader } from '../services/OptimizedAlbumLoader.js'
 import toast from '../stores/toasts.js'
 import { filterInventory, statusCountsFor } from '../models/inventoryFilter.js'
@@ -76,7 +76,8 @@ export class InventoryController {
                 search: '',
                 format: 'all', // all, vinyl, cd
                 ownership: 'all', // all, owned, not-owned, wishlist (models/inventoryStatus.js)
-                genre: ALL_GENRES // all, none, or a genre's name (models/inventoryGenre.js, F111)
+                genre: ALL_GENRES, // all, none, or a genre's name (models/inventoryGenre.js, F111)
+                subgenre: ALL_GENRES // all, or the key of one subgenre (the phone's view «Subgenres», 2026-12-20)
             },
             // The genres (F111): the run of «Read genres», how many albums wait for one, the choices of the filter
             genres: { run: { busy: false, text: null, count: null }, waiting: 0, choices: [] },
@@ -242,13 +243,13 @@ export class InventoryController {
 
     /** The filters the totals and the counts are made of: every one but the status. */
     _countedFilters() {
-        const { search, format, genre } = this.state.filters
-        return { search, format, genre }
+        const { search, format, genre, subgenre } = this.state.filters
+        return { search, format, genre, subgenre }
     }
 
     /** What the screen draws of the genres (F111). */
     _genresView() {
-        return { run: this.genres.run, waiting: this.genres.waiting(this.state.albums), choices: genreChoices(this.state.albums) }
+        return { run: this.genres.run, waiting: this.genres.waiting(this.state.albums), choices: genreChoices(this.state.albums), subgenres: subgenreChoices(this.state.albums) }
     }
 
     /**

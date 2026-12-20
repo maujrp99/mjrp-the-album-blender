@@ -169,7 +169,8 @@ describe('the inventory screen: values (F75)', () => {
             expect(text(total('owned'))).toBe('Estimated value of what I own: $36.20 2 of 2 owned albums have a value')
             expect(text(total('to-buy'))).toBe('To buy the rest: $6.00 1 of 2 albums have a value')
             expect(text(document.getElementById('app'))).not.toContain('Total Owned')
-            expect(document.getElementById('inventoryTotals').previousElementSibling.className).toContain('header-title-row')
+            // F131: the strip is in the box «Value» of the computer's side panel
+            expect(document.getElementById('inventoryTotals').closest('[data-side-box="value"]')).not.toBe(null)
         })
 
         it('four currencies, the chosen one pressed; choosing one converts the cards and the totals and says the rate', async () => {

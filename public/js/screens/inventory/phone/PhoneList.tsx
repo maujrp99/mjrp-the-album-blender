@@ -50,6 +50,7 @@ function Empty({ hasItems, controller }: { hasItems: boolean; controller: Invent
                     controller.handleFilterChange('format', 'all')
                     controller.handleFilterChange('ownership', 'all')
                     if (wantedGenres(controller.state.filters.genre).length > 0) controller.handleFilterChange('genre', ALL_GENRES)
+                    if (controller.state.filters.subgenre && controller.state.filters.subgenre !== ALL_GENRES) controller.handleFilterChange('subgenre', ALL_GENRES)
                 }}>{t('inventory.phone.noMatch.clear')}</button>
             </div>
         )
@@ -84,7 +85,7 @@ function More({ total, shown, bridge }: { total: number; shown: number; bridge: 
 export function PhoneList({ state, bridge, controller, actions }: { state: InventoryState; bridge: InventoryBridge; controller: InventoryController; actions: PhoneActions }) {
     const view = viewForPhone(state)
     // F128: the wall for «Covers» and for «Genres» (the genre cards above it filter it); the rows only for someone who chose the list
-    const gallery = view === ViewMode.GRID || view === ViewMode.GENRE
+    const gallery = view === ViewMode.GRID || view === ViewMode.GENRE || view === ViewMode.SUBGENRE
     if (state.isLoading) return <Ghosts gallery={gallery} />
     if (state.filteredAlbums.length === 0) return <Empty hasItems={state.albums.length > 0} controller={controller} />
     const known = valuesOf(state)

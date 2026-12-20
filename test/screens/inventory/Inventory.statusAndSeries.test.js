@@ -61,9 +61,9 @@ describe('the inventory screen (F71)', () => {
         document.body.innerHTML = ''
     })
 
-    // F114 (REQ-07): on the computer the counts are one segmented control, «All · Owned · Not Owned · Wishlist», each with its number
+    // F114 (REQ-07), F131: on the computer the counts are «All · Owned · Not Owned · Wishlist», each with its number, in the box «Status» of the side panel
     const segments = () => [...document.querySelectorAll('[data-status-count]')]
-    const said = () => segments().map(segment => [segment.dataset.statusCount, segment.firstChild.textContent, segment.querySelector('.seg-control__count').textContent])
+    const said = () => segments().map(segment => [segment.dataset.statusCount, segment.firstChild.textContent, segment.querySelector('.inv-side__count').textContent])
 
     it('the header shows "N albums" and the counts, each with its name', async () => {
         const stats = document.querySelector('.stats-row')
@@ -76,7 +76,7 @@ describe('the inventory screen (F71)', () => {
         expect(segments().map(count => count.tagName)).toEqual(['BUTTON', 'BUTTON', 'BUTTON', 'BUTTON'])
         expect(segments().map(count => count.getAttribute('aria-pressed'))).toEqual(['true', 'false', 'false', 'false'])
         expect(segments().slice(1).every(count => count.getAttribute('type') === 'button' && count.title === 'Show only these albums; press again to show all')).toBe(true)
-        expect(document.querySelector('.inventory-status-seg').getAttribute('role')).toBe('group')
+        expect(document.querySelector('[data-side-box="status"] [role="group"]').getAttribute('role')).toBe('group')
         expect(document.getElementById('ownershipFilter')).toBe(null)
     })
 

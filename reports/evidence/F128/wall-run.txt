@@ -1,13 +1,15 @@
 PASS chromium-1280 · the computer keeps its screen: no wall, no views, the status segments — {"wall":false,"views":false,"segments":4}
 PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
-PASS chromium-390 · never chose: the wall of 40 covers, four a row, at least 16 whole on the first screen — {"items":40,"seen":24,"perRow":4,"rows":2,"views":["Capas:true","Gêneros:false","Valor:null"],"hero":"Acervo40","oneRow":true}
-PASS chromium-390 · as the prototype: «Acervo · N» with «⋯» beside it, one row of «Capas · Gêneros · Valor» and Filtros, no search row — Capas:true|Gêneros:false|Valor:null · Acervo40
+PASS chromium-390 · never chose: the wall of 40 covers, four a row, at least 16 whole on the first screen — {"items":40,"seen":24,"perRow":4,"rows":2,"views":["Álbuns:true","Gêneros:false","Subgêneros:false","Valor:null"],"hero":"Acervo40","oneRow":true}
+PASS chromium-390 · as the prototype: «Acervo · N» with «⋯» beside it, one row of «Álbuns · Gêneros · Subgêneros · Valor» and Filtros, no search row — Álbuns:true|Gêneros:false|Subgêneros:false|Valor:null · Acervo40
 PASS chromium-390 · a tap on a cover opens its sheet, with the status row — Disco 1
 PASS chromium-390 · the status changes from the sheet (Tenho → Desejo) and the cover shows it — wishlist
 PASS chromium-390 · «Gêneros»: a row of genre cards with mosaics that slides sideways, the wall under it — {"cards":["rock","brasil","pop"],"mosaic":12,"covers":40,"slides":true}
 PASS chromium-390 · a tap on «Pop» filters the covers under it to Pop — {"covers":4,"pressed":"true","card":4}
-PASS chromium-390 · «Valor» opens a sheet over the wall: the totals, the two downloads and a note with the ℹ icon — {"sheet":"Valor do acervo","totals":true,"downloads":2,"info":true,"covers":4}
+PASS chromium-390 · «Subgêneros»: cards per subgenre; a tap filters the covers to its count — {"cards":["Hard Rock","Alternative Rock","Britpop","Grunge","Samba Rock"],"covers":40,"first":"rock/hard rock","count":8} → 8
+PASS chromium-390 · «Filtros» has no Gênero group on Gêneros and Subgêneros, and has it on Álbuns — genres false, subgenres false, albums true
+PASS chromium-390 · «Valor» opens a sheet over the wall: the totals, the two downloads and a note with the ℹ icon — {"sheet":"Valor do acervo","totals":true,"downloads":2,"info":true,"covers":40}
 PASS chromium-390 · «Baixar CSV» from «Valor» gives the 40 albums — acervo-album-blender-2026-12-20.csv 40 albums
 PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
 
-11 of 11 passed
+13 of 13 passed
