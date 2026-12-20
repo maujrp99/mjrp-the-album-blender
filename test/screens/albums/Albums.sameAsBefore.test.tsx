@@ -120,6 +120,17 @@ export function canonFold(html: string | null): string | null {
         group.querySelector('.series-group-header')?.remove()
         group.replaceWith(...group.childNodes)
     })
+    // F134 (MJRP, 2026-12-20, option D): a series row has its covers stacked, the years after the count and, on the phone, the blender; an
+    // open series is a shelf that slides (the computer's arrows at its ends) around the same cards the grid had: those are taken out and
+    // the grid put back as it was
+    box.querySelectorAll('.series-stack, .series-group-header__years').forEach(element => element.remove())
+    box.querySelectorAll('.series-blend-phone, .series-shelf__nav').forEach(button => button.closest('.icon-button-wrap')?.remove())
+    box.querySelectorAll('.series-group-header__title.is-turnable').forEach(title => title.classList.remove('is-turnable'))
+    box.querySelectorAll('.series-shelf').forEach(shelf => {
+        const track = shelf.querySelector('.series-shelf__track')
+        track?.classList.remove('series-shelf__track')
+        shelf.replaceWith(...shelf.childNodes)
+    })
     box.querySelectorAll<HTMLSelectElement>('#filter-series, #sheetFilter_series').forEach(list => {
         const [first, ...rest] = [...list.querySelectorAll('option')]
         rest.sort((a, b) => a.textContent!.trim().localeCompare(b.textContent!.trim(), undefined, { sensitivity: 'base', numeric: true }))

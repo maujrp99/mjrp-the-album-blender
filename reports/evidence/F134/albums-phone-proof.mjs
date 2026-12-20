@@ -69,7 +69,7 @@ async function run(engine, width, height) {
   const ctx = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce', deviceScaleFactor: 2, locale: 'pt-BR', colorScheme: 'dark', serviceWorkers: 'block', ...(phone ? { hasTouch: true, isMobile: true } : {}) })
   const stub = firestoreStub(SERIES)
   const errors = []
-  await ctx.addInitScript((mode) => { try { localStorage.setItem('albumblender:lang', 'pt'); localStorage.setItem('albumsViewMode', mode) } catch {} }, process.env.VIEW || 'grid')
+  await ctx.addInitScript((mode) => { try { localStorage.setItem('albumblender:lang', 'pt'); localStorage.setItem('albumsViewMode', mode) } catch {} }, process.env.VIEW || 'compact')
   await ctx.addInitScript(MUSICKIT)
   await ctx.route('**/*', async (route) => {
     const url = route.request().url()
@@ -101,6 +101,21 @@ async function run(engine, width, height) {
     })
     say(`${tag} · the search: the input lies inside its field, no box of its own`, bar.input && bar.field && bar.input[1] >= bar.field[1] && bar.input[1] + bar.input[3] <= bar.field[1] + bar.field[3] && /rgba\(0, 0, 0, 0\)|transparent/.test(bar.inputBg), JSON.stringify(bar))
     say(`${tag} · the funnel draws its icon at 16 px or more`, bar.funnelIcon && bar.funnelIcon[2] >= 16, JSON.stringify(bar))
+    const shelf = await page.evaluate(() => {
+      const g = document.querySelector('.series-group[data-series-id="s-disc"]')
+      const track = g?.querySelector('.series-shelf__track')
+      const tops = track ? [...track.children].map((c) => Math.round(c.getBoundingClientRect().top)) : []
+      return { stack: g?.querySelectorAll('.series-stack__cover').length ?? 0, years: g?.querySelector('.series-group-header__years')?.textContent ?? null, cards: tops.length, oneRow: tops.length > 0 && tops.every((t) => t === tops[0]), slides: track ? track.scrollWidth > track.clientWidth : false, blend: Boolean(g?.querySelector(document.documentElement.clientWidth < 900 ? '.series-blend-phone' : '[data-action="blend-series"]')) }
+    })
+    say(`${tag} · a series row shows its covers stacked, the albums and the years, and the blender`, shelf.stack === 3 && shelf.years === ' · 1970–1976' && shelf.blend, JSON.stringify(shelf))
+    say(`${tag} · an open series is a shelf: one row of covers that slides sideways`, shelf.cards === 3 && shelf.oneRow && (shelf.slides || !phone), JSON.stringify(shelf))
+    if (phone) {
+      const at = async () => { const b = await page.locator('.series-group[data-series-id="s-punk"] .series-group-header h2').boundingBox(); await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); await page.waitForTimeout(400) }
+      await at()
+      const turned = await page.evaluate(() => document.querySelector('.series-group[data-series-id="s-punk"]')?.classList.contains('is-folded'))
+      say(`${tag} · a tap on the name of a series folds it`, turned === true, String(turned))
+      await at()
+    }
     const fold = await page.$('#seriesFoldAll')
     if (fold) { await fold.click(); await page.waitForTimeout(600); await page.evaluate(() => window.scrollTo(0, 0)); await shot('2-folded') }
     const heads = await page.evaluate(() => [...document.querySelectorAll('.series-group-header')].slice(0, 3).map((h) => {

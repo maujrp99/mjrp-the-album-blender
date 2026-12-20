@@ -21,6 +21,8 @@ export const albums = {
     'albums.series.expand': 'Expand {name}',
     'albums.series.collapseAll': 'Collapse all',
     'albums.series.expandAll': 'Expand all',
+    'albums.shelf.back': 'Back along the shelf',
+    'albums.shelf.forward': 'Forward along the shelf',
 
     'albums.empty.title': 'No albums in library',
     'albums.empty.about': 'Create a series from the home page to get started',

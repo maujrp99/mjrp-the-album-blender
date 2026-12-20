@@ -9,6 +9,13 @@
 
 
 
+## [2026-12-20 15:01] decision — F134: a opção D na lista de séries do Álbuns (capas empilhadas e estante que desliza)
+Branch: claude/project-thread-fs06x8
+
+- MJRP (13:45) pediu combinar Elevar e Transformar; (13:46) «para o celular e para o computador ... interativa com exemplos reais»: opção D no comparador (https://claude.ai/artifact/MC2AC3QaQFbhqYYG2qBmd5). (14:53) «Implementar a D», «talvez eu mude depois no desktop».
+- Feito no PR 26 (ainda aberto): `SeriesGroups.tsx` (SeriesStack, yearSpan, SeriesShelf), `css/series-shelf.css`, phone em `css/mobile/albums.css`; ícone ChevronLeft (Lucide). Prova Chromium 13/13; vitest 1302/1302.
+- [revisável] decidido pelo agente: a estante só na vista de grade (a de lista segue com a tabela de faixas); no celular o botão de recolher cobre capas e nome, invisível, para o toque, o teclado e o leitor de tela usarem o mesmo controle.
+
 ## [2026-12-20 13:20] decision — F134: a barra e a seta das séries do Álbuns no iPhone
 Branch: claude/project-thread-fs06x8
 

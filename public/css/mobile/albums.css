@@ -494,53 +494,107 @@
     background: none;
   }
 
-  /* The header of a series: the name wraps (never past the screen), the count under it, the «⋯»
-     at the right; it stays under the top bar while its albums scroll */
+  /* The header of a series (F134, option D): the covers stacked, the name (wraps to two lines) with the albums and the years under it,
+     the blender and the «⋯» at the right. The whole row folds and opens the series: the fold button lies over the covers and the name,
+     drawn invisible, so the finger, the keyboard and the screen reader all reach the same control. It stays under the top bar. */
   .albums-view .series-group-header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto auto;
     align-items: center;
-    gap: 8px;
+    gap: 4px;
     position: sticky;
     top: calc(var(--phone-topbar-h) + var(--phone-safe-top));
     z-index: 5;
     margin: 0 0 12px;
-    padding: 8px 0;
+    padding: 10px 0;
     background: var(--albums-page);
     border-bottom: 1px solid var(--albums-line);
   }
 
-  /* The arrow on the line of the name, the count under the name (F134): before, the column put the arrow on a line of its own */
   .albums-view .series-group-header__title {
+    position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    column-gap: 2px;
+    column-gap: 12px;
     row-gap: 2px;
+    align-content: center;
     min-width: 0;
+  }
+
+  .albums-view .series-group-header .icon-button-wrap:has(> .series-blend-phone) {
+    display: inline-flex;
   }
 
   .albums-view .series-group-header .series-fold {
-    grid-row: 1 / span 2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: auto;
+    height: auto;
     min-width: 0;
-    height: var(--phone-target);
+    margin: 0;
     padding: 0;
-    margin-left: -6px;
-    color: var(--albums-text-2);
+    border-radius: 8px;
+    background: none;
+    opacity: 0;
+  }
+
+  .albums-view .series-group-header .series-fold:focus-visible {
+    opacity: 1;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
 
   .albums-view .series-group-header .series-fold svg {
-    width: 20px;
-    height: 20px;
+    display: none;
   }
+
+  .albums-view .series-group-header .series-stack {
+    grid-row: 1 / span 2;
+    width: 62px;
+    height: 54px;
+  }
+
+  .albums-view .series-group-header .series-stack__cover {
+    width: 42px;
+    height: 42px;
+  }
+
+  .albums-view .series-group-header .series-stack__cover:nth-child(2) { left: 10px; }
+  .albums-view .series-group-header .series-stack__cover:nth-child(3) { left: 20px; }
 
   .albums-view .series-group-header__title > h2,
   .albums-view .series-group-header__title > .series-group-header__count {
     grid-column: -2 / -1;
+  }
+
+  .albums-view .series-group-header__count {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* the open series says so in the flame's orange: the row itself is the switch */
+  .albums-view .series-group:not(.is-folded) .series-group-header h2 {
+    color: var(--phone-accent);
+  }
+
+  .albums-view .series-group-header .series-blend-phone {
+    width: 40px;
+    height: var(--phone-target);
+    border: 0;
+    color: var(--phone-accent);
+  }
+
+  .albums-view .series-group-header .series-blend-phone .icon-button__icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* the shelf of the phone: the covers slide with the finger, two and a bit on the screen so the next one says «there is more» */
+  .albums-view .series-shelf__track > * {
+    flex-basis: 40%;
   }
 
   /* a folded series is one row: no room kept under it for albums that are not drawn */
