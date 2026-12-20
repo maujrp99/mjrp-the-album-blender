@@ -1,0 +1,10 @@
+PASS chromium-1280 · every row has a grip, can be dragged and keeps ↑ ↓ ✕; the sentence names the drag — {"rows":4,"grips":4,"draggable":4,"arrows":4,"sentence":"A ordem conta: a Mistura lê os álbuns nesta ordem ao distribuir as faixas pelas playlists. Arraste pela alça ou use ↑ ↓ para mudá-la.","sideways":0}
+PASS chromium-1280 · a drag by the grip takes the first album to the third place, the others keep their order — Black Rose | Nightlife | Jailbreak | Fighting
+PASS chromium-1280 · a drag up puts the last album at the top — Fighting | Black Rose | Nightlife | Jailbreak
+PASS chromium-1280 · the arrows still move one place — Black Rose | Fighting | Nightlife | Jailbreak
+PASS chromium-1280 · nothing spills sideways — 0
+PASS chromium-1280 · nothing was written; no error of the page; Apple and Spotify never reached — 0 writes  aborted: 
+PASS chromium-390 · the phone's sheet keeps the arrows and has no grip and no drag — {"rows":4,"grips":0,"draggable":0,"arrows":4}
+PASS chromium-390 · nothing was written; no error of the page; Apple and Spotify never reached — 0 writes  aborted: 
+
+8 of 8 passed

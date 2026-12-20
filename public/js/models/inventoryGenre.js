@@ -11,6 +11,7 @@
  */
 
 import { catalogGenresOf } from './albumType.js'
+import { classifyGenre } from './genreFamilies.js'
 
 /** Where the genres shown came from: the first catalogue asked (genres and styles), the second (one broad genre), or the person. */
 export const GENRE_SOURCES = Object.freeze({ FIRST: 'first', SECOND: 'second', YOU: 'you' })
@@ -101,13 +102,24 @@ export function genresFromText(text) {
     return cleanNames(String(text ?? '').split(','))
 }
 
-/** Does the item pass the genre filter? `all` lets every item through; `none`, the ones with no genre. */
+/**
+ * The one genre of an item, with its family (rock) and its subgenre (F119, S-92): from the names the person wrote, else the styles then the
+ * genres read (the most specific first), by the table of models/genreFamilies.js. null while the item has no genre.
+ * @returns {{ genre: string, family: string|null, subgenre: string|null } | null}
+ */
+export function genreOfItem(item) {
+    const written = cleanNames(item?.genresWritten)
+    const read = item?.genreRead
+    const names = written.length > 0 ? written : [...cleanNames(read?.styles), ...cleanNames(read?.genres)]
+    return classifyGenre(names, item?.artist)
+}
+
+/** Does the item pass the genre filter? `all` lets every item through; `none`, the ones with no genre. The filter asks for the one genre of the item (F119). */
 export function matchesGenre(item, genre = ALL_GENRES) {
     const wanted = wantedGenres(genre)
     if (wanted.length === 0) return true
-    const { genres } = genresOfItem(item)
-    const have = new Set(genres.map(name => name.toLowerCase()))
-    return wanted.some(one => (one === NO_GENRE ? genres.length === 0 : have.has(one.toLowerCase())))
+    const one = genreOfItem(item)
+    return wanted.some(name => (name === NO_GENRE ? one === null : one !== null && one.genre.toLowerCase() === name.toLowerCase()))
 }
 
 /**
@@ -120,7 +132,7 @@ export function wantedGenres(genre) {
 }
 
 /**
- * The genres present in the items, for the filter: each with how many items have it, the biggest
+ * The genres present in the items (one per item, F119), for the filter: each with how many items have it, the biggest
  * first (a tie in alphabetical order), and «no genre yet» last when some item has none.
  * @returns {Array<{ genre: string, count: number }>}
  */
@@ -128,13 +140,11 @@ export function genreChoices(items) {
     const counts = new Map()
     let without = 0
     for (const item of items || []) {
-        const { genres } = genresOfItem(item)
-        if (genres.length === 0) without += 1
-        genres.forEach(name => {
-            const key = name.toLowerCase()
-            const known = counts.get(key)
-            counts.set(key, known ? { ...known, count: known.count + 1 } : { genre: name, count: 1 })
-        })
+        const one = genreOfItem(item)
+        if (!one) { without += 1; continue }
+        const key = one.genre.toLowerCase()
+        const known = counts.get(key)
+        counts.set(key, known ? { ...known, count: known.count + 1 } : { genre: one.genre, count: 1 })
     }
     const choices = [...counts.values()].sort((a, b) => b.count - a.count || a.genre.localeCompare(b.genre))
     return without > 0 ? [...choices, { genre: NO_GENRE, count: without }] : choices

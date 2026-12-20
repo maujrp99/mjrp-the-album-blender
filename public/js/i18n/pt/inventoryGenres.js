@@ -8,6 +8,8 @@ export const inventoryGenres = {
     'inventory.genre.all': 'Todos os gêneros',
     'inventory.genre.none': 'Sem gênero ainda',
     'inventory.genre.choice': '{genre} ({count})',
+    'inventory.genre.family.other': 'Outros',
+    'inventory.genre.noSubgenre': 'Sem subgênero',
     'inventory.genres.read': 'Ler gêneros',
     'inventory.genres.stop': 'Parar',
     'inventory.genres.progress': 'Lendo gêneros… {done} de {total}',

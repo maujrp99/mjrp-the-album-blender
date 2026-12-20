@@ -200,6 +200,11 @@
 .home-rows { list-style: none; margin: 0; padding: 0; overflow: auto; display: grid; gap: 4px; align-content: start; }
 .home-rows li { display: grid; grid-template-columns: 28px 44px 1fr auto; align-items: center; gap: 12px; padding: 4px 6px; border-radius: 10px; }
 .home-rows li:hover { background: rgba(255, 255, 255, 0.04); }
+.home-rows--drag li { grid-template-columns: 20px 28px 44px 1fr auto; cursor: grab; } /* F121: the grip, then the place */
+.home-rows--drag li:active { cursor: grabbing; }
+.home-rows li[data-over] { box-shadow: inset 0 3px 0 var(--home-flame-a); }
+.home-grip { display: grid; place-items: center; width: 20px; height: 32px; color: #a0a0a8; }
+.home-grip .home-ico { width: 16px; height: 16px; }
 .home-rows li.is-moved { background: rgba(249, 115, 22, 0.12); box-shadow: inset 3px 0 0 var(--home-flame-a); }
 .home-num { font: 800 16px var(--home-text-font); text-align: center; }
 .home-rcv { width: 44px; height: 44px; border-radius: 6px; overflow: hidden; display: block; background: #1c1c22; }

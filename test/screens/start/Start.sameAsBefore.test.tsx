@@ -48,6 +48,17 @@ export function withoutF115(page: string | null): string | null {
     return page.replace(KIND_ROW, '').replace(KIND_GROUP, SEARCH_ICON).replace(AS_ALBUM, '')
 }
 
+const GRIP = /<i aria-hidden="true" class="home-grip" title="[^"]*"><svg class="home-ico" shape="[^"]*"\/><\/i>/g
+const ORDER_DRAG = 'Drag by the grip or use ↑ ↓ to change it.'
+/**
+ * A page with what F121 added taken out: in the computer's panel, the grip of each row, the row that can be dragged (`draggable`), the class of
+ * the list that says so, and the order sentence that names the drag (back to «Use ↑ ↓ to change it.»).
+ */
+export function withoutF121(page: string | null): string | null {
+    if (!page?.startsWith('<')) return page
+    return page.replace(GRIP, '').replaceAll(' draggable="true"', '').replaceAll('class="home-rows home-rows--drag"', 'class="home-rows"').replace(ORDER_DRAG, 'Use ↑ ↓ to change it.')
+}
+
 /** Plays a scenario on the new screen and gives what it wrote down. */
 export async function play(scenario: Scenario): Promise<Record<string, string | null>> {
     const phone = asPhone(Boolean((scenario as { phone?: boolean }).phone))
@@ -119,7 +130,7 @@ describe('the Start screen in React draws what the hand-made one drew', () => {
             if (process.env.F83_DUMP) (await import('node:fs')).writeFileSync(`${process.env.F83_DUMP}/${key.replace(/\W+/g, '_')}.json`, JSON.stringify(snaps))
             expect(Object.keys(snaps)).toEqual(Object.keys(captured[key]))
             for (const [label, page] of Object.entries(snaps)) {
-                expect(withoutF115(page), `${key} · ${label}`).toBe(captured[key][label])
+                expect(withoutF115(withoutF121(page)), `${key} · ${label}`).toBe(captured[key][label])
             }
         })
     }
@@ -163,5 +174,18 @@ describe('the proof catches a difference', () => {
         const scenario = SCENARIOS.find(s => s.name === 'choosing covers')!
         const snaps = await play(scenario)
         expect(snaps['focus · after a cover']!.replace('home-card', 'home-other')).not.toBe(captured[keyOf(scenario)]['focus · after a cover'])
+    })
+})
+
+describe('what F121 added is the grip and the drag of the computer\'s panel, and the page holds it', () => {
+    afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers(); vi.restoreAllMocks() })
+
+    it('each row of the order panel has its grip and can be dragged, the sentence names the drag, and only that differs', async () => {
+        const scenario = SCENARIOS.find(s => s.name === 'the order panel')!
+        const snaps = await play(scenario)
+        const [label, page] = Object.entries(snaps).find(([, html]) => html?.includes('home-rows--drag'))!
+        expect(page!.match(GRIP)!.length).toBeGreaterThan(1)
+        expect(page).toContain(ORDER_DRAG)
+        expect(withoutF115(withoutF121(page))).toBe(captured[keyOf(scenario)][label])
     })
 })

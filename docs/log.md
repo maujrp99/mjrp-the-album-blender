@@ -8,6 +8,26 @@
 
 
 
+
+
+## [2026-12-20 01:55] decision — F119: o mapa de gêneros da planilha, o Brasil e «Por gênero» no menu
+Branch: claude/project-thread-2087vw
+
+- MJRP (01:25): a planilha «TAB Genres Subgenres Maps» para Rock, Eletrônica e Hip Hop; o Brasil em MPB, Samba, Pop, Bossa Nova, Baião, Soul e Rock (Pop Rock, Samba Rock, Metal, Mangue-Rock, Alternativo/Indie); uma tela de gestão de gêneros no Painel; conferir se o Painel foi afetado. (01:35) a versão atualizada da planilha e «já monte também o menu Genre, para montar séries por gêneros».
+- O mapa virou dado (`shared/content/genreMap.js`), gerado da planilha; o app troca pelo mapa publicado (`useGenreMap`). A seção do Painel ficou com outra thread (F120, S-93).
+- Painel: os textos de gênero da F111 não apareciam em «Textos» (dicionário separado); corrigido em `panelCode.ts`.
+- 22 de 22 no Chromium (`reports/evidence/F119/genre-families-run.txt`).
+- [revisável] decidido pelo agente: ver § Decisões do agente na spec da F119.
+
+## [2026-12-20 01:40] decision — F119: gênero e subgênero no Acervo, com o rock nas famílias do MJRP
+Branch: claude/project-thread-2087vw
+
+- MJRP (00:50): os gêneros ficaram granulares demais, principalmente no rock. (00:51) o Jorge Ben saiu como Latin Jazz: «Jorge Ben é MPB». (01:02) «Tudo bem Gênero e Subgênero pra mim», com o mapa dele de 27 subgêneros em 6 famílias do rock. Via rápida, a pedido dele (19/12 23:40).
+- Causa: o Apple Music manda um nome fino por álbum, e cada nome virava uma seção; o Discogs põe a música brasileira sob Latin e diz MPB só nos estilos.
+- Uma regra pura no app (`models/genreFamilies.js`): nada muda no servidor nem no banco, e nada precisa ser lido de novo. 20 de 20 no Chromium (`reports/evidence/F119/genre-families-run.txt`).
+- Peso: script principal +10 B, depois da 1ª tela +3.266 B (medidos na nuvem contra a main 2baf85eb); medir no Mac.
+- [revisável] decidido pelo agente: ver § Decisões do agente na spec da F119.
+
 ## [2026-12-19 22:50] decision — F122: dividir um álbum de vários discos em um álbum por disco
 Branch: claude/project-thread-iga818
 
@@ -9240,3 +9260,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-19 21:45] decision — dispensa 58557fd33f52 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge da correção que você pediu: a página de uma série filtrada volta a ter título, editar e excluir (F114). MJRP: «move logo pra prod pls»».
+
+## [2026-12-20 00:56] decision — dispensa e07fb307517b do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Fechar o merge de gênero e subgênero no Acervo (PR 13), já aprovado por você; o teto de peso conflitou e o merge resolvido à mão pede a dispensa. MJRP: «Tudo aprovado»».
