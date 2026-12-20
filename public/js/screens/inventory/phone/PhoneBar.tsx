@@ -10,6 +10,7 @@ import { choiceOf } from '../../../models/inventorySort.js'
 import { jumpsByLetter } from '../../../models/inventoryJump.js'
 import { phoneProgress } from '../../../models/inventoryCard.js'
 import { useSearchField } from '../Filters'
+import { ViewMode, viewForPhone } from '../../../models/inventoryViewMode.js'
 import type { InventoryController, InventoryState } from '../types'
 import { MoreIcon } from './PhoneRow'
 
@@ -38,6 +39,7 @@ function Progress({ state, controller }: { state: InventoryState; controller: In
 function FiltersButton({ state, onPress }: { state: InventoryState; onPress: () => void }) {
     // F128: the status is chosen in this sheet too, so it counts
     const on = (state.filters.format !== 'all' ? 1 : 0) + (choiceOf(state.sorting) !== DEFAULT_SORT ? 1 : 0) + (state.filters.ownership && state.filters.ownership !== 'all' ? 1 : 0)
+        + (state.filters.search && viewForPhone(state) !== ViewMode.LIST ? 1 : 0)
     return (
         <button type="button" className="inv-bar__button" data-phone-action="filters" data-on={String(on)} aria-label={on ? t('inventory.phone.filtersOn', { on }) : t('inventory.phone.filters')} onClick={onPress}>
             <svg className="inv-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></svg>
@@ -46,7 +48,28 @@ function FiltersButton({ state, onPress }: { state: InventoryState; onPress: () 
     )
 }
 
-export function PhoneBar({ state, controller, actions, views }: { state: InventoryState; controller: InventoryController; actions: BarActions; views?: ReactNode }) {
+/**
+ * F128, corrected to the prototype: on the wall and the genres the bar is one row, «Covers · Genres · Value» and «Filters» (the search lives in
+ * that sheet, «⋯» beside the title); the list keeps the bar it always had, with the views under it.
+ */
+function CompactBar({ state, controller, actions, views }: { state: InventoryState; controller: InventoryController; actions: BarActions; views?: ReactNode }) {
+    return (
+        <div className="inv-bar inv-bar--compact" id="inventoryPhoneBar">
+            <div className="inv-bar__row inv-bar__row--views">
+                {views}
+                <FiltersButton state={state} onPress={actions.onFilters} />
+            </div>
+            <Progress state={state} controller={controller} />
+        </div>
+    )
+}
+
+export function PhoneBar({ state, controller, actions, views, compact = false }: { state: InventoryState; controller: InventoryController; actions: BarActions; views?: ReactNode; compact?: boolean }) {
+    if (compact) return <CompactBar state={state} controller={controller} actions={actions} views={views} />
+    return <FullBar state={state} controller={controller} actions={actions} views={views} />
+}
+
+function FullBar({ state, controller, actions, views }: { state: InventoryState; controller: InventoryController; actions: BarActions; views?: ReactNode }) {
     const search = useSearchField(controller, state.filters.search || '')
     const byLetter = jumpsByLetter(choiceOf(state.sorting)) as boolean
     return (

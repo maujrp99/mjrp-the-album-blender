@@ -39,5 +39,7 @@ No iPhone, o título, as contagens, os totais, a moeda, os avisos e a barra ocup
 - [REQ-05] A situação é um grupo da folha «Filtros» e conta como filtro ligado · fixes S-97 · verified_by:: `test/screens/inventory/Inventory.wall.phone.test.js`
 - [REQ-06] Texto que informa leva o ícone ℹ (Lucide Info) e o que pede atenção o ⚠ (Lucide TriangleAlert): as notas das folhas, os avisos dos valores, a linha dos gêneros que faltam (também no computador) · fixes S-97 · verified_by:: `test/screens/inventory/Inventory.wall.phone.test.js`, `test/screens/inventory/Inventory.sameAsBefore.test.tsx`
 
+- [REQ-07] Correção «como no protótipo» (MJRP, 2026-12-20 10:52): o topo é «Acervo», «N · valor» e o ⋯ das ações (com um ponto âmbar quando há valores esperando); uma linha só com «Capas · Gêneros · Valor» e «Filtros»; a busca vai para a folha «Filtros»; «Gêneros» mostra cartões com mosaico de 4 capas que deslizam na horizontal, e tocar num cartão filtra a parede abaixo (tocar de novo mostra tudo; sair de «Gêneros» limpa o filtro); «Valor» abre uma folha («Valor do acervo») sem trocar a parede; «Ler gêneros» só aparece na lista, ou em «Gêneros» quando há gêneros esperando · fixes S-97 · verified_by:: `test/screens/inventory/Inventory.wall.phone.test.js`, `reports/evidence/F128/wall-proof.mjs`
+
 ## Open Questions
 - Nenhuma. Decidido pelo agente, revisável: a capa não mostra valor nem nome (o nome está no rótulo para leitor de tela); a lista continua para quem a escolher.

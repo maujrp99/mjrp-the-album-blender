@@ -9,6 +9,12 @@
 
 
 
+## [2026-12-20 11:05] decision — F128 (REQ-07): o Transformar do iPhone fica como no protótipo
+Branch: claude/project-thread-ublpwm
+- Palavras do MJRP (10:52): «mas o transformar para o iphone nao está como no prototipo!», «precisa corrigir», «o genero fica no topo no prototipo num slide horizontal, teoricamente vc deveria clicar no genero e filtrar as capas abaixo».
+- Topo «Acervo · N · valor» com ⋯ (ponto âmbar quando há valores esperando); uma linha com «Capas · Gêneros · Valor» e «Filtros»; busca dentro de «Filtros»; «Gêneros» = cartões com mosaico que deslizam e filtram a parede; «Valor» = folha, a parede fica; «Ler gêneros» sai de cima da parede.
+- Suíte inteira 7.182 passando; Chromium 11 de 11 (`reports/evidence/F128/wall-run.txt`). Depois: «Elevar» no computador (escolha do MJRP, 10:51).
+
 ## [2026-12-20 09:25] decision — F128: o Acervo no celular vira a parede de capas («Transformar»)
 Branch: claude/project-thread-ublpwm
 - Escolha do MJRP (08:50): «Vamos de transformar!». Parede de capas quatro por linha, topo de uma linha, vistas «Capas · Gêneros · Valor»; totais, moeda, avisos e downloads na vista «Valor»; a ficha do álbum muda a situação; a situação vira grupo de «Filtros»; ícones ℹ/⚠ nas notas e avisos. O computador não muda.

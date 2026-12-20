@@ -53,7 +53,7 @@ export const genreSectionIds = (state: InventoryState): string[] =>
 
 const familyName = (family: string): string => familyLabel(family, getLocale()) ?? t('inventory.genre.family.other')
 
-const genreName = (genre: string): string => (genre === NO_GENRE ? t('inventory.genre.none') : genreLabel(genre, getLocale()))
+export const genreName = (genre: string): string => (genre === NO_GENRE ? t('inventory.genre.none') : genreLabel(genre, getLocale()))
 
 /** Takes every album of a section (as the filters show it) to the Start screen, named after the genre (none for «No genre yet»). */
 export function createSeriesOfGenre(genre: string, items: InventoryItem[], go: (path: string) => void = navigate): void {

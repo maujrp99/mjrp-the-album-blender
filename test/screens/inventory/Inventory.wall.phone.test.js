@@ -2,7 +2,7 @@
  * F128 (S-97) - the inventory on the phone, «Transformar»: the collection is the screen. One line above the wall (the title, how many albums,
  * what the owned ones are worth, and a mark when values wait); the views «Covers · Genres · Value» under the search; the wall of covers, four a
  * row, with the mark of each status; a tap on a cover opens the sheet of the album, which changes its status; the status filter in «Filters»;
- * the list still there for someone who chooses it. Replaces the gallery of cards of F89 (test/screens/inventory/Inventory.gallery.phone.test.js).
+ * the list still there for someone who chooses it. Replaces the gallery of cards of F89. Corrected to the prototype on 2026-12-20 (MJRP: «o transformar para o iphone nao está como no prototipo»): «⋯» beside the title, one row of views and «Filters», genre cards that filter the wall, «Value» as a sheet.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
@@ -40,6 +40,7 @@ const rows = () => [...document.querySelectorAll('.inv-row')]
 const sheet = () => document.querySelector('.sheet:not(.sheet--closing)')
 const views = () => [...document.querySelectorAll('[data-wall-view]')]
 const pressed = () => views().map(button => `${button.dataset.wallView}:${button.getAttribute('aria-pressed')}`)
+const genreCards = () => [...document.querySelectorAll('[data-genre-card]')]
 
 describe('the inventory on the phone, the wall of covers (F128)', () => {
     let view
@@ -58,17 +59,33 @@ describe('the inventory on the phone, the wall of covers (F128)', () => {
         expect(rows()).toHaveLength(0)
         expect(text(document.querySelector('.inv-more'))).toBe('Showing 50 of 120Show 50 more')
         expect(views().map(text)).toEqual(['Covers', 'Genres', 'Value'])
-        expect(pressed()).toEqual(['grid:true', 'genre:false', 'value:false'])
+        expect(pressed()).toEqual(['grid:true', 'genre:false', 'value:null'])
     })
 
-    it('one line above the wall: the title and how many albums; no status counts, no totals, no currency there', async () => {
+    it('as the prototype: «Inventory · 3» with «⋯» beside it, and one row with the views and «Filters»: no search row, no counts, no totals', async () => {
         view = await open(3)
         const hero = document.querySelector('[data-role="inventory-hero"]')
-        expect(text(hero.querySelector('h1'))).toBe('My Collection')
-        expect(text(hero.querySelector('[data-role="hero-sum"]'))).toBe('3 albums')
+        expect(text(hero.querySelector('h1'))).toBe('Inventory')
+        expect(text(hero.querySelector('[data-role="hero-sum"]'))).toBe('3')
+        expect(hero.querySelector('[data-phone-action="actions"]')).not.toBeNull()
+        expect(document.querySelectorAll('[data-phone-action="actions"]')).toHaveLength(1)
+        const row = document.querySelector('.inv-bar__row--views')
+        expect(row.querySelector('.inv-views')).not.toBeNull()
+        expect(row.querySelector('[data-phone-action="filters"]')).not.toBeNull()
+        expect(document.querySelector('#inventorySearch')).toBeNull()
+        expect(document.querySelector('[data-phone-action="jump"]')).toBeNull()
         expect(document.querySelector('.inv-phone-header [data-status-count]')).toBeNull()
-        expect(document.querySelector('.inv-phone-header #inventoryTotals')).toBeNull()
-        expect(document.querySelector('[data-phone-action="hero-attention"]')).toBeNull()
+        expect(document.querySelector('#inventoryTotals')).toBeNull()
+        expect(document.querySelector('[data-role="genre-run"]')).toBeNull()
+    })
+
+    it('the search of the wall is the first thing of «Filters», and it filters the wall', async () => {
+        view = await open(6)
+        await press(document.querySelector('[data-phone-action="filters"]'))
+        const field = sheet().querySelector('#inventorySearch')
+        expect(field).not.toBeNull()
+        await run(() => view.controller.handleFilterChange('search', 'Album 5'))
+        expect(covers().map(cover => cover.dataset.albumId)).toEqual(['inv-005'])
     })
 
     it('each cover: the picture, the mark of its status, and a name that says the album and the status', async () => {
@@ -103,39 +120,56 @@ describe('the inventory on the phone, the wall of covers (F128)', () => {
         expect(albumWindow.show.mock.calls[0][0].id).toBe('inv-001')
     })
 
-    it('«Genres» shows the wall in one section per genre, and is kept as the view', async () => {
+    it('«Genres»: a row of cards, one per genre with a mosaic of its covers; a tap filters the wall under it, a second tap shows all', async () => {
         view = await open(4)
         await press(document.querySelector('[data-wall-view="genre"]'))
-        expect(pressed()).toEqual(['grid:false', 'genre:true', 'value:false'])
-        const sections = [...document.querySelectorAll('[data-role="genre-section"]')]
-        expect(sections.length).toBe(2)
-        expect(sections.every(section => section.querySelector('.inv-wall .inv-wall__item'))).toBe(true)
+        expect(pressed()).toEqual(['grid:false', 'genre:true', 'value:null'])
         expect(localStorage.getItem('mjrp_inventory_view_mode')).toBe('genre')
+        expect(genreCards().map(card => text(card.querySelector('.inv-genre-card__name')))).toEqual(['Rock', 'Jazz'])
+        expect(genreCards().map(card => card.querySelectorAll('.inv-genre-card__cover').length)).toEqual([3, 1])
+        expect(covers()).toHaveLength(4)
+        const rock = genreCards().find(card => text(card) .startsWith('Rock'))
+        await press(rock)
+        expect(rock.getAttribute('aria-pressed')).toBe('true')
+        const count = parseInt(text(rock.querySelector('.inv-genre-card__count')), 10)
+        expect(count).toBeGreaterThan(0)
+        expect(covers()).toHaveLength(count)
+        await press(genreCards().find(card => text(card).startsWith('Rock')))
+        expect(covers()).toHaveLength(4)
     })
 
-    it('«Value» puts the totals, the currency and the two downloads where the wall was; «Covers» brings the wall back', async () => {
+    it('leaving «Genres» for «Covers» lets go of the genre chosen on a card', async () => {
+        view = await open(4)
+        await press(document.querySelector('[data-wall-view="genre"]'))
+        await press(genreCards().find(card => text(card).startsWith('Rock')))
+        expect(covers().length).toBeLessThan(4)
+        await press(document.querySelector('[data-wall-view="grid"]'))
+        expect(covers()).toHaveLength(4)
+        expect(genreCards()).toHaveLength(0)
+    })
+
+    it('«Value» opens a sheet over the wall with the totals, the currency, the two downloads and an ℹ note; the wall stays', async () => {
         view = await open(3)
         await press(document.querySelector('[data-wall-view="value"]'))
-        expect(pressed()).toEqual(['grid:false', 'genre:false', 'value:true'])
-        const panel = document.querySelector('[data-role="value-panel"]')
+        expect(sheet().id).toBe('inventoryValuePanelSheet')
+        expect(text(sheet().querySelector('.sheet__title'))).toBe('Value of the collection')
+        const panel = sheet().querySelector('[data-role="value-panel"]')
         expect(panel.querySelector('#inventoryTotals')).not.toBeNull()
         expect(panel.querySelector('#currencySelector')).not.toBeNull()
         expect(['downloadXlsxBtn', 'downloadCsvBtn'].map(id => panel.querySelector(`#${id}`) !== null)).toEqual([true, true])
         expect(panel.querySelector('.inv-note--info svg')).not.toBeNull()
-        expect(covers()).toHaveLength(0)
-        await press(document.querySelector('[data-wall-view="grid"]'))
         expect(covers()).toHaveLength(3)
-        expect(document.querySelector('[data-role="value-panel"]')).toBeNull()
+        expect(pressed()).toEqual(['grid:true', 'genre:false', 'value:null'])
     })
 
-    it('«About the values» opens the sheet of the values from the view «Value», where the totals went', async () => {
+    it('«About the values» in the sheet of «Value» opens the sheet of the values', async () => {
         view = await open(3)
         expect(document.querySelector('[data-values-about]')).toBeNull()
         await press(document.querySelector('[data-wall-view="value"]'))
-        await press(document.querySelector('[data-values-about]'))
-        expect(sheet()).not.toBeNull()
-        expect(sheet().id).toBe('inventoryValuesSheet')
-        expect(text(sheet().querySelector('.sheet__title'))).toBe('About the values')
+        await press(sheet().querySelector('[data-values-about]'))
+        const about = document.querySelector('#inventoryValuesSheet')
+        expect(about).not.toBeNull()
+        expect(text(about.querySelector('.sheet__title'))).toBe('About the values')
     })
 
     it('while the inventory loads, the wall shows twelve ghost covers, hidden from screen readers', async () => {
@@ -163,7 +197,10 @@ describe('the inventory on the phone, the wall of covers (F128)', () => {
         await press(sheet().querySelector('[data-view="list"]'))
         expect(rows()).toHaveLength(3)
         expect(covers()).toHaveLength(0)
-        expect(pressed()).toEqual(['grid:false', 'genre:false', 'value:false'])
+        expect(pressed()).toEqual(['grid:false', 'genre:false', 'value:null'])
+        // the list keeps its bar: the search, the jump and «⋯» there, none beside the title
+        expect(document.querySelector('#inventoryPhoneBar #inventorySearch')).not.toBeNull()
+        expect(document.querySelector('[data-role="inventory-hero"] [data-phone-action="actions"]')).toBeNull()
     })
 
     it('the computer keeps its own top: the status segments and the totals, no wall', async () => {
