@@ -366,7 +366,7 @@ describe('the overview of the Painel on the shell of the kit (F100, REQ-01)', ()
         expect(app.querySelector('[data-waiting] .cms-wait-big')?.textContent).toBe('2 Portuguese texts to approve.')
         expect(app.querySelector('[data-act="approve-in-texts"]')?.className).toBe('ak-btn pri')
         const area = (id: string) => [...(app.querySelector(`[data-area="${id}"]`)?.children ?? [])].map((part) => part.textContent)
-        expect([...app.querySelectorAll('[data-area] b')].map((row) => row.textContent)).toEqual(['Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts', 'Crate', 'Blend recipes', 'Switches'])
+        expect([...app.querySelectorAll('[data-area] b')].map((row) => row.textContent)).toEqual(['Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts', 'Crate', 'Blend recipes', 'Genres', 'Switches'])
         expect(area('file')).toEqual(['Texts as a file (.md)', '4 texts in one file', 'Open →'])
         // UAT-338: the row says its state, and the badge sits with it
         expect(area('texts')).toEqual(['Texts', '4 texts2 wait for you', 'Open →'])

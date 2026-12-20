@@ -44,15 +44,16 @@ describe('one Firebase, and Firestore behind the repositories (UAT-14)', () => {
         const core = fs.readdirSync(DATA).filter(name => name.endsWith('.js')).sort()
 
         expect(core).toEqual(['BaseRepository.js', 'InventoryRepository.js', 'PlaylistRepository.js', 'PublishedContentRepository.js',
-            'PublishedContentSaveRepository.js', 'PublishedCrateRepository.js', 'PublishedIdentityRepository.js', 'PublishedRecipesRepository.js', 'PublishedSiteRepository.js', 'PublishedSourcesRepository.js', 'SeriesRepository.js', 'SpotifyEnrichmentRepository.js', 'UserRankingRepository.js', 'batchTransaction.js', 'schemaVersion.js', 'store.js'])
+            'PublishedContentSaveRepository.js', 'PublishedCrateRepository.js', 'PublishedGenresRepository.js', 'PublishedIdentityRepository.js', 'PublishedRecipesRepository.js', 'PublishedSiteRepository.js', 'PublishedSourcesRepository.js', 'SeriesRepository.js', 'SpotifyEnrichmentRepository.js', 'UserRankingRepository.js', 'batchTransaction.js', 'schemaVersion.js', 'store.js'])
         // F82: the CMS's published content has its instance (publishedContent.js) and, in a file only the Painel downloads,
         // the repository that saves (publishedContentWriter.js). It saves in one batch locked by the rules (shared/data/batchTransaction.js), so it
         // imports no SDK: firestoreStore.js is again the only file of the repositories that does (the judge of 2026-11-23, P2-1).
         // F82 TASK-04: the entry page's crate has its repository (PublishedCrateRepository.js) and its instance (publishedCrate.js), on the store
         // the Painel's save already has; only the Painel downloads them, and neither imports an SDK. F92: the recipes of the blend too
-        // (PublishedRecipesRepository.js, publishedRecipes.js) and the owner's ranking sources (PublishedSourcesRepository.js, publishedSources.js; F99), in the same way.
+        // (PublishedRecipesRepository.js, publishedRecipes.js) and the owner's ranking sources (PublishedSourcesRepository.js, publishedSources.js; F99), in the same way;
+        // F120: the map of genres too (PublishedGenresRepository.js, publishedGenres.js).
         expect(listJs('repositories').sort()).toEqual(['repositories/firestoreStore.js', 'repositories/publishedContent.js',
-            'repositories/publishedContentWriter.js', 'repositories/publishedCrate.js', 'repositories/publishedIdentity.js', 'repositories/publishedRecipes.js', 'repositories/publishedSite.js', 'repositories/publishedSources.js', 'repositories/userRankings.js'])
+            'repositories/publishedContentWriter.js', 'repositories/publishedCrate.js', 'repositories/publishedGenres.js', 'repositories/publishedIdentity.js', 'repositories/publishedRecipes.js', 'repositories/publishedSite.js', 'repositories/publishedSources.js', 'repositories/userRankings.js'])
         expect(offenders(listJs('repositories'), specifier => /firebase\/firestore/.test(specifier)).sort()).toEqual([
             'repositories/firestoreStore.js -> firebase/firestore'])
     })

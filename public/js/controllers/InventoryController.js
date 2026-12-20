@@ -20,6 +20,7 @@ import { inventoryService, readSeriesOfThePerson } from '../services/inventory/i
 import { inventoryValues } from '../services/inventory/inventoryValueWiring.js'
 import { InventoryValues } from './InventoryValues.js'
 import { InventoryGenres } from './InventoryGenres.js'
+import { publishedGenres } from '../services/content/publishedGenres.js'
 import { ALL_GENRES, genreChoices, genresOfItem } from '../models/inventoryGenre.js'
 import { optimizedAlbumLoader } from '../services/OptimizedAlbumLoader.js'
 import toast from '../stores/toasts.js'
@@ -149,6 +150,8 @@ export class InventoryController {
         // The switch of the Discogs values and the rates of the day are asked once, here; the screen
         // is already drawn and is drawn again when they come. Nothing is read from Discogs at open.
         this.valuesOpened = this.values.open().catch(error => console.warn('[InventoryController] The values could not be opened:', error))
+        // The map of genres the owner published in the Painel (F120): read once a visit; when it is taken, the albums are grouped again
+        this.genreMapOpened = publishedGenres.open().then((taken) => { if (taken) this._valuesChanged() }, () => {})
     }
 
     /**

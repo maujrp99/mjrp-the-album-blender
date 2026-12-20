@@ -32,6 +32,8 @@ import { CRATE, crateAlbums, crateLine, crateSide, longestLine } from './support
 import { PublishedRecipesRepository } from '../../shared/data/PublishedRecipesRepository.js'
 import { PublishedIdentityRepository } from '../../shared/data/PublishedIdentityRepository.js'
 import { PublishedSourcesRepository } from '../../shared/data/PublishedSourcesRepository.js'
+import { PublishedGenresRepository } from '../../shared/data/PublishedGenresRepository.js'
+import { GENRE_MAP } from '../../shared/content/genreMap.js'
 import { BALANCED_AS_SOURCE } from '../../shared/content/rankingSource.js'
 import { ICON_MAX, MARK_MAX, codeIdentity } from '../../shared/content/identity.js'
 
@@ -886,5 +888,49 @@ suite('published/sources: the ranking sources the owner made, as data (F99 REQ-0
         await assertFails(setDoc(sources(), { ...SOURCES, rev: 3, sources: { 'source-1': SOURCE(), 'source-2': SOURCE(), 'source-3': SOURCE() } }))
         await assertSucceeds(setDoc(sources(), { ...SOURCES, rev: 2, sources: { 'source-1': SOURCE(2), 'source-2': SOURCE(), 'source-3': SOURCE() } }))
         await assertFails(deleteDoc(sources()))
+    })
+})
+
+// ---------------------------------------------------------------------------------------------
+// The map of genres of the inventory (F120, S-93): `published/genres`
+// ---------------------------------------------------------------------------------------------
+suite('published/genres: the map of genres the inventory classifies by (F120)', () => {
+    const store = (db) => ({ db, doc, getDoc, setDoc, writeBatch, serverTimestamp })
+    const repository = (db) => { const given = store(db); return new PublishedGenresRepository({ ...given, runTransaction: batchTransaction(given) }) }
+    const genres = () => doc(as.admin(), 'published', 'genres')
+    const map = () => JSON.parse(JSON.stringify(GENRE_MAP))
+    const GENRES = { _schemaVersion: 1, rev: 1, map: GENRE_MAP }
+
+    beforeEach(async () => { await seedAdmin() })
+
+    it('everybody reads it, with no login', async () => {
+        await seed((db) => setDoc(doc(db, 'published', 'genres'), GENRES))
+        for (const who of ['nobody', 'guest', 'other', 'admin']) await assertSucceeds(getDoc(doc(as[who](), 'published', 'genres')))
+    })
+
+    it('the administrator saves it by the Painel\'s own save, rev 1 then 2, and who saved is in cmsWork', async () => {
+        const repo = repository(as.admin())
+        const fewer = map(); fewer.others.pop()
+        expect(await repo.saveGenres({ loadedRev: 0, map: fewer, updatedBy: ADMIN })).toMatchObject({ status: 'saved', rev: 1 })
+        expect(await repo.saveGenres({ loadedRev: 1, map: map(), updatedBy: ADMIN })).toMatchObject({ status: 'saved', rev: 2 })
+        expect((await getDoc(doc(as.nobody(), 'published', 'genres'))).data()).toMatchObject({ _schemaVersion: 1, rev: 2 })
+        expect((await getDoc(doc(as.admin(), 'cmsWork', 'save_genres'))).data()).toMatchObject({ doc: 'genres', rev: 2, keys: ['others'], updatedBy: ADMIN })
+    })
+
+    it('anybody but the administrator is refused, and nobody deletes it', async () => {
+        for (const who of ['other', 'guest', 'nobody', 'adminAnonymous']) await assertFails(setDoc(doc(as[who](), 'published', 'genres'), GENRES))
+        await seed((db) => setDoc(doc(db, 'published', 'genres'), GENRES))
+        await assertFails(deleteDoc(genres()))
+    })
+
+    it('a field more, a map without its three parts, Brasil under another id or too many genres are refused', async () => {
+        for (const data of [
+            { ...GENRES, extra: 1 },
+            { ...GENRES, map: { mapped: GENRE_MAP.mapped, brazil: GENRE_MAP.brazil } },
+            { ...GENRES, map: { ...GENRE_MAP, brazil: { ...GENRE_MAP.brazil, id: 'brazil' } } },
+            { ...GENRES, map: { ...GENRE_MAP, mapped: Array.from({ length: 21 }, () => GENRE_MAP.mapped[2]) } },
+            { ...GENRES, map: { ...GENRE_MAP, more: [] } }
+        ]) await assertFails(setDoc(genres(), data))
+        await assertSucceeds(setDoc(genres(), GENRES))
     })
 })

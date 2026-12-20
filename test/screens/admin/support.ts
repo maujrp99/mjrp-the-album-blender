@@ -27,6 +27,8 @@ import { albumBlenderPorts, kitTexts, type ContentStore, type SaveAnswer, type S
 import type { Dict, Locale } from '../../../public/js/screens/admin/model'
 import type { IdentityRead, IdentitySaveAnswer, IdentityStore, IdentityValue } from '../../../public/js/screens/admin/identityStore'
 import { codeIdentity } from '../../../shared/content/identity.js'
+import { codeGenreMap, type GenresRead, type GenresSaveAnswer, type GenresStore } from '../../../public/js/screens/admin/genresStore'
+import type { GenreMap } from '../../../public/js/screens/admin/genresModel'
 import { statesOf, type ServerLock, type SwitchId, type SwitchesSaveAnswer, type SwitchesStore } from '../../../public/js/screens/admin/switchesStore'
 import type { TranslateAsk, TranslateReason } from '../../../public/js/screens/admin/translate'
 import type { Check } from '../../../public/js/screens/admin/usePanel'
@@ -227,6 +229,32 @@ export function fakeIdentity(options: IdentityOptions = {}): { store: FakeIdenti
     return { store }
 }
 
+export interface FakeGenres extends GenresStore { saves: Array<{ loadedRev: number; map: GenreMap }> }
+export interface GenresOptions {
+    start?: GenresRead
+    /** The read fails. */
+    unread?: boolean
+    /** What a save answers instead of «saved» (once); it may throw. */
+    answer?: (ask: { loadedRev: number; map: GenreMap }) => Promise<GenresSaveAnswer>
+}
+
+/** The storage of the map of genres, in memory: it keeps what was saved and counts the revs (F120). */
+export function fakeGenres(options: GenresOptions = {}): { store: FakeGenres } {
+    let now = options.start ?? { map: codeGenreMap(), rev: 0, source: 'code' as const }
+    let answer = options.answer
+    const store: FakeGenres = {
+        saves: [],
+        read: async () => { if (options.unread) throw new Error('offline'); return now },
+        async save(ask) {
+            store.saves.push(ask)
+            if (answer) { const once = answer; answer = undefined; return once(ask) }
+            now = { map: ask.map, rev: ask.loadedRev + 1, source: 'published' }
+            return { status: 'saved', rev: now.rev, map: now.map }
+        },
+    }
+    return { store }
+}
+
 export interface SwitchesOptions {
     /** The `switches` map of the stored document (nothing: no document). */
     start?: Record<string, unknown>
@@ -307,10 +335,11 @@ export interface PropsOptions extends FakeOptions {
     switches?: SwitchesOptions
     sources?: SourcesOptions
     identity?: IdentityOptions
+    genres?: GenresOptions
     crate?: CrateOptions
     recipes?: RecipesOptions
     /** The section the Painel opens on (the address's); without it, the texts of `screen`. */
-    section?: 'crate' | 'recipes' | 'switches' | 'identity' | 'tab' | 'menu' | 'file' | ''
+    section?: 'crate' | 'recipes' | 'switches' | 'genres' | 'identity' | 'tab' | 'menu' | 'file' | ''
     site?: SiteState
     translate?: (ask: TranslateAsk) => Promise<KitResult<string>>
     reason?: () => TranslateReason
@@ -320,7 +349,7 @@ export interface PropsOptions extends FakeOptions {
     onSiteState?: PanelProps['onSiteState']
 }
 
-export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes }; identity: { store: FakeIdentity }; switches: { store: FakeSwitches }; sources: ReturnType<typeof fakeSources> } {
+export function panelProps(options: PropsOptions = {}): PanelProps & { store: FakeStore; went: Array<KitLocation & { replace?: boolean }>; crate: { store: FakeCrate }; recipes: { store: FakeRecipes }; identity: { store: FakeIdentity }; genres: { store: FakeGenres }; switches: { store: FakeSwitches }; sources: ReturnType<typeof fakeSources> } {
     const store = fakeStore(options)
     const translate = options.translate ?? (async (ask) => ({ ok: true as const, value: `[${ask.target}] ${ask.text}` }))
     const navigation = memoryNavigation(options.section === undefined ? { path: TEXTS_PATH, itemId: options.screen ?? 'albums' } : { path: options.section })
@@ -331,7 +360,7 @@ export function panelProps(options: PropsOptions = {}): PanelProps & { store: Fa
     })
     return {
         store, ports, translate, check, went: navigation.went, guardLeave: options.guardLeave,
-        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), identity: fakeIdentity(options.identity), switches: fakeSwitches(options.switches), sources: fakeSources(options.sources),
+        crate: fakeCrate(options.crate), recipes: fakeRecipes(options.recipes), identity: fakeIdentity(options.identity), genres: fakeGenres(options.genres), switches: fakeSwitches(options.switches), sources: fakeSources(options.sources),
         kindOf: (key) => (key === 'start.lead' ? 'rich' : 'plain'),
         siteState: options.siteState ?? (() => options.site ?? { source: 'published', reason: 'read', rejected: [] }),
         onSiteState: options.onSiteState,

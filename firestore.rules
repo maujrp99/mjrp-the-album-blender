@@ -228,13 +228,30 @@ service cloud.firestore {
         && request.resource.data.sources.size() >= 1 && request.resource.data.sources.size() <= 20
         && keepsEverySource();
     }
+    // The map of genres of the inventory (F120, S-93): `published/genres`, the map the albums are classified by. The map has the
+    // three parts of the code's map (shared/content/genreMap.js): `mapped` (at most 20 genres split in families), `brazil` and `others`
+    // (at most 40), and nothing else in the document. Its names, families, subgenres and artists are checked by the one validator,
+    // shared/content/genres.js (the rules cannot walk the lists), which the Painel runs before saving and the site again on reading.
+    // Who saved and when is in cmsWork/save_genres.
+    function validGenres() {
+      return request.resource.data.keys().hasOnly(['_schemaVersion', 'rev', 'map'])
+        && request.resource.data.keys().hasAll(['_schemaVersion', 'rev', 'map'])
+        && hasVersionAndRev()
+        && request.resource.data.map is map
+        && request.resource.data.map.keys().hasOnly(['version', 'source', 'mapped', 'brazil', 'others'])
+        && request.resource.data.map.keys().hasAll(['mapped', 'brazil', 'others'])
+        && request.resource.data.map.mapped is list && request.resource.data.map.mapped.size() <= 20
+        && request.resource.data.map.brazil is map && request.resource.data.map.brazil.get('id', '') == 'brasil'
+        && request.resource.data.map.others is list && request.resource.data.map.others.size() <= 40;
+    }
     function validPublished(docId) {
       return (docId == 'site' && validSite())
         || ((docId == 'texts_en' || docId == 'texts_pt') && validTexts())
         || (docId == 'recipes' && validRecipes())
         || (docId == 'crate' && validCrate())
         || (docId == 'identity' && validIdentity())
-        || (docId == 'sources' && validSources());
+        || (docId == 'sources' && validSources())
+        || (docId == 'genres' && validGenres());
     }
 
     // The published content: everybody reads it, with no login (the site reads it on opening, the

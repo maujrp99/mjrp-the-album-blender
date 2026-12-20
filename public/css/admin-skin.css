@@ -784,3 +784,26 @@ body:has(.cms[data-admin-skin]) { --phone-topbar-h: 0px; --phone-tabbar-h: 0px; 
 .cms .ak-top > .cms-said > .cms-msg:not(.ok):not(.fail) { background-color: var(--ak-panel-2); }
 @keyframes cms-said-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .cms .ak-top > .cms-said > .cms-msg { animation: none; } }
+
+/* «Gêneros» (F120, S-93): the map of genres of the inventory. The chips of the genres, then the genre on screen: its names, its families
+   (each folds), and in each family its subgenres, with the catalogues' names and the artists side by side (one under the other on a phone). */
+.cms-gnr { display: grid; gap: 14px; }
+.cms-gnr-places { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cms-gnr-genre { display: grid; gap: 12px; }
+.cms-gnr-head { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; justify-content: space-between; }
+.cms-gnr-label { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; flex: 1 1 420px; }
+.cms-gnr-field { display: grid; gap: 4px; font-size: 13px; color: var(--ak-soft); min-width: 0; }
+.cms-gnr-field .ak-input { width: 100%; color: var(--ak-ink, inherit); }
+.cms-gnr-field textarea.ak-input { resize: vertical; font: inherit; line-height: 1.4; }
+.cms-gnr-moves { display: inline-flex; gap: 6px; }
+.cms-gnr-families { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cms-gnr-family > details { padding: 12px 16px; background: var(--ak-panel); border: 1px solid var(--ak-line); border-radius: var(--ak-radius); }
+.cms-gnr-family > details[open] { display: grid; gap: 12px; }
+.cms-gnr-family summary { cursor: pointer; min-height: 32px; display: flex; align-items: center; gap: 4px; font-size: 15px; }
+.cms-gnr-subs { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.cms-gnr-sub { display: grid; gap: 8px; padding: 10px 12px; border: 1px dashed var(--ak-line); border-radius: var(--ak-radius); }
+.cms-gnr-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) {
+    .cms-gnr-label, .cms-gnr-two { grid-template-columns: minmax(0, 1fr); }
+    .cms-gnr-moves .ak-btn { min-height: 44px; min-width: 44px; }
+}
