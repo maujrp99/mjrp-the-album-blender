@@ -19,6 +19,10 @@
  *
  * F115 (REQ-03) adds «Artist | Album» above the field of the album picker on purpose: `withoutF115` takes that group out (only that), and
  * the rest is compared to the letter; a test below holds that the window does hold it.
+ *
+ * F129 adds, on purpose, the bar under the albums of the series (computer) and under the album cards (computer and phone) that makes each
+ * box taller or shorter: `withoutF129` takes the bars out (only them; the boxes carry no style until the person drags), and a test below
+ * holds that the window does hold them.
  */
 import { describe, it, expect, vi, afterEach } from 'vitest'
 
@@ -51,7 +55,13 @@ type Scenario = (typeof SCENARIOS)[number]
 
 const KIND_GROUP = /<div aria-label="[^"]*" class="[^"]*" role="radiogroup"><button [^>]*data-search-kind="artist".*?<\/div>/
 /** A page with what F115 added taken out: the group «Artist | Album» above the field of the album picker. */
-const withoutF115 = (page: string | null): string | null => (page?.startsWith('<') ? page.replace(KIND_GROUP, '') : page)
+const withoutF115only = (page: string | null): string | null => (page?.startsWith('<') ? page.replace(KIND_GROUP, '') : page)
+
+const RESIZE_BAR = /<div aria-label="[^"]*" aria-orientation="horizontal" aria-valuemax="\d+" aria-valuemin="\d+" class="resize-handle" data-resize-handle="[a-z-]+" role="separator" tabindex="0" title="[^"]*"><span aria-hidden="true" class="resize-handle__bar"><\/span><\/div>/g
+/** A page with what F129 added taken out: the bars that make a box taller or shorter. */
+const withoutF129 = (page: string | null): string | null => (page?.startsWith('<') ? page.replace(RESIZE_BAR, '') : page)
+/** What this file compares: the page without F115's group and F129's bars. */
+const withoutF115 = (page: string | null): string | null => withoutF129(withoutF115only(page))
 
 /** What the albums screen is to the windows: it holds them and draws their layer. */
 function Host({ api }: { api: MutableRefObject<AlbumWindows | null> }) {
@@ -252,5 +262,16 @@ describe('what F115 changed on purpose is «Artist | Album» above the field of 
         const pages = Object.values(await play(scenario)).filter(page => String(page).startsWith('<'))
         expect(pages.some(page => KIND_GROUP.test(String(page)))).toBe(true)
         expect(pages.join('')).toContain('aria-checked="true"')
+    })
+})
+
+describe('what F129 changed on purpose is a bar under each box that makes it taller or shorter', () => {
+    afterEach(() => { document.body.innerHTML = ''; vi.useRealTimers(); vi.restoreAllMocks() })
+
+    it('on the computer the window holds the bar of the albums of the series and the bar of the album cards', async () => {
+        const scenario = SCENARIOS.find(s => keyOf(s) === 'computer · edit: opens with the series')!
+        const pages = Object.values(await play(scenario)).filter(page => String(page).startsWith('<')).join('')
+        expect(pages).toContain('data-resize-handle="series-albums"')
+        expect(pages).toContain('data-resize-handle="picker-grid"')
     })
 })

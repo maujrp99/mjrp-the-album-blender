@@ -16,6 +16,7 @@ import { ScanStatus, SearchKind, idleScan } from '../../models/scanState.js'
 import { rememberedSearchKind } from '../../utils/searchKindMemory.js'
 import { AlbumPickerController, type Counts, type Filters, type PickerAlbum, type PickerOptions, type Scan, type SearchKindValue } from './pickerController'
 import { KindSwitch } from './KindSwitch'
+import { ResizeHandle, useResizableHeight } from '../ResizeHandle'
 import { FilterButton, PickerCard, ScanButton, ScanPanel, panelOf, statusLineOf } from './PickerParts'
 
 interface Props {
@@ -24,11 +25,13 @@ interface Props {
     onPick: (album: PickerAlbum) => void
     /** Where the picker warns (the site's notices): a piece of ui/ holds no store. */
     warn: (message: string) => void
+    /** F129: where the height of the cards' box is kept; with it, a bar under the box makes it taller or shorter. */
+    resizeKey?: string
 }
 
 const FILTERS = PICKER_FILTERS as ReadonlyArray<{ key: string; icon: string }>
 
-export function AlbumPickerPanel({ service, onPick, warn }: Props) {
+export function AlbumPickerPanel({ service, onPick, warn, resizeKey }: Props) {
     const [scan, setScan] = useState<Scan>(() => idleScan() as Scan)
     const [filters, setFilters] = useState<Filters>(() => defaultFilters() as Filters)
     const [counts, setCounts] = useState<Counts>(() => countByFilter([]) as Counts)
@@ -36,6 +39,8 @@ export function AlbumPickerPanel({ service, onPick, warn }: Props) {
     const [kind, setKind] = useState<SearchKindValue>(() => rememberedSearchKind() as SearchKindValue)
     const controller = useRef<AlbumPickerController | null>(null)
     const field = useRef<HTMLInputElement>(null)
+    const grid = useRef<HTMLDivElement>(null)
+    const size = useResizableHeight(resizeKey ?? 'albumPicker', 160)
     const latestPick = useRef(onPick)
     latestPick.current = onPick
     const latestWarn = useRef(warn)
@@ -101,11 +106,12 @@ export function AlbumPickerPanel({ service, onPick, warn }: Props) {
                     ))}
                 </div>
             )}
-            <div className="grid grid-cols-3 md:grid-cols-4 gap-4 max-h-[320px] overflow-y-auto custom-scrollbar pr-1" data-picker-grid="true">
+            <div className="grid grid-cols-3 md:grid-cols-4 gap-4 max-h-[320px] overflow-y-auto custom-scrollbar pr-1" data-picker-grid="true" ref={grid} style={resizeKey ? size.style : undefined}>
                 {panel
                     ? <ScanPanel key={panel.kind} panel={panel} onRetry={() => { void controller.current?.retry() }} />
                     : <Cards albums={albums} showArtist={byTitle} onPick={(id) => controller.current?.pick(id)} />}
             </div>
+            {resizeKey ? <ResizeHandle box={grid} size={size} label={t('ui.picker.resize')} name="picker-grid" /> : null}
         </div>
     )
 }

@@ -18,6 +18,7 @@ import { SaveStatus } from '../../models/seriesDraft.js'
 import { albumSearchService } from '../../services/album-search/AlbumSearchService.js'
 import { AlbumPickerPanel } from '../../ui/albumPicker/AlbumPickerPanel'
 import { Icon } from '../../ui/Icon'
+import { ResizeHandle, useResizableHeight } from '../../ui/ResizeHandle'
 import { ModalShell } from '../../ui/ModalShell'
 import toast from '../../stores/toasts.js'
 import { PROBLEM_TEXT, type AlbumQuery, type SeriesEditSession } from './seriesEditSession'
@@ -93,6 +94,8 @@ function MoveButtons({ session, index, title, last }: { session: SeriesEditSessi
 function Albums({ session }: { session: SeriesEditSession }) {
     const drag = useDrag(session)
     const box = useRef<HTMLDivElement>(null)
+    // F129: the person makes the list taller by the bar under it (on the phone the list flows in the sheet, with no box and no bar)
+    const size = useResizableHeight('seriesEdit.albums', 120)
     // after an arrow the rows are made again: the keyboard goes to the album that moved, on its button of the same direction, or the other at an end
     useEffect(() => {
         const moved = session.moved
@@ -103,11 +106,12 @@ function Albums({ session }: { session: SeriesEditSession }) {
     }, [session, session.draws])
     return (
         <>
-            <div className="space-y-1 max-h-[200px] overflow-y-auto custom-scrollbar mb-4 bg-black/20 rounded-lg p-3" data-series-albums="true" ref={box}>
+            <div className="space-y-1 max-h-[200px] overflow-y-auto custom-scrollbar mb-4 bg-black/20 rounded-lg p-3" data-series-albums="true" ref={box} style={session.phone ? undefined : size.style}>
                 {session.albumQueries.length === 0
                     ? <p key={'empty' + String(session.draws)} className="text-gray-500 text-sm italic">{t('albums.edit.none')}</p>
                     : session.albumQueries.map((query, index) => <Row key={`${session.draws}-${index}`} session={session} query={query} index={index} drag={drag} />)}
             </div>
+            {session.phone ? null : <ResizeHandle box={box} size={size} label={t('albums.edit.resizeAlbums')} name="series-albums" />}
             <p className="sr-only" aria-live="polite" data-series-said="true">{session.said}</p>
         </>
     )
@@ -135,7 +139,7 @@ export function SeriesEditWindow({ session }: { session: SeriesEditSession }) {
                     <span className="badge badge-neutral text-xs" data-series-count="true">{t('albums.edit.count', { count: session.albumQueries.length })}</span>
                 </div>
                 <Albums session={session} />
-                <AlbumPickerPanel service={albumSearchService} onPick={(album) => session.addAlbum(album)} warn={(text) => toast.warning(text)} />
+                <AlbumPickerPanel service={albumSearchService} resizeKey="seriesEdit.picker" onPick={(album) => session.addAlbum(album)} warn={(text) => toast.warning(text)} />
                 <p className={`text-sm text-red-400 mt-3${message ? '' : ' hidden'}`} role="alert">{message}</p>
             </div>
         </ModalShell>

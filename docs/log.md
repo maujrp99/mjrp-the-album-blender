@@ -9,6 +9,12 @@
 
 
 
+## [2026-12-20 11:28] decision — F129: aumentar as áreas do «Editar série» arrastando uma barra
+Branch: claude/project-thread-5nh4j1
+- Pedido do MJRP (11:20, com o print): aumentar o espaço para ordenar e para ver os álbuns do artista, «arrastando o canto». Via rápida.
+- Decidido pelo agente, revisável: uma barra embaixo de cada área (mouse, dedo e teclado) no lugar do canto nativo, que o iPhone não tem; o tamanho fica guardado no navegador; no celular a lista já ocupa a folha inteira, então só a área do seletor tem barra.
+- Prova no Chromium 13 de 13 (`reports/evidence/F129/resize-boxes-run.txt`).
+
 ## [2026-12-20 09:25] decision — F128: o Acervo no celular vira a parede de capas («Transformar»)
 Branch: claude/project-thread-ublpwm
 - Escolha do MJRP (08:50): «Vamos de transformar!». Parede de capas quatro por linha, topo de uma linha, vistas «Capas · Gêneros · Valor»; totais, moeda, avisos e downloads na vista «Valor»; a ficha do álbum muda a situação; a situação vira grupo de «Filtros»; ícones ℹ/⚠ nas notas e avisos. O computador não muda.

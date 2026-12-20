@@ -152,6 +152,7 @@ export const albums = {
     'albums.edit.moveDown': 'Move down {title}',
     'albums.edit.movedTo': '{title}: position {place} of {total}',
     'albums.edit.grip': 'Drag to change the order',
+    'albums.edit.resizeAlbums': 'Drag to make the list taller or shorter',
     'albums.edit.cancel': 'Cancel',
     'albums.edit.save': 'Save Changes',
     'albums.edit.saving': 'Saving…',
