@@ -213,13 +213,14 @@ describe('the line under the bar', () => {
         expect(document.getElementById('host')!.innerHTML).toBe('')
     })
 
-    it.each(['/albums', '/albums/abc123'])('on %s: By Album (current) and the kinds of series coming, shown and not links', (path) => {
+    it.each(['/albums', '/albums/abc123'])('on %s: By Album (current), By Genre (F119), and the kinds of series coming, shown and not links', (path) => {
         const nav = line(path)
         expect(nav.getAttribute('aria-label')).toBe('Albums')
         const links = [...nav.querySelectorAll('a')]
-        expect(links.map(a => [text(a), a.getAttribute('href'), a.getAttribute('aria-current')])).toEqual([['By Album', '/albums', 'page']])
+        // F119: «By Genre» is a link to the inventory by genre
+        expect(links.map(a => [text(a), a.getAttribute('href'), a.getAttribute('aria-current')])).toEqual([['By Album', '/albums', 'page'], ['By Genre', '/genres', null]])
         const soon = [...nav.querySelectorAll('[aria-disabled="true"]')]
-        expect(soon.map(s => (s.textContent ?? '').replace(/\s+/g, ' ').trim())).toEqual(['By Artist Soon', 'By Genre Soon', 'By Track Soon'])
+        expect(soon.map(s => (s.textContent ?? '').replace(/\s+/g, ' ').trim())).toEqual(['By Artist Soon', 'By Track Soon'])
         soon.forEach(s => expect(s.tagName).not.toBe('A'))
     })
 

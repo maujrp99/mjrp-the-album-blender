@@ -8,9 +8,9 @@ const item = (id, artist, genres, styles = [], extra = {}) => ({ id, artist, tit
 const subs = (genre) => familiesOf(genre).flatMap(subgenresOf)
 
 describe('F119 REQ-01: the map of the MJRP\'s spreadsheet', () => {
-    it('keeps Rock in 6 families and 27 subgenres, Electronic in 7 and 32, Hip Hop in 6 and 22, in his order', () => {
+    it('keeps Rock in 6 families and 27 subgenres, Electronic in 7 and 36, Hip Hop in 6 and 22, in his order', () => {
         expect([familiesOf('rock').length, subs('rock').length]).toEqual([6, 27])
-        expect([familiesOf('electronic').length, subs('electronic').length]).toEqual([7, 32])
+        expect([familiesOf('electronic').length, subs('electronic').length]).toEqual([7, 36])
         expect([familiesOf('hiphop').length, subs('hiphop').length]).toEqual([6, 22])
         expect(familyLabel('rock-raizes', 'pt')).toBe('Raízes, Blues e Grooves Americanos')
         expect(familyLabel('electronic-trance', 'pt')).toBe('Trance e Suas Vertentes')

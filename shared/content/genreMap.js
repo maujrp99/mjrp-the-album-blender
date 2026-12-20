@@ -2,8 +2,8 @@
  * genreMap - the map of genres of the inventory (F119, S-92): the default the app classifies every album by, and the shape the
  * Painel's genre section edits and publishes (the published map goes over this one).
  *
- *   mapped   the genres split in families and subgenres: Rock (6 families, 27 subgenres), Electronic (7, 32) and Hip Hop (6, 22),
- *            from the MJRP's spreadsheet of 2026-12-20 (TAB Genres Subgenres Maps.xlsx): each family with its names in English and
+ *   mapped   the genres split in families and subgenres: Rock (6 families, 27 subgenres), Electronic (7, 36) and Hip Hop (6, 22),
+ *            from the MJRP's spreadsheet of 2026-12-20 (TAB Genres Subgenres Maps 1.xlsx, the updated version): each family with its names in English and
  *            Portuguese, each subgenre with the catalogues' names that mean it (lower case, no accent; written by the agent) and the
  *            reference artists of the spreadsheet (an artist ending in « *»: the spreadsheet gave it with a period or a phase, «U2 (The
  *            Joshua Tree)», so the artist leads there only when no place without « *» exists)
@@ -14,7 +14,7 @@
  */
 export const GENRE_MAP = {
     "version": 1,
-    "source": "MJRP, 2026-12-20: TAB Genres Subgenres Maps.xlsx (Rock, Electronic, Hip Hop) and the Brasil families of his message of 01:25",
+    "source": "MJRP, 2026-12-20: TAB Genres Subgenres Maps 1.xlsx, the updated version (Rock, Electronic, Hip Hop) and the Brasil families of his message of 01:25",
     "mapped": [
         { "id": "rock", "name": {"en": "Rock", "pt": "Rock"}, "names": ["rock", "rock & roll", "rock 'n' roll", "rock and roll", "classic rock"], "families": [
             { "id": "rock-raizes", "name": {"en": "Roots, Blues and American Grooves", "pt": "Raízes, Blues e Grooves Americanos"}, "names": [], "subgenres": [
@@ -62,45 +62,49 @@ export const GENRE_MAP = {
                 {"name": "Synth-Pop / Electropop", "names": ["synth-pop", "synthpop", "synth pop", "electropop", "electro-pop"], "artists": ["Kraftwerk", "Depeche Mode", "New Order", "Pet Shop Boys", "Yellow Magic Orchestra"]},
                 {"name": "Ambient / Electronic Ambient", "names": ["ambient", "dark ambient", "electronic ambient"], "artists": ["Brian Eno", "Aphex Twin *", "Tangerine Dream", "Boards of Canada"]},
                 {"name": "Berlin School / Kosmische Musik", "names": ["berlin-school", "berlin school", "kosmische", "krautrock"], "artists": ["Tangerine Dream", "Klaus Schulze", "Jean-Michel Jarre", "Vangelis"]},
-                {"name": "Downtempo / Chillout", "names": ["downtempo", "chillout", "chill out", "lounge"], "artists": ["Air", "Zero 7", "Bonobo", "Thievery Corporation"]}
+                {"name": "Downtempo / Chillout", "names": ["downtempo", "chillout", "chill out", "lounge"], "artists": ["Air", "Zero 7", "Bonobo", "Thievery Corporation", "Moby", "Groove Armada", "Trentemøller"]}
             ] },
             { "id": "electronic-house", "name": {"en": "House and Club Culture", "pt": "House e Cultura de Pista"}, "names": ["house"], "subgenres": [
-                {"name": "Chicago House / Classic House", "names": ["chicago house", "classic house", "garage house"], "artists": ["Frankie Knuckles", "Larry Heard", "Marshall Jefferson", "Inner City"]},
-                {"name": "Deep House", "names": ["deep house"], "artists": ["Larry Heard", "Kerri Chandler", "Moodymann", "Disclosure"]},
+                {"name": "Chicago House / Classic House", "names": ["chicago house", "classic house", "garage house"], "artists": ["Frankie Knuckles", "Larry Heard", "Marshall Jefferson", "Inner City", "Pete Tong", "Basement Jaxx"]},
+                {"name": "Deep House", "names": ["deep house"], "artists": ["Larry Heard", "Kerri Chandler", "Moodymann", "Solomun", "Disclosure"]},
+                {"name": "Tech House", "names": ["tech house"], "artists": ["Booka Shade", "D-Nox & Beckers", "Carl Cox", "Solomun", "Green Velvet", "Claude VonStroke"]},
                 {"name": "French House / Nu-Disco", "names": ["french house", "nu-disco", "nu disco", "disco house", "filter house"], "artists": ["Daft Punk", "Justice", "Cassius", "Stardust", "The Avalanches"]},
-                {"name": "Progressive House", "names": ["progressive house"], "artists": ["Sasha", "John Digweed", "Eric Prydz", "Deadmau5"]}
+                {"name": "Progressive House", "names": ["progressive house"], "artists": ["Sasha", "John Digweed", "D-Nox & Beckers", "Faithless", "Pete Tong", "Eric Prydz", "Deadmau5"]}
             ] },
             { "id": "electronic-techno", "name": {"en": "Techno and Industrial Strands", "pt": "Techno e Vertentes Industriais"}, "names": ["techno"], "subgenres": [
-                {"name": "Detroit Techno", "names": ["detroit techno"], "artists": ["Juan Atkins", "Derrick May", "Kevin Saunderson", "Underground Resistance"]},
-                {"name": "Minimal Techno / Dub Techno", "names": ["minimal", "minimal techno", "dub techno"], "artists": ["Richie Hawtin", "Basic Channel", "Ricardo Villalobos", "Stephan Bodzin"]},
+                {"name": "Detroit Techno", "names": ["detroit techno"], "artists": ["Juan Atkins", "Derrick May", "Kevin Saunderson", "Carl Craig", "Underground Resistance"]},
+                {"name": "Minimal Techno / Dub Techno", "names": ["minimal", "minimal techno", "dub techno"], "artists": ["Richie Hawtin", "Basic Channel", "Ricardo Villalobos", "Trentemøller", "Booka Shade", "Nina Kraviz"]},
+                {"name": "Melodic Techno / Melodic House", "names": ["melodic techno", "melodic house", "melodic house & techno"], "artists": ["Gui Boratto", "Solomun", "Stephan Bodzin", "Tale Of Us", "Boris Brejcha"]},
+                {"name": "Electroclash / Electro-Techno", "names": ["electroclash", "electro-techno", "electro techno"], "artists": ["Vitalic", "Miss Kittin", "The Hacker", "Fischerspooner", "Tiga", "Boys Noize"]},
                 {"name": "Industrial / Electronic Body Music (EBM)", "names": ["industrial", "ebm", "electronic body music"], "artists": ["Nine Inch Nails", "Front 242", "Nitzer Ebb", "Cabaret Voltaire"]},
-                {"name": "Acid House / Acid Techno", "names": ["acid house", "acid techno", "acid"], "artists": ["Phuture", "808 State", "Orbital", "Hardfloor"]}
+                {"name": "Acid House / Acid Techno", "names": ["acid house", "acid techno", "acid"], "artists": ["Phuture", "808 State", "Orbital", "Hardfloor", "Carl Cox", "Nina Kraviz"]}
             ] },
             { "id": "electronic-breakbeat", "name": {"en": "Breakbeat, Bass and the British School", "pt": "Breakbeat, Bass e Escola Britânica"}, "names": ["breakbeat", "breaks"], "subgenres": [
                 {"name": "Trip-Hop", "names": ["trip hop", "trip-hop"], "artists": ["Massive Attack", "Portishead", "Tricky", "DJ Shadow"]},
-                {"name": "Big Beat", "names": ["big beat"], "artists": ["The Chemical Brothers", "The Prodigy", "Fatboy Slim", "The Crystal Method"]},
+                {"name": "Big Beat", "names": ["big beat"], "artists": ["The Chemical Brothers", "The Prodigy", "Fatboy Slim", "Groove Armada", "Basement Jaxx"]},
                 {"name": "Drum and Bass / Jungle", "names": ["drum n bass", "drum and bass", "drum & bass", "drum'n'bass", "jungle", "jungle/drum'n'bass", "liquid funk"], "artists": ["Goldie", "Roni Size", "LTJ Bukem", "Pendulum", "Chase & Status"]},
                 {"name": "UK Garage / 2-Step", "names": ["uk garage", "2-step", "2 step", "speed garage"], "artists": ["Burial", "MJ Cole", "Artful Dodger", "Disclosure"]},
                 {"name": "Dubstep", "names": ["dubstep", "brostep"], "artists": ["Burial", "Skream", "Benga", "James Blake", "Skrillex"]}
             ] },
             { "id": "electronic-trance", "name": {"en": "Trance and Its Strands", "pt": "Trance e Suas Vertentes"}, "names": ["trance"], "subgenres": [
-                {"name": "Classic Trance (Balearic & Frankfurt)", "names": ["classic trance", "dream trance"], "artists": ["Jam & Spoon", "Sven Väth", "Paul Oakenfold", "Robert Miles", "Chicane", "Solarstone *"]},
+                {"name": "Classic Trance (Balearic & Frankfurt)", "names": ["classic trance", "dream trance"], "artists": ["Jam & Spoon", "Sven Väth", "Paul Oakenfold", "Robert Miles", "Chicane", "Faithless", "Solarstone *"]},
                 {"name": "Uplifting Trance / Pure Trance", "names": ["uplifting trance", "pure trance", "epic trance"], "artists": ["Ferry Corsten", "Solarstone", "Paul van Dyk", "Armin van Buuren", "Aly & Fila", "Tiësto *"]},
                 {"name": "Progressive Trance", "names": ["progressive trance"], "artists": ["Above & Beyond", "Sasha", "Markus Schulz", "BT", "Gabriel & Dresden", "Andrew Bayer"]},
                 {"name": "Vocal Trance", "names": ["vocal trance"], "artists": ["Above & Beyond", "OceanLab", "Armin van Buuren", "ATB", "Gareth Emery", "Dash Berlin"]},
                 {"name": "Tech-Trance", "names": ["tech trance", "tech-trance"], "artists": ["Ferry Corsten", "John O'Callaghan", "Bryan Kearney", "Simon Patterson", "Marco V", "Sander van Doorn"]},
                 {"name": "Hard Trance / Acid Trance", "names": ["hard trance", "acid trance"], "artists": ["Kai Tracid", "Scot Project", "Cosmic Gate *", "Mauro Picotto", "Union Jack"]},
                 {"name": "Goa Trance / Psytrance", "names": ["goa trance", "psy-trance", "psytrance", "psychedelic trance", "full on"], "artists": ["Astral Projection", "Infected Mushroom", "Hallucinogen", "Astrix", "Vini Vici"]},
+                {"name": "Progressive Psytrance", "names": ["progressive psytrance", "progressive psy", "progressive psy-trance"], "artists": ["Ticon", "Atmos", "Ace Ventura", "Liquid Soul", "Captain Hook"]},
                 {"name": "Balearic / Chillout Trance", "names": ["balearic", "chillout trance"], "artists": ["Chicane", "Solarstone", "Blank & Jones", "Sunlounger", "ATB *"]}
             ] },
             { "id": "electronic-rave", "name": {"en": "Rave, Electro and Festivals", "pt": "Rave, Electro e Festivais"}, "names": [], "subgenres": [
-                {"name": "Rave / Old School Hardcore", "names": ["rave", "breakbeat hardcore", "happy hardcore"], "artists": ["Orbital", "Underworld", "The Prodigy *", "SL2", "Altern-8"]},
+                {"name": "Rave / Old School Hardcore", "names": ["rave", "breakbeat hardcore", "happy hardcore"], "artists": ["Orbital", "Underworld", "The Prodigy *", "Moby *", "SL2", "Altern-8"]},
                 {"name": "Electro / Electro-Funk", "names": ["electro", "electro-funk", "electro funk"], "artists": ["Afrika Bambaataa", "Cybotron", "Drexciya", "Kraftwerk"]},
                 {"name": "Electronic Dance Music (EDM) / Electro House", "names": ["edm", "electro house", "big room", "dance-pop"], "artists": ["Calvin Harris", "Avicii", "Swedish House Mafia", "David Guetta"]}
             ] },
             { "id": "electronic-experimental", "name": {"en": "Experimental, IDM and Contemporary", "pt": "Experimental, IDM e Contemporânea"}, "names": [], "subgenres": [
                 {"name": "Intelligent Dance Music (IDM) / Glitch", "names": ["idm", "glitch", "idm/experimental", "braindance"], "artists": ["Aphex Twin", "Autechre", "Squarepusher", "Boards of Canada", "Four Tet"]},
-                {"name": "Indietronica / Folktronica", "names": ["indietronica", "folktronica", "dance-punk"], "artists": ["LCD Soundsystem", "Hot Chip", "Caribou", "The Postal Service", "Jamie xx"]},
+                {"name": "Indietronica / Folktronica", "names": ["indietronica", "folktronica", "dance-punk"], "artists": ["LCD Soundsystem", "Hot Chip", "Caribou", "The Postal Service", "Jamie xx", "Trentemøller"]},
                 {"name": "Synthwave / Vaporwave", "names": ["synthwave", "vaporwave", "retrowave", "outrun"], "artists": ["Kavinsky", "M83", "Perturbator", "Oneohtrix Point Never"]},
                 {"name": "Hyperpop / Deconstructed Club", "names": ["hyperpop", "deconstructed club"], "artists": ["SOPHIE", "Arca", "Charli XCX", "100 gecs"]}
             ] }

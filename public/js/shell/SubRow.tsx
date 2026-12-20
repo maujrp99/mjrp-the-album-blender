@@ -1,7 +1,8 @@
 /**
  * SubRow - the line under the bar (F88; F83 sync of main: was components/navigation/subRow.js): it takes the place of the Series dropdown and of
  * the playlist places of the phone's menu. Only Albums and Playlists have one. A kind of series that is not there yet is shown, and is not a
- * link (F63: a click goes nowhere).
+ * link (F63: a click goes nowhere). «By Genre» is live since F119: it opens the inventory by genre, where each genre, family and
+ * subgenre makes a series of its albums.
  */
 import { t } from '../i18n/t.js'
 
@@ -22,7 +23,7 @@ const lines = (): ReadonlyArray<{ label: string; starts: readonly string[]; item
         items: [
             { label: t('shell.series.byAlbum'), href: '/albums', under: ['/albums'] },
             { label: t('shell.series.byArtist'), soon: true },
-            { label: t('shell.series.byGenre'), soon: true },
+            { label: t('shell.series.byGenre'), href: '/genres', under: ['/genres'] },
             { label: t('shell.series.byTrack'), soon: true }
         ]
     },

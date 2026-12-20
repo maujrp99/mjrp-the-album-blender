@@ -88,7 +88,7 @@ A barra do topo leva a cada nó do Sitemap. A janela do álbum abre sobre o inve
 
 Cabeçalho com o título, as contagens por status e a caixa do total; avisos; barra de filtros e ações; grade de cartões.
 
-Por gênero (F111): abaixo da barra, a linha dos gêneros («N albums have no genre yet.» e «Read them now», ou a corrida com «Stop»); no funil, o grupo «Genre» depois de «Format»; «By genre» é o terceiro ícone de vista, depois de grade e lista. A vista por gênero troca as seções por situação por uma seção por gênero: seta, nome, contagem, soma dos valores e, à direita, «Create a series». Na seção Rock (F119), as famílias do rock são seções dentro dela, recuadas, com a mesma linha (seta, nome da família, contagem, valor, «Create a series»); dentro de cada família, o nome do subgênero com a contagem entre parênteses, e os álbuns dele; os sem subgênero em «No subgenre». No celular, «By genre» é a terceira opção de vista da folha «Filters», que também traz o grupo «Genre»; as seções vêm com as linhas.
+Por gênero (F111): abaixo da barra, a linha dos gêneros («N albums have no genre yet.» e «Read them now», ou a corrida com «Stop»); no funil, o grupo «Genre» depois de «Format»; «By genre» é o terceiro ícone de vista, depois de grade e lista. A vista por gênero troca as seções por situação por uma seção por gênero: seta, nome, contagem, soma dos valores e, à direita, «Create a series». Em Rock, Eletrônica, Hip Hop e Brasil (F119), as famílias são seções dentro do gênero, recuadas, com a mesma linha (seta, nome da família, contagem, valor, «Create a series»); dentro de cada família, o nome do subgênero com a contagem entre parênteses, com «Create a series» à direita, e os álbuns dele; os sem subgênero em «No subgenre»; numa família sem subgêneros no mapa (MPB, Samba…), os álbuns vêm juntos. No celular, «By genre» é a terceira opção de vista da folha «Filters», que também traz o grupo «Genre»; as seções vêm com as linhas.
 
 ### Janela do álbum do inventário
 
@@ -378,7 +378,7 @@ Escrito a partir do código vivo (`public/js/app.js`, `screens/`, `shell/`, `ui/
 | `/home` | a página de entrada (F80) | o logotipo leva a ela; fora do app: o app só a pede à página inteira | descrita em § Página de entrada (F80) |
 | `/albums` e `/albums/:seriesId` | as séries de álbuns (todas, ou uma) | segunda parada; linha «Albums» sob a barra | nova aqui |
 | `/album-series` e `/series` | saltam para `/albums` | sem tela própria | nova aqui |
-| `/artists`, `/genres`, `/tracks` | «Coming Soon» | os itens «Soon» do menu | nova aqui |
+| `/artists`, `/tracks` (e `/genres` até a F111; desde a F111 abre o inventário por gênero, e desde a F119 «By Genre» da linha de Albums leva a ele) | «Coming Soon» | os itens «Soon» do menu | nova aqui |
 | `/blend` | «The Blending Menu» | terceira parada | descrita em § As receitas (F92), § Ingredientes e temperos (F106); atualizada aqui |
 | `/playlists` e `/playlists/edit` | o conjunto recém-gerado, ou um lote salvo sendo editado: a mesma tela | quarta parada (linha «Playlists») | nova aqui |
 | `/saved-playlists` e `/playlist-series` | as playlists gravadas, por série e lote: a mesma tela | quarta parada | nova aqui |

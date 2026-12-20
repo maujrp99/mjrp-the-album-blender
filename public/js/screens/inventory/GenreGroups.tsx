@@ -88,12 +88,27 @@ function Section({ foldId, name, seriesName, genre, items, count, total, childre
 }
 
 /** The albums of a family, under the name of each subgenre (F119). */
-function Subgenres({ subgenres, renderItems }: { subgenres: Subgroup[]; renderItems: (items: InventoryItem[]) => ReactNode }) {
+/** «Create a series» of a subgenre (F119): its albums to Criar, named after the subgenre. */
+function SubgenreSeries({ name, items, go }: { name: string; items: InventoryItem[]; go?: (path: string) => void }) {
+    const { ownedOnly } = seriesItemsOfSection(items)
+    return (
+        <button type="button" className="btn btn-secondary btn-xs whitespace-nowrap" data-action="subgenre-series"
+            title={ownedOnly ? t('inventory.group.createSeriesHint', { genre: name }) : t('inventory.group.noOwned', { genre: name })}
+            onClick={() => createSeriesOfGenre(name, items, go)}>
+            {t('inventory.group.createSeries')}
+        </button>
+    )
+}
+
+function Subgenres({ subgenres, renderItems, go }: { subgenres: Subgroup[]; renderItems: (items: InventoryItem[]) => ReactNode; go?: (path: string) => void }) {
     return (
         <>
             {subgenres.map(group => (
                 <div key={group.subgenre ?? ''} className="genre-subgenre pb-4" data-role="genre-subgenre" data-subgenre={group.subgenre ?? ''}>
-                    <h4 className="genre-subgenre__name text-sm font-semibold text-gray-300 pb-2">{group.subgenre ?? t('inventory.genre.noSubgenre')} <span className="text-muted font-normal">({group.items.length})</span></h4>
+                    <div className="genre-subgenre__header flex items-center gap-3 pb-2">
+                        <h4 className="genre-subgenre__name text-sm font-semibold text-gray-300 flex-1">{group.subgenre ?? t('inventory.genre.noSubgenre')} <span className="text-muted font-normal">({group.items.length})</span></h4>
+                        {group.subgenre ? <SubgenreSeries name={group.subgenre} items={group.items} go={go} /> : null}
+                    </div>
                     {renderItems(group.items)}
                 </div>
             ))}
@@ -116,7 +131,7 @@ export function GenreGroups({ state, renderItems, phone = false, go, folding }: 
                     {group.families
                         ? group.families.map(one => (
                             <Section key={one.family} family={one.family} foldId={familyId(one.family)} name={familyName(one.family)} seriesName={familyName(one.family)} genre={group.genre} items={one.items} count={one.count} total={totalOf(one)} phone={phone} go={go} folding={folding}>
-                                {one.subgenres.length > 0 ? <Subgenres subgenres={one.subgenres} renderItems={renderItems} /> : renderItems(one.items)}
+                                {one.subgenres.length > 0 ? <Subgenres subgenres={one.subgenres} renderItems={renderItems} go={go} /> : renderItems(one.items)}
                             </Section>
                         ))
                         : renderItems(group.items)}
