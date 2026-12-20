@@ -18,12 +18,14 @@ PASS chromium-1280 · pressed, it folds every series (no album card shows) — 4
 PASS chromium-1280 · edit and delete of a series are icon buttons with a name — ["Editar série","Apagar série","Editar série","Apagar série"]
 PASS chromium-1280 · the funnel opens the panel with its filter groups — series,artist,year,source
 PASS chromium-1280 · two artists marked at once; the albums of both show — Pearl Jam,Thin Lizzy · s-pj-0,s-pj-1,s-tl-0,s-tl-1
+PASS chromium-1280 · one series by the filter keeps its head: name, edit and delete — Thin Lizzy · {"name":"2 álbuns Editar sérieApagar série","edit":true,"del":true}
 PASS chromium-1280 · no error of the page
 PASS chromium-390 · the phone keeps its own bar and sheet (out of F114): it opens — 5
 PASS chromium-390 · nothing spills sideways — 0
 PASS chromium-390 · no error of the page; Apple and Spotify never reached —  aborted: 
 PASS chromium-390 · the funnel opens the panel with its filter groups — series,artist,year,source
 PASS chromium-390 · two artists marked at once; the albums of both show — Pearl Jam,Thin Lizzy · s-pj-0,s-pj-1,s-tl-0,s-tl-1
+PASS chromium-390 · one series by the filter keeps its head: name, edit and delete — Thin Lizzy · {"name":"2 álbuns Editar sérieApagar série","edit":true,"del":true}
 PASS chromium-390 · no error of the page
 
-27 of 27 passed
+29 of 29 passed

@@ -216,6 +216,17 @@ async function albums(engine, width, height) {
     await page.waitForTimeout(600)
     const shownBoth = await seriesShown()
     say(`${tag} · two artists marked at once; the albums of both show`, artists.length === 2 && shownBoth.length === 4, `${artists} · ${shownBoth}`)
+    // MJRP, 2026-12-19 21:18: one series by the filter keeps its head (name, count, edit, delete)
+    await press('#filtersButton'); await page.waitForTimeout(500)
+    await press('[data-filter-group="series"][data-value="s-tl"]'); await page.waitForTimeout(1500)
+    if (phone) { const close = page.locator('.filter-sheet-window .sheet__close'); if (await close.count()) await close.tap() } else await page.keyboard.press('Escape')
+    await page.waitForTimeout(800)
+    const single = await page.evaluate(() => { const g = document.querySelector('[data-single-series]'); return g ? { name: g.querySelector('.series-group-header')?.textContent?.replace(/\s+/g, ' ').trim(), edit: Boolean(g.querySelector('[data-action="edit-series"]')) || Boolean(g.querySelector('.series-more')), del: Boolean(g.querySelector('[data-action="delete-series"]')) || Boolean(g.querySelector('.series-more')) } : null })
+    // the change of scope reads the list again from the stand-in, which keeps no names; the stores are put back as a load leaves them
+    await page.evaluate(WORLD); await page.waitForFunction(() => /Thin Lizzy/.test(document.querySelector('[data-single-series] .series-group-header')?.textContent ?? ''), null, { timeout: 8000 }).catch(() => {})
+    await shot('one-series')
+    const head = await page.evaluate(() => document.querySelector('[data-single-series] .series-group-header__name')?.textContent?.trim() ?? null)
+    say(`${tag} · one series by the filter keeps its head: name, edit and delete`, single && single.edit && single.del && head === 'Thin Lizzy', `${head} · ${JSON.stringify(single)}`)
     say(`${tag} · no error of the page`, errors.length === 0, errors.join(' | '))
   } catch (error) {
     say(`${tag} · the albums run`, false, String(error).slice(0, 400))
