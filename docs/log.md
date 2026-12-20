@@ -17,6 +17,11 @@ Branch: claude/project-thread-2087vw
 - Peso: script principal +368 B, depois da 1ª tela +6.279 B (medidos na nuvem contra a F110); tetos de `scripts/bundle-budget.json` pela regra. Medir no Mac antes do merge.
 - [revisável] decidido pelo agente: ver § Decisões do agente na spec da F111.
 
+## [2026-12-19 21:40] decision — F114: a página de uma série mostra o cabeçalho com editar e excluir
+Branch: claude/project-thread-6008rh
+
+- MJRP (2026-12-19 21:18): «qdo vc filtrar uma series, vc nao consegue editar, excluir nada, o titulo da serie nao aparece, o filtro nao deveria esconder isso». Já era assim em produção: a página de uma série desenhava só os álbuns. REQ-11: o cabeçalho da série (nome, contagem, editar, excluir; no celular o «⋯») sobre todos os álbuns, sem a seta. Na prova, uma série sem nome quebrava a ordem das etiquetas do filtro; a ordem passou a tratar o nome vazio.
+
 ## [2026-12-19 21:28] session — integrador: o ## Now com o trem de hoje
 Branch: integrate/f115-onto-main
 

@@ -74,6 +74,16 @@ describe('the albums screen gives its pieces what the state says', () => {
             expect(document.querySelector('.series-page-header--single h1')!.textContent).toContain('My Series')
         })
 
+        // MJRP, 2026-12-19 21:18: «qdo vc filtrar uma series, vc nao consegue editar, excluir nada, o titulo da serie nao aparece»
+        it('on the page of one series, by the address or by the filter, the series keeps its head: name, count, edit and delete', async () => {
+            await open({ address: '/albums/s1', params: { seriesId: 's1' } })
+            const head = () => document.querySelector('[data-single-series] .series-group-header')
+            expect(head()!.textContent).toContain('My Series')
+            expect(document.querySelector('[data-single-series] [data-action="edit-series"][data-series-id="s1"]')).not.toBeNull()
+            expect(document.querySelector('[data-single-series] [data-action="delete-series"][data-series-id="s1"]')).not.toBeNull()
+            expect(document.querySelector('[data-single-series] [data-action="fold-series"]')).toBeNull()
+        })
+
         it('uses the default title for all the series', async () => {
             await open()
             expect(document.querySelector('.series-page-header--all h1')!.textContent).toContain('All Albums Series')

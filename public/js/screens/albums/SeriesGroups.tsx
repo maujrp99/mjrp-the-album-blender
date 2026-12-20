@@ -236,5 +236,15 @@ function ListGroups({ props }: { props: GridProps }) {
 /** The inside of `#series-grid-inner`. */
 export function SeriesGroups(props: GridProps) {
     if (props.scope === 'ALL' && props.seriesList.length > 0) return props.layout === 'grid' ? <GridGroups props={props} /> : <ListGroups props={props} />
-    return props.layout === 'grid' ? <SeriesGrid albums={props.albums} props={props} /> : <List albums={props.albums} props={props} />
+    const body = props.layout === 'grid' ? <SeriesGrid albums={props.albums} props={props} /> : <List albums={props.albums} props={props} />
+    const series = props.scope === 'SINGLE' ? props.seriesList[0] : undefined
+    if (!series) return body
+    // the page of one series (by the filter or the address) keeps the head of its series: the name, the count, edit and delete, every
+    // album still shown (MJRP, 2026-12-19 21:18: «o filtro nao deveria esconder isso»); no fold arrow, there is nothing to fold to
+    return (
+        <div className={GROUP} data-series-id={series.id} data-single-series="true">
+            <GroupHeader series={series} count={props.albums.length} actions={{ ...props.actions, fold: undefined }} />
+            {body}
+        </div>
+    )
 }

@@ -54,7 +54,7 @@ const KEPT = '#series-toolbar-mount, #series-pager-top-mount, #series-pager-moun
 const YEARS = ['1960s', '1970s', '1980s', '1990s']
 
 /** The series in the filter list go in alphabetical order, whatever order the screen shows them in (accents and case do not count). */
-const byLabel = (a: FilterGroupProps['options'][number], b: FilterGroupProps['options'][number]): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
+const byLabel = (a: FilterGroupProps['options'][number], b: FilterGroupProps['options'][number]): number => String(a.label ?? '').localeCompare(String(b.label ?? ''), undefined, { sensitivity: 'base', numeric: true })
 
 /**
  * The series group: one series is the screen of that series, as before (its address); two or more are the screen of all the series
@@ -76,7 +76,7 @@ function toolbarOf(controller: AlbumsController, state: ScreenState, route: Albu
     const activeSeries = albumSeriesStore.getActiveSeries()
     const allSeries = albumSeriesStore.getSeries()
     const filters = state.filters
-    const labelOf = (name: string) => decodeEntities(name)
+    const labelOf = (name: string | undefined) => decodeEntities(name ?? '') // a series with no name must not break the list
     const group = (id: string, title: string, label: string, value: FilterGroupProps['value'], options: FilterGroupProps['options'], onChange: FilterGroupProps['onChange'], icon: string): FilterGroupProps => ({ id, title, label, value, options, onChange, icon })
     return {
         searchQuery: state.searchQuery,

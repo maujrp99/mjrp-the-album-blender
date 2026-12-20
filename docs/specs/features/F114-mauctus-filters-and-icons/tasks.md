@@ -13,10 +13,11 @@ Via rápida (o MJRP, 2026-12-19 20:40: «vamos tudo com fast lane pls»): constr
 - [x] TASK-04 Acervo do computador · implements:: REQ-07 · `screens/inventory/`
 - [x] TASK-09 a lista de séries do filtro em ordem alfabética, sem diferenciar acento e caixa (da F113) · implements:: REQ-09 · `screens/albums/Albums.tsx` `byLabel` · testes: `test/screens/albums/Albums.toolbar.test.tsx`
 - [x] TASK-08 vários valores por grupo (barra, modelos, Album Series), pedido do MJRP às 20:08 · implements:: REQ-10 · `ui/FilterToolbar.tsx`, `models/seriesFilter.js`, `models/inventoryFilter.js`, `services/SavedPlaylistsFilterService.js`, `screens/albums/Albums.tsx` `chooseSeries`
+- [x] TASK-12 a página de uma série mostra o cabeçalho (nome, contagem, editar, excluir), defeito apontado pelo MJRP às 21:18 · implements:: REQ-11 · `screens/albums/SeriesGroups.tsx`; a ordem das etiquetas não quebra com uma série sem nome (`Albums.tsx` `byLabel`, `ui/FilterToolbar.tsx` `byLabel`)
 
 ## Verification
 - [x] TASK-05 suíte, `tsc`, `eslint`, `doctor.py` · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-09, REQ-10 · a suíte inteira sem falhas da F114 (os testes de tempo de `test/server/rankingPipeline.test.js` e `test/models/inventoryFromSeries.test.js` também falham na main); `tsc` e `eslint` limpos; doctor verde (2026-12-19 20:50)
-- [x] TASK-06 prova no navegador (Chromium, 1280 e 390) · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-10 · `reports/evidence/F114/mauctus-bar-run.txt` (27 de 27) e as capturas
+- [x] TASK-06 prova no navegador (Chromium, 1280 e 390) · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-10, REQ-11 · `reports/evidence/F114/mauctus-bar-run.txt` (29 de 29) e as capturas
 - [x] TASK-07 WebKit e o peso no Mac do MJRP · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06, REQ-07, REQ-08, REQ-10 · 2026-12-19 20:42, no Mac dele, numa cópia temporária do ramo: WebKit 28 de 28 (54 de 54 com o Chromium); peso +565 B no script principal e +4.337 B depois da primeira tela sobre a main; o MJRP escolheu subir os tetos pela regra (20:43) · `reports/evidence/F114/budget/delta.md`, `scripts/bundle-budget.json` `//f114`
 
 ## Documentation

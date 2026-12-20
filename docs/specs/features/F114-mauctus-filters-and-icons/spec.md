@@ -39,6 +39,8 @@ Hoje cada filtro é um seletor nativo na barra (quatro em Album Series, dois em 
   verified_by:: `test/screens/inventory/Inventory.mauctusBar.test.tsx`
 - [REQ-10] Um grupo guarda vários valores: tocar um valor marca, tocar de novo desmarca, os outros ficam; passa o item que bate com qualquer um. Cada valor marcado é uma etiqueta com ✕ que tira só ele, e o funil conta os valores. Em Album Series, uma série marcada é a página dela (como antes); duas ou mais são a página de todas as séries mostrando só as marcadas · fixes S-87
   verified_by:: `test/ui/FilterToolbar.many.test.tsx`, `test/models/filtersMany.test.js`, `test/screens/albums/Albums.toolbar.test.tsx`
+- [REQ-11] A página de uma série só (pelo filtro ou pelo endereço) mostra o cabeçalho da série — o nome, a contagem, editar e excluir (no celular, o «⋯») — sobre todos os álbuns dela; sem a seta de recolher. Defeito apontado pelo MJRP em 2026-12-19 21:18, que já existia em produção · fixes S-87
+  verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`, `reports/evidence/F114/mauctus-bar-run.txt`
 - [REQ-08] (da F113, REQ-01) No painel de todas as séries, «Recolher todas» esconde os álbuns de todas as séries da página (o cabeçalho fica, com o nome, a contagem e as ações) e vira «Expandir todas»; a seta de cada série recolhe ou abre só ela; a página de uma série só não tem o ícone · fixes S-86
   verified_by:: `test/screens/albums/SeriesGroups.fold.test.tsx`, `test/screens/albums/Albums.toolbar.test.tsx`
 - [REQ-09] (da F113, REQ-02) A lista de séries do filtro (o painel do funil no computador e a folha do celular) vem em ordem alfabética, sem diferenciar acento e caixa · fixes S-86
