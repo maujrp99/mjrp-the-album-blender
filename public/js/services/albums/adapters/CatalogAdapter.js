@@ -9,6 +9,7 @@ import { Album } from '../../../models/Album.js'
 import { askedAlbum, appleCandidate, compareAlbumIdentity, pickAlbum } from '../../../models/askedAlbum.js'
 import { parseAlbumQuery, plainAlbumQuery } from '../../../models/albumQuery.js'
 import { TrackTransformer } from '../../../transformers/TrackTransformer.js'
+import { discCountOfTracks, discOfQuery, discOrder, discTitle, tracksOfDisc } from '../../../models/albumDiscs.js'
 import { AlbumNotFoundError } from '../AlbumLoadService.js'
 
 /** How long one Apple Music attempt may take. */
@@ -22,8 +23,6 @@ export const APPLE_RETRY_WAITS_MS = Object.freeze([700, 1800, 4000])
 
 const pause = (ms) => new Promise(resolve => setTimeout(resolve, ms))
 const withJitter = (ms) => ms + Math.floor(Math.random() * ms * 0.3)
-
-const discPosition = (track) => track.position ?? track.trackNumber ?? 0
 
 const isNotFound = (error) => error?.status === 404 || /\b404\b/.test(String(error?.message ?? error))
 
@@ -158,30 +157,51 @@ export class CatalogAdapter {
         const identity = { identityReason: accepted.reason }
         if (chosenId && String(chosenId) !== String(full.id)) identity.replacedSourceId = chosenId
 
-        const id = this.generateAlbumId({ title: full.title, artist: full.artist })
-        const context = { artist: full.artist, album: full.title, albumId: id }
-        const tracks = full.tracks.map(t => TrackTransformer.toCanonical({
-            id: t.id || `track_${id}_${t.trackNumber}`,
-            title: t.title,
-            artist: t.artist || full.artist,
-            duration: t.duration,
-            position: t.trackNumber,
-            trackNumber: t.trackNumber,
-            isrc: t.isrc,
-            previewUrl: t.previewUrl,
-            appleMusicId: t.id,
-            rating: null
-        }, context))
+        return this._albumOf(full, discOfQuery(query), identity)
+    }
+
+    /**
+     * The album of what Apple Music gave. An album of several discs keeps the disc of each track: the
+     * track number restarts on each disc, so the album's own order is disc by disc (F122). A query of
+     * one disc (the person split the album in the series) is the album of that disc alone, under the
+     * title «<album> Disc N».
+     * @param {Object} full - the details of the album (MusicKitCatalog.getAlbumDetails)
+     * @param {number|null} disc - the disc the query asks for, or null for the whole album
+     * @param {Object} identity - what the album says about how it got here
+     */
+    _albumOf(full, disc, identity) {
+        const discCount = discCountOfTracks(full.tracks)
+        const title = disc ? discTitle(full.title, disc) : full.title
+        const discs = discCount > 1 ? { discCount } : {}
+        if (disc) discs.disc = { number: disc, of: discCount, title: full.title }
+
+        const id = this.generateAlbumId({ title, artist: full.artist })
+        const context = { artist: full.artist, album: title, albumId: id }
+        const tracks = (disc ? tracksOfDisc(full.tracks, disc) : full.tracks).map(t => ({
+            ...TrackTransformer.toCanonical({
+                id: t.id || `track_${id}_${t.trackNumber}`,
+                title: t.title,
+                artist: t.artist || full.artist,
+                duration: t.duration,
+                position: t.trackNumber,
+                trackNumber: t.trackNumber,
+                isrc: t.isrc,
+                previewUrl: t.previewUrl,
+                appleMusicId: t.id,
+                rating: null
+            }, context),
+            discNumber: t.discNumber ?? null
+        }))
 
         return new Album({
             id,
-            title: full.title,
+            title,
             artist: full.artist,
             year: full.year,
             coverUrl: this.musicKit.getArtworkUrl(full.artworkTemplate, 600),
             tracks: [...tracks],
-            tracksOriginalOrder: [...tracks].sort((a, b) => discPosition(a) - discPosition(b)),
-            metadata: { source: 'Apple Music', sourceId: full.id, ...identity }
+            tracksOriginalOrder: [...tracks].sort(discOrder),
+            metadata: { source: 'Apple Music', sourceId: full.id, ...discs, ...identity }
         })
     }
 }

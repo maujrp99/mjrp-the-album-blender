@@ -10,6 +10,7 @@ import { albumSeriesStore } from '../../stores/albumSeries.js'
 import { dialogService } from '../../ui/dialogs/dialogs'
 import { getSeriesService } from '../../services/SeriesService.js'
 import { toast } from '../../stores/toasts.js'
+import { discCountOf } from '../../models/albumDiscs.js'
 import type { AlbumSources } from '../../ui/albumWindow/sources'
 import type { RankRequest } from './RankWindow'
 import type { AlbumAction } from './AlbumCard'
@@ -25,7 +26,7 @@ export interface ActionDeps {
 
 const CANNOT_FIND = 'Could not find album query in series'
 
-/** The series an album is removed from: the one in the address (`?seriesId=`), or the group the card stands in. */
+/** The series an album is removed from (or split in, F122): the one in the address (`?seriesId=`), or the group the card stands in. */
 const seriesOfRemoval = (groupSeriesId: string | null): string | null => new URLSearchParams(window.location.search).get('seriesId') || groupSeriesId
 
 async function removeByHand(deps: ActionDeps, album: Album, seriesId: string | null): Promise<void> {
@@ -80,6 +81,25 @@ async function removeAlbum(deps: ActionDeps, album: Album, groupSeriesId: string
     }
 }
 
+/** Split an album of two or more discs into one album per disc, in its place in the series (F122): asks first, then redraws. */
+async function splitByDisc(deps: ActionDeps, album: Album, groupSeriesId: string | null): Promise<void> {
+    const count = discCountOf(album)
+    const confirmed = await dialogService.confirm({
+        title: t('albums.split.title'),
+        message: t('albums.split.message', { title: album.title, count }),
+        confirmText: t('albums.split.confirm')
+    })
+    if (!confirmed) return
+    try {
+        const service = getSeriesService(albumSeriesStore.getDb(), null, albumSeriesStore.getUserId())
+        await service.splitAlbumByDisc(seriesOfRemoval(groupSeriesId), album)
+        toast.success(t('albums.split.done', { title: album.title, count }))
+        deps.controller.refresh()
+    } catch (error) {
+        toast.error(t('albums.split.failed', { reason: (error as Error).message }))
+    }
+}
+
 /** The album asked for is the one the store holds now. */
 export async function runAlbumAction(deps: ActionDeps, action: AlbumAction, albumId: string, groupSeriesId: string | null): Promise<void> {
     const album = (albumsStore.getAlbums() as Album[]).find(item => item.id === albumId)
@@ -101,6 +121,9 @@ export async function runAlbumAction(deps: ActionDeps, action: AlbumAction, albu
             break
         case 'remove-album':
             await removeAlbum(deps, album, groupSeriesId)
+            break
+        case 'split-by-disc':
+            await splitByDisc(deps, album, groupSeriesId)
             break
         case 'rank-album':
             deps.openRank({

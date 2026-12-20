@@ -12,6 +12,7 @@ import { t } from '../../i18n/t.js'
 import { albumSeriesStore } from '../../stores/albumSeries.js'
 import { getSeriesService } from '../../services/SeriesService.js'
 import { parseAlbumQuery, toAlbumQuery } from '../../models/albumQuery.js'
+import { titleOfQuery } from '../../models/albumDiscs.js'
 import { decodeEntities } from '../../models/text.js'
 import { isPhone } from '../../utils/isPhone.js'
 import { SaveProblem, SaveStatus, canSave, hasAlbumQuery, idleSave, problemBeforeSave, saveFailed, saveStarted } from '../../models/seriesDraft.js'
@@ -141,7 +142,7 @@ export class SeriesEditSession {
         const [query] = this.albumQueries.splice(from, 1)
         this.albumQueries.splice(to, 0, query)
         this.moved = { index: to, action, draw: this.draws + 1 }
-        const { title } = parseAlbumQuery(query) as { title: string }
+        const title = titleOfQuery((parseAlbumQuery(query) as { title: string }).title, query) as string
         this.said = t('albums.edit.movedTo', { title, place: to + 1, total: last + 1 })
         this.listChanged()
     }

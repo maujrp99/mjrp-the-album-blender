@@ -6,6 +6,7 @@
  */
 
 import { decodeEntities } from './text.js'
+import { discOfQuery } from './albumDiscs.js'
 
 /** Where one album is in the load. */
 export const AlbumStatus = Object.freeze({
@@ -72,12 +73,13 @@ export const SeriesStatus = Object.freeze({
 
 /**
  * The key of an album query inside a series: the same query always gives the same key.
+ * Each disc of a split album is a query of its own (F122): its key carries the disc.
  * @param {string|Object} query - "Artist - Title" or { artist, title }
  * @returns {string}
  */
 export function queryKey(query) {
     const text = (typeof query === 'object' && query !== null)
-        ? `${query.artist || ''} - ${query.title || query.album || ''}`
+        ? `${query.artist || ''} - ${query.title || query.album || ''}${discOfQuery(query) ? ` · disc ${query.disc}` : ''}`
         : String(query || '')
     // A query stored with HTML entities ("Page &amp; Plant", UAT-180) is the same query as its plain form.
     return decodeEntities(text).toLowerCase().trim().replace(/\s+/g, ' ')

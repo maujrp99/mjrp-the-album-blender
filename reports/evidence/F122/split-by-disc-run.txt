@@ -1,0 +1,17 @@
+PASS chromium-1280 · the box set's card has the scissors «Dividir por CD (4 CDs)» — {"id":"misfits_the-misfits","title":"The Misfits","split":"Dividir por CD (4 CDs)"}
+PASS chromium-1280 · the one-disc album has no scissors — {"id":"ramones_ramones","title":"Ramones","split":null}
+PASS chromium-1280 · the box set's own order goes disc by disc — ["Disc 1 Song 1","Disc 1 Song 2","Disc 1 Song 3","Disc 2 Song 1","Disc 2 Song 2","Disc 2 Song 3","Disc 3 Song 1","Disc 3 Song 2","Disc 3 Song 3","Disc 4 Song 1","Disc 4 Song 2","Disc 4 Song 3"]
+PASS chromium-1280 · the window asks first, naming Disc 1 to Disc 4 — "The Misfits" tem 4 CDs. Nesta série ele vira 4 álbuns, de "The Misfits Disc 1" a "The Misfits Disc 4", no mesmo lugar. Para juntar de novo, tire os CDs e adicione o álbum.
+PASS chromium-1280 · the series shows Disc 1 to Disc 4 in the box set's place, then Ramones — ["The Misfits Disc 1","The Misfits Disc 2","The Misfits Disc 3","The Misfits Disc 4","Ramones"]
+PASS chromium-1280 · no disc has the scissors
+PASS chromium-1280 · each disc holds its own tracks, in order — The Misfits Disc 1: D1S1,D1S2,D1S3 | The Misfits Disc 2: D2S1,D2S2,D2S3 | The Misfits Disc 3: D3S1,D3S2,D3S3 | The Misfits Disc 4: D4S1,D4S2,D4S3
+PASS chromium-1280 · the series was saved with one query per disc (disc 1..4) and Ramones — [{"artist":"Misfits","title":"The Misfits","appleMusicId":"123","year":1996,"coverUrl":null,"disc":1},{"artist":"Misfits","title":"The Misfits","appleMusicId":"123","year":1996,"coverUrl":null,"disc":2},{"artist":"Misfits","title":"The Misfits","appleMusicId":"123","year":1996,"coverUrl":null,"disc":3},{"artist":"Misfits","title":"The Misfits","appleMusicId":"123","year":1996,"coverUrl":null,"disc":4},{"artist":"Ramones","title":"Ramones","appleMusicId":"456","year":1976,"coverUrl":null}]
+PASS chromium-1280 · no page error
+PASS chromium-390 · the phone's sheet has «Dividir por CD (4 CDs)» — ["Ver o álbum e as faixas","Classificar as faixas","Incluir no inventário","Buscar os detalhes de novo","Dividir por CD (4 CDs)","Tirar desta série"]
+PASS chromium-390 · the window asks first, naming Disc 1 to Disc 4 — "The Misfits" tem 4 CDs. Nesta série ele vira 4 álbuns, de "The Misfits Disc 1" a "The Misfits Disc 4", no mesmo lugar. Para juntar de novo, tire os CDs e adicione o álbum.
+PASS chromium-390 · the series shows Disc 1 to Disc 4 in the box set's place, then Ramones — ["The Misfits Disc 1","The Misfits Disc 2","The Misfits Disc 3","The Misfits Disc 4","Ramones"]
+PASS chromium-390 · no disc has the scissors
+PASS chromium-390 · each disc holds its own tracks, in order — The Misfits Disc 1: D1S1,D1S2,D1S3 | The Misfits Disc 2: D2S1,D2S2,D2S3 | The Misfits Disc 3: D3S1,D3S2,D3S3 | The Misfits Disc 4: D4S1,D4S2,D4S3
+PASS chromium-390 · the series was saved with one query per disc (disc 1..4) and Ramones — [{"artist":"Misfits","title":"The Misfits","appleMusicId":"123","year":1996,"coverUrl":null,"disc":1},{"artist":"Misfits","title":"The Misfits","appleMusicId":"123","year":1996,"coverUrl":null,"disc":2},{"artist":"Misfits","title":"The Misfits","appleMusicId":"123","year":1996,"coverUrl":null,"disc":3},{"artist":"Misfits","title":"The Misfits","appleMusicId":"123","year":1996,"coverUrl":null,"disc":4},{"artist":"Ramones","title":"Ramones","appleMusicId":"456","year":1976,"coverUrl":null}]
+PASS chromium-390 · no page error
+16 of 16 passed

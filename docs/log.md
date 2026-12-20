@@ -44,6 +44,15 @@ Branch: claude/project-thread-2087vw
 - Peso: script principal +368 B, depois da 1ª tela +6.279 B (medidos na nuvem contra a F110); tetos de `scripts/bundle-budget.json` pela regra. Medir no Mac antes do merge.
 - [revisável] decidido pelo agente: ver § Decisões do agente na spec da F111.
 
+## [2026-12-19 22:50] decision — F122: dividir um álbum de vários discos em um álbum por disco
+Branch: claude/project-thread-iga818
+
+- MJRP (22:44, Brasília): «qdo temos albuns digitais com mais de 2 cds, conseguiriamos construir o album no TAB com <album_name> disc 1, ... <album_name> disc 4? Vamos pegar como exemplo o The Misfits Box Set». No card (22:46) escolheu «Sim, mas eu escolho dividir». Via rápida.
+- Achado: a Apple manda `discNumber` e o `CatalogAdapter` jogava fora; a ordem original ordenava só pelo número da faixa, que recomeça em cada disco, e intercalava os discos. Corrigido junto (`discOrder`).
+- Um pedido por disco na série (`{ ...pedido do álbum, appleMusicId, disc: N }`); o álbum do disco é «<álbum> Disc N» com `metadata.disc`; a regra de identidade e as fontes de notas usam o título do álbum inteiro.
+- Numeração: F122 e S-95, deixando F120/F121 e S-93/S-94 para as threads que abriam features ao mesmo tempo (Gêneros no Painel, alça de arrastar); o trem renumera se precisar.
+- [revisável] decidido pelo agente: a tesoura entre Del e Refetch; `discCount` só quando ≥ 2 (o corpus de ouro e o `toCanonical` não mudam); sem apagar o cache de todos: um álbum guardado antes mostra a tesoura depois de «Refetch».
+
 ## [2026-12-19 22:10] decision — F118: «Faixas por bloco» vai de 1 a 10
 Branch: claude/project-thread-c29pld
 
