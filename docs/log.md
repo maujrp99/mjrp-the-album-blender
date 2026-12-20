@@ -9,13 +9,22 @@
 
 
 
-## [2026-12-20 01:55] decision — F120: o mapa de gêneros gerido no Painel
+## [2026-12-20 01:58] decision — F120: o mapa de gêneros gerido no Painel
 Branch: claude/project-thread-1qfxsg (partiu do claude/project-thread-2087vw, F119)
 
 - MJRP (01:25): «Podemos ter no admin uma tela de gestão de gêneros, acho importante». Via rápida.
 - Seção «Gêneros» no Painel, documento `published/genres`, regra `validGenres` (o MJRP publica o `firestore.rules` à mão), validador em `shared/content/genres.js`; o Acervo lê o mapa publicado.
 - Prova: 22 de 22 no Chromium (`reports/evidence/F120/genres-run.txt`); 82 testes das regras no emulador.
 - [revisável] decidido pelo agente: ver § Decisões do agente na spec da F120.
+
+## [2026-12-20 01:55] decision — F119: o mapa de gêneros da planilha, o Brasil e «Por gênero» no menu
+Branch: claude/project-thread-2087vw
+
+- MJRP (01:25): a planilha «TAB Genres Subgenres Maps» para Rock, Eletrônica e Hip Hop; o Brasil em MPB, Samba, Pop, Bossa Nova, Baião, Soul e Rock (Pop Rock, Samba Rock, Metal, Mangue-Rock, Alternativo/Indie); uma tela de gestão de gêneros no Painel; conferir se o Painel foi afetado. (01:35) a versão atualizada da planilha e «já monte também o menu Genre, para montar séries por gêneros».
+- O mapa virou dado (`shared/content/genreMap.js`), gerado da planilha; o app troca pelo mapa publicado (`useGenreMap`). A seção do Painel ficou com outra thread (F120, S-93).
+- Painel: os textos de gênero da F111 não apareciam em «Textos» (dicionário separado); corrigido em `panelCode.ts`.
+- 22 de 22 no Chromium (`reports/evidence/F119/genre-families-run.txt`).
+- [revisável] decidido pelo agente: ver § Decisões do agente na spec da F119.
 
 ## [2026-12-20 01:40] decision — F119: gênero e subgênero no Acervo, com o rock nas famílias do MJRP
 Branch: claude/project-thread-2087vw

@@ -1,4 +1,4 @@
-// F119 · the inventory by genre and subgenre, rock in the MJRP's six families, in a real browser, on the BUILT site of the branch: /genres in
+// F119 · the inventory by genre, family and subgenre (Rock, Eletrônica, Hip Hop and Brasil split by the map of the MJRP's spreadsheet), in a real browser, on the BUILT site of the branch: /genres in
 // Portuguese with albums whose genres were already read (Jorge Ben with Latin Jazz and Samba Rock; rock by styles; Led Zeppelin with «Rock» only).
 // The sections, Jorge Ben in MPB, the families in his order, the subgenres inside, a family folding, «Criar uma série» of a family. 1280 and 390.
 //   DIST=<built site> OUT=<folder> [ENGINES=chromium,webkit] node reports/evidence/F119/genre-families-proof.mjs
@@ -73,7 +73,13 @@ const SEED = {
   [`${INV}/zep`]: A('zep', 'Led Zeppelin', 'Led Zeppelin IV', READ(['Rock'], [], 'second')),
   [`${INV}/nirvana`]: A('nirvana', 'Nirvana', 'Nevermind', READ(['Rock'], ['Grunge'], 'first')),
   [`${INV}/miles`]: A('miles', 'Miles Davis', 'Kind of Blue', READ(['Jazz'], ['Modal'], 'first')),
-  [`${INV}/odd`]: A('odd', 'Some Band', 'Some Record', READ(['Rock'], [], 'second'))
+  [`${INV}/odd`]: A('odd', 'Some Band', 'Some Record', READ(['Rock'], [], 'second')),
+  [`${INV}/titas`]: A('titas', 'Titãs', 'Cabeça Dinossauro', READ(['Rock'], ['Pop Rock'], 'first')),
+  [`${INV}/caetano`]: A('caetano', 'Caetano Veloso', 'Transa', READ(['Latin'], ['MPB'], 'first')),
+  [`${INV}/massive`]: A('massive', 'Massive Attack', 'Mezzanine', READ(['Electronic'], ['Trip Hop'], 'first')),
+  [`${INV}/ferry`]: A('ferry', 'Ferry Corsten', 'Right of Way', READ(['Electronic'], ['Trance'], 'first')),
+  [`${INV}/nas`]: A('nas', 'Nas', 'Illmatic', READ(['Hip Hop'], ['Boom Bap'], 'first')),
+  [`${INV}/racionais`]: A('racionais', "Racionais MC's", 'Sobrevivendo no Inferno', READ(['Hip Hop'], ['Rap Brasileiro'], 'first'))
 }
 
 
@@ -110,7 +116,8 @@ const readScreen = () => ({
   sections: [...document.querySelectorAll('[data-role="genre-section"]')].map((s) => `${s.dataset.genre}:${s.querySelector('[data-role="genre-count"]')?.textContent ?? ''}`),
   families: [...document.querySelectorAll('[data-role="genre-family"]')].map((s) => s.querySelector('[data-role="family-name"]')?.textContent ?? ''),
   subgenres: [...document.querySelectorAll('[data-role="genre-subgenre"]')].map((s) => `${s.dataset.subgenre}=${[...s.querySelectorAll('[data-album-id]')].filter((c) => c.offsetParent !== null).map((c) => c.dataset.albumId).filter((v, i, a) => a.indexOf(v) === i).join('+')}`),
-  mpb: [...(document.querySelector('[data-role="genre-section"][data-genre="MPB"]')?.querySelectorAll('[data-album-id]') ?? [])].map((c) => c.dataset.albumId).filter((v, i, a) => a.indexOf(v) === i),
+  brasil: [...(document.querySelector('[data-role="genre-section"][data-genre="brasil"]')?.querySelectorAll('[data-album-id]') ?? [])].map((c) => c.dataset.albumId).filter((v, i, a) => a.indexOf(v) === i),
+  subSeries: document.querySelectorAll('[data-action="subgenre-series"]').length,
   sideways: document.documentElement.scrollWidth - window.innerWidth
 })
 
@@ -124,13 +131,14 @@ async function run(engine, width, height) {
     await page.waitForTimeout(1000)
     let f = await page.evaluate(readScreen)
     await shot('families')
-    say(`${tag} sections: Rock first, MPB and Jazz, no Latin`, f.sections[0]?.startsWith('Rock:') && f.sections.some((s) => s.startsWith('MPB:')) && f.sections.some((s) => s.startsWith('Jazz:')) && !f.sections.some((s) => /^Latin/.test(s)), JSON.stringify(f.sections))
-    say(`${tag} Jorge Ben is in MPB`, f.mpb.length === 1 && f.mpb[0] === 'jb', JSON.stringify(f.mpb))
-    say(`${tag} rock families in his order`, JSON.stringify(f.families) === JSON.stringify(['Raízes, Blues e Grooves Americanos', 'Peso, Riffs e Estádios', 'Experimentação, Conceito e Técnica', 'Urgência, Ruptura e Sintetizadores', 'Cena Alternativa, Indie e Atmosferas', 'Outros do rock']), JSON.stringify(f.families))
-    say(`${tag} subgenres inside the families`, ['Blues Rock=hendrix', 'Hard Rock=zep', 'Punk Rock=ramones', 'Grunge=nirvana', '=odd'].every((one) => f.subgenres.includes(one)) && f.subgenres.some((one) => /^Progressive Rock=(yes\+genesis|genesis\+yes)$/.test(one)), JSON.stringify(f.subgenres))
-    say(`${tag} jazz keeps its subgenre apart, no family`, !f.subgenres.some((s) => s.includes('miles')), JSON.stringify(f.subgenres))
+    say(`${tag} sections: Rock first, then Brasil, Eletrônica, Hip Hop and Jazz, no Latin`, f.sections[0]?.startsWith('rock:') && ['brasil:', 'electronic:', 'hiphop:', 'jazz:'].every((g) => f.sections.some((s) => s.startsWith(g))) && !f.sections.some((s) => /^latin/.test(s)), JSON.stringify(f.sections))
+    say(`${tag} Jorge Ben, Titãs and Caetano are in Brasil`, ['jb', 'titas', 'caetano'].every((id) => f.brasil.includes(id)), JSON.stringify(f.brasil))
+    say(`${tag} rock families in the map's order`, JSON.stringify(f.families.slice(0, 6)) === JSON.stringify(['Raízes, Blues e Grooves Americanos', 'Peso, Riffs e Estádios', 'Experimentação, Conceito e Técnica', 'Urgência, Ruptura e Sintetizadores', 'Cena Alternativa, Indie e Atmosferas', 'Outros']), JSON.stringify(f.families))
+    say(`${tag} the families of Brasil, Eletrônica and Hip Hop`, ['MPB', 'Rock', 'Breakbeat, Bass e Escola Britânica', 'Trance e Suas Vertentes', 'Fundação e Era de Ouro', 'Cenas Globais e Vertentes Urbanas'].every((name) => f.families.includes(name)), JSON.stringify(f.families))
+    say(`${tag} subgenres inside the families`, ['Blues Rock=hendrix', 'Hard Rock=zep', 'Punk Rock=ramones', 'Grunge=nirvana', 'Pop Rock=titas', 'Samba Rock=jb', 'Trip-Hop=massive', 'Uplifting Trance / Pure Trance=ferry', 'Golden Age / Boom Bap=nas', 'Rap Brasileiro (Nacional)=racionais'].every((one) => f.subgenres.includes(one)) && f.subgenres.some((one) => /^Progressive Rock \(Prog\)=(yes\+genesis|genesis\+yes)$/.test(one)), JSON.stringify(f.subgenres))
+    say(`${tag} each subgenre makes a series`, f.subSeries >= 10, String(f.subSeries))
     say(`${tag} nothing sideways`, f.sideways <= 0, String(f.sideways))
-    const family = page.locator('[data-role="genre-family"][data-family="experimental"]')
+    const family = page.locator('[data-role="genre-family"][data-family="rock-experimentacao"]')
     await family.locator('.genre-section__toggle').click()
     await page.waitForTimeout(300)
     const folded = await family.locator('.genre-section__items').isHidden()

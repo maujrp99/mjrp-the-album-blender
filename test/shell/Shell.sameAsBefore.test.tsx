@@ -76,7 +76,13 @@ const expectedPage = (key: string, label: string): string | null => {
 const LANGUAGE_SELECTOR = /<div class="(?:top-panel|phone-menu)__section" id="[^"]*">Language<\/div><div [^>]*data-language-picker=""[^>]*>.*?<\/div>(?:<div class="top-panel__rule"><\/div>)?/g
 /** The footer's link to the Painel (MJRP, 2026-11-25), which the hand-made shell never had: taken out of the new page, the rest compared to the letter. */
 const ADMIN_LINK = /<a [^>]*href="\/admin"[^>]*>[^<]*<\/a>/g
-const withoutLanguageSelector = (page: string | null): string | null => (typeof page === 'string' ? page.replace(LANGUAGE_SELECTOR, '').replace(ADMIN_LINK, '') : page)
+/**
+ * «By Genre» of the line under the bar is a link since F119 (it opens the inventory by genre): put back as the «Soon» the hand-made shell drew,
+ * the rest compared to the letter.
+ */
+const GENRE_LINK = /<a data-link="" href="\/genres">By Genre<\/a>/g
+const genreAsSoon = (page: string): string => page.replace(GENRE_LINK, '<span aria-disabled="true">By Genre <span class="sub-soon">Soon</span></span>')
+const withoutLanguageSelector = (page: string | null): string | null => (typeof page === 'string' ? genreAsSoon(page.replace(LANGUAGE_SELECTOR, '').replace(ADMIN_LINK, '')) : page)
 const shownPage = (key: string, label: string, page: string | null): string | null => {
     const change = KNOWN_DIFFERENCES[`${key} · ${label}`]
     const tidied = tidy(withoutLanguageSelector(page))
