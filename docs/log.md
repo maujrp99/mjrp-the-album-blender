@@ -7,6 +7,12 @@
 
 
 
+
+## [2026-12-19 21:28] session — integrador: o ## Now com o trem de hoje
+Branch: integrate/f115-onto-main
+
+- O MJRP (21:27): «eu sou o juiz aqui, pode pular a prova no safari» e «pode pular ambos» (a prova no WebKit e o peso no Mac) para os merges que faltam; «move logo pra prod pls».
+
 ## [2026-12-19 21:19] step — o teto de peso pela regra com a F110 e a F115 juntas
 Branch: integrate/f115-onto-main
 

@@ -7,7 +7,10 @@
 
 **Abertos**
 
-_nenhum aberto no momento._
+| Desde | Item |
+|---|---|
+| 2026-12-19 | [F1] MEMORY.md: o ## Now para em 2026-12-19 20:05, a última entrada do docs/log.md é de 2026-12-19 21:19 — atualize o ## Now com o estado de agora (S-61) |
+| 2026-12-19 | [A1] sensor 'board_states' reprovou (exit 1):   - .: F110 está `In Progress` na `main` e não tem registro no board: passou sem passagem |
 
 **Resolvidos (ultimos 20)**
 
