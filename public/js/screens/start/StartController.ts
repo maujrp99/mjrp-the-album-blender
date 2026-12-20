@@ -26,6 +26,7 @@ import { router } from '../../router.js'
 import { openLoginWindow } from '../../stores/loginWindow.js'
 import { isSignedIn } from '../../utils/isSignedIn.js'
 import { toAlbumQuery } from '../../models/albumQuery.js'
+import { takeSeriesAlbums } from '../../stores/seriesHandoff.js'
 import { decodeEntities } from '../../models/text.js'
 import { isPhone } from '../../utils/isPhone.js'
 import { ScanStatus } from '../../models/scanState.js'
@@ -206,6 +207,12 @@ export class StartController {
 
     initialize(): void {
         this.picker.start()
+        // albums picked on the inventory (F110): they come into the dock in the order they were picked, once
+        const handed = takeSeriesAlbums() as SeriesAlbum[]
+        if (handed.length) {
+            this.stagingController.addMany(handed)
+            if (isPhone()) this.state.open = true // the phone shows the series it was brought to, not the empty search
+        }
         this.stops.push(userStore.subscribe((user: Parameters<typeof isGuest>[0]) => {
             this.state.guest = isGuest(user)
             this.redraw()
@@ -519,7 +526,8 @@ export class StartController {
         if (!db) throw new Error('Database not initialized')
         const service = getSeriesService(db, null, albumSeriesStore.getUserId())
         // One shape, written in one place, with plain text, in the order of the series (models/albumQuery.js)
-        return service.createSeries({ name, albumQueries: albums.map(toAlbumQuery), status: 'pending' })
+        // an album brought from the inventory carries its query already (models/inventorySeries.js), written by toAlbumQuery too (F110)
+        return service.createSeries({ name, albumQueries: albums.map(album => (album.query as ReturnType<typeof toAlbumQuery> | undefined) ?? toAlbumQuery(album)), status: 'pending' })
     }
 
     blendNow(): void {
