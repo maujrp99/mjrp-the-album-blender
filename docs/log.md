@@ -9361,3 +9361,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 11:23] decision — dispensa 44ba9fba7bc7 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Lote dos PRs 12, 19 e 20 (nome da playlist com o bloco, artistas no mapa do Rock renumerado para F130, Transformar do iPhone como o protótipo). MJRP: «todas as PRs prontas», «bora colocar em prod»».
+
+## [2026-12-20 11:25] decision — dispensa 53659e6cd6c9 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Levar o lote dos PRs 12, 19 e 20 do ramo de integração para a main (o avanço direto é barrado). MJRP: «todas as PRs prontas»».
