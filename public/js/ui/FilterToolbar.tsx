@@ -69,7 +69,7 @@ export const valuesOf = (value: FilterGroupProps['value'] | null | undefined): s
 const isOn = (group: FilterGroupProps): boolean => valuesOf(group.value).length > 0
 const filterName = (group: FilterGroupProps): string => group.title || group.id.charAt(0).toUpperCase() + group.id.slice(1)
 const choices = (group: FilterGroupProps): FilterOption[] => group.options.filter(option => !OFF.has(String(option.value)))
-const byLabel = (a: FilterOption, b: FilterOption): number => a.label.localeCompare(b.label, undefined, { sensitivity: 'base', numeric: true })
+const byLabel = (a: FilterOption, b: FilterOption): number => String(a.label ?? '').localeCompare(String(b.label ?? ''), undefined, { sensitivity: 'base', numeric: true })
 const fold = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
 
 interface Chosen {

@@ -112,6 +112,12 @@ export function canonFold(html: string | null): string | null {
     box.querySelectorAll('.series-fold-all, .fold-all, [data-action="fold-series"]').forEach(element => element.remove())
     // F114: the edit and the delete of a series are neutral icon buttons (Pencil, Trash2); the old ones were a grey and a red button
     box.querySelectorAll('.series-actions').forEach(actions => { actions.innerHTML = '' })
+    // F114 (MJRP, 2026-12-19 21:18): the page of one series keeps the head of its series (name, count, edit, delete); the hand-made page
+    // had only the albums: the head is taken out and the albums put back where they were
+    box.querySelectorAll('[data-single-series]').forEach(group => {
+        group.querySelector('.series-group-header')?.remove()
+        group.replaceWith(...group.childNodes)
+    })
     box.querySelectorAll<HTMLSelectElement>('#filter-series, #sheetFilter_series').forEach(list => {
         const [first, ...rest] = [...list.querySelectorAll('option')]
         rest.sort((a, b) => a.textContent!.trim().localeCompare(b.textContent!.trim(), undefined, { sensitivity: 'base', numeric: true }))
