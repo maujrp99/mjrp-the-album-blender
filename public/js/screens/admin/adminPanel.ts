@@ -42,6 +42,9 @@ import { identityStore, type IdentityRepository } from './identityStore'
 import { publishedIdentity } from '../../services/content/publishedIdentity.js'
 import { identityWriter } from '../../services/content/adminIdentity.js'
 import { switchesWriter } from '../../services/content/adminSwitches.js'
+import { genresWriter } from '../../services/content/adminGenres.js'
+import { publishedGenres } from '../../services/content/publishedGenres.js'
+import { genresStore, type GenresRepository } from './genresStore'
 import { serverLockOf } from '../../services/features/featureWiring.js'
 import { switchesStore, type ServerLock, type SwitchesRepository } from './switchesStore'
 import { codeBlocksOf } from '../../algorithms/recipeCatalog.js'
@@ -134,6 +137,8 @@ function panelProps(): PanelProps {
             strategy: (definition: SourceDefinition) => strategyOfSource(definition) as Promise<SourceStrategy>,
         },
         identity: { store: identityStore({ repository: (): Promise<IdentityRepository> => identityWriter() as Promise<IdentityRepository>, uid, published: (value) => publishedIdentity.set(value) }) },
+        // the map of genres of the inventory (F120): what is saved is what the inventory behind the Painel classifies by at once
+        genres: { store: genresStore({ repository: (): Promise<GenresRepository> => genresWriter() as Promise<GenresRepository>, uid, published: (map) => { publishedGenres.set(map) } }) },
         switches: { store: switchesStore({ repository: (): Promise<SwitchesRepository> => switchesWriter() as Promise<SwitchesRepository>, uid, serverLock: () => serverLockOf('discogsValues') as Promise<ServerLock> }) },
         signOut: () => { void leavePanel() },
         kindOf: (key): TextKind => kindOf(key),

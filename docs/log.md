@@ -9,6 +9,14 @@
 
 
 
+## [2026-12-20 01:55] decision — F120: o mapa de gêneros gerido no Painel
+Branch: claude/project-thread-1qfxsg (partiu do claude/project-thread-2087vw, F119)
+
+- MJRP (01:25): «Podemos ter no admin uma tela de gestão de gêneros, acho importante». Via rápida.
+- Seção «Gêneros» no Painel, documento `published/genres`, regra `validGenres` (o MJRP publica o `firestore.rules` à mão), validador em `shared/content/genres.js`; o Acervo lê o mapa publicado.
+- Prova: 22 de 22 no Chromium (`reports/evidence/F120/genres-run.txt`); 82 testes das regras no emulador.
+- [revisável] decidido pelo agente: ver § Decisões do agente na spec da F120.
+
 ## [2026-12-20 01:40] decision — F119: gênero e subgênero no Acervo, com o rock nas famílias do MJRP
 Branch: claude/project-thread-2087vw
 

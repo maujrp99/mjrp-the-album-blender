@@ -17,6 +17,7 @@ import { arrange, foundIn, isPending, type AreaEntry, type Found, type Locale, t
 import type { CrateDeps } from './useCrate'
 import type { IdentityDeps } from './useIdentity'
 import type { SwitchesDeps } from './useSwitches'
+import type { GenresDeps } from './useGenres'
 import type { RecipesDeps } from './useRecipes'
 import type { SourcesDeps } from './useSources'
 import { NOTES, OWNED } from './textsMap'
@@ -42,6 +43,8 @@ export interface PanelProps extends PanelDeps, RowDeps {
     identity: IdentityDeps
     /** The switches of the features: their storage and the server's second lock (F93; `published/site`). */
     switches: SwitchesDeps
+    /** The map of genres of the inventory: its storage (F120; `published/genres`). Without it, the section says it cannot read. */
+    genres?: GenresDeps
     /** Hands the person a file to keep (the download of «Texto em arquivo»); without it, the browser's own download. */
     saveFile?: (name: string, content: string) => void
     /** Leaves the account (the foot of the side menu); without it the entry is not drawn. */

@@ -279,7 +279,7 @@ describe('the texts of the Painel itself, in «Texts» (REQ-02; TXT-08)', () => 
         await click('[data-fold="panel"]')
         expect(all('.tx-list [data-area="panel"] [data-screen] > span:first-child')).toEqual([
             'Menu and frame of the Painel', 'Overview', 'Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts',
-            'Save, confirm and conflict', 'Crate', 'Blend recipes', 'Ranking source, with AI', 'Switches', 'Editor and pieces of the Painel',
+            'Save, confirm and conflict', 'Crate', 'Blend recipes', 'Ranking source, with AI', 'Genres', 'Switches', 'Editor and pieces of the Painel',
         ])
     })
 

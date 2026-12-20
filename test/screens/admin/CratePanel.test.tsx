@@ -34,7 +34,7 @@ describe('the menu of the Painel', () => {
     it('is the side menu of the kit: the overview, «Texts», «Crate», «Blend recipes» and «Switches» last, as the prototype (F100, REQ-01)', async () => {
         const { app } = await show()
         const entries = [...app.querySelectorAll('.ak-nav a')].map((entry) => entry.firstChild?.textContent)
-        expect(entries).toEqual(['Overview', 'Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts', 'Crate', 'Blend recipes', 'Switches'])
+        expect(entries).toEqual(['Overview', 'Texts as a file (.md)', 'Identity and brand', 'Icon and tab', 'Top and menu', 'Texts', 'Crate', 'Blend recipes', 'Genres', 'Switches'])
         // «Texts» carries how many Portuguese texts wait for the owner, as a badge (ADM-08, UAT-336)
         expect(app.querySelector('.ak-nav a[href="/admin/texts"] .cms-n')?.textContent).toBe('2')
         expect(app.querySelectorAll('.ak-nav .cms-n')).toHaveLength(1)

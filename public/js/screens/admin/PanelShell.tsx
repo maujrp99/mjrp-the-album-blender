@@ -38,13 +38,15 @@ import { ownSourceRef } from '@shared/content/recipeDefinition.js'
 import { SourceScreen } from './SourceScreen'
 import { useSources } from './useSources'
 import { useSwitches, type Switches } from './useSwitches'
+import { useGenres, type Genres, type GenresDeps } from './useGenres'
+import { GenresSection } from './GenresSection'
 
 export type { PanelProps } from './TextsPanel'
 
 /** A section of the Painel that keeps a state of its own. */
-export type Section = 'texts' | 'crate' | 'recipes' | 'switches'
+export type Section = 'texts' | 'crate' | 'recipes' | 'genres' | 'switches'
 /** The menu in the prototype's order: the switches of the features stand last (F93). */
-const MENU = ['file', 'identity', 'tab', 'menu', 'texts', 'crate', 'recipes', 'switches'] as const
+const MENU = ['file', 'identity', 'tab', 'menu', 'texts', 'crate', 'recipes', 'genres', 'switches'] as const
 type Place = typeof MENU[number] | 'overview'
 
 /** One piece of the project fills a whole section: a block with no title, the piece inside; the line under the title is the kit's. */
@@ -137,7 +139,7 @@ function Waiting({ screens, onOpen }: { screens: Array<{ id: string; waiting: nu
 
 interface AreaState { state: string; badge?: string }
 
-interface AreaAt { panel: Panel; crate: Crate; recipes: Recipes; identity: Identity; switches: Switches; waiting: number; locale: Locale }
+interface AreaAt { panel: Panel; crate: Crate; recipes: Recipes; identity: Identity; switches: Switches; genres: Genres; waiting: number; locale: Locale }
 const savedOr = (changed: boolean): AreaState => (changed ? { state: '', badge: t('admin.overview.area.unsaved') } : { state: t('admin.bar.saved') })
 /** The texts as an area: what waits for the owner is the badge; what is not saved, or «all approved», the state. */
 function textsArea({ panel, waiting }: AreaAt): AreaState {
@@ -156,6 +158,7 @@ const AREAS: Record<typeof MENU[number], (at: AreaAt) => AreaState> = {
     texts: textsArea,
     crate: ({ crate }) => savedOr(crate.unsaved),
     recipes: ({ recipes }) => savedOr(recipes.unsaved > 0),
+    genres: ({ genres }) => (genres.phase === 'ready' ? savedOr(genres.changed.length > 0) : { state: '', ...(genres.phase === 'failed' ? { badge: t('admin.genres.unread') } : {}) }),
     switches: ({ switches }) => (switches.phase === 'ready' ? { state: tPlural('admin.overview.area.switchesOn', switchesOn(switches), { count: switchesOn(switches) }) } : { state: '', ...(switches.phase === 'failed' ? { badge: t('admin.switches.tag.unknown') } : {}) }),
 }
 
@@ -235,6 +238,16 @@ const plainSections = (texts: string, crate: string, recipes: string, building: 
 /** Whether the «own source» screen is on, in place of the builder (the phone draws no section header over it, UAT-340). */
 const ownScreenOpen = (section: Place, recipes: Recipes, own: { open: boolean }): boolean => section === 'recipes' && recipes.phase === 'ready' && Boolean(recipes.builder) && own.open
 
+/** No storage of the genres given (a Painel drawn without it): the section says it could not read. */
+const NO_GENRES: GenresDeps = { store: { read: () => Promise.reject(new Error('no storage of the genres')), save: () => Promise.reject(new Error('no storage of the genres')) } }
+
+const genresDepsOf = (props: PanelProps): GenresDeps => props.genres ?? NO_GENRES
+
+/** The phase of the section on screen: the sections that read on their own say theirs; every other works on the texts that were read. */
+function phaseOf(section: Place, own: Record<'crate' | 'recipes' | 'switches' | 'genres', { phase: string }>, texts: string): string {
+    return section in own ? own[section as keyof typeof own].phase : texts
+}
+
 export function PanelShell(props: PanelProps) {
     const locale = useLocale() // draws again when the language or the published texts change
     const panel = usePanel(props)
@@ -243,6 +256,8 @@ export function PanelShell(props: PanelProps) {
     const recipes = useRecipes(props.recipes)
     const identity = useIdentity(props.identity)
     const switches = useSwitches(props.switches)
+    // the map of genres of the inventory (F120): kept here too, so leaving the section loses nothing
+    const genres = useGenres(genresDepsOf(props))
     // the owner's ranking sources and the chat that makes one (F99): kept here, so the builder and that screen lose nothing of each other
     const own = useSources(props.sources)
     /** Back from the «own source» screen to the builder: a source saved in the chat comes back chosen in block 1. */
@@ -260,7 +275,7 @@ export function PanelShell(props: PanelProps) {
     const section = sectionOf(where)
     // What is not saved now, in any section, for the question at the moment of leaving.
     const [draft] = useState(() => ({ unsaved: 0 }))
-    const unsaved = panel.unsaved.length + (crate.unsaved ? 1 : 0) + recipes.unsaved + identity.changed.length
+    const unsaved = panel.unsaved.length + (crate.unsaved ? 1 : 0) + recipes.unsaved + identity.changed.length + genres.changed.length
     useEffect(() => { draft.unsaved = unsaved }, [draft, unsaved])
     // The site's reader ends its read, or refuses a text, while the Painel is open: the line about the site follows it.
     const [, setSiteTurn] = useState(0)
@@ -274,8 +289,7 @@ export function PanelShell(props: PanelProps) {
     const recipesView = useRecipesView()
     const schema = panelSchema(plainSections(panel.phase, crate.phase, recipes.phase, Boolean(recipes.builder)))
     const language: Locale = locale === 'pt' ? 'pt' : 'en'
-    // every section but the crate and the recipes works on the texts that were read
-    const phase = section === 'crate' ? crate.phase : section === 'recipes' ? recipes.phase : section === 'switches' ? switches.phase : panel.phase
+    const phase = phaseOf(section, { crate, recipes, switches, genres }, panel.phase)
     const openTexts = (screen: string) => ports.navigation.go({ path: TEXTS_PATH, itemId: screen }, { replace: true })
     const rows = { ...props, ports }
     const fileDeps = { ...rows, saveFile: props.saveFile ?? ((name: string, content: string) => downloadFile(name, content, 'text/markdown;charset=utf-8')) }
@@ -314,11 +328,12 @@ export function PanelShell(props: PanelProps) {
                 : recipes.builder && own.open ? <SourceScreen own={own} crumbs={sourceCrumbs()} onBack={leaveSource} />
                     : <RecipesBuilding recipes={recipes} own={own} view={recipesView} />
         ),
+        genres: () => (genres.phase === 'ready' ? <GenresSection genres={genres} locale={language} /> : <Gate panel={{ phase: genres.phase, read: genres.reread }} />),
         switches: () => (switches.phase === 'ready' ? <SwitchesSection switches={switches} /> : <Gate panel={{ phase: switches.phase, read: switches.reread }} />),
     }
     // every save that ends, in any section, asks again which was the last publication
     const [saves, setSaves] = useState(0)
-    const ended = [panel.save.step, crate.save.step, recipes.save.step, identity.save.step, switches.save.step].filter((step) => step === 'saved').length
+    const ended = [panel.save.step, crate.save.step, recipes.save.step, identity.save.step, switches.save.step, genres.save.step].filter((step) => step === 'saved').length
     useEffect(() => { if (ended) setSaves((count) => count + 1) }, [ended, panel.stored, identity.saved])
     const last = useLastSave(props.store, saves)
     const lead = () => (panel.phase === 'ready'
@@ -327,7 +342,7 @@ export function PanelShell(props: PanelProps) {
                 <SaveBar panel={panel} />
                 <Waiting screens={screens} onOpen={openTexts} />
                 <LastPublication last={last} locale={language} />
-                <Areas at={{ panel, crate, recipes, identity, switches, waiting, locale: language }} onOpen={(id) => ports.navigation.go({ path: id }, { replace: true })} />
+                <Areas at={{ panel, crate, recipes, identity, switches, genres, waiting, locale: language }} onOpen={(id) => ports.navigation.go({ path: id }, { replace: true })} />
             </>
         )
         : <Gate panel={panel} />)

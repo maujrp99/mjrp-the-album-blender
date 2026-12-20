@@ -20,6 +20,7 @@ export const PANEL_SCREENS: Readonly<Record<string, readonly string[]>> = {
     panelCrate: ['crate'],
     panelRecipes: ['recipes'],
     panelSource: ['source'],
+    panelGenres: ['genres'],
     panelSwitches: ['switches'],
     panelKit: ['kit', 'rich'],
 }
@@ -56,7 +57,7 @@ export const REST_AREA = 'common'
 /** A screen of the Painel with an entry in its menu is called what the menu calls it; the others have a name of their own. */
 const NAME_KEY: Record<string, string> = {
     panelOverview: 'admin.overview.title', panelFile: 'admin.nav.file', panelIdentity: 'admin.nav.identity', panelTab: 'admin.nav.tab', panelMenu: 'admin.nav.menu',
-    panelTexts: 'admin.nav.texts', panelCrate: 'admin.nav.crate', panelRecipes: 'admin.nav.recipes', panelSwitches: 'admin.nav.switches',
+    panelTexts: 'admin.nav.texts', panelCrate: 'admin.nav.crate', panelRecipes: 'admin.nav.recipes', panelGenres: 'admin.nav.genres', panelSwitches: 'admin.nav.switches',
 }
 
 /** The key of the dictionary that names a screen. */

@@ -220,6 +220,8 @@ serves:: [[ROADMAP#^OUT-03]] ^EP-07
 ![[S-85-group-my-inventory-by-genre]]
 ![[S-92-see-my-inventory-by-genre-and-subgenre]]
 
+![[S-93-manage-the-genre-map-from-the-admin]]
+
 
 
 

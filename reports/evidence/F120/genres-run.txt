@@ -1,0 +1,22 @@
+PASS chromium-1280 opens on Rock with its six families
+PASS chromium-1280 the chips: Rock, Eletrônica, Hip Hop, Brasil, Outros
+PASS chromium-1280 says the Inventory uses the map of the code
+PASS chromium-1280 no horizontal scroll
+PASS chromium-1280 Brasil: Rock has its five subgenres
+PASS chromium-1280 Brasil: Rock cannot be removed
+PASS chromium-1280 «Publicar» writes published/genres rev 1 with the artist — {"rev":1}
+PASS chromium-1280 who saved is in cmsWork/save_genres
+PASS chromium-1280 the Painel says it is live
+PASS chromium-1280 a family with no name is refused and nothing is sent
+PASS chromium-1280 no error in the console
+PASS chromium-390 opens on Rock with its six families
+PASS chromium-390 the chips: Rock, Eletrônica, Hip Hop, Brasil, Outros
+PASS chromium-390 says the Inventory uses the map of the code
+PASS chromium-390 no horizontal scroll
+PASS chromium-390 Brasil: Rock has its five subgenres
+PASS chromium-390 Brasil: Rock cannot be removed
+PASS chromium-390 «Publicar» writes published/genres rev 1 with the artist — {"rev":1}
+PASS chromium-390 who saved is in cmsWork/save_genres
+PASS chromium-390 the Painel says it is live
+PASS chromium-390 a family with no name is refused and nothing is sent
+PASS chromium-390 no error in the console
