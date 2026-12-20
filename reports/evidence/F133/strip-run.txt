@@ -1,0 +1,10 @@
+PASS chromium-1280 · Valor and Gênero: the notes are icons (ℹ/⚠), their text hidden in a balloon — {"tips":[{"kind":"info","label":"0 de 13 álbuns que tenho têm valor","hidden":true},{"kind":"info","label":"0 de 27 álbuns têm valor","hidden":true},{"kind":"warn","label":"Não há taxas de câmbio: os valores aparecem em USD.","hidden":true}],"genreChip":null}
+PASS chromium-1280 · hovering an icon opens its balloon — visible
+PASS chromium-1280 · «Rock» in the panel brings its subgenre cards above the covers — {"inRock":24,"cards":[{"key":"rock/hard rock","text":"Hard Rock8 álbuns","top":263},{"key":"rock/alternative rock","text":"Alternative Rock4 álbuns","top":263},{"key":"rock/britpop","text":"Britpop4 álbuns","top":263},{"key":"rock/grunge","text":"Grunge4 álbuns","top":263}],"gridTop":467}
+PASS chromium-1280 · a subgenre card filters the Rock covers further — 8 of 24
+PASS chromium-1280 · pressing Rock again shows every cover, no subgenre cards — 40
+PASS chromium-1280 · the album window: value, stores and genres in one strip of one line each, the tracks right below on the first screen — {"parts":["value-fold","where-to-buy","genre-fold"],"stripHeight":71,"tracksTop":415,"screen":800,"rows":9}
+PASS chromium-1280 · a press on the value opens it across the strip — {"hidden":false,"width":924,"strip":926}
+PASS chromium-1280 · no error of the page; Apple and Spotify never reached —  aborted: 
+
+8 of 8 passed

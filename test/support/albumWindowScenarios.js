@@ -65,6 +65,11 @@ export function normalize(element) {
         else field.value = live[i].value
     })
     copy.querySelectorAll('[data-legacy-host]').forEach(host => host.replaceWith(...host.childNodes))
+    // F133 REQ-06: the computer folds the value to one line in a strip, and the note of the stores behind an ℹ; the old window drew them open,
+    // so the proof compares what is inside: the section, the stores and the note are the same as before
+    copy.querySelectorAll('.value-fold--desk').forEach(fold => fold.replaceWith(...fold.querySelector('.value-fold__panel').childNodes))
+    copy.querySelectorAll('.album-strip').forEach(strip => strip.replaceWith(...strip.childNodes))
+    copy.querySelectorAll('.inv-tip').forEach(tip => tip.replaceWith(...tip.querySelector('.inv-tip__bubble').childNodes))
     copy.normalize()
     // the state of a field is written after its tag: the white space between that and the next tag is not drawn
     return describe(copy).replace(/>\s+</g, '><').replace(/(\[(?:held|checked|chosen)=[^\]]*\]) +</g, '$1<').trim()

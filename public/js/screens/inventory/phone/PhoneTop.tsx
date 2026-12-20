@@ -119,9 +119,12 @@ export function GenreCards({ state, controller }: { state: InventoryState; contr
     )
 }
 
-/** The view «Subgenres» (MJRP, 2026-12-20): the same row of cards, one per subgenre; a tap filters the wall to it, a second tap shows all. */
-export function SubgenreCards({ state, controller }: { state: InventoryState; controller: InventoryController }) {
-    const choices = state.genres?.subgenres ?? []
+/**
+ * The view «Subgenres» (MJRP, 2026-12-20): the same row of cards, one per subgenre; a tap filters the wall to it, a second tap shows all.
+ * With `genre`, only the subgenres of that genre: the computer shows them above the covers once a genre is chosen in the side panel (F131).
+ */
+export function SubgenreCards({ state, controller, genre }: { state: InventoryState; controller: InventoryController; genre?: string }) {
+    const choices = (state.genres?.subgenres ?? []).filter(one => !genre || one.genre.toLowerCase() === genre.toLowerCase())
     if (choices.length === 0) return null
     const chosen = state.filters.subgenre ?? ALL_GENRES
     return (

@@ -78,6 +78,10 @@ O que cada endereço mostra hoje, com os estados e os rótulos, está em § As t
 
 O inventário tem busca por texto no próprio inventário (`#inventorySearch`), que vale junto com os filtros e a ordem. A F75 não muda a busca.
 
+## Acervo no computador (F133, «Elevar»)
+
+Painel lateral fixo (Valor, Situação, Baixar, Gênero) e as capas 6 por linha. As notas do painel são só ícones, ℹ (informação) ou ⚠ (atenção), com o texto num balão (passar o mouse, foco ou pressionar); «N sem valor» e «N sem gênero» são um ⚠ com a contagem. Um gênero escolhido no painel mostra acima das capas os cartões dos subgêneros dele, que filtram mais. Na janela do álbum, Valor estimado, Onde comprar e Gêneros ficam numa faixa de uma linha cada (valor e gêneros abrem ao pressionar; a nota das lojas atrás de um ℹ), e as faixas vêm logo abaixo (REQ-04..06).
+
 ## Hierarquia de navegação
 
 A barra do topo leva a cada nó do Sitemap. A janela do álbum abre sobre o inventário e fecha com «Close», com o ✕ ou com Esc, voltando ao mesmo ponto da lista. No celular a navegação é outra: ver «Navegação no celular».

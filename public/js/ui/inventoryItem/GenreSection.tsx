@@ -6,10 +6,11 @@
  * The section draws what its host says (`view()`), asks the host for every action and draws again when the action ends: it keeps no genre of its own.
  * Every genre is text from outside: written as text, never as HTML.
  */
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { t } from '../../i18n/t.js'
 import { BOX, HEADING, SMALL, TAG } from './valueParts'
 import { GENRE_SOURCES } from '../../models/inventoryGenre.js'
+import { Icon } from '../Icon'
 import '../../i18n/genreTexts.js'
 
 /** What the window shows of the genres of the item (controllers/InventoryController.js `genresViewOf`). */
@@ -47,8 +48,21 @@ function Names({ names, role }: { names: string[]; role: string }) {
     )
 }
 
-export function GenreSection({ host }: { host: GenreHost }) {
+/** «Read again», and the way back to the read genres when the person wrote their own. */
+function ReadRow({ reading, busy, written, onRead, onForget }: { reading: boolean; busy: boolean; written: boolean; onRead: () => void; onForget: () => void }) {
+    return (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+            <button type="button" className={BUTTON} data-action="read-genres" disabled={reading || busy} onClick={onRead}>
+                {reading ? t('inventory.genres.window.reading') : t('inventory.genres.window.readAgain')}
+            </button>
+            {written ? <button type="button" className="text-accent-primary underline text-xs" data-action="forget-genres" disabled={reading} onClick={onForget}>{t('inventory.genres.window.useRead')}</button> : null}
+        </div>
+    )
+}
+
+export function GenreSection({ host, folded = false }: { host: GenreHost; folded?: boolean }) {
     const [, setDraws] = useState(0)
+    const [open, setOpen] = useState(false)
     const [pending, setPending] = useState(false)
     const view = host.view()
     const [text, setText] = useState((view.written ?? []).join(', '))
@@ -72,7 +86,7 @@ export function GenreSection({ host }: { host: GenreHost }) {
         void act(host.onForget)
     }
 
-    return (
+    const section = (
         <section className={`${BOX} mt-3`} data-role="genre-section" aria-labelledby="albumWindowGenresTitle">
             <h3 id="albumWindowGenresTitle" className={HEADING}>{t('inventory.genres.window.title')}</h3>
             {view.genres.length > 0
@@ -82,12 +96,7 @@ export function GenreSection({ host }: { host: GenreHost }) {
                 ? <div className="mt-2"><p className="text-[11px] text-gray-500 mb-1">{t('inventory.genres.window.styles')}</p><Names names={view.styles} role="styles" /></div>
                 : null}
             {view.source ? <p className={SMALL} data-role="genre-source">{t(FROM[view.source])}</p> : null}
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-                <button type="button" className={BUTTON} data-action="read-genres" disabled={reading || view.busy} onClick={() => { void act(host.onRead) }}>
-                    {reading ? t('inventory.genres.window.reading') : t('inventory.genres.window.readAgain')}
-                </button>
-                {view.written ? <button type="button" className="text-accent-primary underline text-xs" data-action="forget-genres" disabled={reading} onClick={forget}>{t('inventory.genres.window.useRead')}</button> : null}
-            </div>
+            <ReadRow reading={reading} busy={view.busy} written={Boolean(view.written)} onRead={() => { void act(host.onRead) }} onForget={forget} />
             <form className="mt-3 flex flex-wrap items-end gap-2" onSubmit={save}>
                 <label className="flex-1 min-w-[12rem] text-xs text-gray-400">
                     {t('inventory.genres.window.write')}
@@ -103,5 +112,27 @@ export function GenreSection({ host }: { host: GenreHost }) {
                 <button type="submit" className={BUTTON} data-action="write-genres" disabled={reading}>{t('inventory.genres.window.save')}</button>
             </form>
         </section>
+    )
+    if (!folded) return section
+    return <GenreFold view={view} open={open} toggle={() => setOpen(current => !current)}>{section}</GenreFold>
+}
+
+/**
+ * «Genres» folded to one line on the computer (F133 REQ-06, MJRP 2026-12-20: «quero ver as faixas»): the genres of the album, and a press opens the
+ * whole section (where they came from, «Read again», one's own genres) below the line.
+ */
+function GenreFold({ view, open, toggle, children }: { view: GenreView; open: boolean; toggle: () => void; children: ReactNode }) {
+    const names = view.genres.length > 0 ? view.genres.join(' · ') : t('inventory.genres.window.none')
+    return (
+        <div className={`value-fold value-fold--genre${open ? ' is-open' : ''}`} data-role="genre-fold">
+            <div className="value-fold__line">
+                <button type="button" className="value-fold__toggle" aria-expanded={String(open) as 'true' | 'false'} aria-controls="albumWindowGenreDetails" onClick={toggle}>
+                    <span className="value-fold__label">{t('inventory.genres.window.title')}</span>
+                    <span className="value-fold__value"><span className="value-fold__genres" data-role="genre-names">{names}</span></span>
+                    <Icon name="ChevronDown" className="value-fold__chevron" />
+                </button>
+            </div>
+            <div id="albumWindowGenreDetails" className="value-fold__panel" hidden={!open}>{children}</div>
+        </div>
     )
 }

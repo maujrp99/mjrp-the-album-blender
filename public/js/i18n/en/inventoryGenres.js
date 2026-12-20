@@ -14,6 +14,7 @@ export const inventoryGenres = {
     'inventory.genres.progress': 'Reading genres… {done} of {total}',
     'inventory.genres.waiting.one': '{count} album has no genre yet.',
     'inventory.genres.waiting.other': '{count} albums have no genre yet.',
+    'inventory.genres.waitingChip': '{count} without a genre',
     'inventory.genres.sync': 'Sync genres',
     'inventory.genres.toast.nothing': 'Every album already has its genres.',
     'inventory.genres.toast.done': 'Genres read for {read} of {total} albums. Not found: {notFound}. Not read: {failed}.',

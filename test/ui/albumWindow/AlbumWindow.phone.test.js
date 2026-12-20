@@ -115,12 +115,22 @@ describe('the album window of an inventory item (F76, recheck N7)', () => {
         expect(fold.querySelector('.value-fold__line [data-role="discogs-credit"]')).toBe(null)
     })
 
-    it('on the computer: the two sections of today, open, with no fold', async () => {
+    it('on the computer (F133 REQ-06): the value folded to one line in the strip, the stores in one row with their note behind an ℹ, then the tracks', async () => {
         asScreen(false)
         shown = { value: { origin: 'yours', amount: 50, currency: 'USD' }, money: { currency: 'USD' }, source: 'on', busy: false }
         const { overlay } = await show(item, { value: value() })
-        expect(overlay.querySelector('[data-role="value-fold"]')).toBe(null)
-        expect(overlay.querySelector('[data-role="estimated-value"]').parentElement.className).toContain('overflow-y-auto')
+        const strip = overlay.querySelector('[data-role="album-strip"]')
+        expect(strip.parentElement.className).toContain('overflow-y-auto')
+        expect(strip.nextElementSibling.id).toBe('modal-ranking-container')
+        const fold = strip.querySelector('.value-fold--desk[data-role="value-fold"]')
+        expect(fold.querySelector('[data-role="amount"]').textContent).toBe('≈ $50.00')
+        const toggle = fold.querySelector('.value-fold__toggle')
+        expect(fold.querySelector('.value-fold__panel').hidden).toBe(true)
+        await press(toggle)
+        expect(fold.querySelector('.value-fold__panel').hidden).toBe(false)
+        expect(fold.classList.contains('is-open')).toBe(true)
+        expect(fold.querySelector('[data-role="estimated-value"]')).not.toBe(null)
+        expect(strip.querySelector('[data-role="where-to-buy"] .inv-tip .inv-tip__icon').getAttribute('aria-label')).toMatch(/\S/)
         expect(overlay.querySelector('[data-role="where-to-buy"] .btn-secondary')).not.toBe(null)
     })
 })

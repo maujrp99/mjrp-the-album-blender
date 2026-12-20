@@ -10,6 +10,7 @@ import { ownedNote, rateNote, ratesMissingText, toBuyNote } from '../../i18n/inv
 import { useFeaturePieces } from '../../react-bridge/useFeaturePieces'
 import type { DiscogsPieces } from '../../features/discogs/pieces'
 import { totalText } from '../../models/inventoryCard.js'
+import { Tip } from '../../ui/Tip'
 import type { InventoryController, Money, Total, ValueView } from './types'
 
 const CURRENCY_BUTTON = 'text-xs px-2 py-1 rounded bg-surface-light hover:bg-surface-lighter border border-surface-light text-gray-300 hover:text-white transition-colors uppercase'
@@ -24,7 +25,8 @@ function Part({ id, label, total, money, note }: { id: string; label: string; to
             {' '}
             <span className="text-lg font-bold text-accent-primary" data-role="sum">{totalText(total, money)}</span>
             {' '}
-            <span className="text-xs text-gray-400" data-role="count">{note}</span>
+            {/* the count of the albums with a value informs: behind the ℹ icon (MJRP, 2026-12-20, F133 REQ-04) */}
+            <Tip label={note}><span className="text-xs text-gray-400" data-role="count">{note}</span></Tip>
         </div>
     )
 }
@@ -59,9 +61,10 @@ function Notes({ known }: { known: ValueView }) {
     const { money } = known
     return (
         <>
-            {money.currency !== BASE_CURRENCY ? <div className={NOTE} data-role="rate">{rateNote(money.currency, money.rates)}</div> : null}
-            {money.ratesMissing ? <div className={NOTE} data-role="rates-missing" role="status">{ratesMissingText()}</div> : null}
-            {known.readShown && discogs ? <discogs.TotalsCredit known={known} className={NOTE} /> : null}
+            {/* F133 REQ-04: the notes behind icons, ℹ for what informs and ⚠ for what asks for attention */}
+            {money.currency !== BASE_CURRENCY ? <Tip label={rateNote(money.currency, money.rates)}><div className={NOTE} data-role="rate">{rateNote(money.currency, money.rates)}</div></Tip> : null}
+            {money.ratesMissing ? <Tip kind="warn" label={ratesMissingText()}><div className={NOTE} data-role="rates-missing" role="status">{ratesMissingText()}</div></Tip> : null}
+            {known.readShown && discogs ? <Tip label={t('inventory.side.source')}><discogs.TotalsCredit known={known} className={NOTE} /></Tip> : null}
         </>
     )
 }

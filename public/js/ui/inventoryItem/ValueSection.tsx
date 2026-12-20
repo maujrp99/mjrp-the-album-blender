@@ -165,12 +165,12 @@ function summaryOf({ value, money }: Shown, read: ReadPieces | null): { amount: 
  * «Estimated value» folded to one line: a button with the value and its origin that opens the whole section below it, and the Discogs credit beside
  * it (a term of use: never folded away).
  */
-function ValueFold({ host, draws, section }: { host: ValueHost; draws: number; section: ReactNode }) {
+function ValueFold({ host, draws, section, desk = false }: { host: ValueHost; draws: number; section: ReactNode; desk?: boolean }) {
     const [open, setOpen] = useState(false)
     const read = useFeaturePieces<ReadPieces>('discogsValues')
     const { amount, origin, release } = summaryOf(host.view(), read)
     return (
-        <div className="value-fold" data-role="value-fold">
+        <div className={desk ? `value-fold value-fold--desk${open ? ' is-open' : ''}` : 'value-fold'} data-role="value-fold">
             {/* drawn again each time the section is, and a button that was drawn again loses the focus, as the hand-made line did */}
             <div key={draws} className="value-fold__line">
                 <button type="button" className="value-fold__toggle" aria-expanded={String(open) as 'true' | 'false'} aria-controls="albumWindowValueDetails" onClick={() => setOpen(current => !current)}>
@@ -198,8 +198,8 @@ export function createTicker() {
 export type Ticker = ReturnType<typeof createTicker>
 
 /**
- * What the album window of an inventory item shows above its tracks (F75): its value, and where to buy it. On the computer the two boxes; on the phone
- * (F76, recheck N7) both folded to one line each.
+ * What the album window of an inventory item shows above its tracks (F75): its value, and where to buy it, each folded to one line (the phone since
+ * F76, recheck N7; the computer since F133 REQ-06, in one strip with the genres).
  */
 export function ValueAndBuy({ item, host, phone, ticker }: { item: Item; host: ValueHost; phone: boolean; ticker: Ticker }) {
     const outside = useSyncExternalStore(ticker.subscribe, ticker.snapshot)
@@ -220,7 +220,8 @@ export function ValueAndBuy({ item, host, phone, ticker }: { item: Item; host: V
         setInside(current => current + 1)
     }
     const section = <ValueSection host={host} draws={draws} draw={draw} typed={typed} sectionRef={sectionRef} />
-    if (!phone) return <>{section}<BuyLinks album={item} /></>
+    // F133 REQ-06 (MJRP, 2026-12-20: «quero ver as faixas»): the computer folds the value to one line too, so the tracks come near the top
+    if (!phone) return <><ValueFold host={host} draws={draws} section={section} desk /><BuyLinks album={item} /></>
     return <><ValueFold host={host} draws={draws} section={section} /><PhoneBuyLinks album={item} /></>
 }
 

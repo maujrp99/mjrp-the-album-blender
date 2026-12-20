@@ -66,7 +66,11 @@ function Statuses({ state, controller }: { state: InventoryState; controller: In
 function Genres({ state, controller }: { state: InventoryState; controller: InventoryController }) {
     const choices = state.genres?.choices ?? []
     const chosen = wantedGenres(state.filters.genre) as string[]
-    const press = (genre: string) => controller.handleFilterChange('genre', chosen.length === 1 && chosen[0] === genre ? ALL_GENRES : genre)
+    const press = (genre: string) => {
+        // a subgenre chosen above the covers belongs to the genre that was chosen: it goes with it (F133 REQ-05)
+        if (state.filters.subgenre && state.filters.subgenre !== ALL_GENRES) controller.handleFilterChange('subgenre', ALL_GENRES)
+        controller.handleFilterChange('genre', chosen.length === 1 && chosen[0] === genre ? ALL_GENRES : genre)
+    }
     return (
         <>
             {choices.length > 0 ? (

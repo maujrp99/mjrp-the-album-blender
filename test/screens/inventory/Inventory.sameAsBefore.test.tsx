@@ -173,6 +173,8 @@ export function undoF131(box: HTMLElement): void {
     const grid = split.querySelector('#inventory-grid-container')
     if (grid) split.replaceWith(grid); else split.remove()
     view.querySelectorAll('.inv-tile__dot').forEach(dot => dot.remove())
+    // F133 REQ-04: a note behind its icon is the same element inside the balloon: put back where it was
+    view.querySelectorAll('.inv-tip').forEach(tip => tip.replaceWith(...tip.querySelector('.inv-tip__bubble')!.childNodes))
 }
 
 /**
@@ -303,7 +305,7 @@ describe('what F111 added is the only thing taken out (F111)', () => {
         const scenario = SCENARIOS.find(s => s.name === 'grid, values off, three statuses')!
         const page = (await play(scenario, true))['the cards']!
         expect(page.match(/id="toggleGenreView"/g)).toHaveLength(1)
-        expect(page).toMatch(/data-role="genre-run"[^>]*><span[^>]*><svg[^>]*\/>5 albums have no genre yet\.<\/span>/) // with the warning icon (F128)
+        expect(page).toMatch(/data-role="genre-run"[^>]*><span class="inv-tip inv-tip--chip inv-tip--warn"><button[^>]*aria-label="5 albums have no genre yet\."[^>]*><svg[^>]*\/><span class="inv-tip__chip">5 without a genre<\/span>/) // the warning icon with the count; the sentence in its balloon (F133 REQ-04)
         const [now, then] = canonPair(withoutF127(withoutF111(withoutF110(withoutF128(page)))), captured[keyOf(scenario)]['the cards'])
         expect(now).toBe(then)
     })
