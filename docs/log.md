@@ -9357,3 +9357,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 10:33] decision — dispensa 07cadbe67f57 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do download do acervo em Excel e CSV e do Transformar no celular (F127 e F128, PR 18) na main. MJRP: «Bora pra prod»».
+
+## [2026-12-20 11:23] decision — dispensa 44ba9fba7bc7 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Lote dos PRs 12, 19 e 20 (nome da playlist com o bloco, artistas no mapa do Rock renumerado para F130, Transformar do iPhone como o protótipo). MJRP: «todas as PRs prontas», «bora colocar em prod»».
