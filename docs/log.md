@@ -9315,3 +9315,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 02:05] decision — dispensa 2907181dcab2 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge do botão Sincronizar gêneros (F125, PR 13) na main, você como juiz. MJRP: «tudo hj vai comigo de juiz»».
+
+## [2026-12-20 02:31] decision — dispensa 956abd23e31f do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge da série por subgênero sem limite, subgêneros que recolhem e sincronização que continua (F126, PR 13) na main, você como juiz».
