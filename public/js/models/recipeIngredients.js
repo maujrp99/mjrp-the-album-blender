@@ -19,6 +19,7 @@
  * the Top # (`skipTopOf`); a recipe whose own skip is near or past 10 gets 5 more than its skip, so its slider always moves.
  */
 import { RECIPE_MINIMUMS, groupingOfNow } from '@shared/content/recipeDefinition.js'
+import { MOST_PER_BLOCK } from './rankRounds.js'
 
 /** What each recipe shows: `true` is shown, a missing key is not. A recipe the table does not know shows all but the Top #. */
 const SHOWN = Object.freeze({
@@ -198,12 +199,13 @@ export const groupingsOf = (recipe) => (shownFor(recipe).noShuffle ? GROUPING_ST
 export const showsDuration = (ingredients, outputMode) => Boolean(ingredients.duration) || (Boolean(ingredients.outputMode) && outputMode !== 'single')
 
 /**
- * F115: the «faixas por bloco» on offer for a top of `take` tracks of each album: 1 to the top (1 is every #1, then every #2; the top is
- * «By Album»). None for a top of 1 (nothing to choose).
+ * F115: the «faixas por bloco» on offer for a top of `take` tracks of each album: 1 to the top, never past 10 (F118; 1 is every #1, then
+ * every #2; the top is «By Album»). None for a top of 1 (nothing to choose).
  * @param {number} take
  * @returns {number[]}
  */
-export const blockSizesOf = (take) => (Number.isSafeInteger(take) && take > 1 ? Array.from({ length: take }, (_, i) => i + 1) : [])
+export const blockSizesOf = (take) =>
+    Number.isSafeInteger(take) && take > 1 ? Array.from({ length: Math.min(take, MOST_PER_BLOCK) }, (_, i) => i + 1) : []
 
 /** The ranking source as the generation names it. */
 const RANKING_ID_OF = Object.freeze({ combined: 'balanced', spotify: 'spotify', bea: 'bea' })

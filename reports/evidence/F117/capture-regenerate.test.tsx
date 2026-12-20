@@ -6,7 +6,7 @@
  * «Faixas por bloco»; playlists made with «By Artist then By Rank» open on «By Ranking». RegeneratePanel.sameAsBefore.test.tsx holds what
  * may differ in the labels that are not pages.
  *
- * A RECORD, NOT A TEST THAT RUNS: it lives in reports/evidence/F115/ (the runner only reads test/); it ran from
+ * A RECORD, NOT A TEST THAT RUNS: it lives in reports/evidence/F117/ (F117 is F115 renumbered by the train) (the runner only reads test/); it ran from
  * test/screens/playlists/RegeneratePanel.captureF115.test.tsx. To take the pictures again after a change made on purpose: copy it there,
  * run it alone, and remove the copy.
  */
