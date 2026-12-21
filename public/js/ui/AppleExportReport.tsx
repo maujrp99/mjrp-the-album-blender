@@ -30,6 +30,11 @@ export interface AppleReport {
     failed: Array<{ name: string; detail?: string | null }>
     empty: string[]
     notFound: string[]
+    /** F136: tracks the series knows by an id of another store, whose recording the person's store does not sell */
+    unavailable?: string[]
+    /** F136: tracks that went in as the same recording of the person's store */
+    replaced?: number
+    region?: string | null
     unchecked?: number
     uncheckedTracks?: string[]
     notCreated: string[]
@@ -83,6 +88,30 @@ function Under({ report, ending }: { report: AppleReport; ending: Ending }): Rea
     return ending === 'left-out' || ending === 'failed' ? <p className="text-white/80">{t('exportReport.leftOutNote')}</p> : null
 }
 
+/** F136: how many tracks went in as the same recording of the person's store, in one muted line; nothing when none. */
+function ReplacedLine({ count }: { count: number }) {
+    if (count <= 0) return null
+    return (
+        <p className="text-sm text-white/60 flex items-center gap-2" data-apple-replaced="true">
+            <Icon name="Info" className="w-4 h-4 shrink-0" />{tPlural('appleReport.replaced', count, { count })}
+        </p>
+    )
+}
+
+/** The tracks left out: not found, unavailable in the region (F136), or not checked; nothing when none. */
+function MissingTracks({ report }: { report: AppleReport }) {
+    const unavailable = report.unavailable ?? []
+    const unchecked = report.uncheckedTracks ?? []
+    if (report.notFound.length + unavailable.length + unchecked.length === 0) return null
+    return (
+        <div className="bg-white/5 rounded-xl p-4 space-y-2 text-sm">
+            <TrackNames summary="appleReport.notFound" more="appleReport.notFoundMore" tracks={report.notFound} />
+            <TrackNames summary="appleReport.unavailable" more="appleReport.unavailableMore" tracks={unavailable} />
+            <TrackNames summary="appleReport.uncheckedCount" more="appleReport.uncheckedMore" tracks={unchecked} />
+        </div>
+    )
+}
+
 export function AppleExportReport({ report, progress, onRetry, onClose }: {
     report: AppleReport
     /** The progress of the export that «Try again» started (a text while it runs), or null. */
@@ -91,21 +120,16 @@ export function AppleExportReport({ report, progress, onRetry, onClose }: {
     onClose: () => void
 }) {
     const ending = exportEnding(report) as Ending
-    const tracks = [...report.notFound, ...(report.uncheckedTracks ?? [])]
     return (
         <div className="flex flex-col gap-4" data-apple-report={ending}>
             <ReportHeading ending={ending} okClass="bg-green-600" title={t(HEADINGS[ending])}><Under report={report} ending={ending} /></ReportHeading>
 
             <CreatedList report={report} />
+            <ReplacedLine count={report.replaced ?? 0} />
             <Names title={t('appleReport.failed')} names={report.failed.map(item => (item.detail ? t('appleReport.failedItem', { name: item.name, detail: item.detail }) : item.name))} />
             <Names title={t('appleReport.notCreated')} names={report.notCreated} />
             <Names title={t('appleReport.empty')} names={report.empty} />
-            {tracks.length > 0 ? (
-                <div className="bg-white/5 rounded-xl p-4 space-y-2 text-sm">
-                    <TrackNames summary="appleReport.notFound" more="appleReport.notFoundMore" tracks={report.notFound} />
-                    <TrackNames summary="appleReport.uncheckedCount" more="appleReport.uncheckedMore" tracks={report.uncheckedTracks ?? []} />
-                </div>
-            ) : null}
+            <MissingTracks report={report} />
 
             {worthAnotherTry(report) ? (
                 <>

@@ -83,6 +83,21 @@ class MusicKitService {
         return musicKitCatalog.findTrackFromAlbum(title, artist, albumName, isLiveAlbum);
     }
 
+    /** The ids of these songs that the person's store sells (F136). */
+    async availableSongs(ids) {
+        return musicKitCatalog.availableSongs(ids);
+    }
+
+    /** The same recording in the person's store, by its ISRC (F136). */
+    async sameRecordingInStore(track) {
+        return musicKitCatalog.sameRecordingInStore(track);
+    }
+
+    /** The region every catalog call uses: the account's once authorized (F136). */
+    getStorefront() {
+        return musicKitAuth.getStorefront();
+    }
+
     extractArtworkTemplate(artwork) {
         return musicKitCatalog.extractArtworkTemplate(artwork);
     }

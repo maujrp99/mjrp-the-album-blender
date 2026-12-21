@@ -41,6 +41,16 @@ const fieldValue = (name) => String(name).replace(/['"()]/g, '').replace(/\s*:\s
  * Handles data fetching from Spotify Web API
  * depends on SpotifyAuthService for tokens
  */
+/**
+ * The searches by name of a track, from the narrowest (F136): title, artist and the album WITHOUT its edition notes, then title and
+ * artist alone.
+ */
+function trackQueries(trackName, artistName, albumName) {
+    const base = `track:${trackName} artist:${artistName}`
+    const plainAlbum = albumName ? titleWithoutEditionNotes(albumName) : ''
+    return plainAlbum ? [`${base} album:${plainAlbum}`, base] : [base]
+}
+
 export const SpotifyService = {
 
     baseUrl: 'https://api.spotify.com/v1',
@@ -241,47 +251,50 @@ export const SpotifyService = {
     },
 
     /**
-     * Search for a track by name and artist (used by the export).
-     * @param {string} trackName
-     * @param {string} artistName
-     * @param {string} albumName - Optional album name for better matching
-     * @returns {Promise<object|null>} Spotify track object, or null when Spotify has no such track
-     * @throws when Spotify could not be asked (the caller decides what a failure means: "not found"
-     *         is an answer, a failure is not one)
+     * A track of the person's Spotify, in the order that keeps what was searched and what is exported the same recording (F136):
+     *   1. by its ISRC (the code of the recording, the same in every service and region), when the track carries one;
+     *   2. by title, artist and the album WITHOUT its edition notes («Lovehunter», not «Lovehunter (Bonus Track Version)», a name
+     *      Spotify may not use);
+     *   3. by title and artist alone.
+     * Every search asks for the market of the person's account (`from_token`): a track their region does not sell is not offered.
+     * @returns {Promise<Object|null>} the track; null ONLY when Spotify answered every search and had none
+     * @throws when a search could not be made (F97): a failure is never answered as «none»
      */
-    async searchTrack(trackName, artistName, albumName = '') {
+    async searchTrack(trackName, artistName, albumName = '', isrc = null) {
         if (!trackName || !artistName) return null
 
-        // Build query - include album if provided for better accuracy
-        let query = `track:${trackName} artist:${artistName}`
-        if (albumName) {
-            query += ` album:${albumName}`
+        if (isrc) {
+            const byCode = await this._searchTracks(`isrc:${isrc}`)
+            if (byCode.length > 0) return byCode[0]
         }
+        for (const query of trackQueries(trackName, artistName, albumName)) {
+            const items = await this._searchTracks(query)
+            if (items.length > 0) return this._closest(items, trackName, artistName)
+        }
+        return null
+    },
 
-        // Clean query of special characters
-        query = query.replace(/['"]/g, '')
-
+    /** The tracks one search of Spotify lists, in the market of the person's account. */
+    async _searchTracks(query) {
         const params = new URLSearchParams({
-            q: query,
+            q: query.replace(/['"]/g, ''),
             type: 'track',
-            limit: 5
+            limit: 5,
+            market: 'from_token'
         })
-
         const data = await this._fetch(`/search?${params.toString()}`, {}, PATIENT)
-        const items = data.tracks?.items || []
-        if (items.length === 0) return null
+        return data.tracks?.items || []
+    },
 
-        // Try to find exact artist match first
+    /** The item whose name and artist match what was asked; else the first one listed. */
+    _closest(items, trackName, artistName) {
         const normalizeStr = str => str?.toLowerCase().replace(/[^a-z0-9]/g, '') || ''
         const targetArtist = normalizeStr(artistName)
         const targetTrack = normalizeStr(trackName)
         const includesEither = (a, b) => a.includes(b) || b.includes(a)
-
         const match = items.find(track =>
             includesEither(normalizeStr(track.name), targetTrack) &&
-            includesEither(normalizeStr(track.artists[0]?.name), targetArtist))
-
-        // Fallback to first result if no exact match
+            includesEither(normalizeStr(track.artists?.[0]?.name), targetArtist))
         return match || items[0]
     },
 

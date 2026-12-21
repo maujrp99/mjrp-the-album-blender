@@ -1,0 +1,13 @@
+PASS  chromium-390-pt · apple region · the result is a status region and its heading has the focus
+PASS  chromium-390-pt · apple region · every catalog call went to the store of the account (br)  /v1/catalog/br/songs ; /v1/catalog/br/songs ; /v1/catalog/br/songs ; /v1/catalog/br/search ; /v1/catalog/br/search
+PASS  chromium-390-pt · apple region · the playlist got the id the store sells and the same recording of the store, not the unsold id  ["1001","2002"]
+PASS  chromium-390-pt · apple region · the report names the track unavailable in the region  Exportação concluídaCriadas (1)1. Unsaved Batch - Lovehunter · 2 faixas Na pasta "MJRP Playlists"1 faixa entrou na edição da sua região 1 faixa indisponível na sua região • Whitesnake - Rock N Roll WomenFechar
+PASS  chromium-390-pt · apple region · the report says one went in as the edition of the region  Exportação concluídaCriadas (1)1. Unsaved Batch - Lovehunter · 2 faixas Na pasta "MJRP Playlists"1 faixa entrou na edição da sua região 1 faixa indisponível na sua região • Whitesnake - Rock N Roll WomenFechar
+PASS  chromium-390-pt · apple region · the window fits the screen, no sideways scroll
+PASS  chromium-390-pt · apple region · the page speaks pt  pt-BR
+PASS  chromium-390-pt · apple region · no English sentence of the report on a Portuguese screen
+PASS  chromium-390-pt · apple region · no page error
+PASS  chromium-390-pt · apple region · the page never left the site
+PASS  chromium-390-pt · apple region · the real MusicKit and Apple were never reached
+
+chromium-390-pt: 11 passed, 0 failed
