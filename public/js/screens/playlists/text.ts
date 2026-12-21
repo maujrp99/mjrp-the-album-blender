@@ -7,6 +7,7 @@ import { t, tPlural } from '../../i18n/t.js'
 import { minutes } from '../saved-playlists/listText'
 import type { RowTrack } from '../../ui/TrackRow'
 import type { Playlist } from './types'
+import { titleWithoutEditionNotes } from '../../models/askedAlbum.js'
 
 /** The name a playlist is shown by. */
 export const playlistNameOf = (playlist: Playlist | undefined, index: number): string => playlist?.title || playlist?.name || `Playlist ${index + 1}`
@@ -36,11 +37,19 @@ const sameText = (a: unknown, b: unknown): boolean => typeof a === 'string' && t
 /** The album a track names when it knows none («Unknown Album», models/Track.js): not a name to show. */
 const nameOf = (value: unknown): string => (typeof value === 'string' && value.trim() && value.trim() !== 'Unknown Album' ? value.trim() : '')
 
-/** The album of the series a track came from: by the id the blend marked the track with, else by the title. */
+/** The title without its edition notes: «Lovehunter (Bonus Track Version)» and «Lovehunter» are the same album here (F135). */
+const plainTitle = (value: unknown): string => (typeof value === 'string' ? titleWithoutEditionNotes(value) : '')
+
+/**
+ * The album of the series a track came from: by the id the blend marked the track with, else by the title, else by the title
+ * without its edition notes (the series may store «Lovehunter» and the track carry the edition Apple Music gave, F135).
+ */
 function albumOf(track: RowTrack, albums: readonly TrackAlbum[]): TrackAlbum | undefined {
     const origin = track.originAlbumId ?? track._originAlbumId
     const marked = origin ? albums.find(one => one?.id === origin) : undefined
-    return marked ?? albums.find(one => sameText(one?.title, track.album))
+    return marked
+        ?? albums.find(one => sameText(one?.title, track.album))
+        ?? albums.find(one => sameText(plainTitle(one?.title), plainTitle(track.album)))
 }
 
 /** The year of an album, when it is known (a number above zero). */

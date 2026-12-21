@@ -1,0 +1,4 @@
+PASS chromium-1280 · the opened playlist says album · year under each track — ["Lovehunter (Bonus Track Version) · 1979","Argus (Remastered) · 1972","Cactus · 1970"]
+PASS chromium-1280 · the window of the eye says the same — ["Lovehunter (Bonus Track Version) · 1979","Argus (Remastered) · 1972","Cactus · 1970"]
+PASS chromium-1280 · no page error
+3 of 3 passed

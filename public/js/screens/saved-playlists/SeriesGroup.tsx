@@ -87,7 +87,7 @@ function ComputerSeries({ group, handlers, folded, onFold }: { group: SeriesGrou
             {failed ? <Failure showingOlder={group.batches.length > 0} onRetry={() => handlers.onRetry(seriesId)} /> : null}
             <div className="saved-series-batches" id={`savedSeriesBatches_${seriesId}`} hidden={folded || undefined}>
                 {group.batches.map(batch => (
-                    <BatchCard key={batch.name} batch={batch} seriesId={seriesId} seriesName={group.series.name} thumbnails={group.thumbnails} handlers={handlers} />
+                    <BatchCard key={batch.name} batch={batch} seriesId={seriesId} seriesName={group.series.name} albumQueries={group.series.albumQueries} thumbnails={group.thumbnails} handlers={handlers} />
                 ))}
             </div>
         </div>

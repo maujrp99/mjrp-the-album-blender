@@ -25,6 +25,8 @@ export interface Batch {
 export interface SeriesInfo {
     id: string
     name: string
+    /** What the series stores of its albums: where a track's album and year are read (F135). */
+    albumQueries?: unknown[]
 }
 
 /** What the store keeps for a series (an entry is replaced, never mutated: the same object has not changed). */
