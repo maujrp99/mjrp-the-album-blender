@@ -109,6 +109,11 @@ export const exportWindow = {
     'appleReport.uncheckedCount.one': '{count} faixa não pôde ser conferida',
     'appleReport.uncheckedCount.other': '{count} faixas não puderam ser conferidas',
     'appleReport.uncheckedMore': '...e mais {count}',
+    'appleReport.unavailable.one': '{count} faixa indisponível na sua região',
+    'appleReport.unavailable.other': '{count} faixas indisponíveis na sua região',
+    'appleReport.unavailableMore': '...e mais {count}',
+    'appleReport.replaced.one': '{count} faixa entrou na edição da sua região',
+    'appleReport.replaced.other': '{count} faixas entraram na edição da sua região',
     'appleReport.retry': 'Tentar de novo',
     'appleReport.retryNote': 'O que já foi criado não é criado de novo.',
     'appleReport.close': 'Fechar'

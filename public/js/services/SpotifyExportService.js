@@ -162,7 +162,7 @@ export class SpotifyExportService {
         const stored = storedUri(track)
         if (stored) return { uri: stored }
         try {
-            const found = await SpotifyService.searchTrack(track.title || track.name, track.artist, track.album || '')
+            const found = await SpotifyService.searchTrack(track.title || track.name, track.artist, track.album || '', track.isrc || null)
             await this.pause(SEARCH_PAUSE_MS)
             return { uri: found?.uri || null }
         } catch (error) {

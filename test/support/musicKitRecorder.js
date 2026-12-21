@@ -18,6 +18,9 @@
  *   postFails       { '<nth playlist POST, 1-based>': { status, message } }: that creation rejects
  *   postAlwaysFails { status, message }: every playlist creation rejects
  *   folderPostFails true: creating a folder rejects
+ *   storefront      the store of the account MusicKit says once authorized (default 'us') (F136)
+ *   notSold         ['<id>']: song ids the store of the account does not sell (F136); every other id asked by `songs?ids=` is sold
+ *   isrcCatalog     { '<isrc>': '<id>' }: the song of the account's store that `songs?filter[isrc]=` finds (F136)
  * The calls are pushed to `calls` (an array the caller owns).
  */
 export function installMusicKitRecorder(win, calls, behavior = {}) {
@@ -30,7 +33,7 @@ export function installMusicKitRecorder(win, calls, behavior = {}) {
     const instance = {
         isAuthorized: false,
         musicUserToken: 'USER-TOKEN-STAND-IN',
-        storefrontId: 'us',
+        storefrontId: b.storefront || 'us',
         async authorize() {
             note('authorize')
             if (b.authorize === 'denied') throw new Error('The user denied authorization')
@@ -66,6 +69,14 @@ export function installMusicKitRecorder(win, calls, behavior = {}) {
                     const refused = (b.postFails && b.postFails[String(playlistPosts)]) || b.postAlwaysFails
                     if (refused) throw rejection(refused.status, refused.message)
                     return { data: { data: [{ id: `p.${playlistPosts}` }] } }
+                }
+                if (/^\/v1\/catalog\/[a-z]{2}\/songs$/.test(path) && method === 'GET') {
+                    if (params && params.ids) {
+                        const sold = String(params.ids).split(',').filter(id => !(b.notSold || []).includes(id))
+                        return { data: { data: sold.map(id => ({ id, attributes: { playParams: { id } } })) } }
+                    }
+                    const found = (b.isrcCatalog || {})[String((params && params['filter[isrc]']) || '')]
+                    return { data: { data: found ? [{ id: found, attributes: { playParams: { id: found } } }] : [] } }
                 }
                 if (/\/search$/.test(path)) {
                     if (b.searchFails) throw rejection(b.searchStatus || 500, b.searchStatus === 403 ? 'Forbidden' : 'Search unavailable')

@@ -14,6 +14,8 @@ import { TrackRow } from '../../ui/TrackRow'
 import { batchTotals, formatMinutes, toMillis } from '../../models/savedPlaylists.js'
 import { t } from '../../i18n/t.js'
 import { dateText } from '../../i18n/dates.js'
+import { albumLineOf, type TrackAlbum } from '../playlists/text'
+import { seriesAlbumsOf } from './seriesAlbums'
 import type { Batch, Handlers, SavedPlaylist } from './types'
 
 /** Open and closed, and whether it was ever opened (the first opening draws what was waiting; the arrow only turns after it). */
@@ -24,8 +26,9 @@ function useDisclosure() {
 
 const arrowStyle = (touched: boolean, open: boolean) => (touched ? { transform: open ? 'rotate(90deg)' : 'rotate(0deg)' } : undefined)
 
-function PlaylistRow({ playlist, seriesId, seriesName, batch, index, handlers }: {
+function PlaylistRow({ playlist, seriesId, seriesName, batch, index, albums, handlers }: {
     playlist: SavedPlaylist
+    albums: readonly TrackAlbum[]
     seriesId: string
     seriesName: string
     batch: Batch
@@ -79,7 +82,7 @@ function PlaylistRow({ playlist, seriesId, seriesName, batch, index, handlers }:
             </div>
             <div className={`playlist-tracks-list bg-black/30 pl-16 pr-4 py-2${open ? '' : ' hidden'}`} data-filled={touched ? 'true' : undefined}>
                 {touched && tracks.length === 0 ? <div className="text-sm text-muted italic py-2">{t('savedPlaylists.playlist.noTracks')}</div> : null}
-                {touched ? tracks.map((track, i) => <TrackRow key={i} track={track} index={i + 1} variant="detailed" playlistIndex={-1} trackIndex={i} />) : null}
+                {touched ? tracks.map((track, i) => <TrackRow key={i} track={track} index={i + 1} variant="detailed" playlistIndex={-1} trackIndex={i} albumLine={albumLineOf(track, albums)} />) : null}
             </div>
         </div>
     )
@@ -146,18 +149,21 @@ function BatchButtons({ batch, seriesId, seriesName, handlers }: { batch: Batch;
 }
 
 /** The playlists of the batch: nothing in the box until the card is opened once. */
-function BatchPlaylists({ batch, seriesId, seriesName, open, filled, handlers }: {
+function BatchPlaylists({ batch, seriesId, seriesName, albumQueries, open, filled, handlers }: {
     batch: Batch
     seriesId: string
     seriesName: string
+    albumQueries?: unknown[]
     open: boolean
     filled: boolean
     handlers: Handlers
 }) {
+    // read once the card is opened: the album and year under each track (F135)
+    const albums = filled ? seriesAlbumsOf(seriesId, albumQueries) : []
     const rows = batch.playlists.length === 0
         ? <div className="p-6 text-center text-muted italic">{t('savedPlaylists.batch.empty')}</div>
         : batch.playlists.map((playlist, index) => (
-            <PlaylistRow key={playlist.id} playlist={playlist} seriesId={seriesId} seriesName={seriesName} batch={batch} index={index} handlers={handlers} />
+            <PlaylistRow key={playlist.id} playlist={playlist} seriesId={seriesId} seriesName={seriesName} batch={batch} index={index} albums={albums} handlers={handlers} />
         ))
     return (
         <div className={`batch-playlists divide-y divide-white/5 bg-black/20${open ? '' : ' hidden'}`} data-filled={filled ? 'true' : undefined}>
@@ -166,10 +172,11 @@ function BatchPlaylists({ batch, seriesId, seriesName, open, filled, handlers }:
     )
 }
 
-export function BatchCard({ batch, seriesId, seriesName, thumbnails, handlers }: {
+export function BatchCard({ batch, seriesId, seriesName, albumQueries, thumbnails, handlers }: {
     batch: Batch
     seriesId: string
     seriesName: string
+    albumQueries?: unknown[]
     thumbnails: (string | null)[]
     handlers: Handlers
 }) {
@@ -193,7 +200,7 @@ export function BatchCard({ batch, seriesId, seriesName, thumbnails, handlers }:
                     <BatchButtons batch={batch} seriesId={seriesId} seriesName={seriesName} handlers={handlers} />
                 </div>
             </div>
-            <BatchPlaylists batch={batch} seriesId={seriesId} seriesName={seriesName} open={open} filled={touched} handlers={handlers} />
+            <BatchPlaylists batch={batch} seriesId={seriesId} seriesName={seriesName} albumQueries={albumQueries} open={open} filled={touched} handlers={handlers} />
         </div>
     )
 }

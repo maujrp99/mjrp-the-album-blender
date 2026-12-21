@@ -37,7 +37,22 @@ function canonPlaylists(html: string | null): string | null {
     const box = document.createElement('div')
     box.innerHTML = barless
     box.querySelectorAll('[data-action="fold-series"], [data-trash], .series-group button.text-red-400').forEach(element => element.remove())
+    withoutTheAlbum(box)
     return box.innerHTML
+}
+
+/**
+ * THE DECIDED DIFFERENCE of F135 (MJRP, 2026-12-21 09:20): each track of a saved playlist says, under its title, its album and year, as
+ * the playlists screen does since F107. The line is put back as it was (the badges alone, at the right); albumUnderSavedTrack.test.tsx proves it.
+ */
+function withoutTheAlbum(box: HTMLElement): void {
+    box.querySelectorAll('.track-album').forEach(album => {
+        const line = album.parentElement
+        const badges = album.nextElementSibling
+        if (!line || !badges) return
+        line.setAttribute('class', 'flex gap-2 items-center justify-end mt-0.5 text-xs w-full')
+        line.replaceChildren(...Array.from(badges.childNodes))
+    })
 }
 
 const captured = before as Record<string, Record<string, string | null>>

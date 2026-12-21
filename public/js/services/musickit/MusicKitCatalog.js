@@ -6,6 +6,26 @@
 import { musicKitAuth } from './MusicKitAuth.js';
 import { namedError } from './musicKitErrors.js';
 
+/** The stores a song id kept by a series may have come from, other than the account's: the browser's, the US one (F136). */
+const otherStores = (storefront) => [...new Set([musicKitAuth.getBrowserStorefront(), 'us'])].filter(other => other && other !== storefront);
+
+/** A 404 of the catalog: that store has no such song. */
+const isAbsent = (error) => /404/.test(String(error?.status ?? error?.response?.status ?? error?.message ?? ''));
+
+/** The ISRC of a song id in one store; null when that store does not have it. */
+async function isrcIn(music, storefront, id) {
+    try {
+        const result = await music.api.music(`/v1/catalog/${storefront}/songs`, { ids: id });
+        return result.data?.data?.[0]?.attributes?.isrc || null;
+    } catch (error) {
+        if (isAbsent(error)) return null;
+        throw error;
+    }
+}
+
+/** How many songs one catalog ask may name (Apple Music takes up to 300 ids). */
+const SONGS_PER_ASK = 300;
+
 class MusicKitCatalog {
     /**
      * Search for albums in Apple Music catalog
@@ -281,6 +301,61 @@ class MusicKitCatalog {
         });
 
         return ranked[0] || tracks[0];
+    }
+
+    /**
+     * Which of these catalog songs the person's store sells (F136): the ids the storefront of the account answers with
+     * something to play. An id of another store (the album was found in the US store, the account is Brazilian) is left out.
+     * @param {string[]} ids - catalog song ids
+     * @returns {Promise<Set<string>>}
+     * @throws when the check could not be made; a refusal of Apple Music is thrown with its name
+     */
+    async availableSongs(ids) {
+        const music = await musicKitAuth.init();
+        const storefront = musicKitAuth.getStorefront();
+        const available = new Set();
+        const unique = [...new Set(ids.map(String))];
+        try {
+            for (let at = 0; at < unique.length; at += SONGS_PER_ASK) {
+                const result = await music.api.music(`/v1/catalog/${storefront}/songs`, { ids: unique.slice(at, at + SONGS_PER_ASK).join(',') });
+                for (const song of result.data?.data || []) {
+                    if (song?.id && song.attributes?.playParams) available.add(String(song.id));
+                }
+            }
+        } catch (error) {
+            throw namedError(error);
+        }
+        return available;
+    }
+
+    /**
+     * The song of the person's store that is the same recording (F136): by its ISRC, the code of the recording, which is the
+     * same in every store. With no ISRC, it is read from the stores the id may have come from (the browser's, the US one).
+     * @param {{ appleMusicId?: string|null, isrc?: string|null }} track
+     * @returns {Promise<Object|null>} the song; null when the store has no such recording
+     * @throws when the search could not be made; a refusal of Apple Music is thrown with its name
+     */
+    async sameRecordingInStore({ appleMusicId, isrc }) {
+        const music = await musicKitAuth.init();
+        const storefront = musicKitAuth.getStorefront();
+        try {
+            const code = isrc || (appleMusicId ? await this._isrcElsewhere(music, String(appleMusicId), storefront) : null);
+            if (!code) return null;
+            const result = await music.api.music(`/v1/catalog/${storefront}/songs`, { 'filter[isrc]': code });
+            const songs = (result.data?.data || []).filter(song => song.attributes?.playParams);
+            return songs[0] || null;
+        } catch (error) {
+            throw namedError(error);
+        }
+    }
+
+    /** The ISRC of a song id as another store knows it; null when none of them has it. */
+    async _isrcElsewhere(music, id, storefront) {
+        for (const other of otherStores(storefront)) {
+            const code = await isrcIn(music, other, id);
+            if (code) return code;
+        }
+        return null;
     }
 
     // _classifyAlbumType() REMOVED - Sprint 17.75-B (ARCH-18)

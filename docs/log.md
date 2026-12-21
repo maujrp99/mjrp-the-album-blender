@@ -9,6 +9,36 @@
 
 
 
+## [2026-12-21 10:20] decision — F136: a busca e a exportação na mesma região, a da conta
+Branch: claude/project-thread-9dl6me
+
+- MJRP (09:46): «precisa usar a regiao da conta, a do browser poderia ser um fallback ... a entrada tem que ser igual da saida»; (09:47) «vamos de A+B+C». Via rápida, UAT-364.
+- Feito: `MusicKitAuth.getStorefront` (conta quando autorizado), `MusicKitCatalog.availableSongs` / `sameRecordingInStore`, `AppleMusicExportService._catalogIdsOf` (só ids vendidos; troca por ISRC ou busca sem edição; `unavailable`, `replaced`, `region` no relatório), `SpotifyService.searchTrack` (ISRC, álbum sem edição, sem álbum; `market=from_token`), `ui/AppleExportReport.tsx`. Golden do MusicKit regravado (1 cenário com uma chamada nova; 20 só com campos novos no relatório).
+- [revisável] decidido pelo agente: o «C» é conferir ANTES de criar (pela loja), não contar depois (a lista da biblioteca demora); o id do Spotify já guardado vai como está; se a conferência da loja falha, os ids seguem como antes.
+
+## [2026-12-21 09:35] decision — F135: a playlist salva diz o álbum e o ano de cada faixa
+Branch: claude/project-thread-9dl6me
+
+- MJRP (09:20) com o print de Playlists › Salvas: «Na playlist tb precisa aparecer o album e ano». Via rápida.
+- Feito: `screens/saved-playlists/seriesAlbums.ts` (álbuns carregados + `albumQueries` da série), `albumLineOf` no cartão do lote e na janela do olho; `albumOf` compara também o título sem notas de edição.
+- [revisável] decidido pelo agente: o ano sai do que a série guarda quando os álbuns não estão carregados, sem ir à rede.
+- No mesmo pedido, o MJRP perguntou da disponibilidade por região (Lovehunter Bonus Track Version no Apple Music BR) e da reconciliação Apple/Spotify: diagnóstico e proposta à parte, sem código ainda.
+
+## [2026-12-20 15:01] decision — F134: a opção D na lista de séries do Álbuns (capas empilhadas e estante que desliza)
+Branch: claude/project-thread-fs06x8
+
+- MJRP (13:45) pediu combinar Elevar e Transformar; (13:46) «para o celular e para o computador ... interativa com exemplos reais»: opção D no comparador (https://claude.ai/artifact/MC2AC3QaQFbhqYYG2qBmd5). (14:53) «Implementar a D», «talvez eu mude depois no desktop».
+- Feito no PR 26 (ainda aberto): `SeriesGroups.tsx` (SeriesStack, yearSpan, SeriesShelf), `css/series-shelf.css`, phone em `css/mobile/albums.css`; ícone ChevronLeft (Lucide). Prova Chromium 13/13; vitest 1302/1302.
+- [revisável] decidido pelo agente: a estante só na vista de grade (a de lista segue com a tabela de faixas); no celular o botão de recolher cobre capas e nome, invisível, para o toque, o teclado e o leitor de tela usarem o mesmo controle.
+
+## [2026-12-20 13:20] decision — F134: a barra e a seta das séries do Álbuns no iPhone
+Branch: claude/project-thread-fs06x8
+
+- MJRP (13:11), com print: a busca do Álbuns no iPhone com duas caixas e o funil minúsculo; perguntou se os ícones são os Lucide da Mauctus Glass. (13:13) a lista recolhida deselegante, com a seta solta acima do nome.
+- Causa: regras do celular da barra antiga (`#genericSearch`, `.filters-phone-button`) valiam sobre a barra da F114; a cabeça da série em coluna punha a seta numa linha só dela.
+- Correção: só CSS do celular (albums.css, playlists.css). Prova 8 de 8 no Chromium, 390 e 1280 (`reports/evidence/F134/`).
+- [revisável] decidido pelo agente: o funil segue `funnel` (F114), o mapa Mauctus pede `sliders-horizontal`; fica para o MJRP.
+
 ## [2026-12-20 12:38] decision — F133 (REQ-04..06): notas do Acervo viram ícones com balão, subgêneros no computador, faixa na janela do álbum
 - Pedido do MJRP (15:23 e 15:25 UTC, com prints): «ainda tem muita info, vc precisa iconizar melhor»; «o mesmo vale pra tela de detalhe, quero ver as faixas»; «clicou num gênero, aparece como transformar no iphone, no topo, acima das capas o carrossel do subgênero».
 - Via rápida, sem número novo: são da tela do Acervo no computador (F133, S-99). Um componente só de ícone + balão (`ui/Tip.tsx`) para ℹ e ⚠; o elemento antigo fica dentro do balão, e as provas F83 desembrulham o balão e a faixa para comparar o que está dentro.
@@ -9414,3 +9444,23 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-20 12:18] decision — dispensa 6480ab8a1305 do MJRP (F385)
 
 - Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 24 (Elevar no computador renumerado para F133 e Subgêneros no iPhone) na main. MJRP: «Bora mover»».
+
+## [2026-12-20 13:07] decision — dispensa 335c90e69c0b do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 25 (ícones no Valor, subgêneros no computador, ficha compacta) na main. MJRP: «Bora»».
+
+## [2026-12-20 14:01] decision — dispensa 0bb5b485a412 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 26 (busca, funil e seta do Álbuns no iPhone) na main. MJRP: «Prod», «Ok»».
+
+## [2026-12-20 15:17] decision — dispensa f1c72c17cc1a do MJRP (F385)
+
+- Quebrado por ordem do MJRP, pelo iPhone, com a passkey: pre-commit, pre-merge-commit. Palavras dele: «Merge da opção D da lista de séries (capas empilhadas e estante, PR 26) na main. MJRP: «Ok»».
+
+## [2026-12-21 09:45] decision — dispensa f5a1a71019a6 do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 27 (a playlist salva diz o álbum e o ano de cada faixa) na main. MJRP: «ok para a pr 27»».
+
+## [2026-12-21 10:26] decision — dispensa 64d530a2c7ae do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge da exportação na região da conta (F136, ramo do PR 27) na main. MJRP: «ok»».

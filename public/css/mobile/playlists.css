@@ -678,13 +678,32 @@
     display: none;
   }
 
-  .saved-playlists-view #genericSearch {
+  /* F134: the field of the F114 bar is the one box; the funnel and «Collapse all» at its height */
+  .saved-playlists-view .filters-section--sheet .fbar__search.is-open {
+    flex: 1 1 auto;
+  }
+
+  .saved-playlists-view .filters-section--sheet .fbar__field {
     height: 44px;
-    padding-left: 42px;
-    font-size: 16px;
     border-radius: 12px;
-    background: var(--albums-raised);
     border-color: var(--albums-line);
+    background: var(--albums-raised);
+  }
+
+  .saved-playlists-view .filters-section--sheet .fbar__field input.form-control {
+    height: 100%;
+    font-size: 16px;
+  }
+
+  .saved-playlists-view .filters-section--sheet .icon-button {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+
+  .saved-playlists-view .filters-section--sheet .icon-button__icon {
+    width: 18px;
+    height: 18px;
   }
 
   .saved-playlists-view .series-groups.space-y-8 > * + * {

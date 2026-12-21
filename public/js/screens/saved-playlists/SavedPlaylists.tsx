@@ -24,6 +24,7 @@ import { filterUseOf } from '../../models/filterUse.js'
 import { t } from '../../i18n/t.js'
 import { SeriesGroup } from './SeriesGroup'
 import { usePlaylistDetails } from './PlaylistDetails'
+import { seriesAlbumsOf } from './seriesAlbums'
 import { usePlaylistExport } from '../../ui/PlaylistExportWindow'
 import * as playlistExports from '../../controllers/playlistExportEntries.js'
 import { readableBatchName } from './listText'
@@ -202,7 +203,7 @@ export function SavedPlaylists({ controller }: { controller: SavedPlaylistsContr
         const indexes = only === undefined ? all.map((_, index) => index) : [only]
         exporting.open({ playlists: indexes.map(index => all[index]), positions: indexes.map(index => index + 1), seriesName, batchName: batch.name, title, opener })
     }
-    const handlers = handlersOf(controller, (seriesId, playlistId) => details.open(controller.findPlaylist(seriesId, playlistId)), exportPlaylists)
+    const handlers = handlersOf(controller, (seriesId, playlistId) => details.open(controller.findPlaylist(seriesId, playlistId), seriesAlbumsOf(seriesId, list.groups.find(group => group.seriesId === seriesId)?.series.albumQueries)), exportPlaylists)
     const toggleSeries = (seriesId: string, open: boolean) => { if (open) openSeries.current.add(seriesId); else openSeries.current.delete(seriesId) }
     const visible = visibleGroups(list.groups, filters)
     // F114 (REQ-05): on the computer each series folds by its chevron, and the bar folds all of them; the phone opens one by one (F76)

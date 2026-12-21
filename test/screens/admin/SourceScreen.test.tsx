@@ -30,8 +30,8 @@ async function show(options: PropsOptions = {}) {
     const click = (selector: string) => act(() => { (app.querySelector(selector) as HTMLElement).click() })
     const text = (selector: string) => app.querySelector(selector)?.textContent ?? ''
     /**
-     * Waits for the answer on its way (the first rule also loads the interpreter, late). The wait ends when the screen is no longer busy, or after
-     * 5 s: a budget of 50 turns of 5 ms (250 ms) ran out on a loaded CI runner before the first import of the interpreter came back.
+     * Waits for the answer on its way (the first rule also loads the interpreter, late). The wait is by time, up to 5 s: with the whole
+     * suite running (CI, 2026-12-21) the lazy import of the interpreter took longer than the 50 turns of 5 ms it had before.
      */
     const settled = async () => {
         const until = Date.now() + 5000

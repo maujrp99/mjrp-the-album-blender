@@ -1,0 +1,62 @@
+{
+ "tag": "chromium-1280-pt",
+ "passed": 11,
+ "failed": 0,
+ "results": [
+  {
+   "what": "apple region · the result is a status region and its heading has the focus",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "apple region · every catalog call went to the store of the account (br)",
+   "ok": true,
+   "detail": "/v1/catalog/br/songs ; /v1/catalog/br/songs ; /v1/catalog/br/songs ; /v1/catalog/br/search ; /v1/catalog/br/search"
+  },
+  {
+   "what": "apple region · the playlist got the id the store sells and the same recording of the store, not the unsold id",
+   "ok": true,
+   "detail": "[\"1001\",\"2002\"]"
+  },
+  {
+   "what": "apple region · the report names the track unavailable in the region",
+   "ok": true,
+   "detail": "Exportação concluídaCriadas (1)1. Unsaved Batch - Lovehunter · 2 faixas Na pasta \"MJRP Playlists\"1 faixa entrou na edição da sua região 1 faixa indisponível na sua região • Whitesnake - Rock N Roll WomenFechar"
+  },
+  {
+   "what": "apple region · the report says one went in as the edition of the region",
+   "ok": true,
+   "detail": "Exportação concluídaCriadas (1)1. Unsaved Batch - Lovehunter · 2 faixas Na pasta \"MJRP Playlists\"1 faixa entrou na edição da sua região 1 faixa indisponível na sua região • Whitesnake - Rock N Roll WomenFechar"
+  },
+  {
+   "what": "apple region · the window fits the screen, no sideways scroll",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "apple region · the page speaks pt",
+   "ok": true,
+   "detail": "pt-BR"
+  },
+  {
+   "what": "apple region · no English sentence of the report on a Portuguese screen",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "apple region · no page error",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "apple region · the page never left the site",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "apple region · the real MusicKit and Apple were never reached",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}
