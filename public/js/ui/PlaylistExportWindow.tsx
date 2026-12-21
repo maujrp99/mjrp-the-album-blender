@@ -62,7 +62,7 @@ export interface PlaylistExports {
      * `onStatus` is told the progress (a text while it runs, null at the end). `onReport` is handed the report of the export and answers
      * true when it drew it (F98): when it does not, the export says how it ended in a notice.
      */
-    exportToAppleMusic: (onStatus: (text: string | null) => void, what?: What & { folderName?: string; folderId?: string; noFolder?: boolean }, onReport?: (report: AppleReport) => boolean) => Promise<unknown>
+    exportToAppleMusic: (onStatus: (text: string | null, share?: number) => void, what?: What & { folderName?: string; folderId?: string; noFolder?: boolean }, onReport?: (report: AppleReport) => boolean) => Promise<unknown>
     listAppleFolders: () => Promise<Array<{ id: string; name: string }>>
 }
 
@@ -139,7 +139,7 @@ function ExportBody({ what, defaults, title, start, phone, close, setTitle }: {
     }
 
     // The export to Apple Music ends on its report, drawn here; `say` writes the progress on the button that started it
-    const onExport = useCallback((folder: FolderChoice, say: (text: string | null) => void) => {
+    const onExport = useCallback((folder: FolderChoice, say: (text: string | null, share?: number) => void) => {
         void defaults.exports.exportToAppleMusic(say, { ...what, ...folder }, (report) => {
             if (!here.current) return false
             setResult(before => ({ report, folder, draw: (before?.draw ?? 0) + 1 }))

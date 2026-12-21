@@ -132,7 +132,8 @@ export class AppleMusicExportService {
      *        one playlist or some of a batch: the name is then the one the export of the whole batch gives
      * @param {Object} deps
      * @param {Object} deps.musicKit - MusicKitService
-     * @param {Function} [deps.onProgress] - ({ step: 'connecting'|'authorizing'|'folder'|'exporting', name? }) => void
+     * @param {Function} [deps.onProgress] - ({ step: 'connecting'|'authorizing'|'folder'|'exporting', name?, done?, total? }) => void;
+     *        while exporting, `done` of `total` tracks of the whole export were checked (F137: the person sees it move)
      * @returns {Promise<Object>} AppleExportReport (see the top of this file)
      * @throws only when there is nothing to export
      */
@@ -155,10 +156,13 @@ export class AppleMusicExportService {
         report.folder.created = !!folderId
         report.region = typeof musicKit.getStorefront === 'function' ? musicKit.getStorefront() : null
 
+        const total = targets.reduce((sum, target) => sum + target.tracks.length, 0)
+        let done = 0
         for (const [index, target] of targets.entries()) {
-            onProgress({ step: 'exporting', name: target.name })
+            onProgress({ step: 'exporting', name: target.name, done, total })
+            const tick = () => { done += 1; onProgress({ step: 'exporting', name: target.name, done, total }) }
             try {
-                await this._deliver(target, folderId || null, report, musicKit)
+                await this._deliver(target, folderId || null, report, musicKit, tick)
             } catch (error) {
                 // only a refusal of Apple Music comes here: the playlists left would be refused too
                 console.error('[AppleMusicExport] stopped:', error)
@@ -187,9 +191,9 @@ export class AppleMusicExportService {
      * Have one playlist in the library, unless this session already put it there.
      * @throws when Apple Music refuses the person (a search or the creation): the export stops
      */
-    static async _deliver(target, folderId, report, musicKit) {
+    static async _deliver(target, folderId, report, musicKit, tick) {
         const before = report.unchecked
-        const trackIds = await this._catalogIdsOf(target.tracks, report, musicKit)
+        const trackIds = await this._catalogIdsOf(target.tracks, report, musicKit, tick)
         if (trackIds.length === 0) {
             // "no track found" only when Apple Music answered for every track; one that could not be checked is "not created"
             const list = report.unchecked > before ? report.notCreated : report.empty
@@ -222,13 +226,14 @@ export class AppleMusicExportService {
      * (its ISRC) of the person's store, or, failing that, by a search; none of them: `unavailable`. A track with no id is
      * searched. A track the catalogue does not have goes to `notFound`; one whose search failed, to the unchecked (F98).
      */
-    static async _catalogIdsOf(tracks, report, musicKit) {
+    static async _catalogIdsOf(tracks, report, musicKit, tick = () => { }) {
         const sold = await this._soldOf(tracks, musicKit)
         const ids = []
         for (const track of tracks) {
             const found = await this._idInStore(track, sold, musicKit)
             if (found.id) ids.push(found.id)
             countOf(report, track, found)
+            tick()
         }
         return ids
     }

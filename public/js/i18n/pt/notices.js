@@ -51,6 +51,7 @@ export const notices = {
     'notices.export.authorizing': 'Autorizando...',
     'notices.export.folder': 'Criando a pasta...',
     'notices.export.exporting': 'Exportando {name}...',
+    'notices.export.exportingCount': 'Exportando {name}... {done} de {total} faixas',
     'notices.export.apple.complete.one': '{count} playlist exportada para o Apple Music.',
     'notices.export.apple.complete.other': '{count} playlists exportadas para o Apple Music.',
     'notices.export.apple.alreadyThere.one': '{count} playlist já tinha sido exportada nesta sessão e não foi criada de novo.',
