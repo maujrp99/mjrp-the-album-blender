@@ -9,6 +9,14 @@
 
 
 
+## [2026-12-21 09:35] decision — F135: a playlist salva diz o álbum e o ano de cada faixa
+Branch: claude/project-thread-9dl6me
+
+- MJRP (09:20) com o print de Playlists › Salvas: «Na playlist tb precisa aparecer o album e ano». Via rápida.
+- Feito: `screens/saved-playlists/seriesAlbums.ts` (álbuns carregados + `albumQueries` da série), `albumLineOf` no cartão do lote e na janela do olho; `albumOf` compara também o título sem notas de edição.
+- [revisável] decidido pelo agente: o ano sai do que a série guarda quando os álbuns não estão carregados, sem ir à rede.
+- No mesmo pedido, o MJRP perguntou da disponibilidade por região (Lovehunter Bonus Track Version no Apple Music BR) e da reconciliação Apple/Spotify: diagnóstico e proposta à parte, sem código ainda.
+
 ## [2026-12-20 15:01] decision — F134: a opção D na lista de séries do Álbuns (capas empilhadas e estante que desliza)
 Branch: claude/project-thread-fs06x8
 
