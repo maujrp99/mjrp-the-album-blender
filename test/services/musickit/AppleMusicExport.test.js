@@ -312,14 +312,15 @@ describe('exporting to Apple Music (F62)', () => {
     })
 
     describe('the export writes no sentence of its own (F98, UAT-308, REQ-06)', () => {
-        it('the progress is told in steps and names, for the screen to say in its language', async () => {
+        it('the progress is told in steps, names and counts, for the screen to say in its language (F137, UAT-365)', async () => {
             const steps = []
             await AppleMusicExportService.exportPlaylists(PLAYLISTS, { seriesName: 'Road trip', batchName: 'Mix' }, { musicKit, onProgress: (step) => steps.push(step) })
 
-            expect(steps).toEqual([
-                { step: 'connecting' }, { step: 'authorizing' }, { step: 'folder' },
-                { step: 'exporting', name: NAMES[0] }, { step: 'exporting', name: NAMES[1] }
-            ])
+            expect(steps.slice(0, 3)).toEqual([{ step: 'connecting' }, { step: 'authorizing' }, { step: 'folder' }])
+            const counted = steps.slice(3)
+            expect(counted.every(step => step.step === 'exporting' && step.total === 4)).toBe(true)
+            expect(counted.map(step => step.name)).toEqual([NAMES[0], NAMES[0], NAMES[0], NAMES[1], NAMES[1], NAMES[1]])
+            expect(counted.map(step => step.done)).toEqual([0, 1, 2, 2, 3, 4])
         })
 
         it('a playlist Apple Music did not create keeps what Apple Music said, or nothing: never words of the app', async () => {

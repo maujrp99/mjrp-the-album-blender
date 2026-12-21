@@ -20,11 +20,23 @@ const STEP_KEYS = Object.freeze({
 })
 
 /**
- * @param {{ step: string, name?: string }} progress - what the export told
+ * @param {{ step: string, name?: string, done?: number, total?: number }} progress - what the export told (F137: the count while it checks the tracks)
  * @returns {string}
  */
 export function appleProgressText(progress) {
-    return t(STEP_KEYS[progress?.step] || STEP_KEYS.connecting, { name: progress?.name ?? '' })
+    const name = progress?.name ?? ''
+    if (appleProgressShare(progress) !== undefined) return t('notices.export.exportingCount', { name, done: progress.done ?? 0, total: progress.total })
+    return t(STEP_KEYS[progress?.step] || STEP_KEYS.connecting, { name })
+}
+
+/**
+ * How far the export is, from 0 to 1, while it checks the tracks (F137); undefined in the steps that are not counted.
+ * @param {{ step: string, name?: string, done?: number, total?: number }} progress
+ * @returns {number|undefined}
+ */
+export function appleProgressShare(progress) {
+    const total = Number(progress?.total)
+    return progress?.step === 'exporting' && total > 0 ? Math.min(1, Math.max(0, Number(progress.done) / total)) : undefined
 }
 
 const FAILURE_KEYS = Object.freeze({

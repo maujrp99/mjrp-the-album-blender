@@ -24,6 +24,10 @@
  * MusicKit changed in ONE, «a playlist with 300 tracks that carry their Apple Music id», which now asks the store first whether it sells
  * those ids (one GET /v1/catalog/us/songs?ids=…, all sold); what the person is told changed in 20 only by three new fields of the report
  * (`unavailable: []`, `replaced: 0`, `region`).
+ *
+ * F137 recorded it a fourth time, on purpose (the button counts the tracks while the export checks them). Of the 28 scenarios, 18 changed,
+ * and only in their `progress` lines: «Exporting <name>...» became «Exporting <name>... N of M tracks», once before the first track and
+ * once after each one. With the progress lines taken out, every scenario is the one of F136.
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import fs from 'node:fs'

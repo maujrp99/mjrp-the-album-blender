@@ -1,0 +1,27 @@
+{
+ "tag": "chromium-390-pt",
+ "passed": 4,
+ "failed": 0,
+ "results": [
+  {
+   "what": "apple progress · the button counts the tracks («N de 3» / «N of 3»)",
+   "ok": true,
+   "detail": "[{\"text\":\" Exportando 1. Unsaved Batch - Lovehunter... 0 de 3 faixas\",\"value\":\"0\"},{\"text\":\" Exportando 1. Unsaved Batch - Lovehunter... 3 de 3 faixas\",\"value\":\"100\"}]"
+  },
+  {
+   "what": "apple progress · the bar moves while the export runs",
+   "ok": true,
+   "detail": "[{\"text\":\" Exportando 1. Unsaved Batch - Lovehunter... 0 de 3 faixas\",\"value\":\"0\"},{\"text\":\" Exportando 1. Unsaved Batch - Lovehunter... 3 de 3 faixas\",\"value\":\"100\"}]"
+  },
+  {
+   "what": "apple progress · the bar is gone with the report",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "what": "apple progress · no page error",
+   "ok": true,
+   "detail": ""
+  }
+ ]
+}

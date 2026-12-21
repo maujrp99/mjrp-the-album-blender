@@ -11,7 +11,7 @@ import { DEFAULT_BATCH_NAME, DEFAULT_SERIES_NAME } from '../models/defaultNames.
 import { albumSeriesStore } from '../stores/albumSeries.js'
 import { playlistsStore } from '../stores/playlists.js'
 import { AppleMusicExportService } from '../services/AppleMusicExportService.js'
-import { appleProgressText, appleSummaryNotice } from '../i18n/exportTexts.js'
+import { appleProgressShare, appleProgressText, appleSummaryNotice } from '../i18n/exportTexts.js'
 import { track } from '../services/usage/track.js'
 import { downloadFile } from '../utils/downloadFile.js'
 
@@ -111,7 +111,7 @@ export async function handleExportToAppleMusic(options = {}) {
         const report = await AppleMusicExportService.exportPlaylists(
             playlists,
             { seriesName: seriesNameOf(options.seriesName), batchName: options.batchName || getEffectiveBatchName(), positions: options.positions, folderName: options.folderName, folderId: options.folderId, noFolder: options.noFolder },
-            { musicKit: musicKitService, onProgress: (progress) => say(appleProgressText(progress)) }
+            { musicKit: musicKitService, onProgress: (progress) => say(appleProgressText(progress), appleProgressShare(progress)) }
         )
         if (options.onReport?.(report) !== true) {
             const notice = appleSummaryNotice(report)

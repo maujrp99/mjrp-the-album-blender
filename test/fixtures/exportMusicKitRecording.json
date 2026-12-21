@@ -62,7 +62,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 2 tracks"
   ],
   [
    "api.music",
@@ -76,6 +76,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 2 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -85,6 +89,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 2 tracks"
   ],
   [
    "api.music",
@@ -214,7 +222,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 2 tracks"
   ],
   [
    "api.music",
@@ -228,6 +236,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 2 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -237,6 +249,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 2 tracks"
   ],
   [
    "api.music",
@@ -353,7 +369,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 6 tracks"
   ],
   [
    "api.music",
@@ -367,6 +383,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -376,6 +396,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -417,7 +441,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 2. Mix - Deep Cuts... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -431,6 +455,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -440,6 +468,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 6 tracks"
   ],
   [
    "api.music",
@@ -481,7 +513,7 @@
   ],
   [
    "progress",
-   "Exporting 3. Mix - B-Sides..."
+   "Exporting 3. Mix - B-Sides... 4 of 6 tracks"
   ],
   [
    "api.music",
@@ -495,6 +527,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 5 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -504,6 +540,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 6 of 6 tracks"
   ],
   [
    "api.music",
@@ -656,7 +696,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 6 tracks"
   ],
   [
    "api.music",
@@ -670,6 +710,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -679,6 +723,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -720,7 +768,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 2. Mix - Deep Cuts... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -734,6 +782,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -743,6 +795,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 6 tracks"
   ],
   [
    "api.music",
@@ -784,7 +840,7 @@
   ],
   [
    "progress",
-   "Exporting 3. Mix - B-Sides..."
+   "Exporting 3. Mix - B-Sides... 4 of 6 tracks"
   ],
   [
    "api.music",
@@ -798,6 +854,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 5 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -807,6 +867,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 6 of 6 tracks"
   ],
   [
    "api.music",
@@ -948,7 +1012,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 2 tracks"
   ],
   [
    "api.music",
@@ -962,6 +1026,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 2 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -971,6 +1039,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 2 tracks"
   ],
   [
    "api.music",
@@ -1111,7 +1183,7 @@
   ],
   [
    "progress",
-   "Exporting 3. Mix - B-Sides..."
+   "Exporting 3. Mix - B-Sides... 0 of 2 tracks"
   ],
   [
    "api.music",
@@ -1125,6 +1197,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 1 of 2 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -1134,6 +1210,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 2 of 2 tracks"
   ],
   [
    "api.music",
@@ -1250,7 +1330,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 6 tracks"
   ],
   [
    "api.music",
@@ -1264,6 +1344,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -1273,6 +1357,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -1306,7 +1394,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 2. Mix - Deep Cuts... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -1320,6 +1408,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -1329,6 +1421,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 6 tracks"
   ],
   [
    "api.music",
@@ -1362,7 +1458,7 @@
   ],
   [
    "progress",
-   "Exporting 3. Mix - B-Sides..."
+   "Exporting 3. Mix - B-Sides... 4 of 6 tracks"
   ],
   [
    "api.music",
@@ -1376,6 +1472,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 5 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -1385,6 +1485,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 6 of 6 tracks"
   ],
   [
    "api.music",
@@ -1530,7 +1634,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Half..."
+   "Exporting 1. Mix - Half... 0 of 5 tracks"
   ],
   [
    "api.music",
@@ -1542,6 +1646,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Half... 1 of 5 tracks"
   ],
   [
    "api.music",
@@ -1566,6 +1674,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Half... 2 of 5 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -1586,6 +1698,10 @@
     "limit": 5
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Half... 3 of 5 tracks"
   ],
   [
    "api.music",
@@ -1623,7 +1739,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Ghosts..."
+   "Exporting 2. Mix - Ghosts... 3 of 5 tracks"
   ],
   [
    "api.music",
@@ -1648,6 +1764,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Ghosts... 4 of 5 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -1668,6 +1788,10 @@
     "limit": 5
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Ghosts... 5 of 5 tracks"
   ],
   [
    "report",
@@ -1777,7 +1901,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Long..."
+   "Exporting 1. Mix - Long... 0 of 300 tracks"
   ],
   [
    "api.music",
@@ -1787,6 +1911,1206 @@
     "ids": "900000,900001,900002,900003,900004,900005,900006,900007,900008,900009,900010,900011,900012,900013,900014,900015,900016,900017,900018,900019,900020,900021,900022,900023,900024,900025,900026,900027,900028,900029,900030,900031,900032,900033,900034,900035,900036,900037,900038,900039,900040,900041,900042,900043,900044,900045,900046,900047,900048,900049,900050,900051,900052,900053,900054,900055,900056,900057,900058,900059,900060,900061,900062,900063,900064,900065,900066,900067,900068,900069,900070,900071,900072,900073,900074,900075,900076,900077,900078,900079,900080,900081,900082,900083,900084,900085,900086,900087,900088,900089,900090,900091,900092,900093,900094,900095,900096,900097,900098,900099,900100,900101,900102,900103,900104,900105,900106,900107,900108,900109,900110,900111,900112,900113,900114,900115,900116,900117,900118,900119,900120,900121,900122,900123,900124,900125,900126,900127,900128,900129,900130,900131,900132,900133,900134,900135,900136,900137,900138,900139,900140,900141,900142,900143,900144,900145,900146,900147,900148,900149,900150,900151,900152,900153,900154,900155,900156,900157,900158,900159,900160,900161,900162,900163,900164,900165,900166,900167,900168,900169,900170,900171,900172,900173,900174,900175,900176,900177,900178,900179,900180,900181,900182,900183,900184,900185,900186,900187,900188,900189,900190,900191,900192,900193,900194,900195,900196,900197,900198,900199,900200,900201,900202,900203,900204,900205,900206,900207,900208,900209,900210,900211,900212,900213,900214,900215,900216,900217,900218,900219,900220,900221,900222,900223,900224,900225,900226,900227,900228,900229,900230,900231,900232,900233,900234,900235,900236,900237,900238,900239,900240,900241,900242,900243,900244,900245,900246,900247,900248,900249,900250,900251,900252,900253,900254,900255,900256,900257,900258,900259,900260,900261,900262,900263,900264,900265,900266,900267,900268,900269,900270,900271,900272,900273,900274,900275,900276,900277,900278,900279,900280,900281,900282,900283,900284,900285,900286,900287,900288,900289,900290,900291,900292,900293,900294,900295,900296,900297,900298,900299"
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 1 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 2 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 3 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 4 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 5 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 6 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 7 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 8 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 9 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 10 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 11 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 12 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 13 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 14 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 15 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 16 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 17 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 18 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 19 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 20 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 21 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 22 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 23 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 24 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 25 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 26 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 27 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 28 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 29 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 30 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 31 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 32 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 33 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 34 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 35 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 36 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 37 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 38 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 39 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 40 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 41 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 42 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 43 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 44 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 45 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 46 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 47 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 48 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 49 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 50 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 51 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 52 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 53 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 54 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 55 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 56 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 57 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 58 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 59 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 60 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 61 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 62 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 63 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 64 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 65 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 66 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 67 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 68 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 69 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 70 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 71 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 72 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 73 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 74 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 75 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 76 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 77 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 78 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 79 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 80 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 81 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 82 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 83 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 84 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 85 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 86 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 87 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 88 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 89 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 90 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 91 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 92 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 93 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 94 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 95 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 96 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 97 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 98 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 99 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 100 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 101 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 102 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 103 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 104 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 105 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 106 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 107 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 108 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 109 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 110 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 111 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 112 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 113 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 114 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 115 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 116 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 117 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 118 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 119 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 120 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 121 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 122 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 123 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 124 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 125 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 126 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 127 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 128 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 129 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 130 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 131 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 132 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 133 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 134 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 135 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 136 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 137 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 138 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 139 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 140 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 141 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 142 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 143 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 144 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 145 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 146 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 147 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 148 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 149 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 150 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 151 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 152 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 153 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 154 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 155 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 156 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 157 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 158 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 159 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 160 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 161 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 162 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 163 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 164 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 165 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 166 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 167 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 168 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 169 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 170 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 171 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 172 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 173 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 174 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 175 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 176 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 177 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 178 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 179 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 180 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 181 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 182 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 183 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 184 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 185 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 186 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 187 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 188 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 189 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 190 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 191 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 192 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 193 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 194 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 195 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 196 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 197 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 198 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 199 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 200 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 201 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 202 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 203 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 204 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 205 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 206 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 207 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 208 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 209 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 210 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 211 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 212 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 213 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 214 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 215 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 216 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 217 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 218 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 219 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 220 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 221 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 222 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 223 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 224 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 225 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 226 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 227 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 228 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 229 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 230 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 231 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 232 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 233 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 234 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 235 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 236 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 237 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 238 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 239 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 240 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 241 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 242 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 243 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 244 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 245 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 246 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 247 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 248 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 249 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 250 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 251 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 252 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 253 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 254 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 255 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 256 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 257 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 258 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 259 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 260 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 261 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 262 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 263 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 264 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 265 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 266 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 267 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 268 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 269 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 270 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 271 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 272 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 273 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 274 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 275 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 276 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 277 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 278 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 279 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 280 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 281 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 282 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 283 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 284 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 285 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 286 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 287 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 288 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 289 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 290 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 291 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 292 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 293 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 294 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 295 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 296 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 297 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 298 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 299 of 300 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Long... 300 of 300 tracks"
   ],
   [
    "api.music",
@@ -3119,7 +4443,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Searched..."
+   "Exporting 1. Mix - Searched... 0 of 120 tracks"
   ],
   [
    "api.music",
@@ -3133,6 +4457,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 1 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3142,6 +4470,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 2 of 120 tracks"
   ],
   [
    "api.music",
@@ -3155,6 +4487,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 3 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3164,6 +4500,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 4 of 120 tracks"
   ],
   [
    "api.music",
@@ -3177,6 +4517,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 5 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3186,6 +4530,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 6 of 120 tracks"
   ],
   [
    "api.music",
@@ -3199,6 +4547,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 7 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3208,6 +4560,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 8 of 120 tracks"
   ],
   [
    "api.music",
@@ -3221,6 +4577,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 9 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3230,6 +4590,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 10 of 120 tracks"
   ],
   [
    "api.music",
@@ -3243,6 +4607,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 11 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3252,6 +4620,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 12 of 120 tracks"
   ],
   [
    "api.music",
@@ -3265,6 +4637,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 13 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3274,6 +4650,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 14 of 120 tracks"
   ],
   [
    "api.music",
@@ -3287,6 +4667,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 15 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3296,6 +4680,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 16 of 120 tracks"
   ],
   [
    "api.music",
@@ -3309,6 +4697,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 17 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3318,6 +4710,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 18 of 120 tracks"
   ],
   [
    "api.music",
@@ -3331,6 +4727,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 19 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3340,6 +4740,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 20 of 120 tracks"
   ],
   [
    "api.music",
@@ -3353,6 +4757,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 21 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3362,6 +4770,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 22 of 120 tracks"
   ],
   [
    "api.music",
@@ -3375,6 +4787,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 23 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3384,6 +4800,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 24 of 120 tracks"
   ],
   [
    "api.music",
@@ -3397,6 +4817,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 25 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3406,6 +4830,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 26 of 120 tracks"
   ],
   [
    "api.music",
@@ -3419,6 +4847,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 27 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3428,6 +4860,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 28 of 120 tracks"
   ],
   [
    "api.music",
@@ -3441,6 +4877,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 29 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3450,6 +4890,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 30 of 120 tracks"
   ],
   [
    "api.music",
@@ -3463,6 +4907,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 31 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3472,6 +4920,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 32 of 120 tracks"
   ],
   [
    "api.music",
@@ -3485,6 +4937,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 33 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3494,6 +4950,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 34 of 120 tracks"
   ],
   [
    "api.music",
@@ -3507,6 +4967,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 35 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3516,6 +4980,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 36 of 120 tracks"
   ],
   [
    "api.music",
@@ -3529,6 +4997,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 37 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3538,6 +5010,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 38 of 120 tracks"
   ],
   [
    "api.music",
@@ -3551,6 +5027,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 39 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3560,6 +5040,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 40 of 120 tracks"
   ],
   [
    "api.music",
@@ -3573,6 +5057,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 41 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3582,6 +5070,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 42 of 120 tracks"
   ],
   [
    "api.music",
@@ -3595,6 +5087,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 43 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3604,6 +5100,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 44 of 120 tracks"
   ],
   [
    "api.music",
@@ -3617,6 +5117,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 45 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3626,6 +5130,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 46 of 120 tracks"
   ],
   [
    "api.music",
@@ -3639,6 +5147,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 47 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3648,6 +5160,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 48 of 120 tracks"
   ],
   [
    "api.music",
@@ -3661,6 +5177,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 49 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3670,6 +5190,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 50 of 120 tracks"
   ],
   [
    "api.music",
@@ -3683,6 +5207,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 51 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3692,6 +5220,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 52 of 120 tracks"
   ],
   [
    "api.music",
@@ -3705,6 +5237,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 53 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3714,6 +5250,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 54 of 120 tracks"
   ],
   [
    "api.music",
@@ -3727,6 +5267,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 55 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3736,6 +5280,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 56 of 120 tracks"
   ],
   [
    "api.music",
@@ -3749,6 +5297,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 57 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3758,6 +5310,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 58 of 120 tracks"
   ],
   [
    "api.music",
@@ -3771,6 +5327,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 59 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3780,6 +5340,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 60 of 120 tracks"
   ],
   [
    "api.music",
@@ -3793,6 +5357,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 61 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3802,6 +5370,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 62 of 120 tracks"
   ],
   [
    "api.music",
@@ -3815,6 +5387,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 63 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3824,6 +5400,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 64 of 120 tracks"
   ],
   [
    "api.music",
@@ -3837,6 +5417,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 65 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3846,6 +5430,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 66 of 120 tracks"
   ],
   [
    "api.music",
@@ -3859,6 +5447,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 67 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3868,6 +5460,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 68 of 120 tracks"
   ],
   [
    "api.music",
@@ -3881,6 +5477,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 69 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3890,6 +5490,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 70 of 120 tracks"
   ],
   [
    "api.music",
@@ -3903,6 +5507,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 71 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3912,6 +5520,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 72 of 120 tracks"
   ],
   [
    "api.music",
@@ -3925,6 +5537,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 73 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3934,6 +5550,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 74 of 120 tracks"
   ],
   [
    "api.music",
@@ -3947,6 +5567,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 75 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3956,6 +5580,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 76 of 120 tracks"
   ],
   [
    "api.music",
@@ -3969,6 +5597,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 77 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -3978,6 +5610,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 78 of 120 tracks"
   ],
   [
    "api.music",
@@ -3991,6 +5627,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 79 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4000,6 +5640,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 80 of 120 tracks"
   ],
   [
    "api.music",
@@ -4013,6 +5657,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 81 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4022,6 +5670,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 82 of 120 tracks"
   ],
   [
    "api.music",
@@ -4035,6 +5687,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 83 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4044,6 +5700,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 84 of 120 tracks"
   ],
   [
    "api.music",
@@ -4057,6 +5717,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 85 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4066,6 +5730,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 86 of 120 tracks"
   ],
   [
    "api.music",
@@ -4079,6 +5747,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 87 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4088,6 +5760,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 88 of 120 tracks"
   ],
   [
    "api.music",
@@ -4101,6 +5777,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 89 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4110,6 +5790,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 90 of 120 tracks"
   ],
   [
    "api.music",
@@ -4123,6 +5807,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 91 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4132,6 +5820,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 92 of 120 tracks"
   ],
   [
    "api.music",
@@ -4145,6 +5837,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 93 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4154,6 +5850,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 94 of 120 tracks"
   ],
   [
    "api.music",
@@ -4167,6 +5867,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 95 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4176,6 +5880,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 96 of 120 tracks"
   ],
   [
    "api.music",
@@ -4189,6 +5897,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 97 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4198,6 +5910,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 98 of 120 tracks"
   ],
   [
    "api.music",
@@ -4211,6 +5927,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 99 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4220,6 +5940,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 100 of 120 tracks"
   ],
   [
    "api.music",
@@ -4233,6 +5957,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 101 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4242,6 +5970,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 102 of 120 tracks"
   ],
   [
    "api.music",
@@ -4255,6 +5987,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 103 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4264,6 +6000,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 104 of 120 tracks"
   ],
   [
    "api.music",
@@ -4277,6 +6017,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 105 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4286,6 +6030,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 106 of 120 tracks"
   ],
   [
    "api.music",
@@ -4299,6 +6047,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 107 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4308,6 +6060,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 108 of 120 tracks"
   ],
   [
    "api.music",
@@ -4321,6 +6077,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 109 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4330,6 +6090,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 110 of 120 tracks"
   ],
   [
    "api.music",
@@ -4343,6 +6107,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 111 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4352,6 +6120,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 112 of 120 tracks"
   ],
   [
    "api.music",
@@ -4365,6 +6137,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 113 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4374,6 +6150,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 114 of 120 tracks"
   ],
   [
    "api.music",
@@ -4387,6 +6167,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 115 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4396,6 +6180,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 116 of 120 tracks"
   ],
   [
    "api.music",
@@ -4409,6 +6197,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 117 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4418,6 +6210,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 118 of 120 tracks"
   ],
   [
    "api.music",
@@ -4431,6 +6227,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Searched... 119 of 120 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -4440,6 +6240,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Searched... 120 of 120 tracks"
   ],
   [
    "api.music",
@@ -5061,7 +6865,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 2 tracks"
   ],
   [
    "api.music",
@@ -5075,6 +6879,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 2 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5084,6 +6892,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 2 tracks"
   ],
   [
    "api.music",
@@ -5224,7 +7036,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 6 tracks"
   ],
   [
    "api.music",
@@ -5238,6 +7050,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5247,6 +7063,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -5288,7 +7108,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 2. Mix - Deep Cuts... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -5302,6 +7122,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5311,6 +7135,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 6 tracks"
   ],
   [
    "api.music",
@@ -5352,7 +7180,7 @@
   ],
   [
    "progress",
-   "Exporting 3. Mix - B-Sides..."
+   "Exporting 3. Mix - B-Sides... 4 of 6 tracks"
   ],
   [
    "api.music",
@@ -5366,6 +7194,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 5 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5375,6 +7207,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 3. Mix - B-Sides... 6 of 6 tracks"
   ],
   [
    "api.music",
@@ -5526,7 +7362,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 6 tracks"
   ],
   [
    "api.music",
@@ -5540,6 +7376,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 6 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5549,6 +7389,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 6 tracks"
   ],
   [
    "api.music",
@@ -5684,7 +7528,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 4 tracks"
   ],
   [
    "api.music",
@@ -5698,6 +7542,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5707,6 +7555,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -5748,7 +7600,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 2. Mix - Deep Cuts... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -5762,6 +7614,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5771,6 +7627,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 4 tracks"
   ],
   [
    "api.music",
@@ -5894,7 +7754,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 4 tracks"
   ],
   [
    "api.music",
@@ -5908,6 +7768,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5917,6 +7781,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -5958,7 +7826,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 2. Mix - Deep Cuts... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -5972,6 +7840,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -5981,6 +7853,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 4 tracks"
   ],
   [
    "report",
@@ -6287,7 +8163,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 2 tracks"
   ],
   [
    "api.music",
@@ -6301,6 +8177,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 2 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -6310,6 +8190,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 2 tracks"
   ],
   [
    "api.music",
@@ -6442,7 +8326,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 4 tracks"
   ],
   [
    "api.music",
@@ -6456,6 +8340,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -6465,6 +8353,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -6506,7 +8398,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 2. Mix - Deep Cuts... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -6520,6 +8412,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -6529,6 +8425,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 4 tracks"
   ],
   [
    "api.music",
@@ -6653,7 +8553,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 4 tracks"
   ],
   [
    "api.music",
@@ -6665,6 +8565,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 4 tracks"
   ],
   [
    "api.music",
@@ -6679,7 +8583,11 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 1. Mix - Greatest Hits... 2 of 4 tracks"
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -6693,6 +8601,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -6702,6 +8614,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 4 tracks"
   ],
   [
    "report",
@@ -6816,7 +8732,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 2 tracks"
   ],
   [
    "api.music",
@@ -6830,6 +8746,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 2 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -6839,6 +8759,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 2 tracks"
   ],
   [
    "api.music",
@@ -6991,7 +8915,7 @@
   ],
   [
    "progress",
-   "Exporting 1. Mix - Greatest Hits..."
+   "Exporting 1. Mix - Greatest Hits... 0 of 4 tracks"
   ],
   [
    "api.music",
@@ -7005,6 +8929,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 1 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -7014,6 +8942,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 1. Mix - Greatest Hits... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -7055,7 +8987,7 @@
   ],
   [
    "progress",
-   "Exporting 2. Mix - Deep Cuts..."
+   "Exporting 2. Mix - Deep Cuts... 2 of 4 tracks"
   ],
   [
    "api.music",
@@ -7069,6 +9001,10 @@
    null
   ],
   [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 3 of 4 tracks"
+  ],
+  [
    "api.music",
    "GET",
    "/v1/catalog/us/search",
@@ -7078,6 +9014,10 @@
     "limit": 20
    },
    null
+  ],
+  [
+   "progress",
+   "Exporting 2. Mix - Deep Cuts... 4 of 4 tracks"
   ],
   [
    "api.music",

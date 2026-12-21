@@ -18,6 +18,7 @@
  *   postFails       { '<nth playlist POST, 1-based>': { status, message } }: that creation rejects
  *   postAlwaysFails { status, message }: every playlist creation rejects
  *   folderPostFails true: creating a folder rejects
+ *   delayMs         each catalog call answers after this many ms (F137: to see the export move)
  *   storefront      the store of the account MusicKit says once authorized (default 'us') (F136)
  *   notSold         ['<id>']: song ids the store of the account does not sell (F136); every other id asked by `songs?ids=` is sold
  *   isrcCatalog     { '<isrc>': '<id>' }: the song of the account's store that `songs?filter[isrc]=` finds (F136)
@@ -47,6 +48,7 @@ export function installMusicKitRecorder(win, calls, behavior = {}) {
                 const method = options?.fetchOptions?.method || 'GET'
                 const body = options?.fetchOptions?.body ? JSON.parse(options.fetchOptions.body) : undefined
                 note('api.music', method, path, params === undefined ? null : params, body === undefined ? null : body)
+                if (b.delayMs && /\/v1\/catalog\//.test(path)) await new Promise(done => setTimeout(done, b.delayMs))
                 if (path === '/v1/me/library/playlist-folders' && method === 'GET') {
                     if (b.folderListFails) throw rejection(500, 'Folders unavailable')
                     const all = b.folders || []

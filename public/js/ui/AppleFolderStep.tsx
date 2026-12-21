@@ -8,7 +8,7 @@
  * (models/appleFolderChoice.js). «New folder» is the first row; then the series' own folder, the folders used most recently (in any series)
  * and the rest of the library, with «No folder» last. The progress of the export is written on the «Export» button, which the step draws (the export tells it).
  */
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { Icon } from './Icon'
 import { t } from '../i18n/t.js'
 import { readChoice, saveChoice, findFolder, initialPick, folderForExport, readRecent, rememberRecent, orderFolders } from '../models/appleFolderChoice.js'
@@ -81,11 +81,22 @@ function RadioRow({ mode, value, label, note, checked, onPick, extra }: {
     )
 }
 
+/** F137: how far the export is, under the button, while it checks the tracks; nothing before the count starts. */
+function ExportBar({ share }: { share: number | null }) {
+    if (share === null) return null
+    const percent = Math.round(share * 100)
+    return (
+        <div className="h-1.5 w-full rounded-full bg-white/10 overflow-hidden -mt-2" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} data-apple-export-bar="true">
+            <div className="h-full bg-brand-orange transition-[width] duration-300" style={{ width: `${percent}%` }} />
+        </div>
+    )
+}
+
 export function AppleFolderStep({ seriesName, loadFolders, onExport, onBack, storage }: {
     seriesName: string
     loadFolders: () => Promise<Folder[]>
-    /** `report` is how the export writes its progress on the button (a text while it runs, null at the end). */
-    onExport: (folder: FolderChoice, report: (text: string | null) => void) => void
+    /** `report` is how the export writes its progress on the button (a text while it runs, null at the end; `share`, 0 to 1, how far it is, F137). */
+    onExport: (folder: FolderChoice, report: (text: string | null, share?: number) => void) => void
     onBack: () => void
     storage?: Storage
 }) {
@@ -98,6 +109,8 @@ export function AppleFolderStep({ seriesName, loadFolders, onExport, onBack, sto
     const [typedByHand, setTypedByHand] = useState(false)
     const [alert, setAlert] = useState('')
     const [progress, setProgress] = useState<string | null>(null)
+    const [share, setShare] = useState<number | null>(null)
+    const report = useCallback((text: string | null, part?: number) => { setProgress(text); setShare(text === null || part === undefined ? null : part) }, [])
     const touched = useRef(false)
     const typedField = useRef<HTMLInputElement>(null)
     const list = useRef<HTMLDivElement>(null)
@@ -159,7 +172,7 @@ export function AppleFolderStep({ seriesName, loadFolders, onExport, onBack, sto
         const choice: FolderChoice = { ...(folder.noFolder ? { noFolder: true } : { folderName: folder.folderName }), ...(known ? { folderId: known.id } : {}) }
         saveChoice(seriesName, folder.noFolder ? { none: true } : { name: folder.folderName ?? '' }, storage)
         if (!folder.noFolder) rememberRecent(folder.folderName, storage)
-        onExport(choice, setProgress)
+        onExport(choice, report)
     }
 
     const statusKey = STATUS_KEY[status]
@@ -200,6 +213,7 @@ export function AppleFolderStep({ seriesName, loadFolders, onExport, onBack, sto
             <button type="button" className="btn btn-primary w-full justify-center" data-apple-export="true" disabled={progress !== null} onClick={exportNow}>
                 {progress === null ? t('exportWindow.step.export') : <><Icon name="Apple" className="w-5 h-5" />{` ${progress}`}</>}
             </button>
+            <ExportBar share={share} />
             <button type="button" className="btn btn-ghost w-full justify-center" data-folder-back="true" onClick={onBack}>{t('exportWindow.step.back')}</button>
         </div>
     )

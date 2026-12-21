@@ -9,6 +9,13 @@
 
 
 
+## [2026-12-21 10:47] decision — F137: a exportação para o Apple Music mostra quanto já andou
+Branch: claude/project-thread-9dl6me
+
+- MJRP (10:42), depois de testar a F136 no Apple Music BR («funcionou!!»): «falta um indicador de progresso, pq demora um pouco». Via rápida, UAT-365.
+- Feito: `exportPlaylists` conta as faixas da exportação inteira (`done`/`total` no passo `exporting`), `appleProgressText` com «N de M faixas», `appleProgressShare`, barra `ExportBar` no `AppleFolderStep`. Golden do MusicKit regravado (só linhas de `progress`).
+- [revisável] decidido pelo agente: o ícone do botão segue o da Apple (sem spinner), para não mudar o passo fora do que foi pedido; a barra é o indicador.
+
 ## [2026-12-21 10:20] decision — F136: a busca e a exportação na mesma região, a da conta
 Branch: claude/project-thread-9dl6me
 
