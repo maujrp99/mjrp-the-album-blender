@@ -1,0 +1,25 @@
+{
+ "scenario": "region",
+ "musicKit": [
+  "fetch",
+  "MusicKit.configure",
+  "MusicKit.getInstance",
+  "authorize",
+  "GET /v1/me/library/playlist-folders",
+  "GET /v1/me/library/playlist-folders",
+  "POST /v1/me/library/playlist-folders",
+  "GET /catalog/songs",
+  "GET /catalog/songs",
+  "GET /catalog/songs",
+  "GET /catalog/search",
+  "GET /catalog/search",
+  "POST /v1/me/library/playlists"
+ ],
+ "aborted": [
+  "https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&display=swap",
+  "https://firestore.googleapis.com/google.firestore.v1.Firestore/Listen/channel?VE",
+  "https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=AIzaSyA8x-II628CK3",
+  "https://www.google.com/images/cleardot.gif?zx=qus0crq2c4im",
+  "https://www.google.com/images/cleardot.gif?zx=4ndrgrwt3t5e"
+ ]
+}

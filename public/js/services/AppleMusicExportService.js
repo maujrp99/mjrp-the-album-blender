@@ -11,6 +11,10 @@
  *   empty       not created: Apple Music answered every search of its tracks and had none of them
  *   notFound    the tracks left out because the catalogue has none ("Artist - Title"). A track is here ONLY when
  *               Apple Music answered and had none (F98, UAT-307)
+ *   unavailable the tracks the series knows by an id of ANOTHER store, whose recording the person's store does not sell
+ *               (F136): the album was found in the US store, the account is Brazilian, and the same ISRC is not there either
+ *   replaced    how many tracks went in as the same recording of the person's store, in place of the id the series keeps (F136)
+ *   region      the store the export used: the one of the person's account (F136)
  *   unchecked   how many tracks could not be checked: their search failed (network, 5xx, timeout). Never "not found" (F98)
  *   uncheckedTracks  those tracks ("Artist - Title")
  *   notCreated  what was left to do when the export stopped, and what had no track that could be checked
@@ -36,6 +40,7 @@ import { exportLedger } from './export/exportLedger.js'
 import { exportOutcome, exportReason } from '../models/exportOutcome.js'
 import { AppleMusicAuthorizationError, isRefusal } from './musickit/musicKitErrors.js'
 import { track } from './usage/track.js'
+import { titleWithoutEditionNotes } from '../models/askedAlbum.js'
 
 /** Between two creations, as the export always did. */
 const BETWEEN_PLAYLISTS_MS = 500
@@ -74,12 +79,29 @@ function planOf(playlists, { seriesName, batchName, positions = [], folderName =
     return { folderName, folderId, noFolder, targets }
 }
 
+/**
+ * Where one track is counted in the report (F98, F136): replaced by the same recording of the store, not checked, unavailable in
+ * the region (it came with an id of another store), or not found. A track sent with the id it carried is counted nowhere.
+ */
+function countOf(report, track, found) {
+    if (found.id) {
+        if (found.carried && !found.kept) report.replaced++
+        return
+    }
+    if (found.unchecked) {
+        report.unchecked++
+        report.uncheckedTracks.push(nameOf(track))
+        return
+    }
+    (found.carried ? report.unavailable : report.notFound).push(nameOf(track))
+}
+
 /** The report of an export that has not begun. */
 function emptyReport({ folderName, noFolder }) {
     return {
         folder: noFolder ? { name: null, created: false, none: true } : { name: folderName, created: false },
-        created: [], failed: [], empty: [], notFound: [], notCreated: [],
-        unchecked: 0, uncheckedTracks: [],
+        created: [], failed: [], empty: [], notFound: [], unavailable: [], notCreated: [],
+        unchecked: 0, uncheckedTracks: [], replaced: 0, region: null,
         failure: null
     }
 }
@@ -131,6 +153,7 @@ export class AppleMusicExportService {
             return measured(report, playlists)
         }
         report.folder.created = !!folderId
+        report.region = typeof musicKit.getStorefront === 'function' ? musicKit.getStorefront() : null
 
         for (const [index, target] of targets.entries()) {
             onProgress({ step: 'exporting', name: target.name })
@@ -194,20 +217,68 @@ export class AppleMusicExportService {
     }
 
     /**
-     * The catalog id of each track: the one it carries, or the one a search finds. A track the catalogue does not have goes
-     * to `notFound`; one whose search failed, to the unchecked - they are counted apart (F98).
+     * The catalog id of each track IN THE PERSON'S STORE (F136): what is searched and what is exported come from the same
+     * store. The id a track carries is used when that store sells it; one of another store is replaced by the same recording
+     * (its ISRC) of the person's store, or, failing that, by a search; none of them: `unavailable`. A track with no id is
+     * searched. A track the catalogue does not have goes to `notFound`; one whose search failed, to the unchecked (F98).
      */
     static async _catalogIdsOf(tracks, report, musicKit) {
+        const sold = await this._soldOf(tracks, musicKit)
         const ids = []
         for (const track of tracks) {
-            const found = isCatalogId(track.appleMusicId) ? { id: String(track.appleMusicId) } : await this._searchId(track, musicKit)
+            const found = await this._idInStore(track, sold, musicKit)
             if (found.id) ids.push(found.id)
-            else if (found.unchecked) {
-                report.unchecked++
-                report.uncheckedTracks.push(nameOf(track))
-            } else report.notFound.push(nameOf(track))
+            countOf(report, track, found)
         }
         return ids
+    }
+
+    /**
+     * One track's id in the person's store: the one it carries when the store sells it (or could not be asked), else the same
+     * recording or a search. `carried`: the track came with an id of the catalog.
+     * @returns {Promise<{ id: string|null, carried: boolean, kept?: true, unchecked?: true }>}
+     */
+    static async _idInStore(track, sold, musicKit) {
+        const carried = isCatalogId(track.appleMusicId) ? String(track.appleMusicId) : null
+        if (carried && (!sold || sold.has(carried))) return { id: carried, carried: true, kept: true }
+        const found = carried ? await this._sameRecording(track, musicKit) : await this._searchId(track, musicKit)
+        return { ...found, carried: Boolean(carried) }
+    }
+
+    /**
+     * Which of the ids the tracks carry the person's store sells; null when it could not be asked (an old double, a failed
+     * check): then the ids are used as they are, as before F136.
+     * @throws when Apple Music refuses the person
+     */
+    static async _soldOf(tracks, musicKit) {
+        if (typeof musicKit.availableSongs !== 'function') return null
+        const carried = tracks.map(track => track.appleMusicId).filter(isCatalogId).map(String)
+        if (carried.length === 0) return new Set()
+        try {
+            return await musicKit.availableSongs(carried)
+        } catch (error) {
+            if (isRefusal(error)) throw error
+            console.warn('[AppleMusicExport] could not check the store of the tracks:', error?.message)
+            return null
+        }
+    }
+
+    /**
+     * A track whose id the person's store does not sell: the same recording there (its ISRC), else a search by name.
+     * @returns {Promise<{ id: string|null, unchecked?: true }>}
+     * @throws when Apple Music refuses the person
+     */
+    static async _sameRecording(track, musicKit) {
+        if (typeof musicKit.sameRecordingInStore === 'function') {
+            try {
+                const same = await musicKit.sameRecordingInStore({ appleMusicId: track.appleMusicId, isrc: track.isrc || null })
+                if (same?.id) return { id: String(same.id) }
+            } catch (error) {
+                if (isRefusal(error)) throw error
+                console.warn('[AppleMusicExport] ISRC lookup failed:', track.title, error?.message)
+            }
+        }
+        return this._searchId(track, musicKit)
     }
 
     /**
@@ -219,7 +290,9 @@ export class AppleMusicExportService {
     static async _searchId(track, musicKit) {
         const isLiveAlbum = track.album?.toLowerCase().includes('live') || false
         try {
-            const found = await musicKit.findTrackFromAlbum(track.title, track.artist, track.album || '', isLiveAlbum)
+            // the album without its edition notes: «Lovehunter», not «Lovehunter (Bonus Track Version)», which another store may not have (F136)
+            const album = track.album ? titleWithoutEditionNotes(track.album) : ''
+            const found = await musicKit.findTrackFromAlbum(track.title, track.artist, album, isLiveAlbum)
             return { id: found?.id ? String(found.id) : null }
         } catch (error) {
             if (isRefusal(error)) throw error

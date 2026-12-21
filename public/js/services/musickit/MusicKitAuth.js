@@ -25,22 +25,23 @@ export class MusicKitAuth {
     }
 
     /**
-     * Get user's storefront (region) for catalog searches
-     * Uses browser locale as fallback when not authorized
+     * The storefront (region) every catalog call uses (F136): the one of the person's Apple Music account once they
+     * authorized, on this visit or an earlier one, so what is searched and what is exported come from the same store.
+     * Before that, the browser's language says the region (a guess: «en-US» on a Mac in Brazil reads the US store).
+     * MusicKit says `storefrontId: 'us'` before any authorization, so it is read only once authorized.
      * @returns {string} Storefront code (e.g., 'us', 'br', 'gb')
      */
     getStorefront() {
-        if (this._storefront) {
-            return this._storefront;
-        }
-        // Try to get from MusicKit instance (authorized user)
-        if (this.music?.storefrontId) {
-            this._storefront = this.music.storefrontId;
-            console.log(`[MusicKit] Using authorized storefront: ${this._storefront}`);
-            return this._storefront;
-        }
-        // Fallback to browser locale
-        return this.getBrowserStorefront();
+        const account = this.getAccountStorefront();
+        if (account) return account;
+        return this._storefront || this.getBrowserStorefront();
+    }
+
+    /** The storefront of the authorized account; null when nobody authorized (F136). */
+    getAccountStorefront() {
+        const authorized = this.isAuthorized || Boolean(this.music?.isAuthorized);
+        const id = authorized ? this.music?.storefrontId : null;
+        return typeof id === 'string' && id ? id.toLowerCase() : null;
     }
 
     /**

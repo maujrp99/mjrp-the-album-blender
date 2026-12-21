@@ -19,6 +19,11 @@
  *   - what the person is told changed in 21: the report of the export is handed over (a new `report` line, which a window draws), and the
  *     row of notices became the one notice of an export nobody was there to read;
  *   - 6 scenarios are as they were (the folders read by the step, the file, nothing to export).
+ *
+ * F136 recorded it a third time, on purpose (the export uses only songs the store of the account sells). Of the 28 scenarios: the calls to
+ * MusicKit changed in ONE, «a playlist with 300 tracks that carry their Apple Music id», which now asks the store first whether it sells
+ * those ids (one GET /v1/catalog/us/songs?ids=…, all sold); what the person is told changed in 20 only by three new fields of the report
+ * (`unavailable: []`, `replaced: 0`, `region`).
  */
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 import fs from 'node:fs'

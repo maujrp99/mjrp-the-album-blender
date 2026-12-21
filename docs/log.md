@@ -9,6 +9,13 @@
 
 
 
+## [2026-12-21 10:20] decision — F136: a busca e a exportação na mesma região, a da conta
+Branch: claude/project-thread-9dl6me
+
+- MJRP (09:46): «precisa usar a regiao da conta, a do browser poderia ser um fallback ... a entrada tem que ser igual da saida»; (09:47) «vamos de A+B+C». Via rápida, UAT-364.
+- Feito: `MusicKitAuth.getStorefront` (conta quando autorizado), `MusicKitCatalog.availableSongs` / `sameRecordingInStore`, `AppleMusicExportService._catalogIdsOf` (só ids vendidos; troca por ISRC ou busca sem edição; `unavailable`, `replaced`, `region` no relatório), `SpotifyService.searchTrack` (ISRC, álbum sem edição, sem álbum; `market=from_token`), `ui/AppleExportReport.tsx`. Golden do MusicKit regravado (1 cenário com uma chamada nova; 20 só com campos novos no relatório).
+- [revisável] decidido pelo agente: o «C» é conferir ANTES de criar (pela loja), não contar depois (a lista da biblioteca demora); o id do Spotify já guardado vai como está; se a conferência da loja falha, os ids seguem como antes.
+
 ## [2026-12-21 09:35] decision — F135: a playlist salva diz o álbum e o ano de cada faixa
 Branch: claude/project-thread-9dl6me
 

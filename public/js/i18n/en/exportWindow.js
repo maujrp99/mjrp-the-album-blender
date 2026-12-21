@@ -112,6 +112,11 @@ export const exportWindow = {
     'appleReport.uncheckedCount.one': '{count} track could not be checked',
     'appleReport.uncheckedCount.other': '{count} tracks could not be checked',
     'appleReport.uncheckedMore': '...and {count} more',
+    'appleReport.unavailable.one': '{count} track unavailable in your region',
+    'appleReport.unavailable.other': '{count} tracks unavailable in your region',
+    'appleReport.unavailableMore': '...and {count} more',
+    'appleReport.replaced.one': '{count} track went in as the edition of your region',
+    'appleReport.replaced.other': '{count} tracks went in as the edition of your region',
     'appleReport.retry': 'Try again',
     'appleReport.retryNote': 'What was already created is not created again.',
     'appleReport.close': 'Close'
