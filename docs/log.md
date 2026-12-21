@@ -9471,3 +9471,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-21 10:26] decision — dispensa 64d530a2c7ae do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge da exportação na região da conta (F136, ramo do PR 27) na main. MJRP: «ok»».
+
+## [2026-12-21 10:57] decision — dispensa da6bdc7495eb do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 28 (o progresso da exportação para o Apple Music) na main. MJRP: «ok»».
