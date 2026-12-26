@@ -1,5 +1,5 @@
 # Tasks — Feature F111 · Plan: [[plan]]
-**Approved**: pendente
+**Approved**: MJRP, 2026-12-19 22:12; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Pre-Implementation
 - [x] TASK-00 protótipo da tela (filtro, vista agrupada, cabeçalho da seção com «Create a series», seção da janela) para o MJRP escolher, antes do código da tela · implements:: REQ-04, REQ-05, REQ-06, REQ-07 · decidido:: o MJRP julga no navegador (2026-12-19 22:12); a tela segue o protótipo da F114

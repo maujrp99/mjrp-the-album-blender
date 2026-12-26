@@ -1,5 +1,5 @@
 # Tasks — Feature F128 · Plan: [[plan]]
-**Approved**: pendente — via rápida, o MJRP julga a tela.
+**Approved**: via rápida; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Pre-Implementation
 - [x] TASK-00 o comparador (Hoje, Consolidar, Elevar, Transformar); o MJRP escolheu «Transformar» (08:50) · implements:: REQ-01, REQ-02, REQ-03
@@ -16,7 +16,7 @@
 ## Verification
 - [x] TASK-05 a suíte inteira (7.064 passando), `tsc` e `eslint` sem erro · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06
 - [x] TASK-06 Chromium no site construído, 1280 e 390 (`reports/evidence/F128/wall-run.txt`, 10 de 10) · implements:: REQ-01, REQ-03, REQ-04
-- [ ] TASK-07 o juiz da via rápida: o MJRP abre o Acervo no iPhone · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06 · waiting:: human — Human track · action:: o MJRP olha no iPhone e dá o OK; o merge pede o Touch ID dele
+- [x] TASK-07 o juiz da via rápida: o MJRP abre o Acervo no iPhone · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06 · fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main
 
 - [x] TASK-10 a correção: suíte inteira 7.182 passando, `tsc` e `eslint` sem erro; Chromium 11 de 11 (`reports/evidence/F128/wall-run.txt`) · implements:: REQ-07
 - [x] TASK-12 REQ-08: testes da parede (16) e Chromium 13 de 13 · implements:: REQ-08

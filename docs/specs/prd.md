@@ -189,7 +189,7 @@ serves:: [[ROADMAP#^OUT-01]] ^EP-04
 ![[S-72-export-a-playlist-from-the-saved-playlists-screen]]
 ![[S-79-know-why-the-spotify-export-failed]]
 ![[S-80-know-why-the-apple-music-export-failed]]
-![[S-89-new-folder-first-and-recent-folders-in-apple-export]]
+![[S-89-new-folder-first-and-recent-folders-in-apple]]
 
 
 
@@ -229,7 +229,7 @@ serves:: [[ROADMAP#^OUT-03]] ^EP-07
 ![[S-93-manage-the-genre-map-from-the-admin]]
 ![[S-96-download-my-inventory-as-a-spreadsheet]]
 ![[S-97-see-my-collection-first-on-the-phone]]
-![[S-99-see-my-collection-first-on-the-computer]]
+![[S-100-see-my-collection-first-on-the-computer]]
 
 
 

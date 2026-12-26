@@ -38,3 +38,14 @@ Via rápida: só o app muda. Uma regra pura nova lê os nomes que a F111 já gua
 ## Documents Consulted
 - `docs/specs/features/F111-group-the-inventory-by-genre/` (os campos de gênero e a vista agrupada)
 - O mapa do MJRP de 2026-12-20 01:02, nesta thread do projeto
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado.
+- `docs/specs/arch.md`: atualizado.
+- `docs/specs/data-model.md`: sem mudança.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.

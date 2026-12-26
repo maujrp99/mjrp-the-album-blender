@@ -14,5 +14,16 @@ Nenhuma.
 ## Documents Consulted
 `docs/specs/behavior.md` (`^blend-rank-seasonings`); specs da F117 e F118.
 
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado (em 2026-12-26).
+- `docs/specs/arch.md`: sem mudança.
+- `docs/specs/data-model.md`: sem mudança.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
+
 ## Risks & Considerations
 - Corpus de ouro e provas de paridade: só mudam se algum caso usa bloco > 1; a suíte diz.

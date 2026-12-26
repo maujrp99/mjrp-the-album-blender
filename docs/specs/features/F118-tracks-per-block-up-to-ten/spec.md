@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: fast
 complexity: 1
 criticality: 1
@@ -31,8 +31,10 @@ A F117 ofereceu de 1 até o Top. Num Top grande a lista de botões enche a tela 
 - Mudar o algoritmo dos blocos (F117).
 
 ## Requirements
-- [REQ-01] Os botões de «Faixas por bloco» vão de 1 até o menor entre o Top e 10 · fixes S-91 · verified_by:: `test/models/recipeIngredients.test.js`, `test/ui/recipe/RankSeasonings.test.tsx`
-- [REQ-02] Um tamanho de bloco pedido acima de 10 vale 10, no motor e na frase das rodadas · fixes S-91 · verified_by:: `test/models/rankRounds.test.js`
+- [REQ-01] Os botões de «Faixas por bloco» vão de 1 até o menor entre o Top e 10 · fixes S-91
+  verified_by:: `test/models/recipeIngredients.test.js`, `test/ui/recipe/RankSeasonings.test.tsx`
+- [REQ-02] Um tamanho de bloco pedido acima de 10 vale 10, no motor e na frase das rodadas · fixes S-91
+  verified_by:: `test/models/rankRounds.test.js`
 
 ## Open Questions
 - Nenhuma. Decidido pelo agente, revisável: um valor gravado acima de 10 vira 10 (e não 1), o mais perto do que a pessoa pediu.

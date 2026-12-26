@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: fast
 complexity: 2
 criticality: 1
@@ -16,6 +16,9 @@ planned_for: "[[ROADMAP#^REL-40]]"
 **Por quê:** Em produção, ele viu os álbuns dos artistas da planilha em gêneros estranhos, muitos erros no Trance (Ferry Corsten em Electro, porque o subgênero mais fino de qualquer nome vencia a ordem dos nomes) e o *When the Pawn...* da Fiona Apple em Soft Rock (é o que o Discogs diz; a Wikipedia diz Alternative pop).
 
 **Como saber que funcionou:** Ele relê os gêneros e acha o Ferry Corsten no Trance, a Fiona Apple em Pop, e cada artista da planilha onde ele o pôs.
+
+## Problem Statement
+O subgênero mais fino de qualquer nome lido vencia a ordem dos nomes, e o Discogs era a primeira fonte. Discos de artistas da planilha caíam em gêneros errados: Ferry Corsten em Electro, *When the Pawn...* em Soft Rock.
 
 ## Requirements
 - [REQ-01] Um artista que a planilha dá como exemplo cai num dos lugares que ela lhe dá: o primeiro cujo subgênero ou família um nome do disco nomeia, senão o primeiro sem época, senão o primeiro com época; vale para Rock, Eletrônica, Hip Hop e Brasil. Artistas comparados sem acento e sem pontuação. · fixes S-92

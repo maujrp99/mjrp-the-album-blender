@@ -3,10 +3,11 @@ id: S-93
 aliases: [S-93]
 type: requirement
 format: story
-status: In progress
+status: Done
 epic: "[[prd#^EP-07]]"
 planned_for: "[[ROADMAP#^REL-40]]"
 points_to: ["[[behavior#^inventory-genre-map-admin]]"]
+delivered_by: ["e4f0a3c6", "be73375b"]
 ---
 # S-93 · Como dono do The Album Blender, quero gerir no Painel o mapa de gêneros do Acervo (gêneros, famílias, subgêneros, nomes das fontes e artistas) e publicá-lo, para que o Acervo agrupe os álbuns como eu decidir, sem esperar uma versão nova do código.
 

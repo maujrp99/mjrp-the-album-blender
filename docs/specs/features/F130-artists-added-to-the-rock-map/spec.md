@@ -17,6 +17,9 @@ planned_for: "[[ROADMAP#^REL-40]]"
 
 **Como saber que funcionou:** no Acervo por gênero, cada disco desses artistas fica num dos lugares dos prints, o que o primeiro nome da Wikipedia nomeia, senão o lugar principal.
 
+## Problem Statement
+Dire Straits, The Black Keys, The Black Crowes, Grateful Dead e Uriah Heep não estavam na planilha, e New Order e Depeche Mode só tinham lugar na Eletrônica: os discos deles caíam fora do lugar que o MJRP quer.
+
 ## Requirements
 - [REQ-01] Dire Straits é artista de exemplo de Folk Rock / Roots Rock (principal) e Pop Rock, e não de Heartland nem de Arena Rock. · fixes S-92
   verified_by:: `test/models/genreArtistsOfTheMap.test.js`
@@ -24,6 +27,18 @@ planned_for: "[[ROADMAP#^REL-40]]"
   verified_by:: `test/models/genreArtistsOfTheMap.test.js`
 - [REQ-03] The Black Keys (Blues Rock, Garage Rock / Proto-Punk, Indie Rock com marca de fase), The Black Crowes (Blues Rock, Southern Rock, Roots Rock com marca), Grateful Dead (Roots Rock, Country Rock, Psychedelic Rock) e Uriah Heep (Hard Rock principal, Progressive Rock com marca). · fixes S-92
   verified_by:: `test/models/genreArtistsOfTheMap.test.js`
+
+## Observable States
+- `behavior#^inventory-by-genre`: a mesma tela; muda só o lugar dos discos desses artistas.
+
+## Success Criteria
+- Cada disco dos sete artistas cai num dos lugares dos prints de 2026-12-20.
+
+## Out of Scope
+- Mudar a tela do Acervo ou a do Painel; reler os discos.
+
+## Open Questions
+- Nenhuma.
 
 ## Decisões do agente (revisáveis)
 - «Com pé em» e «secundário» viram marca de fase: o lugar só ganha quando o disco o nomeia.

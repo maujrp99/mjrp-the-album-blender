@@ -50,6 +50,7 @@ Os nomes da coluna *Stack layer* são as camadas de `docs/specs/tech-stack.md`.
 | Fachada de ranking (`server/lib/fetchRanking.js`, `lib/ranking.js`) | esconde raspagem + IA + fallbacks; consolida por Borda Count | Back |
 | Raspador (`server/lib/scrapers/besteveralbums.js`) | lê as notas de faixa do BestEverAlbums | Back |
 | Fonte de valor (`server/lib/valueSources/`: `discogsSource`, `discogsParse`, `valueSwitch`; `lib/services/valueService.js`, `exchangeRates.js`; `routes/values.js`) | o preço que o Discogs sugere para a edição em CD mais comum de um álbum, atrás de um interruptor, e o câmbio do dia (F75): `POST /api/album-value`, `GET /api/value-sources`, `GET /api/exchange-rates` | Integrações externas |
+| Gênero de um álbum (`server/lib/services/genreService.js`, `lib/wikipedia/wikipediaGenres.js`; `routes/values.js`) | os gêneros de um álbum, da Wikipedia, depois do Discogs, depois do Apple Music (F111, F124): `POST /api/album-genres`. Ver «O gênero no inventário» | Integrações externas |
 | Tradução do Painel (`server/lib/translation/claudeTranslator.js`, `lib/services/translateService.js`, `lib/auth/requireCmsAdmin.js`; `routes/admin.js`) | traduz um texto do site para o outro idioma (português do Brasil ↔ inglês) pela API da Claude, só para o administrador do CMS (F82, REQ-13): `POST /api/admin/translate` | Integrações externas |
 | Rascunho de fonte de ranking com IA (`server/lib/rankingSourceDraft/claudeSourceDrafter.js`, `lib/services/rankingSourceDraftService.js`, `lib/claude/claudeMessages.js`; `routes/admin.js`) | a IA propõe uma fonte de ranking como dados na linguagem fechada `lang: 1`, por saída estruturada; o validador único (`shared/content/rankingSource.js`) julga no servidor; devolve a definição válida com a explicação, ou a recusa com os motivos; não grava nada; só para o administrador, com limite próprio (F99, REQ-03): `POST /api/admin/ranking-sources/draft` (contrato em `docs/specs/features/F99-own-ranking-source-made-by-chatting-with-ai/plan.md` § A rota de rascunho) | Integrações externas |
 | Fontes de ranking próprias no site e no Painel (`shared/content/rankingSource.js`, `rankingSources.js`; `public/js/ranking/DeclarativeRankingStrategy.js`, `trackSignals.js`; `models/ownSources.js`, `services/content/ownSources.js`; `screens/admin/SourceScreen.tsx`, `useSources.ts`, `sourceDraft.ts`, `sourceModel.ts`; `shared/data/PublishedSourcesRepository.js`) | uma fonte de ranking é dado numa linguagem fechada, lida por um intérprete só e conferida por um validador só; o Painel conversa com a rota de rascunho, mostra a prévia e salva em `published/sources`; o site lê as fontes só quando uma receita usa uma, e a geração recusa a que não está disponível (F99, ADR-0025) | Integrações externas |
@@ -1275,6 +1276,28 @@ serviço / controlador (depois da ação dar certo)
 **O «Sign in» da página.** Leva a `/start?signin` (era `/home?signin`; `/home` agora é a página de entrada, F85); o `app.js` chama `openSignInWhenAsked` (`utils/signInFromLink.js`), que tira o `signin` do endereço e abre a janela de entrar para quem não entrou com conta.
 
 **O que este desenho não resolve.** Quem entrou com conta precisa de um clique em «Open the app» para chegar a `/start` (a escolha do MJRP). Se uma versão maior do Firebase JS SDK mudar o formato do registro no IndexedDB, `hasAccount` falha aberta (responde falso). Os testes de arquitetura que leem `public/index.html` continuam lendo o app.
+
+## O gênero no inventário: a leitura, o mapa e a classificação (F111, F119, F120, F124)
+
+**Três partes separadas.** O servidor **lê** os nomes que as fontes dão a um álbum; o item do inventário os **guarda** como vieram; a tela **classifica**, com o mapa em uso. Por isso uma mudança no mapa muda o Acervo inteiro sem reler nenhum disco.
+
+**A leitura.** `POST /api/album-genres` (`genreService.js`), com a mesma porta e o mesmo limite do valor (`guards.value`), responde na ordem:
+
+1. **Wikipedia em inglês** (`lib/wikipedia/wikipediaGenres.js`): uma busca e até três páginas; vale só a página com «Infobox album» que a regra de identidade (`shared/albumIdentity.js`) aceita; os gêneros são os do campo «Genre». Sem chave. Um pedido por vez, 200 ms entre dois, prazo de 8 s.
+2. **Discogs**, quando a Wikipedia não tem o álbum ou não respondeu: gêneros e estilos, pela fila e pelo interruptor do valor (F75).
+3. **Apple Music**, quando o Discogs não acha, está desligado ou falha: um gênero largo, sem «Music».
+
+A resposta diz de onde veio e o que cada fonte respondeu; a falha da Wikipedia nunca vira falha da resposta. O servidor não guarda nada. No app, `controllers/InventoryGenres.js` pede um álbum por vez.
+
+**O mapa.** O do código é `shared/content/genreMap.js`, feito da planilha do MJRP. O dono publica outro em `published/genres`, pela seção «Gêneros» do Painel, no molde das receitas (um documento, um validador, uma transação guardada por `rev`). O publicado **substitui** o do código; o que o código ganha depois entra pelo «Trazer para o mapa». Os formatos estão no `data-model.md`.
+
+**A classificação.** `models/genreFamilies.js`, pura: o que a pessoa escreveu vale primeiro; depois o lugar do artista no mapa; depois o primeiro nome lido que o mapa conhece, e os seguintes só refinam. Cada álbum cai num gênero, uma família e um subgênero só.
+
+**O que este desenho não resolve.** O artista do mapa vence sempre, mesmo num disco de outro gênero (backlog da F124). O comportamento da Wikipedia com o ritmo do servidor de produção não foi medido.
+
+## A região do catálogo da Apple: a da conta (F136)
+
+Uma pergunta só diz a loja: `MusicKitAuth.getStorefront()`, a da conta depois da autorização e a do navegador antes dela. A busca e a exportação a usam, para que o álbum que entra seja o que sai. Antes de criar a playlist, `AppleMusicExportService` confere na loja da conta quais ids ela vende (`MusicKitCatalog.availableSongs`); o que não vende é trocado pela mesma gravação, por ISRC ou por busca (`sameRecordingInStore`), ou vai ao relatório como indisponível. Se a conferência falha, os ids seguem como antes. No Spotify, a busca da faixa usa o mercado da conta (`market=from_token`).
 
 ## As receitas da mistura: o catálogo e o motor único (F92; ADR-0024)
 

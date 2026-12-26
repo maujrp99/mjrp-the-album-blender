@@ -1,5 +1,5 @@
 # Tasks — Feature F133 · Plan: [[plan]]
-**Approved**: pendente — via rápida, o MJRP julga a tela.
+**Approved**: via rápida; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Pre-Implementation
 - [x] TASK-00 o comparador (Hoje, Consolidar, Elevar, Transformar); o MJRP escolheu «Elevar» (10:51) · implements:: REQ-01, REQ-02, REQ-03
@@ -14,9 +14,9 @@
 ## Verification
 - [x] TASK-03 a suíte inteira, `tsc` e `eslint` sem erro · implements:: REQ-01, REQ-02, REQ-03
 - [x] TASK-04 Chromium no site construído a 1280 × 800 (`reports/evidence/F133/side-run.txt`) · implements:: REQ-01, REQ-03
-- [ ] TASK-05 o juiz da via rápida: o MJRP abre o Acervo no computador · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06 · waiting:: human — Human track · action:: o MJRP olha no computador e dá o OK; o merge pede o Touch ID dele
+- [x] TASK-05 o juiz da via rápida: o MJRP abre o Acervo no computador · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05, REQ-06 · fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main
 
 - [x] TASK-10 Chromium a 1280 × 800: ícones, balão, subgêneros, faixa da janela (`reports/evidence/F133/strip-run.txt`, 8/8) · implements:: REQ-04, REQ-05, REQ-06
 
 ## Documentation
-- [x] TASK-06 spec, plan e tasks; S-99; `docs/specs/behavior.md` (`^desktop-inventory-side-panel`) · implements:: REQ-01, REQ-02, REQ-03
+- [x] TASK-06 spec, plan e tasks; S-100; `docs/specs/behavior.md` (`^desktop-inventory-side-panel`) · implements:: REQ-01, REQ-02, REQ-03

@@ -1,6 +1,9 @@
 # Tasks — Feature F125 · Plan: [[plan]]
 **Approved**: MJRP, 2026-12-20 01:52 (via rápida)
 
+## Pre-Implementation
+- [x] TASK-00 o pedido do MJRP de 2026-12-20 01:52 · implements:: REQ-01, REQ-02
+
 ## Implementation
 - [x] TASK-01 o botão «Sincronizar gêneros» com o ícone · implements:: REQ-01
 - [x] TASK-02 ler os que esperam, senão reler os não escritos · implements:: REQ-02

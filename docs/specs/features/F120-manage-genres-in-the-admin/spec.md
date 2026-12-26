@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: fast
 complexity: 2
 criticality: 1
@@ -17,6 +17,9 @@ planned_for: "[[ROADMAP#^REL-40]]"
 
 **Como saber que funcionou:** Ele acrescenta um artista no Painel, publica, abre o Acervo e o álbum daquele artista está no subgênero novo.
 
+## Problem Statement
+O mapa que dá gênero, família e subgênero a cada álbum morava só no código (F119): acrescentar um artista ou trocar uma família pedia uma versão nova do site.
+
 ## Requirements
 - [REQ-01] A seção «Gêneros» no Painel edita gêneros, famílias, subgêneros, nomes das fontes e artistas, com acrescentar, remover e mudar a ordem · fixes S-93
   verified_by:: `test/screens/admin/GenresSection.test.tsx`
@@ -31,6 +34,19 @@ planned_for: "[[ROADMAP#^REL-40]]"
 - [REQ-05] O Painel diz o que o mapa do código tem e o mapa aberto não tem, e traz para o mapa com um botão (só acrescenta) · fixes S-93 (MJRP, 2026-12-20 11:37 e 11:39: os artistas da F130 e da planilha devem aparecer no Painel)
   verified_by:: `test/shared/content/genres.test.js`
   verified_by:: `test/screens/admin/GenresSection.test.tsx`
+
+## Observable States
+- `behavior#^inventory-genre-map-admin`: a seção «Gêneros», «Publicar» com o mapa certo e com erro, o conflito com outra publicação, «Trazer para o mapa».
+
+## Success Criteria
+- Um artista acrescentado no Painel e publicado muda o lugar dos álbuns dele no Acervo na visita seguinte.
+- Um mapa fora da forma não é gravado, e o Painel diz onde está o erro.
+
+## Out of Scope
+- Importar a planilha direto no Painel; o conteúdo do mapa (F119, F124, F130).
+
+## Open Questions
+- Nenhuma. A regra `validGenres` foi publicada, e o MJRP publicou o mapa (rev 2) em 2026-12-20 às 11:35.
 
 ## Decisões do agente [revisável]
 - Nomes e artistas um por linha (há nomes com vírgula: «folk, world, & country», «Tyler, the Creator»).

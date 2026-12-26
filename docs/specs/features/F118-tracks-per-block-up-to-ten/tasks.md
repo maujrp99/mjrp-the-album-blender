@@ -9,7 +9,7 @@
 
 ## Verification
 - [x] TASK-02 testes de `rankRounds`, `recipeIngredients` e `RankSeasonings`; suíte inteira, `tsc`, `eslint` · implements:: REQ-01, REQ-02
-- [ ] TASK-03 o juiz da via rápida: o MJRP olha a tela · implements:: REQ-01 · waiting:: human — Human track · action:: o MJRP confere no Mac e dá o OK; o merge pede o Touch ID dele
+- [x] TASK-03 o juiz da via rápida: o MJRP olha a tela · implements:: REQ-01 · fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main
 
 ## Documentation
 - [x] TASK-04 spec, plan e tasks; S-91; `docs/specs/behavior.md` (`^blend-rank-seasonings`) · implements:: REQ-01, REQ-02

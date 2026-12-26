@@ -1,6 +1,6 @@
 # Plan — Feature F113 · Spec: [[spec]]
 
-**Approved**: pendente — via rápida, o MJRP julga a tela (PR 7).
+**Approved**: via rápida; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 Via rápida, mudança pequena, só na tela de séries de álbuns.
 
@@ -15,6 +15,17 @@ Nenhuma nova. Ícones que já existem (`ChevronDown`, `ChevronRight`, `UpChevron
 
 ## Documents Consulted
 `docs/specs/behavior.md` § Biblioteca de séries; `docs/specs/info-arch.md` § /albums; `docs/specs/constitution.md` (complexidade 10 por função: o estado foi para `useFolding`).
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado.
+- `docs/specs/arch.md`: sem mudança.
+- `docs/specs/data-model.md`: sem mudança.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
 
 ## Risks & Considerations
 - A prova de paridade com a tela antiga (`Albums.sameAsBefore`) mudaria em todo cenário: a diferença é decidida e posta numa forma canônica, com o resto comparado à letra.

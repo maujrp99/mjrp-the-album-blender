@@ -1,6 +1,13 @@
 # Plan — Feature F110 · Spec: [[spec]]
+**Approved**: not a gate (via rápida; o MJRP julga)
 
 Via rápida. O Inventário escolhe; o Criar nomeia e cria. Nada novo é gravado fora do que «Criar série» já grava.
+
+## Architecture Approach
+A tela do Inventário escolhe e a tela Criar cria. Entre as duas há só uma passagem em memória (`stores/seriesHandoff.js`), tomada uma vez; nenhuma camada nova, nenhum documento novo no Firestore.
+
+## Technical Design
+O toque num álbum com a escolha ligada põe o item na lista da escolha (`SeriesPick.tsx`), na ordem dos toques. «Montar série» converte cada item num álbum da doca com a consulta pronta (`models/inventorySeries.js`), deixa a lista na passagem e navega ao Criar, que a toma ao abrir (`StartController.ts`). Os arquivos estão na tabela abaixo.
 
 ## Onde cada coisa mora
 
@@ -22,6 +29,31 @@ Via rápida. O Inventário escolhe; o Criar nomeia e cria. Nada novo é gravado 
 - **No «⋯» do celular, «Montar série» vem em primeiro** e a ação antiga passou a se chamar «Trazer ao acervo os álbuns das séries» (pt), pedido do MJRP em 2026-12-19, testando a prévia: o nome antigo («Adicionar os álbuns das minhas séries») se confundia com o novo.
 - **No «⋯» do celular o botão liga na captura.** A folha fecha no mesmo toque; sem animação (movimento reduzido) ela some antes de o clique chegar ao botão, então o botão age na fase de captura e só liga (não alterna).
 - **As telas de antes não mudam.** `Inventory.sameAsBefore` tira só o que a F110 acrescentou (o botão e o grupo dele) e prova que o resto é a página de antes.
+
+## Dependencies
+Nenhuma nova. Usa a doca do Criar (F79) e o Inventário (F71, F76).
+
+## Documents Consulted
+- `docs/specs/behavior.md`: atualizado (`^inventory-build-series`).
+- `docs/specs/info-arch.md`: atualizado (`^live-inventory-build-series`).
+- `docs/specs/arch.md` e `docs/specs/data-model.md`: sem mudança (a série gravada tem o formato de sempre).
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
+
+## Risks & Considerations
+- A escolha vive só na visita: recarregar a página começa de novo (fora de escopo no spec).
+- Um item sem id do Apple Music é procurado por artista e título, e pode cair em outra edição.
+
+## Test plan
+| REQ | O que prova | Onde |
+|---|---|---|
+| REQ-01 | ligar a escolha, escolher, soltar, o lugar na série, a barra e «Cancelar», no computador e no celular | `test/screens/inventory/Inventory.buildSeries.test.js`, `reports/evidence/F110/build-series-run.txt` |
+| REQ-02 | os álbuns na doca, na ordem; uma série de um álbum só; a consulta com e sem id | `test/models/inventorySeries.test.js`, `test/screens/start/Start.fromInventory.test.js` |
 
 ## Como se prova
 - `test/models/inventorySeries.test.js`, `test/screens/inventory/Inventory.buildSeries.test.js` (computador e celular), `test/screens/start/Start.fromInventory.test.js`.

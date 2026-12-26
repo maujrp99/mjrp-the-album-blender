@@ -15,7 +15,7 @@
 ## Verification
 - [x] TASK-04 testes novos (`albumDiscs`, `catalogDiscs`, `SeriesService.splitByDisc`, `splitByDisc.test.tsx`); suíte inteira, `tsc`, `eslint` · implements:: REQ-01, REQ-02, REQ-03, REQ-04
 - [x] TASK-05 prova no Chromium do cartão com a tesoura e da janela · implements:: REQ-03
-- [ ] TASK-06 o juiz da via rápida: o MJRP divide o The Misfits Box Set na tela · implements:: REQ-03 · waiting:: human — Human track · action:: o MJRP confere e dá o OK; o merge pede o Touch ID dele
+- [x] TASK-06 o juiz da via rápida: o MJRP divide o The Misfits Box Set na tela · implements:: REQ-03 · fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main
 
 - [x] TASK-10 testes novos (`keptAlbumDiscs`, `Start.splitByDisc`, `replaceAlbum`); prova no Chromium do Criar em 1280 e 390 (`reports/evidence/F122/start/`, 12 de 12) · implements:: REQ-05, REQ-06
 

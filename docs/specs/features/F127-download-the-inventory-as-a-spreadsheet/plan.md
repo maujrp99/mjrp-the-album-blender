@@ -1,6 +1,6 @@
 # Plan — Feature F127 · Spec: [[spec]]
 
-**Approved**: pendente — via rápida, o MJRP julga a tela.
+**Approved**: via rápida; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Architecture Approach
 Uma regra pura monta a tabela (`models/inventoryExport.js`: as células com tipo, a ordem, o CSV); um escritor de .xlsx sem dependência (`utils/xlsxFile.js`: os XML do Office Open XML num zip guardado, com CRC-32); a ação da tela (`screens/inventory/inventoryActions.ts` `downloadInventory`) pede os dois por `import()` e entrega pelo `utils/downloadFile.js` de sempre. Os botões entram em `CollectionActions`, que o menu do computador e a folha do celular já desenham.
@@ -15,6 +15,17 @@ Nenhuma nova.
 
 ## Documents Consulted
 `docs/specs/behavior.md` § Inventário; `docs/specs/constitution.md` (complexidade 10 por função); `public/js/models/inventoryValue.js` (moeda e cotação).
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado (em 2026-12-26).
+- `docs/specs/arch.md`: sem mudança.
+- `docs/specs/data-model.md`: sem mudança.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
 
 ## Risks & Considerations
 - O peso da primeira carga: só os botões e as frases entram; a tabela e o escritor vêm por `import()` ao baixar.

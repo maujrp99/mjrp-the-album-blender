@@ -1,6 +1,6 @@
 # Plan — Feature F128 · Spec: [[spec]]
 
-**Approved**: pendente — via rápida, o MJRP julga a tela.
+**Approved**: via rápida; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Architecture Approach
 Só o ramo do celular de `screens/inventory/Inventory.tsx` muda. Peças novas em `phone/PhoneTop.tsx` (`PhoneHero`, `PhoneViews`, `PhoneValuePanel`) e `PhoneCover` em `phone/PhoneRow.tsx`, que substitui o cartão da galeria (`PhoneTile`). A vista «Valor» é um estado da tela (não é guardada); «Capas» e «Gêneros» usam a vista guardada de sempre (`mjrp_inventory_view_mode`). `models/inventoryViewMode.js` `viewForPhone` passa a dar a grade a quem nunca escolheu.
@@ -15,6 +15,17 @@ Nenhuma nova.
 
 ## Documents Consulted
 `docs/specs/behavior.md` § Inventário e celular; `docs/specs/constitution.md`; o comparador de 2026-12-20.
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado (em 2026-12-26).
+- `docs/specs/arch.md`: sem mudança.
+- `docs/specs/data-model.md`: sem mudança.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
 
 ## Risks & Considerations
 - Os testes de paridade com a tela antiga (F83): a galeria e «Sobre os valores» acima da lista sumiram; os cenários deles saem da comparação com a nota em `REPLACED_BY_F128`, e a parede tem o seu teste.
