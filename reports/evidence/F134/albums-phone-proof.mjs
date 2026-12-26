@@ -2,7 +2,7 @@
 // draws one box (the input has no box of its own inside it), the funnel draws its icon at full size, and the fold arrow of a series sits
 // on the line of its name. 390 and 1280.
 //   DIST=<built site> OUT=<folder> [ENGINES=chromium,webkit] [VIEW=grid|list] node reports/evidence/F134/albums-phone-proof.mjs
-// SAFETY: the network layer of reports/evidence/F130/blend-series-proof.mjs, unchanged; headless browsers only; the server closes at the end.
+// SAFETY: the network layer of reports/evidence/F132/blend-series-proof.mjs, unchanged; headless browsers only; the server closes at the end.
 import { chromium, webkit } from '@playwright/test'
 import http from 'node:http'
 import fs from 'node:fs'

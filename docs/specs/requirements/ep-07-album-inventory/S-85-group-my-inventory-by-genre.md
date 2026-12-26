@@ -3,7 +3,7 @@ id: S-85
 aliases: [S-85]
 type: requirement
 format: story
-status: In progress
+status: Done
 epic: "[[prd#^EP-07]]"
 planned_for: "[[ROADMAP#^REL-40]]"
 points_to: ["[[behavior#^inventory-by-genre]]"]

@@ -1,7 +1,7 @@
 # MJRP "The Album Blender" 🌪️
 
-**Version**: v3.16.0 (Production Stable)
-**Latest Sprint**: Sprint 16 (Jan 2026)
+**Release**: v6.0, in progress (package 3.19.0; see `ROADMAP.md`)
+**Last documented delivery**: F137, on `main` since 2026-12-21
 
 > **The Album Blender** is a strategic curation platform designed to restore the depth of music appreciation. It operates as an intelligence layer above streaming services, blending raw data (Albums, Critical Acclaim, Popularity) into coherent, balanced, and personalized listening experiences.
 
@@ -30,8 +30,9 @@ npm test              # Unit, architecture and security tests (Vitest); `npx vit
 ## 📚 Documentation Index
 
 **Start Here**:
-*   [**Product Vision**](docs/MJRP_Album_Blender_Prod_Vision.md) - **The "Why"** (Philosophy & Manifesto).
-*   [**Roadmap**](docs/ROADMAP.md) - Future Plans & Sprint Status.
+*   [**Product Vision**](VISION.md) - **The "Why"**.
+*   [**Roadmap**](ROADMAP.md) - Outcomes and releases.
+*   [**What the app does today**](docs/specs/behavior.md), the [**screens**](docs/specs/info-arch.md), the [**architecture**](docs/specs/arch.md) and the [**data model**](docs/specs/data-model.md) - in Portuguese.
 
 **Manuals & Guides**:
 *   [**System Architecture**](docs/manual/01_System_Architecture.md) - **The Master Map** (Start Technical Dive Here).
@@ -59,6 +60,10 @@ npm test              # Unit, architecture and security tests (Vitest); `npx vit
 ### 3. Data Persistence
 *   **Firestore Sync**: Cloud storage for Album Collections and Series.
 *   **Evidence Caching**: Reduces expensive scraper calls.
+
+### 4. Collection by Genre
+*   **Inventory by genre, family and subgenre**: read from Wikipedia, Discogs and Apple Music, sorted by a map the owner edits in the admin panel.
+*   **Spreadsheet download**: the whole inventory as Excel or CSV.
 
 ---
 

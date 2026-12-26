@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: fast
 complexity: 1
 criticality: 1
@@ -31,9 +31,12 @@ O botão «Misture seus álbuns» do topo só leva uma série quando a página m
 - Escolher a receita na própria tela de séries; mudar o botão «Misture seus álbuns» do topo (ele também passa a cair na receita quando leva uma série, porque usa o mesmo endereço).
 
 ## Requirements
-- [REQ-01] O ícone `Blender` (Lucide «blender», ISC) entre os ícones do site · fixes S-99 · verified_by:: `test/ui/Icon.test.tsx`
-- [REQ-02] «Misturar esta série» em cada cabeça de série, primeiro dos ícones, e em primeiro na folha do «⋯» no celular; tocar navega a `/blend?seriesId=<id>` · fixes S-99 · verified_by:: `test/screens/albums/SeriesGroups.fold.test.tsx`, `test/screens/albums/Albums.sameAsBefore.test.tsx`, `reports/evidence/F132/blend-series-proof.mjs`
-- [REQ-03] A Mistura aberta com uma série no endereço desce uma vez até a seção da receita (no alto, livre da barra); a marcação da tela não muda · fixes S-99 · verified_by:: `test/screens/blend/Blend.fromSeries.test.tsx`, `test/screens/blend/Blend.sameAsBefore.test.tsx`, `reports/evidence/F132/blend-series-proof.mjs`
+- [REQ-01] O ícone `Blender` (Lucide «blender», ISC) entre os ícones do site · fixes S-99
+  verified_by:: `test/ui/Icon.test.tsx`
+- [REQ-02] «Misturar esta série» em cada cabeça de série, primeiro dos ícones, e em primeiro na folha do «⋯» no celular; tocar navega a `/blend?seriesId=<id>` · fixes S-99
+  verified_by:: `test/screens/albums/SeriesGroups.fold.test.tsx`, `test/screens/albums/Albums.sameAsBefore.test.tsx`, `reports/evidence/F132/blend-series-proof.mjs`
+- [REQ-03] A Mistura aberta com uma série no endereço desce uma vez até a seção da receita (no alto, livre da barra); a marcação da tela não muda · fixes S-99
+  verified_by:: `test/screens/blend/Blend.fromSeries.test.tsx`, `test/screens/blend/Blend.sameAsBefore.test.tsx`, `reports/evidence/F132/blend-series-proof.mjs`
 
 ## Open Questions
 - Nenhuma. Decidido pelo agente, revisável: o foco não vai para um cartão de receita (os cartões não recebem foco hoje; mudar isso mexe na paridade F83).

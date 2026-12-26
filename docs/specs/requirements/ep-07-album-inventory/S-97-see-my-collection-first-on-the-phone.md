@@ -3,11 +3,11 @@ id: S-97
 aliases: [S-97]
 type: requirement
 format: story
-status: In progress
+status: Done
 epic: "[[prd#^EP-07]]"
 planned_for: "[[ROADMAP#^REL-41]]"
 points_to: ["[[behavior#^phone-inventory-wall]]"]
-delivered_by: []
+delivered_by: ["a47dabc3", "03b05923", "1a19a8f9"]
 ---
 # S-97 · Como quem coleciona álbuns, quero ver a minha coleção logo na primeira tela do celular, para que eu reconheça os meus discos sem rolar.
 
@@ -22,3 +22,9 @@ AC:
 - Given a parede, When a pessoa toca numa capa e depois em «Situação», Then escolhe Tenho, Não tenho ou Desejos e a marca da capa muda  (R3)
 - Given a folha «Filtros», When a pessoa escolhe uma situação, Then a parede mostra só essa situação e o botão conta um filtro ligado  (R3)
 - Given uma nota de uma folha ou um aviso dos valores, Then ele começa com o ícone ℹ ou ⚠  (R4)
+
+## en
+
+**As someone who collects albums, I want to see my collection on the first screen of the phone, so that I recognise my records without scrolling.**
+
+Origin: the MJRP's request of 2026-12-20. The rules and the acceptance criteria are the ones above.

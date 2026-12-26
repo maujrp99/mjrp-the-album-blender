@@ -9,6 +9,18 @@
 
 
 
+## [2026-12-26 16:08] session — a documentação da F110 à F137 fechada num lote só
+Branch: claude/project-thread-d0ohit
+
+- MJRP (26/12): «Pode por favor atualizar tudo e fechar». Só documentos, comentários de script de prova e pastas de evidência; nenhum código do app.
+- Fechadas (`Done`): F110, F111, F113, F115, F116, F117, F118, F119, F120, F121, F122, F124, F125, F126, F127, F128, F129, F131, F132, F133, F134, F135, F136 e F137, com as histórias S-84 a S-93 e S-95 a S-100. A F114 e a F130 já estavam. A F112 segue aberta: não tem código. `Done` não é aceite.
+- Atualizados: `behavior.md`, `info-arch.md`, `arch.md` (o gênero no inventário; a região da conta), `data-model.md` (`genreRead`, `genresWritten`, `published/genres`, disco, chaves locais), `tech-stack.md` (Wikipedia), `uat.md` (UAT-362 a UAT-365), README, changelog e `MEMORY.md`.
+- Renumerado: a S-99 estava em duas histórias. A do Acervo no computador (F133) virou S-100; a de misturar a série (F132) ficou S-99. As provas da F132 e da F133 foram para as pastas delas.
+- F134: o código do app do PR 26 está todo na main (`f19c827e`). O PR segue aberto por um commit só, `ab862b74`, que muda o script da prova.
+- O que o `retro_step_check` ainda cobra, e não foi inventado: `rounds::` das tasks (ninguém contou na época), wireframes e a reconferência visual. Pede a dispensa do MJRP no merge, como nas entregas destas features.
+- [revisável] decidido pelo agente: a F135 é conserto sem história (`imports: []`); a F134 aponta para a S-87, e a F136 e a F137 para a S-80.
+- Não rodados: testes, lint e build (nada do app mudou).
+
 ## [2026-12-21 10:47] decision — F137: a exportação para o Apple Music mostra quanto já andou
 Branch: claude/project-thread-9dl6me
 
@@ -9475,3 +9487,7 @@ Contexto: decisão do MJRP de 2026-10-28 (confirmada por ele à orquestradora): 
 ## [2026-12-21 10:57] decision — dispensa da6bdc7495eb do MJRP (F385)
 
 - Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 28 (o progresso da exportação para o Apple Music) na main. MJRP: «ok»».
+
+## [2026-12-26 16:25] decision — dispensa 8d20788c276f do MJRP (F385)
+
+- Quebrado por ordem do MJRP, com Touch ID: pre-commit, pre-merge-commit. Palavras dele: «Merge do PR 29 (documentação de dezembro: fecha 24 features, sem mudar o app); faltam as voltas das tarefas, os wireframes e a reconferência visual. MJRP: «pode sim»».

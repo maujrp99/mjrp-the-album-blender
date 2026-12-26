@@ -1,5 +1,5 @@
 /**
- * F131 (S-99) - the inventory on the computer, «Elevar» (MJRP, 2026-12-20 10:51): a side panel at the left holds the value (the totals and the
+ * F133 (S-100) - the inventory on the computer, «Elevar» (MJRP, 2026-12-20 10:51): a side panel at the left holds the value (the totals and the
  * currency, upright), the status (All · Owned · Not Owned · Wishlist with their counts), the genre (with «Sync genres») and the two downloads;
  * the title row has the title and the count only; the bar and the albums take the column beside the panel. The phone does not change.
  */

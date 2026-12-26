@@ -3,10 +3,11 @@ id: S-92
 aliases: [S-92]
 type: requirement
 format: story
-status: In progress
+status: Done
 epic: "[[prd#^EP-07]]"
 planned_for: "[[ROADMAP#^REL-40]]"
 points_to: ["[[behavior#^inventory-by-genre]]"]
+delivered_by: ["51a573a1", "c9b87a76", "1c1eacff", "0f3932d1", "403e98ef", "4d22db72"]
 ---
 # S-92 · Como quem coleciona álbuns, quero ver o inventário por gênero e subgênero, com o rock nas grandes famílias, para que as seções sejam poucas e digam algo de cada disco.
 

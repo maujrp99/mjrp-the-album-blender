@@ -1,6 +1,6 @@
 # Plan — Feature F115 · Spec: [[spec]]
 
-**Approved**: pendente — o MJRP julga a tela no PR.
+**Approved**: via rápida; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Architecture Approach
 A peça única de escolher álbuns (F57) ganha um segundo lado. O estado da busca (`models/scanState.js`) guarda o lado de cada busca (`kind`), para que o desenho siga o que foi buscado; o lado da próxima busca mora no controlador da peça (`pickerController.ts`, `kind`) e é lembrado no navegador (`utils/searchKindMemory.js`). O serviço de busca ganha `scanAlbumTitle`, sobre a busca do catálogo da Apple que a lista colada já usava. Nenhuma rota do servidor, nenhuma rota paga.
@@ -13,6 +13,17 @@ Nenhuma nova. Ícones que já existem (`User`, `Disc`).
 
 ## Documents Consulted
 `docs/specs/behavior.md` § Home (busca); `docs/specs/info-arch.md` § /start; `docs/specs/constitution.md` (complexidade por função).
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado.
+- `docs/specs/arch.md`: sem mudança.
+- `docs/specs/data-model.md`: atualizado.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
 
 ## Risks & Considerations
 - As provas de paridade com as telas antigas (`Start.sameAsBefore`, `AlbumWindows.sameAsBefore`) mudariam em toda página com o campo: a diferença decidida sai numa forma canônica (`withoutF115`) e o resto é comparado à letra; um teste novo prova que a página tem o seletor.

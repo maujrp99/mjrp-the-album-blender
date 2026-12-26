@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: fast
 complexity: 1
 criticality: 1
@@ -31,7 +31,8 @@ O sufixo do nome dizia só o agrupamento, não o tempero dos blocos.
 - Dizer «Espalhar artistas» no nome.
 
 ## Requirements
-- [REQ-01] Com «By Ranking» e bloco efetivo N > 1 (o que vale depois do teto: o Top e 10), o nome leva « (group by N)» depois de «By Rank», em toda receita · fixes S-98 · verified_by:: `test/algorithms/rankGrouping.test.js`
+- [REQ-01] Com «By Ranking» e bloco efetivo N > 1 (o que vale depois do teto: o Top e 10), o nome leva « (group by N)» depois de «By Rank», em toda receita · fixes S-98
+  verified_by:: `test/algorithms/rankGrouping.test.js`
 
 ## Open Questions
 - Nenhuma. «(group by N)» escolhido pelo MJRP (11:09); «(top N)» se confundiria com o Top da receita.

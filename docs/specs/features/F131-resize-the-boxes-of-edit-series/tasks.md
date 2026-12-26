@@ -1,4 +1,8 @@
 # Tasks — Feature F131 · Plan: [[plan]]
+**Approved**: not a gate (via rápida; o MJRP julga)
+
+## Pre-Implementation
+- [x] TASK-00 o pedido do MJRP de 2026-12-20 11:20, com o print da janela · implements:: REQ-01
 
 ## Implementation
 - [x] TASK-01 a barra que aumenta e diminui as áreas do «Editar série» · implements:: REQ-01 · `ui/ResizeHandle.tsx`, `SeriesEdit.tsx`, `AlbumPickerPanel.tsx`, `public/css/modals.css`, as frases · testes: `test/ui/ResizeHandle.test.tsx`, `AlbumWindows.sameAsBefore.test.tsx` (guarda da F131)

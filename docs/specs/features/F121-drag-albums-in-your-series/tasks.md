@@ -1,4 +1,8 @@
 # Tasks — Feature F121 · Plan: [[plan]]
+**Approved**: not a gate (via rápida; o MJRP julga)
+
+## Pre-Implementation
+- [x] TASK-00 o pedido do MJRP de 2026-12-20, com o print, e o padrão de arrastar da F109 · implements:: REQ-01
 
 ## Implementation
 - [x] TASK-01 arrastar os álbuns no painel «Sua série» · implements:: REQ-01 · `StagingArea.ts` (`moveAlbumTo`), `StartController.ts` (`moveTo`), `Dock.tsx`, `public/css/views/home.css`, as frases `start.panel.orderDrag` e `start.panel.grip` · testes: `test/screens/start/Start.drag.test.js` (4 casos), `StagingArea.test.js` (2 casos), `Start.sameAsBefore.test.tsx` (guarda da F121), `Start.dock.test.js`

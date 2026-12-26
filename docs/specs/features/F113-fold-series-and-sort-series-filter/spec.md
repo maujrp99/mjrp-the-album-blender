@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: fast
 complexity: 1
 criticality: 1
@@ -32,8 +32,10 @@ Com muitas séries, a tela de todas as séries é uma rolagem longa de grades, s
 - Guardar o recolhido entre visitas; recolher na página de uma série só; mudar a ordem dos grupos na tela (é a do «Sort»).
 
 ## Requirements
-- [REQ-01] No painel de todas as séries, «Recolher todas» esconde os álbuns de todas as séries da página (o cabeçalho fica, com o nome, a contagem e as ações) e vira «Expandir todas»; a seta de cada série recolhe ou abre só ela · fixes S-86 · verified_by:: `test/screens/albums/SeriesGroups.fold.test.tsx`, `test/screens/albums/Albums.toolbar.test.tsx`
-- [REQ-02] A lista de séries do filtro (computador e folha do celular) vem em ordem alfabética, sem diferenciar acento e caixa; «Todas as séries» fica em primeiro · fixes S-86 · verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`
+- [REQ-01] No painel de todas as séries, «Recolher todas» esconde os álbuns de todas as séries da página (o cabeçalho fica, com o nome, a contagem e as ações) e vira «Expandir todas»; a seta de cada série recolhe ou abre só ela · fixes S-86
+  verified_by:: `test/screens/albums/SeriesGroups.fold.test.tsx`, `test/screens/albums/Albums.toolbar.test.tsx`
+- [REQ-02] A lista de séries do filtro (computador e folha do celular) vem em ordem alfabética, sem diferenciar acento e caixa; «Todas as séries» fica em primeiro · fixes S-86
+  verified_by:: `test/screens/albums/Albums.toolbar.test.tsx`
 
 ## Open Questions
 - Nenhuma. Decidido pelo agente, revisável: o recolhido não é gravado (vale enquanto a tela está aberta); a página de uma série só não tem o botão.

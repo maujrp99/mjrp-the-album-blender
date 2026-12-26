@@ -5,11 +5,27 @@
 ## Architecture Approach
 O desenho do liquidificador entra em `utils/iconShapes.js` como dado (o mesmo caminho dos outros ícones Lucide). `SeriesGroups` ganha a ação opcional `blend`, que `Albums.tsx` liga a `navigate('/blend?seriesId=…')`; a folha do celular (`PhoneSheets.tsx`) ganha `onBlend`. Na Mistura, `BlendVisit.start` marca `toRecipe` quando acha a série do endereço, e o `useToRecipe` de `Blend.tsx` rola a janela até a seção da receita uma vez, lendo a página (sem mudar a marcação).
 
+## Technical Design
+- `utils/iconShapes.js`: o desenho `Blender` · REQ-01
+- `screens/albums/SeriesGroups.tsx`, `PhoneSheets.tsx`, `Albums.tsx`: o botão, a linha da folha e a navegação · REQ-02
+- `screens/blend/blendVisit.ts` (`toRecipe`), `Blend.tsx` (`useToRecipe`): a descida única até a receita · REQ-03
+
 ## Dependencies
 Nenhuma nova (o desenho foi copiado do `lucide-static` 1.94.0).
 
 ## Documents Consulted
 `docs/specs/behavior.md` § Álbuns e § Mistura; `test/screens/albums/Albums.sameAsBefore.test.tsx` (a forma canônica `canonFold`).
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: sem mudança.
+- `docs/specs/arch.md`: sem mudança.
+- `docs/specs/data-model.md`: sem mudança.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
 
 ## Risks & Considerations
 - As provas de paridade F83: a folha da série ganhou uma linha (tirada na forma canônica; o cenário passa a tocar «Edit» pela posição dele) e a Mistura não mudou de marcação.

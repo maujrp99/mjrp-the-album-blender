@@ -2,7 +2,7 @@
 // panel (value, status, genre, downloads) and the covers six a row, many on the first screen; a status and a genre of the panel filter the
 // covers and come back; the CSV downloads from the panel; the phone keeps its wall.
 // The inventory is 40 documents of the in-memory stand-in of Firestore, read by the app itself.
-//   DIST=<built site> OUT=<folder for the captures> [ENGINES=chromium,webkit] node reports/evidence/F131/side-proof.mjs
+//   DIST=<built site> OUT=<folder for the captures> [ENGINES=chromium,webkit] node reports/evidence/F133/side-proof.mjs
 // SAFETY (the network layer of reports/evidence/F109/reorder-albums-proof.mjs, unchanged): Apple and Spotify hosts and every non-http scheme are
 // ABORTED; production Firebase is never reached (in-memory stand-ins, a stand-in guest); headless browsers only; the server closes at the end.
 import { chromium, webkit } from '@playwright/test'

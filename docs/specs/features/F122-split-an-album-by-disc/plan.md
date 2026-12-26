@@ -19,6 +19,17 @@ Nenhuma. A Apple já manda `discNumber` (`MusicKitCatalog.getAlbumDetails`).
 ## Documents Consulted
 `docs/specs/behavior.md` (`^album-card`, `^album-remove-confirm`, `^album-refetch-feedback`); F55 (regra de identidade); F74 (regra das faixas).
 
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado (em 2026-12-26).
+- `docs/specs/arch.md`: sem mudança.
+- `docs/specs/data-model.md`: atualizado.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
+
 ## Risks & Considerations
 - Um álbum guardado antes (7 dias no navegador) não tem `discCount` até o «Refetch».
 - O casamento das notas por número de faixa (tier fraco da F74) usa a posição dentro do disco; o título manda antes.

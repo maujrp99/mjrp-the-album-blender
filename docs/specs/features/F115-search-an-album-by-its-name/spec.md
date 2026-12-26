@@ -1,5 +1,5 @@
 ---
-status: In Progress
+status: Done
 lane: fast
 complexity: 2
 criticality: 1
@@ -34,9 +34,12 @@ O campo do Criar só busca artista: pega o primeiro artista que o catálogo devo
 - Busca dupla num campo só; busca por faixa; filtros de tipo no lado Álbum; mais de 25 álbuns por busca (o limite do catálogo).
 
 ## Requirements
-- [REQ-01] O lado Álbum pede ao catálogo os álbuns com o nome digitado (até 25, a ordem do catálogo, as edições do mesmo álbum do mesmo artista juntas), sem a lista da IA, com o mesmo prazo de 15 segundos; cada capa diz o título, o artista e o ano, e entra na série com um toque · fixes S-88 · verified_by:: `test/services/album-search/AlbumSearchService.albumTitle.test.js`, `test/ui/albumPicker/pickerController.kind.test.ts`, `test/screens/start/Start.searchKind.test.js`
-- [REQ-02] No Criar, o seletor «Artista | Álbum» fica dentro do campo no computador e numa linha acima dele no celular; o texto de ajuda segue o lado; trocar o lado busca de novo o texto do campo; o lado é lembrado no navegador; no lado Álbum não há fichas de tipo nem «Adicionar todos»; nada achado oferece buscar no outro lado · fixes S-88 · verified_by:: `test/screens/start/Start.searchKind.test.js`, `test/screens/start/Start.sameAsBefore.test.tsx`
-- [REQ-03] A janela de edição de série tem o mesmo seletor acima do campo, com as mesmas regras (sem fichas no lado Álbum, o artista em cada cartão) · fixes S-88 · verified_by:: `test/ui/albumPicker/AlbumPickerPanel.kind.test.tsx`, `test/screens/albums/AlbumWindows.sameAsBefore.test.tsx`
+- [REQ-01] O lado Álbum pede ao catálogo os álbuns com o nome digitado (até 25, a ordem do catálogo, as edições do mesmo álbum do mesmo artista juntas), sem a lista da IA, com o mesmo prazo de 15 segundos; cada capa diz o título, o artista e o ano, e entra na série com um toque · fixes S-88
+  verified_by:: `test/services/album-search/AlbumSearchService.albumTitle.test.js`, `test/ui/albumPicker/pickerController.kind.test.ts`, `test/screens/start/Start.searchKind.test.js`
+- [REQ-02] No Criar, o seletor «Artista | Álbum» fica dentro do campo no computador e numa linha acima dele no celular; o texto de ajuda segue o lado; trocar o lado busca de novo o texto do campo; o lado é lembrado no navegador; no lado Álbum não há fichas de tipo nem «Adicionar todos»; nada achado oferece buscar no outro lado · fixes S-88
+  verified_by:: `test/screens/start/Start.searchKind.test.js`, `test/screens/start/Start.sameAsBefore.test.tsx`
+- [REQ-03] A janela de edição de série tem o mesmo seletor acima do campo, com as mesmas regras (sem fichas no lado Álbum, o artista em cada cartão) · fixes S-88
+  verified_by:: `test/ui/albumPicker/AlbumPickerPanel.kind.test.tsx`, `test/screens/albums/AlbumWindows.sameAsBefore.test.tsx`
 
 ## Open Questions
 - Nenhuma. Decidido pelo agente, revisável: o lado lembrado vale para as duas telas; o lado Artista continua o padrão de quem nunca escolheu.

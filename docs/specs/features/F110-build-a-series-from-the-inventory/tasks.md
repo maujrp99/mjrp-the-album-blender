@@ -1,4 +1,8 @@
 # Tasks — Feature F110 · Plan: [[plan]]
+**Approved**: not a gate (via rápida; o MJRP julga)
+
+## Pre-Implementation
+- [x] TASK-00 o pedido do MJRP de 2026-12-19 e a leitura do Inventário e da doca do Criar · implements:: REQ-01, REQ-02
 
 ## Implementation
 - [x] TASK-01 escolher álbuns no Inventário · implements:: REQ-01 · `public/js/screens/inventory/SeriesPick.tsx`, `Inventory.tsx`, `Filters.tsx`, `ItemCard.tsx`, `ItemRow.tsx`, `phone/PhoneRow.tsx`, `phone/Sheets.tsx`, `public/css/mobile/inventory.css`, as frases `inventory.pick.*` · testes: `test/screens/inventory/Inventory.buildSeries.test.js` (10 casos), `Inventory.phone.test.js` (o «⋯» agora tem «Montar série» em primeiro), `Inventory.sameAsBefore.test.tsx` (a guarda da F110)

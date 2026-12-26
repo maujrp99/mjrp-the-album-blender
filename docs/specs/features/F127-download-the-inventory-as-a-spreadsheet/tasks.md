@@ -1,5 +1,5 @@
 # Tasks — Feature F127 · Plan: [[plan]]
-**Approved**: pendente — via rápida, o MJRP julga a tela.
+**Approved**: via rápida; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Pre-Implementation
 - [x] TASK-00 o protótipo no comparador, com o download e as 22 colunas · implements:: REQ-01, REQ-02
@@ -12,7 +12,7 @@
 ## Verification
 - [x] TASK-04 testes, `tsc` e `eslint` sem erro; o .xlsx lido pelo openpyxl e convertido pelo LibreOffice · implements:: REQ-02, REQ-03, REQ-04
 - [x] TASK-05 Chromium no site construído, 1280 e 390: os dois botões baixam os arquivos, com um filtro ligado (`reports/evidence/F127/download-run.txt`, 10 de 10) · implements:: REQ-01, REQ-02
-- [ ] TASK-06 o juiz da via rápida: o MJRP baixa e abre o arquivo · implements:: REQ-01, REQ-02, REQ-03, REQ-04 · waiting:: human — Human track · action:: o MJRP abre a planilha e dá o OK; o merge pede o Touch ID dele
+- [x] TASK-06 o juiz da via rápida: o MJRP baixa e abre o arquivo · implements:: REQ-01, REQ-02, REQ-03, REQ-04 · fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main
 
 ## Documentation
 - [x] TASK-07 spec, plan e tasks; S-96; `docs/specs/behavior.md` (`^inventory-download`) · implements:: REQ-01, REQ-02, REQ-03, REQ-04, REQ-05

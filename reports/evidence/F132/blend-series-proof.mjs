@@ -1,7 +1,7 @@
 // F130 · «Misturar esta série», in a real browser, on the BUILT site of the branch: the page of all the series shows a blender (Lucide
 // «blender») in the head of each series, first of its icons; pressing it opens the Blend screen with that series chosen and the page
 // already at step 2, the recipe. On the phone the «⋯» of a series has «Misturar esta série» first and does the same. 1280 and 390.
-//   DIST=<built site> OUT=<folder> [ENGINES=chromium,webkit] node reports/evidence/F130/blend-series-proof.mjs
+//   DIST=<built site> OUT=<folder> [ENGINES=chromium,webkit] node reports/evidence/F132/blend-series-proof.mjs
 // SAFETY: the network layer of reports/evidence/F122/split-by-disc-proof.mjs, unchanged (Apple and Spotify hosts aborted, Firebase by an
 // in-memory stand-in, a stand-in guest); MusicKit never loads (a stand-in object); headless browsers only; the server closes at the end.
 import { chromium, webkit } from '@playwright/test'

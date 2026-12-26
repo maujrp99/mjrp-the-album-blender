@@ -1,5 +1,5 @@
 # Plan — Feature F111 · Spec: [[spec]]
-**Approved**: pendente
+**Approved**: MJRP, 2026-12-19 22:12; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Architecture Approach
 Via padrão: muda dado, servidor e tela. Reaproveita o caminho do valor do CD (F75): a fonte do Discogs, a fila, a regra de identidade, o interruptor e o padrão do botão que lê um álbum por vez.
@@ -39,6 +39,17 @@ Via padrão: muda dado, servidor e tela. Reaproveita o caminho do valor do CD (F
 - `docs/specs/features/F75-cd-prices-and-where-to-buy/` (a fonte do Discogs e o padrão da corrida)
 - `server/lib/valueSources/discogsSource.js`, `server/lib/appleMusic/catalogClient.js`, `shared/data/InventoryRepository.js`
 - Changelog da Web API do Spotify (fevereiro de 2026) e o fórum de desenvolvedores do Spotify sobre gêneros
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado.
+- `docs/specs/arch.md`: atualizado.
+- `docs/specs/data-model.md`: atualizado.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
 
 ## Risks & Considerations
 - O Discogs acha o álbum errado: a mesma regra de identidade do valor; a pessoa corrige à mão.

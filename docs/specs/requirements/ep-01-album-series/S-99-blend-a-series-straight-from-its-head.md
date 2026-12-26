@@ -3,11 +3,11 @@ id: S-99
 aliases: [S-99]
 type: requirement
 format: story
-status: In progress
+status: Done
 epic: "[[prd#^EP-01]]"
 planned_for: "[[ROADMAP#^REL-41]]"
 points_to: ["[[behavior#^series-blend]]", "[[behavior#^blend-series-from-address]]"]
-delivered_by: []
+delivered_by: ["da0bd50b"]
 ---
 # S-99 · Como quem monta séries de álbuns, quero um botão em cada série que já a mistura, para que eu vá direto da série à escolha da receita.
 
@@ -20,3 +20,9 @@ AC:
 - Given a página de todas as séries no computador, When a pessoa olha a cabeça de uma série, Then o primeiro ícone é o liquidificador, «Misturar esta série»  (R1, R2)
 - Given o celular, When a pessoa toca o «⋯» de uma série, Then a folha começa com «Misturar esta série»  (R2)
 - Given o botão ou a linha da folha, When a pessoa toca, Then a Mistura abre com aquela série escolhida e a seção «Escolha a Sua Receita» no alto da tela  (R3)
+
+## en
+
+**As someone who builds album series, I want a button on each series that blends it, so that I go straight from the series to choosing the recipe.**
+
+Origin: the MJRP's request of 2026-12-20. The rules and the acceptance criteria are the ones above.

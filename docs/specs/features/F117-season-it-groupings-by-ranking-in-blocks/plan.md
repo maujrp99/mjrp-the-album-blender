@@ -1,6 +1,6 @@
 # Plan — Feature F117 · Spec: [[spec]]
 
-**Approved**: pendente — via rápida, o MJRP julga a tela.
+**Approved**: via rápida; fechada a pedido do MJRP em 2026-12-26 («Pode por favor atualizar tudo e fechar»), depois do merge na main.
 
 ## Architecture Approach
 Uma regra pura nova no motor (`algorithms/rankGrouping.js`, `orderByRank`) e um modelo puro das rodadas (`models/rankRounds.js`), usados pelo motor e pela tela. O vocabulário do legado mora em `shared/content/recipeDefinition.js` (`LEGACY_GROUPINGS`, `groupingOfNow`), lido pelo motor, pelas escolhas da tela e pela validação do Painel. A tela só ganha o quadro dos temperos no passo 4.
@@ -13,6 +13,17 @@ Nenhuma nova. Ícones que já existem (`GitMerge`, `Layers`).
 
 ## Documents Consulted
 `docs/specs/behavior.md` § Mistura (`^blend-ingredients-by-recipe`); `docs/specs/info-arch.md` § passo 3/4 da Mistura; `docs/specs/constitution.md` (complexidade 10 por função, casts só no react-bridge).
+
+O passo retroativo, declarado em 2026-12-26:
+
+- `docs/specs/constitution.md`: sem mudança.
+- `docs/specs/behavior.md`: atualizado.
+- `docs/specs/info-arch.md`: atualizado (em 2026-12-26).
+- `docs/specs/arch.md`: sem mudança.
+- `docs/specs/data-model.md`: sem mudança.
+- `docs/specs/tech-stack.md`: sem mudança.
+- `docs/specs/design-system.md`: sem mudança.
+- `docs/wiki/` (a wiki do projeto): sem mudança.
 
 ## Risks & Considerations
 - Dados gravados com os valores antigos (receitas do Painel, partidas, lotes de playlists): tratados por `groupingOfNow` em todos os pontos de leitura; a validação ainda aceita os valores antigos.

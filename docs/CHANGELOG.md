@@ -7,6 +7,32 @@ All notable changes to the "The Album Blender" (MJRP) project will be documented
 
 ---
 
+## [6.0] - in progress
+
+Deliveries between 3.20.0 and 2026-12-18 are not listed here: they are in `docs/log.md` and `docs/specs/features/`.
+
+### Added (2026-12-19 to 2026-12-21)
+- **Inventory by genre**: family and subgenre from the owner's map, a «Genres» section in the admin panel, one «Sync genres» button (F111, F119, F120, F124, F125, F126, F130).
+- **Series from the inventory**, and search of an album by its name (F110, F115).
+- **Split by disc**: an album of two or more discs becomes one album per disc (F122).
+- **By Ranking in blocks**: tracks per block (1 to 10), spread artists, and the block in the playlist name (F117, F118, F129).
+- **Inventory download** as Excel or CSV (F127).
+- **Blend a series from its row**, straight to the recipe (F132).
+- **Progress of the Apple Music export** (F137).
+
+### Changed
+- **Mauctus filter bar and icons** on Album Series, Playlists and Inventory; series fold and are listed in alphabetical order in the filter (F113, F114).
+- **Inventory screens**: a wall of covers on the phone, a side panel on the computer (F128, F133).
+- **Album Series rows** with stacked covers that open into a sliding shelf (F134).
+- **Drag to reorder** in «Your series», and resizable areas in «Edit series» (F121, F131).
+- **Saved playlists** say the album and the year of each track (F135).
+- **Apple Music folders**: «New folder» first, then the recent ones (F116).
+
+### Fixed
+- **Search and export use the region of the account**: tracks of another store are swapped for the same recording or reported as unavailable (F136).
+
+---
+
 ## [Unreleased]
 
 ### Added
